@@ -32,7 +32,7 @@ export default async function (req: Request): Promise<Response> {
     }
 
     // The answer engine is the record's most expensive door. A turnstile, not a lock.
-    if (!(await allowRequest(base44, req, 'answer', 40))) {
+    if (!(await allowRequest(base44, req, 'answer', 60))) {
       return Response.json({ error: 'A lot of questions from here at once. Give it a few minutes and ask again.' }, { status: 429 });
     }
 

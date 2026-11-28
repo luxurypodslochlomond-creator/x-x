@@ -111,6 +111,25 @@ const handOf = (cartoon) => {
   return HAND_OTHER;
 };
 
+// ── WHAT WENT UP TODAY LEADS THE WALL TODAY ─────────────────────────────────────
+// The hanging order above is an editorial argument, and it puts a drawing nobody has named
+// yet at the end of the wall — which is the right place for it on an ordinary day and the
+// wrong place on the day it goes up. Brian, the night before the workshop: "make sure can
+// publish in almost real time". A keeper could publish a drawing sent in from the room and
+// then show the room the wall, and the drawing would be thirty places down, behind every
+// curated one: it went up, and nobody could see that it had.
+//
+// So anything that changed in the last day stands at the front of the wall, newest first,
+// and settles into its hung place by the next day. It is not a promotion and it is not a
+// ranking: it is the same rule a real gallery uses — the work that has just gone up is the
+// work on the wall you walk in and see. Nothing is reordered on the record itself.
+const A_DAY = 24 * 60 * 60 * 1000;
+
+const justUp = (cartoon) => {
+  const at = new Date(cartoon.updated_date || cartoon.created_date || 0).getTime();
+  return Number.isFinite(at) && Date.now() - at < A_DAY;
+};
+
 // Hand first, then the hanging order inside it, then the order it arrived.
 export function orderWall(cartoons) {
   const rank = new Map(WALL_ORDER.map((title, i) => [key(title), i]));
@@ -118,9 +137,10 @@ export function orderWall(cartoons) {
     .map((cartoon, i) => ({
       cartoon,
       i,
+      up: justUp(cartoon) ? 1 : 0,
       hand: handOf(cartoon),
       rank: rank.has(key(cartoon.title)) ? rank.get(key(cartoon.title)) : WALL_ORDER.length,
     }))
-    .sort((a, b) => a.hand - b.hand || a.rank - b.rank || a.i - b.i)
+    .sort((a, b) => b.up - a.up || a.hand - b.hand || a.rank - b.rank || a.i - b.i)
     .map((entry) => entry.cartoon);
 }

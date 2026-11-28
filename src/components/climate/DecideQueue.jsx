@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
 import { RefreshCw } from 'lucide-react';
@@ -20,24 +20,58 @@ export default function DecideQueue({ onChange, plain = false }) {
   // One entry at a time, with the rest behind one line. Twenty-two open cards is a scroll a
   // keeper has to survive before she can start; one card and a count is a job she can finish.
   const [all, setAll] = useState(false);
+  // What was already waiting on the last look. Anything that was not is something that has
+  // just arrived, and it belongs at the front of the queue rather than at the bottom.
+  const seen = useRef(null);
 
-  const load = useCallback(async () => {
-    setState('checking');
+  const mark = (waiting) => {
+    const before = seen.current;
+    seen.current = new Set(waiting.map((w) => `${w.type}-${w.id}`));
+    if (!before) return waiting;
+    const fresh = waiting.filter((w) => !before.has(`${w.type}-${w.id}`));
+    if (!fresh.length) return waiting;
+    const keys = new Set(fresh.map((w) => `${w.type}-${w.id}`));
+    return [
+      ...fresh.reverse().map((w) => ({ ...w, fresh: true })),
+      ...waiting.filter((w) => !keys.has(`${w.type}-${w.id}`)),
+    ];
+  };
+
+  const load = useCallback(async (quiet = false) => {
+    if (!quiet) setState('checking');
     try {
       const res = await base44.functions.invoke('climateKeeperRoom', { action: 'queue' });
       if (res.data?.error) {
-        setState('error');
+        if (!quiet) setState('error');
         return;
       }
-      setItems(res.data?.waiting || []);
+      setItems(mark(res.data?.waiting || []));
       setName(res.data?.name || '');
       setState('ready');
     } catch (e) {
-      setState('error');
+      if (!quiet) setState('error');
     }
   }, []);
 
-  useEffect(() => { load(); }, [load]);
+  // ── THE QUEUE KEEPS UP ON ITS OWN ──────────────────────────────────────────
+  // Brian, 28 November, the night before the workshop: "as custodian/keeper is it coolasfuck
+  // to make sure can publish in almost real time". It was not. The queue was read once when
+  // the page opened and never again, so a drawing sent in during the hour sat unseen until
+  // somebody reloaded the whole page — and inside the room the "look again" control is
+  // folded away, so the one person who needed it could not find it.
+  //
+  // It now looks again every twenty seconds while the page is on the glass, and the moment
+  // a keeper comes back to the tab. Nothing is fetched for a phone that has been put down.
+  useEffect(() => {
+    load();
+    const look = () => { if (document.visibilityState === 'visible') load(true); };
+    const timer = setInterval(look, 20000);
+    document.addEventListener('visibilitychange', look);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', look);
+    };
+  }, [load]);
 
   const decide = async (item, decision) => {
     setBusy(item.id);

@@ -22,7 +22,7 @@ export default async function(req: Request): Promise<Response> {
 
     // Every entry is read by a model before it waits for a person, so the door has a
     // turnstile: a script filling the queue costs the record money and buries the keeper.
-    if (!(await allowRequest(base44, req, 'submit', 20))) {
+    if (!(await allowRequest(base44, req, 'submit', 40))) {
       return Response.json({ error: 'A lot of entries from here at once. Give it a few minutes and send it again.' }, { status: 429 });
     }
 

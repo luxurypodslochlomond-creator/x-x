@@ -47,8 +47,12 @@ export default async function (req: Request): Promise<Response> {
     // ── ONE LINE, ABOUT WHAT IS THERE ─────────────────────────────────────────
     if (action === 'read') {
       // The machine's look at a drawing is a paid call, and this door is open to anybody
-      // sending a picture in. Generous enough for a room full of drawers, closed to a script.
-      if (!(await allowRequest(base44, req, 'drawing', 30))) {
+      // sending a picture in. The allowance is set for a whole workshop on one venue's
+      // wifi — thirty people sharing one address, all sending at once — because a room
+      // meeting a turnstile on the day is a worse fault than the one it prevents. A script
+      // doing thousands of calls still meets it on its first burst. And a refusal here is
+      // never fatal: the sender is told they can still send the drawing in their own words.
+      if (!(await allowRequest(base44, req, 'drawing', 120))) {
         return Response.json({ error: 'A lot of drawings from here at once. Give it a few minutes and send it again.' }, { status: 429 });
       }
       const image_url = String(body?.image_url || '');

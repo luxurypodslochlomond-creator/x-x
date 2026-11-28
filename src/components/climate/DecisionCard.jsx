@@ -55,6 +55,13 @@ export default function DecisionCard({ item, onDecide, busy, first = false, comp
             sent {whenLine(item.when)}
           </span>
         ) : null}
+        {/* Arrived since she last looked, so she knows this is the new thing in the room
+            and not one she has already walked past. Only ever shown for a moment. */}
+        {item.fresh ? (
+          <span className="ml-auto text-[9px] font-black font-mono uppercase tracking-[0.14em] px-1.5 py-0.5 bg-[#1e3a2b] text-[#f4efe4]">
+            just arrived
+          </span>
+        ) : null}
       </div>
 
       <div className="px-3 py-2.5">
