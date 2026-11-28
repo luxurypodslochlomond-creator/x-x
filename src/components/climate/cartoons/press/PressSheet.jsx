@@ -10,6 +10,7 @@ import entryHref from '@/components/climate/cartoons/entryHref';
 import { recordOrigin } from '@/components/climate/recordAddress';
 import DrawingConnections from '@/components/climate/cartoons/DrawingConnections';
 import CartoonCredit from '@/components/climate/cartoons/CartoonCredit';
+import { justUp } from '@/components/climate/cartoons/wallOrder';
 
 export default function PressSheet({ cartoon, index, lead = false, marked = false, onOpen }) {
   const { title, artist_name, origin, for_line, credit, source_url, crisis_id, crisis_title } = cartoon;
@@ -20,6 +21,10 @@ export default function PressSheet({ cartoon, index, lead = false, marked = fals
     </button>
     <div className="press-sheet-rail">
       <div className="press-sheet-meta">
+        {/* A drawing that went up in the last day stands at the front of the wall, and this
+            is the word that says why it is there — so the order reads as the room being
+            alive rather than as a mistake. Gone by tomorrow. */}
+        {justUp(cartoon) ? <p className="press-sheet-new">Just up</p> : null}
         <p className="press-sheet-number" aria-hidden="true">{String(index).padStart(2, '0')}</p>
         {/* Printed only where the record has a real signpost. See cartoonSubjects.js. */}
         {cartoonSubject(cartoon) && <p className="press-sheet-subject">{cartoonSubject(cartoon)}</p>}

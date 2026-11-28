@@ -125,7 +125,7 @@ const handOf = (cartoon) => {
 // work on the wall you walk in and see. Nothing is reordered on the record itself.
 const A_DAY = 24 * 60 * 60 * 1000;
 
-const justUp = (cartoon) => {
+export const justUp = (cartoon) => {
   const at = new Date(cartoon.updated_date || cartoon.created_date || 0).getTime();
   return Number.isFinite(at) && Date.now() - at < A_DAY;
 };

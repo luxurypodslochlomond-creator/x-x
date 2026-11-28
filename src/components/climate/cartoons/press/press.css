@@ -462,6 +462,23 @@
   text-transform: uppercase;
   color: rgb(var(--record-muted));
 }
+/* ── WHAT WENT UP TODAY SAYS SO ──────────────────────────────────────────────────
+   A drawing published in the last day leads the wall (see wallOrder.js). Without a word on
+   the plate, that reads as a mistake rather than as a room with something new in it. One
+   small tab in the record's signal, on the drawing that has just gone up, gone by tomorrow. */
+.press-sheet-new {
+  margin: 0;
+  padding: .14em .45em .18em;
+  background: rgb(var(--record-signal));
+  color: rgb(var(--record-ink));
+  font-family: var(--font-record-ui);
+  font-size: .6rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
 .press-sheet-title {
   margin: 0;
   font-family: var(--font-record-ui);
