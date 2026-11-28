@@ -1,26 +1,5 @@
-/* ── A PHONE GETS THE PAPER BACK UNDER THE WALL, AND THE DRAWINGS THEIR OWN SHAPE ──
-   Brian, 28 November, on a handset: "the wall on mobile isn't right… looks like repeating
-   about taping the images and the images etc look out of sorts… lots of wasted space…
-   doesn't feel unified." He was right on every count, and each one had a cause:
-
-   1. THE VIEWS HAD NO PAGE UNDER THEM. wall-room.css sets every view of the room to
-      `background: transparent; padding: 0` so the four views sit on one continuous sheet at
-      desk width, where the painting is only ever above the words. On a phone the painting
-      runs edge to edge behind the whole room, so that same line laid the catalogue band, the
-      chapter heads and the credits straight onto the earth: dark words on a dark picture.
-
-   2. EVERY DRAWING WAS PUT IN THE SAME TALL BOX. The phone pass gave each plate a fixed
-      height and contained the drawing inside it, which is right for a hung wall at desk
-      width and wrong in one hand: a wide cartoon sat in a tall box with a field of empty
-      bone above and below it, thirty times down the page. That is the wasted space, and it
-      is why the wall read as a stack of mismatched cards rather than one wall. On a phone
-      each drawing now keeps its own shape at the full width of the glass.
-
-   3. THE SECTIONS INSIDE A VIEW CARRIED THEIR OWN PADDING. With a sheet under the view as
-      well, every chapter was inset twice and the room stopped lining up with itself.
-
-   Loaded last on purpose: same selectors as the rules it answers, later in the cascade,
-   inside the phone width only. The desk spread is untouched. */
+/* Phone surfaces only: one paper inset per view and wrapping source credits.
+   Artwork sizing and caption placement belong to wall-phone-gallery.css. */
 @media screen and (max-width: 639px) {
   /* 1 — the paper, per view */
   #root .record-cartoon-field .press-room .wall-room > .wall-view {
@@ -45,23 +24,7 @@
     background: none;
   }
 
-  /* 2 — a drawing keeps its own shape. No letterbox, no field of empty bone. */
-  #root .press-room .press-sheet-art,
-  #root .press-room .press-sheet--lead .press-sheet-art {
-    height: auto;
-    min-height: 0;
-    margin-inline: 0;
-    background: none;
-  }
-  #root .press-room .press-sheet-art .comic-wall-artwork,
-  #root .press-room .press-sheet--lead .press-sheet-art .comic-wall-artwork {
-    width: 100%;
-    height: auto;
-    max-height: none;
-    object-fit: contain;
-  }
-  /* The control belongs on the drawing, not floating over its paper. */
-  #root .press-room .press-sheet-look { left: .6rem; bottom: .6rem; }
+  /* Gallery geometry lives in wall-phone-gallery.css. */
 
   /* The sources list was overflowing its own box: the date refused to wrap and pushed the
      name into a column too narrow to read. On a phone the date drops under the name. */

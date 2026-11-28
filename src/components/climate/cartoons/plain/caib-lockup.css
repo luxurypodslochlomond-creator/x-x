@@ -61,7 +61,14 @@
   border-bottom: 1px solid currentColor;
 }
 
-/* On a phone the mark sits above its words rather than squeezing them into a column. */
+/* The programme credit is visible beside the invitation, not inside closed credits. */
+#root .press-room .wall-event-notice .caib-lockup--wall { grid-column: 1 / -1; grid-template-columns: 7rem minmax(0, 1fr); gap: 1rem; align-items: center; margin: .35rem 0 0; padding: 1rem 0 0; }
+#root .press-room .wall-event-notice .caib-lockup--wall .caib-lockup-mark { width: 100%; padding: 0; background: transparent; }
+#root .press-room .wall-event-notice .caib-lockup-head { margin: 0 0 .4rem; font-size: .65rem; font-weight: 800; letter-spacing: .12em; color: rgb(var(--record-red)); }
+#root .press-room .wall-event-notice .caib-lockup-line { margin: 0; font-size: .9rem; line-height: 1.5; }
+#root .press-room .wall-event-notice .caib-lockup-door { margin-top: .6rem; font-size: .8rem; line-height: 1.5; }
+
+/* On a phone the full-page mark sits above its words. The invitation keeps its lockup. */
 @media (max-width: 639px) {
   .caib-lockup {
     grid-template-columns: minmax(0, 1fr);

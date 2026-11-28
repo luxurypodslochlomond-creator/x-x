@@ -1,0 +1,85 @@
+/* Phone gallery geometry has one owner. Whole slides, equal artwork stages,
+   captions directly beneath them; none of these rules changes the desk. */
+@media screen and (max-width: 639px) {
+  #root .record-cartoon-field .press-room .wall-room .press-wall {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    min-width: 0;
+    width: 100%;
+    margin: .5rem 0 0;
+    padding: 0 0 1rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--record-red)) rgb(var(--record-ink) / .12);
+    -webkit-overflow-scrolling: touch;
+  }
+  #root .record-cartoon-field .press-room .wall-room .press-wall > .press-sheet {
+    flex: 0 0 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: .85rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    scroll-snap-align: start;
+  }
+  #root .record-cartoon-field .press-room .wall-room .press-wall .press-sheet-art {
+    display: block;
+    flex: none;
+    position: relative;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1 / 1;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  #root .record-cartoon-field .press-room .wall-room .press-wall .press-sheet-art .comic-wall-artwork {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: none;
+    margin: 0;
+    object-fit: contain;
+  }
+  #root .record-cartoon-field .press-room .wall-room .press-sheet-rail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: start;
+    gap: .4rem .7rem;
+    flex: none;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+  }
+  #root .record-cartoon-field .press-room .wall-room .press-sheet-rail > * { grid-column: 1 / -1; }
+  #root .record-cartoon-field .press-room .wall-room .press-sheet-meta { grid-column: 2; grid-row: 1 / span 2; align-self: start; margin: 0; }
+  #root .record-cartoon-field .press-room .wall-room .press-sheet-by { grid-column: 1; grid-row: 1; margin: 0; font: 750 1.2rem/1.25 var(--font-record-ui); letter-spacing: -.025em; }
+  #root .record-cartoon-field .press-room .wall-room .press-sheet-title { grid-column: 1; grid-row: 2; display: block; margin: 0; font: italic 400 1rem/1.4 var(--font-record-ui); color: rgb(var(--record-muted)); }
+  #root .record-cartoon-field .press-room .wall-room :is(.press-sheet-number, .press-sheet-subject, .press-sheet-origin, .press-sheet-link, .press-sheet-provenance) { display: none; }
+  #root .record-cartoon-field .press-room .wall-room .press-sheet-words { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin: .3rem 0 0; padding: 0; border: 0; font-size: 1rem; line-height: 1.5; }
+  #root .record-cartoon-field .press-room .wall-room .press-wall-swipe { display: block; }
+  #root .record-cartoon-field .press-room .wall-room .press-wall-foot { margin-top: 1rem; padding: 1rem 0 0; border-left: 0; border-top: 1px solid rgb(var(--record-ink) / .2); background: none; }
+
+  /* Keep the existing painted opening, without a separate tall row per label. */
+  #root .record-cartoon-field .press-room.record-room-painted .record-room-intro { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); grid-template-areas: 'mark label' 'title title' 'copy copy' 'link link'; align-items: center; gap: .8rem 1rem; padding: 1.4rem 1rem 1.5rem; }
+  #root .record-cartoon-field .press-room.record-room-painted .record-room-intro > svg { grid-area: mark; box-sizing: border-box; width: 2.75rem; height: 2.75rem; margin: 0; padding: .6rem; }
+  #root .record-cartoon-field .press-room.record-room-painted .record-room-intro > small { grid-area: label; margin: 0; padding: 0; }
+  #root .record-cartoon-field .press-room.record-room-painted .record-room-intro > small::before { display: none; }
+  #root .record-cartoon-field .press-room.record-room-painted .record-room-intro > h1 { grid-area: title; }
+  #root .record-cartoon-field .press-room.record-room-painted .record-room-intro > p { grid-area: copy; margin: 0; }
+  #root .record-cartoon-field .press-room.record-room-painted .record-room-intro > a { grid-area: link; justify-self: start; margin: .2rem 0 0; }
+}

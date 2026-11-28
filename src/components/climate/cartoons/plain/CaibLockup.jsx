@@ -13,25 +13,24 @@ import '@/components/climate/cartoons/plain/caib-lockup.css';
 // who they are, and this record will not put a name on another body's programme from a
 // guess. The gap is left open and said out loud, which is the only honest way to hold it.
 //
-// The mark is a programme's mark, not a drawing, so it does not hang on the wall among the
-// hands. It sits at the head of the page that draws the CAIB line, and at the foot of the
-// wall's credits — where a reader is told who the room stands on.
-export default function CaibLockup({ showDoor = false }) {
+// The programme's mark sits beside its invitation, visible without opening any credits,
+// and on the page that explains the relationship. It is not treated as a cartoon.
+export default function CaibLockup({ showDoor = false, onWall = false }) {
   return (
-    <figure className="caib-lockup">
+    <figure className={`caib-lockup${onWall ? ' caib-lockup--wall' : ''}`}>
       <img
         className="caib-lockup-mark"
         src={PARTNERS.logo}
         alt="CartoonAFRICA International Biennial, Nigeria: a globe with the map of Africa and a lit candle held in a hand."
-        width="150"
-        height="180"
-        loading="lazy"
+        width="740"
+        height="1024"
+        loading={onWall ? 'eager' : 'lazy'}
         decoding="async"
       />
       <figcaption className="caib-lockup-words">
         <p className="caib-lockup-head">{PARTNERS.head}</p>
         <p className="caib-lockup-line">{PARTNERS.line}</p>
-        <p className="caib-lockup-note">{PARTNERS.note}</p>
+        {!onWall && <p className="caib-lockup-note">{PARTNERS.note}</p>}
         {showDoor && (
           <Link to="/ClimateCartoons/CAIB" className="caib-lockup-door">
             Where CAIB ends and this record begins

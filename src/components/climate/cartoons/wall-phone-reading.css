@@ -17,9 +17,6 @@
   #root .record-cartoon-field .press-room .wall-room.wall-continuous .cartoon-goal-line-art { max-width: 100%; }
   #root .record-cartoon-field .press-room .wall-room.wall-continuous :is(.press-sheet-rail, .press-sheet-meta, .wall-money, .wall-about) { min-width: 0; }
   #root .record-cartoon-field .press-room .wall-room.wall-continuous :is(.press-sheet-by, .press-sheet-title, .press-sheet-origin, .press-sheet-words, .press-sheet-provenance, .wall-money-lede) { max-width: 100%; overflow-wrap: anywhere; white-space: normal; }
-  #root .record-cartoon-field .press-room .wall-room.wall-continuous .press-sheet-rail { display: block; }
-  #root .record-cartoon-field .press-room .wall-room.wall-continuous .press-sheet-meta { margin-bottom: .6rem; }
-  #root .record-cartoon-field .press-room .wall-room.wall-continuous :is(.press-sheet-by, .press-sheet-title, .press-sheet-words, .press-sheet-provenance) { margin-top: .5rem; }
   #root .record-cartoon-field .press-room .wall-room.wall-continuous :is(.press-sheet-subject, .press-sheet-origin, .press-sheet-provenance) { font-size: .85rem; line-height: 1.5; }
   #root .record-cartoon-field .press-room .wall-room.wall-continuous .wall-money { scroll-margin-top: calc(var(--wall-header-offset, 0px) + var(--wall-nav-height) + 1rem); }
 }

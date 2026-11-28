@@ -79,7 +79,7 @@ export const CORRECTION = [
 // to prevent.
 export const PARTNERS = {
   head: 'Who powers CAIB',
-  logo: 'https://base44.app/api/apps/6889f31e76713b9cd47e043c/files/mp/public/6889f31e76713b9cd47e043c/62db9931490bd56497e4f0d6d781d3ca_caib-logo.jpg',
+  logo: 'https://base44.app/api/apps/6889f31e76713b9cd47e043c/files/mp/public/6889f31e76713b9cd47e043c/ba70600697372a3546ef0aaaa862d859_caib-official-logo.jpg',
   line: 'CAIB is a programme jointly powered by African Press Cartoon, in association with two other founding and implementing partners.',
   note: 'Those two partner bodies are not named here yet. Francis asked for the credit; he has not yet said who they are, and this record prints a programme’s partners in the programme’s own words rather than from a guess. Their names go in the moment he confirms them.',
 };

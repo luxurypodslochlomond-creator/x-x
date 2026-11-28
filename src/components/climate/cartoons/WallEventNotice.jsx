@@ -4,6 +4,7 @@ import { Maximize2 } from 'lucide-react';
 import ShareCardButton from '@/components/climate/ShareCardButton';
 import WallCoverViewer from '@/components/climate/cartoons/WallCoverViewer';
 import WallPosterTitle from '@/components/climate/cartoons/WallPosterTitle';
+import CaibLockup from '@/components/climate/cartoons/plain/CaibLockup';
 import { CARTOON_EVENT, CARTOON_COVER } from '@/components/climate/cartoons/cartoonEvent';
 import { buildWorkshopCard, WORKSHOP_CARD } from '@/components/climate/cartoons/workshopCard';
 import { recordAddress } from '@/components/climate/recordAddress';
@@ -56,6 +57,7 @@ export default function WallEventNotice() {
       </details>
     </div>
 
+    <CaibLockup showDoor onWall />
     {looking && <WallCoverViewer onClose={() => setLooking(false)} />}
   </aside>;
 }
