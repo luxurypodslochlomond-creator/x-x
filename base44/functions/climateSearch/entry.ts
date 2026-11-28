@@ -1,6 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.52';
 import { toWords, searchRecord, searchRecordAny, scoreMatches, readRooms } from '../../shared/climateRecordRead.ts';
 import { matchRecordPages } from '../../shared/climateRecordAbout.ts';
+import { allowRequest } from '../../shared/floodGate.ts';
 
 // CLIMATE RECORD SEARCH — one query, every kind of entry the record holds.
 // Public (no login required). Words are ANDed, so "seagrass scotland" finds entries
@@ -137,6 +138,10 @@ export default async function (req) {
     const words = toWords(query);
     if (words.length === 0) {
       return Response.json({ error: 'Type or say a few words to search the record.' }, { status: 400 });
+    }
+
+    if (!(await allowRequest(base44, req, 'search', 60))) {
+      return Response.json({ error: 'A lot of searches from here at once. Give it a few minutes and try again.' }, { status: 429 });
     }
 
     let found = await searchAll(base44, words);

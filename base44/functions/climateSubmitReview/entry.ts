@@ -2,6 +2,7 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.52';
 import { secrets } from 'base44:runtime';
 import { keeperInbox } from '../../shared/keeperInbox.ts';
 import { pushKeepers } from '../../shared/keeperPush.ts';
+import { allowRequest } from '../../shared/floodGate.ts';
 
 export default async function(req: Request): Promise<Response> {
   try {
@@ -17,6 +18,12 @@ export default async function(req: Request): Promise<Response> {
     // No record created. Bot doesn't know it was caught.
     if (data.website) {
       return Response.json({ success: true, id: 'rejected', flagged: false, ai_assessment: 'honeypot' });
+    }
+
+    // Every entry is read by a model before it waits for a person, so the door has a
+    // turnstile: a script filling the queue costs the record money and buries the keeper.
+    if (!(await allowRequest(base44, req, 'submit', 20))) {
+      return Response.json({ error: 'A lot of entries from here at once. Give it a few minutes and send it again.' }, { status: 429 });
     }
 
     // Build content for AI assessment

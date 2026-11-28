@@ -1,5 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
 import { RECORD_CHROME, chromeKey } from '../../shared/recordChrome.ts';
+import { allowRequest } from '../../shared/floodGate.ts';
 
 // ── A TONGUE OF THE RECORD IS MADE ONCE ──
 // The record's words are finite: the same copy, read by everyone. So a tongue is never made
@@ -32,6 +33,13 @@ export default async function(req) {
 
     const asked = Object.values(strings).filter(s => typeof s === 'string' && s.trim());
     if (!asked.length) return Response.json({ translations: strings, kept: 0, made: 0 });
+
+    // A whole page of tongues in one go is a paid call, so the door has a turnstile. If it
+    // is met, the reader is handed their own words back rather than an error: the page still
+    // reads, in the language it was written in.
+    if (!(await allowRequest(base44, req, 'tongue', 150))) {
+      return Response.json({ translations: strings, kept: 0, made: 0 });
+    }
 
     // 1. The tongue we already hold — words made for anyone are held for everyone.
     const held = await holdTongue(base44, lang);

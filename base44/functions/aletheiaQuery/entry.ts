@@ -1,6 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.52';
 import { toWords, searchRecord, searchRecordAny, scoreMatches, readRooms } from '../../shared/climateRecordRead.ts';
 import { matchRecordPages } from '../../shared/climateRecordAbout.ts';
+import { allowRequest } from '../../shared/floodGate.ts';
 
 // ALETHEIA — the record answering for itself. Public, no login.
 //
@@ -28,6 +29,11 @@ export default async function (req: Request): Promise<Response> {
 
     if (!question || typeof question !== 'string' || question.trim().length < 2) {
       return Response.json({ error: 'A question is required.' }, { status: 400 });
+    }
+
+    // The answer engine is the record's most expensive door. A turnstile, not a lock.
+    if (!(await allowRequest(base44, req, 'answer', 40))) {
+      return Response.json({ error: 'A lot of questions from here at once. Give it a few minutes and ask again.' }, { status: 429 });
     }
 
     const cleanQuestion = question.trim().slice(0, 500);

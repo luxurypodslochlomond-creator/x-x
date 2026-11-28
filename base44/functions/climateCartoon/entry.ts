@@ -1,6 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
 import { requireKeeper } from '../../shared/checkerAccess.ts';
 import { keeperAddresses } from '../../shared/keeperInbox.ts';
+import { allowRequest } from '../../shared/floodGate.ts';
 
 // ── THE ROOM OF CARTOONS ──────────────────────────────────────────────────────
 // Four small actions, and nothing else:
@@ -45,6 +46,11 @@ export default async function (req: Request): Promise<Response> {
 
     // ── ONE LINE, ABOUT WHAT IS THERE ─────────────────────────────────────────
     if (action === 'read') {
+      // The machine's look at a drawing is a paid call, and this door is open to anybody
+      // sending a picture in. Generous enough for a room full of drawers, closed to a script.
+      if (!(await allowRequest(base44, req, 'drawing', 30))) {
+        return Response.json({ error: 'A lot of drawings from here at once. Give it a few minutes and send it again.' }, { status: 429 });
+      }
       const image_url = String(body?.image_url || '');
       if (!image_url.startsWith('https://')) {
         return Response.json({ error: 'A drawing is needed first.' }, { status: 400 });

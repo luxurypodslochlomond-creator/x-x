@@ -1,0 +1,46 @@
+{
+  "name": "FloodGate",
+  "type": "object",
+  "description": "One caller's count against one of the record's expensive doors, for a ten-minute window. It exists so that a script pointed at the answer engine, the tongues, the screener or the machine's reading of a drawing cannot empty the record's credits and leave the room unable to answer anybody. Nothing here is about a person: a key is a door's name plus the address the request arrived from, there is no name, no email and no history kept beyond the current window. Written and read only by the record's own server functions with the service role; a browser cannot write to it, read it, change it or clear it, because a counter anyone can reset is not a counter.",
+  "properties": {
+    "key": {
+      "type": "string",
+      "description": "Which door, and who is knocking \u2014 the door's own short name, then the address the request came from. Required, because a count with no key belongs to nobody."
+    },
+    "window_start": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this window opened. Once ten minutes have passed the count starts again from one, so the door is never shut to anybody for longer than a burst."
+    },
+    "count": {
+      "type": "number",
+      "default": 0,
+      "description": "How many times this caller has used this door since the window opened."
+    }
+  },
+  "required": [
+    "key"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
