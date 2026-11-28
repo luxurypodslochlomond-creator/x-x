@@ -2,14 +2,14 @@
    These selectors own the wall's geometry; phone swipe styles stay independent. */
 @media screen and (min-width: 1024px) {
   #root .record-cartoon-field .record-book { max-width: min(1560px, 94vw); }
-  #root .record-cartoon-field .press-room .record-room-content { margin: .75rem 0 1.4rem; }
+  #root .record-cartoon-field .press-room .record-room-content { margin: .5rem 0 1.2rem; }
   #root .record-cartoon-field .press-room .press-room-inner.wall-room { padding: 0 0 1.5rem; }
 
   /* A short, two-sided opening instead of a tall stack of labels. */
   #root .record-cartoon-field .press-room.record-room-painted .record-room-intro {
     display: grid; grid-template-columns: 2.5rem minmax(12rem, .9fr) minmax(20rem, 1.1fr);
     grid-template-areas: 'mark label copy' '. title copy' '. title link';
-    align-items: center; gap: .35rem 1rem; padding: 1.5rem 2rem;
+    align-items: center; gap: .3rem 1rem; padding: 1.1rem 2rem;
     background-position: center 40%;
   }
   #root .record-cartoon-field .press-room.record-room-painted .record-room-intro > svg { grid-area: mark; box-sizing: border-box; width: 2.5rem; height: 2.5rem; padding: .5rem; margin: 0; }
