@@ -83,8 +83,30 @@
 @media (min-width: 1024px) {
   #root .press-room .wall-credits-plate { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 3.5rem; align-items: start; }
 }
+/* ── ON A PHONE, A CREDIT SHOULD NOT SHOUT ─────────────────────────────────────
+   Brian, 28 November: "why are peoples and sources jumping out and grating with me bro?
+   Mobile it's over two lines and could be refined." He was reading it correctly. The role
+   under each name was set in wide-tracked capitals, so "CartoonAFRICA International
+   Biennial, since 2012" ran to two lines of shouting above the person's name — the loudest
+   thing in a block whose only job is to say who somebody is. The heading carried a 4px black
+   rule, the source door was a full-size red button, and every row was padded like a section.
+   All of it is quieter here and nothing is removed: the same names, roles, lines, doors and
+   dates, at a size that lets a reader read them instead of being read at. */
 @media (max-width: 639px) {
-  #root .press-room .wall-person { grid-template-columns: 2rem minmax(0, 1fr); }
-  #root .press-room .wall-sources-list a { grid-template-columns: 1.8rem minmax(0, 1fr) auto; }
+  #root .press-room .wall-credits-plate { gap: 1.6rem; }
+  #root .press-room .wall-people-title,
+  #root .press-room .wall-sources-title { padding-top: .55rem; border-top-width: 2px; font-size: 1.22rem; letter-spacing: -.02em; }
+  #root .press-room .wall-people-lede,
+  #root .press-room .wall-sources-lede { margin: .45rem 0 .9rem; font-size: .92rem; line-height: 1.55; }
+  #root .press-room .wall-person { grid-template-columns: 1.6rem minmax(0, 1fr); gap: .05rem .6rem; padding: .8rem 0; }
+  #root .press-room .wall-person-number { font-size: .8rem; }
+  #root .press-room .wall-person-name { font-size: 1.02rem; letter-spacing: -.01em; }
+  #root .press-room .wall-person-role { font-size: .76rem; letter-spacing: 0; text-transform: none; line-height: 1.4; }
+  #root .press-room .wall-person-line { margin-top: .2rem; font-size: .88rem; line-height: 1.5; }
+  #root .press-room .wall-sources-door { min-height: 2.4rem; padding: .45rem .8rem; font-size: .7rem; letter-spacing: .04em; }
+  #root .press-room .wall-sources-list { margin-top: .9rem; }
+  #root .press-room .wall-sources-list > summary { min-height: 2.6rem; padding: .6rem 0; font-size: .88rem; }
+  #root .press-room .wall-sources-list a { grid-template-columns: 1.8rem minmax(0, 1fr) auto; padding: .55rem 0; font-size: .88rem; }
   #root .press-room .wall-sources-list a > svg { display: none; }
+  #root .press-room .wall-sources-copyright { margin-top: .7rem; font-size: .74rem; }
 }
