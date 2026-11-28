@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Maximize2 } from 'lucide-react';
+import { Maximize2, FileText, PenLine } from 'lucide-react';
 import ShareCardButton from '@/components/climate/ShareCardButton';
 import WallCoverViewer from '@/components/climate/cartoons/WallCoverViewer';
 import WallPosterTitle from '@/components/climate/cartoons/WallPosterTitle';
@@ -42,8 +42,8 @@ export default function WallEventNotice() {
 
       <div className="wall-event-actions">
         <ShareCardButton iconOnly entry={{ ...WORKSHOP_CARD, join }} build={buildWorkshopCard} label="Share the workshop invitation" includeMessage windowTitle="Workshop invitation" link={recordAddress('/ClimateWorkshop')} description={CARTOON_EVENT.shareLine} alt={`The CartoonAFRICA workshop invitation. ${CARTOON_EVENT.coverArt}.`} />
-        <Link to="/ClimateCartoons/Share">Invitation text</Link>
-        <Link to="/ClimateCartoons/Paid">If you draw: what a drawing is worth</Link>
+        <Link to="/ClimateCartoons/Share"><FileText size={13} aria-hidden="true" /> Invitation text</Link>
+        <Link to="/ClimateCartoons/Paid"><PenLine size={13} aria-hidden="true" /> If you draw: what a drawing is worth</Link>
       </div>
 
       <details className="wall-event-join">

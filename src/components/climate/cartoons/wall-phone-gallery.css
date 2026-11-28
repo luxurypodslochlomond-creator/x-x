@@ -103,4 +103,26 @@
   #root .record-cartoon-field .press-room .wall-room > .cartoon-room-jump { margin-bottom: .55rem; }
   #root .record-cartoon-field .press-room .wall-room .wall-event-notice { margin-block: .55rem; padding: .75rem; }
   #root .record-cartoon-field .press-room .wall-room .press-wall { margin-top: .35rem; }
+
+  /* ── MARKS, NOT SENTENCES ────────────────────────────────────────────────────
+     Brian, 28 November: "still could be tighter I think might be the links as taking space
+     with words not coolasfuck marks/symbols". He is reading the page correctly. The rows of
+     controls above the wall were lines of underlined words, and on a phone three of them
+     wrapped to three lines before a single drawing showed.
+     Each carries its own mark now and sits on one line — and keeps every word it had, because
+     a mark beside a word is a sign, while a mark instead of a word is a puzzle for anyone who
+     has not been told what it means. */
+  #root .record-cartoon-field .press-room .wall-drawings-tools {
+    flex-wrap: nowrap;
+    gap: .2rem .8rem;
+    padding-block: .15rem 0;
+    font-size: .62rem;
+    letter-spacing: .02em;
+  }
+  #root .record-cartoon-field .press-room .wall-drawings-tools a { display: inline-flex; align-items: center; gap: .26rem; white-space: nowrap; }
+  #root .record-cartoon-field .press-room .wall-drawings-tools svg { flex: none; width: .85rem; height: .85rem; }
+  #root .record-cartoon-field .press-room .wall-room .wall-event-actions { gap: .2rem .75rem; margin: .3rem 0 0; }
+  #root .record-cartoon-field .press-room .wall-room .wall-event-actions > a { display: inline-flex; align-items: center; gap: .26rem; min-height: 2.05rem; font-size: .64rem; line-height: 1.25; }
+  #root .record-cartoon-field .press-room .wall-room .wall-event-actions svg { flex: none; width: .85rem; height: .85rem; }
+  #root .record-cartoon-field .press-room .wall-room .press-wall-swipe { margin: .25rem 0 0; font-size: .72rem; line-height: 1.4; }
 }
