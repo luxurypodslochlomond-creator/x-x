@@ -13,6 +13,14 @@ export default function WallMoney() {
   return <section className="wall-money" id="wall-money" aria-labelledby="wall-money-title">
     <p className="wall-support-kicker">Paid work, not charity</p>
     <h2 id="wall-money-title" className="comic-section-title">The drawing is the work. It gets paid.</h2>
+    {/* The one line a terms list can never say, because a list has no mouth. It is short,
+        it withholds the moral, and it is signed — so a cartoonist reading it is being
+        spoken to by a person with something at stake, not assessed by an institution.
+        Brian's to change: it is his sentence, set here in his words, not mine. */}
+    <p className="wall-money-says">
+      I built this so a cartoonist can name a price and get paid for it in the open, where anyone can check. Not a funder, not a middleman, not a charity — just the arrangement, written down.
+      <span>Brian Hughes · built the record</span>
+    </p>
     <p className="wall-money-lede"><strong>Free to read. Never free to make.</strong> Nobody on this wall is asking for a favour. A cartoonist quotes a price, the record finds the money, and the payment is printed in the open with the fee taken on the way. No bought influence, and no reuse without the rights holder’s permission.</p>
     <ul className="wall-money-terms">
       <li><strong>A drawing is commissioned, not donated.</strong> The price is the drawer’s to name — never ours to set, and never a favour returned.</li>
