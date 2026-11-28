@@ -30,6 +30,12 @@ export default function WallMoney() {
     {/* Francis, 28 November: cartoonists kept asking what a drawing is worth here and could
         not find the answer, because it sat behind a quiet link at the foot of sixteen
         drawings. The question a cartoonist arrives with is the first door now. */}
+    {/* The ledger was checked on 28 November before publishing: no lines in it yet, and the
+        page says so in its own words rather than leaving a void. So the wall does not promise
+        a haul it cannot show. It points at a page that prints its own count, zero included —
+        which is the only version of this that survives a cartoonist clicking through and
+        finding nothing, and it stays true the day the first line does go up. */}
+    <p className="wall-money-ask">The ledger prints its own count, including when that count is zero. It is not a promise of money — it is a list of what moved, with the fee that was taken on the way.</p>
     <p className="wall-money-door"><Link to="/ClimateCartoons/Paid" className="wall-money-button">If you draw: what a drawing is worth</Link> <Link to="/ClimateLedger" className="wall-money-button">Who has been paid</Link> <Link to="/ClimateLedger#ledger-lines" className="wall-money-quiet">The money, in public</Link> <Link to="/ClimateCartoons/Answered" className="wall-money-quiet">Whose the idea is, whose the drawing</Link></p>
   </section>;
 }
