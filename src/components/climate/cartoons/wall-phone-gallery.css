@@ -113,7 +113,10 @@
      a mark beside a word is a sign, while a mark instead of a word is a puzzle for anyone who
      has not been told what it means. */
   #root .record-cartoon-field .press-room .wall-drawings-tools {
-    flex-wrap: nowrap;
+    /* Wrapping is the safety net, not the plan: at this size the three fit one line on every
+       phone we can name, but a narrower screen or a wider system font must be allowed to drop
+       one down rather than push it off the edge of the glass. */
+    flex-wrap: wrap;
     gap: .2rem .8rem;
     padding-block: .15rem 0;
     font-size: .62rem;
