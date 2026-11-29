@@ -26,11 +26,15 @@ const PARTS = [
   },
   {
     head: 'What it did not do.',
-    body: 'It did not decide what goes on the record. A drawing sent to the wall is always written as a draft and waits for a keeper. An entry of any other kind is screened by the machine and, if nothing in it is flagged, stands on the record without a person reading it first — that limit is printed on the method page rather than hidden here, and automatic clearance is not a signature. It cannot sign, it holds no stake, and it is not a source: where a machine wrote a line, the record says so rather than letting it pass as a person’s.',
+    body: 'It did not decide what goes on the record. A drawing sent to the wall is always written as a draft and waits for a keeper. An entry of any other kind is screened by the machine and, if nothing in it is flagged, stands on the record without a person reading it first — that limit is printed on the method page rather than hidden here. Automatic clearance is not a signature. The machine cannot sign, it holds no stake, and it is not a source — and where its words are kept, they are kept apart from a person’s and labelled as its own.',
   },
   {
     head: 'Why that is not a contradiction.',
-    body: 'This record is against extraction: of people’s work, of their data, of the planet. It is not against tools. A pen did not write the letter and a word processor did not write the book. What turns a tool into an extractor is who holds the authority at the end of it, and whether anybody can be argued with. Here somebody can: a name is on this page, the code is public, and every claim goes to a source you can open.',
+    body: 'This record is against extraction: of people’s work, of their data, of the planet. It is not against tools. A pen did not write the letter and a word processor did not write the book. What turns a tool into an extractor is who holds the authority at the end of it, and whether anybody can be argued with. Here somebody can: a name is on this page, the code is public, and every entry is meant to carry its sources — the ones that do not are marked as gaps rather than quietly kept.',
+  },
+  {
+    head: 'The cost we are not hiding.',
+    body: 'Running a model uses electricity, and a record about the climate does not get to pretend its tools are weightless. We have no measured figure for what building this used, and we will not invent one. What we can say is that a tool with a cost should be spent on work worth the cost, and named every time it is used.',
   },
   {
     head: 'The test I would offer.',
