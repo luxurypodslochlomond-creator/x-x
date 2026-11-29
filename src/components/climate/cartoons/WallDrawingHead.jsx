@@ -7,7 +7,13 @@ export default function WallDrawingHead() {
   return <header className="press-wall-head">
     <div className="wall-drawings-heading">
       <div>
-        <p className="press-eyebrow">CartoonAFRICA · CEEW’s What On Earth! · contributing artists</p>
+        {/* Brian, 29 November, the morning of the workshop: this line read "CartoonAFRICA ·
+            CEEW's What On Earth! · contributing artists", sitting at the top of the WHOLE
+            wall — and the drawings under it are Francis's first. So a reader was told those
+            three were where the wall came from, when CEEW's commissions are one group
+            further down and every drawing already carries its own credit. The top of the
+            wall now says what is true of all of it: many hands, credited one by one. */}
+        <p className="press-eyebrow">Many hands · many countries · each drawing credited where it hangs</p>
         <h2 id="press-wall-title" className="press-wall-title">The drawings.</h2>
       </div>
       {/* Each of these carried only words, and on a phone the three of them wrapped to

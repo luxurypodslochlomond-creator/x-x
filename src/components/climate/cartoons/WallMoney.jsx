@@ -18,14 +18,14 @@ export default function WallMoney() {
         spoken to by a person with something at stake, not assessed by an institution.
         Brian's to change: it is his sentence, set here in his words, not mine. */}
     <p className="wall-money-says">
-      I built this so a cartoonist can name a price and get paid for it in the open, where anyone can check. Not a funder, not a middleman, not a charity — just the arrangement, written down.
-      <span>Brian Hughes · built the record</span>
+      We built this so a cartoonist can name a price in the open, where anyone can check it. Nobody has been paid through it yet. Getting the money to the hands that drew these is the next thing, and it is the whole point — they deserve it and always did. Not a funder, not a middleman, not a charity: the arrangement, written down.
+      <span>Brian Hughes · for all of us building it</span>
     </p>
     <p className="wall-money-lede"><strong>Free to read. Never free to make.</strong> Nobody on this wall is asking for a favour. A cartoonist quotes a price, the money reaches the hand that drew it, and the payment is printed in the open with the fee taken on the way. Nothing rests in the middle. No bought influence, and no reuse without the rights holder’s permission.</p>
     <ul className="wall-money-terms">
       <li><strong>A drawing is commissioned, not donated.</strong> The price is the drawer’s to name — never ours to set, and never a favour returned.</li>
       <li><strong>If you draw, you are not asking. You are quoting.</strong> Money here buys work — a drawing, a show, a skill, custody of the archive — and each line says which.</li>
-      <li><strong>Everyone is paid in the same open book.</strong> Every payment, every fee and every share still owed is printed where a stranger can check it.</li>
+      <li><strong>Everyone gets the same book.</strong> Every payment, every fee and every share still owed goes in the same open ledger, where a stranger can check it.</li>
     </ul>
     {/* Francis, 28 November: cartoonists kept asking what a drawing is worth here and could
         not find the answer, because it sat behind a quiet link at the foot of sixteen
