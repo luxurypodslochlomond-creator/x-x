@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { base44 } from '@/api/base44Client';
-import { X, Send, Check, Leaf, AlertTriangle, Sprout, Users, ArrowLeft, ArrowRight } from 'lucide-react';
+import { X, Send, Check, ArrowLeft, ArrowRight } from 'lucide-react';
 import { useClimateCategories } from '@/hooks/useClimateCategories';
 import { useBodyScrollLock } from '@/hooks/useBodyScrollLock';
 import { createPageUrl } from '@/utils';
 import SmartPaste from '@/components/climate/SmartPaste';
 import Field, { fieldClass, hintClass } from '@/components/climate/submit/Field';
 import SendInPlainWords from '@/components/climate/SendInPlainWords';
+import { RoomMarkSolution, RoomMarkCrisis, RoomMarkAction, RoomMarkGroups } from '@/components/climate/RoomMarks';
 
 function SuccessScreen({ entryType, onClose, published }) {
   useEffect(() => {
@@ -226,11 +227,19 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
     return <SuccessScreen entryType={entryType} onClose={onClose} published={published} />;
   }
 
+  // ── THE FOUR FORKS WEAR THE SAME HAND AS THE DOORS ──────────────────────────────
+  // Brian, 29 November, mid-walkthrough: "the symbols marks not the same coolasfuck symbols
+  // in top bar for crisis solution and action… the fork marks don't feel like us bri."
+  // He was looking at two hands again, and the second one was mine: the plate on the record
+  // wears the four cut masses, and this bar was still wearing a leaf, a warning triangle, a
+  // shoot and a pair of heads — four pictures of objects, four generic web-app icons, on the
+  // one screen where somebody is deciding which room they are giving something to.
+  // Same four marks, same four inks, same hand as the plate and the masthead rail.
   const doors = [
-    { type: 'solution', label: 'Solution', Icon: Leaf, on: 'text-record-botanical border-b-record-botanical' },
-    { type: 'climate_crisis', label: 'Crisis', Icon: AlertTriangle, on: 'text-[#b3261e] border-b-[#b3261e]' },
-    { type: 'action', label: 'Action', Icon: Sprout, on: 'text-record-action border-b-record-action' },
-    { type: 'group', label: 'Group', Icon: Users, on: 'text-[#0f5f7a] border-b-[#0f5f7a]' },
+    { type: 'solution', label: 'Solution', Mark: RoomMarkSolution, ink: 'text-record-botanical', edge: 'border-b-record-botanical' },
+    { type: 'climate_crisis', label: 'Crisis', Mark: RoomMarkCrisis, ink: 'text-record-red', edge: 'border-b-record-red' },
+    { type: 'action', label: 'Action', Mark: RoomMarkAction, ink: 'text-record-action', edge: 'border-b-record-action' },
+    { type: 'group', label: 'Group', Mark: RoomMarkGroups, ink: 'text-record-ink', edge: 'border-b-record-ink' },
   ];
 
   return (
@@ -306,16 +315,17 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
             {/* The four doors stay one sentence split by hairlines: two-by-two made the bar
                 twice as deep as the words inside it. */}
             <div className="flex items-stretch border-y border-[#141210]/25">
-              {doors.map(({ type, label, Icon, on }, i) => (
+              {doors.map(({ type, label, Mark, ink, edge }, i) => (
                 <button
                   key={type}
                   type="button"
                   onClick={() => setEntryType(type)}
-                  className={`flex-1 flex items-center justify-center gap-1.5 px-1 py-3.5 min-h-[48px] border-b-2 text-[11px] font-bold uppercase tracking-[0.08em] transition-colors ${
+                  aria-pressed={entryType === type}
+                  className={`flex-1 flex flex-col items-center justify-center gap-1 px-1 py-2.5 min-h-[58px] border-b-2 text-[10px] font-black uppercase tracking-[0.08em] transition-colors ${
                     i > 0 ? 'border-l border-l-[#141210]/20' : ''
-                  } ${entryType === type ? on : 'text-[#6b6258] border-b-transparent'}`}
+                  } ${entryType === type ? `text-[#141210] ${edge}` : 'text-[#6b6258] border-b-transparent'}`}
                 >
-                  <Icon className="hidden sm:block w-3.5 h-3.5" />
+                  <span className={ink} aria-hidden="true"><Mark size={20} /></span>
                   {label}
                 </button>
               ))}
