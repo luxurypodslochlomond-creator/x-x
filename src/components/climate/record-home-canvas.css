@@ -134,4 +134,42 @@
     min-height: 17rem;
   }
   .climate-record.record-home-field .record-home-subjects { margin: 1.5rem 2.5rem 0; }
+
+  /* ── ONE PLATE, ONE RULE, ONE EDGE ────────────────────────────────────────────
+     Brian, 29 November, on a desk: the cards "feel broken in places" and the pictures
+     and descriptions "look a bit out of sorts". Two real faults, not a mood.
+
+     The first was material. An entry was a bare picture with a paper chip under it for
+     the credit, sitting beside a paper card of words — so the picture and the sentence
+     about it were made of different stuff and read as two floating boxes that happened
+     to be near each other. They are one plate now: one sheet of paper behind both, the
+     room's own ink ruled across the top of the picture and the words together, and a
+     single hairline where the picture stops and the sentence starts. A crisis is ruled
+     red from its first pixel to its last line; a solution in the botanical; an action
+     in the ochre. Nothing about the painting changes — only the paper lying on it.
+
+     The second was the edge. The picture plates had no card at all, so the photographs
+     strip and the entry plates were the only two things on the page with no top rule,
+     and the eye kept finding cards that started differently from their neighbours.
+     Every plate on the desk now begins with the same rule, in the record's ink where
+     the thing has no room of its own. */
+  .climate-record.record-home-field .record-home-page .record-entry-row[data-has-image="true"] {
+    border-top: 3px solid rgb(var(--record-kind-ink, var(--record-signal)));
+    background: rgb(var(--record-paper));
+  }
+  .climate-record.record-home-field .record-entry-row[data-has-image="true"] > figure {
+    border-right: 1px solid rgb(var(--record-ink) / .18);
+  }
+  .climate-record.record-home-field .record-entry-row[data-has-image="true"] .record-row-copy {
+    border-top: 0;
+  }
+  /* A word-only entry keeps its paper on the words, but is ruled in its room's ink
+     rather than in the one signal red every room was being given. */
+  .climate-record.record-home-field .record-entry-row[data-has-image="false"] .record-row-copy {
+    border-top: 3px solid rgb(var(--record-kind-ink, var(--record-signal)));
+  }
+  /* The photographs are plates too, so nothing on the desk is a card without an edge. */
+  .climate-record.record-home-field .record-home-photographs figure {
+    border-top: 3px solid rgb(var(--record-mark));
+  }
 }
