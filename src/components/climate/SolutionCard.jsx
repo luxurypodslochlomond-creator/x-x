@@ -6,7 +6,10 @@ import RecordKindStamp from '@/components/climate/RecordKindStamp';
 
 export default function SolutionCard({ item, lead = false }) {
   const isSolution = item.entry_type === 'solution';
-  const image = useRecordImage(item, { entryOnly: true });
+  // The handset answers the same question as the desk and as the entry's own page, so a
+  // reader who reads on a phone and then on a laptop is not shown two different records.
+  // A stand-in is always named in the credit under it. See RecordEntryRow for the whole note.
+  const image = useRecordImage(item);
   // ── THE CARD WEARS ITS ROOM'S PIGMENT ─────────────────────────────────────────
   // A solution card used to carry the yellow rule and the yellow badge, which is the
   // GROUPS' colour — so on one page a solution and a gathering looked like the same

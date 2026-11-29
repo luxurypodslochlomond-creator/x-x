@@ -5,8 +5,24 @@ import RecordEntryPicture from '@/components/climate/RecordEntryPicture';
 import RecordEntryKind from '@/components/climate/RecordEntryKind';
 import recordKindOf from '@/components/climate/recordKinds';
 
+// ── THE PICTURE ON THE PLATE IS THE PICTURE BEHIND THE DOOR ────────────────────
+// Brian, 29 November: "click solutions theres no images on some of the entries but click
+// through images are there." He had found a real disagreement, and it was ours.
+//
+// This row asked only for a photograph saved with the entry (`entryOnly`), so the four
+// entries that have none printed a bare line of paper — while their own pages, asking the
+// ordinary question, showed a picture. Two answers to one question, and the reader is the
+// one who sees both. Worse, a plate with no picture collapses to a single column, so every
+// one of those four broke the alternating mosaic around it: the "out of sorts" feeling was
+// a rhythm with holes in it.
+//
+// So the row asks the same question the entry's own page asks. Where an entry has a
+// photograph of its own, that is what shows; where it has none, the stand-in is drawn and
+// NAMED as a stand-in in the credit under it — "Illustrative photograph · Unsplash" or
+// "Record artwork" — which is the promise this record has always made: never a picture
+// pretending to be of something it is not. Nothing is invented, and nothing is blank.
 export default function RecordEntryRow({ item, index = 0, flip = false }) {
-  const image = useRecordImage(item, { entryOnly: true });
+  const image = useRecordImage(item);
   const hasImage = Boolean(image.src);
   return (
     <Link
