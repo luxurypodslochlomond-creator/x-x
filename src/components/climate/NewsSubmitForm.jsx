@@ -6,6 +6,9 @@ import SmartPaste from '@/components/climate/SmartPaste';
 import recordKindOf from '@/components/climate/recordKinds';
 import Field, { fieldClass, hintClass } from '@/components/climate/submit/Field';
 import SendInPlainWords from '@/components/climate/SendInPlainWords';
+import RecordSheet from '@/components/climate/submit/RecordSheet';
+import KindMarks from '@/components/climate/submit/KindMarks';
+import { useBodyScrollLock } from '@/hooks/useBodyScrollLock';
 
 // Sending an entry to the wire. The source is not an optional extra here — it is the
 // entry's reason for existing. A hidden bot trap sits alongside it, same as the record.
@@ -41,6 +44,10 @@ export default function NewsSubmitForm({ onClose, onSent, initialKind }) {
   const [error, setError] = useState('');
 
   const set = (k, v) => setForm(f => ({ ...f, [k]: v }));
+
+  // The Wire behind the sheet must not drift while somebody is writing on it, and the line
+  // they were reading must be the line they come back to when it closes.
+  useBodyScrollLock(true);
 
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, [step]);
 
@@ -117,7 +124,7 @@ export default function NewsSubmitForm({ onClose, onSent, initialKind }) {
   }
 
   return (
-    <div data-record-kind={recordKindOf(form.kind)} className="fixed inset-0 z-[100] bg-record-bone overflow-y-auto" style={{ fontFamily: 'var(--font-body)' }}>
+    <RecordSheet data-record-kind={recordKindOf(form.kind)} tone="bg-record-bone" style={{ fontFamily: 'var(--font-body)' }}>
       <div className="sticky top-0 z-20 bg-[#efe7d6]/97 backdrop-blur border-b border-[#141210]/25">
         <div className="max-w-[500px] mx-auto px-4 pt-3 pb-2 flex items-start gap-3">
           {/* ── THE SHEET HAS A NAME, NOT AN EYEBROW ─────────────────────────────
@@ -192,18 +199,15 @@ export default function NewsSubmitForm({ onClose, onSent, initialKind }) {
               <textarea value={form.what_changed} onChange={e => set('what_changed', e.target.value)} placeholder="Two or three plain sentences — what happened, no spin" rows={5} className={`${fieldClass} resize-none leading-relaxed`} />
             </Field>
 
-            <div className="grid grid-cols-2 gap-2">
-              <Field label="When *">
-                <input value={form.when_label} onChange={e => set('when_label', e.target.value)} placeholder="e.g. 10 August 2026" className={fieldClass} />
-              </Field>
-              <Field label="What kind">
-                <select value={form.kind} onChange={e => set('kind', e.target.value)} className={fieldClass}>
-                  <option value="initiative">Action</option>
-                  <option value="emergency">Crisis</option>
-                  <option value="milestone">Solution</option>
-                </select>
-              </Field>
-            </div>
+            <Field label="When *">
+              <input value={form.when_label} onChange={e => set('when_label', e.target.value)} placeholder="e.g. 10 August 2026" className={fieldClass} />
+            </Field>
+
+            {/* The three rooms, worn in the record's own hand — the same marks as the
+                record's form and the plate on the record, not a dropdown of three words. */}
+            <Field label="What kind" hint="Crisis, Solution or Action — the same three rooms as the record.">
+              <KindMarks value={form.kind} onChange={v => set('kind', v)} />
+            </Field>
           </div>
         )}
 
@@ -308,6 +312,6 @@ export default function NewsSubmitForm({ onClose, onSent, initialKind }) {
           )}
         </div>
       </form>
-    </div>
+    </RecordSheet>
   );
 }

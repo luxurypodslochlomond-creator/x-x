@@ -8,6 +8,7 @@ import SmartPaste from '@/components/climate/SmartPaste';
 import Field, { fieldClass, hintClass } from '@/components/climate/submit/Field';
 import SendInPlainWords from '@/components/climate/SendInPlainWords';
 import { RoomMarkSolution, RoomMarkCrisis, RoomMarkAction, RoomMarkGroups } from '@/components/climate/RoomMarks';
+import RecordSheet from '@/components/climate/submit/RecordSheet';
 
 function SuccessScreen({ entryType, onClose, published }) {
   useEffect(() => {
@@ -252,19 +253,7 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
        and the scroll lock keeps the reader's place, so closing the sheet puts them back on
        the line they were reading. On a desk it stays the full page it always was: a sheet
        on a wide screen is a postage stamp, and nothing there was ever the problem. */
-    <div className="fixed inset-0 z-[100] flex items-end sm:block" style={{ fontFamily: 'var(--font-body)' }}>
-      <style>{`
-        @keyframes recordSheetUp { from { transform: translateY(20px); opacity: 0 } to { transform: translateY(0); opacity: 1 } }
-        @keyframes recordVeilIn { from { opacity: 0 } to { opacity: 1 } }
-        .record-sheet { animation: recordSheetUp 260ms cubic-bezier(0.22, 0.9, 0.24, 1) both }
-        /* Older phones that do not know dvh still get a sheet with a scrolling inside. */
-        @media (max-width: 639px) { .record-sheet { max-height: 93vh; max-height: 93dvh } }
-        .record-veil { animation: recordVeilIn 200ms ease-out both }
-        @media (prefers-reduced-motion: reduce) { .record-sheet, .record-veil { animation: none !important } }
-      `}</style>
-      <div aria-hidden="true" className="record-veil sm:hidden absolute inset-0 bg-[#141210]/55" />
-      <div className="record-sheet relative w-full max-h-[93dvh] overflow-y-auto overscroll-contain bg-[#efe7d6] border-t-[3px] border-[#141210] shadow-[0_-16px_38px_rgba(20,18,16,0.32)] sm:border-0 sm:shadow-none sm:max-h-none sm:h-full">
-      <div aria-hidden="true" className="sm:hidden h-[2px] bg-[#b3261e]" />
+    <RecordSheet style={{ fontFamily: 'var(--font-body)' }}>
       {/* The bar is paper, not a black band across the top of a warm page. What it carries
           is the one thing worth knowing at a glance: which of four questions this is. */}
       {/* The step announces itself in the record's own voice instead of a nine-pixel mono
@@ -575,7 +564,6 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
           )}
         </div>
       </form>
-      </div>
-    </div>
+    </RecordSheet>
   );
 }
