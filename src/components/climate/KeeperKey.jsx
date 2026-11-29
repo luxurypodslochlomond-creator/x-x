@@ -22,6 +22,21 @@ const reading = { fontFamily: 'var(--font-reading)' };
 export default function KeeperKey({ children }) {
   const [state, setState] = useState('checking'); // checking | open | anon | denied
 
+  // ── A ROOM BEHIND A KEY IS NOT A PAGE FOR THE WORLD ──────────────────────────
+  // Checked on 29 November: the only page a search engine had picked up as the record's
+  // representative was the handover sheet — a document written for one correspondent, kept
+  // behind this key, and deliberately honest about what the record has not yet secured. A
+  // crawler was reading its title and printing it as the record. So every room behind this
+  // key now asks to be left out of the index, and the record's own rooms are what a reader
+  // finds instead. The key still decides who reads it; this only decides who is told it exists.
+  useEffect(() => {
+    const tag = document.createElement('meta');
+    tag.name = 'robots';
+    tag.content = 'noindex, nofollow';
+    document.head.appendChild(tag);
+    return () => { tag.remove(); };
+  }, []);
+
   useEffect(() => {
     let live = true;
     (async () => {
