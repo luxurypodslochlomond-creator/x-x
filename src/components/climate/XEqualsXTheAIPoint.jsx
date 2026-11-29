@@ -26,7 +26,7 @@ const PARTS = [
   },
   {
     head: 'What it did not do.',
-    body: 'It did not decide what goes on the record. Every submission arrives as a draft and waits for a person; publication is a keeper’s decision, made in daylight, and no entry reaches the wall on a machine’s word. It cannot sign, it holds no stake, and it is not a source — where a machine wrote a line, the record says so rather than letting it pass as a person’s.',
+    body: 'It did not decide what goes on the record. A drawing sent to the wall is always written as a draft and waits for a keeper. An entry of any other kind is screened by the machine and, if nothing in it is flagged, stands on the record without a person reading it first — that limit is printed on the method page rather than hidden here, and automatic clearance is not a signature. It cannot sign, it holds no stake, and it is not a source: where a machine wrote a line, the record says so rather than letting it pass as a person’s.',
   },
   {
     head: 'Why that is not a contradiction.',
