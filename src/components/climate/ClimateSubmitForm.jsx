@@ -5,9 +5,9 @@ import { useClimateCategories } from '@/hooks/useClimateCategories';
 import { useBodyScrollLock } from '@/hooks/useBodyScrollLock';
 import { createPageUrl } from '@/utils';
 import SmartPaste from '@/components/climate/SmartPaste';
-import Field, { fieldClass, hintClass } from '@/components/climate/submit/Field';
+import Field, { fieldClass, selectClass, hintClass } from '@/components/climate/submit/Field';
+import ForkPlates from '@/components/climate/submit/ForkPlates';
 import SendInPlainWords from '@/components/climate/SendInPlainWords';
-import { RoomMarkSolution, RoomMarkCrisis, RoomMarkAction, RoomMarkGroups } from '@/components/climate/RoomMarks';
 import RecordSheet from '@/components/climate/submit/RecordSheet';
 import { stepsFor, nextLineFor } from '@/components/climate/submit/formSteps';
 import recordKindOf from '@/components/climate/recordKinds';
@@ -240,12 +240,7 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
   // shoot and a pair of heads — four pictures of objects, four generic web-app icons, on the
   // one screen where somebody is deciding which room they are giving something to.
   // Same four marks, same four inks, same hand as the plate and the masthead rail.
-  const doors = [
-    { type: 'climate_crisis', label: 'A crisis', Mark: RoomMarkCrisis, fill: 'bg-record-red', paperText: 'text-record-paper' },
-    { type: 'solution', label: 'A solution', Mark: RoomMarkSolution, fill: 'bg-record-botanical', paperText: 'text-record-paper' },
-    { type: 'action', label: 'An action', Mark: RoomMarkAction, fill: 'bg-record-action', paperText: 'text-record-ink' },
-    { type: 'group', label: 'A group', Mark: RoomMarkGroups, fill: 'bg-record-ink', paperText: 'text-record-paper' },
-  ];
+  // The four forks are their own plates now — see submit/ForkPlates.jsx.
 
   return (
     /* ── IT RISES OVER THE RECORD; IT DOES NOT REPLACE IT ──────────────────────────
@@ -307,33 +302,12 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
           <div>
             {/* The four doors stay one sentence split by hairlines: two-by-two made the bar
                 twice as deep as the words inside it. */}
-            {/* ── THE FOUR FORKS, IN THE RECORD'S OWN PLATES ────────────────────────
-                Brian, 29 November: "forks feel old and not us bro." They were a segmented
-                bar — four ten-pixel capitals over hairline cells, which is the shape of a
-                settings control. The record's own way in is a row of drawn marks in their
-                room's pigment, so the chosen one now fills with its room's ink and the
-                other three stay paper. Same four doors, same order, same handler. */}
-            <div className="grid grid-cols-4 gap-1.5" role="group" aria-label="What are you adding?">
-              {doors.map(({ type, label, Mark, fill, paperText }) => {
-                const chosen = entryType === type;
-                return (
-                  <button
-                    key={type}
-                    type="button"
-                    onClick={() => setEntryType(type)}
-                    aria-pressed={chosen}
-                    className={`flex min-h-[76px] flex-col items-center justify-center gap-1.5 border-2 px-1 py-2.5 transition-colors ${
-                      chosen
-                        ? `${fill} border-transparent ${paperText}`
-                        : 'border-[#141210]/20 bg-transparent text-[#141210] active:bg-[#141210]/5'
-                    }`}
-                  >
-                    <span aria-hidden="true"><Mark size={26} /></span>
-                    <span className="font-heading text-[12px] font-bold leading-[1.1] tracking-[-0.01em]">{label}</span>
-                  </button>
-                );
-              })}
-            </div>
+            {/* ── THE FOUR FORKS, AS THE RECORD'S OWN PLATES ────────────────────────
+                Brian, 29 November: "forks feel old and not us bro… can't you make them the
+                most coolasfuck forks every activist in world will love." See ForkPlates —
+                four plates, each room's drawn mark, its name, and one plain sentence about
+                what goes in it, filling with its own ink when chosen. */}
+            <ForkPlates value={entryType} onChange={setEntryType} />
 
             <p className="text-[15px] text-[#141210] mt-4 leading-relaxed">
               {entryType === 'solution'
@@ -390,7 +364,7 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
                 </Field>
 
                 <Field label="Which subject on the record?" hint="Optional. Choose one and the record puts your group beside the solutions and crises in that subject, and them beside you. Leave it empty and the group stands on its own.">
-                  <select value={form.group_category || ''} onChange={e => set('group_category', e.target.value)} className={fieldClass}>
+                  <select value={form.group_category || ''} onChange={e => set('group_category', e.target.value)} className={selectClass}>
                     <option value="">Not linked to a subject</option>
                     {categories.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
                   </select>
@@ -412,7 +386,7 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
 
                 <div className="grid grid-cols-2 gap-2">
                   <Field label="Action type *">
-                    <select value={form.action_type} onChange={e => set('action_type', e.target.value)} className={fieldClass}>
+                    <select value={form.action_type} onChange={e => set('action_type', e.target.value)} className={selectClass}>
                       <option value="cleanup">Cleanup</option>
                       <option value="planting">Planting</option>
                       <option value="meeting">Meeting</option>
@@ -468,7 +442,7 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
                 )}
 
                 <Field label="Category *">
-                  <select value={form.category} onChange={e => set('category', e.target.value)} className={fieldClass}>
+                  <select value={form.category} onChange={e => set('category', e.target.value)} className={selectClass}>
                     {categories.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
                   </select>
                 </Field>

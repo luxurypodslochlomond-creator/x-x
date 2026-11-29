@@ -1,4 +1,5 @@
 import React from 'react';
+import './field-select.css';
 
 /* ── ONE LINE, EVERY LINE ─────────────────────────────────────────────────────────
    The form had its box written out by hand twenty-two times: the same border, the same
@@ -19,6 +20,10 @@ import React from 'react';
    first tap and the reader has to find their place again. */
 export const fieldClass =
   'w-full bg-transparent border-b border-[#141210]/35 px-0 py-2.5 min-h-[46px] text-[17px] sm:text-[15px] text-[#141210] placeholder-[#9a9084] outline-none focus:border-b-[#b3261e] transition-colors';
+
+/* A dropdown wears the same ruled line as every written answer — see field-select.css
+   for why the operating system's white box came off the sheet. */
+export const selectClass = `${fieldClass} record-select cursor-pointer`;
 
 export const labelClass =
   'text-[10px] font-bold uppercase tracking-[0.13em] text-[#6b6258] block mb-1';
