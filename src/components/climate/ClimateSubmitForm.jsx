@@ -72,6 +72,15 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
   // field and the thing they came to give. The screen is not gone — Back still reaches it,
   // so anyone who tapped the wrong door can change their mind in one press.
   const [step, setStep] = useState(initialType ? 1 : 0);
+  // ── THE DOOR ALREADY ANSWERED THE FIRST QUESTION, SO DO NOT NUMBER IT ─────────
+  // Brian, 29 November, two minutes before a walkthrough: "the forks don't work… one
+  // opens on page 2". He was right about what he saw. Tapping Crisis does open on the
+  // second screen — correct, because the door answered "what is it" for you — but the
+  // header then read "2 / 4" as the first thing anybody saw, so the form looked like it
+  // had started without them and one screen was already behind them. The first question
+  // is counted only while the form is the one asking it; step back to it and it returns.
+  const stepOffset = initialType && step > 0 ? 1 : 0;
+  const visibleSteps = STEPS.slice(stepOffset);
   const [form, setForm] = useState({
     title: '', summary: '', details: '', category: initialCategory || 'agriculture',
     // A group's subject is its own field and starts empty: the entry category above
@@ -231,10 +240,10 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
           <div className="min-w-0 flex-1">
             <div className="flex items-baseline justify-between gap-3">
               <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-record-ink">Add {entryType === 'group' ? 'a group' : entryType === 'action' ? 'an action' : entryType === 'climate_crisis' ? 'a crisis' : 'a solution'} to the Record</p>
-              <p className="text-[11px] text-[#6b6258] tabular-nums shrink-0">{step + 1} / {STEPS.length}</p>
+              <p className="text-[11px] text-[#6b6258] tabular-nums shrink-0">{step + 1 - stepOffset} / {visibleSteps.length}</p>
             </div>
             <h2 className="text-[26px] sm:text-[30px] font-bold text-[#141210] mt-1 leading-[1.02] tracking-[-0.035em] truncate">
-              {STEPS[step]}
+              {visibleSteps[step - stepOffset]}
             </h2>
           </div>
           <button
@@ -246,8 +255,8 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
           </button>
         </div>
         <div className="max-w-[500px] md:max-w-[720px] mx-auto px-4 pb-2 flex gap-1">
-          {STEPS.map((s, i) => (
-            <span key={s} className={`h-[2px] flex-1 ${i <= step ? 'bg-[#b3261e]' : 'bg-[#141210]/15'}`} />
+          {visibleSteps.map((s, i) => (
+            <span key={s} className={`h-[2px] flex-1 ${i + stepOffset <= step ? 'bg-[#b3261e]' : 'bg-[#141210]/15'}`} />
           ))}
         </div>
       </div>
