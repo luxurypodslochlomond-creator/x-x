@@ -23,8 +23,8 @@ export default function FounderGestures() {
         The numbers are the reason. This is the size a person can start.
       </h2>
       <p className="mt-2 max-w-[64ch] text-[13px] leading-relaxed text-[#3a342c]">
-        Janine’s own five, in her words — small enough to start today, and free. Each one opens what
-        the record actually holds on it, and says so plainly where it holds nothing.
+        Janine’s own five, in her words. Each one opens a practical first step on the record,
+        with a guide from the organisation that published it.
       </p>
       <div className="mt-3 flex flex-wrap gap-2">
         {doors.map(({ label, to }) => (

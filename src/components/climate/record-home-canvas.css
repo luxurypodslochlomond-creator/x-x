@@ -13,8 +13,12 @@
   .climate-record.record-home-field .record-home-flow > .record-home-doors { order: -2; }
   .climate-record.record-home-field .record-home-flow > .record-home-photographs { order: -1; }
 
-  .climate-record.record-home-field .record-home-page :is(.record-cover-plate, .record-home-doors, .record-entry-sections, .record-home-sections, .record-image-section) {
+  .climate-record.record-home-field .record-home-page :is(.record-cover-plate, .record-home-doors) {
     background: transparent;
+  }
+  .climate-record.record-home-field .record-home-page .record-entry-sections {
+    background: rgb(var(--record-paper));
+    color: rgb(var(--record-ink));
   }
   .climate-record.record-home-field .record-home-page .record-room-nav {
     background: rgb(var(--record-signal));
@@ -49,51 +53,80 @@
   .climate-record.record-home-field .record-home-subjects { margin: 1.5rem 2.5rem; padding: 1rem; background: rgb(var(--record-paper)); }
   .climate-record.record-home-field .record-home-entry-toolbar { margin: 2rem 2.5rem; padding: 1.25rem; background: rgb(var(--record-paper)); }
 
-  /* No tall pale section slabs, including the old 88% wash over every crisis. */
+  /* One reading sheet, not a separate paper chip under every sentence. */
   .climate-record.record-home-field .record-home-page .record-image-section,
-  .climate-record.record-home-field .record-home-page .record-home-sections > section {
-    margin: 2rem 0;
-    padding: 0 2.5rem;
+  .climate-record.record-home-field .record-home-page .record-home-sections section {
+    margin: 0;
+    padding: 2.75rem 2.5rem;
     border: 0;
     background: transparent;
   }
-  .climate-record.record-home-field .record-home-page .record-section-heading {
-    width: fit-content;
-    max-width: 100%;
-    gap: 1.75rem;
-    padding: .75rem 1rem;
+  #root .climate-record.record-home-field .record-home-page .record-section-heading {
+    width: 100%;
+    max-width: none;
+    gap: 1.5rem;
+    padding: 1rem 0 0;
     margin-bottom: 1.75rem;
-    border: 0;
-    background: rgb(var(--record-signal));
-    color: rgb(var(--record-ink));
+    border-top: 3px solid rgb(var(--record-kind-ink, var(--record-ink)));
+    background: transparent;
+    color: rgb(var(--record-kind-ink, var(--record-ink)));
   }
-  .climate-record.record-home-field .record-home-page .record-section-heading h2 { color: rgb(var(--record-ink)); }
+  .climate-record.record-home-field .record-home-page .record-section-heading h2 {
+    color: rgb(var(--record-ink));
+    font-size: 2rem !important;
+  }
+  .climate-record.record-home-field .record-home-page .record-section-count { font-size: .875rem; }
+  .climate-record.record-home-field .record-home-page .record-desktop-entry-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
+  }
   .climate-record.record-home-field .record-home-page .record-entry-row {
-    padding-block: 0;
-    margin-block: 0 2.5rem;
+    margin: 0;
+    padding: 0;
+    gap: 0;
+    border: 1px solid rgb(var(--record-ink) / .18);
+    border-top: 3px solid rgb(var(--record-kind-ink, var(--record-ink)));
+    background: rgb(var(--record-paper));
+  }
+  .climate-record.record-home-field .record-entry-row > figure { margin: 0; }
+  .climate-record.record-home-field .record-entry-row > figure > div {
+    aspect-ratio: 16 / 10 !important;
+    height: auto;
+    min-height: 0;
+  }
+  .climate-record.record-home-field .record-home-page .record-row-copy {
+    width: auto;
+    padding: 1.25rem;
+    margin: 0;
     border: 0;
     background: transparent;
   }
-  .climate-record.record-home-field .record-row-copy,
+  .climate-record.record-home-field .record-home-page .record-row-title {
+    font-size: clamp(1.25rem, 1.4vw, 1.6rem);
+    font-weight: 700;
+  }
   .climate-record.record-home-field .record-holding-copy {
     padding: 1.25rem;
     margin-top: 0;
     border-top: 3px solid rgb(var(--record-signal));
     background: rgb(var(--record-paper));
   }
-  .climate-record.record-home-field .record-entry-row[data-has-image="false"] .record-row-copy { width: min(100%, 44rem); }
   .climate-record.record-home-field .record-picture-credit {
-    width: fit-content;
     max-width: 100%;
-    margin-top: 0;
-    padding: .35rem .6rem;
+    margin: 0;
+    padding: .45rem .65rem;
     background: rgb(var(--record-paper));
   }
+  .climate-record.record-home-field .record-entry-row .record-picture-credit {
+    min-height: 2.5rem;
+    border-bottom: 1px solid rgb(var(--record-ink) / .12);
+  }
   .climate-record.record-home-field .record-home-sections > section > p {
-    width: fit-content;
+    width: auto;
     max-width: 65ch;
-    padding: .6rem .8rem;
-    background: rgb(var(--record-paper));
+    padding: 0;
+    background: transparent;
   }
   .climate-record.record-home-field .record-home-page .record-home-sections > .record-home-governance {
     padding: 2.5rem;
@@ -122,54 +155,14 @@
     box-shadow: 0 14px 22px -20px rgb(var(--record-ink) / .9);
   }
 
-  /* ── NO PAPER LEFT UNDER A PLATE ──────────────────────────────────────────────
-     Each entry's photograph was drawn at a fixed 16:10 and the words beside it were
-     sometimes taller, so a reader saw a band of empty paper under the picture — the one
-     thing a plate on this record should never do. The picture now takes the height of
-     its own row, cropped to fill it, so the two halves of an entry end level. */
-  .climate-record.record-home-field .record-entry-row > figure { align-self: stretch; }
-  .climate-record.record-home-field .record-entry-row > figure > div {
-    aspect-ratio: auto;
-    height: 100%;
-    min-height: 17rem;
-  }
   .climate-record.record-home-field .record-home-subjects { margin: 1.5rem 2.5rem 0; }
-
-  /* ── ONE PLATE, ONE RULE, ONE EDGE ────────────────────────────────────────────
-     Brian, 29 November, on a desk: the cards "feel broken in places" and the pictures
-     and descriptions "look a bit out of sorts". Two real faults, not a mood.
-
-     The first was material. An entry was a bare picture with a paper chip under it for
-     the credit, sitting beside a paper card of words — so the picture and the sentence
-     about it were made of different stuff and read as two floating boxes that happened
-     to be near each other. They are one plate now: one sheet of paper behind both, the
-     room's own ink ruled across the top of the picture and the words together, and a
-     single hairline where the picture stops and the sentence starts. A crisis is ruled
-     red from its first pixel to its last line; a solution in the botanical; an action
-     in the ochre. Nothing about the painting changes — only the paper lying on it.
-
-     The second was the edge. The picture plates had no card at all, so the photographs
-     strip and the entry plates were the only two things on the page with no top rule,
-     and the eye kept finding cards that started differently from their neighbours.
-     Every plate on the desk now begins with the same rule, in the record's ink where
-     the thing has no room of its own. */
-  .climate-record.record-home-field .record-home-page .record-entry-row[data-has-image="true"] {
-    border-top: 3px solid rgb(var(--record-kind-ink, var(--record-signal)));
-    background: rgb(var(--record-paper));
-  }
-  .climate-record.record-home-field .record-entry-row[data-has-image="true"] > figure {
-    border-right: 1px solid rgb(var(--record-ink) / .18);
-  }
-  .climate-record.record-home-field .record-entry-row[data-has-image="true"] .record-row-copy {
-    border-top: 0;
-  }
-  /* A word-only entry keeps its paper on the words, but is ruled in its room's ink
-     rather than in the one signal red every room was being given. */
-  .climate-record.record-home-field .record-entry-row[data-has-image="false"] .record-row-copy {
-    border-top: 3px solid rgb(var(--record-kind-ink, var(--record-signal)));
-  }
-  /* The photographs are plates too, so nothing on the desk is a card without an edge. */
   .climate-record.record-home-field .record-home-photographs figure {
     border-top: 3px solid rgb(var(--record-mark));
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  .climate-record.record-home-field .record-home-page .record-desktop-entry-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

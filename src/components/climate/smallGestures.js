@@ -1,36 +1,40 @@
-// ── ONE LIST, TWO ROOMS, AND NOW A DOOR OUT OF EACH LINE ──────────────────────────
-// Janine's five smallest gestures were written inside the band that prints them, so the
-// only way a second page could carry them was to copy the strings — and two copies of a
-// list become two different lists the first time one is edited. The list lives here now:
-// the record's own band and the map both read it from this one place.
-//
-// ── WHERE EACH ONE GOES ───────────────────────────────────────────────────────────
-// Every one of these used to open the same place: the wall of drawings. Brian, 28
-// November: "small gestures there's probably many more but they dont go to right place
-// bro". He is right. A person who reads "using mass transportation" and lands on a wall
-// of cartoons has been handed a picture instead of the thing — the drawing is not the
-// act, and five different gestures pointing at one address is not five doors, it is one.
-//
-// So each gesture carries the words its subject is written in on this record, and
-// useGestureDoors looks for an entry that actually answers it. If the record holds one,
-// the gesture opens that entry. If it holds nothing — and today it holds nothing for
-// four of these five — it opens the record's own search for that subject, which says
-// plainly when there is nothing there. It never opens the wall, and it never guesses an
-// entry that only nearly fits: a wrong door is worse than an honest empty room.
-export const GESTURES = [
-  'Repairing a sweater / cardigan',
-  'Buying less',
-  'Walking',
-  'Using mass transportation',
-  'Not wasting food',
-];
+// Janine's five gestures. Each has a usable first step, not an empty search.
+export const GESTURE_STEPS = [
+  {
+    slug: 'repairing-knitwear', label: 'Repairing a sweater / cardigan',
+    start: 'Keep one favourite jumper in use.',
+    step: 'Choose one small hole or loose seam. Find the matching knitwear mend in the guide, and use a needle and suitable thread or yarn you already have if possible.',
+    source: 'Repair What You Wear', guide: 'Watch the knitwear mends',
+    href: 'https://repairwhatyouwear.com/knitwear-mends/',
+  },
+  {
+    slug: 'buying-less', label: 'Buying less',
+    start: 'Use what is already here.',
+    step: 'Before buying one new thing, check whether something you own will do the job. If not, consider borrowing, repairing or buying second-hand.',
+    source: 'United Nations · ActNow', guide: 'Read the reduce, reuse and repair guidance',
+    href: 'https://www.un.org/en/actnow/ten-actions',
+  },
+  {
+    slug: 'walking', label: 'Walking',
+    start: 'Try one short journey without the car.',
+    step: 'Choose a familiar short trip you would otherwise drive. Walk it if the route is safe and accessible for you. If walking is not an option, choose another gesture.',
+    source: 'United Nations · ActNow', guide: 'Read the transport guide',
+    href: 'https://www.un.org/en/actnow/transport',
+  },
+  {
+    slug: 'mass-transportation', label: 'Using mass transportation',
+    start: 'Find the bus or train for one journey.',
+    step: 'Check your local operator’s route, fare, timetable and accessibility for a journey you already make. Try it instead of driving when it is practical and affordable.',
+    source: 'United Nations · ActNow', guide: 'Read the public transport guidance',
+    href: 'https://www.un.org/en/actnow/transport',
+  },
+  {
+    slug: 'not-wasting-food', label: 'Not wasting food',
+    start: 'Plan the next meal around what needs using.',
+    step: 'Check your fridge and cupboards before shopping. Choose food that needs using for your next meal, follow use-by dates and storage instructions, and buy only what you need.',
+    source: 'WRAP · Love Food Hate Waste', guide: 'Find food storage and leftover guidance',
+    href: 'https://www.lovefoodhatewaste.com/',
+  },
+].map((gesture) => ({ ...gesture, to: `/TogetherChangeClimate#gesture-${gesture.slug}` }));
 
-// The words each gesture is written in, in the record's own filing. The first word is
-// also the one the search is asked for when the record holds no entry on the subject.
-export const GESTURE_WORDS = {
-  'Repairing a sweater / cardigan': ['repair', 'textile', 'clothing'],
-  'Buying less': ['buying less', 'consumption', 'second-hand', 'circular economy'],
-  Walking: ['walking', 'walkable', 'active travel'],
-  'Using mass transportation': ['transport', 'transit', 'busway'],
-  'Not wasting food': ['food waste', 'surplus food', 'food rescue'],
-};
+export const GESTURES = GESTURE_STEPS.map(({ label }) => label);

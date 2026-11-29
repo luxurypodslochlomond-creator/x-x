@@ -21,9 +21,9 @@ export default function RecordEntryList({ items = [] }) {
 
   if (isDesk) {
     return (
-      <div>
+      <div className="record-desktop-entry-grid">
         {items.map((item, i) => (
-          <RecordEntryRow key={item.id} item={item} index={i} flip={i % 2 === 1} />
+          <RecordEntryRow key={item.id} item={item} index={i} />
         ))}
       </div>
     );
