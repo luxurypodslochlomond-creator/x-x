@@ -152,12 +152,12 @@ export default function NewsSubmitForm({ onClose, onSent, initialKind }) {
         </div>
         <div className="max-w-[500px] mx-auto px-4 pb-2 flex gap-1">
           {STEPS.map((s, i) => (
-            <span key={s} className={`h-[3px] flex-1 ${i <= step ? 'bg-[#b3261e]' : 'bg-[#141210]/15'}`} />
+            <span key={s} className={`h-[3px] flex-1 ${i <= step ? 'bg-[#b3261e] record-kind-step' : 'bg-[#141210]/15'}`} />
           ))}
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="px-4 pt-4 pb-4 max-w-[500px] mx-auto">
+      <form onSubmit={handleSubmit} className="record-kind-form px-4 pt-4 pb-4 max-w-[500px] mx-auto">
         <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', top: 'auto', width: 1, height: 1, overflow: 'hidden' }}>
           <label>Website (leave empty)</label>
           <input type="text" tabIndex={-1} autoComplete="off" value={honeypot} onChange={e => setHoneypot(e.target.value)} name="website" />
@@ -300,12 +300,12 @@ export default function NewsSubmitForm({ onClose, onSent, initialKind }) {
             </button>
           )}
           {step < STEPS.length - 1 ? (
-            <button type="button" onClick={next} className="flex-1 flex items-center justify-center gap-2 px-4 py-3.5 min-h-[52px] bg-[#b3261e] text-[#f7f1e5] text-[12px] font-black font-mono uppercase border-2 border-[#b3261e] active:bg-[#8f1e18] transition-colors">
+            <button type="button" onClick={next} className="record-kind-primary flex-1 flex items-center justify-center gap-2 px-4 py-3.5 min-h-[52px] text-[12px] font-black font-mono uppercase border-2 transition-colors">
               Next
               <ArrowRight className="w-4 h-4" />
             </button>
           ) : (
-            <button type="submit" disabled={submitting} className="flex-1 flex items-center justify-center gap-2 px-4 py-3.5 min-h-[52px] bg-[#b3261e] text-[#f7f1e5] text-[12px] font-black font-mono uppercase border-2 border-[#b3261e] active:bg-[#8f1e18] transition-colors disabled:opacity-50">
+            <button type="submit" disabled={submitting} className="record-kind-primary flex-1 flex items-center justify-center gap-2 px-4 py-3.5 min-h-[52px] text-[12px] font-black font-mono uppercase border-2 transition-colors disabled:opacity-50">
               <Send className="w-4 h-4" />
               {submitting ? 'Submitting…' : 'Submit to the Wire'}
             </button>

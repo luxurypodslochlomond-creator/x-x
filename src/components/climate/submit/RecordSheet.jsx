@@ -28,7 +28,7 @@ export default function RecordSheet({ children, tone = 'bg-[#efe7d6]', style, ..
       `}</style>
       <div aria-hidden="true" className="record-veil sm:hidden absolute inset-0 bg-[#141210]/55" />
       <div className={`record-sheet relative w-full overflow-y-auto overscroll-contain ${tone} border-t-[3px] border-[#141210] shadow-[0_-16px_38px_rgba(20,18,16,0.32)] sm:border-0 sm:shadow-none sm:h-full`}>
-        <div aria-hidden="true" className="sm:hidden h-[2px] bg-[#b3261e]" />
+        <div aria-hidden="true" className="record-kind-sheetline sm:hidden h-[2px] bg-[#b3261e]" />
         {children}
       </div>
     </div>

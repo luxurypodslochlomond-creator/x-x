@@ -42,6 +42,23 @@
 #root .news-page[data-record-kind] .news-index-heading h1 { color: rgb(var(--record-kind-ink)); }
 #root .news-detail[data-record-kind] .news-account-heading { color: rgb(var(--record-kind-ink)); }
 .record-kind-form-title { color: rgb(var(--record-kind-ink, var(--record-ink))); }
+
+/* ── THE FORM WEARS THE ROOM IT IS ASKING ABOUT ────────────────────────────────
+   A person who has just tapped Crisis has already said what the thing is. The sheet
+   should answer in that same ink from its first line to its last button, or the form
+   reads as a database that happens to have been opened from the crisis column — which
+   is exactly how it read: the marks were the record's and the colour was not.
+   One variable, set by the room, spent everywhere a hand actually touches. */
+[data-record-kind] .record-kind-sheetline,
+[data-record-kind] .record-kind-step { background: rgb(var(--record-kind-ink)); }
+[data-record-kind] .record-kind-form :is(input, textarea, select) { caret-color: rgb(var(--record-kind-ink)); }
+[data-record-kind] .record-kind-form :is(input, textarea, select):focus { border-bottom-color: rgb(var(--record-kind-ink)); }
+[data-record-kind] .record-kind-primary {
+  background: rgb(var(--record-kind-ink));
+  border-color: rgb(var(--record-kind-ink));
+  color: rgb(var(--record-paper));
+}
+[data-record-kind] .record-kind-primary:active { filter: brightness(0.86); }
 @media (hover: hover) {
   #root .record-home-page [data-record-kind] .record-room-link:hover { background: rgb(var(--record-kind-ink) / .08); }
   #root .record-home-page [data-record-kind] .record-room-link:hover .record-room-label { color: rgb(var(--record-kind-ink)); }

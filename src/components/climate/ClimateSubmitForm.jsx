@@ -9,6 +9,7 @@ import Field, { fieldClass, hintClass } from '@/components/climate/submit/Field'
 import SendInPlainWords from '@/components/climate/SendInPlainWords';
 import { RoomMarkSolution, RoomMarkCrisis, RoomMarkAction, RoomMarkGroups } from '@/components/climate/RoomMarks';
 import RecordSheet from '@/components/climate/submit/RecordSheet';
+import recordKindOf from '@/components/climate/recordKinds';
 
 function SuccessScreen({ entryType, onClose, published }) {
   useEffect(() => {
@@ -253,7 +254,7 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
        and the scroll lock keeps the reader's place, so closing the sheet puts them back on
        the line they were reading. On a desk it stays the full page it always was: a sheet
        on a wide screen is a postage stamp, and nothing there was ever the problem. */
-    <RecordSheet style={{ fontFamily: 'var(--font-body)' }}>
+    <RecordSheet data-record-kind={recordKindOf(entryType)} style={{ fontFamily: 'var(--font-body)' }}>
       {/* The bar is paper, not a black band across the top of a warm page. What it carries
           is the one thing worth knowing at a glance: which of four questions this is. */}
       {/* The step announces itself in the record's own voice instead of a nine-pixel mono
@@ -279,12 +280,12 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
         </div>
         <div className="max-w-[500px] md:max-w-[720px] mx-auto px-4 pb-2 flex gap-1">
           {visibleSteps.map((s, i) => (
-            <span key={s} className={`h-[2px] flex-1 ${i + stepOffset <= step ? 'bg-[#b3261e]' : 'bg-[#141210]/15'}`} />
+            <span key={s} className={`h-[2px] flex-1 ${i + stepOffset <= step ? 'bg-[#b3261e] record-kind-step' : 'bg-[#141210]/15'}`} />
           ))}
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="px-4 pt-6 pb-4 max-w-[500px] md:max-w-[720px] mx-auto">
+      <form onSubmit={handleSubmit} className="record-kind-form px-4 pt-6 pb-4 max-w-[500px] md:max-w-[720px] mx-auto">
         {/* Honeypot — hidden from humans, bots auto-fill it */}
         <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', top: 'auto', width: 1, height: 1, overflow: 'hidden' }}>
           <label>Website (leave empty)</label>
@@ -547,7 +548,7 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
             <button
               type="button"
               onClick={next}
-              className="flex-1 flex items-center justify-center gap-2 px-4 py-3.5 min-h-[52px] bg-[#b3261e] text-[#f7f1e5] text-[13px] font-bold uppercase tracking-[0.06em] active:bg-[#8f1e18] transition-colors"
+              className="record-kind-primary flex-1 flex items-center justify-center gap-2 px-4 py-3.5 min-h-[52px] text-[13px] font-bold uppercase tracking-[0.06em] transition-colors"
             >
               Next
               <ArrowRight className="w-4 h-4" />
@@ -556,7 +557,7 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
             <button
               type="submit"
               disabled={submitting}
-              className="flex-1 flex items-center justify-center gap-2 px-4 py-3.5 min-h-[52px] bg-[#b3261e] text-[#f7f1e5] text-[13px] font-bold uppercase tracking-[0.06em] active:bg-[#8f1e18] transition-colors disabled:opacity-50"
+              className="record-kind-primary flex-1 flex items-center justify-center gap-2 px-4 py-3.5 min-h-[52px] text-[13px] font-bold uppercase tracking-[0.06em] transition-colors disabled:opacity-50"
             >
               <Send className="w-4 h-4" />
               {submitting ? 'Sending…' : 'Submit to the record'}
