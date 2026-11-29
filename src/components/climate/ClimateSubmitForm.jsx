@@ -9,6 +9,7 @@ import Field, { fieldClass, hintClass } from '@/components/climate/submit/Field'
 import SendInPlainWords from '@/components/climate/SendInPlainWords';
 import { RoomMarkSolution, RoomMarkCrisis, RoomMarkAction, RoomMarkGroups } from '@/components/climate/RoomMarks';
 import RecordSheet from '@/components/climate/submit/RecordSheet';
+import { stepsFor, nextLineFor } from '@/components/climate/submit/formSteps';
 import recordKindOf from '@/components/climate/recordKinds';
 
 function SuccessScreen({ entryType, onClose, published }) {
@@ -59,7 +60,8 @@ function SuccessScreen({ entryType, onClose, published }) {
    one field was dropped and not one rule was loosened: the validation at the end is the
    same validation it always was, and each screen refuses to move on until its own
    required boxes are filled, so nobody walks four screens to be told on the last one. */
-const STEPS = ['What it is', 'What happened', 'Where and who says so', 'Who you are'];
+// Four screens, named in the room's own words — see submit/formSteps.js for why a group
+// was being asked "What happened".
 
 // initialCategory comes from the index: a reader who taps an empty subject arrives on this
 // form with the subject already chosen, so they never have to find it again in a dropdown.
@@ -83,6 +85,7 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
   // header then read "2 / 4" as the first thing anybody saw, so the form looked like it
   // had started without them and one screen was already behind them. The first question
   // is counted only while the form is the one asking it; step back to it and it returns.
+  const STEPS = stepsFor(entryType);
   const stepOffset = initialType && step > 0 ? 1 : 0;
   const visibleSteps = STEPS.slice(stepOffset);
   // The record behind the sheet must not drift while somebody is writing on it, and the
@@ -238,10 +241,10 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
   // one screen where somebody is deciding which room they are giving something to.
   // Same four marks, same four inks, same hand as the plate and the masthead rail.
   const doors = [
-    { type: 'solution', label: 'Solution', Mark: RoomMarkSolution, ink: 'text-record-botanical', edge: 'border-b-record-botanical' },
-    { type: 'climate_crisis', label: 'Crisis', Mark: RoomMarkCrisis, ink: 'text-record-red', edge: 'border-b-record-red' },
-    { type: 'action', label: 'Action', Mark: RoomMarkAction, ink: 'text-record-action', edge: 'border-b-record-action' },
-    { type: 'group', label: 'Group', Mark: RoomMarkGroups, ink: 'text-record-ink', edge: 'border-b-record-ink' },
+    { type: 'climate_crisis', label: 'A crisis', Mark: RoomMarkCrisis, fill: 'bg-record-red', paperText: 'text-record-paper' },
+    { type: 'solution', label: 'A solution', Mark: RoomMarkSolution, fill: 'bg-record-botanical', paperText: 'text-record-paper' },
+    { type: 'action', label: 'An action', Mark: RoomMarkAction, fill: 'bg-record-action', paperText: 'text-record-ink' },
+    { type: 'group', label: 'A group', Mark: RoomMarkGroups, fill: 'bg-record-ink', paperText: 'text-record-paper' },
   ];
 
   return (
@@ -304,21 +307,32 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
           <div>
             {/* The four doors stay one sentence split by hairlines: two-by-two made the bar
                 twice as deep as the words inside it. */}
-            <div className="flex items-stretch border-y border-[#141210]/25">
-              {doors.map(({ type, label, Mark, ink, edge }, i) => (
-                <button
-                  key={type}
-                  type="button"
-                  onClick={() => setEntryType(type)}
-                  aria-pressed={entryType === type}
-                  className={`flex-1 flex flex-col items-center justify-center gap-1 px-1 py-2.5 min-h-[58px] border-b-2 text-[10px] font-black uppercase tracking-[0.08em] transition-colors ${
-                    i > 0 ? 'border-l border-l-[#141210]/20' : ''
-                  } ${entryType === type ? `text-[#141210] ${edge}` : 'text-[#6b6258] border-b-transparent'}`}
-                >
-                  <span className={ink} aria-hidden="true"><Mark size={20} /></span>
-                  {label}
-                </button>
-              ))}
+            {/* ── THE FOUR FORKS, IN THE RECORD'S OWN PLATES ────────────────────────
+                Brian, 29 November: "forks feel old and not us bro." They were a segmented
+                bar — four ten-pixel capitals over hairline cells, which is the shape of a
+                settings control. The record's own way in is a row of drawn marks in their
+                room's pigment, so the chosen one now fills with its room's ink and the
+                other three stay paper. Same four doors, same order, same handler. */}
+            <div className="grid grid-cols-4 gap-1.5" role="group" aria-label="What are you adding?">
+              {doors.map(({ type, label, Mark, fill, paperText }) => {
+                const chosen = entryType === type;
+                return (
+                  <button
+                    key={type}
+                    type="button"
+                    onClick={() => setEntryType(type)}
+                    aria-pressed={chosen}
+                    className={`flex min-h-[76px] flex-col items-center justify-center gap-1.5 border-2 px-1 py-2.5 transition-colors ${
+                      chosen
+                        ? `${fill} border-transparent ${paperText}`
+                        : 'border-[#141210]/20 bg-transparent text-[#141210] active:bg-[#141210]/5'
+                    }`}
+                  >
+                    <span aria-hidden="true"><Mark size={26} /></span>
+                    <span className="font-heading text-[12px] font-bold leading-[1.1] tracking-[-0.01em]">{label}</span>
+                  </button>
+                );
+              })}
             </div>
 
             <p className="text-[15px] text-[#141210] mt-4 leading-relaxed">
@@ -331,9 +345,7 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
                 : 'Something happening on the ground — a cleanup, planting, meeting, or policy push. One contact link. The platform never sees the messages.'}
             </p>
 
-            <p className={hintClass}>
-              Three more screens after this one: what happened, where it is, and how to reach you.
-            </p>
+            <p className={hintClass}>{nextLineFor(entryType)}</p>
             <SendInPlainWords />
           </div>
         )}
@@ -495,7 +507,9 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
             )}
 
             <p className={hintClass}>
-              Everything on this screen is optional except the category — an entry with no place and no source still goes on, it just says so out loud.
+              {isGroup
+                ? 'Both are optional. A group with no contact line still goes on the record — it simply says the contact line is being arranged.'
+                : 'Everything on this screen is optional except the category — an entry with no place and no source still goes on, it just says so out loud.'}
             </p>
           </div>
         )}
