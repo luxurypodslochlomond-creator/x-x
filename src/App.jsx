@@ -208,6 +208,8 @@ const ClimateFounderPage = React.lazy(() => import('./pages/ClimateFounder'));
 const ClimateSupportPage = React.lazy(() => import('./pages/ClimateSupport'));
 const ClimateWirePage = React.lazy(() => import('./pages/ClimateWire'));
 const ClimateMethodPage = React.lazy(() => import('./pages/ClimateMethod'));
+// One room for the reader whose job is to decide whether to believe the record.
+const ClimateForReviewPage = React.lazy(() => import('./pages/ClimateForReview'));
 const ClimateSearchPage = React.lazy(() => import('./pages/ClimateSearch'));
 const ClimateWireEntryPage = React.lazy(() => import('./pages/ClimateWireEntry'));
 // One wire entry's own name as its address: /wire/antarctic-ozone-hole-closes
@@ -487,6 +489,14 @@ const AuthenticatedApp = () => {
       <Route path="/e/:slug" element={<ClimateLayout currentPage="TogetherChangeClimate"><ClimateEntryShortPage /></ClimateLayout>} />
       <Route path="/ClimateWire" element={<ClimateLayout currentPage="ClimateWire"><ClimateWirePage /></ClimateLayout>} />
       <Route path="/ClimateMethod" element={<ClimateLayout currentPage="ClimateMethod"><ClimateMethodPage /></ClimateLayout>} />
+      {/* ── FOR A READER WHO IS CHECKING US ──
+          A panel, a funder, a fellow, a journalist: they all ask the same six questions, and
+          the record answered them in six different rooms. This is one room in their order —
+          what it is, who keeps it, what an entry carries, what it does not claim, how to check
+          it without trusting us, and what is unfinished. Its own short door too, because it is
+          the link that gets sent. */}
+      <Route path="/ClimateForReview" element={<ClimateLayout currentPage="ClimateForReview"><ClimateForReviewPage /></ClimateLayout>} />
+      <Route path="/review" element={<Navigate to="/ClimateForReview" replace />} />
       <Route path="/ClimateSearch" element={<ClimateLayout currentPage="ClimateSearch"><ClimateSearchPage /></ClimateLayout>} />
       <Route path="/ClimateWireEntry/:id" element={<ClimateLayout currentPage="ClimateWire"><ClimateWireEntryPage /></ClimateLayout>} />
       {/* ── AN ENTRY'S OWN NAME, AS AN ADDRESS ──
