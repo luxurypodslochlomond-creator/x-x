@@ -21,7 +21,7 @@ export default function WallMoney() {
       I built this so a cartoonist can name a price and get paid for it in the open, where anyone can check. Not a funder, not a middleman, not a charity — just the arrangement, written down.
       <span>Brian Hughes · built the record</span>
     </p>
-    <p className="wall-money-lede"><strong>Free to read. Never free to make.</strong> Nobody on this wall is asking for a favour. A cartoonist quotes a price, the record finds the money, and the payment is printed in the open with the fee taken on the way. No bought influence, and no reuse without the rights holder’s permission.</p>
+    <p className="wall-money-lede"><strong>Free to read. Never free to make.</strong> Nobody on this wall is asking for a favour. A cartoonist quotes a price, the money reaches the hand that drew it, and the payment is printed in the open with the fee taken on the way. Nothing rests in the middle. No bought influence, and no reuse without the rights holder’s permission.</p>
     <ul className="wall-money-terms">
       <li><strong>A drawing is commissioned, not donated.</strong> The price is the drawer’s to name — never ours to set, and never a favour returned.</li>
       <li><strong>If you draw, you are not asking. You are quoting.</strong> Money here buys work — a drawing, a show, a skill, custody of the archive — and each line says which.</li>
