@@ -67,13 +67,21 @@ html .climate-record.record-home-field .record-book {
 }
 @media (max-width: 639px) {
   .climate-record.record-home-field .record-book { margin-inline: 0; }
+  /* ── A TITLE PAGE, NOT A SCREENFUL OF AIR ──────────────────────────────────────
+     Brian, 29 November, on a 393-pixel handset: "mobile feels big and clunky".
+     The opening was held at 76% of the screen with its two ends pushed apart, so the
+     first thing anybody met was a tall dark plate with the title at the top, the share
+     line at the bottom and nothing between them — a whole screen spent on one line.
+     Same words, same painting, same order: the plate is 58% now and the gap between the
+     ends is half what it was, so the record starts sooner and the opening still stands
+     as the opening. */
   .record-home-page .record-home-voice {
     display: flex;
-    min-height: 32rem;
-    min-height: min(38rem, 76svh);
+    min-height: 26rem;
+    min-height: min(28rem, 58svh);
     flex-direction: column;
     justify-content: space-between;
-    gap: 3rem;
+    gap: 1.5rem;
     padding-inline: 1.25rem;
   }
   .record-home-page .record-home-voice > div:last-child { margin-top: 0; }
