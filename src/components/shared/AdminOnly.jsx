@@ -14,6 +14,21 @@ import { Lock, ArrowRight } from 'lucide-react';
 export default function AdminOnly({ children }) {
   const [state, setState] = useState('checking'); // checking | admin | denied
 
+  // ── A WORKING SCREEN IS NOT A PAGE ON THE INTERNET ───────────────────────────
+  // The record's working screens are behind this door, and the door is behind the permission
+  // rules. But a screen can still be listed by a search engine or read by a crawler that never
+  // gets past the door — and a page called "Admins only" appearing in a search result beside
+  // the record is not a thing a funder should ever see. So while one of these screens is open,
+  // the page asks every crawler to leave it alone, and puts the page back as it found it on the
+  // way out. This is not the lock. The lock is the rules.
+  useEffect(() => {
+    const tag = document.createElement('meta');
+    tag.name = 'robots';
+    tag.content = 'noindex, nofollow';
+    document.head.appendChild(tag);
+    return () => { tag.remove(); };
+  }, []);
+
   useEffect(() => {
     let cancelled = false;
     // The same answer the record's bar and the keeper's door are already waiting on, so the
