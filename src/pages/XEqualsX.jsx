@@ -7,6 +7,8 @@ import XEqualsXWhyTheName from '@/components/climate/XEqualsXWhyTheName';
 import XEqualsXJanineStory from '@/components/climate/XEqualsXJanineStory';
 import XEqualsXCollective from '@/components/climate/XEqualsXCollective';
 import XEqualsXArrangement from '@/components/climate/XEqualsXArrangement';
+import XEqualsXTheAIPoint from '@/components/climate/XEqualsXTheAIPoint';
+import XEqualsXMachine from '@/components/climate/XEqualsXMachine';
 import XEqualsXStand from '@/components/climate/XEqualsXStand';
 import XEqualsXOnRecord from '@/components/climate/XEqualsXOnRecord';
 import XEqualsXPromises from '@/components/climate/XEqualsXPromises';
@@ -27,6 +29,8 @@ export default function XEqualsX() {
       <XEqualsXCollective />
       <XEqualsXStand />
       <XEqualsXArrangement />
+      <XEqualsXTheAIPoint />
+      <XEqualsXMachine />
       <XEqualsXWhyTheName />
       <XEqualsXJanineStory />
       <XEqualsXOnRecord />
