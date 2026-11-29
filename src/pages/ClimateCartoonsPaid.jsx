@@ -63,7 +63,7 @@ export default function ClimateCartoonsPaid() {
       <ul className="paid-lines">
         <li><strong>A paid brief is agreed before the work starts.</strong>Fee, deadline and reuse rights in writing, with the artist, not about them.</li>
         <li><strong>Every payment is printed in public</strong> on the <Link to="/ClimateLedger#ledger-lines" className="underline text-record-red">open ledger</Link>: who paid, what it bought, the fee the processor took, and the hand it reached.</li>
-        <li><strong>The record takes no commission.</strong>An unearmarked gift is split equally between the artists who contributed in the previous twelve months.</li>
+        <li><strong>The record takes no commission.</strong>A gift that is not earmarked for one hand is held only long enough to pass it on — split equally between the artists who contributed in the previous twelve months, with each share printed on the ledger.</li>
         <li><strong>A share that cannot be paid stays marked owed</strong> until it can be. It is never quietly moved to somebody else.</li>
       </ul>
     </section>
