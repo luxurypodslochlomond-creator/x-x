@@ -756,7 +756,12 @@ export default function TogetherChangeClimate() {
         <div className="record-home-sections">
         {(selectedType === 'all' || selectedType === 'actions') && (
           <div id="record-room-actions">
-            <RecordActionsSection actions={filteredActions} totalCount={actions.length} copy={t} />
+            <RecordActionsSection
+              actions={filteredActions}
+              totalCount={actions.length}
+              copy={t}
+              onAdd={(type) => { setSubmitType(type); setShowSubmit(true); }}
+            />
           </div>
         )}
         {/* ── GROUPS — Janine's spec, item 10: people working on the same thing in an area can share

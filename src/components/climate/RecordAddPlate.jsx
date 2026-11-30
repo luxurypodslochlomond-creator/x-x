@@ -1,68 +1,48 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { RoomMarkSolution, RoomMarkCrisis, RoomMarkAction, RoomMarkGroups } from '@/components/climate/RoomMarks';
 
-// ── THE WAY IN, AT THE SIZE OF THE TOP NAV ────────────────────────────────────────
-// Brian, 24 November, on the plate that stood here: "boxes too big and weird… feels not
-// easy to add crisis etc… not coolasfuck like top nav". He is right, and it was my doing —
-// I answered "too hard to find" with four fat tiles on a yellow slab, which is a billboard
-// where a door was needed. The record already has the right door: the masthead's rail of
-// drawn marks with a small tracked word under each. Four doors in that same hand are
-// unmistakably part of the record, are the easiest thing on a phone to hit, and take one
-// line instead of a third of a screen.
+// ── ONE WAY IN, SAID IN WORDS ───────────────────────────────────────────────────
+// Brian, 30 November: "it's still not obvious to me and looks like duplicate places."
 //
-// Nothing about the form changed. Tap a door and it opens already on that room.
-// ── THE DOORS IN THE ORDER THE RECORD THINKS ────────────────────────────────────
-// Brian, 29 November: "the add entry to the record section starts at solution bro but
-// should start at crisis then solution then action". He is right, and the fault was mine:
-// the doors were in the order the form happened to list them, which put a method before
-// the emergency it answers. The record reads the way the world reads — what is at risk
-// first, then what works, then what a person can do about it — and the rail above these
-// doors has always said so. The way in agrees with the rail now. A group stays last,
-// because a group is people and not an entry, which is why it is not one of the three.
+// He was right twice over. This plate stood under a band that already said "Add to the
+// record", and the plate said "Add an entry to the Record" again — two headings, one
+// instruction, a few pixels apart. And its four doors were the room's own drawn marks,
+// in a row, directly under the row of the room's own drawn marks: so the page showed
+// Crises · Solutions · Actions in pictures, then the same four again in pictures, and a
+// reader had no way of knowing one row took you somewhere and the other opened a form.
+//
+// So the marks are gone from here. The marks belong to the navigation and stay there,
+// exactly once. The way in is now four buttons with words on them — a thing that looks
+// like a button and says what it does. Same four kinds, same order (a crisis first,
+// because it is what is at risk), same handler as every other door on the page.
 const DOORS = [
-  { type: 'climate_crisis', label: 'Crisis', Mark: RoomMarkCrisis, ink: 'text-record-red' },
-  { type: 'solution', label: 'Solution', Mark: RoomMarkSolution, ink: 'text-record-botanical' },
-  { type: 'action', label: 'Action', Mark: RoomMarkAction, ink: 'text-record-action' },
-  { type: 'group', label: 'Group', Mark: RoomMarkGroups, ink: 'text-record-ink' },
+  { type: 'climate_crisis', label: 'Add a crisis', ink: 'text-record-red', edge: 'border-record-red' },
+  { type: 'solution', label: 'Add a solution', ink: 'text-record-botanical', edge: 'border-record-botanical' },
+  { type: 'action', label: 'Add an action', ink: 'text-record-action', edge: 'border-record-action' },
+  { type: 'group', label: 'Start a group', ink: 'text-record-ink', edge: 'border-record-ink' },
 ];
 
 export default function RecordAddPlate({ onPick }) {
   return (
-    <section aria-labelledby="record-add-title" className="mt-4 border-t-[3px] border-cartoon-sun pt-2.5">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-        <h2 id="record-add-title" className="font-mono text-[10.5px] font-black uppercase tracking-[0.18em] text-record-ink">
-          Add an entry to the Record
-        </h2>
-        <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#5a5246]">
-          No account needed
-        </span>
-      </div>
-
-      <div className="mt-2 grid grid-cols-4 divide-x divide-record-ink/15 border-y border-record-ink/15">
-        {DOORS.map(({ type, label, Mark, ink }) => (
+    <div>
+      <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
+        {DOORS.map(({ type, label, ink, edge }) => (
           <button
             key={type}
             type="button"
             onClick={() => onPick(type)}
-            aria-label={`Add a ${label.toLowerCase()}`}
-            className="group flex min-h-[66px] flex-col items-center justify-center gap-1 px-1 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-record-mark"
+            className={`flex min-h-[54px] items-center justify-center gap-1.5 border-2 bg-record-paper px-2 py-2.5 text-center active:bg-record-ink/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-record-mark ${edge} ${ink}`}
           >
-            <span className={`${ink} transition-transform duration-150 group-active:scale-95`} aria-hidden="true">
-              <Mark size={26} />
-            </span>
-            <span className="text-[10px] font-black uppercase leading-[1.1] tracking-[0.07em] text-record-ink">
-              {label}
-            </span>
+            <span aria-hidden="true" className="font-mono text-[15px] font-black leading-none">+</span>
+            <span className="font-mono text-[11px] font-black uppercase leading-tight tracking-[0.06em]">{label}</span>
           </button>
         ))}
       </div>
 
-      <p className="mt-1.5 text-[11px] font-mono leading-relaxed text-[#5a5246]">
-        A method, an ongoing crisis, something to join, or a group. Sharing dated news?{' '}
+      <p className="mt-2 text-[11px] font-mono leading-relaxed text-[#5a5246]">
+        Every entry carries a link to its source, so a reader can check it. Sharing dated news?{' '}
         <Link to="/ClimateWire?submit=1" className="font-bold text-record-ink underline underline-offset-4">Add to the Wire</Link>.
-        {' '}Screening is not independent verification; unclear entries wait for a person to read them.
       </p>
-    </section>
+    </div>
   );
 }
