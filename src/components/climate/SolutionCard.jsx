@@ -51,6 +51,7 @@ export default function SolutionCard({ item, lead = false }) {
         </h3>
         {!image.src && <span className="mt-2 block text-xs text-record-muted">{image.missingLabel}</span>}
       </div>
+      {image.src && image.credit && <span className="record-entry-credit hidden">{image.credit}</span>}
     </Link>
   );
 }

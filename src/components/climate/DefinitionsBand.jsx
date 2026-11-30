@@ -18,7 +18,7 @@ import RecordSectionHeading from '@/components/climate/RecordSectionHeading';
 
 export default function DefinitionsBand({ heading }) {
   return (
-    <section className="px-4 lg:px-10 pt-9 pb-7 lg:pt-12 lg:pb-11">
+    <section className="record-definitions px-4 lg:px-10 pt-9 pb-7 lg:pt-12 lg:pb-11">
       <RecordSectionHeading title={heading} count={DEFINITIONS.length + RECORD_KINDS.length} tone="text-[#1e3a2b]" />
 
       <p className="text-[11px] font-mono text-[#5a5246] leading-relaxed mb-3">
@@ -30,7 +30,7 @@ export default function DefinitionsBand({ heading }) {
         {RECORD_KINDS.map((k) => (
           <div
             key={k.word}
-            className={`flex flex-col border border-record-ink/30 border-t-4 bg-record-paper p-4 ${k.rule}`}
+            className={`record-definition-entry flex flex-col border border-record-ink/30 border-t-4 bg-record-paper p-4 ${k.rule}`}
           >
             <h3 className={`mb-2 font-display text-lg font-bold uppercase leading-tight ${k.tone}`}>{k.word}</h3>
             <p className="record-meta record-definition-copy font-body text-record-ink">{k.text}</p>
@@ -46,7 +46,7 @@ export default function DefinitionsBand({ heading }) {
         {DEFINITIONS.map(d => (
           <div
             key={d.term}
-            className={`flex flex-col border border-record-ink/30 border-t-4 bg-record-paper p-4 ${d.tone === 'green' ? 'border-t-record-signal' : 'border-t-record-red'}`}
+            className={`record-definition-entry flex flex-col border border-record-ink/30 border-t-4 bg-record-paper p-4 ${d.tone === 'green' ? 'border-t-record-signal' : 'border-t-record-red'}`}
           >
             <h3 className="mb-2 font-display text-lg font-bold uppercase leading-tight text-record-ink">{d.term}</h3>
             <p className="record-meta record-definition-copy font-body text-record-ink">{d.text}</p>

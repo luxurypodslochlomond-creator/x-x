@@ -9,18 +9,17 @@ import RecordAddPlate from '@/components/climate/RecordAddPlate';
 // anything else. So the band moved up under the four rooms, and it now says what it is for
 // before it offers the four ways in. Since 30 November the plate no longer repeats this
 // heading and no longer repeats the room marks: it is four buttons with words on them.
-export default function RecordAddBand({ onPick }) {
+export default function RecordAddBand({ onPick, onWire }) {
   return (
     <div className="record-home-entry-toolbar block px-4 lg:px-10 py-5 lg:py-6 bg-record-bone border-y border-[#1a1612]/15">
       <p className="text-[11px] font-black font-mono uppercase tracking-[0.18em] text-record-signal">
         Add to the record
       </p>
       <p className="mt-1.5 text-[15px] leading-snug text-record-ink max-w-2xl">
-        Anyone can add a crisis, a solution or an action — free, no account. Every entry
-        carries a link to its source, so a reader can check it.
+        What is at risk, what works, or something people can join. Share what you know — no account needed.
       </p>
       <div className="mt-3">
-        <RecordAddPlate onPick={onPick} />
+        <RecordAddPlate onPick={onPick} onWire={onWire} />
       </div>
     </div>
   );

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import NewsIndex from '@/components/climate/NewsIndex';
 import WireOpening from '@/components/climate/wire/WireOpening';
 import WireEventNote from '@/components/climate/wire/WireEventNote';
-import NewsSubmitForm from '@/components/climate/NewsSubmitForm';
+import NewsSubmitForm from '@/components/climate/NewsSubmitDoor';
 import useRecordViewState from '@/components/climate/useRecordViewState';
 import useSignalPage from '@/components/climate/useSignalPage';
 import recordKindOf from '@/components/climate/recordKinds';

@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { base44 } from '@/api/base44Client';
-import { X, Send, Check, ArrowLeft, ArrowRight } from 'lucide-react';
+import { Send, ArrowLeft, ArrowRight } from 'lucide-react';
 import { useClimateCategories } from '@/hooks/useClimateCategories';
 import { useBodyScrollLock } from '@/hooks/useBodyScrollLock';
 import { createPageUrl } from '@/utils';
@@ -11,37 +11,8 @@ import SendInPlainWords from '@/components/climate/SendInPlainWords';
 import RecordSheet from '@/components/climate/submit/RecordSheet';
 import { stepsFor, nextLineFor } from '@/components/climate/submit/formSteps';
 import recordKindOf from '@/components/climate/recordKinds';
-
-function SuccessScreen({ entryType, onClose, published }) {
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }, []);
-  const what = entryType === 'solution' ? 'solution' : entryType === 'climate_crisis' ? 'climate crisis report' : entryType === 'group' ? 'group' : 'action';
-  const isGroup = entryType === 'group';
-  return (
-    <div className="fixed inset-0 z-[100] bg-[#efe7d6] flex flex-col items-center justify-start p-6 pt-[16vh] text-center overflow-y-auto">
-      <div className="w-16 h-16 rounded-full bg-[#1e3a2b] flex items-center justify-center mb-5">
-        <Check className="w-8 h-8 text-[#efe7d6]" />
-      </div>
-      <h2 className="text-[#141210] mb-3" style={{ fontSize: '32px', fontWeight: 700, letterSpacing: '-0.035em', lineHeight: 1.02 }}>
-        Thank you
-      </h2>
-      <p className="text-[15px] text-[#141210] leading-relaxed max-w-[340px] mb-2">
-        {published ? `Your ${what} is on the record now.` : `Your ${what} is with us for a quick check.`}
-      </p>
-      <p className="text-[13px] text-[#5a5246] leading-relaxed max-w-[340px] mb-6">
-        {published
-          ? 'It went up straight away — sharing something small counts, that is the whole point of this record. A person here can take it down, and we would email you first.'
-          : isGroup
-          ? 'A person checks every group that gives a contact line, so the address printed is the organiser\'s own and not somebody else\'s. We will email you the moment it is up.'
-          : 'The spam screen was unsure about this one, so a person will look before it appears. We will email you either way.'}
-      </p>
-      <button onClick={onClose} className="px-7 py-3.5 min-h-[52px] bg-[#b3261e] text-[#f7f1e5] text-[13px] font-bold uppercase tracking-[0.06em] active:bg-[#8f1e18] transition-colors">
-        Back to the record
-      </button>
-    </div>
-  );
-}
+import ContributionHeader from '@/components/climate/submit/ContributionHeader';
+import ContributionReceipt from '@/components/climate/submit/ContributionReceipt';
 
 /* ── THE FORM IS FOUR SMALL QUESTIONS, NOT ONE LONG ONE ────────────────────────────
    Brian, 18 November: the forms are "old and off putting and black" and "too loose",
@@ -113,10 +84,6 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
 
   const set = (k, v) => setForm(f => ({ ...f, [k]: v }));
 
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [step]);
-
   const RATE_LIMIT_KEY = 'climate_submit_times';
   const MAX_PER_HOUR = 3;
 
@@ -145,6 +112,7 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
         return 'A title and a one-line summary.';
       }
     }
+    if (step === 2 && entryType === 'action' && !form.contact_link.trim()) return 'Add a contact link so people can join.';
     if (step === 3) {
       if (!form.submitter_name.trim() || !form.submitter_email.trim()) return 'Your name and your email — that is how we reach you about it.';
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.submitter_email.trim())) return 'Please give a valid email.';
@@ -229,7 +197,7 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
   };
 
   if (submitted) {
-    return <SuccessScreen entryType={entryType} onClose={onClose} published={published} />;
+    return <ContributionReceipt kind={recordKindOf(entryType)} onClose={onClose} published={published} />;
   }
 
   // ── THE FOUR FORKS WEAR THE SAME HAND AS THE DOORS ──────────────────────────────
@@ -252,36 +220,12 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
        and the scroll lock keeps the reader's place, so closing the sheet puts them back on
        the line they were reading. On a desk it stays the full page it always was: a sheet
        on a wide screen is a postage stamp, and nothing there was ever the problem. */
-    <RecordSheet data-record-kind={recordKindOf(entryType)} style={{ fontFamily: 'var(--font-body)' }}>
+    <RecordSheet data-record-kind={recordKindOf(entryType)} onClose={onClose} resetKey={step}>
       {/* The bar is paper, not a black band across the top of a warm page. What it carries
           is the one thing worth knowing at a glance: which of four questions this is. */}
       {/* The step announces itself in the record's own voice instead of a nine-pixel mono
           line: you are not on "screen 2 of 4", you are on the screen called What happened. */}
-      <div className="sticky top-0 z-20 bg-[#efe7d6]/97 backdrop-blur border-b border-[#141210]/25">
-        <div className="max-w-[500px] md:max-w-[720px] mx-auto px-4 pt-3 pb-2 flex items-start gap-3">
-          <div className="min-w-0 flex-1">
-            <div className="flex items-baseline justify-between gap-3">
-              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-record-ink">Add {entryType === 'group' ? 'a group' : entryType === 'action' ? 'an action' : entryType === 'climate_crisis' ? 'a crisis' : 'a solution'} to the Record</p>
-              <p className="text-[11px] text-[#6b6258] tabular-nums shrink-0">{step + 1 - stepOffset} / {visibleSteps.length}</p>
-            </div>
-            <h2 className="text-[26px] sm:text-[30px] font-bold text-[#141210] mt-1 leading-[1.02] tracking-[-0.035em] truncate">
-              {visibleSteps[step - stepOffset]}
-            </h2>
-          </div>
-          <button
-            onClick={onClose}
-            aria-label="Close"
-            className="w-10 h-10 flex items-center justify-center border border-[#141210]/30 text-[#141210] active:bg-[#141210] active:text-[#efe7d6] transition-colors shrink-0"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        </div>
-        <div className="max-w-[500px] md:max-w-[720px] mx-auto px-4 pb-2 flex gap-1">
-          {visibleSteps.map((s, i) => (
-            <span key={s} className={`h-[2px] flex-1 ${i + stepOffset <= step ? 'bg-[#b3261e] record-kind-step' : 'bg-[#141210]/15'}`} />
-          ))}
-        </div>
-      </div>
+      <ContributionHeader kind={recordKindOf(entryType)} title={STEPS[step]} step={step + 1 - stepOffset} total={visibleSteps.length} onClose={onClose} />
 
       <form onSubmit={handleSubmit} className="record-kind-form px-4 pt-6 pb-4 max-w-[500px] md:max-w-[720px] mx-auto">
         {/* Honeypot — hidden from humans, bots auto-fill it */}
@@ -327,14 +271,16 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
         {/* ── 2 · WHAT HAPPENED ─────────────────────────────────────────────────── */}
         {step === 1 && (
           <div className="space-y-3">
+            <p className="contribution-intro">{isGroup ? 'Tell people what you are working on together and roughly where.' : entryType === 'action' ? 'Tell people what is happening and how they can take part.' : entryType === 'climate_crisis' ? 'Tell us what is at risk, in your own words. A link helps; you do not need a photo.' : 'Tell us what works and what someone else could learn from it. A link helps; you do not need a photo.'}</p>
             {/* Sent an email? The machine reads it and fills the form in. Not on the group
                 door: a gathering has no article to paste. */}
             {!isGroup && (
               <SmartPaste
+                compact
                 kind={entryType === 'action' ? 'action' : entryType}
                 categories={categories.map(c => ({ id: c.id, label: c.label }))}
                 accept={['title', 'summary', 'details', 'source_name', 'source_url', 'source_author', 'source_date', 'category', 'country', 'region_rough']}
-                note="Paste the link to it — yours or someone else's — with the sentences you want kept. We read the words you paste (we do not open the link) and fill the form in for you to check."
+                note="Paste a few sentences and their source link. We read the pasted words, not the linked page, and fill the answers below for you to check. You can also just write the answers yourself."
                 onParsed={(f) => setForm(prev => entryType === 'action'
                   ? { ...prev, title: f.title || prev.title, description: f.details || f.summary || prev.description, country: f.country || prev.country }
                   : {
@@ -415,9 +361,12 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
                   <textarea value={form.summary} onChange={e => set('summary', e.target.value)} placeholder="One or two sentences — what and why" rows={2} className={`${fieldClass} resize-none leading-relaxed`} />
                 </Field>
 
-                <Field label="More details">
-                  <textarea value={form.details} onChange={e => set('details', e.target.value)} placeholder="Full description — how it works, evidence, who's involved" rows={4} className={`${fieldClass} resize-none leading-relaxed`} />
-                </Field>
+                <details className="contribution-optional">
+                  <summary>More detail, if you want</summary>
+                  <div><Field label="More details">
+                    <textarea value={form.details} onChange={e => set('details', e.target.value)} placeholder="How it works, evidence, who's involved" rows={4} className={`${fieldClass} resize-none leading-relaxed`} />
+                  </Field></div>
+                </details>
               </>
             )}
           </div>
@@ -463,6 +412,12 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
                   <input value={form.source_url} onChange={e => set('source_url', e.target.value)} placeholder="https://…" className={fieldClass} />
                 </Field>
 
+                <details className="contribution-optional">
+                  <summary>Source details or a photo link · optional</summary>
+                  <div className="space-y-3">
+                  <Field label="Who says so" hint="The organisation, publication or person behind it.">
+                    <input value={form.source_name} onChange={e => set('source_name', e.target.value)} className={fieldClass} />
+                  </Field>
                 <div className="grid grid-cols-2 gap-2">
                   <Field label="Source author">
                     <input value={form.source_author} onChange={e => set('source_author', e.target.value)} placeholder="e.g. Jack Leitzell" className={fieldClass} />
@@ -473,17 +428,19 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
                 </div>
 
                 {entryType !== 'action' && (
-                  <Field label="Image URL (copyright-free)" hint="Only a picture you have the right to give the record.">
+                  <Field label="Photo link" hint="Optional. Only a picture you have permission to publish. Its link will be public if the entry is published.">
                     <input value={form.image_url} onChange={e => set('image_url', e.target.value)} placeholder="https://…" className={fieldClass} />
                   </Field>
                 )}
+                  </div>
+                </details>
               </>
             )}
 
             <p className={hintClass}>
               {isGroup
-                ? 'Both are optional. A group with no contact line still goes on the record — it simply says the contact line is being arranged.'
-                : 'Everything on this screen is optional except the category — an entry with no place and no source still goes on, it just says so out loud.'}
+                ? 'The public contact line is optional. Your private email is asked for next, and is never printed.'
+                : entryType === 'action' ? 'A contact link is needed so people can join. A photo is not needed.' : 'No source link to hand? You can still send this. It waits for a person to check before it can be published.'}
             </p>
           </div>
         )}
@@ -491,6 +448,7 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
         {/* ── 4 · WHO YOU ARE ───────────────────────────────────────────────────── */}
         {step === 3 && (
           <div className="space-y-3">
+            <SendInPlainWords />
             <div className="grid grid-cols-2 gap-2">
               <Field label="Your name *">
                 <input value={form.submitter_name} onChange={e => set('submitter_name', e.target.value)} placeholder="Your name" className={fieldClass} />
@@ -518,10 +476,10 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
           </div>
         )}
 
-        {error && <p className="text-[13px] font-bold text-[#b3261e] mt-4 leading-snug">{error}</p>}
+        {error && <p role="alert" className="text-[13px] font-bold text-[#b3261e] mt-4 leading-snug">{error}</p>}
 
         {/* The one thing to press, under the thumb — not at the foot of a scroll. */}
-        <div className="sticky bottom-0 z-10 -mx-4 mt-4 px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] bg-[#efe7d6]/97 backdrop-blur border-t border-[#141210]/20 flex gap-2">
+        <div className="contribution-footer sticky bottom-0 z-10 -mx-4 mt-4 px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] bg-[#efe7d6]/97 backdrop-blur border-t border-[#141210]/20 flex gap-2">
           {step > 0 && (
             <button
               type="button"

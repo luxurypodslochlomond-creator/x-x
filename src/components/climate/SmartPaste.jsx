@@ -17,7 +17,7 @@ import { Wand2, RefreshCw, Check, AlertTriangle, Link2 } from 'lucide-react';
 // box inside a bordered box with a twelve-pixel mono textarea in it. It is a margin note on
 // the sheet now, marked with the machine's own orange rule, and what you paste is set at the
 // same size as everything else you write here.
-export default function SmartPaste({ kind, accept, onParsed, note, categories }) {
+export default function SmartPaste({ kind, accept, onParsed, note, categories, compact = false }) {
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const [outcome, setOutcome] = useState(null);
@@ -43,16 +43,20 @@ export default function SmartPaste({ kind, accept, onParsed, note, categories })
     }
   };
 
+  const Wrapper = compact ? 'details' : 'div';
   return (
-    <div className="mb-5 border-l-2 border-l-[#e2602a] pl-4 py-1">
-      <div className="flex items-center gap-2 mb-2">
+    <Wrapper className={compact ? 'contribution-optional mb-4' : 'mb-5 border-l-2 border-l-[#e2602a] pl-4 py-1'}>
+      {compact && <summary>Use a link or an email instead <span className="text-xs font-normal text-record-muted">Optional</span></summary>}
+      <div>
+      {!compact && <div className="flex items-center gap-2 mb-2">
         <Wand2 className="w-3.5 h-3.5 text-[#e2602a] flex-shrink-0" />
         <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#141210]">Got a link or an email? Paste it</span>
-      </div>
+      </div>}
       <p className="text-[13px] text-[#5a5246] leading-relaxed mb-2.5">
         {note || 'Paste the link and a few sentences about it. We read only the words you paste — we do not open the link — then fill the form in for you to check.'}
       </p>
       <textarea
+        aria-label="Words and source link to fill the form"
         value={text}
         onChange={(e) => { setText(e.target.value); setOutcome(null); }}
         placeholder="Paste the link and the words here…"
@@ -90,7 +94,8 @@ export default function SmartPaste({ kind, accept, onParsed, note, categories })
         </div>
       )}
 
-      {error && <p className="text-[12px] text-[#b3261e] mt-2">{error}</p>}
-    </div>
+      {error && <p role="alert" className="text-[12px] text-[#b3261e] mt-2">{error}</p>}
+      </div>
+    </Wrapper>
   );
 }

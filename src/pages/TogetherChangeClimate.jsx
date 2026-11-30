@@ -6,6 +6,7 @@ import { base44 } from '@/api/base44Client';
 import { Globe, Droplets, Leaf, Sun, Waves, TreePine, Recycle, Zap, MapPin, Bird, Fish, Sprout, CloudRain, Wind, ArrowRight, X, Plus, Users } from 'lucide-react';
 import RecordActionsSection from '@/components/climate/RecordActionsSection';
 import ClimateSubmitForm from '@/components/climate/ClimateSubmitDoor';
+import NewsSubmitForm from '@/components/climate/NewsSubmitDoor';
 import { useClimateCategories } from '@/hooks/useClimateCategories';
 import ClimateImpactBar from '@/components/climate/ClimateImpactBar';
 import { isPreviewSandbox } from '@/lib/previewWorkers';
@@ -196,6 +197,12 @@ export default function TogetherChangeClimate() {
   });
   const [showIndex, setShowIndex] = useState(() => window.matchMedia('(min-width: 1024px)').matches);
   const [submitCategory, setSubmitCategory] = useState(null);
+  const [showWireForm, setShowWireForm] = useState(false);
+  const openContribution = (type) => {
+    setSubmitCategory(selectedCategory === 'all' ? null : selectedCategory);
+    setSubmitType(type);
+    setShowSubmit(true);
+  };
   const [isOffline, setIsOffline] = useState(typeof navigator !== 'undefined' && !navigator.onLine);
   const contentRef = useRef(null);
 
@@ -519,7 +526,7 @@ export default function TogetherChangeClimate() {
       {/* The way in, straight under the four rooms rather than below the entries — Janine
           asked for it to be prominent on 30 November, and a record that asks the world for
           its crises and solutions should ask before it shows anything else. */}
-      <RecordAddBand onPick={(type) => { setSubmitType(type); setShowSubmit(true); }} />
+      <RecordAddBand onPick={openContribution} onWire={() => setShowWireForm(true)} />
 
       {/* On a phone, browsing and contributing come before the photographs.
           Desktop keeps its existing order through record-home-canvas.css. */}
@@ -559,7 +566,7 @@ export default function TogetherChangeClimate() {
           it is in each room — printed flat on the ink, with nothing blinking. It also
           does the work of the old four-figure bar: the total and its breakdown, on one
           line, before the reader is asked to choose a room. */}
-      <div className="bg-[#241d16] px-4 py-2.5 lg:px-10 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+      <div className="record-home-tally bg-[#241d16] px-4 py-2.5 lg:px-10 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#efe7d6]/75">The record holds</span>
         <span className="text-[11px] font-mono tracking-[0.04em] text-[#efe7d6]">
           {items.length + actions.length} {t.entries_now} — {doorCounts.solution} solutions · {doorCounts.climate_crisis} crises · {doorCounts.actions} actions · {doorCounts.groups} groups
@@ -692,7 +699,7 @@ export default function TogetherChangeClimate() {
                   kind="climate_crisis"
                   label="Add a crisis"
                   ink="text-record-red"
-                  onAdd={(type) => { setSubmitType(type); setShowSubmit(true); }}
+                  onAdd={openContribution}
                 />
                 <RecordEntryList items={crises} />
               </section>
@@ -704,7 +711,7 @@ export default function TogetherChangeClimate() {
                   kind="solution"
                   label="Add a solution"
                   ink="text-record-botanical"
-                  onAdd={(type) => { setSubmitType(type); setShowSubmit(true); }}
+                  onAdd={openContribution}
                 />
                 <RecordEntryList items={solutions} />
               </section>
@@ -760,7 +767,7 @@ export default function TogetherChangeClimate() {
               actions={filteredActions}
               totalCount={actions.length}
               copy={t}
-              onAdd={(type) => { setSubmitType(type); setShowSubmit(true); }}
+              onAdd={openContribution}
             />
           </div>
         )}
@@ -777,17 +784,12 @@ export default function TogetherChangeClimate() {
                 source, so the record says carried, not checked — the same honesty every entry
                 here is held to, in the one line a reader actually needs. */}
             <p className="text-[11px] font-mono text-[#5a5246] leading-relaxed mb-3">Groups describe their own work. Contact the organiser to find out more.</p>
-            <button
-              onClick={() => { setSubmitType('group'); setShowSubmit(true); }}
-              className="w-full lg:w-auto lg:px-6 flex items-center justify-center gap-2 px-4 py-3.5 min-h-[48px] bg-[#ffd447] text-[#141210] text-[12px] font-black font-mono uppercase border-2 border-[#141210] active:bg-[#e8bd2a] active:text-[#141210] transition-colors"
-            >
-              <Users className="w-4 h-4" /> Start a group
-            </button>
+            <RecordRoomAdd kind="group" label="Start a group" onAdd={openContribution} />
             <p className="text-[12px] text-[#5a5246] leading-[1.65] mt-2 mb-3">{t.groups_note}</p>
             {filteredGroups.length > 0 ? (
               <div className="space-y-2 md:grid md:grid-cols-2 md:gap-2.5 md:space-y-0">
                 {filteredGroups.map(g => (
-                  <div key={g.id} className="border border-record-ink/30 border-t-4 border-t-record-signal bg-record-paper p-4">
+                  <div key={g.id} className="record-group-entry border border-record-ink/30 border-t-4 border-t-record-signal bg-record-paper p-4">
                     <h4 className="font-display text-lg font-bold uppercase leading-tight text-record-ink">{g.name}</h4>
                     {g.topic && (
                       <span className="inline-block text-[9px] font-black font-mono uppercase tracking-widest bg-[#ffd447] text-[#141210] border border-[#141210] px-1.5 py-0.5 mt-1.5">{g.topic}</span>
@@ -854,6 +856,9 @@ export default function TogetherChangeClimate() {
 
       </div>
 
+      {showWireForm && (
+        <NewsSubmitForm returnLabel="Back to the record" onClose={() => setShowWireForm(false)} />
+      )}
       {showSubmit && (
         <ClimateSubmitForm
           initialCategory={submitCategory}

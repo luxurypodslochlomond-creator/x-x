@@ -1,4 +1,7 @@
 import React from 'react';
+import { createPortal } from 'react-dom';
+import useContributionSheet from '@/components/climate/submit/useContributionSheet';
+import '@/components/climate/submit/contribution-form.css';
 
 /* ── ONE SHEET, EVERY DOOR THAT ASKS FOR SOMETHING ────────────────────────────────
    The record has two doors that ask a person for something — the record's own form and
@@ -14,23 +17,15 @@ import React from 'react';
    so closing puts them back on the line they were reading. On a desk it is the full page
    it always was: a sheet on a wide screen is a postage stamp, and nothing there was ever
    the problem. */
-export default function RecordSheet({ children, tone = 'bg-[#efe7d6]', style, ...rest }) {
-  return (
-    <div className="fixed inset-0 z-[100] flex items-end sm:block" style={style} {...rest}>
-      <style>{`
-        @keyframes recordSheetUp { from { transform: translateY(20px); opacity: 0 } to { transform: translateY(0); opacity: 1 } }
-        @keyframes recordVeilIn { from { opacity: 0 } to { opacity: 1 } }
-        .record-sheet { animation: recordSheetUp 260ms cubic-bezier(0.22, 0.9, 0.24, 1) both }
-        .record-veil { animation: recordVeilIn 200ms ease-out both }
-        /* Older phones that do not know dvh still get a sheet with a scrolling inside. */
-        @media (max-width: 639px) { .record-sheet { max-height: 93vh; max-height: 93dvh } }
-        @media (prefers-reduced-motion: reduce) { .record-sheet, .record-veil { animation: none !important } }
-      `}</style>
-      <div aria-hidden="true" className="record-veil sm:hidden absolute inset-0 bg-[#141210]/55" />
-      <div className={`record-sheet relative w-full overflow-y-auto overscroll-contain ${tone} border-t-[3px] border-[#141210] shadow-[0_-16px_38px_rgba(20,18,16,0.32)] sm:border-0 sm:shadow-none sm:h-full`}>
-        <div aria-hidden="true" className="record-kind-sheetline sm:hidden h-[2px] bg-[#b3261e]" />
+export default function RecordSheet({ children, tone = '', style, onClose, resetKey, ...rest }) {
+  const panel = useContributionSheet(onClose, resetKey);
+  return createPortal(
+    <div className="record-contribution" style={style} {...rest}>
+      <div aria-hidden="true" className="record-veil" />
+      <div ref={panel} role="dialog" aria-modal="true" aria-labelledby="contribution-title" tabIndex={-1} className={`record-sheet ${tone}`}>
         {children}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

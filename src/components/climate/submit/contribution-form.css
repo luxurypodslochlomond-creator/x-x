@@ -1,0 +1,42 @@
+/* Both contribution doors share one sheet, with the originating room always named. */
+.record-contribution { --font-heading: var(--font-record-ui); position: fixed; inset: 0; z-index: 100; display: flex; align-items: flex-end; font-family: var(--font-record-ui); color: rgb(var(--record-ink)); }
+.record-contribution .record-veil { position: absolute; inset: 0; background: rgb(var(--record-ink) / .36); }
+.record-contribution .record-sheet { position: relative; width: 100%; max-height: calc(100vh - 3.5rem); max-height: calc(100dvh - 3.5rem); overflow-y: auto; overscroll-behavior: contain; background: rgb(var(--record-paper)); border-top: 3px solid rgb(var(--record-kind-ink, var(--record-mark))); scrollbar-gutter: stable; }
+.contribution-header { position: sticky; top: 0; z-index: 20; background: rgb(var(--record-paper)); padding: .35rem 1.25rem 0; border-bottom: 1px solid rgb(var(--record-ink) / .14); }
+.contribution-location { display: flex; align-items: center; justify-content: space-between; gap: .75rem; font-size: .6875rem; color: rgb(var(--record-muted)); }
+.contribution-location > span { max-width: 55%; line-height: 1.5; }
+.contribution-return { display: inline-flex; flex-shrink: 0; align-items: center; gap: .5rem; min-height: 44px; font-size: .75rem; color: rgb(var(--record-ink)); }
+.contribution-return > span { font-size: 1.4rem; }
+.contribution-heading { display: flex; align-items: flex-start; gap: .75rem; padding: .5rem 0 1rem; }
+.contribution-mark { color: rgb(var(--record-kind-ink, var(--record-ink))); padding-top: .2rem; }
+.contribution-room { margin: 0 0 .25rem; font-size: .75rem; font-weight: 600; color: rgb(var(--record-kind-ink, var(--record-muted))); }
+.contribution-heading h2 { margin: 0; font-family: var(--font-record-ui); font-size: 1.5rem; line-height: 1.2; font-weight: 700; letter-spacing: -.025em; outline: none; overflow-wrap: anywhere; }
+.contribution-progress { display: flex; gap: .25rem; }
+.contribution-progress span { flex: 1; height: 2px; background: rgb(var(--record-ink) / .12); }
+.contribution-progress [data-complete="true"] { background: rgb(var(--record-kind-ink, var(--record-mark))); }
+.record-contribution .record-kind-form { padding: 1.25rem 1.25rem 0; margin-inline: auto; max-width: 720px; }
+.contribution-intro { margin: 0 0 1.1rem; font-size: .9375rem; line-height: 1.55; color: rgb(var(--record-ink)); }
+.contribution-optional { padding-block: .7rem; border-block: 1px solid rgb(var(--record-ink) / .16); }
+.contribution-optional + .contribution-optional { border-top: 0; }
+.contribution-optional > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: .75rem; font-size: .875rem; font-weight: 600; }
+.contribution-optional > summary::after { content: '+'; color: rgb(var(--record-kind-ink, var(--record-mark))); font-size: 1.2rem; }
+.contribution-optional[open] > summary::after { content: '−'; }
+.contribution-optional > summary::-webkit-details-marker { display: none; }
+.contribution-optional > div { padding-block: .5rem; }
+.record-contribution .record-kind-form label { font-family: var(--font-record-ui); font-size: .8125rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: rgb(var(--record-ink)); }
+.record-contribution .record-kind-form :is(input, textarea, select) { font-family: var(--font-record-ui); font-size: 1rem; border-radius: 0; }
+.record-contribution .record-kind-form input[type="url"] { direction: ltr; }
+.record-contribution .record-kind-form > div > div.grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.record-contribution .contribution-footer { margin-inline: -1.25rem; padding: .8rem 1.25rem calc(.8rem + env(safe-area-inset-bottom)); background: rgb(var(--record-paper)); border-top-color: rgb(var(--record-ink) / .16); }
+.record-contribution .contribution-footer button { text-transform: none; letter-spacing: 0; font-family: var(--font-record-ui); font-size: .9375rem; }
+.record-contribution :is(button, a, summary):focus-visible { outline: 2px solid rgb(var(--record-mark)); outline-offset: 3px; }
+.contribution-receipt { max-width: 40rem; margin-inline: auto; padding: 2rem 1.25rem; }
+.contribution-receipt h3 { margin-bottom: .75rem; font-size: 1.5rem; font-weight: 700; }
+.contribution-receipt p { margin-block: .75rem; line-height: 1.6; }
+.contribution-receipt > button { margin-top: 1.25rem; min-height: 48px; padding: .75rem 1.25rem; font-weight: 700; }
+@media (min-width: 640px) {
+  .record-contribution { display: block; }
+  .record-contribution .record-sheet { max-width: none; max-height: 100dvh; height: 100%; border-top: 0; }
+  .contribution-header { max-width: 720px; margin-inline: auto; padding-inline: 1.25rem; }
+  .record-contribution .record-kind-form > div > div.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

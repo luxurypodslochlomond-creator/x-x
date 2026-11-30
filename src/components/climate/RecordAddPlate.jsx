@@ -22,16 +22,16 @@ const DOORS = [
   { type: 'group', label: 'Start a group', ink: 'text-record-ink', edge: 'border-record-ink' },
 ];
 
-export default function RecordAddPlate({ onPick }) {
+export default function RecordAddPlate({ onPick, onWire }) {
   return (
     <div>
-      <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
+      <div className="record-add-doors grid grid-cols-2 gap-2 lg:grid-cols-4">
         {DOORS.map(({ type, label, ink, edge }) => (
           <button
             key={type}
             type="button"
             onClick={() => onPick(type)}
-            className={`flex min-h-[54px] items-center justify-center gap-1.5 border-2 bg-record-paper px-2 py-2.5 text-center active:bg-record-ink/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-record-mark ${edge} ${ink}`}
+            className={`record-add-door flex min-h-[54px] items-center justify-center gap-1.5 border-2 bg-record-paper px-2 py-2.5 text-center active:bg-record-ink/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-record-mark ${edge} ${ink}`}
           >
             <span aria-hidden="true" className="font-mono text-[15px] font-black leading-none">+</span>
             <span className="font-mono text-[11px] font-black uppercase leading-tight tracking-[0.06em]">{label}</span>
@@ -39,9 +39,9 @@ export default function RecordAddPlate({ onPick }) {
         ))}
       </div>
 
-      <p className="mt-2 text-[11px] font-mono leading-relaxed text-[#5a5246]">
-        Every entry carries a link to its source, so a reader can check it. Sharing dated news?{' '}
-        <Link to="/ClimateWire?submit=1" className="font-bold text-record-ink underline underline-offset-4">Add to the Wire</Link>.
+      <p className="record-add-source-note mt-2 text-[11px] font-mono leading-relaxed text-record-muted">
+        Sharing news about something that has changed?{' '}
+        <Link to="/ClimateWire?submit=1" onClick={onWire ? (event) => { event.preventDefault(); onWire(); } : undefined} className="inline-flex min-h-11 items-center font-bold text-record-ink underline underline-offset-4">Add to the Wire</Link>.
       </p>
     </div>
   );
