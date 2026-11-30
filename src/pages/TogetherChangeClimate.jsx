@@ -22,6 +22,7 @@ import DefinitionsBand from '@/components/climate/DefinitionsBand';
 import RecordSectionHeading from '@/components/climate/RecordSectionHeading';
 import RecordStandfirst from '@/components/climate/RecordStandfirst';
 import RecordAddBand from '@/components/climate/RecordAddBand';
+import RecordRoomAdd from '@/components/climate/RecordRoomAdd';
 import { RoomMarkSolution, RoomMarkCrisis, RoomMarkGroups } from '@/components/climate/RoomMarks';
 import '@/components/climate/record-mobile-index.css';
 import '@/components/climate/record-home-canvas.css';
@@ -687,12 +688,24 @@ export default function TogetherChangeClimate() {
             {showEntries && crises.length > 0 && (
               <section id="record-room-climate_crisis" data-record-kind="crisis" className="record-image-section px-4 lg:px-10 pt-9 pb-7 lg:pt-12 lg:pb-11">
                 <RecordSectionHeading title={t.crises} count={crises.length} tone="text-record-red" mark={RoomMarkCrisis} />
+                <RecordRoomAdd
+                  kind="climate_crisis"
+                  label="Add a crisis"
+                  ink="text-record-red"
+                  onAdd={(type) => { setSubmitType(type); setShowSubmit(true); }}
+                />
                 <RecordEntryList items={crises} />
               </section>
             )}
             {showEntries && solutions.length > 0 && (
               <section id="record-room-solution" data-record-kind="solution" className="record-image-section px-4 lg:px-10 pt-9 pb-7 lg:pt-12 lg:pb-11">
                 <RecordSectionHeading title={t.solutions} count={solutions.length} tone="text-record-botanical" mark={RoomMarkSolution} />
+                <RecordRoomAdd
+                  kind="solution"
+                  label="Add a solution"
+                  ink="text-record-botanical"
+                  onAdd={(type) => { setSubmitType(type); setShowSubmit(true); }}
+                />
                 <RecordEntryList items={solutions} />
               </section>
             )}
