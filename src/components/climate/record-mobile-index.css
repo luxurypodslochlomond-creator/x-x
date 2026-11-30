@@ -1,16 +1,33 @@
 /* Mobile browsing is one compact index, not a second gallery of the same entries. */
 @media screen and (max-width: 639px) {
-  #root .record-home-page .record-room-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  /* The existing three-room band stays reachable. It uses x=x's yellow, marks and
+     ruled divisions, not another navigation design or another copy of the controls. */
+  #root .record-home-page { display: flex; flex-direction: column; }
+  #root .record-home-page .record-home-flow { display: contents; }
+  #root .record-home-page .record-home-doors {
+    position: sticky;
+    top: var(--record-masthead, 12rem);
+    z-index: 30;
+    margin-inline: 0;
+    background: rgb(var(--record-signal));
+  }
+  #root .record-home-page .record-room-nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    background: rgb(var(--record-signal));
+  }
   #root .record-home-page .record-room-cell { min-width: 0; border: 0; }
-  #root .record-home-page .record-room-cell + .record-room-cell { border-inline-start: 1px solid rgb(var(--record-ink) / .16); }
-  #root .record-home-page .record-room-link { width: 100%; height: auto; align-items: center; justify-content: center; gap: .35rem; padding: .9rem .15rem .1rem; border: 0; }
+  #root .record-home-page .record-room-cell + .record-room-cell { border-inline-start: 1px solid rgb(var(--record-ink) / .2); }
+  #root .record-home-page .record-room-link { width: 100%; min-height: 82px; height: 100%; align-items: center; justify-content: center; gap: .35rem; padding: .65rem .35rem; border: 0; }
   #root .record-home-page .record-room-drawing { margin: 0; block-size: 2.25rem; }
   #root .record-home-page .record-room-drawing svg { inline-size: 2.25rem; block-size: 2.25rem; }
-  #root .record-home-page .record-room-label { justify-content: center; flex-wrap: wrap; gap: .25rem; font-size: .75rem; letter-spacing: 0; text-transform: none; }
-  #root .record-home-page .record-room-count { font-size: .75rem; letter-spacing: 0; }
+  #root .record-home-page .record-room-label { justify-content: center; flex-wrap: wrap; gap: .3rem; font-size: .8125rem; letter-spacing: 0; text-transform: none; color: rgb(var(--record-ink)); }
+  #root .record-home-page .record-room-count { font-size: .75rem; letter-spacing: 0; color: rgb(var(--record-ink) / .75); }
   #root .record-home-page .record-room-link .record-description { display: none; }
-  #root .record-home-page .record-room-add { display: flex; align-items: center; justify-content: center; min-height: 44px; width: 100%; font: 700 .75rem/1.3 var(--font-record-ui); color: rgb(var(--record-mark)); background: transparent; }
-  #root .record-home-page .record-room-add:active { background: rgb(var(--record-mark) / .08); }
+  #root .record-home-page .record-room-link[aria-pressed="true"] {
+    background: rgb(var(--record-ink) / .08);
+    box-shadow: inset 0 -3px 0 rgb(var(--record-mark));
+  }
+  #root .record-home-page .record-home-entry-toolbar > p:first-child { color: rgb(var(--record-red)); }
   #root .record-home-page .record-featured-section { display: none; }
   #root .record-home-page .record-card-grid { gap: 0; }
   #root .record-home-page .record-entry-plate {

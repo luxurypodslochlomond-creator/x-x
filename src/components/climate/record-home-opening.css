@@ -67,28 +67,67 @@ html .climate-record.record-home-field .record-book {
 }
 @media (max-width: 639px) {
   .climate-record.record-home-field .record-book { margin-inline: 0; }
-  /* ── A TITLE PAGE, NOT A SCREENFUL OF AIR ──────────────────────────────────────
-     Brian, 29 November, on a 393-pixel handset: "mobile feels big and clunky".
-     The opening was held at 76% of the screen with its two ends pushed apart, so the
-     first thing anybody met was a tall dark plate with the title at the top, the share
-     line at the bottom and nothing between them — a whole screen spent on one line.
-     Same words, same painting, same order: the plate is 58% now and the gap between the
-     ends is half what it was, so the record starts sooner and the opening still stands
-     as the opening. */
+  /* Use the existing x=x reading order: the purpose, a voice, then the way in.
+     Natural height replaces the screen-height spacer; the painting and lettering stay. */
   .record-home-page .record-home-voice {
+    display: grid;
+    grid-template-areas: 'title' 'summary' 'quotation' 'pass';
+    min-height: 0;
+    gap: 1.1rem;
+    padding: 1.5rem 1.25rem;
+  }
+  .record-home-page .record-home-title-block { display: contents; }
+  .record-pages .record-home-page .record-opening-title {
+    grid-area: title;
+    text-align: center;
+    font-size: clamp(1.75rem, 7.4vw, 2.1rem);
+    line-height: 1.14;
+    letter-spacing: .06em;
+    text-wrap: balance;
+  }
+  .climate-record .record-pages .record-home-page .record-home-title-block > p {
+    grid-area: summary;
+    margin: 0 auto;
+    font-size: 1rem;
+    line-height: 1.5;
+    text-transform: none;
+    letter-spacing: .01em !important;
+    color: rgb(var(--record-paper));
+    text-shadow: 0 1px 10px rgb(var(--record-ink) / .8);
+  }
+  .record-home-page .record-home-quotation {
+    grid-area: quotation;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: .55rem;
+    width: 100%;
+    padding-top: .75rem;
+    border-top: 1px solid rgb(var(--record-paper) / .25);
+  }
+  .record-home-page .record-home-quotation > p { grid-column: 2; grid-row: 1; margin: 0; text-align: start; }
+  .record-home-page .record-home-quotation > a {
+    grid-column: 1;
+    grid-row: 1;
+    display: grid;
+    place-items: center;
+    width: 44px !important;
+    height: 44px !important;
+  }
+  .record-home-page .record-home-quotation > blockquote { grid-column: 1 / -1; margin: 0; font-size: .9375rem; line-height: 1.5; }
+  .record-home-page .record-home-quotation > div {
+    grid-column: 1 / -1;
     display: flex;
-    min-height: 26rem;
-    min-height: min(28rem, 58svh);
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 1.5rem;
-    padding-inline: 1.25rem;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .2rem .6rem;
+    padding: .4rem .6rem;
   }
-  .record-home-page .record-home-voice > div:last-child { margin-top: 0; }
-  .record-home-page :is(.record-home-photographs, .record-home-doors, .record-home-subjects) {
-    margin-inline: .75rem;
-  }
-  .record-home-page .record-home-photographs { margin-top: 1rem; }
+  .climate-record .record-pages .record-home-quotation > div .record-header-type { font-size: .6875rem; letter-spacing: .05em !important; }
+  .record-home-page .record-home-pass { grid-area: pass; margin-top: 0; gap: .4rem; }
+  .record-home-page .record-home-pass > span { width: 100%; }
+  .record-home-page :is(.record-home-photographs, .record-home-subjects) { margin-inline: .75rem; }
+  .record-home-page .record-home-photographs { margin-block: 1rem; }
   .record-pages .record-home-page .record-image-section,
   .record-pages .record-home-page .record-home-sections > section {
     margin-inline: 0;

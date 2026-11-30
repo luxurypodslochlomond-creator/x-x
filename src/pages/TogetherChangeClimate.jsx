@@ -206,10 +206,12 @@ export default function TogetherChangeClimate() {
   const bringIntoView = (element) => {
     if (!element) return;
     const masthead = element.closest('.climate-record')?.querySelector('header');
-    // The four rooms pin under the masthead on a desk, so the jump has to clear both:
-    // whichever of the two reaches further down the glass is the line to land under.
+    // Clear only the pinned controls, at their settled height. The doors' current
+    // position may still be far down the page when pressed, not at the sticky top.
     const doors = element.closest('.record-home-page')?.querySelector('.record-home-doors');
-    const offset = Math.max(masthead?.getBoundingClientRect().bottom || 0, doors?.getBoundingClientRect().bottom || 0) + 6;
+    const doorsHeight = doors && window.getComputedStyle(doors).position === 'sticky'
+      ? doors.getBoundingClientRect().height : 0;
+    const offset = (masthead?.getBoundingClientRect().height || 0) + doorsHeight + 6;
     window.scrollBy({ top: element.getBoundingClientRect().top - offset, behavior: 'smooth' });
   };
   const firstRender = useRef(true);
@@ -494,12 +496,6 @@ export default function TogetherChangeClimate() {
         <RecordHomeVoice copy={t} />
       </div>
 
-      <div className="record-home-photographs">
-        <RecordCoverPlate />
-      </div>
-
-
-
       {/* ── THE FOUR ROOMS, UNDER THE PAINTING AND THE NAME ────────────────────────
           They sat above it on a desk until 20 November and below it on a phone. Now they
           sit under it everywhere, which is where Brian asked for them and where they
@@ -523,6 +519,12 @@ export default function TogetherChangeClimate() {
           asked for it to be prominent on 30 November, and a record that asks the world for
           its crises and solutions should ask before it shows anything else. */}
       <RecordAddBand onPick={(type) => { setSubmitType(type); setShowSubmit(true); }} />
+
+      {/* On a phone, browsing and contributing come before the photographs.
+          Desktop keeps its existing order through record-home-canvas.css. */}
+      <div className="record-home-photographs">
+        <RecordCoverPlate />
+      </div>
 
       {/* The full-width crawl stood here and cost a screen for three pictures. The
           photographs are plates under the cover now (CoverPhotoPlates), where a reader
@@ -669,7 +671,7 @@ export default function TogetherChangeClimate() {
                   {activeSubject ? activeSubject.label : `Showing ${openDoor.label} only`}
                 </span>
                 <span className="text-[10px] font-black font-mono uppercase tracking-widest text-[#b3261e]">
-                  {activeSubject ? 'Every subject →' : 'All four →'}
+                  {activeSubject ? 'Every subject →' : 'All rooms →'}
                 </span>
               </button>
             )}
