@@ -21,7 +21,7 @@ const W = 1080;
 const PAD = 64;
 
 const PROMISE = 'Together we can change the course of climate change';
-const WHAT_IT_IS = 'A public record of the climate. Solutions, Crises and Actions: each one dated, sourced and signed. Nothing sold, nothing ranked.';
+const WHAT_IT_IS = 'The Commons — climate solutions, crises and actions, each one dated, sourced and signed. Nothing sold, nothing ranked.';
 const MARK = 'x = x';
 
 // The address as a person would type it, taken from the one place the record keeps it.

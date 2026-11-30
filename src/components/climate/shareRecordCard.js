@@ -37,7 +37,7 @@ export const RECORD_SHARE_TITLE = 'Together we can change the course of climate 
 // nothing ranked is worth passing on because of what it is, not because it begged. That is
 // the only kind of sharing that does not turn into the thing it was warning about.
 export const RECORD_SHARE_LINE =
-  'A public record of the climate. Solutions, Crises and Actions: each one dated, sourced and signed. Nothing sold, nothing ranked.';
+  'The Commons — climate solutions, crises and actions, each one dated, sourced and signed. Nothing sold, nothing ranked.';
 
 export const RECORD_LINK = recordAddress('/TogetherChangeClimate');
 
