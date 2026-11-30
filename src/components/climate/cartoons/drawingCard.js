@@ -39,7 +39,7 @@ const ART_ROOM = 800;
 const CARD_LINES = [
   'THIS IS THE TIME. AND THIS IS THE RECORD OF THE TIME.',
   'DRAWN BY HAND · GIVEN TO THE RECORD',
-  'RECORD OF THE TIME',
+  'THE COMMONS',
 ];
 
 // A script that writes right to left is shaped and ordered by the canvas itself.

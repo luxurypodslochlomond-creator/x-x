@@ -243,7 +243,7 @@ export default function Franklin51Page() {
 
         {/* the lineage */}
         <div className="space-y-3">
-          <p className="font-mono text-[9px] font-black tracking-widest text-[#6b6258] text-center">THE RECORD OF THE TIME</p>
+          <p className="font-mono text-[9px] font-black tracking-widest text-[#6b6258] text-center">THE COMMONS</p>
           <Lineage />
         </div>
 

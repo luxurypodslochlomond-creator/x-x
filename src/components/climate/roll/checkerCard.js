@@ -202,7 +202,7 @@ export async function buildCheckerShareCard(person = {}, options = {}) {
   ctx.fillRect(0, FOOTER_TOP, W, 150);
   ctx.fillStyle = SIGNAL_BRIGHT;
   ctx.font = `700 24px ${MONO}`;
-  ctx.fillText('RECORD OF THE TIME', PAD, FOOTER_TOP + 52);
+  ctx.fillText('THE COMMONS', PAD, FOOTER_TOP + 52);
   ctx.textAlign = 'right';
   ctx.fillStyle = MARK;
   ctx.font = `700 22px ${MONO}`;

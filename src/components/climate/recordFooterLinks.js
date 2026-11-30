@@ -51,7 +51,13 @@ const BASE_ONE_DOOR = {
 };
 
 export const PRIMARY_NAV = [
-  { label: 'Record', to: '/TogetherChangeClimate', page: 'TogetherChangeClimate', what: 'What is on the record: solutions, crises, actions and groups.' },
+  // ── THE FIRST DOOR IS THE PLACE'S OWN NAME ──────────────────────────────────
+  // Brian, 30 November: "still says record in nabe and on page got me bro?" It did — the
+  // door was still calling the room by the word the room used to be called. The place is
+  // The Commons now, and a door carries the name of the room behind it, so the first door
+  // says it. The line underneath still says what is behind the door, because that is what
+  // the line is for.
+  { label: 'The Commons', to: '/TogetherChangeClimate', page: 'TogetherChangeClimate', what: 'What is on the record: solutions, crises, actions and groups.' },
   // ── THE DOOR IS CALLED SIGNALS, AND THE WORD IS NOT A NEW NAME FOR THE BOOK ───
   // Brian, 19 November: "you sure signals covers wire and news bro… and is it signals from
   // the record, what is our record platform, what signals out there — like crises is that a
@@ -390,7 +396,7 @@ const COVENANT_DOOR = PAGE_INDEX.find(({ to }) => to === '/ExtractionProofCovena
 
 export const CONTENT_GROUPS = [
   {
-    title: 'The record',
+    title: 'The Commons',
     // ── EVERY SHELF SAYS WHAT IT IS FOR, IN ONE LINE ────────────────────────────
     // Brian, 19 November: "when going to explore the record why does it feel complex…
     // this is our chance to tell people a story." He was reading an index of names and
