@@ -21,7 +21,7 @@ import SmallGesturesBand from '@/components/climate/SmallGesturesBand';
 import DefinitionsBand from '@/components/climate/DefinitionsBand';
 import RecordSectionHeading from '@/components/climate/RecordSectionHeading';
 import RecordStandfirst from '@/components/climate/RecordStandfirst';
-import RecordAddPlate from '@/components/climate/RecordAddPlate';
+import RecordAddBand from '@/components/climate/RecordAddBand';
 import { RoomMarkSolution, RoomMarkCrisis, RoomMarkGroups } from '@/components/climate/RoomMarks';
 import '@/components/climate/record-mobile-index.css';
 import '@/components/climate/record-home-canvas.css';
@@ -517,6 +517,11 @@ export default function TogetherChangeClimate() {
         />
       </div>
 
+      {/* The way in, straight under the four rooms rather than below the entries — Janine
+          asked for it to be prominent on 30 November, and a record that asks the world for
+          its crises and solutions should ask before it shows anything else. */}
+      <RecordAddBand onPick={(type) => { setSubmitType(type); setShowSubmit(true); }} />
+
       {/* The full-width crawl stood here and cost a screen for three pictures. The
           photographs are plates under the cover now (CoverPhotoPlates), where a reader
           meets the world before being asked to choose a room. */}
@@ -606,44 +611,8 @@ export default function TogetherChangeClimate() {
           to the rooms at the top. It is on every width now, in the same place on both, and
           it is the one door — the tiny "+ Add" links that used to hang under the room cells
           are gone with it, because two ways in at two sizes is how the page got confusing. */}
-      <div className="record-home-entry-toolbar block px-4 lg:px-10 pb-5 pt-4 lg:pb-6 bg-[#efe7d6]">
-        {/* ── ONE LINE, ONE PLATE, FOUR WAYS TO ADD — IN THAT ORDER ────────────────────
-            Brian, 19 November: "explore by theme squashed on desktop… doesn't feel like in
-            right position for record… should add solution and crisis etc be underneath the
-            explore by theme." He is describing a column that was doing three jobs at once:
-            the theme line sat beside a button in a narrow flex column, so on a desk the plate
-            was squeezed into two-thirds of the width, and the one way to add anything was
-            parked off to the side where it belonged to nothing.
-
-            So the sheet is read top to bottom, the way a contents page is: the theme line,
-            then the plate under it at the full width of the paper, then the four ways to add
-            something — solution, crisis, action, group — each wearing its room's drawing and
-            each opening the form on that room. The paste line stays under them, because it is
-            about the same job: putting something on the record. ── */}
-        {/* ── ONE QUIET LINE, NOT A SECOND SET OF FOUR BOXES ───────────────────────────
-            Brian, 19 November: "why add solution etc and solutions climate crises etc feel
-            disjointed bro." He was right, and the fault was that the page carried TWO sets of
-            four: the four room plates above, big and pigmented, and then four pale boxes here
-            with the same four names in them. Same words, two weights, no reason — so the
-            backbone read as a filter bar and the way in read as a toolbar.
-
-            The way in is a footnote to the rooms, not a rival to them: one line, four marked
-            words, each opening the form on that room. The rooms keep the colour; this keeps
-            the job. ── */}
-        {/* ── THE DOOR IS A PLATE NOW, NOT SMALL PRINT ────────────────────────────────
-            Brian, 24 November: adding a crisis, a solution, an action or a group "must be
-            easy as fuck to get to", because on the day of an event the people with
-            something to give are standing in a field with a phone and no patience. It was
-            four underlined words at ten pixels in the footnote grey — four ways to give the
-            world something, printed smaller than the small print. See RecordAddPlate. */}
-        <RecordAddPlate onPick={(type) => { setSubmitType(type); setShowSubmit(true); }} />
-        <p className="mt-2 text-[11.5px] font-mono leading-relaxed text-[#5a5246]">
-          Got a link or an email to share? Add it above and we’ll help fill in the details.
-        </p>
-        {/* "Support welcome" is off this line at Janine's request, 9 November: donations
-            are for a host to handle, and are being saved for those conversations. The
-            no-advertising line came off on 19 November — the governance band says it. */}
-      </div>
+      {/* The way in used to stand here, below the entries and under the pictures. It is up
+          under the four rooms now — see RecordAddBand, which carries its own reasoning. */}
 
       {/* ── THE THEMES STAND NEXT TO WHAT THEY CHOOSE BETWEEN ─────────────────────
           Brian, 24 November: "every subject feels removed from crisis etc… maybe should be
