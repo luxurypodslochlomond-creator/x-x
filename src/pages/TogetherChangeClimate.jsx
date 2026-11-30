@@ -56,6 +56,7 @@ const CATEGORIES = [
 ];
 
 import RecordCoverPlate from '@/components/climate/RecordCoverPlate';
+import WhatThisIs from '@/components/climate/WhatThisIs';
 import RecordRoomNavigation from '@/components/climate/RecordRoomNavigation';
 import recordKindOf from '@/components/climate/recordKinds';
 import RecordHolding from '@/components/climate/RecordHolding';
@@ -497,6 +498,13 @@ export default function TogetherChangeClimate() {
       <div className="record-home-photographs">
         <RecordCoverPlate />
       </div>
+
+      {/* ── AND HERE IS WHAT IT IS, IN ONE BREATH ──────────────────────────────────
+          Brian, 30 November: nothing on the way in explained the record. It sat between the
+          painting and the four rooms, because that is the exact moment a reader has seen the
+          world and is about to be shown what the record is made of, and is the only moment
+          the sentence lands. WhatThisIs carries the reasoning. */}
+      <WhatThisIs />
 
       {/* ── THE FOUR ROOMS, UNDER THE PAINTING AND THE NAME ────────────────────────
           They sat above it on a desk until 20 November and below it on a phone. Now they

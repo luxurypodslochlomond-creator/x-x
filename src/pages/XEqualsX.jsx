@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import XEqualsXOpening from '@/components/climate/XEqualsXOpening';
+import WhatThisIs from '@/components/climate/WhatThisIs';
 import XEqualsXSignalBand from '@/components/climate/XEqualsXSignalBand';
 import XEqualsXWhyTheName from '@/components/climate/XEqualsXWhyTheName';
 import XEqualsXJanineStory from '@/components/climate/XEqualsXJanineStory';
@@ -26,6 +27,9 @@ export default function XEqualsX() {
   return (
     <div id="x-equals-x" className="covenant-page" data-record-technical>
       <XEqualsXOpening />
+      {/* The mark only means something if a reader knows what place it belongs to. Compact
+          here: the covenant page makes its own argument, this just says what the record is. */}
+      <WhatThisIs compact />
       <XEqualsXCollective />
       <XEqualsXStand />
       <XEqualsXArrangement />
