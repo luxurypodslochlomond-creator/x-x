@@ -68,14 +68,11 @@ export default function RecordDoors({ counts = {}, selected, onSelect }) {
           </p>
           <h2
             id="record-doors-title"
-            className="mt-1 font-display text-[25px] lg:text-[34px] font-bold uppercase leading-[1.02] text-[#141210]"
+            className="mt-1 font-display text-[19px] lg:text-[34px] font-bold uppercase leading-[1.05] text-[#141210]"
           >
             Everything here is in one of these
           </h2>
         </div>
-        <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#5a5246] pb-1">
-          {selected === 'all' ? 'Tap a room to open it' : 'One room open'}
-        </p>
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
@@ -89,7 +86,7 @@ export default function RecordDoors({ counts = {}, selected, onSelect }) {
               type="button"
               onClick={() => onSelect(room.key)}
               aria-pressed={open}
-              className={`group flex min-h-[132px] lg:min-h-[156px] flex-col gap-2 border-2 p-3 text-left transition-transform duration-150 active:scale-[0.98] ${
+              className={`group flex min-h-[104px] lg:min-h-[156px] flex-col gap-1.5 border-2 p-2.5 text-left transition-transform duration-150 active:scale-[0.98] ${
                 room.ground
               } ${open ? 'border-[#141210]' : 'border-[#141210]/25 hover:border-[#141210]'}`}
             >

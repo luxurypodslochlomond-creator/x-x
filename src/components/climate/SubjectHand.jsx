@@ -24,7 +24,7 @@ export default function SubjectHand({ subjects = [], selected = 'all', onSelect 
   return (
     <div className="mt-3">
       <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-record-muted">
-        {subjects.length} {subjects.length === 1 ? 'subject' : 'subjects'} on the record · tap a drawing to read it
+        {subjects.length} {subjects.length === 1 ? 'subject' : 'subjects'} on the record
       </p>
       <ul className="mt-2 flex flex-wrap gap-x-1.5 gap-y-1">
         {subjects.map((subject) => {

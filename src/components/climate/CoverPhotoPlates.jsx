@@ -62,7 +62,7 @@ export default function CoverPhotoPlates() {
         ))}
       </div>
       <p className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-record-muted">
-        {String(photos.length).padStart(2, '0')} photographs · tap a plate to open
+        {String(photos.length).padStart(2, '0')} photographs
       </p>
       {openAt !== null && (
         <ClimatePhotoViewer photos={photos} startIndex={openAt} onClose={() => setOpenAt(null)} />
