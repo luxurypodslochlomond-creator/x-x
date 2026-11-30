@@ -95,7 +95,7 @@ Deno.serve(async (req) => {
       // The name on the home screen is the mark itself. A phone that saves this page gets
       // "x = x" under the icon, which is the one place a reader carries the record around
       // with them — so it should say what the record says, not describe it.
-      name: "x = x — Record of the Time",
+      name: "x = x — The Commons",
       short_name: "x = x",
       description: "A public record of climate emergencies and the positive actions that work — shared openly, internationally.",
       start_url: "/TogetherChangeClimate",

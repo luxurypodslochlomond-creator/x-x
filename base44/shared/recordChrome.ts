@@ -30,7 +30,7 @@ export const RECORD_CHROME: Record<string, string> = {
   'The Buttons': 'one page that lists every button on the record, and what each one does',
   'Terms': 'the terms of use \u2014 the ground rules for using the record',
   'Privacy': 'the privacy notice \u2014 what the record keeps, and what it never keeps',
-  'Record of the Time': 'the record\u2019s own name, printed on its masthead',
+  'The Commons': 'the name printed on its masthead',
 
   // The picker is part of the frame too: every reader meets it, on every page, and its words stand
   // alone in a list with no sentence around them.

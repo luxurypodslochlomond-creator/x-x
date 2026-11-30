@@ -151,7 +151,7 @@ const PAGE_META = {
 
   // ── TOGETHER WE CAN CHANGE CLIMATE — Janine Selendy's record ────────────
   TogetherChangeClimate: {
-    title: 'Together we can change the course of climate change — Record of the Time',
+    title: 'Together we can change the course of climate change — The Commons',
     description: 'A public record of the climate. Solutions, Crises and Actions: each one dated, sourced and signed. Nothing sold, nothing ranked.',
     image: RECORD_CARD,
     imageWidth: 1600,
@@ -159,7 +159,7 @@ const PAGE_META = {
     color: '#0f5f7a',
   },
   ClimatePlatform: {
-    title: 'Together we can change the course of climate change — Record of the Time',
+    title: 'Together we can change the course of climate change — The Commons',
     description: 'A public record of the climate. Solutions, Crises and Actions: each one dated, sourced and signed. Nothing sold, nothing ranked.',
     image: RECORD_CARD,
     imageWidth: 1600,

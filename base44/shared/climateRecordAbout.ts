@@ -34,8 +34,8 @@ export const RECORD_PAGES: RecordPage[] = [
   },
   {
     path: '/TogetherChangeClimate',
-    label: 'The record itself',
-    title: 'Together we can change the course of climate change — Record of the Time',
+    label: 'The Commons itself',
+    title: 'Together we can change the course of climate change — The Commons',
     line: 'A public record of climate emergencies and the positive actions that work — shared openly, internationally, in every language on Earth. A record, not a feed: entries are ordered by date, and nothing here counts likes, shares, views or reach.',
     keywords: ['record', 'about', 'purpose', 'mission', 'why', 'exists', 'together', 'change', 'climate', 'feed', 'ranking', 'ranked', 'likes', 'shares', 'views', 'reach', 'attention', 'home', 'front'],
   },
