@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { base44 } from '@/api/base44Client';
+import { cartoonSlug } from '@/components/climate/cartoons/cartoonSlug';
 
 // ── EVERY CORRECTION THE RECORD HAS MADE TO ITSELF ────────────────────────────
 // Each entry carries its own correction, written by a keeper, printed on the entry in
@@ -12,6 +13,10 @@ const SOURCES = [
   { entity: 'ClimateSolution', kind: 'Record entry', to: (e) => `/ClimateDetail/${e.entry_type || 'solution'}/${e.id}` },
   { entity: 'ClimateAction', kind: 'Action', to: (e) => `/ClimateDetail/action/${e.id}` },
   { entity: 'ClimateNews', kind: 'News', to: (e) => `/ClimateWireEntry/${e.id}` },
+  // The wall belongs on this list too. A drawing can carry a wrong name for the same
+  // reason an entry can carry a wrong figure, and a wrong name on somebody's work is the
+  // correction a reader is most likely to have seen before it was put right.
+  { entity: 'ClimateCartoon', kind: 'Drawing', to: (e) => `/w/${cartoonSlug(e)}` },
 ];
 
 export default function useCorrections() {

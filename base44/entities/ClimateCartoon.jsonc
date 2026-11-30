@@ -92,6 +92,10 @@
     "keeper_note": {
       "type": "string",
       "description": "The keeper's own reason, when a drawing was held back. Kept so the next keeper knows what was decided and why, rather than finding a drawing that simply never appeared."
+    },
+    "correction_note": {
+      "type": "string",
+      "description": "A correction the record has made to this drawing, written in the open: what was wrong, who put it right, and when. Printed on the record's corrections list so anyone who saw the drawing before can see what changed. A wrong name quietly swapped teaches a reader nothing; this record's promise is that it corrects in the open, with the original kept visible. Written by a keeper, never by a browser."
     }
   },
   "required": [
