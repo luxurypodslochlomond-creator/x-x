@@ -13,7 +13,7 @@ export const COVENANT = {
 export const COVENANT_ENTRY = { id: 'x-equals-x', title: `x=x — ${COVENANT.title}` };
 
 export const COVENANT_SHARE =
-  `x=x — ${COVENANT.title} Not a feed, a record. Climate evidence and the work being done about it, built around Janine Selendy’s work: crises, solutions and actions, with sources to follow, artists credited and corrections visible. No advertising, no paid placement, no ranking for money. Built by Brian Hughes with BASE 1 (AI). Automatic screening is not independent verification. Free to read, no account needed.`;
+  `x=x — ${COVENANT.title} Not a feed, a record. Climate evidence and the work being done about it, guided by Janine Selendy’s work: crises, solutions and actions, with sources to follow, artists credited and corrections visible. No advertising, no paid placement, no ranking for money. Built by Brian Hughes with BASE 1 (AI). Automatic screening is not independent verification. Free to read, no account needed.`;
 
 export const COVENANT_TERMS = [
   { number: '01', title: 'Keep the source.', plain: 'Name the work and link to where it came from.' },

@@ -28,7 +28,7 @@ export const TWO_THINGS = {
   right: {
     label: 'This record',
     lines: [
-      'Built to Janine Selendy’s brief on climate solutions and crises.',
+      'Following Janine Selendy’s brief on climate solutions and crises.',
       'Built by Brian Hughes.',
       'Public to read, free to use, with every entry carrying its source.',
       'A room in it holds drawings, because drawings carry an argument further than a paragraph.',
