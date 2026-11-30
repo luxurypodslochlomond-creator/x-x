@@ -8,6 +8,7 @@ import MusicDeck from '@/components/climate/music/MusicDeck';
 import MusicFind from '@/components/climate/music/MusicFind';
 import MusicTerms from '@/components/climate/music/MusicTerms';
 import ThemeSignal from '@/components/climate/music/ThemeSignal';
+import RoomWaiting from '@/components/climate/music/RoomWaiting';
 import Transmission from '@/components/climate/Transmission';
 import { givenStamp } from '@/components/climate/music/stamp';
 
@@ -197,7 +198,15 @@ export default function ClimateMusic() {
               Show everything on the record
             </button>
           </div>
-        ) : null
+        ) : (
+          /* ── THE ROOM WHEN NOTHING STANDS ──────────────────────────────────────
+             It used to draw nothing here. Twenty masters sit on the record in draft
+             and not one is standing, so a musician arriving at the room met a blank
+             gap between the hold note and the terms — which reads as a broken page,
+             not as a room waiting for the first piece. The plate says what the place
+             promises before it has anything to play. */
+          <RoomWaiting />
+        )
       ) : (
         <>
           {/* The rail — only when there is more than one track to choose between. */}
