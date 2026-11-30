@@ -32,6 +32,20 @@ export default function RecordHomeVoice({ copy }) {
           <span className="text-cartoon-sun">{copy.title_b}</span>{' '}
           {copy.title_c}
         </h1>
+
+        {/* ── THE ONE LINE THAT SAYS WHAT THIS IS ────────────────────────────────────
+            Brian, 30 November: "nothing really explains". He was right, and the fault was
+            smaller than it looked: the explanation was already written — copy.sub, in every
+            language this page carries — and had never been rendered anywhere. One line, under
+            the title, and it is the whole answer: what is happening, what is working, and who
+            is doing something about it.
+
+            A band was tried here first and taken out again the same hour: four paragraphs on
+            a beige slab between the painting and the four rooms, explaining the place and
+            burying the page. The sentence is enough. The page behind it is the proof. */}
+        <p className="record-header-type mx-auto mt-3 max-w-[54ch] text-sm leading-relaxed text-record-bone/85 lg:text-base">
+          {copy.sub}
+        </p>
         {/* ── ONE DOOR, AND EVERY ROOM BEHIND IT ────────────────────────────────────
             There were two yellow plates here, and the second one — "Post to LinkedIn" —
             was a garish patch over a fault that belonged to the share itself: on live, the
