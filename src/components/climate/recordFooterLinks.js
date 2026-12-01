@@ -214,17 +214,26 @@ const DOORS_DOOR = {
   what: 'Three doors: a problem, a fix, or something you can do — every card a real entry.',
 };
 
+// ── ONE ROW. FOUR DOORS AND THE INDEX. THAT IS THE WHOLE MASTHEAD ON A PHONE. ──
+// Brian, 1 December, holding it: "check the top nav now it's crazy too many haha". He was
+// right, and the fault was mine, not the doors'. Each row had been argued for on its own
+// merits — Method and Founder because a sceptic checks them first, Seals because it is the
+// other half of what can be checked, Doors because a room nobody is offered is a room
+// nobody enters — and every one of those arguments was true. Ten of them added up to a
+// masthead that was taller than the headline beneath it. An argument can be right ten
+// times and still be wrong once you stand back.
+//
+// So the phone's masthead is one row again: what is on the record, what changed, the mark
+// the record rests on, the drawings it was given, and the index of everything else. Five
+// cells, and x = x still stands in the middle of them, which was the one thing the extra
+// rows were built to protect and which one row keeps for free.
+//
+// Nothing is lost, because nothing was ever only here: Map and BASE 1 are the other two
+// ways in on the sheet, Method is under "Kept honest", Founder and Seals are under
+// "Elsewhere", and Doors joins them there. A door one tap further in is a door; eleven
+// doors competing on one glass is a wall of small words, and a reader stops reading walls.
 export const PHONE_NAV_ROWS = [
-  PRIMARY_NAV,
-  // ── THE DOORS, ON THE PHONE, WHERE HE WAS LOOKING ─────────────────────────────
-  // The room was put on the desk's second row first, and on a handset it simply was not
-  // there: the desk row is hidden below the wide breakpoint, so the one person it was built
-  // for opened the record on his phone and found nothing. A door that only exists on the
-  // screen nobody is holding is not a door.
-  //
-  // It stands on the quieter row, after the record's account of itself, because that is the
-  // row a reader reaches once they have taken the record in and want to know how to read it.
-  [RAIL_SECOND_NAV[0], DESK_FOUNDER, RAIL_SECOND_NAV[1], SEALS_DOOR, DOORS_DOOR],
+  [PRIMARY_NAV[0], PRIMARY_NAV[1], PLATFORM_DOOR, PRIMARY_NAV[4]],
 ];
 
 // ── TWO ROWS ON A DESK, BECAUSE A SHEET WAS DOING A MASTHEAD'S JOB ────────────
@@ -330,6 +339,11 @@ export const ELSEWHERE_NAV = [
   // is right — a roll is not a room everybody walks into, and a volunteer's few lines
   // should not be dressed up as a feed.
   { label: 'Who witnesses', to: '/ClimateRoll', what: 'The people on the record’s list, in their own words, and what they have signed.' },
+  // ── DOORS COMES OFF THE PHONE'S MASTHEAD AND LANDS HERE ──────────────────────
+  // Not deleted, not judged: it is the fourth room of the record and a reader who wants it
+  // can still open it. It simply stopped earning a cell on the one screen where cells are
+  // scarcest. It sits beside the rooms a reader goes looking for, which is now what it is.
+  DOORS_DOOR,
   { label: 'Host the record', to: '/ClimateHost', what: 'What carrying the record involves.' },
   // Support is off the record's doors at Janine's request, 9 November: "Donations can be
   // handled by a host. Please save this… for when we are discussing with a potential

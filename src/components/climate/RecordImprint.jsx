@@ -7,35 +7,21 @@ import { MarkExplore } from '@/components/climate/RecordFootMarks';
 import RecordDeskDoors from '@/components/climate/RecordDeskDoors';
 import '@/components/climate/record-navigator.css';
 
-// ── TWO ROWS, AND SMALLER MARKS BECAUSE THERE ARE MORE DOORS ──────────────────
-// Brian, 19 November: "method why and founder should be in nav too bro at top need to reduce
-// size on mobile and add them right sequence bro… and can BASE 1 be in middle bri please."
+// ── BACK TO ONE ROW, BECAUSE TEN DOORS WAS A WALL OF SMALL WORDS ──────────────
+// Brian, 1 December, holding it: "check the top nav now it's crazy too many haha".
 //
-// Three doors were missing from the one screen most readers hold the record on: why it
-// exists, how an entry is checked, and whose name is on it. Those three are the record's
-// whole claim to being believed, and on a phone all of them were behind a sheet you had to
-// know to open.
+// Two rows of five had been built door by door, and every door had a good reason: Method
+// and Founder because a sceptic checks them first, Seals because it is the other half of
+// what can be checked, Doors because a room nobody is offered is a room nobody enters. All
+// of those reasons still hold. Together they made a masthead taller than the headline
+// under it, which is the one thing a masthead must never be.
 //
-// So the phone's rail is two rows. The top row is the five ways in, unchanged in order and
-// with BASE 1 exactly in the middle of them — the same position it holds on a desk, which
-// is the point: a door that moves between screens is two doors. The second row is the
-// record's own account of itself — Method, Founder, x = x, Seals — and then Explore, last,
-// under the thumb, where the index of everything else has always been.
-//
-// ── AND x = x IS IN THE MIDDLE OF THAT ROW, WHICH IT WAS NOT ────────────────────
-// Brian, 19 November: "bri x=x isn't in middle in mobile looks coolasfuck on desktop
-// though bro". Four cells — three doors and Explore — have no middle, so the covenant sat a
-// cell left of centre while the same mark stood dead centre on a desk. The fingerprints
-// joined the row, the row became five cells, and x = x stands in the third: the middle on
-// both glasses. See PHONE_NAV_ROWS for the arithmetic in full.
-//
-// Ten doors in the height of two rows, because the marks give height back: twenty-four on
-// the row a reader arrives with, nineteen on the quieter row beneath it, captions at nine
-// and eight. The header ends up shorter than it was with two rows of three, and it carries
-// five more ways in.
-const ROW_1_CELL = 'min-w-0 !min-h-10';
-const ROW_2_CELL = 'min-w-0 !min-h-8';
-const ROW_SIZE = [24, 19];
+// So the phone carries one row of five: what is on the record, what changed, x = x, the
+// drawings, and the index. The marks come back up to twenty-six, because the row has the
+// room again, and the header loses a whole line. Everything that came off is one tap away
+// in the sheet — none of it was ever only here.
+const ROW_1_CELL = 'min-w-0 !min-h-11';
+const ROW_SIZE = [26];
 
 export default function RecordImprint({ onOpenContents, contentsOpen }) {
   const { pathname } = useLocation();
@@ -45,11 +31,11 @@ export default function RecordImprint({ onOpenContents, contentsOpen }) {
       <nav aria-label="The record's doors" className="rec-mast-doors w-full lg:hidden">
         {PHONE_NAV_ROWS.map((tier, index) => {
           const last = index === PHONE_NAV_ROWS.length - 1;
-          const cell = index === 0 ? ROW_1_CELL : ROW_2_CELL;
+          const cell = ROW_1_CELL;
           return (
             <div
               key={index}
-              className={`rec-mast-row grid items-stretch gap-x-1 ${index === 0 ? 'rec-mast-row-1' : 'rec-mast-row-2 mt-0.5 border-t border-record-ink/15 pt-1'}`}
+              className="rec-mast-row rec-mast-row-1 grid items-stretch gap-x-1"
               style={{ gridTemplateColumns: `repeat(${tier.length + (last ? 1 : 0)}, minmax(0, 1fr))` }}
             >
               {tier.map(({ label, to, what, plainCase }) => (
@@ -59,7 +45,7 @@ export default function RecordImprint({ onOpenContents, contentsOpen }) {
                   label={label}
                   plainCase={plainCase}
                   what={what}
-                  size={ROW_SIZE[index] || ROW_SIZE[1]}
+                  size={ROW_SIZE[index] || ROW_SIZE[0]}
                   active={pathname === to}
                   className={cell}
                 />
@@ -74,7 +60,7 @@ export default function RecordImprint({ onOpenContents, contentsOpen }) {
                   label="Explore"
                   what="Every door on the record in one place — easy to find, nothing hidden."
                   mark={MarkExplore}
-                  size={ROW_SIZE[1]}
+                  size={ROW_SIZE[0]}
                   asButton
                   onClick={onOpenContents}
                   expanded={contentsOpen}
