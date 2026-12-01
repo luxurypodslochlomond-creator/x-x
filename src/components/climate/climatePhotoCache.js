@@ -20,15 +20,13 @@ export async function storeClimatePhotos(photos) {
   if (link?.saveData || /2g/.test(link?.effectiveType || '')) return;
   try {
     const cache = await caches.open(PHOTO_CACHE);
-    for (let i = 0; i < photos.length; i += 4) {
-      await Promise.all(photos.slice(i, i + 4).map(async ({ image_url }) => {
-        if (await cache.match(image_url)) return;
-        const response = await fetch(image_url, { credentials: 'omit', signal: AbortSignal.timeout(15000) });
-        if (response.ok && response.headers.get('content-type')?.startsWith('image/')) await cache.put(image_url, response);
-      }));
-    }
-    const current = new Set(photos.map(photo => photo.image_url));
-    await Promise.all((await cache.keys()).filter(request => !current.has(request.url)).map(request => cache.delete(request)));
+    // Called after an image loads. Reuse the browser's copy, rather than starting
+    // a second set of downloads while the page is trying to open.
+    await Promise.all(photos.filter(photo => !photo.display_url).map(async ({ image_url }) => {
+      if (await cache.match(image_url)) return;
+      const response = await fetch(image_url, { cache: 'force-cache', credentials: 'omit', signal: AbortSignal.timeout(15000) });
+      if (response.ok && response.headers.get('content-type')?.startsWith('image/')) await cache.put(image_url, response);
+    }));
   } catch { /* Offline saving is optional when storage or connectivity is unavailable. */ }
 }
 

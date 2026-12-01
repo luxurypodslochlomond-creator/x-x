@@ -22,7 +22,7 @@ import SubjectMark from '@/components/climate/SubjectMark';
 export default function SubjectHand({ subjects = [], selected = 'all', onSelect }) {
   if (!subjects.length) return null;
   return (
-    <div className="mt-3">
+    <div className="record-subject-hand mt-3">
       <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-record-muted">
         {subjects.length} {subjects.length === 1 ? 'subject' : 'subjects'} on the record
       </p>

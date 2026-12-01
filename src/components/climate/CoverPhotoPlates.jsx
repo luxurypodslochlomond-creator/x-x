@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import useClimatePhotos from '@/components/climate/useClimatePhotos';
 import ClimatePhotoViewer from '@/components/climate/ClimatePhotoViewer';
+import RecordPhotoImage from '@/components/climate/RecordPhotoImage';
 
 // ── THE PHOTOGRAPHS SIT UNDER THE COVER, WHERE THEY ARE EVIDENCE ───────────────
 // Three credited photographs were mounted a screen and a half down the page — under the
@@ -26,10 +27,12 @@ export default function CoverPhotoPlates() {
   const { photos, loading, error } = useClimatePhotos();
   const [openAt, setOpenAt] = useState(null);
 
-  if (loading || error || !photos.length) return null;
+  if (loading) return <div className="record-photo-reserved" role="status"><span className="sr-only">Loading photographs</span></div>;
+  if (error && !photos.length) return <p className="record-photo-note">Photographs are unavailable just now. The record is still open below.</p>;
+  if (!photos.length) return null;
 
   return (
-    <section aria-label="Photographs on the record" className="mt-4 mb-1">
+    <section aria-label="Photographs on the record" className="record-cover-photographs mt-4 mb-1">
       <div className="climate-photo-rail flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain">
         {photos.map((photo, i) => (
           <figure key={photo.id} className="m-0 w-[74%] shrink-0 snap-start sm:w-auto sm:min-w-0 sm:flex-1">
@@ -39,14 +42,7 @@ export default function CoverPhotoPlates() {
               aria-label={`Open larger: ${photo.caption || photo.credit}`}
               className="block w-full border-2 border-record-ink bg-record-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-record-mark"
             >
-              <img
-                src={photo.display_url || photo.image_url}
-                alt={photo.caption || 'Photograph on the record'}
-                loading={i === 0 ? 'eager' : 'lazy'}
-                decoding="async"
-                draggable="false"
-                className="block aspect-[3/2] w-full object-cover"
-              />
+              <RecordPhotoImage photo={photo} priority={i === 0} />
             </button>
             <figcaption className="mt-1.5">
               {photo.caption && (

@@ -23,19 +23,26 @@ const isBorrowed = (candidate) => {
   return STOCK_HOSTS.test(src) || KNOWN_STOCK.includes(src);
 };
 
-export default function useRecordImage(entry, { entryOnly = false } = {}) {
+export default function useRecordImage(entry, { entryOnly = false, compact = false } = {}) {
   const [failed, setFailed] = useState([]);
   const cover = window.matchMedia('(max-width: 639px)').matches ? RECORD_COVER_SCREEN : IMAGES.cover;
-  const category = entry?.entry_type === 'solution' ? CATEGORY_IMAGE(entry.category) : null;
+  const category = compact || entry?.entry_type === 'solution' ? CATEGORY_IMAGE(entry.category) : null;
   const candidates = [
     entry?.image_url && { src: entry.image_url, credit: entry.image_credit, illustrative: false },
-    !entryOnly && category && {
+    !entryOnly && category && !(compact && category === IMAGES.mangroves) && {
       src: category,
       credit: category === IMAGES.mangroves ? 'Illustration · generated for the record' : 'Illustrative photograph · Unsplash',
       illustrative: true,
     },
-    !entryOnly && { src: cover, credit: 'Cover artwork · painted for the record', illustrative: true },
-  ].filter(Boolean);
+    !entryOnly && !compact && { src: cover, credit: 'Cover artwork · painted for the record', illustrative: true },
+  ].filter(Boolean).map(candidate => {
+    if (!compact || !candidate.src.startsWith('https://images.unsplash.com/')) return candidate;
+    const url = new URL(candidate.src);
+    url.searchParams.set('w', '240');
+    url.searchParams.set('q', '65');
+    url.searchParams.set('auto', 'format');
+    return { ...candidate, src: url.toString() };
+  });
   const image = candidates.find(candidate => !failed.includes(candidate.src));
   return {
     ...image,

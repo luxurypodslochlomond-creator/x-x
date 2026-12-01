@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
-import { offlineClimatePhotos, savedClimatePhotos, saveClimatePhotos, storeClimatePhotos } from '@/components/climate/climatePhotoCache';
+import { offlineClimatePhotos, savedClimatePhotos, saveClimatePhotos } from '@/components/climate/climatePhotoCache';
 
 const EMPTY = [];
 export default function useClimatePhotos() {
@@ -18,7 +18,6 @@ export default function useClimatePhotos() {
       const page = await base44.entities.ClimatePhoto.filter({ status: 'published' }, { sort: 'sort_order', limit: 40 });
       const photos = page.items ?? page;
       saveClimatePhotos(photos);
-      void storeClimatePhotos(photos);
       return photos;
     },
   });

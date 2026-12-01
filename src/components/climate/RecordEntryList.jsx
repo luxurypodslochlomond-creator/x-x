@@ -1,25 +1,24 @@
 import React, { useEffect, useState } from 'react';
 import SolutionCard from './SolutionCard';
 import RecordEntryRow from './RecordEntryRow';
+import RecordPhoneEntry from '@/components/climate/RecordPhoneEntry';
 
-// ── ONE LIST, TWO WAYS OF SETTING IT ────────────────────────────────────────────
-// A desk gets the plates; a handset keeps the cards it already had, two across, untouched.
-// The switch is real rather than a pair of hidden copies, so a phone never downloads the
-// photographs of a layout it is not showing.
+// Render only the current layout. Phones request thumbnail-sized pictures;
+// desktop plates and the tablet cards keep their established presentation.
 export default function RecordEntryList({ items = [] }) {
-  const [isDesk, setIsDesk] = useState(
-    () => typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches,
-  );
-
+  const [size, setSize] = useState(() => window.innerWidth >= 1024 ? 'desk' : window.innerWidth < 640 ? 'phone' : 'tablet');
   useEffect(() => {
-    const mq = window.matchMedia('(min-width: 1024px)');
-    const sync = () => setIsDesk(mq.matches);
+    const desk = window.matchMedia('(min-width: 1024px)');
+    const phone = window.matchMedia('(max-width: 639px)');
+    const sync = () => setSize(desk.matches ? 'desk' : phone.matches ? 'phone' : 'tablet');
     sync();
-    mq.addEventListener('change', sync);
-    return () => mq.removeEventListener('change', sync);
+    [desk, phone].forEach(mq => mq.addEventListener('change', sync));
+    return () => [desk, phone].forEach(mq => mq.removeEventListener('change', sync));
   }, []);
 
-  if (isDesk) {
+  if (size === 'phone') return <div className="record-phone-entries">{items.map(item => <RecordPhoneEntry key={item.id} item={item} />)}</div>;
+
+  if (size === 'desk') {
     return (
       <div className="record-desktop-entry-grid">
         {items.map((item, i) => (

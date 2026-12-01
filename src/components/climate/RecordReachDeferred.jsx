@@ -40,7 +40,7 @@ export default function RecordReachDeferred() {
   }, []);
 
   return (
-    <div ref={marker}>
+    <div ref={marker} className="record-reach-reserved">
       {near ? (
         <Suspense fallback={null}>
           <RecordReachEarth />

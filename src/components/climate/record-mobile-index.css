@@ -1,97 +1,93 @@
-/* Mobile browsing is one compact index, not a second gallery of the same entries. */
+/* Phone layout has one owner. Desktop and tablet keep their existing compositions. */
 @media screen and (max-width: 639px) {
-  /* The existing three-room band stays reachable. It uses x=x's yellow, marks and
-     ruled divisions, not another navigation design or another copy of the controls. */
   #root .record-home-page { display: flex; flex-direction: column; }
   #root .record-home-page .record-home-flow { display: contents; }
-  #root .record-home-page .record-home-doors {
-    position: sticky;
-    top: var(--record-masthead, 12rem);
-    z-index: 30;
-    margin-inline: 0;
-    background: rgb(var(--record-signal));
-  }
-  #root .record-home-page .record-room-nav {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    background: rgb(var(--record-signal));
-  }
-  #root .record-home-page .record-room-cell { min-width: 0; border: 0; }
-  #root .record-home-page .record-room-cell + .record-room-cell { border-inline-start: 1px solid rgb(var(--record-ink) / .2); }
-  #root .record-home-page .record-room-link { width: 100%; min-height: 82px; height: 100%; align-items: center; justify-content: center; gap: .35rem; padding: .65rem .35rem; border: 0; }
-  #root .record-home-page .record-room-drawing { margin: 0; block-size: 2.25rem; }
-  #root .record-home-page .record-room-drawing svg { inline-size: 2.25rem; block-size: 2.25rem; }
-  #root .record-home-page .record-room-label { justify-content: center; flex-wrap: wrap; gap: .3rem; font-size: .8125rem; letter-spacing: 0; text-transform: none; color: rgb(var(--record-ink)); }
-  #root .record-home-page .record-room-count { font-size: .75rem; letter-spacing: 0; color: rgb(var(--record-ink) / .75); }
-  #root .record-home-page .record-room-link .record-description { display: none; }
-  #root .record-home-page .record-room-link[aria-pressed="true"] {
-    background: rgb(var(--record-ink) / .08);
-    box-shadow: inset 0 -3px 0 rgb(var(--record-mark));
-  }
-  #root .record-home-page .record-home-entry-toolbar > p:first-child { color: rgb(var(--record-red)); }
-  #root .record-home-page .record-featured-section { display: none; }
-  #root .record-home-page .record-card-grid { gap: 0; }
-  #root .record-home-page .record-entry-plate {
-    display: grid;
-    grid-template-columns: 4.5rem minmax(0, 1fr);
-    align-items: start;
-    gap: .5rem .85rem;
-    height: auto;
-    padding: 1rem 0;
-    border: 0;
-    border-bottom: 1px solid rgb(var(--record-ink) / .18);
-    background: transparent;
-    box-shadow: none;
-  }
-  #root .record-home-page .record-entry-plate[data-has-image="false"] { grid-template-columns: minmax(0, 1fr); }
-  #root .record-home-page .record-entry-image { display: block; position: relative; inline-size: 4.5rem; aspect-ratio: 1; }
-  #root .record-home-page .record-entry-image > img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
-  #root .record-home-page .record-entry-image > span { display: none; }
-  #root .record-home-page .record-entry-credit { display: block; grid-column: 1 / -1; color: rgb(var(--record-muted)); font-size: .6875rem; line-height: 1.4; }
-  #root .record-home-page .record-entry-copy { min-width: 0; padding: 0; border: 0; background: transparent; }
-  #root .record-home-page .record-entry-copy > div { margin-bottom: .35rem; gap: .4rem; }
-  #root .record-home-page .record-entry-copy .record-header-type { letter-spacing: 0 !important; text-transform: none; }
-  #root .record-home-page .record-entry-copy h3 { font-size: 1rem; line-height: 1.35 !important; font-weight: 700 !important; }
-  #root .record-home-page .record-entry-copy span.record-header-type { padding: 0; background: transparent; color: rgb(var(--record-muted)); font-size: .75rem !important; }
-  #root .record-home-page .record-section-heading h2 { font-size: 1.5rem !important; line-height: 1.2 !important; }
-  #root .record-home-page .record-section-heading { margin-bottom: .6rem; }
+  #root .record-home-page .record-home-voice-band { order: 0; }
+  #root .record-home-page .record-home-doors { order: 1; }
+  #root .record-home-page .record-home-subjects { order: 2; }
+  #root .record-home-page .record-home-entry-toolbar { order: 3; }
+  #root .record-home-page .record-home-photographs { order: 4; }
+  #root .record-home-page .record-home-reach { order: 5; }
+  #root .record-home-page .record-home-tally { order: 6; }
+  #root .record-home-page .record-entry-sections { order: 7; }
+  #root .record-home-page .record-home-sections { order: 8; }
 
-  /* One paper ground below the yellow rooms. In particular, Actions is nested in a
-     wrapper: the old direct-section selector left it black with dark text on it. */
-  #root .record-home-page :is(.record-home-entry-toolbar, .record-home-photographs, .record-home-subjects, .record-home-tally, .record-home-reach, .record-entry-sections, .record-home-sections) {
-    margin: 0;
-    background: rgb(var(--record-paper));
-    color: rgb(var(--record-ink));
-    box-shadow: none;
-  }
-  #root .record-home-page .record-home-entry-toolbar { padding: 1rem 1.25rem; border: 0; }
-  #root .record-home-page .record-home-entry-toolbar > p:first-child { color: rgb(var(--record-ink)); font-size: .8125rem; letter-spacing: .02em; }
+  /* The purpose and the voice share a still opening, not a full-screen poster. */
+  #root .record-home-page .record-home-voice { padding: 1.6rem 1.25rem 1.35rem; gap: 1rem; }
+  #root .record-home-page .record-opening-title { font-size: 1.8rem; line-height: 1.16; letter-spacing: .025em; }
+  #root .climate-record .record-home-page[data-record-kind] .record-opening-title { color: rgb(var(--record-paper)); text-shadow: 0 2px 12px rgb(var(--record-ink) / .85); }
+  #root .climate-record .record-home-page[data-record-kind] .record-opening-title span { color: rgb(var(--record-signal)); }
+  #root .record-home-page .record-home-quotation { gap: .4rem; padding-top: .65rem; }
+  #root .record-home-page .record-home-quotation > blockquote { font-size: 1rem; line-height: 1.45; letter-spacing: .015em !important; text-transform: none; }
+  #root .record-home-page .record-home-quotation > p { align-self: center; font-size: .625rem; letter-spacing: .08em !important; }
+  #root .record-home-page .record-home-quotation > div { padding: .4rem .5rem; }
+  #root .record-home-page .record-home-pass > span { font-size: .65rem; letter-spacing: .08em !important; }
+
+  /* One compact, thumb-sized rail. The measured masthead offset remains authoritative. */
+  #root .record-home-page .record-home-doors { position: sticky; top: var(--record-masthead, 10rem); z-index: 30; margin: 0; background: rgb(var(--record-signal)); }
+  #root .record-home-page .record-room-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); background: rgb(var(--record-signal)); }
+  #root .record-home-page .record-room-cell { min-width: 0; border: 0; }
+  #root .record-home-page .record-room-cell + .record-room-cell { border-inline-start: 1px solid rgb(var(--record-ink) / .18); }
+  #root .record-home-page .record-room-link { width: 100%; min-height: 64px; height: 100%; align-items: center; justify-content: center; gap: .25rem; padding: .45rem .3rem; border: 0; }
+  #root .record-home-page .record-room-drawing { margin: 0; block-size: 1.65rem; }
+  #root .record-home-page .record-room-drawing svg { inline-size: 1.65rem; block-size: 1.65rem; }
+  #root .record-home-page .record-room-label { justify-content: center; flex-wrap: wrap; gap: .3rem; font-size: .875rem; letter-spacing: 0; text-transform: none; color: rgb(var(--record-ink)); }
+  #root .record-home-page .record-room-count { font-size: .75rem; letter-spacing: 0; color: rgb(var(--record-ink) / .7); }
+  #root .record-home-page .record-room-link .record-description { display: none; }
+  #root .record-home-page .record-room-link[aria-pressed="true"] { background: rgb(var(--record-ink) / .07); box-shadow: inset 0 -3px 0 rgb(var(--record-kind-ink, var(--record-mark))); }
+
+  #root .record-home-page :is(.record-home-entry-toolbar, .record-home-photographs, .record-home-subjects, .record-home-tally, .record-home-reach, .record-entry-sections, .record-home-sections) { margin: 0; background: rgb(var(--record-paper)); color: rgb(var(--record-ink)); box-shadow: none; }
+  #root .record-home-page .record-home-subjects { padding: .85rem 1.25rem 0; }
+  /* Every subject is named in the existing picker. No second shelf of anonymous glyphs. */
+  #root .record-home-page .record-subject-hand { display: none; }
+  #root .record-home-page .record-home-entry-toolbar { padding: 1rem 1.25rem .75rem; border: 0; }
+  #root .record-home-page .record-home-entry-toolbar > p:first-child { color: rgb(var(--record-ink)); font-family: var(--font-record-ui); font-size: .75rem; font-weight: 700; letter-spacing: .07em; }
+  #root .record-home-page .record-home-entry-toolbar .record-add-intro { font-size: .875rem !important; line-height: 1.5 !important; margin-top: .35rem; }
+  #root .record-home-page .record-home-entry-toolbar > div { margin-top: .65rem; }
   #root .record-home-page .record-add-doors { gap: 0 1rem; }
-  #root .record-home-page .record-add-door { justify-content: flex-start; min-height: 44px; padding: .5rem 0; border: 0; border-bottom: 1px solid rgb(var(--record-ink) / .2); background: transparent; text-align: start; }
-  #root .record-home-page .record-add-door > span:last-child { font-family: var(--font-record-ui); font-size: .8125rem; letter-spacing: 0; text-transform: none; }
-  #root .record-home-page .record-add-source-note { font-family: var(--font-record-ui); font-size: .8125rem; line-height: 1.5; margin-top: .7rem; }
-  #root .record-home-page .record-home-photographs { padding: .5rem 1.25rem 1rem; }
+  #root .record-home-page .record-add-door { justify-content: flex-start; min-height: 58px; gap: .5rem; padding: .6rem 0; border: 0; border-bottom: 1px solid rgb(var(--record-ink) / .2); background: transparent; text-align: start; }
+  #root .record-home-page .record-add-mark { display: inline-flex; }
+  #root .record-home-page .record-add-plus { order: 2; margin-inline-start: auto; font-size: 1rem; }
+  #root .record-home-page .record-add-door > span:last-child { font-family: var(--font-record-ui); font-size: .875rem; font-weight: 700; letter-spacing: 0; text-transform: none; }
+  #root .record-home-page .record-add-source-note { margin-top: .5rem; font-family: var(--font-record-ui); font-size: .75rem !important; line-height: 1.5 !important; }
+  #root .record-home-page .record-add-source-note a { min-height: 44px; }
+
+  /* A reserved photograph frame cannot suddenly insert a section above the reader. */
+  #root .record-home-page .record-home-photographs { padding: .25rem 1.25rem 1rem; }
   #root .record-home-page .record-cover-plate { border: 0; background: transparent; box-shadow: none; padding: 0; }
   #root .record-home-page .record-cover-plate > div { padding: 0; }
   #root .record-home-page .record-cover-plate section { margin: 0; }
-  #root .record-home-page .climate-photo-rail button { border: 0; }
-  #root .record-home-page .record-home-photographs figcaption { padding: 0; background: transparent; }
+  #root .record-home-page .record-cover-photographs, #root .record-home-page .record-photo-reserved { min-height: calc((100vw - 2.5rem) * .74 * .6667 + 6.5rem); }
+  #root .record-home-page .record-photo-reserved { background: rgb(var(--record-bone)); }
+  #root .record-home-page .record-cover-photographs figure { display: flex; flex-direction: column; }
+  #root .record-home-page .climate-photo-rail button { border: 0; background: rgb(var(--record-bone)); }
+  #root .record-home-page .record-home-photographs figcaption { min-height: 4.5rem; padding: .4rem 0 0; background: transparent; }
   #root .record-home-page .record-home-photographs figcaption > span { font-family: var(--font-record-ui); font-size: .6875rem; line-height: 1.4; letter-spacing: 0; text-transform: none; }
-  #root .record-home-page .record-home-reach { border-block: 1px solid rgb(var(--record-ink) / .12); padding: .75rem 1.25rem; }
+  #root .record-home-page .record-home-reach { border-block: 1px solid rgb(var(--record-ink) / .12); padding: .6rem 1.25rem; }
   #root .record-home-page .record-home-reach :is(p, span, svg) { color: rgb(var(--record-muted)); }
-  #root .record-home-page .record-home-tally { padding: .75rem 1.25rem 0; }
+  #root .record-home-page .record-home-tally { padding: .65rem 1.25rem 0; gap: .15rem; }
   #root .record-home-page .record-home-tally > span { color: rgb(var(--record-muted)); font-size: .6875rem; }
-  #root .record-home-page .record-home-subjects { padding: .75rem 1.25rem; }
-  #root .record-home-page .record-entry-sections .record-image-section,
-  #root .record-home-page .record-home-sections section {
-    margin: 0; padding: 1.25rem; border: 0; background: transparent; box-shadow: none;
-  }
-  #root .climate-record .record-pages .record-home-page .record-section-heading { padding: .8rem 0 0; border-top: 2px solid rgb(var(--record-kind-ink, var(--record-ink))); background: transparent; box-shadow: none; }
+  #root .record-home-page .record-featured-section { display: none; }
+
+  /* Phone entries are rendered once, with small image requests and fixed geometry. */
+  #root .record-home-page .record-phone-entry { display: grid; grid-template-columns: 5rem minmax(0, 1fr); align-items: start; gap: .8rem; padding: 1.15rem 0; border-bottom: 1px solid rgb(var(--record-ink) / .17); text-decoration: none; color: rgb(var(--record-ink)); }
+  #root .record-home-page .record-phone-picture { display: grid; place-items: center; width: 5rem; height: 5rem; overflow: hidden; background: rgb(var(--record-bone)); }
+  #root .record-home-page .record-phone-picture img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  #root .record-home-page .record-phone-copy { display: flex; min-width: 0; flex-direction: column; gap: .4rem; }
+  #root .record-home-page .record-phone-copy h3 { margin: 0; font-family: var(--font-record-ui); font-size: 1.0625rem; font-weight: 700; line-height: 1.35; letter-spacing: -.015em !important; text-transform: none; }
+  #root .record-home-page .record-phone-source { color: rgb(var(--record-muted)); font-size: .75rem; line-height: 1.4; }
+  #root .record-home-page .record-phone-credit { color: rgb(var(--record-muted)); font-size: .6875rem; line-height: 1.4; }
+  #root .record-home-page .record-phone-entry:active { background: rgb(var(--record-bone) / .5); }
+  #root .record-home-page .record-phone-entry:focus-visible { outline: 2px solid rgb(var(--record-mark)); outline-offset: 3px; }
+
+  #root .record-home-page .record-entry-sections .record-image-section, #root .record-home-page .record-home-sections section { margin: 0; padding: 1.5rem 1.25rem; border: 0; background: transparent; box-shadow: none; }
+  #root .climate-record .record-pages .record-home-page .record-section-heading { margin-bottom: .5rem; padding: .8rem 0 0; border-top: 2px solid rgb(var(--record-kind-ink, var(--record-ink))); background: transparent; box-shadow: none; }
+  #root .record-home-page .record-section-heading h2 { font-size: 1.5rem !important; line-height: 1.2 !important; }
   #root .climate-record .record-pages .record-home-page .record-section-count { padding: 0; background: transparent; font-size: .8125rem; }
-  #root .record-home-page .record-room-add { display: inline-flex; width: auto; min-height: 44px; margin: 0 0 .5rem; padding: .5rem 0; border: 0; background: transparent; }
-  #root .record-home-page .record-room-add > span:last-child { font-family: var(--font-record-ui); font-size: .875rem; letter-spacing: 0; text-transform: none; text-decoration: underline; text-underline-offset: .25em; }
-  #root .record-home-page .record-action-entry,
-  #root .record-home-page .record-group-entry,
-  #root .record-home-page .record-definition-entry { min-height: 0; margin: 0; padding: 1rem 0; border: 0; border-bottom: 1px solid rgb(var(--record-ink) / .18); background: transparent; transform: none; box-shadow: none; }
+  #root .record-home-page .record-room-add { display: inline-flex; width: auto; min-height: 44px; margin: 0 0 .15rem; padding: .4rem 0; gap: .5rem; border: 0; background: transparent; }
+  #root .record-home-page .record-room-add-mark { display: inline-flex; }
+  #root .record-home-page .record-room-add > span:last-child { font-family: var(--font-record-ui); font-size: .875rem; font-weight: 700; letter-spacing: 0; text-transform: none; }
+  #root .record-home-page .record-action-entry, #root .record-home-page .record-group-entry, #root .record-home-page .record-definition-entry { min-height: 0; margin: 0; padding: 1rem 0; border: 0; border-bottom: 1px solid rgb(var(--record-ink) / .18); background: transparent; transform: none; box-shadow: none; }
   #root .record-home-page .record-action-entry > div { padding-inline: 0; }
   #root .record-home-page .record-group-entry > span { padding: 0; border: 0; background: transparent; color: rgb(var(--record-muted)); letter-spacing: .02em; }
   #root .record-home-page .record-group-entry h4 { font-size: 1.125rem; line-height: 1.3; }

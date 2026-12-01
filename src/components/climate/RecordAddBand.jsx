@@ -15,7 +15,7 @@ export default function RecordAddBand({ onPick, onWire }) {
       <p className="text-[11px] font-black font-mono uppercase tracking-[0.18em] text-record-signal">
         Add to the record
       </p>
-      <p className="mt-1.5 text-[15px] leading-snug text-record-ink max-w-2xl">
+      <p className="record-add-intro mt-1.5 text-[15px] leading-snug text-record-ink max-w-2xl">
         What is at risk, what works, or something people can join. Share what you know — no account needed.
       </p>
       <div className="mt-3">

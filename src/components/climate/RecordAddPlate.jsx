@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { RoomMarkCrisis, RoomMarkSolution, RoomMarkAction, RoomMarkGroups } from '@/components/climate/RoomMarks';
 
 // ── ONE WAY IN, SAID IN WORDS ───────────────────────────────────────────────────
 // Brian, 30 November: "it's still not obvious to me and looks like duplicate places."
@@ -16,24 +17,25 @@ import { Link } from 'react-router-dom';
 // like a button and says what it does. Same four kinds, same order (a crisis first,
 // because it is what is at risk), same handler as every other door on the page.
 const DOORS = [
-  { type: 'climate_crisis', label: 'Add a crisis', ink: 'text-record-red', edge: 'border-record-red' },
-  { type: 'solution', label: 'Add a solution', ink: 'text-record-botanical', edge: 'border-record-botanical' },
-  { type: 'action', label: 'Add an action', ink: 'text-record-action', edge: 'border-record-action' },
-  { type: 'group', label: 'Start a group', ink: 'text-record-ink', edge: 'border-record-ink' },
+  { type: 'climate_crisis', label: 'Add a crisis', ink: 'text-record-red', edge: 'border-record-red', Mark: RoomMarkCrisis },
+  { type: 'solution', label: 'Add a solution', ink: 'text-record-botanical', edge: 'border-record-botanical', Mark: RoomMarkSolution },
+  { type: 'action', label: 'Add an action', ink: 'text-record-action', edge: 'border-record-action', Mark: RoomMarkAction },
+  { type: 'group', label: 'Start a group', ink: 'text-record-ink', edge: 'border-record-ink', Mark: RoomMarkGroups },
 ];
 
 export default function RecordAddPlate({ onPick, onWire }) {
   return (
     <div>
       <div className="record-add-doors grid grid-cols-2 gap-2 lg:grid-cols-4">
-        {DOORS.map(({ type, label, ink, edge }) => (
+        {DOORS.map(({ type, label, ink, edge, Mark }) => (
           <button
             key={type}
             type="button"
             onClick={() => onPick(type)}
             className={`record-add-door flex min-h-[54px] items-center justify-center gap-1.5 border-2 bg-record-paper px-2 py-2.5 text-center active:bg-record-ink/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-record-mark ${edge} ${ink}`}
           >
-            <span aria-hidden="true" className="font-mono text-[15px] font-black leading-none">+</span>
+            <span aria-hidden="true" className="record-add-mark hidden shrink-0"><Mark size={24} /></span>
+            <span aria-hidden="true" className="record-add-plus font-mono text-[15px] font-black leading-none">+</span>
             <span className="font-mono text-[11px] font-black uppercase leading-tight tracking-[0.06em]">{label}</span>
           </button>
         ))}

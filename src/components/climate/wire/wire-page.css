@@ -207,13 +207,29 @@ html .climate-record[data-record-page="ClimateWire"] .record-book {
 }
 
 @media (max-width: 639px) {
-  #record-wire .wire-hero-inner { padding: 2rem 1rem 1.4rem; }
-  #record-wire .wire-keys { gap: .5rem .9rem; }
+  /* The updates come before the workshop note on a phone; nothing is removed. */
+  #record-wire { display: flex; flex-direction: column; background: rgb(var(--record-paper)); }
+  #record-wire .wire-hero { order: 0; }
+  #record-wire .news-index { order: 1; }
+  #record-wire .wire-event { order: 2; margin-top: 0; }
+  #record-wire .wire-hero-inner { padding: 1.5rem 1.25rem 1.25rem; }
+  #root #record-wire .wire-kicker { margin-bottom: .9rem; font-size: .6875rem !important; line-height: 1.5 !important; letter-spacing: .1em; }
+  #root #record-wire .wire-title { font-size: 2.75rem; line-height: 1.1 !important; letter-spacing: -.02em !important; }
+  #root #record-wire .wire-standfirst { margin-top: .75rem; font-size: .9375rem !important; line-height: 1.55 !important; }
+  #record-wire .wire-keys { gap: .4rem .9rem; margin-top: 1rem; }
+  #root #record-wire .wire-key { font-size: .8125rem !important; line-height: 1.45 !important; }
+  #record-wire .wire-hero-actions { margin-top: 1rem; }
   #record-wire .wire-hero-actions > * { flex: 1 1 100%; justify-content: space-between; }
+  #record-wire .wire-record-door { border: 0; padding-inline: 0; text-transform: none; letter-spacing: 0; font-size: .875rem; text-decoration: underline; text-underline-offset: .3em; }
+  #root #record-wire .wire-hero-foot { margin-top: .6rem; font-size: .6875rem !important; line-height: 1.5 !important; letter-spacing: .03em; text-transform: none; }
   #record-wire .news-index {
-    margin: 0 0 calc(1.5rem + env(safe-area-inset-bottom));
-    padding: 1.5rem 1rem 2rem;
+    width: 100%; margin: 0;
+    padding: 1.25rem 1.25rem 2rem;
+    background: rgb(var(--record-paper));
   }
+  #root #record-wire .wire-event-kicker { font-size: .6875rem !important; line-height: 1.5 !important; }
+  #root #record-wire .wire-event-line { font-size: .9375rem !important; line-height: 1.6 !important; }
+  #root #record-wire .wire-event-title { font-size: 1.5rem; line-height: 1.25 !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {
