@@ -215,6 +215,10 @@ const ClimateWireEntryPage = React.lazy(() => import('./pages/ClimateWireEntry')
 // One wire entry's own name as its address: /wire/antarctic-ozone-hole-closes
 const ClimateWireShortPage = React.lazy(() => import('./pages/ClimateWireShort'));
 const ClimateGuidePage = React.lazy(() => import('./pages/ClimateGuide'));
+// ── THE TEACHING GAME ──
+// Janine, 1 December: tie climate in with teaching games, on the platform. It deals real
+// entries from the record, so it has no content of its own to go stale.
+const ClimateGamePage = React.lazy(() => import('./pages/ClimateGame'));
 const ClimateMusicPage = React.lazy(() => import('./pages/ClimateMusic'));
 const ClimateCartoonsPage = React.lazy(() => import('./pages/ClimateCartoons'));
 const ClimateCartoonSheetPage = React.lazy(() => import('./pages/ClimateCartoonSheet'));
@@ -507,6 +511,11 @@ const AuthenticatedApp = () => {
           short one, because the card is what actually gets passed on. */}
       <Route path="/wire/:slug" element={<ClimateLayout currentPage="ClimateWire"><ClimateWireShortPage /></ClimateLayout>} />
       <Route path="/ClimateGuide" element={<ClimateLayout currentPage="ClimateGuide"><ClimateGuidePage /></ClimateLayout>} />
+      {/* ── THREE DOORS — the teaching game ──
+          /play is the address a child is given: sayable, typeable, and short enough to read
+          out in a classroom. It wears the record's shell, because the game is the record's. */}
+      <Route path="/ClimateGame" element={<ClimateLayout currentPage="ClimateGame"><ClimateGamePage /></ClimateLayout>} />
+      <Route path="/play" element={<ClimateLayout currentPage="ClimateGame"><ClimateGamePage /></ClimateLayout>} />
       <Route path="/ClimateMusic" element={<ClimateLayout currentPage="ClimateMusic"><ClimateMusicPage /></ClimateLayout>} />
       {/* ── THE ROOM OF CARTOONS ──
           Opened for Janine's 29 November workshop, prepared before the day rather than
