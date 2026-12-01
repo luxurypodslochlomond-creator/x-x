@@ -92,7 +92,13 @@ export default function ClimateGame() {
           <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-record-muted">
             You read {deck.length} of the record's entries. The rest are behind the doors.
           </p>
+          <p className="mt-3 text-[15px] leading-relaxed text-record-ink/80">
+            You have just read the record's grammar. Five things on it are small enough to do today.
+          </p>
           <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+            <Link to="/TogetherChangeClimate#small-gestures" className="font-body text-[13px] font-bold text-record-mark underline-offset-4 hover:underline">
+              Pick one and do it →
+            </Link>
             <Link to="/ClimateCartoons" className="font-body text-[13px] font-bold text-record-mark underline-offset-4 hover:underline">
               See the drawings on the wall →
             </Link>
