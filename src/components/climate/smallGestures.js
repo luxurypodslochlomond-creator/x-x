@@ -14,16 +14,16 @@
 export const GESTURE_STEPS = [
   {
     slug: 'repairing-knitwear',
-    label: 'Mend a sweater',
-    start: 'Pick the hole you keep ignoring.',
-    step: 'One hole, one seam, ten minutes. A needle and whatever yarn or thread you already have will do. It does not have to be invisible.',
+    label: 'Mend one thing',
+    start: 'Pick the thing you keep meaning to fix.',
+    step: 'One hole, one seam, ten minutes. A needle and whatever thread you already have will do, and so will a shoe, a bike puncture or a cracked phone case. It does not have to be invisible.',
     source: 'Repair What You Wear',
     guide: 'Watch the mends',
     href: 'https://repairwhatyouwear.com/knitwear-mends/',
   },
   {
     slug: 'buying-less',
-    label: 'Buy one thing less',
+    label: 'Use what you have',
     start: 'Before you buy it, look for it.',
     step: 'Check the cupboard, the drawer, the back of the wardrobe first. If it is not there, borrow it, mend it, or find it second-hand.',
     source: 'United Nations · ActNow',
@@ -56,6 +56,25 @@ export const GESTURE_STEPS = [
     source: 'WRAP · Love Food Hate Waste',
     guide: 'Storage and leftovers',
     href: 'https://www.lovefoodhatewaste.com/',
+  },
+  // ── THE ONE THAT IS EDUCATION ────────────────────────────────────────────────
+  // Brian, 1 December: "education coolasfuck stuff linked to this." The five above are
+  // Janine's list and they are northern — a wardrobe, a fridge, a bus. A child in Lagos,
+  // Jakarta or Kabul reads them and knows they were not written for her. This sixth one is
+  // the record's own, and it works in every country on earth because it needs nothing but a
+  // person to tell: play the game, then teach somebody the rule.
+  //
+  // It carries no outside source, and that is not laziness — it is the one gesture whose
+  // source is this record. Inventing a link for a gesture we cannot source would put the
+  // first lie on the record, which is the one thing it cannot survive.
+  {
+    slug: 'teach-it-once',
+    label: 'Teach it once',
+    start: 'One person, one true thing.',
+    step: 'Play the three doors, then teach somebody the rule: everything on this record is a problem, a fix, or something you can do. A fact told to one person travels further than a page nobody opens.',
+    source: 'This record · Three doors',
+    guide: 'Open the game',
+    href: '/play',
   },
 ].map((gesture) => ({ ...gesture, to: `/TogetherChangeClimate#gesture-${gesture.slug}` }));
 

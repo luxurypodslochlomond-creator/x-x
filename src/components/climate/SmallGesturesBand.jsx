@@ -15,7 +15,7 @@ export default function SmallGesturesBand({ onAdd }) {
     <section id="small-gestures" className="record-small-gestures px-4 pb-7 pt-9 lg:px-10 lg:pt-12">
       <RecordSectionHeading title="The smallest gestures" />
       <p className="mb-5 max-w-[46ch] text-base leading-relaxed text-record-muted">
-        Five things small enough to do today. Open one for the first move. If you have done it, put it on the record so someone else can copy you.
+        Six things small enough to do today. The first five came from one list, written in the north — a wardrobe, a fridge, a bus. The sixth is the record’s own and works anywhere: teach one person one true thing. Open any of them for the first move, and if you have done it, put it on the record so someone else can copy you.
       </p>
       <p className="mb-5">
         <Link to="/play" className="font-mono text-[11px] uppercase tracking-[0.16em] text-record-mark underline-offset-4 hover:underline">
@@ -26,7 +26,7 @@ export default function SmallGesturesBand({ onAdd }) {
         {doors.map((gesture, index) => <SmallGestureStep key={gesture.slug} gesture={gesture} index={index} onAdd={onAdd} />)}
       </div>
       <p className="mt-4 text-xs leading-relaxed text-record-muted">
-        From Janine Selendy’s own list.
+        The first five are from Janine Selendy’s own list. The gesture where you live is the one we want next — add it and it stands beside hers.
       </p>
       <GestureRationale />
     </section>
