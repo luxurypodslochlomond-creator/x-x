@@ -458,12 +458,27 @@ export const CONTENT_GROUPS = [
     // The same shelf, said in the record's own voice rather than a filing cabinet's: method,
     // corrections, the covenant, the terms and the privacy are all one claim, and the claim is
     // that nothing here is decided in the dark.
+    // ── THREE DOORS THE INDEX COULD NOT REACH AT ALL ─────────────────────────────
+    // Brian, 1 December: "can get description coolasfuck and go wherever too bro." The
+    // sheet could not. The ledger — what money actually does here, and the page a
+    // cartoonist is sent when he asks what a drawing is worth — was on the record and on
+    // no index. So was the room written for a reader whose job is to decide whether to
+    // believe us, and the written guide itself. A door that only exists in an address
+    // somebody once wrote down is not a door; it is a rumour.
+    //
+    // They belong on this shelf and not on another, because this is the shelf that answers
+    // the question they all answer: is any of this checkable. How an entry is checked, how
+    // to check us, the terms it is shared under, where the money went, and the whole thing
+    // written out in order. The line above them says so now instead of saying half of it.
     title: 'Kept honest',
-    line: 'How an entry is checked, and what was put right.',
+    line: 'How an entry is checked, what was put right, and what the money did.',
     doors: [
       FOOTER_NAV.find(({ to }) => to === '/ClimateMethod'),
+      { label: 'For a reader checking us', to: '/ClimateForReview', what: 'The six questions a panel, a funder or a journalist asks, answered in their order.' },
       COVENANT_DOOR,
+      { label: 'What money did', to: '/ClimateLedger', what: 'Every payment that moved, in the open — and what a drawing is worth here.' },
       ...TRUST_NAV,
+      FOOTER_NAV.find(({ to }) => to === '/ClimateGuide'),
     ],
   },
   {

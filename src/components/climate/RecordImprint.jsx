@@ -58,7 +58,7 @@ export default function RecordImprint({ onOpenContents, contentsOpen }) {
                 <RecordNavDoor
                   to="/ClimateGuide"
                   label="Explore"
-                  what="Every door on the record in one place — easy to find, nothing hidden."
+                  what="Every door on the record in one drawer — nothing hidden, and nothing you have to already know to find."
                   mark={MarkExplore}
                   size={ROW_SIZE[0]}
                   asButton
