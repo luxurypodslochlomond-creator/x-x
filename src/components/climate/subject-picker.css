@@ -12,8 +12,11 @@
   grid-auto-rows: minmax(0, 1fr);
   overflow-y: auto;
   overscroll-behavior: contain;
+  /* Rules between the rows only. A border on all four sides of every cell is what made
+     thirty-three marks read as a table: the vertical lines were doing the damage, because
+     a column of ruled boxes is a spreadsheet whatever is drawn inside them. An index is
+     ruled between its rows and open between its columns. */
   border-top: 1px solid rgb(var(--record-ink) / .15);
-  border-left: 1px solid rgb(var(--record-ink) / .15);
 }
 
 /* The caption is where a mark stops being a picture and starts being an argument. */
@@ -32,10 +35,10 @@
    choosing between stay visible underneath. */
 .subject-plate[data-inline="true"] { flex: none; }
 .subject-plate[data-inline="true"] .subject-plate-grid { flex: none; grid-auto-rows: auto; overflow: visible; }
-.subject-plate[data-inline="true"] .subject-plate-cell { min-height: 96px; gap: 6px; padding: 10px 8px; }
+.subject-plate[data-inline="true"] .subject-plate-cell { min-height: 106px; gap: 7px; padding: 12px 10px; }
 /* A drawing on a desk, not a poster: the mark takes a little less of the cell than it did
    when it was first opened here, so the name below it is never the smaller of the two. */
-.subject-plate[data-inline="true"] .subject-plate-cell > span:first-child { max-width: 56px; }
+.subject-plate[data-inline="true"] .subject-plate-cell > span:first-child { max-width: 62px; }
 .subject-plate[data-inline="true"] .subject-plate-caption { min-height: 0; }
 
 /* The pressed mark is marked in the record's own signal, never inverted: the marks are
@@ -54,7 +57,6 @@
   min-width: 0;
   min-height: 44px;
   padding: 5px 2px;
-  border-right: 1px solid rgb(var(--record-ink) / .15);
   border-bottom: 1px solid rgb(var(--record-ink) / .15);
   background: transparent;
   color: rgb(var(--record-ink));
@@ -84,15 +86,18 @@
   max-width: 100%;
   font-family: var(--font-record-ui);
   font-weight: 400;
-  font-size: 9.5px;
-  line-height: 1.15;
-  letter-spacing: .04em;
-  text-transform: uppercase;
+  /* Sentence case, at a size a person can actually read. Nine and a half pixels in caps
+     with tracking was the other half of the spreadsheet: thirty-three shouted labels, each
+     too small to say its own word. A caption names a drawing; it does not shout at it. */
+  font-size: 11px;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
   text-align: center;
   overflow-wrap: anywhere;
 }
 @media (min-width: 1024px) {
-  .subject-plate-name { font-size: 10px; letter-spacing: .02em; overflow-wrap: normal; hyphens: none; }
+  .subject-plate-name { font-size: 11.5px; letter-spacing: 0; overflow-wrap: normal; hyphens: none; }
 }
 
 .subject-plate-caption { flex: none; margin-top: .6rem; border-top: 2px solid rgb(var(--record-mark)); padding-top: .6rem; }

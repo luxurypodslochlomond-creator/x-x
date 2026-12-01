@@ -85,11 +85,17 @@ export default function SubjectPickerSheet({ open, onClose, subjects = [], total
   const press = (id) => { if (id === chosenId) go(id); else setChosenId(id); };
 
   const inline = !isPhone;
-  // A desk gets six across, not eight: eight in a panel this wide put a mark in a cell
-  // barely wider than the mark itself, which is what read as squashed. Six leaves the
-  // drawing air on both sides, and the plate is still four rows deep on one screen.
+  // ── A DESK GETS SIX ACROSS, AND NEVER EIGHT ─────────────────────────────────────
+  // Brian, 1 December: "in desktop all subject are open and go across the images — are you
+  // sure it's in right place?" He was looking at a fault this note had already argued
+  // against and the code then ignored: the comment said six, and the line under it picked
+  // eight for any plate with more than thirty marks, which is every plate the record has.
+  // Eight across on a desk spread thirty-three drawings right out to the edges of the page
+  // in cells barely wider than the drawings themselves — so it read as a spreadsheet laid
+  // over the record rather than as the record's index. Six now, at every size. It is a
+  // narrower block, it stops at an edge, and it no longer runs out across anything.
   const columns = inline
-    ? (items.length > 30 ? 8 : 6)
+    ? (items.length > 30 ? 6 : 5)
     : (items.length > 24 ? 5 : 4);
 
   const plate = (
