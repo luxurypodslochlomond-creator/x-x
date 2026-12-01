@@ -24,6 +24,7 @@ import {
   MarkTerms,
   MarkPrivacy,
   MarkWall,
+  MarkDoors,
 } from './RecordFootMarks';
 
 // ── ONE HAND FOR EVERY DOOR ────────────────────────────────────────────────────
@@ -73,6 +74,11 @@ const MARKS = {
   // said "cartoon", which is the medium; the door says "wall", which is the place. So the
   // mark is the place: a line with drawings pegged to it and one empty place still asking.
   '/ClimateCartoons': MarkWall,
+  // Three doors: the record's own grammar, and the room Janine asked for. It stands beside
+  // the wall because both are where a child meets the record — one by drawing on it, one by
+  // reading it. Without this line the door would fall back to the brief's folio and show a
+  // picture of a page under a word that says doors.
+  '/ClimateGame': MarkDoors,
 
   // ── WHAT IS WRITTEN ABOUT IT, AND WHAT IT COSTS TO CARRY ──────────────────────
   // Two marks were doing double duty on the sheet, and that, not the arithmetic, is what

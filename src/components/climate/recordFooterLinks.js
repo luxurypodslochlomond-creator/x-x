@@ -208,9 +208,23 @@ export const DESK_FOUNDER = {
 // One wording for the fingerprints' door, because it now stands in two rows.
 const SEALS_DOOR = { label: 'Seals', to: '/ClimateSeals', what: 'Check an entry’s fingerprint against the words on the page.' };
 
+const DOORS_DOOR = {
+  label: 'Doors',
+  to: '/ClimateGame',
+  what: 'Three doors: a problem, a fix, or something you can do — every card a real entry.',
+};
+
 export const PHONE_NAV_ROWS = [
   PRIMARY_NAV,
-  [RAIL_SECOND_NAV[0], DESK_FOUNDER, RAIL_SECOND_NAV[1], SEALS_DOOR],
+  // ── THE DOORS, ON THE PHONE, WHERE HE WAS LOOKING ─────────────────────────────
+  // The room was put on the desk's second row first, and on a handset it simply was not
+  // there: the desk row is hidden below the wide breakpoint, so the one person it was built
+  // for opened the record on his phone and found nothing. A door that only exists on the
+  // screen nobody is holding is not a door.
+  //
+  // It stands on the quieter row, after the record's account of itself, because that is the
+  // row a reader reaches once they have taken the record in and want to know how to read it.
+  [RAIL_SECOND_NAV[0], DESK_FOUNDER, RAIL_SECOND_NAV[1], SEALS_DOOR, DOORS_DOOR],
 ];
 
 // ── TWO ROWS ON A DESK, BECAUSE A SHEET WAS DOING A MASTHEAD'S JOB ────────────
