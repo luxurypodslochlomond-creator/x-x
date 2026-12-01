@@ -17,8 +17,11 @@
 // three together now weigh 1.6MB. Nothing was thrown away: the 4K canvas is still in the
 // media library exactly as it was painted, and these are cuts of it, not replacements for
 // it. If the record is ever printed, the original is the file to reach for.
-export const RECORD_COVER_SCREEN = 'https://base44.app/api/apps/6889f31e76713b9cd47e043c/files/mp/public/6889f31e76713b9cd47e043c/4fae11ec5a22cbaea1a70b11bc487563_record-cover-screen.jpg';
-export const RECORD_COVER_MOBILE = 'https://base44.app/api/apps/6889f31e76713b9cd47e043c/files/mp/public/6889f31e76713b9cd47e043c/a7d2ce8a69fd76dece275e4e018f7f09_record-cover-mobile.jpg';
+// The final address, not the app's own door to it. Every one of these used to answer with a
+// redirect to media.base44.com, so each picture cost a second round trip before its first
+// byte — on a phone, that is the pause before a picture appears. These are the same files.
+export const RECORD_COVER_SCREEN = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/4fae11ec5a22cbaea1a70b11bc487563_record-cover-screen.jpg';
+export const RECORD_COVER_MOBILE = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/a7d2ce8a69fd76dece275e4e018f7f09_record-cover-mobile.jpg';
 
 const IMAGES = {
   // THE COVER — painted for the record, so it is credited to nobody and borrowed from
@@ -33,7 +36,7 @@ const IMAGES = {
   // knife ridges catching light. Anything less and it is wallpaper pretending to be a painting.
   // 2880px cut of the same 4K canvas — 912KB instead of 29.6MB. See the note above: the
   // 4K original is untouched in the media library and is the file to print from.
-  cover: 'https://base44.app/api/apps/6889f31e76713b9cd47e043c/files/mp/public/6889f31e76713b9cd47e043c/c1b581fed21c6d3688347da58fb14138_record-cover-2880.jpg',
+  cover: 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/c1b581fed21c6d3688347da58fb14138_record-cover-2880.jpg',
   mangroves: 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/0a7d2c9d2_generated_image.png', // AI-generated permanent
   renewable: 'https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=900&q=70&auto=format',
   seagrass: 'https://images.unsplash.com/photo-1559825481-12a05cc00344?w=900&q=70&auto=format',

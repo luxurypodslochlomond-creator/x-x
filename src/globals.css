@@ -225,7 +225,7 @@ css
     #efe7d6 2px,
     #efe7d6 3px
   );
-  animation: twcc-scan 0.8s linear infinite;
+  animation: none;
 }
 
 @keyframes twcc-scan {

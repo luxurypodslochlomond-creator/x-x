@@ -41,7 +41,7 @@ import React from 'react';
    The words travel as the image's alt text, so the name is still there for a screen
    reader, for a search engine and for a slow connection that never gets the picture. */
 export const STONEYMOLLAN_LOGOTYPE =
-  'https://base44.app/api/apps/6889f31e76713b9cd47e043c/files/mp/public/6889f31e76713b9cd47e043c/5035f475e_stoneymollan-logotype.jpeg';
+  'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/5035f475e_stoneymollan-logotype.jpeg';
 
 export default function StoneymollanLogotype({ className = '' }) {
   return (

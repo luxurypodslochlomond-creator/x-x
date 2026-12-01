@@ -649,7 +649,10 @@ body [style*="font-family"]:not(.climate-record):not(.climate-record *):not(code
   z-index: 1;
   opacity: 0.03;
   background: repeating-linear-gradient(0deg, transparent, transparent 2px, #1a1612 2px, #1a1612 3px);
-  animation: twcc-scan 0.8s linear infinite;
+  /* The note below promised this was still on every screen. It was not: the animation was
+     still here, so the whole page repainted sixty times a second on every page, for a
+     movement at three per cent that nobody can see. Now it is true. */
+  animation: none;
 }
 @keyframes twcc-scan { 0% { background-position: 0 0; } 100% { background-position: 0 3px; } }
 

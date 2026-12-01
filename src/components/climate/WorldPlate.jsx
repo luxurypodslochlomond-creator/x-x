@@ -75,7 +75,7 @@ const GROUND = {
 
 // Public-domain Natural Earth 1:110m land, projected to the same 120 × 60 frame as the marks.
 // Stored locally to this app so no map tiles or external map service are needed.
-const WORLD_LAND = 'https://base44.app/api/apps/6889f31e76713b9cd47e043c/files/mp/public/6889f31e76713b9cd47e043c/161f79bf8_record-world-land.svg';
+const WORLD_LAND = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/161f79bf8_record-world-land.svg';
 
 export default function WorldPlate({ marks = [], lights = [], selectedId, onSelect, label, tone = 'paper', alive = false, onLight, selectedLightId }) {
   const d = useMemo(() => landDots(), []);

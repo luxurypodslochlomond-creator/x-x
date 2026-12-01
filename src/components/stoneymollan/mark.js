@@ -7,6 +7,6 @@
 // multiply, which drops the white out and leaves only his black: on a cream page it reads
 // as printed, not as a picture with a box around it.
 export const STONEYMOLLAN_MARK =
-  'https://base44.app/api/apps/6889f31e76713b9cd47e043c/files/mp/public/6889f31e76713b9cd47e043c/5ea4133d3_stoneymollan-mark.jpg';
+  'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/5ea4133d3_stoneymollan-mark.jpg';
 
 export const MARK_CREDIT = 'Mark · Andrew Shandy';

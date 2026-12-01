@@ -1,6 +1,8 @@
 // Byte-for-byte display copies of the permitted CEEW works. Original source URLs,
 // artist names and credits remain on the records; these copies avoid broken hotlinks.
-const files = 'https://base44.app/api/apps/6889f31e76713b9cd47e043c/files/mp/public/6889f31e76713b9cd47e043c/';
+// The storage host directly, not the app's door to it: that door answers with a redirect,
+// so every drawing on the wall cost a second round trip before its first byte.
+const files = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/';
 const displayCopies = {
   'https://www.ceew.in/sites/default/files/tale-of-2-cities.webp': '454ebf28e_ceew-tale-of-two-cities.webp',
   'https://www.ceew.in/sites/default/files/25mar-26-woee.webp': '2f7fb4783_ceew-the-way-to-live-longer.webp',

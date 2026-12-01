@@ -31,7 +31,7 @@ const SHEET = 'mx-auto w-full max-w-[44rem] px-6';
 const BODY = 'mx-auto max-w-[46ch] text-center text-[17px] leading-[1.72]';
 
 const FILM =
-  'https://base44.app/api/apps/6889f31e76713b9cd47e043c/files/mp/public/6889f31e76713b9cd47e043c/6fc9cc3fc_stoneymollan-ben.mov';
+  'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/6fc9cc3fc_stoneymollan-ben.mov';
 
 /* Gill's morning, 11 November — first frost, before the sun was properly up.
    The photographs are left to speak for themselves: no captions underneath. Each one
@@ -42,15 +42,15 @@ const MORNING = [
     /* Gill’s, the same morning the mist was down: the coffin road running into it.
        This is the picture the page opens on and the picture the share card carries,
        because it is the road itself rather than a view of a view. */
-    url: 'https://base44.app/api/apps/6889f31e76713b9cd47e043c/files/mp/public/6889f31e76713b9cd47e043c/3c964a099_stoneymollan-mist.jpg',
+    url: 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/3c964a099_stoneymollan-mist.jpg',
     alt: 'The coffin road running into mist at Stoneymollan, bare trees on both sides',
   },
   {
-    url: 'https://base44.app/api/apps/6889f31e76713b9cd47e043c/files/mp/public/6889f31e76713b9cd47e043c/e5be7e8c5_stoneymollan-bench.png',
+    url: 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/e5be7e8c5_stoneymollan-bench.png',
     alt: 'The bench and the path at Stoneymollan, frost on the ground',
   },
   {
-    url: 'https://base44.app/api/apps/6889f31e76713b9cd47e043c/files/mp/public/6889f31e76713b9cd47e043c/f84d01fa3_stoneymollan-sunrise.png',
+    url: 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/f84d01fa3_stoneymollan-sunrise.png',
     alt: 'Sunrise and mist over the field at Stoneymollan',
   },
 ];
