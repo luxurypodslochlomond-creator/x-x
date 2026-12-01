@@ -5,6 +5,7 @@ import { RefreshCw } from 'lucide-react';
 import DecisionCard from '@/components/climate/DecisionCard';
 import NameOnTheRecord from '@/components/climate/NameOnTheRecord';
 import useKeeperMobile from '@/components/climate/keeper/useKeeperMobile';
+import HeldDecisions from '@/components/climate/keeper/HeldDecisions';
 
 // What is waiting for a decision, and nothing else. Saying yes puts the entry on the record
 // and seals it in the same breath; saying not-yet holds it without calling it a rejection.
@@ -14,9 +15,16 @@ export default function DecideQueue({ onChange, plain = false }) {
   const RecordNote = compact ? 'details' : React.Fragment;
   const [state, setState] = useState('checking');
   const [items, setItems] = useState([]);
+  const [held, setHeld] = useState([]);
   const [name, setName] = useState('');
   const [busy, setBusy] = useState(null);
   const [said, setSaid] = useState('');
+  const [needsAttention, setNeedsAttention] = useState(false);
+  const actionInFlight = useRef(false);
+  const loadVersion = useRef(0);
+  const multiplePages = useRef(false);
+  const [nextCursors, setNextCursors] = useState(null);
+  const [moreBusy, setMoreBusy] = useState(false);
   // One entry at a time, with the rest behind one line. Twenty-two open cards is a scroll a
   // keeper has to survive before she can start; one card and a count is a job she can finish.
   const [all, setAll] = useState(false);
@@ -37,19 +45,29 @@ export default function DecideQueue({ onChange, plain = false }) {
     ];
   };
 
-  const load = useCallback(async (quiet = false) => {
-    if (!quiet) setState('checking');
+  const load = useCallback(async (quiet = false, cursors = null) => {
+    if (actionInFlight.current || (quiet && multiplePages.current)) return;
+    const version = ++loadVersion.current;
+    if (cursors) { setMoreBusy(true); multiplePages.current = true; }
+    else if (!quiet) { setState('checking'); multiplePages.current = false; }
     try {
-      const res = await base44.functions.invoke('climateKeeperRoom', { action: 'queue' });
-      if (res.data?.error) {
-        if (!quiet) setState('error');
-        return;
-      }
-      setItems(mark(res.data?.waiting || []));
-      setName(res.data?.name || '');
+      const res = await base44.functions.invoke('climateKeeperRoom', { action: 'queue', ...(cursors ? { cursors } : {}) });
+      if (version !== loadVersion.current || actionInFlight.current) return;
+      if (res.data?.error || !Array.isArray(res.data?.waiting)) throw new Error('Queue unavailable');
+      const merge = (previous, incoming) => [...new Map([...previous, ...incoming].map((entry) => [`${entry.type}-${entry.id}`, entry])).values()];
+      setItems((previous) => cursors ? merge(previous, res.data.waiting) : mark(res.data.waiting));
+      setHeld((previous) => cursors ? merge(previous, res.data.held || []) : res.data.held || []);
+      setNextCursors(res.data.has_more ? res.data.next_cursors : null);
+      setName(res.data.name || '');
       setState('ready');
     } catch (e) {
-      if (!quiet) setState('error');
+      if (version !== loadVersion.current) return;
+      if (cursors || quiet) {
+        setNeedsAttention(true);
+        setSaid(e?.response?.data?.error || 'The queue could not be refreshed. The entries shown are from the previous successful load.');
+      } else setState('error');
+    } finally {
+      if (cursors) setMoreBusy(false);
     }
   }, []);
 
@@ -74,29 +92,36 @@ export default function DecideQueue({ onChange, plain = false }) {
   }, [load]);
 
   const decide = async (item, decision) => {
+    if (actionInFlight.current) return;
+    actionInFlight.current = true;
+    loadVersion.current += 1;
     setBusy(item.id);
     setSaid('');
+    setNeedsAttention(false);
     try {
-      const res = await base44.functions.invoke('climateKeeperRoom', {
-        action: 'decide',
-        type: item.type,
-        id: item.id,
-        decision,
+      const { data } = await base44.functions.invoke('climateKeeperRoom', {
+        action: 'decide', type: item.type, id: item.id, decision,
       });
-      setItems((prev) => prev.filter((i) => !(i.id === item.id && i.type === item.type)));
-      // The row of doors above this room carries the same numbers. A yes taken here is one
-      // fewer waiting up there, said immediately rather than at the next page load.
+      if (data?.success !== true) throw new Error(data?.error || 'The decision was not confirmed.');
+      if (decision === 'publish' || data.recorded) {
+        setItems((prev) => prev.filter((entry) => !(entry.id === item.id && entry.type === item.type)));
+        setHeld((prev) => {
+          const others = prev.filter((entry) => !(entry.id === item.id && entry.type === item.type));
+          return decision === 'hold' ? [...others, { ...item, held_when: data.decided_at }] : others;
+        });
+      }
       onChange?.();
-      setSaid(
-        decision === 'publish'
-          ? res.data?.sealed
-            ? 'On the record, and sealed.'
-            : 'On the record.'
-          : 'Held back. Nothing lost — it will be here when you want it.'
-      );
-    } catch (e) {
-      setSaid('That did not go through. Try once more.');
+      const result = decision === 'publish'
+        ? data.sealed ? 'On the record, and sealed.' : 'On the record.'
+        : data.recorded ? 'Moved to Held for later below.' : 'Kept unpublished, but its held-for-later status was not recorded.';
+      const warnings = Array.isArray(data.warnings) ? data.warnings : [];
+      setNeedsAttention(warnings.length > 0);
+      setSaid([result, ...warnings].join(' '));
+    } catch (error) {
+      setNeedsAttention(true);
+      setSaid(error?.response?.data?.error || 'The result could not be confirmed. Refresh before trying the decision again.');
     } finally {
+      actionInFlight.current = false;
       setBusy(null);
     }
   };
@@ -119,7 +144,7 @@ export default function DecideQueue({ onChange, plain = false }) {
         <p className="text-[12px] font-mono leading-relaxed text-[#141210]">
           The queue could not be opened just now. Nothing is lost — the entries are still waiting.
         </p>
-        <button onClick={load} className="mt-3 flex items-center gap-2 text-[11px] font-black font-mono uppercase text-[#b3261e]">
+        <button onClick={() => load()} className="mt-3 flex items-center gap-2 text-[11px] font-black font-mono uppercase text-[#b3261e]">
           <RefreshCw className="w-3.5 h-3.5" /> Try again
         </button>
       </div>
@@ -137,7 +162,7 @@ export default function DecideQueue({ onChange, plain = false }) {
             {name ? ` · ${name}` : ''}
           </p>
           <button
-            onClick={load}
+            onClick={() => load()}
             className="flex min-h-[36px] items-center gap-1.5 text-[12px] text-[#5a5246] hover:text-[#b3261e] transition-colors"
             style={{ fontFamily: 'var(--font-reading)' }}
           >
@@ -147,7 +172,7 @@ export default function DecideQueue({ onChange, plain = false }) {
       )}
 
       {said && (
-        <p className="mb-3 px-3 py-2 border-l-4 border-l-[#1e3a2b] bg-[#1e3a2b]/5 text-[11.5px] font-mono text-[#141210]">
+        <p role={needsAttention ? 'alert' : 'status'} aria-live="polite" className={`mb-3 border-l-4 px-3 py-2 text-sm ${needsAttention ? 'border-record-red bg-record-red/5 text-record-red' : 'border-record-botanical bg-record-botanical/5 text-record-ink'}`}>
           {said}
         </p>
       )}
@@ -155,10 +180,10 @@ export default function DecideQueue({ onChange, plain = false }) {
       {items.length === 0 ? (
         <div className="room-empty border-2 border-[#141210] bg-[#efe7d6] px-4 py-8 text-center">
           <p className="font-black uppercase text-[#141210]" style={{ fontFamily: 'var(--font-display)', fontSize: '18px' }}>
-            The record is caught up
+            {nextCursors ? 'No new entries in this batch' : 'No new entries waiting'}
           </p>
           <p className="text-[11.5px] font-mono leading-relaxed text-[#5a5246] mt-2">
-            {compact ? 'Nothing needs a decision.' : 'Nothing has been sent in that needs you. This is where it will appear when something does.'}
+            {held.length ? 'The entries held for later are below. You can reopen them when ready.' : 'No entries were returned by the latest queue check.'}
           </p>
         </div>
       ) : (
@@ -168,7 +193,7 @@ export default function DecideQueue({ onChange, plain = false }) {
               key={`${item.type}-${item.id}`}
               item={item}
               onDecide={decide}
-              busy={busy === item.id}
+              busy={busy !== null}
               first={i === 0}
               compact={compact}
             />
@@ -193,6 +218,8 @@ export default function DecideQueue({ onChange, plain = false }) {
         </>
       )}
 
+      {nextCursors && <button type="button" disabled={moreBusy || busy !== null} onClick={() => load(false, nextCursors)} className="mt-4 min-h-11 border-b-2 border-record-red text-sm font-semibold text-record-ink disabled:opacity-50">{moreBusy ? 'Loading more entries…' : 'Load more entries'}</button>}
+      <HeldDecisions items={held} busy={busy !== null} onDecide={decide} compact={compact} />
       <NameOnTheRecord compact={compact} />
 
       <RecordNote {...(compact ? { className: 'room-details mt-4' } : {})}>

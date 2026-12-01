@@ -1,5 +1,5 @@
 import React from 'react';
-import { Check, ExternalLink, Hand } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import KeeperEntryText from '@/components/climate/keeper/KeeperEntryText';
 
 // One entry, as a keeper meets it: what is claimed, where it came from, and the two answers
@@ -131,7 +131,7 @@ export default function DecisionCard({ item, onDecide, busy, first = false, comp
             Nothing is lost by holding, and nothing is hidden by it either. */}
         {item.held_when ? (
           <p className="mt-2 text-[11px] font-mono text-[#6b5f4f] leading-snug">
-            You held this on {whenLine(item.held_when)}. It is still here, untouched.
+            Held on {whenLine(item.held_when)}. Still unpublished.
           </p>
         ) : null}
 
@@ -146,7 +146,7 @@ export default function DecisionCard({ item, onDecide, busy, first = false, comp
         {first && (
           <p className="room-meta mt-2.5 text-[12px] leading-[1.5] text-[#5a5246]" style={{ fontFamily: 'var(--font-reading)' }}>
             {compact ? 'Publish: public. Not yet: held.' : <>
-              <span className="font-black text-[#1e3a2b]">On the record</span> — it goes public, and it is sealed.{' '}
+              <span className="font-black text-[#1e3a2b]">On the record</span> — it goes public. The result confirms whether a seal was saved for this kind of entry.{' '}
               <span className="font-black text-[#141210]">Not yet</span> — it waits. Nothing is lost.
             </>}
           </p>
@@ -160,7 +160,7 @@ export default function DecisionCard({ item, onDecide, busy, first = false, comp
           className="flex items-center justify-center gap-1.5 min-h-[50px] px-2 py-3 text-[14px] font-semibold text-[#141210] border-r border-[#141210]/25 active:bg-[#141210]/10 disabled:opacity-40 transition-colors"
           style={{ fontFamily: 'var(--font-reading)' }}
         >
-          <Hand className="w-4 h-4" /> Not yet
+          Not yet
         </button>
         <button
           onClick={() => onDecide(item, 'publish')}
@@ -168,7 +168,7 @@ export default function DecisionCard({ item, onDecide, busy, first = false, comp
           className="flex items-center justify-center gap-1.5 min-h-[50px] px-2 py-3 text-[14px] font-semibold bg-[#1e3a2b] text-[#f4efe4] active:bg-[#141210] disabled:opacity-40 transition-colors"
           style={{ fontFamily: 'var(--font-reading)' }}
         >
-          <Check className="w-4 h-4" /> {compact ? 'Publish' : 'On the record'}
+          Publish
         </button>
       </div>
     </article>

@@ -1,4 +1,4 @@
-import { recordOrigin } from '../recordAddress';
+import { recordOrigin, RECORD_WORKROOM } from '@/components/climate/recordAddress';
 
 // ── THE INVITATION CARD ──────────────────────────────────────────────────────
 // Every other card on this record assumes the reader already knows what they are
@@ -26,9 +26,9 @@ const FOOTER_TOP = H - 150;
 import { loadRecordCardFonts } from '@/components/climate/recordTypography';
 
 const ROWS = [
-  { label: 'ONE ADDRESS', line: 'A record of what people are doing about the climate, with a source on every entry. No account needed to add one.' },
+  { label: 'ONE ADDRESS', line: 'A record of what people are doing about the climate, with sources kept beside the claims. No account needed to add one.' },
   { label: 'ONE DOOR', line: 'Open it and tap Submit a solution, crisis, or action. Paste the page it came from and the form fills itself in.' },
-  { label: 'ONE YES', line: 'Nothing goes up until a custodian reads it. That is the whole of why a reader can trust the page.' },
+  { label: 'WHAT HAPPENS NEXT', line: 'Sourced entries cleared by screening can appear straight away. Anything unclear waits for a custodian. Machine screening is not human verification.' },
 ];
 
 // ── THE OTHER SIDE OF THE SAME CARD ──────────────────────────────────────────
@@ -41,7 +41,7 @@ const ROWS = [
 const KEEPER_ROWS = [
   { label: 'YOUR ROOM', line: 'Sign in at the address your invitation came to, and open the custodians\u2019 room. Whatever is waiting sits there, one tap each: yes, or not yet.' },
   { label: 'THE PEOPLE DOOR', line: 'Tap People. Under the keys, type their name, their address and one word on why. A witness is your word alone, and it lands the moment you say it.' },
-  { label: 'THE KEYS TAKE TWO', line: 'Handing over the keys is the only thing that waits: one custodian asks, a different custodian agrees. The last custodian can never be taken off.' },
+  { label: 'THE KEYS TAKE TWO', line: 'Custodian changes normally need two different custodians. Single-custodian and app-admin exceptions are logged. The last custodian cannot be removed.' },
 ];
 
 function wrap(ctx, text, maxWidth, maxLines) {
@@ -164,7 +164,8 @@ export async function buildInviteCard(person = {}, options = {}) {
   ctx.textAlign = 'left';
   ctx.fillStyle = BONE;
   ctx.font = `700 18px ${MONO}`;
-  ctx.fillText(fit(ctx, `${origin}${keeper ? '/CustodianRoom' : '/TogetherChangeClimate'}`, MAXW), PAD, FOOTER_TOP + 100);
+  const destination = keeper ? RECORD_WORKROOM.replace(/^https?:\/\//, '') : `${origin}/TogetherChangeClimate`;
+  ctx.fillText(fit(ctx, destination, MAXW), PAD, FOOTER_TOP + 100);
 
   ctx.fillStyle = SIGNAL;
   ctx.fillRect(0, 74, 8, H - 74);

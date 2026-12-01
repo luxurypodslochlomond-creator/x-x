@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Copy, Check, KeyRound } from 'lucide-react';
-import InviteCard from './InviteCard';
+import InviteCard from '@/components/climate/keeper/InviteCard';
+import { RECORD_WORKROOM } from '@/components/climate/recordAddress';
 
 // ── WHAT TO SEND THEM ─────────────────────────────────────────────────────────
 // Janine, 15 November: "Please walk me through the steps I should have her follow to sign
@@ -45,7 +46,7 @@ const STEPS = [
   {
     n: '2',
     title: 'Check a source',
-    line: `Open ${RECORD}/CustodianRoom. Follow an entry to its source and leave a signed note: it holds up, it does not, or you cannot tell. All three help.`, 
+    line: `Open ${RECORD_WORKROOM}. Follow an entry to its source and leave a signed note: it holds up, it does not, or you cannot tell. All three help.`, 
   },
   {
     n: '3',

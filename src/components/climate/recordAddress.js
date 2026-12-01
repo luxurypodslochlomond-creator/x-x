@@ -9,6 +9,9 @@
 // Janine's own domain is connected — every citation, card and share link follows it.
 
 export const RECORD_HOME = 'https://uf51.love';
+// Invitations and sign-in reminders use one working-room destination, matching the app invitation.
+// Public citations and artwork retain the record's own address above.
+export const RECORD_WORKROOM = 'https://cb51.io/CustodianRoom';
 
 // The record has one home until Janine gives it its own address. This app also
 // answers on other products' domains; visiting the record through one of those

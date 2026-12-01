@@ -107,7 +107,7 @@ export default function ClimateKeeperRoom() {
     : !counts
     ? 'Looking at the record…'
     : total === 0
-    ? 'No decisions or invitations waiting.'
+    ? 'No new decisions or invitations waiting.'
     : total === 1
     ? 'One thing waiting.'
     : `${total} things waiting.`;

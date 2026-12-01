@@ -59,6 +59,17 @@ const TITLE = (r) =>
 const BODY = (r) =>
   r.summary || r.description || r.what_changed || r.statement || r.content || '';
 
+async function reviewEvidence(entity, query) {
+  const rows = [];
+  let cursor = null;
+  do {
+    const page = await entity.filter(query, { sort: '-created_date', limit: 200, ...(cursor ? { cursor } : {}) });
+    rows.push(...page.items);
+    cursor = page.has_more ? page.next_cursor : null;
+  } while (cursor);
+  return rows;
+}
+
 // What a keeper is shown: enough to decide, and no more. A submitter's address is never
 // sent — deciding whether an entry belongs on a record and knowing who sent it are two
 // different things, and only one of them was handed over.
@@ -142,24 +153,29 @@ export default async function (req) {
     if (who.error) return Response.json({ error: who.error }, { status: who.status });
 
     if (action === 'summary') {
-      // Count on the server. Never download two full queues just to draw badges.
-      const numbers = await Promise.all([
-        ...QUEUE.map((type) => base44.asServiceRole.entities[KIND[type].entity].count({ status: 'draft' })),
-        base44.asServiceRole.entities.ClimateAccessChange.count({ status: 'waiting' }),
-      ]);
+      // Held work is still unpublished, but is not a new decision or a second alarm.
+      const heldHistory = await base44.asServiceRole.entities.ClimateAuditLog.aggregate({
+        query: { action: 'held', entity_type: { $in: QUEUE } }, groupBy: 'entity_id',
+      });
+      const heldIds = heldHistory.rows.map((row) => row.entity_id).filter(Boolean);
+      const numbers = await Promise.all(QUEUE.map((type) =>
+        base44.asServiceRole.entities[KIND[type].entity].count({
+          status: 'draft', ...(heldIds.length ? { id: { $nin: heldIds } } : {}),
+        })
+      ));
       const empty = [{ $exists: false }, '', null];
       const missingInvites = empty.flatMap((joined_at) => [
         ...empty.map((sign_in_sent_at) => ({ joined_at, sign_in_sent_at })),
         { joined_at, sign_in_error: { $regex: '.+' } },
       ]);
-      const [keeperPage, checkers, invitations] = await Promise.all([
+      const [keeperPage, checkers, invitations, approvals] = await Promise.all([
         base44.asServiceRole.entities.ClimateChecker.filter({ active: true, is_keeper: true }, { sort: 'created_date', limit: 100 }),
         base44.asServiceRole.entities.ClimateChecker.count({ active: true, is_keeper: false }),
         base44.asServiceRole.entities.ClimateChecker.count({ active: true, $or: missingInvites }),
+        base44.asServiceRole.entities.ClimateAccessChange.count({ status: 'waiting' }),
       ]);
-      const approvals = numbers[QUEUE.length];
       return Response.json({
-        decide: numbers.slice(0, QUEUE.length).reduce((sum, value) => sum + value, 0),
+        decide: numbers.reduce((sum, value) => sum + value, 0),
         people: approvals + invitations, approvals, invitations, checkers,
         keeper_names: keeperPage.items.map((row) => row.name || row.email),
         counted_at: new Date().toISOString(),
@@ -168,14 +184,19 @@ export default async function (req) {
 
     if (action === 'queue') {
       const keys = QUEUE;
+      const cursors = body.cursors && typeof body.cursors === 'object' ? body.cursors : null;
       const results = await Promise.all(
-        keys.map((k) =>
-          base44.asServiceRole.entities[KIND[k].entity].filter(
-            { status: 'draft' },
-            { sort: 'created_date', limit: 40 }
-          )
+        keys.map((k) => cursors && !cursors[k]
+          ? Promise.resolve({ items: [], has_more: false })
+          : base44.asServiceRole.entities[KIND[k].entity].filter(
+              { status: 'draft' },
+              { sort: 'created_date', limit: 40, ...(cursors?.[k] ? { cursor: String(cursors[k]) } : {}) }
+            )
         )
       );
+      const nextCursors = Object.fromEntries(keys.flatMap((key, i) =>
+        results[i]?.has_more && results[i]?.next_cursor ? [[key, results[i].next_cursor]] : []
+      ));
       const waiting = [];
       keys.forEach((k, i) => {
         const rows = results[i]?.items || [];
@@ -197,16 +218,14 @@ export default async function (req) {
       const ids = waiting.map((w) => w.id);
       if (ids.length) {
         const [notePages, holdPages] = await Promise.allSettled([
-          base44.asServiceRole.entities.ClimateCheck.filter(
-            { entry_id: { $in: ids } },
-            { sort: '-created_date', limit: 200 }
-          ),
-          base44.asServiceRole.entities.ClimateAuditLog.filter(
-            { entity_id: { $in: ids }, action: 'held' },
-            { sort: '-created_date', limit: 200 }
-          ),
+          reviewEvidence(base44.asServiceRole.entities.ClimateCheck, { entry_id: { $in: ids } }),
+          reviewEvidence(base44.asServiceRole.entities.ClimateAuditLog, { entity_id: { $in: ids }, action: 'held' }),
         ]);
 
+        if (notePages.status !== 'fulfilled' || holdPages.status !== 'fulfilled') {
+          console.error('climateKeeperRoom: review history unavailable');
+          return Response.json({ error: 'The review history could not be loaded. The queue has not been treated as new or unchecked. Try refreshing.' }, { status: 503 });
+        }
         const noteRows =
           notePages.status === 'fulfilled' ? notePages.value?.items || notePages.value || [] : [];
         const holdRows =
@@ -234,7 +253,13 @@ export default async function (req) {
         waiting.sort((a, b) => Boolean(a.held_when) - Boolean(b.held_when));
       }
 
-      return Response.json({ isKeeper: true, name: who.name, waiting });
+      return Response.json({
+        isKeeper: true, name: who.name,
+        waiting: waiting.filter((entry) => !entry.held_when),
+        held: waiting.filter((entry) => Boolean(entry.held_when)),
+        has_more: Object.keys(nextCursors).length > 0,
+        next_cursors: nextCursors,
+      });
     }
 
     if (action === 'decide') {
@@ -245,15 +270,18 @@ export default async function (req) {
         return Response.json({ error: 'Unknown decision' }, { status: 400 });
       }
 
-      let record;
-      try {
-        record = await base44.asServiceRole.entities[kind.entity].get(id);
-      } catch (e) {
-        return Response.json({ error: 'That entry is no longer here' }, { status: 404 });
-      }
+      const record = await base44.asServiceRole.entities[kind.entity].get(id)
+        .catch((error) => error.status === 404 ? null : Promise.reject(error));
       if (!record) return Response.json({ error: 'That entry is no longer here' }, { status: 404 });
+      // A stale review card must never unpublish an entry or publish it a second time.
+      if (record.status !== 'draft') {
+        return Response.json({ error: 'This entry is no longer awaiting a decision. Refresh the queue before continuing.' }, { status: 409 });
+      }
 
       const publishing = decision === 'publish';
+      const decidedAt = new Date().toISOString();
+      const warnings = [];
+      let recorded = false;
       // Her yes is also her signature. The name written on an entry is the person who put it
       // there — so when the keeper says yes in this room, her own name goes on the entry, from
       // the roster line she signed in with, never typed in and never borrowed from anyone.
@@ -271,8 +299,10 @@ export default async function (req) {
           reviewer_email: who.user.email,
           ai_assessment: note || record.ai_assessment || '',
         });
+        recorded = true;
       } catch (auditError) {
         console.error('climateKeeperRoom: audit line failed:', auditError.message);
+        warnings.push('The entry status changed, but its decision history could not be saved. Do not repeat the decision to repair the history.');
       }
 
       // A published entry is sealed in the same breath as the decision, so nothing can be
@@ -301,10 +331,11 @@ export default async function (req) {
           sealed = true;
         } catch (sealError) {
           console.error('climateKeeperRoom: seal failed:', sealError.message);
+          warnings.push('Published, but the integrity seal could not be saved. This entry is not confirmed as sealed.');
         }
       }
 
-      return Response.json({ success: true, status: publishing ? 'published' : 'held', sealed });
+      return Response.json({ success: true, status: publishing ? 'published' : 'held', sealed, recorded, decided_at: decidedAt, warnings });
     }
 
     // ── HER NAME ON WHAT IS ALREADY UP ──────────────────────────────────────────

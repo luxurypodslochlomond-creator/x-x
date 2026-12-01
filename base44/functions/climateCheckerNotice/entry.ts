@@ -115,7 +115,7 @@ export default async function (req) {
     // is the moment a person works out which door is theirs, and an empty queue teaches them
     // nothing about the door they came to add an initiative through. Once they are in, the
     // letters about their access point at the queue, which by then is their own work.
-    const recordUrl = `${RECORD_HOME}/ClimateKeeperRoom`;
+    const recordUrl = 'https://cb51.io/CustodianRoom';
     // ── A PERSON VOUCHED, AND THE LETTER SAYS WHICH ONE ────────────────────────────
     // This letter used to arrive saying only that "you have a place on the record", as though
     // the record had decided it by itself. It had not. Somebody looked at a person's work,
@@ -160,7 +160,7 @@ export default async function (req) {
           const result = await base44.asServiceRole.integrations.Core.SendEmail({
             to: keeper, category: 'transactional',
             subject: `${who} ${copy.past}`,
-            text: `${who} ${copy.past}. ${copy.keeper}\n\nChanged by ${keyholder.name || user.full_name || 'a custodian'}.\n${RECORD_HOME}/ClimateKeeperRoom?tab=people`,
+            text: `${who} ${copy.past}. ${copy.keeper}\n\nChanged by ${keyholder.name || user.full_name || 'a custodian'}.\n${recordUrl}?tab=people`,
           });
           if (result?.success === false) console.error('climateCheckerNotice: keeper email refused', result.reason);
         }));

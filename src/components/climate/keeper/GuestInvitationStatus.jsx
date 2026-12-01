@@ -1,5 +1,4 @@
 import React from 'react';
-import { MarkLetter, MarkStep } from '@/components/climate/keeper/TrailMarks';
 
 const date = (value) => new Date(value).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 export default function GuestInvitationStatus({ row }) {
@@ -11,9 +10,9 @@ export default function GuestInvitationStatus({ row }) {
   return (
     <div className="mt-2 space-y-1 text-sm">
       <div className={`flex items-start gap-2 ${tone}`}>
-        <MarkLetter size={21} state={error ? 'failed' : accepted ? 'sent' : 'none'} />{line}
+        {line}
       </div>
-      {joined && <div className="flex items-center gap-2 text-record-botanical"><MarkStep size={21} />First recognised {date(row.joined_at)}</div>}
+      {joined && <div className="text-xs text-record-muted">First recognised {date(row.joined_at)}</div>}
       {error && <div role="alert" className="break-words text-record-red">{error}</div>}
       {!joined && accepted && <div className="text-xs text-record-muted">Accepted {date(accepted)}. Inbox delivery is not confirmed.</div>}
       <details className="pt-1 text-record-muted">

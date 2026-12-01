@@ -1,6 +1,5 @@
 import React from 'react';
 import { Loader2 } from 'lucide-react';
-import { MarkEye, MarkKey } from '@/components/climate/keeper/KeeperMarks';
 
 export default function InvitePersonForm({ kind, setKind, email, setEmail, name, setName, note, setNote, busy, ready, solo, owner, onSubmit, message, failed }) {
   const keeper = kind === 'keys';
@@ -13,9 +12,9 @@ export default function InvitePersonForm({ kind, setKind, email, setEmail, name,
       <fieldset disabled={busy || !ready} className="mt-4 space-y-4 disabled:opacity-60">
         <legend className="sr-only">Invitation details</legend>
         <div className="grid grid-cols-2 gap-2" role="group" aria-label="Their role on the record">
-          {[['check', 'Witness', MarkEye], ['keys', 'Custodian', MarkKey]].map(([value, label, Mark]) => (
+          {[['check', 'Witness'], ['keys', 'Custodian']].map(([value, label]) => (
             <button key={value} type="button" onClick={() => setKind(value)} aria-pressed={kind === value} className={`flex min-h-12 items-center justify-center gap-2 rounded border px-3 py-2 font-semibold ${kind === value ? 'border-record-red bg-record-red text-record-paper' : 'border-record-ink/25 text-record-ink'}`}>
-              <Mark size={19} />{label}
+              {label}
             </button>
           ))}
         </div>

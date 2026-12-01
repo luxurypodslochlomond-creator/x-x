@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { Copy, Check } from 'lucide-react';
-import { recordAddress } from '@/components/climate/recordAddress';
+import { RECORD_WORKROOM } from '@/components/climate/recordAddress';
 
 export default function CopyJoiningLink({ keeper }) {
   const [state, setState] = useState('');
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(recordAddress('/CustodianRoom'));
+      await navigator.clipboard.writeText(RECORD_WORKROOM);
       setState('copied');
     } catch {
       setState('failed');
@@ -18,7 +18,7 @@ export default function CopyJoiningLink({ keeper }) {
         {state === 'copied' ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}{state === 'copied' ? 'Joining link copied' : 'Copy joining link'}
       </button>
       {state === 'copied' && <div role="status" className="text-xs text-record-muted">They sign in with the email on this list. The link alone gives nobody access.</div>}
-      {state === 'failed' && <div role="alert" className="text-xs text-record-red">Copying was blocked. The joining address is <span className="break-all select-all">{recordAddress('/CustodianRoom')}</span></div>}
+      {state === 'failed' && <div role="alert" className="text-xs text-record-red">Copying was blocked. The joining address is <span className="break-all select-all">{RECORD_WORKROOM}</span></div>}
     </div>
   );
 }
