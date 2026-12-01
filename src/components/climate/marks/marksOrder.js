@@ -23,6 +23,7 @@ import {
   MarkTerms,
   MarkPrivacy,
   MarkExplore,
+  MarkDoors,
 } from '@/components/climate/RecordFootMarks';
 
 // ── A CAPTION SAYS WHAT THE DOOR OPENS ─────────────────────────────────────────
@@ -61,6 +62,10 @@ export const MARKS_IN_ORDER = [
   { name: 'Music', Mark: MarkMusic, to: '/ClimateMusic', door: 'The music room', means: 'Opens the music room: the record’s theme, pressed to play.' },
   { name: 'Studio', Mark: MarkStudio, to: '/Studio', door: 'The studio', means: 'Opens the studio.' },
   { name: 'The wall', Mark: MarkWall, to: '/ClimateCartoons', door: 'The cartoons room', means: 'Opens the wall: drawings given to the record, with the hand that made them.' },
+  // The room Janine asked for, named by what it holds rather than by what a school would
+  // call it: three doors, and every card a real entry. It sits beside the wall because both
+  // are where a child meets the record — one by drawing on it, one by reading it.
+  { name: 'Three doors', Mark: MarkDoors, to: '/ClimateGame', door: 'Read the record', means: 'Opens three doors: a problem, a fix, or something you can do. Every card is a real entry, and any card can be read aloud.' },
   { name: 'The plan', Mark: MarkPlan, to: '/ClimateBrief', door: 'The short version', means: 'Opens the project brief: what is live, what is planned, and what is missing.' },
   { name: 'Readership', Mark: MarkReadership, to: '/ClimateMap#reach', door: 'How far it went', means: 'Opens the reach figures: reads, and the countries they came from.' },
   { name: 'Custodians', Mark: MarkHost, to: '/CustodianRoom', door: 'The working room', means: 'Opens the working room, for the people who look after the record.' },

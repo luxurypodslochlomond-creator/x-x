@@ -774,3 +774,21 @@ export function MarkStudio({ size = 26, className = '' }) {
     </svg>
   );
 }
+
+// ── THREE DOORS ────────────────────────────────────────────────────────────────
+// The record's whole grammar, drawn: a problem, a fix, or something you can do. Three
+// openings in a row, two in ink and the middle one in the record's red, because the door a
+// child picks is always the one that is not like the other two.
+//
+// This is the mark for the room Janine asked for. It is a door of the record and not a
+// schoolroom, so it is drawn in the same hand as every other door on the masthead: solid
+// shapes, one red part, nothing borrowed from anybody's idea of education.
+export function MarkDoors({ size = 26, className = '' }) {
+  return (
+    <svg {...BASE} width={size} height={size} className={className} aria-hidden="true">
+      <rect x="4.6" y="12.4" width="8.2" height="20.6" rx="3.1" fill="currentColor" stroke="none" />
+      <rect x="15.9" y="12.4" width="8.2" height="20.6" rx="3.1" className="text-record-mark" fill="currentColor" stroke="none" />
+      <rect x="27.2" y="12.4" width="8.2" height="20.6" rx="3.1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}

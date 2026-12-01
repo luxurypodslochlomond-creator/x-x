@@ -2,7 +2,7 @@ import React from 'react';
 import { useLocation } from 'react-router-dom';
 import { DESK_NAV_ROWS } from '@/components/climate/recordFooterLinks';
 import RecordNavDoor from '@/components/climate/RecordNavDoor';
-import { MarkExplore } from '@/components/climate/RecordFootMarks';
+import { MarkExplore, MarkDoors } from '@/components/climate/RecordFootMarks';
 import '@/components/climate/record-navigator.css';
 
 // ── BASE 1 DEAD IN THE MIDDLE, AND TWO ROWS OF ONE SIZE ────────────────────────
@@ -60,6 +60,24 @@ export default function RecordDeskDoors({ onOpenContents, contentsOpen }) {
                 className={CELL}
               />
             ))}
+
+            {/* ── THE THREE DOORS ──
+                Janine asked for the children's education to move forward while still with the
+                platform. A room nobody can reach from the platform is not that: it is a second
+                product wearing the record's clothes. So the game is a door of the record, in the
+                record's own row, after the record's account of itself and before the index —
+                and it is called by what it holds, three doors, not by what a school would call it. */}
+            {rowIndex === lastRow && (
+              <RecordNavDoor
+                to="/ClimateGame"
+                label="Doors"
+                what="Three doors: a problem, a fix, or something you can do — every card a real entry."
+                mark={MarkDoors}
+                size={QUIETER}
+                active={pathname === '/ClimateGame' || pathname === '/play'}
+                className={CELL}
+              />
+            )}
 
             {/* The index of everything else, at the end of the last row — the same place
                 the phone gives it, and after the signature rather than before it. */}
