@@ -13,14 +13,14 @@ export default function SmallGesturesBand({ onAdd }) {
   return (
     <section id="small-gestures" className="record-small-gestures px-4 pb-7 pt-9 lg:px-10 lg:pt-12">
       <RecordSectionHeading title="The smallest gestures" />
-      <p className="mb-5 max-w-[65ch] text-base leading-relaxed text-record-muted">
-        Small enough to start today. Open one for a first step and a practical guide — and if you have done it, or done something of your own, add it so somebody else can copy it.
+      <p className="mb-5 max-w-[46ch] text-base leading-relaxed text-record-muted">
+        Five things small enough to do today. Open one for the first move. If you have done it, put it on the record so someone else can copy you.
       </p>
       <div className="border-t border-record-ink/20">
         {doors.map((gesture, index) => <SmallGestureStep key={gesture.slug} gesture={gesture} index={index} onAdd={onAdd} />)}
       </div>
       <p className="mt-4 text-xs leading-relaxed text-record-muted">
-        From Janine Selendy’s own list for the record. Choose what is possible for you.
+        From Janine Selendy’s own list.
       </p>
       <GestureRationale />
     </section>

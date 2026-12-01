@@ -26,7 +26,15 @@ export default function SubjectHand({ subjects = [], selected = 'all', onSelect 
       <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-record-muted">
         {subjects.length} {subjects.length === 1 ? 'subject' : 'subjects'} on the record
       </p>
-      <ul className="mt-2 flex flex-wrap gap-x-1.5 gap-y-1">
+      {/* ── ONE LINE, NOT A SPREAD ────────────────────────────────────────────────
+          Brian, 1 December: "in desktop all subject are open and go across the images."
+          He was right. This was a wrapping row, so on a wide screen thirty-three marks
+          folded into three or four lines and ran out across the photography beside them —
+          a block of glyphs with no edge, sitting on top of somebody's picture. It is one
+          line now, the same way the record's other rails are one line: it scrolls sideways
+          instead of wrapping, so it has a beginning and an end and it never grows taller
+          than a single row of marks. The full plate is still one tap away in the picker. */}
+      <ul className="rec-nav-line mt-2 flex flex-nowrap gap-x-1.5 overflow-x-auto">
         {subjects.map((subject) => {
           const on = subject.id === selected;
           return (

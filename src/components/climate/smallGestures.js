@@ -1,38 +1,60 @@
 // Janine's five gestures. Each has a usable first step, not an empty search.
+//
+// Brian, 1 December: "small gestures look old clingy text don't think kids or adults will
+// want to use it needs to be coolasfuck."
+//
+// He was right and the reason was the voice, not the content. Every step had been written in
+// the language of a leaflet — "Choose what is possible for you", "consider borrowing",
+// "check whether something you own will do the job". Nobody has ever read a sentence like
+// that and then gone and mended a jumper. The facts and the sources are unchanged: the same
+// five gestures from the same list, pointing at the same pages. Only the way it speaks has
+// changed — one line to catch somebody, one short paragraph to tell them the first move, and
+// the honesty kept where it matters (if walking is not possible for you, that is not a
+// failure; take another one).
 export const GESTURE_STEPS = [
   {
-    slug: 'repairing-knitwear', label: 'Repairing a sweater / cardigan',
-    start: 'Keep one favourite jumper in use.',
-    step: 'Choose one small hole or loose seam. Find the matching knitwear mend in the guide, and use a needle and suitable thread or yarn you already have if possible.',
-    source: 'Repair What You Wear', guide: 'Watch the knitwear mends',
+    slug: 'repairing-knitwear',
+    label: 'Mend a sweater',
+    start: 'Pick the hole you keep ignoring.',
+    step: 'One hole, one seam, ten minutes. A needle and whatever yarn or thread you already have will do. It does not have to be invisible.',
+    source: 'Repair What You Wear',
+    guide: 'Watch the mends',
     href: 'https://repairwhatyouwear.com/knitwear-mends/',
   },
   {
-    slug: 'buying-less', label: 'Buying less',
-    start: 'Use what is already here.',
-    step: 'Before buying one new thing, check whether something you own will do the job. If not, consider borrowing, repairing or buying second-hand.',
-    source: 'United Nations · ActNow', guide: 'Read the reduce, reuse and repair guidance',
+    slug: 'buying-less',
+    label: 'Buy one thing less',
+    start: 'Before you buy it, look for it.',
+    step: 'Check the cupboard, the drawer, the back of the wardrobe first. If it is not there, borrow it, mend it, or find it second-hand.',
+    source: 'United Nations · ActNow',
+    guide: 'The ten actions',
     href: 'https://www.un.org/en/actnow/ten-actions',
   },
   {
-    slug: 'walking', label: 'Walking',
-    start: 'Try one short journey without the car.',
-    step: 'Choose a familiar short trip you would otherwise drive. Walk it if the route is safe and accessible for you. If walking is not an option, choose another gesture.',
-    source: 'United Nations · ActNow', guide: 'Read the transport guide',
+    slug: 'walking',
+    label: 'Walk one trip',
+    start: 'One journey you would have driven.',
+    step: 'Pick a short trip you make every week and walk it. If walking is not possible for you, take another one from this list — that is not a failure.',
+    source: 'United Nations · ActNow',
+    guide: 'The transport guidance',
     href: 'https://www.un.org/en/actnow/transport',
   },
   {
-    slug: 'mass-transportation', label: 'Using mass transportation',
-    start: 'Find the bus or train for one journey.',
-    step: 'Check your local operator’s route, fare, timetable and accessibility for a journey you already make. Try it instead of driving when it is practical and affordable.',
-    source: 'United Nations · ActNow', guide: 'Read the public transport guidance',
+    slug: 'mass-transportation',
+    label: 'Take the bus once',
+    start: 'One journey on a bus or a train.',
+    step: 'Look up the route, the fare and the step-free access for a trip you already make. Then take it, once.',
+    source: 'United Nations · ActNow',
+    guide: 'The public transport guidance',
     href: 'https://www.un.org/en/actnow/transport',
   },
   {
-    slug: 'not-wasting-food', label: 'Not wasting food',
-    start: 'Plan the next meal around what needs using.',
-    step: 'Check your fridge and cupboards before shopping. Choose food that needs using for your next meal, follow use-by dates and storage instructions, and buy only what you need.',
-    source: 'WRAP · Love Food Hate Waste', guide: 'Find food storage and leftover guidance',
+    slug: 'not-wasting-food',
+    label: 'Eat what is going off',
+    start: 'Cook the thing that is nearly done.',
+    step: 'Look in the fridge before you shop, and build the next meal around whatever is closest to its date.',
+    source: 'WRAP · Love Food Hate Waste',
+    guide: 'Storage and leftovers',
     href: 'https://www.lovefoodhatewaste.com/',
   },
 ].map((gesture) => ({ ...gesture, to: `/TogetherChangeClimate#gesture-${gesture.slug}` }));
