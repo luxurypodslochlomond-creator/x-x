@@ -35,6 +35,21 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
+const doorQuestion = 'Which door does this belong to?';
+const doorDictionary = { 'A warming sea': 'Une mer qui se réchauffe', [doorQuestion]: 'Quelle porte ?' };
+
+function Harness({ card }) {
+  const [answered, setAnswered] = React.useState(null);
+  return (
+    <GameCard
+      card={card}
+      answered={answered}
+      onAnswer={(kind) => setAnswered({ cardId: card.id, kind, correct: kind === card.kind })}
+      onNext={() => {}}
+    />
+  );
+}
+
 function content() {
   const root = document.createElement('div');
   root.innerHTML = `<h2 data-card-speech="A warming sea">A warming sea</h2><p data-card-speech="${question}">${question}</p><button>Hear it</button>`;
@@ -47,14 +62,18 @@ function latestSpeech() { return synth.speak.mock.calls.at(-1)?.[0]; }
 describe('the card’s displayed words and selected voice', () => {
   it('reads the translated GameCard, not its original React prop', () => {
     state.chosen = 'fr';
-    const { getByRole } = render(<GameCard card={{ id: 'entry', title: 'A warming sea' }} />);
-    act(() => { scanWords(frenchDictionary); });
+    state.dictionaries = { fr: doorDictionary };
+    const { getByRole, getAllByRole } = render(
+      <Harness card={{ id: 'entry', title: 'A warming sea', kind: 'fix', type: 'solution', category: 'oceans' }} />,
+    );
+    fireEvent.click(getAllByRole('button', { name: /^Fix/ })[0]);
+    act(() => { scanWords(doorDictionary); });
     fireEvent.click(getByRole('button', { name: 'Hear it' }));
-    expect(latestSpeech().text).toBe(Object.values(frenchDictionary).join('\n'));
+    expect(latestSpeech().text).toBe(`${doorDictionary[doorQuestion]}\n${doorDictionary['A warming sea']}`);
     expect(latestSpeech().text).not.toContain('A warming sea');
     expect(latestSpeech().voice).toBe(french);
     expect(latestSpeech().lang).toBe('fr-FR');
-    expect(getByRole('heading', { level: 2 }).textContent).toBe(frenchDictionary['A warming sea']);
+    expect(getByRole('heading', { level: 3 }).textContent).toBe(doorDictionary['A warming sea']);
   });
 
   it('stops the old voice on language change and reads the next language', () => {
