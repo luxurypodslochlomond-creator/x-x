@@ -50,7 +50,7 @@ html .climate-record.record-home-field .record-book {
 /* Handset reading surfaces stay unchanged. Desktop surfaces have one owner in
    record-home-canvas.css: transparent layout, solid paper only beneath actual text. */
 @media (max-width: 1023px) {
-  .record-pages .record-home-page :is(.record-cover-plate, .record-home-doors, .record-home-subjects, .record-home-entry-toolbar, .record-room-nav) { background-color: rgb(var(--record-paper)); }
+  .record-pages .record-home-page :is(.record-cover-plate, .record-home-doors, .record-home-subjects, .record-room-nav) { background-color: rgb(var(--record-paper)); }
   .record-pages .record-home-page :is(.record-entry-sections, .record-home-sections) { background-color: transparent; }
   .record-pages .record-home-page .record-image-section,
   .record-pages .record-home-page .record-home-sections > section { margin-block: 0; padding-block: 2rem; background-color: rgb(var(--record-paper) / .88); border-top: 3px solid rgb(var(--record-mark)); }

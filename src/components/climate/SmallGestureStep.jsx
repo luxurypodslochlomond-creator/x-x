@@ -1,7 +1,10 @@
 import React, { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 
-export default function SmallGestureStep({ gesture, index }) {
+// onAdd opens the record's own form with this gesture already named, so a person who has
+// just done the thing — or a child Janine has asked to add something — can put it on the
+// record in one press instead of finding the form and naming the gesture again.
+export default function SmallGestureStep({ gesture, index, onAdd }) {
   const { hash } = useLocation();
   const ref = useRef(null);
   const id = `gesture-${gesture.slug}`;
@@ -28,6 +31,16 @@ export default function SmallGestureStep({ gesture, index }) {
           {gesture.guide} ↗<span className="sr-only"> (opens a new tab)</span>
         </a>
         <p className="mt-2 font-mono text-xs text-record-muted">Guide: {gesture.source}. First step written by the record.</p>
+        {onAdd && (
+          <button
+            type="button"
+            onClick={() => onAdd(gesture.label)}
+            className="mt-3 inline-flex min-h-11 items-center gap-2 border-2 border-record-ink bg-record-paper px-3 py-2 font-body text-sm font-bold text-record-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-record-mark"
+          >
+            <span aria-hidden="true" className="font-mono text-base leading-none text-record-mark">+</span>
+            Add this to the record
+          </button>
+        )}
       </div>
     </details>
   );

@@ -36,7 +36,10 @@ import ContributionReceipt from '@/components/climate/submit/ContributionReceipt
 
 // initialCategory comes from the index: a reader who taps an empty subject arrives on this
 // form with the subject already chosen, so they never have to find it again in a dropdown.
-export default function ClimateSubmitForm({ onClose, initialCategory, initialType }) {
+// initialTitle lets a door that already knows what this is about — a smallest gesture, a
+// room's own prompt — open the form with the title written, so a child adding "swapping
+// sweaters" does not have to name it a second time in their own words before they start.
+export default function ClimateSubmitForm({ onClose, initialCategory, initialType, initialTitle }) {
   const { categories } = useClimateCategories();
   // initialType lets the "Start a group" button open this same form with the group door
   // already open, so there is one door onto the record and no second form to drift out of step.
@@ -63,7 +66,7 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
   // line they were reading must be the line they come back to when it closes.
   useBodyScrollLock(true);
   const [form, setForm] = useState({
-    title: '', summary: '', details: '', category: initialCategory || 'agriculture',
+    title: initialTitle || '', summary: '', details: '', category: initialCategory || 'agriculture',
     // A group's subject is its own field and starts empty: the entry category above
     // defaults to agriculture, and a group quietly filed under a default would be a
     // connection nobody chose.
@@ -85,7 +88,11 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
   const set = (k, v) => setForm(f => ({ ...f, [k]: v }));
 
   const RATE_LIMIT_KEY = 'climate_submit_times';
-  const MAX_PER_HOUR = 3;
+  // Three an hour was a family sharing one tablet adding recycling, a jumper and a walk,
+  // then being told to wait: exactly the afternoon Janine asked for. Six still stops a
+  // script filling the queue, and the record's own ceiling — a keeper looks at anything
+  // past a handful from one address — is unchanged on the server.
+  const MAX_PER_HOUR = 6;
 
   const checkRateLimit = () => {
     try {

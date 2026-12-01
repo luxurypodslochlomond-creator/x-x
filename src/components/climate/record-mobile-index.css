@@ -52,6 +52,20 @@
   #root .record-home-page .record-add-source-note { margin-top: .5rem; font-family: var(--font-record-ui); font-size: .75rem !important; line-height: 1.5 !important; }
   #root .record-home-page .record-add-source-note a { min-height: 44px; }
 
+  /* ── THE ASKING BAND IS INK ON A PHONE TOO ──────────────────────────────────
+     Janine, 1 December: the yellow lettering did not show up on her laptop. The record's
+     yellow on warm paper is almost nothing at small sizes, so the band that asks the world
+     for its crises is ink now, and the yellow sits on it. These rules keep the same
+     contrast on a handset, where the doors were transparent rules that would have gone
+     black-on-black. Every door is a paper plate laid on the ink, ruled in its own room. */
+  #root .record-home-page .record-add-band { padding: 1.1rem 1.25rem 1.15rem; background: rgb(var(--record-ink)); color: rgb(var(--record-paper)); }
+  #root .record-home-page .record-add-band > p:first-child { color: rgb(var(--record-signal)); font-size: .8125rem; letter-spacing: .1em; }
+  #root .record-home-page .record-add-band .record-add-intro { color: rgb(var(--record-paper)); }
+  #root .record-home-page .record-add-band .record-add-source-note { color: rgb(var(--record-paper) / .8); }
+  #root .record-home-page .record-add-band .record-add-source-note a { color: rgb(var(--record-signal)); }
+  #root .record-home-page .record-add-band .record-add-door { min-height: 62px; gap: .4rem; padding: .7rem .75rem; justify-content: flex-start; border: 0; border-bottom: 3px solid currentColor; background: rgb(var(--record-paper)); text-align: start; }
+  #root .record-home-page .record-add-band .record-add-door > span:last-child { font-size: .8125rem; line-height: 1.25; }
+
   /* A reserved photograph frame cannot suddenly insert a section above the reader. */
   #root .record-home-page .record-home-photographs { padding: .25rem 1.25rem 1rem; }
   #root .record-home-page .record-cover-plate { border: 0; background: transparent; box-shadow: none; padding: 0; }

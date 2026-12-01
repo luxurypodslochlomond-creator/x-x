@@ -197,9 +197,13 @@ export default function TogetherChangeClimate() {
   });
   const [showIndex, setShowIndex] = useState(() => window.matchMedia('(min-width: 1024px)').matches);
   const [submitCategory, setSubmitCategory] = useState(null);
+  // A door that already knows the title — a smallest gesture — hands it to the form, so the
+  // person is not asked to name in their own words the thing they just pressed.
+  const [submitTitle, setSubmitTitle] = useState(null);
   const [showWireForm, setShowWireForm] = useState(false);
-  const openContribution = (type) => {
+  const openContribution = (type, title) => {
     setSubmitCategory(selectedCategory === 'all' ? null : selectedCategory);
+    setSubmitTitle(title || null);
     setSubmitType(type);
     setShowSubmit(true);
   };
@@ -821,7 +825,7 @@ export default function TogetherChangeClimate() {
         )}
 
         {/* ── SMALLEST GESTURES — Janine's list: what any of us can copy this afternoon ── */}
-        <SmallGesturesBand />
+        <SmallGesturesBand onAdd={(label) => openContribution('solution', label)} />
 
         {/* ── DEFINITIONS ── each term in the words of the body that defined it,
                and the way through to that body so it can be checked. ── */}
@@ -863,10 +867,12 @@ export default function TogetherChangeClimate() {
         <ClimateSubmitForm
           initialCategory={submitCategory}
           initialType={submitType || undefined}
+          initialTitle={submitTitle || undefined}
           onClose={() => {
             setShowSubmit(false);
             setSubmitCategory(null);
             setSubmitType(null);
+            setSubmitTitle(null);
             // ── WHAT YOU JUST GAVE IS ON THE PAGE WHEN YOU COME BACK ────────────────
             // Only groups were read again here. So a crisis or a solution went up on the
             // record, and the page you returned to was still the page you left — published,

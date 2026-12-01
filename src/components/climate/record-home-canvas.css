@@ -51,7 +51,8 @@
     background: rgb(var(--record-paper));
   }
   .climate-record.record-home-field .record-home-subjects { margin: 1.5rem 2.5rem; padding: 1rem; background: rgb(var(--record-paper)); }
-  .climate-record.record-home-field .record-home-entry-toolbar { margin: 2rem 2.5rem; padding: 1.25rem; background: rgb(var(--record-paper)); }
+  /* The asking band is ink on a desk too: see RecordAddBand for why the yellow needed it. */
+  .climate-record.record-home-field .record-home-entry-toolbar { margin: 2rem 2.5rem; padding: 1.25rem; background: rgb(var(--record-ink)); }
 
   /* One reading sheet, not a separate paper chip under every sentence. */
   .climate-record.record-home-field .record-home-page .record-image-section,

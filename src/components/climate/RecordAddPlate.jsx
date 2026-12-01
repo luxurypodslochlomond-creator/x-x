@@ -23,7 +23,10 @@ const DOORS = [
   { type: 'group', label: 'Start a group', ink: 'text-record-ink', edge: 'border-record-ink', Mark: RoomMarkGroups },
 ];
 
-export default function RecordAddPlate({ onPick, onWire }) {
+// tone="dark" is the band it stands in: on ink, the small print has to be paper and the
+// one link in it has to be the record's yellow, or neither can be read at all.
+export default function RecordAddPlate({ onPick, onWire, tone = 'paper' }) {
+  const dark = tone === 'dark';
   return (
     <div>
       <div className="record-add-doors grid grid-cols-2 gap-2 lg:grid-cols-4">
@@ -41,9 +44,9 @@ export default function RecordAddPlate({ onPick, onWire }) {
         ))}
       </div>
 
-      <p className="record-add-source-note mt-2 text-[11px] font-mono leading-relaxed text-record-muted">
+      <p className={`record-add-source-note mt-2 text-[11px] font-mono leading-relaxed ${dark ? 'text-record-paper/80' : 'text-record-muted'}`}>
         Sharing news about something that has changed?{' '}
-        <Link to="/ClimateWire?submit=1" onClick={onWire ? (event) => { event.preventDefault(); onWire(); } : undefined} className="inline-flex min-h-11 items-center font-bold text-record-ink underline underline-offset-4">Add to the Wire</Link>.
+        <Link to="/ClimateWire?submit=1" onClick={onWire ? (event) => { event.preventDefault(); onWire(); } : undefined} className={`inline-flex min-h-11 items-center font-bold underline underline-offset-4 ${dark ? 'text-record-signal' : 'text-record-ink'}`}>Add to the Wire</Link>.
       </p>
     </div>
   );
