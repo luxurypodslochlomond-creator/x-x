@@ -10,6 +10,8 @@ vi.mock('@/components/shared/SiteLanguage', () => ({ useSiteLanguage: () => stat
 vi.mock('@/components/shared/translation/translationCache', () => ({ getDictionary: (lang) => state.dictionaries[lang] || {} }));
 vi.mock('@/components/shared/translationMemory', () => ({ producedWords: () => new Set() }));
 vi.mock('@/components/climate/SubjectMark', () => ({ default: () => null }));
+const speech = vi.hoisted(() => ({ made: vi.fn(async () => ({ url: 'https://example.test/voice.mp3' })) }));
+vi.mock('@/api/base44Client', () => ({ base44: { integrations: { Core: { GenerateSpeech: speech.made } } } }));
 vi.mock('react-router-dom', () => ({ Link: ({ to, children, ...props }) => <a href={to} {...props}>{children}</a> }));
 
 const english = { lang: 'en-GB', name: 'English', default: true };
@@ -18,15 +20,34 @@ const spanish = { lang: 'es-ES', name: 'Spanish' };
 const question = 'Is that a problem, a fix, or something you can do?';
 const frenchDictionary = { 'A warming sea': 'Une mer qui se réchauffe', [question]: 'Est-ce un problème, une solution ou quelque chose que tu peux faire ?' };
 let synth;
+let played;
 
 beforeEach(() => {
   state.chosen = 'en';
   state.translating = false;
   state.dictionaries = { fr: frenchDictionary };
+  speech.made.mockClear();
   synth = Object.assign(new EventTarget(), { getVoices: vi.fn(() => [english, french, spanish]), speak: vi.fn(), cancel: vi.fn() });
   Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: synth });
   window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
+  played = null;
+  window.Audio = class {
+    constructor(src) { this.src = src; played = this; }
+    play() { return Promise.resolve(); }
+    pause() {}
+  };
 });
+
+// A pair of spoken nodes, already translated, so the record's voice can be exercised
+// without the whole page around it.
+function spokenPair(questionText, titleText, translations) {
+  const root = document.createElement('div');
+  root.innerHTML = `<h2 data-card-speech="${titleText}">${titleText}</h2><p data-card-speech="${questionText}">${questionText}</p>`;
+  document.body.appendChild(root);
+  state.dictionaries.fr = translations;
+  scanWords(translations);
+  return { current: root };
+}
 
 afterEach(() => {
   cleanup();
@@ -60,7 +81,7 @@ function content() {
 function latestSpeech() { return synth.speak.mock.calls.at(-1)?.[0]; }
 
 describe('the card’s displayed words and selected voice', () => {
-  it('reads the translated GameCard, not its original React prop', () => {
+  it('reads the translated GameCard, not its original React prop', async () => {
     state.chosen = 'fr';
     state.dictionaries = { fr: doorDictionary };
     const { getByRole, getAllByRole } = render(
@@ -68,7 +89,7 @@ describe('the card’s displayed words and selected voice', () => {
     );
     fireEvent.click(getAllByRole('button', { name: /^Fix/ })[0]);
     act(() => { scanWords(doorDictionary); });
-    fireEvent.click(getByRole('button', { name: 'Hear it' }));
+    await act(async () => { fireEvent.click(getByRole('button', { name: 'Hear it' })); });
     expect(latestSpeech().text).toBe(`${doorDictionary[doorQuestion]}\n${doorDictionary['A warming sea']}`);
     expect(latestSpeech().text).not.toContain('A warming sea');
     expect(latestSpeech().voice).toBe(french);
@@ -76,28 +97,28 @@ describe('the card’s displayed words and selected voice', () => {
     expect(getByRole('heading', { level: 3 }).textContent).toBe(doorDictionary['A warming sea']);
   });
 
-  it('stops the old voice on language change and reads the next language', () => {
+  it('stops the old voice on language change and reads the next language', async () => {
     const ref = content();
     const { result, rerender } = renderHook(() => useCardSpeech(ref));
-    act(() => result.current.speak());
+    await act(async () => { await result.current.speak(); });
     const oldSpeech = latestSpeech();
     state.chosen = 'fr';
     rerender();
     expect(result.current.speaking).toBe(false);
     expect(synth.cancel).toHaveBeenCalledTimes(2);
     act(() => { scanWords(frenchDictionary); });
-    act(() => result.current.speak());
+    await act(async () => { await result.current.speak(); });
     expect(latestSpeech().voice).toBe(french);
     expect(oldSpeech.onend).toBeNull();
     expect(latestSpeech().text).toContain('Une mer');
   });
 
-  it('does not read stale words even before the translator marks itself busy', () => {
+  it('does not read stale words even before the translator marks itself busy', async () => {
     state.chosen = 'fr';
     const { result } = renderHook(() => useCardSpeech(content()));
-    act(() => result.current.speak());
+    await act(async () => { await result.current.speak(); });
     expect(synth.speak).not.toHaveBeenCalled();
-    expect(result.current.problem).toContain('translation');
+    expect(result.current.problem).toContain('turning over');
   });
 
   it('waits for the spoken question as well as the headline to be translated', () => {
@@ -107,10 +128,10 @@ describe('the card’s displayed words and selected voice', () => {
     expect(readCardSpeech(ref.current, 'fr', frenchDictionary).ready).toBe(false);
   });
 
-  it('keeps Stop usable when translating the playback button itself', () => {
+  it('keeps Stop usable when translating the playback button itself', async () => {
     const ref = content();
     const { result, rerender } = renderHook(() => useCardSpeech(ref));
-    act(() => result.current.speak());
+    await act(async () => { await result.current.speak(); });
     state.translating = true;
     rerender();
     expect(result.current.speaking).toBe(true);
@@ -119,18 +140,32 @@ describe('the card’s displayed words and selected voice', () => {
     expect(result.current.speaking).toBe(false);
   });
 
-  it('does not substitute an English voice when the selected language is unavailable', () => {
+  it('speaks with the record’s own voice when the device has none for the tongue', async () => {
     state.chosen = 'fr';
     synth.getVoices.mockReturnValue([english]);
-    const ref = content();
-    scanWords(frenchDictionary);
+    const ref = spokenPair('Who drew this?', 'Mangroves', { 'Who drew this?': 'Qui a dessiné cela ?', Mangroves: 'Les palétuviers' });
     const { result } = renderHook(() => useCardSpeech(ref));
-    act(() => result.current.speak());
+    await act(async () => { await result.current.speak(); });
     expect(synth.speak).not.toHaveBeenCalled();
-    expect(result.current.problem).toContain('no voice');
+    expect(speech.made).toHaveBeenCalledWith({
+      text: 'Les palétuviers\nQui a dessiné cela ?',
+      language_code: 'fr',
+    });
+    expect(played.src).toBe('https://example.test/voice.mp3');
   });
 
-  it('receives voices loaded after the page opens', () => {
+  it('keeps the record’s voice for the same sentence instead of buying it twice', async () => {
+    state.chosen = 'fr';
+    synth.getVoices.mockReturnValue([english]);
+    const ref = spokenPair('What is this?', 'A reef', { 'What is this?': 'Qu’est-ce que c’est ?', 'A reef': 'Un récif' });
+    const { result } = renderHook(() => useCardSpeech(ref));
+    await act(async () => { await result.current.speak(); });
+    await act(async () => { await result.current.speak(); });
+    const bought = speech.made.mock.calls.filter(([arg]) => arg.text === 'Un récif\nQu’est-ce que c’est ?');
+    expect(bought).toHaveLength(1);
+  });
+
+  it('receives voices loaded after the page opens', async () => {
     vi.useFakeTimers();
     synth.getVoices.mockReturnValue([]);
     const { result } = renderHook(() => useCardSpeech(content()));
@@ -138,26 +173,26 @@ describe('the card’s displayed words and selected voice', () => {
     synth.getVoices.mockReturnValue([english]);
     act(() => synth.dispatchEvent(new Event('voiceschanged')));
     expect(result.current.disabled).toBe(false);
-    act(() => result.current.speak());
+    await act(async () => { await result.current.speak(); });
     expect(latestSpeech().voice).toBe(english);
   });
 
-  it('returns to the actual English words and stops when leaving the card', () => {
+  it('returns to the actual English words and stops when leaving the card', async () => {
     state.chosen = 'fr';
     const ref = content();
     scanWords(frenchDictionary);
     const { result, rerender, unmount } = renderHook(() => useCardSpeech(ref));
-    act(() => result.current.speak());
+    await act(async () => { await result.current.speak(); });
     state.chosen = 'en';
     rerender();
     act(() => { restoreEnglish(); });
-    act(() => result.current.speak());
+    await act(async () => { await result.current.speak(); });
     expect(latestSpeech().text).toBe(`A warming sea\n${question}`);
     expect(latestSpeech().voice).toBe(english);
-    const speech = latestSpeech();
+    const last = latestSpeech();
     unmount();
-    expect(speech.onend).toBeNull();
-    expect(speech.onerror).toBeNull();
+    expect(last.onend).toBeNull();
+    expect(last.onerror).toBeNull();
   });
 });
 
