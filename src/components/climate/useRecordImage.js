@@ -29,7 +29,19 @@ export default function useRecordImage(entry, { entryOnly = false, compact = fal
   const category = compact || entry?.entry_type === 'solution' ? CATEGORY_IMAGE(entry.category) : null;
   const candidates = [
     entry?.image_url && { src: entry.image_url, credit: entry.image_credit, illustrative: false },
-    !entryOnly && category && !(compact && category === IMAGES.mangroves) && {
+    // ── A PHONE CARD KEEPS ITS NET ────────────────────────────────────────────────
+    // Brian, 1 December: "why image mangrove missing but when click it see it?" Because
+    // the entry page kept a fallback and the phone card did not. The entry's own picture
+    // was a stock address that had since been deleted from Unsplash, so the card tried it,
+    // failed, and — with the subject's picture deliberately excluded here — had nothing
+    // left to draw and printed an empty frame. The entry page tried the same dead address,
+    // fell through to the subject's own drawing, and showed a picture. One rule, two
+    // answers, which is always the fault.
+    //
+    // So the subject's picture is a candidate on a phone card too, exactly as it is on the
+    // entry: the entry's own photograph first, the subject's drawing behind it. A dead
+    // address now costs the card its photograph and nothing else.
+    !entryOnly && category && {
       src: category,
       credit: category === IMAGES.mangroves ? 'Illustration · generated for the record' : 'Illustrative photograph · Unsplash',
       illustrative: true,
