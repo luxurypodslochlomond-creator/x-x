@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import SubjectMark from '@/components/climate/SubjectMark';
 import SpeakCard from '@/components/climate/game/SpeakCard';
@@ -17,6 +17,7 @@ const DOORS = [
 const NAME = { problem: 'a problem', fix: 'a fix', action: 'something you can do' };
 
 export default function GameCard({ card, answered, onAnswer, onNext, isLast }) {
+  const speechRef = useRef(null);
   const chosen = answered?.kind || null;
   const right = answered?.correct === true;
 
@@ -26,9 +27,10 @@ export default function GameCard({ card, answered, onAnswer, onNext, isLast }) {
         <span aria-hidden="true" className="mt-0.5 block h-11 w-11 shrink-0 text-record-ink">
           <SubjectMark subject={card.category || 'all'} size={44} />
         </span>
-        <div className="min-w-0 flex-1">
-          <h2 className="font-body text-[19px] font-bold leading-tight text-record-ink">{card.title}</h2>
-          <SpeakCard text={`${card.title}. Is that a problem, a fix, or something you can do?`} />
+        <div ref={speechRef} className="min-w-0 flex-1">
+          <h2 data-card-speech={card.title} className="font-body text-[19px] font-bold leading-tight text-record-ink">{card.title}</h2>
+          <p data-card-speech="Is that a problem, a fix, or something you can do?" className="sr-only">Is that a problem, a fix, or something you can do?</p>
+          <SpeakCard contentRef={speechRef} />
         </div>
       </div>
 
