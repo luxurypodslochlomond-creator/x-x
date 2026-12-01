@@ -271,6 +271,13 @@ export const DESK_SECOND_ROW = [
   // And what can be checked: the people, the fingerprints, and the index of everything else.
   { label: 'Roll', to: '/ClimateRoll', what: 'The people who check this record, in their own words.' },
   SEALS_DOOR,
+  // ── AND THE DOORS ROOM IS ON THIS LIST NOW, NOT PASTED INTO THE DESK ──────────
+  // It was written straight into the desk's masthead, outside every list, and that one
+  // exception caused the only duplicate on the record: when the room also joined the
+  // contents sheet for a phone, the sheet could not see that a desk was already showing it,
+  // so a desk printed Doors twice. One door, one place is a rule that only holds if the
+  // door lives in the list both screens read. So it does, and the desk draws it from here.
+  DOORS_DOOR,
 ];
 
 export const DESK_NAV_ROWS = [PRIMARY_NAV, DESK_SECOND_ROW];

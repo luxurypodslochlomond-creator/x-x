@@ -2,7 +2,7 @@ import React from 'react';
 import { useLocation } from 'react-router-dom';
 import { DESK_NAV_ROWS } from '@/components/climate/recordFooterLinks';
 import RecordNavDoor from '@/components/climate/RecordNavDoor';
-import { MarkExplore, MarkDoors } from '@/components/climate/RecordFootMarks';
+import { MarkExplore } from '@/components/climate/RecordFootMarks';
 import '@/components/climate/record-navigator.css';
 
 // ── BASE 1 DEAD IN THE MIDDLE, AND TWO ROWS OF ONE SIZE ────────────────────────
@@ -61,23 +61,15 @@ export default function RecordDeskDoors({ onOpenContents, contentsOpen }) {
               />
             ))}
 
-            {/* ── THE THREE DOORS ──
-                Janine asked for the children's education to move forward while still with the
-                platform. A room nobody can reach from the platform is not that: it is a second
-                product wearing the record's clothes. So the game is a door of the record, in the
-                record's own row, after the record's account of itself and before the index —
-                and it is called by what it holds, three doors, not by what a school would call it. */}
-            {rowIndex === lastRow && (
-              <RecordNavDoor
-                to="/ClimateGame"
-                label="Doors"
-                what="Three doors: a problem, a fix, or something you can do — every card a real entry."
-                mark={MarkDoors}
-                size={QUIETER}
-                active={pathname === '/ClimateGame' || pathname === '/play'}
-                className={CELL}
-              />
-            )}
+            {/* ── THE DOORS ROOM IS DRAWN FROM THE LIST, NOT PASTED IN HERE ────────────
+                It used to stand right here, hard-coded, outside DESK_NAV — and that is what
+                made it appear twice on a desk once the room also joined the contents sheet
+                for a phone: the sheet filters out anything already on the masthead, and it
+                could not see a door that had been written past the list. It is in
+                DESK_SECOND_ROW now, after the fingerprints, and the desk draws it from there
+                like every other door. Janine's reason for it is unchanged: the room is a door
+                of the record, in the record's own row, after the record's account of itself
+                and before the index. */}
 
             {/* The index of everything else, at the end of the last row — the same place
                 the phone gives it, and after the signature rather than before it. */}
@@ -85,7 +77,7 @@ export default function RecordDeskDoors({ onOpenContents, contentsOpen }) {
               <RecordNavDoor
                 to="/ClimateGuide"
                 label="Explore"
-                what="Every door on the record in one place — easy to find, nothing hidden."
+                what="Every door on the record in one drawer — nothing hidden, and nothing you have to already know to find."
                 mark={MarkExplore}
                 size={QUIETER}
                 asButton
