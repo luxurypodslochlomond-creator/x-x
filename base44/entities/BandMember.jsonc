@@ -62,30 +62,41 @@
     "read": {
       "$or": [
         {
-          "artist_condition": {
-            "primary_manager_email": "{{user.email}}"
-          }
+          "data.email": "{{user.email}}"
         },
         {
-          "artist_condition": {
-            "co_manager_emails": "{{user.email}}"
+          "user_condition": {
+            "role": "admin"
           }
-        },
-        {
-          "email": "{{user.email}}"
         }
       ]
     },
-    "write": {
+    "create": {
       "$or": [
         {
-          "artist_condition": {
-            "primary_manager_email": "{{user.email}}"
+          "user_condition": {
+            "role": "admin"
           }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.email": "{{user.email}}"
         },
         {
-          "artist_condition": {
-            "co_manager_emails": "{{user.email}}"
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
           }
         }
       ]
