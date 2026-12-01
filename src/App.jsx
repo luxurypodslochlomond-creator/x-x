@@ -833,6 +833,27 @@ const AuthenticatedApp = () => {
       <Route path="/baseone" element={<Navigate to="/ClimateCartoons/BaseOne" replace />} />
       <Route path="/host" element={<Navigate to="/ClimateHost" replace />} />
       <Route path="/BrandMark" element={<BrandMarkPage />} />
+      {/* ── ELEVEN LINKS THAT OPENED ONTO NOTHING ────────────────────────────────────
+          Found on 1 December by checking every link in the app against every route in it.
+          All eleven sit inside the retired CB51 manager screens and one old briefing page,
+          and every one of them named a screen that was never built.
+          Nothing is deleted and no screen is touched. Each old name now opens the page that
+          actually does that job, so a link already bookmarked, printed or pasted into a
+          message still lands on something real rather than on the not-found page. A redirect
+          to the right room is honest; a redirect to an unrelated one would not be, which is
+          why the music player's old name goes to Radio and the manager's old names go to the
+          manager's room, and nothing is sent somewhere it does not belong. */}
+      <Route path="/ScottArtist" element={<Navigate to="/CB51" replace />} />
+      <Route path="/ScottAddArtist" element={<Navigate to="/CB51AddArtist" replace />} />
+      <Route path="/ScottLogin" element={<Navigate to="/CB51" replace />} />
+      <Route path="/CB51Contracts" element={<Navigate to="/CB51FinanceAdmin" replace />} />
+      <Route path="/CB51FinancialDashboard" element={<Navigate to="/CB51FinanceAdmin" replace />} />
+      <Route path="/CB51Invoices" element={<Navigate to="/CB51FinanceAdmin" replace />} />
+      <Route path="/CB51Visas" element={<Navigate to="/CB51FinanceAdmin" replace />} />
+      <Route path="/QuantumJukebox" element={<Navigate to="/Radio" replace />} />
+      <Route path="/Portal" element={<Navigate to="/Welcome" replace />} />
+      <Route path="/Dashboard" element={<Navigate to="/Welcome" replace />} />
+      <Route path="/Contact" element={<Navigate to="/Welcome" replace />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
     </Suspense>
