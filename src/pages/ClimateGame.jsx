@@ -18,8 +18,14 @@ export default function ClimateGame() {
 
   return (
     <div className="mx-auto w-full max-w-[680px] px-4 py-8 font-body text-record-ink">
-      <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-record-mark">A game from the record</p>
-      <h1 className="mt-1 text-[30px] font-bold leading-[1.1] tracking-tight">Three doors</h1>
+      {/* ── THE NAME IS THE CHILD'S QUESTION, NOT OUR CATEGORY ──────────────────
+          "A game from the record" is us describing ourselves, and "Three doors" describes the
+          furniture. A child does not arrive wanting either. A child arrives holding one thing
+          and needing to know what kind of thing it is, and the only sentence that has ever
+          passed a child's lips in that moment is the question. So the page asks it, in the
+          child's own words, and the eyebrow says where it comes from. */}
+      <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-record-mark">Three doors, from the record</p>
+      <h1 className="mt-1 text-[32px] font-bold leading-[1.05] tracking-tight">Which door?</h1>
       <p className="mt-2 text-[15px] leading-relaxed text-record-ink/80">
         Everything on this record is one of three things: a problem, a fix, or something you can do.
         Read the card, then choose its door.
