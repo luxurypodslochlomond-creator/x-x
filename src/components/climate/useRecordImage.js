@@ -43,23 +43,36 @@ export default function useRecordImage(entry, { entryOnly = false, compact = fal
     // address now costs the card its photograph and nothing else.
     !entryOnly && category && {
       src: category,
-      credit: category === IMAGES.mangroves ? 'Illustration · generated for the record' : 'Illustrative photograph · Unsplash',
+      // The credit describes the picture that is actually there. It used to name Unsplash
+      // for everything that was not the mangroves drawing, which was true while the pool
+      // was stock and became a lie the moment the stock addresses stopped being printed:
+      // a drawing made for the record would have been credited to a library it never met.
+      credit: STOCK_HOSTS.test(category) ? 'Illustrative photograph · Unsplash' : 'Illustration · generated for the record',
       illustrative: true,
     },
     !entryOnly && !compact && { src: cover, credit: 'Cover artwork · painted for the record', illustrative: true },
-  ].filter(Boolean).map(candidate => {
-    if (!compact || !candidate.src.startsWith('https://images.unsplash.com/')) return candidate;
-    const url = new URL(candidate.src);
-    url.searchParams.set('w', '240');
-    url.searchParams.set('q', '65');
-    url.searchParams.set('auto', 'format');
-    return { ...candidate, src: url.toString() };
-  });
+  ]
+    // ── NOTHING BORROWED IS PRINTED ────────────────────────────────────────────────
+    // Brian, 1 December: "maybe the other side allows us to pull images but wouldn't want
+    // to be doing anything wrong." The licence does allow it, so nothing unlawful was
+    // happening — but a stock photograph sitting above an entry reads as evidence of that
+    // entry, and it is not. It is a picture of somewhere else, and without an Unsplash key
+    // the record cannot even name the hand that made it, so the honest version of that
+    // credit is out of reach. The record has a drawing of its own for every subject, so a
+    // stock address is dropped here and the entry wears its own mark instead.
+    //
+    // A render rule, never a deletion: the addresses stay on the entries, so a photograph
+    // that arrives with a permission and a photographer's name can come back in one line.
+    .filter(Boolean)
+    .filter(candidate => !STOCK_HOSTS.test(candidate.src));
   const image = candidates.find(candidate => !failed.includes(candidate.src));
   return {
     ...image,
     borrowed: isBorrowed(image),
-    missingLabel: entry?.image_url ? 'Photograph unavailable' : 'No photograph supplied',
+    // A stock address is not a photograph of this entry, so it is never called one: the
+    // card says the record holds no photograph of its own, which is the truth, rather than
+    // "unavailable", which would blame a fault on a picture that was never ours to show.
+    missingLabel: entry?.image_url && !STOCK_HOSTS.test(entry.image_url) ? 'Photograph unavailable' : 'No photograph supplied',
     label: image?.src === cover || image?.src === IMAGES.mangroves ? 'Record artwork' : 'Illustrative photograph',
     onError: () => {
       if (image) setFailed(previous => previous.includes(image.src) ? previous : [...previous, image.src]);
