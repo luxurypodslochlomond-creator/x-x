@@ -424,7 +424,13 @@ const COVENANT_DOOR = PAGE_INDEX.find(({ to }) => to === '/ExtractionProofCovena
 
 export const CONTENT_GROUPS = [
   {
-    title: 'The Commons',
+    // ── THE SHELF IS NAMED FOR WHAT IS ACTUALLY LEFT ON IT ──────────────────────
+    // Brian, 1 December: "does order in explore make sense to you". The order did. Two of
+    // the shelf names did not. This one was called "The Commons" and, because The Commons
+    // now stands on the masthead, the shelf no longer held it — so a reader saw the same
+    // name twice and the shelf under it led somewhere else. What is left here is the two
+    // doors that say who made this record and what is in it, and it is named for them.
+    title: 'The record itself',
     // ── EVERY SHELF SAYS WHAT IT IS FOR, IN ONE LINE ────────────────────────────
     // Brian, 19 November: "when going to explore the record why does it feel complex…
     // this is our chance to tell people a story." He was reading an index of names and
@@ -432,7 +438,7 @@ export const CONTENT_GROUPS = [
     // A shelf label that answers the reader's question in plain words — what is this,
     // why would I open it — turns the same doors into a walk through the record. The
     // line is a sentence, never a label: it is the only prose in the index.
-    line: 'What this is, what has been built, and whose name is on it.',
+    line: 'What has been built, and whose name is on it.',
     doors: [
       PRIMARY_NAV.find(({ to }) => to === '/TogetherChangeClimate'),
       FOOTER_NAV.find(({ to }) => to === '/XEqualsX'),
@@ -448,10 +454,16 @@ export const CONTENT_GROUPS = [
     ],
   },
   {
-    // "Ways in" was a lie on the contents: nobody was entering anything from that shelf, they
-    // were going on to the wire, the map, the readership and the search. It says what it is now.
-    title: 'More to read',
-    line: 'What changed, where, and who says so.',
+    // "Ways in" was a lie here once, and it is the truth again — for a different reason.
+    // When this shelf was called that, it held the wire, the map and the readership, and
+    // none of those is a way in; it was renamed "More to read" and said what it held. The
+    // wire and the wall have since moved onto the masthead, which leaves exactly the two
+    // doors that are ways in: the one that answers a question about the record, and the one
+    // that shows where it happened. A name that follows the doors rather than the other way
+    // round. On a desk both of these stand on the masthead, so this shelf goes entirely —
+    // the sheet only prints a shelf that has something on it.
+    title: 'Ways in',
+    line: 'Ask it a question, or see where it happened.',
     doors: PRIMARY_NAV.filter(({ to }) => to !== '/TogetherChangeClimate'),
   },
   {
