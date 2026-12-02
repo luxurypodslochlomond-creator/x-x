@@ -32,12 +32,32 @@ export default function DrawingsAbout({ entryId }) {
 
   if (!drawings || drawings.length === 0) return null;
 
+  // ── MORE THAN ONE HAND ON THE SAME ENTRY ─────────────────────────────────────
+  // Brian, 2 December: "what if more than one artist drew about this bro — be good to have
+  // more, so you can see artists all over the world talking the same language through their
+  // art." The record already holds one such pair — Gado in Kenya and Saniya Paliwal in India,
+  // both drawing about the same entry — and the block was printing them as two cards in a row
+  // with nothing saying that this is what they are: two people, in two countries, answering
+  // the same thing. That is the sentence worth printing, and it is counted from the drawings
+  // themselves, never written by hand, so it stays true as the wall grows.
+  const hands = new Set(drawings.map((d) => (d.artist_name || '').trim().toLowerCase()).filter(Boolean));
+  const places = new Set(drawings.map((d) => (d.country || '').trim()).filter(Boolean));
+  const COUNT_WORD = { 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six', 7: 'Seven', 8: 'Eight' };
+  const many = hands.size > 1
+    ? `${COUNT_WORD[hands.size] || hands.size} hands${places.size > 1 ? `, in ${COUNT_WORD[places.size] || places.size} countries,` : ''} drew about this one entry — the same thing, seen from where each of them stands.`
+    : null;
+
   return (
     <section className="mt-6 border-t-2 border-[#141210] pt-4">
       <p className="font-mono text-[10px] font-black uppercase tracking-[0.14em] text-[#6b6258]">
         <span style={{ display: 'inline-block', verticalAlign: '-0.28em', marginRight: '.4rem' }}><BalloonStar size={17} /></span>
         Drawn about this · {drawings.length}
       </p>
+      {many && (
+        <p className="mt-2 max-w-[52ch] text-[13px] leading-snug text-[#3a342c]" style={{ fontFamily: 'var(--font-reading)' }}>
+          {many}
+        </p>
+      )}
       <div className="mt-3 grid grid-cols-2 gap-3">
         {drawings.map((drawing) => (
           <Link
