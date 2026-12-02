@@ -3,14 +3,14 @@ import { recordOrigin } from '@/components/climate/recordAddress';
 import { cardWords, cardTongueIsRightToLeft } from '@/components/climate/cardTongue';
 
 // ── ONE HAND, AS A CARD ────────────────────────────────────────────────────────
-// The same card Francis has, for a hand who has not sent a drawing yet: their name at the
-// size a name belongs at, their country, and their own sentence in quotation marks because
-// it is theirs and not ours.
+// The same card Francis has, for every other hand in the room: their name at the size a name
+// belongs at, their country, their own sentence in quotation marks because it is theirs and
+// not ours, and — where the wall already holds a drawing of theirs — that drawing, printed
+// whole and never cropped.
 //
-// There is no picture on it, and that is deliberate. A card carrying somebody else's drawing
-// under somebody else's name is the one lie this room cannot tell — so on a hand's first
-// card the words are the picture. The moment they send a drawing, it goes up on the wall
-// under their name and their card can carry it.
+// The picture is always the hand's own. A card carrying somebody else's drawing under
+// somebody else's name is the one lie this room cannot tell, so a hand with nothing on the
+// wall yet gets a card of their words alone, and nothing is borrowed to fill the space.
 //
 // Only the record's own labels are translated. A person's own words never are.
 //
@@ -42,9 +42,24 @@ function wrap(ctx, text, maxWidth, maxLines) {
   return lines.slice(0, maxLines);
 }
 
+function loadImage(src) {
+  return new Promise((resolve) => {
+    if (!src) { resolve(null); return; }
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
 export async function buildHandShareCard(hand = {}, options = {}) {
   const origin = String(options.origin || recordOrigin()).replace(/^https?:\/\//, '').replace(/\/$/, '');
-  const [fonts, words] = await Promise.all([loadRecordCardFonts(), cardWords(CARD_LINES)]);
+  const [image, fonts, words] = await Promise.all([
+    loadImage(hand.image),
+    loadRecordCardFonts(),
+    cardWords(CARD_LINES),
+  ]);
   const { DISPLAY, MONO, colors: { PAPER, SUN, INK, RED, MARK, MUTED } } = fonts;
   const t = (line) => words[line] || line;
 
@@ -104,18 +119,36 @@ export async function buildHandShareCard(hand = {}, options = {}) {
 
   ctx.fillStyle = INK;
   ctx.fillRect(PAD, y, MAXW, 3);
-  y += 74;
+  y += 66;
 
-  // Their own sentence, in quotation marks because it is theirs, not ours.
+  // Their own sentence, in quotation marks because it is theirs, not ours. Set smaller where
+  // a drawing has to share the card with it, and never cut down to a slogan.
   ctx.fillStyle = INK;
-  ctx.font = `400 40px ${DISPLAY}`;
-  const quoteLines = wrap(ctx, `\u201C${hand.words || ''}\u201D`, MAXW, 7);
-  quoteLines.forEach((line, i) => ctx.fillText(line, near, y + i * 58));
-  y += (quoteLines.length - 1) * 58 + 58;
+  ctx.font = `400 ${image ? 34 : 40}px ${DISPLAY}`;
+  const qStep = image ? 48 : 58;
+  const quoteLines = wrap(ctx, `\u201C${hand.words || ''}\u201D`, MAXW, image ? 4 : 7);
+  quoteLines.forEach((line, i) => ctx.fillText(line, near, y + i * qStep));
+  y += (quoteLines.length - 1) * qStep + (image ? 34 : 58);
 
   ctx.fillStyle = MUTED;
-  ctx.font = `400 19px ${MONO}`;
-  ctx.fillText("THEIR OWN WORDS, FROM THE BIENNIAL'S ONLINE SESSION", near, y);
+  ctx.font = `400 18px ${MONO}`;
+  ctx.fillText(hand.credit || "THEIR OWN WORDS, FROM THE BIENNIAL'S ONLINE SESSION", near, y);
+
+  // Their drawing, printed whole and never cropped: the picture is the reason to open this.
+  if (image) {
+    const artTop = y + 34;
+    const artRoom = FOOTER_TOP - 44 - artTop;
+    const scale = Math.min(MAXW / image.width, artRoom / image.height);
+    const width = image.width * scale;
+    const height = image.height * scale;
+    const x = PAD + (MAXW - width) / 2;
+    ctx.fillStyle = '#fffdf7';
+    ctx.fillRect(x - 8, artTop - 8, width + 16, height + 16);
+    ctx.drawImage(image, x, artTop, width, height);
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 3;
+    ctx.strokeRect(x - 8, artTop - 8, width + 16, height + 16);
+  }
 
   // The foot: what the room is for, and the address this hand answers at.
   ctx.fillStyle = INK;
@@ -144,7 +177,7 @@ export function handCardEntry(hand) {
   return {
     id: hand.slug,
     title: hand.name,
-    headline: `${hand.name} \u00B7 ${hand.country}`,
+    headline: [hand.name, hand.country].filter(Boolean).join(' \u00B7 '),
     description: hand.words,
   };
 }
