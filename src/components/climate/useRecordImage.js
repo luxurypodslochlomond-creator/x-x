@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CATEGORY_IMAGE, IMAGES, RECORD_COVER_SCREEN } from '@/components/climate/categoryImages';
+import useDrawingForEntry from '@/components/climate/cartoons/useDrawingForEntry';
 
 // ── A BORROWED PICTURE IS NOT THE ENTRY'S PICTURE ──────────────────────────────
 // This used to answer one question: what shall we show? It now answers two, because the
@@ -25,10 +26,22 @@ const isBorrowed = (candidate) => {
 
 export default function useRecordImage(entry, { entryOnly = false, compact = false } = {}) {
   const [failed, setFailed] = useState([]);
+  const drawing = useDrawingForEntry(entry?.id);
   const cover = window.matchMedia('(max-width: 639px)').matches ? RECORD_COVER_SCREEN : IMAGES.cover;
   const category = compact || entry?.entry_type === 'solution' ? CATEGORY_IMAGE(entry.category) : null;
   const candidates = [
     entry?.image_url && { src: entry.image_url, credit: entry.image_credit, illustrative: false },
+    // ── A DRAWING MADE ABOUT THIS ENTRY IS THE ENTRY'S OWN PICTURE ───────────────
+    // Brian, 2 December: "if we have no image we can use the coolasfuck cartoons instead."
+    // Only where a hand actually drew about this entry — the join a keeper makes on the
+    // wall — so nothing is ever borrowed from one subject to decorate another. It stands
+    // above the record's own artwork because it is not a stand-in: it was made for this
+    // entry, and the credit under it names the hand that made it.
+    drawing?.image_url && {
+      src: drawing.image_url,
+      credit: `${drawing.artist_name} · drawn about this entry`,
+      illustrative: false,
+    },
     // ── A PHONE CARD KEEPS ITS NET ────────────────────────────────────────────────
     // Brian, 1 December: "why image mangrove missing but when click it see it?" Because
     // the entry page kept a fallback and the phone card did not. The entry's own picture
