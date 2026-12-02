@@ -228,6 +228,8 @@ const ClimateCartoonShortPage = React.lazy(() => import('./pages/ClimateCartoonS
 // /hand/mushi-mushi: a card for a cartoonist who has not sent a drawing yet, so they can be
 // sent on before they have anything on the wall. Only what they said themselves goes on it.
 const ClimateCartoonHandPage = React.lazy(() => import('./pages/ClimateCartoonHand'));
+// The index of every hand the room can name, so the cards are a room and not two loose links.
+const ClimateCartoonHandsPage = React.lazy(() => import('./pages/ClimateCartoonHands'));
 // ── A SHORT DOOR TO "HELP THIS ONE" ──
 // The offer link reached Janine's inbox as four broken lines. /help/<hand> is the same
 // offer, sayable and printable, and it resolves the hand against the wall itself.
@@ -552,6 +554,7 @@ const AuthenticatedApp = () => {
           The cartoonists on the biennial's online session have no drawing on the wall, so the
           wall could not carry them. Their card can: their own name, their own country, their
           own sentence, and an address a person can say out loud. */}
+      <Route path="/hands" element={<ClimateCartoonHandsPage />} />
       <Route path="/hand/:slug" element={<ClimateCartoonHandPage />} />
       <Route path="/wall" element={<Navigate to="/ClimateCartoons" replace />} />
       <Route path="/ClimateCartoons/Artist/:name" element={<ClimateLayout currentPage="ClimateCartoons"><ClimateCartoonArtistPage /></ClimateLayout>} />

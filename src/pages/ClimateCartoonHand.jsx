@@ -102,6 +102,11 @@ export default function ClimateCartoonHand() {
           <h2 className="hand-head">This address does not move.</h2>
           <p className="hand-open-what">{address}</p>
           <p className="hand-open-what">
+            <Link to="/hands" style={{ color: 'rgb(var(--record-red))', textDecoration: 'underline' }}>
+              Every hand in the room
+            </Link>
+          </p>
+          <p className="hand-open-what">
             If you draw, send one in and it goes up on the wall under your own name.{' '}
             <Link to="/ClimateCartoons#cartoon-drawing-desk" style={{ color: 'rgb(var(--record-red))', textDecoration: 'underline' }}>
               Draw one

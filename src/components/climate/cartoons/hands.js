@@ -1,17 +1,19 @@
-// ── THE HANDS FROM THE BIENNIAL'S ONLINE SESSION ──────────────────────────────
+// ── THE HANDS IN THE ROOM ─────────────────────────────────────────────────────
 // Francis got his card when his cover went up on the wall. But on the 8th CartoonAFRICA
 // biennial's own online session, on Sunday 29 November, the room met cartoonists who have
 // sent nothing yet — and one of them, Mushi Mushi, asked everybody present for a joint
 // series: "each cartoonist from his own country, one theme, one voice." That is this room's
-// whole structure, said out loud by a man who had never seen it. A hand like that should be
-// sendable before they have drawn anything for us.
+// whole structure, said out loud by a man who had never seen it.
 //
-// So: one card per hand, carrying their own name, their own country and their own sentence.
+// So a hand is listed here as soon as the record can name them from their own words.
 //
-// Everything below is only what the person published themselves, in the session's own chat.
-// A country is written because they said it. A sentence is quoted because they typed it, and
-// it is never tidied, shortened into a slogan or translated. A hand with no country has none
-// — the record does not guess where somebody is from.
+// ── AND A COUNTRY IS NEVER GUESSED ────────────────────────────────────────────
+// Every country below is printed because that hand said it, in the session's own chat or on
+// their own page: Mushi said Tanzania, Solomon said Nigeria, and Francis's biennial is in
+// Benin City. Hanan Alkarargy, Grace Ese Obakina, Lina, Giddy and Sree all spoke and none of
+// them said where they are — so none of them is listed with a country, and none of them is
+// left out because of it either. A name that is spelled like a place is not a place: the
+// record does not read a person's country off their surname.
 export const CARTOON_HANDS = [
   {
     slug: 'mushi-mushi',
@@ -23,6 +25,7 @@ export const CARTOON_HANDS = [
     about: 'TECA brings together editorial cartoonists in Tanzania to use humour and satire to promote democracy, accountability and freedom of expression.',
     find: 'Instagram · mushi_mushi_tz',
     link: 'https://www.instagram.com/mushi_mushi_tz',
+    to: '/hand/mushi-mushi',
   },
   {
     slug: 'solomon-adetunji',
@@ -34,6 +37,20 @@ export const CARTOON_HANDS = [
     about: '',
     find: '',
     link: '',
+    to: '/hand/solomon-adetunji',
+  },
+  {
+    slug: 'francis-umendu-odupute',
+    name: 'Francis Umendu Odupute',
+    country: 'Nigeria',
+    role: 'CURATOR · 8TH CARTOONAFRICA INTERNATIONAL BIENNIAL',
+    words: 'I am a visual artist and a journalist.',
+    note: '',
+    about: 'He started the biennial in November 2012, drew the cover of the 2026 catalogue, and edits the book this room is gathering.',
+    find: '',
+    link: '',
+    // His card and his page already exist, so this one points at them rather than making a second.
+    to: '/ClimateCartoons/Francis',
   },
 ];
 
