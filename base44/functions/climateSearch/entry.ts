@@ -1,5 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.52';
-import { toWords, searchRecord, searchRecordAny, scoreMatches, readRooms, readRoll } from '../../shared/climateRecordRead.ts';
+import { toWords, searchRecord, searchRecordAny, scoreMatches, readRooms, readRoll, readRecentDrawings } from '../../shared/climateRecordRead.ts';
 import { matchRecordPages } from '../../shared/climateRecordAbout.ts';
 import { allowRequest } from '../../shared/floodGate.ts';
 
@@ -64,11 +64,19 @@ const shapeCartoon = (i: any) => ({
 // answers: up to eight people, each with their own line and nothing else about them.
 const ABOUT_ROLL = /^(check|checks|checker|checkers|checking|keeper|keepers|roll|witness|witnesses|volunteer|volunteers)/;
 
+// Not one word a reader uses to ask for the drawings — wall, cartoon, drawing, hand — is
+// written on a drawing, so a search for them found nothing while the wall stood in the next
+// room. When the words are about the drawings, the newest published ones answer.
+const ABOUT_THE_WALL = /^(drawing|drawings|cartoon|cartoons|cartoonist|cartoonists|wall|sketch|sketches|hand|hands)/;
+
 const readRoomsWithRoll = async (base44: any, words: string[], anyOfWords: boolean, limit: number) => {
   const rooms = await readRooms(base44, words, anyOfWords, limit);
   let people = await readRoll(base44, words, anyOfWords);
   if (people.length === 0 && words.some((w) => ABOUT_ROLL.test(w))) {
     people = await readRoll(base44, [], false);
+  }
+  if (rooms.cartoons.length === 0 && words.some((w) => ABOUT_THE_WALL.test(w))) {
+    rooms.cartoons = await readRecentDrawings(base44, limit);
   }
   return { ...rooms, people };
 };

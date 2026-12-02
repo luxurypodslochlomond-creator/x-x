@@ -1,5 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.52';
-import { toWords, searchRecord, searchRecordAny, scoreMatches, readRooms, readRoll } from '../../shared/climateRecordRead.ts';
+import { toWords, searchRecord, searchRecordAny, scoreMatches, readRooms, readRoll, readRecentDrawings } from '../../shared/climateRecordRead.ts';
 import { matchRecordPages } from '../../shared/climateRecordAbout.ts';
 import { allowRequest } from '../../shared/floodGate.ts';
 
@@ -104,6 +104,14 @@ export default async function (req: Request): Promise<Response> {
     // else about them.
     if (people.length === 0 && /\b(check|checks|checker|checkers|checking|keeper|keepers|roll|witness|witnesses|volunteer|volunteers)\b/i.test(cleanQuestion)) {
       people = await readRoll(base44, [], false);
+    }
+    // ── AND A QUESTION ABOUT THE DRAWINGS IS ANSWERED FROM THE WALL ──
+    // "What cartoons are on the wall" contains not one word that is written on a drawing, so
+    // the passes above came back empty and the record said it held nothing while a wall of
+    // drawings stood in the next room. When the question is about the drawings themselves,
+    // the newest published ones are read, so the answer can name the hands that gave them.
+    if (rooms.cartoons.length === 0 && /\b(drawing|drawings|cartoon|cartoons|cartoonist|cartoonists|wall|sketch|sketches|hand|hands)\b/i.test(cleanQuestion)) {
+      rooms = { ...rooms, cartoons: await readRecentDrawings(base44, 6) };
     }
 
     // ── THE CLAIMS ARE THE ENTRIES ──

@@ -196,3 +196,22 @@ export const readRoll = async (base44: any, words: string[], anyOfWords: boolean
       line: String(r.public_line).trim(),
     }));
 };
+
+// ── WHAT IS ON THE WALL, WHEN THE QUESTION IS ABOUT THE WALL ──────────────────────
+// Not one of the words a reader uses to ask about the drawings — wall, cartoon, drawing,
+// hand, cartoonist — is written on a drawing. A drawing carries its title, the hand that
+// made it, where it came from and one line in the drawer's own words, and none of those is
+// the word "drawing". So a keyword pass finds nothing, and the record told a reader it held
+// nothing while a wall of drawings hung in the next room.
+//
+// When the question is about the drawings themselves, the newest published ones are read
+// instead, so the answer can name the hands that gave them and say what the wall holds.
+// Published only, through the same rule as every other room: nothing waiting for a keeper
+// can be read out here.
+export const readRecentDrawings = async (base44: any, limit = 8) => {
+  const page = await base44.entities.ClimateCartoon.filter(
+    { status: 'published' },
+    { limit, sort: '-created_date' }
+  );
+  return page.items || [];
+};

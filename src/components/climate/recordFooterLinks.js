@@ -223,17 +223,34 @@ const DOORS_DOOR = {
 // masthead that was taller than the headline beneath it. An argument can be right ten
 // times and still be wrong once you stand back.
 //
-// So the phone's masthead is one row again: what is on the record, what changed, the mark
-// the record rests on, the drawings it was given, and the index of everything else. Five
-// cells, and x = x still stands in the middle of them, which was the one thing the extra
-// rows were built to protect and which one row keeps for free.
+// So the phone's masthead is one row: what is on the record, what changed, the mark the
+// record rests on, the machine that answers for it, the drawings it was given, and the
+// index of everything else.
 //
-// Nothing is lost, because nothing was ever only here: Map and BASE 1 are the other two
-// ways in on the sheet, Method is under "Kept honest", Founder and Seals are under
-// "Elsewhere", and Doors joins them there. A door one tap further in is a door; eleven
-// doors competing on one glass is a wall of small words, and a reader stops reading walls.
+// ── BASE 1 GETS ITS DOOR BACK, AND THE SIXTH CELL IS THE PRICE ────────────────
+// Brian, 2 December: "you sure BASE 1 shouldn't be in top level nav bro both desktop and
+// mobile or am I not thinking straight bro." He was thinking straight, and the answer is
+// yes. BASE 1 is the one door on this record that does something no other record can do —
+// ask it a question and get the answer back with its sources — and it was sitting inside
+// Explore on both screens while four rooms that a reader can find on any site took the
+// cells. A machine nobody is offered is a machine nobody uses.
+//
+// So it stands in the row, on a phone and on a desk, because the record must not teach a
+// reader two different maps depending on the size of the glass. That makes six cells, and
+// six cells have no exact middle: the mark keeps the third cell it already stood in, which
+// is the nearest thing to the middle a row of six has, and the row still reads outward from
+// it. The mark did not move; the machine arrived beside it. If that reads wrong on a phone,
+// it is one line to put back.
+//
+// Map stays where it is, and deliberately. A map is a place a reader goes once they know
+// what they are looking at — it is the first door under "Ways in" on the sheet, one tap in,
+// and it is not a question anybody arrives with. The seven doors that came off this row —
+// Method, the founder, the music, the roll, the seals, the Doors room, Map — are all still
+// written into the sheet, in the shelves that were built for them. A door one tap further
+// in is a door; eleven doors competing on one glass is a wall of small words, and a reader
+// stops reading walls.
 export const PHONE_NAV_ROWS = [
-  [PRIMARY_NAV[0], PRIMARY_NAV[1], PLATFORM_DOOR, PRIMARY_NAV[4]],
+  [PRIMARY_NAV[0], PRIMARY_NAV[1], PLATFORM_DOOR, PRIMARY_NAV[2], PRIMARY_NAV[4]],
 ];
 
 // ── TWO ROWS ON A DESK, BECAUSE A SHEET WAS DOING A MASTHEAD'S JOB ────────────
