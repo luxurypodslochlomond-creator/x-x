@@ -43,8 +43,16 @@ export default function ClimateCartoonArtist() {
   const address = `${recordOrigin()}/ClimateCartoons/Artist/${encodeURIComponent(artist)}`;
   const lead = drawings && drawings.length ? drawings[0] : null;
   const rest = drawings && drawings.length > 1 ? drawings.slice(1) : [];
-  const places = [...new Set((drawings || []).map((drawing) => drawing.origin).filter(Boolean))];
-  const country = (drawings || []).find((drawing) => drawing.country)?.country || '';
+  // ── EVERY COUNTRY THE HAND'S WORK WAS DRAWN IN, NOT THE FIRST ONE FOUND ──────
+  // This took the first country on the page and then jammed every drawing's filing note
+  // after it, so Francis's page read "Nigeria · Nigeria · CartoonAFRICA … · Bafoussam,
+  // Cameroun · CAIB …". Brian, 2 December: "im on frances wall and also has bafoussam from
+  // Cameroon images on his wall … wont be mixing them up?" Nothing was mixed — Francis
+  // draws from Bafoussam and two of the four on his page are his Cameroon work — but the
+  // page said Nigeria and then printed Cameroon underneath, which is the page mixing
+  // itself up. A hand who has worked in two countries says two, and the filing notes stay
+  // where they belong, on each drawing's own sheet.
+  const countries = [...new Set((drawings || []).map((drawing) => drawing.country).filter(Boolean))];
 
   return (
     <ClimateRecordShell
@@ -117,7 +125,7 @@ export default function ClimateCartoonArtist() {
             <h2 className="hand-head">This address does not move.</h2>
             <HandAddress address={address} />
             <p className="hand-where">
-              {[country, places.join(' · ')].filter(Boolean).join(' · ') || 'On the wall'}
+              {countries.join(' · ') || 'On the wall'}
               {' — send it to a paper, a festival, a ministry, a school. The link keeps working and the work stays under this name.'}
             </p>
           </section>

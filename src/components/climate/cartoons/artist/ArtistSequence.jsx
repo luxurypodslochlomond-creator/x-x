@@ -35,8 +35,17 @@ export default function ArtistSequence({ drawings }) {
             </blockquote>
           )}
 
+          {/* ── THE PLATE SAYS WHOSE IT IS, NOT WHERE IT WAS FILED ─────────────────
+              This line used to print the drawing's whole provenance note — the campaign,
+              who sent it, the day it was logged — under every picture. On Francis's page
+              that read as "Bafoussam, Cameroun · CAIB SDG Cartoon Campaign · sent by
+              Francis Umendu Odupute" beneath a hand whose page said Nigeria, and Brian read
+              it, rightly, as somebody else's work having been hung on his wall.
+              Provenance belongs on the wall and on the drawing's own sheet, where it is the
+              record's promise. Under a hand's own drawing the only facts that belong there
+              are the country it was drawn in and who holds it. */}
           <p className="hand-plate-meta">
-            {[drawing.origin, drawing.country, drawing.credit].filter(Boolean).join(' · ') || 'Given to the record'}
+            {[drawing.country, drawing.credit].filter(Boolean).join(' · ') || 'Given to the record'}
           </p>
 
           <div className="hand-plate-links">
