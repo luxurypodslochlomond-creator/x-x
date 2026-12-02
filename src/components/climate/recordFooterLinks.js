@@ -280,7 +280,29 @@ export const DESK_SECOND_ROW = [
   DOORS_DOOR,
 ];
 
-export const DESK_NAV_ROWS = [PRIMARY_NAV, DESK_SECOND_ROW];
+// ── THE DESK NOW WEARS THE PHONE'S ROW, AND THE SECOND ROW IS GONE ────────────
+// Brian, 2 December: "on desktop we still have doors in the top nav, thought we were putting
+// that in explore like mobile bro."
+//
+// He is right, and it reverses a decision he made himself on 18 November — two rows on a
+// desk, because a sheet was doing a masthead's job. The argument then was that a reader
+// should not have to open an index to find out who is accountable for what they are reading.
+// The argument now is the stronger one: the same record should not teach a reader two
+// different maps depending on the size of the glass. A door that is in the masthead on a
+// laptop and inside Explore on a phone is a door in two places, and the reader who moves
+// between them has to learn the record twice.
+//
+// So the desk keeps exactly what the phone keeps — The Commons, The Wire, x = x, The Wall —
+// and Explore closes it. Five cells, which also puts x = x back in the true middle, the thing
+// the second row was built to protect and could not deliver while Explore sat at its end.
+//
+// Nothing is lost. Every door that was in the second row — Method, the founder, the music,
+// the roll, the fingerprints, the Doors room — is already written into the contents sheet
+// (CONTENT_GROUPS and ELSEWHERE_NAV), and the sheet filters out only what stands on the
+// masthead. Take those doors off the masthead and they come back onto the sheet by
+// themselves, in the shelves that were written for them. BASE 1 and Map come off with them,
+// exactly as they already are on a phone, and are the first two doors under "Ways in".
+export const DESK_NAV_ROWS = [PHONE_NAV_ROWS[0]];
 
 // The flat list, kept so anything that wants every desk door in one place still has it.
 export const DESK_NAV = DESK_NAV_ROWS.flat();
