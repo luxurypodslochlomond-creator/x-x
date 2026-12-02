@@ -242,15 +242,26 @@ const DOORS_DOOR = {
 // it. The mark did not move; the machine arrived beside it. If that reads wrong on a phone,
 // it is one line to put back.
 //
-// Map stays where it is, and deliberately. A map is a place a reader goes once they know
-// what they are looking at — it is the first door under "Ways in" on the sheet, one tap in,
-// and it is not a question anybody arrives with. The seven doors that came off this row —
-// Method, the founder, the music, the roll, the seals, the Doors room, Map — are all still
-// written into the sheet, in the shelves that were built for them. A door one tap further
-// in is a door; eleven doors competing on one glass is a wall of small words, and a reader
-// stops reading walls.
+// ── THE MAP COMES ONTO THE RAIL, AND IT IS WHAT PUTS x = x DEAD CENTRE ────────
+// Brian, 2 December: "you sure don't need our coolasfuck map in top level nav too — would
+// mean look more balanced to me, and x = x would be in the middle of nav."
+//
+// He is right, and the arithmetic is the whole of it. Five doors and Explore is six cells,
+// and six cells have no middle — so since the machine arrived beside the mark, x = x has
+// been sitting one cell left of centre while the file went on claiming the third of six was
+// "the nearest thing to the middle". The map makes seven, and seven has a true middle:
+// three doors, the mark, three doors. The mark does not move; the row finally grows a
+// centre for it to stand in.
+//
+// It is also the one door the people this record is being shown to ask for first. A panel,
+// a host, a funder: where is this happening, and how far has it gone. It was one tap inside
+// the sheet on both glasses, under "Ways in", while four rooms a reader can find on any site
+// took the cells. Nothing comes off to make room for it, and the sheet no longer lists it,
+// because a foot that repeats the head teaches the reader that neither one matters.
+const [COMMONS_DOOR, WIRE_DOOR, BASE_ONE_RAIL, MAP_DOOR, WALL_DOOR] = PRIMARY_NAV;
+
 export const PHONE_NAV_ROWS = [
-  [PRIMARY_NAV[0], PRIMARY_NAV[1], PLATFORM_DOOR, PRIMARY_NAV[2], PRIMARY_NAV[4]],
+  [COMMONS_DOOR, WIRE_DOOR, MAP_DOOR, PLATFORM_DOOR, BASE_ONE_RAIL, WALL_DOOR],
 ];
 
 // ── TWO ROWS ON A DESK, BECAUSE A SHEET WAS DOING A MASTHEAD'S JOB ────────────
