@@ -42,7 +42,24 @@
 .record-pages .cartoon-room .comic-section-title { margin: .6rem 0 .8rem; font-size: clamp(2rem, 7.6vw, 3.8rem); line-height: 1.02 !important; letter-spacing: -.055em !important; }
 .cartoon-wall-head > p:last-child { color: rgb(var(--record-muted)); max-width: 40ch; font-size: .82rem; }
 .cartoon-human-wall { display: grid; gap: 2.75rem; margin-inline: -1rem; }
-.cartoon-reading-spread { min-width: 0; }
+/* ── THE WALL ONLY DRAWS WHAT A READER CAN SEE ──────────────────────────────────
+   Thirty-two plates, each a full-bleed drawing with its caption and its doors, were laid
+   out and painted whether or not they were on the glass. That is what made the room feel
+   heavy on a laptop and worse on a phone: the browser was doing the work of a wall three
+   screens long before the reader had scrolled one.
+
+   content-visibility lets it skip everything below the fold and lay a plate out only as it
+   arrives. The `auto` in contain-intrinsic-size is the half that matters: the browser
+   remembers each plate's real height once it has drawn it, so the scrollbar never jumps and
+   an anchor still lands where it says it will. Nothing is hidden from a reader, a search or
+   a crawler — only from the paint. The print room turns it back on, because paper has no
+   fold and a sheet must carry every plate. */
+.cartoon-reading-spread {
+  min-width: 0;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+}
+@media print { .cartoon-reading-spread { content-visibility: visible; } }
 .cartoon-spread-line { display: flex; gap: .7rem; align-items: baseline; padding: .7rem 1rem; border-top: 1px solid rgb(var(--record-ink) / .24); font-size: .69rem; line-height: 1.4; }
 .cartoon-spread-number { color: rgb(var(--record-red)); font-size: 1.3rem; letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
 .climate-record .record-pages .cartoon-room .record-cartoon-plate,

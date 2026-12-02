@@ -43,7 +43,15 @@ self.addEventListener('fetch', (e) => {
       const cached = await cache.match(e.request.url);
       if (cached) return cached;
       // Asked for by address, so a media player's request for a slice comes back whole.
-      const response = await fetch(e.request.url, { mode: 'cors', credentials: 'omit' });
+      let response;
+      try {
+        response = await fetch(e.request.url, { mode: 'cors', credentials: 'omit' });
+      } catch (err) {
+        // A file this layer could not reach is not a file the browser cannot open. The
+        // keeper asked for a picture and the picture must arrive: the request is handed
+        // straight back, untouched, rather than answered with a failure invented here.
+        return fetch(e.request);
+      }
       if (response.ok && response.status !== 206) {
         e.waitUntil(cache.put(e.request.url, response.clone()).catch(() => {}));
       }
