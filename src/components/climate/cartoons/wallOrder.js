@@ -134,13 +134,25 @@ export const justUp = (cartoon) => {
 export function orderWall(cartoons) {
   const rank = new Map(WALL_ORDER.map((title, i) => [key(title), i]));
   return cartoons
-    .map((cartoon, i) => ({
-      cartoon,
-      i,
-      up: justUp(cartoon) ? 1 : 0,
-      hand: handOf(cartoon),
-      rank: rank.has(key(cartoon.title)) ? rank.get(key(cartoon.title)) : WALL_ORDER.length,
-    }))
+    .map((cartoon, i) => {
+      const placed = rank.has(key(cartoon.title));
+      return {
+        cartoon,
+        i,
+        // ── ONLY A DRAWING NOBODY HAS NAMED YET CAN LEAD THE WALL ────────────────
+        // The rule above was written for a drawing that arrives from the room: it has no
+        // place in the hanging order, so without the lift it would sit thirty places down
+        // behind every curated one on the day it went up. A drawing the wall has ALREADY
+        // hung is a different case, and the rule was quietly wrong about it: correcting a
+        // caption on a CEEW drawing lifted that drawing above the whole CAIB campaign for a
+        // day, which is the one thing the room must not do while cartoonsafrica.org points
+        // at it. Editing a caption is not putting something up. So the lift belongs to the
+        // unplaced, and a placed drawing keeps the place it was given.
+        up: placed ? 0 : justUp(cartoon) ? 1 : 0,
+        hand: handOf(cartoon),
+        rank: placed ? rank.get(key(cartoon.title)) : WALL_ORDER.length,
+      };
+    })
     .sort((a, b) => b.up - a.up || a.hand - b.hand || a.rank - b.rank || a.i - b.i)
     .map((entry) => entry.cartoon);
 }
