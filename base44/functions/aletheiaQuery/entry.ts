@@ -1,5 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.52';
-import { toWords, searchRecord, searchRecordAny, scoreMatches, readRooms } from '../../shared/climateRecordRead.ts';
+import { toWords, searchRecord, searchRecordAny, scoreMatches, readRooms, readRoll } from '../../shared/climateRecordRead.ts';
 import { matchRecordPages } from '../../shared/climateRecordAbout.ts';
 import { allowRequest } from '../../shared/floodGate.ts';
 
@@ -86,6 +86,26 @@ export default async function (req: Request): Promise<Response> {
       };
     }
 
+    // ── AND THE PEOPLE WHO CHECK IT ──
+    // The roll was the one room this engine could not read: "who checks this record" was
+    // answered only from the record's own pages, and a question naming a checker came back
+    // empty here while the record's search found them. Two readers of one record disagreeing
+    // about who is on it is the exact fault the shared reader exists to stop — so the roll is
+    // read through the same function the search uses, on the same words.
+    let people = words.length > 0 ? await readRoll(base44, words, false) : [];
+    if (words.length > 1 && people.length === 0) {
+      people = await readRoll(base44, words, true);
+    }
+    // ── A QUESTION ABOUT THE ROLL IS ANSWERED FROM THE ROLL ──
+    // "Who checks this record" is the plainest question a sceptical reader can ask, and the
+    // words in it appear in no checker's own line — so it was answered with a paragraph about
+    // method and not one name. When the question is about the people who check, keep or
+    // witness, the roll answers it: up to eight people, each with their own line and nothing
+    // else about them.
+    if (people.length === 0 && /\b(check|checks|checker|checkers|checking|keeper|keepers|roll|witness|witnesses|volunteer|volunteers)\b/i.test(cleanQuestion)) {
+      people = await readRoll(base44, [], false);
+    }
+
     // ── THE CLAIMS ARE THE ENTRIES ──
     // Each one is an entry, in its own words, with its own origin. The label comes from the
     // record's own ladder: official record → high, corroborated → medium, single source or
@@ -136,10 +156,20 @@ export default async function (req: Request): Promise<Response> {
         source_url: '/ClimateCartoons',
         source_date: '',
       })),
+      // A person on the roll is not evidence about the world, and it is not labelled as
+      // though they were: it is their own line, in their own words, and nothing else about
+      // them — no address, no account, no count of what they have done.
+      ...people.map((p: any) => ({
+        text: `${p.name} — ${p.line}`.trim(),
+        confidence: 'low' as Claim['confidence'],
+        source_name: `On the record’s roll · ${p.role}`,
+        source_url: '/ClimateRoll',
+        source_date: '',
+      })),
     ];
 
     const total = found.news.length + found.solutions.length + found.actions.length
-      + found.gatherings.length + rooms.tracks.length + rooms.cartoons.length;
+      + found.gatherings.length + rooms.tracks.length + rooms.cartoons.length + people.length;
     const shown = claims.slice(0, 6);
 
     const material = [
@@ -149,6 +179,7 @@ export default async function (req: Request): Promise<Response> {
       ...found.gatherings.map((i: any) => `[Gathering · ${i.topic || ''}] ${i.name} — ${i.description || ''}`),
       ...rooms.tracks.map((i: any) => `[Music given to the record · ${i.artist_name}] ${i.title}${i.statement ? ` — ${i.statement}` : ''}`),
       ...rooms.cartoons.map((i: any) => `[A drawing on the wall · ${i.artist_name}] ${i.title || 'Untitled'}${i.for_line ? ` — ${i.for_line}` : ''}`),
+      ...people.map((p: any) => `[On the record’s roll · ${p.role}] ${p.name} — ${p.line}`),
     ];
 
     const langInstruction = `Detect the language of the question automatically and write the summary and the gaps in THAT language — Yoruba, Quechua, Welsh, Gaelic, Arabic, Hindi, Mandarin, Swahili, Tagalog, Vietnamese, Bengali, Amharic, and every other language a human might ask in. No one left out. If the question is in English, answer in English.`;

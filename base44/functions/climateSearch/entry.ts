@@ -1,5 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.52';
-import { toWords, searchRecord, searchRecordAny, scoreMatches, readRooms } from '../../shared/climateRecordRead.ts';
+import { toWords, searchRecord, searchRecordAny, scoreMatches, readRooms, readRoll } from '../../shared/climateRecordRead.ts';
 import { matchRecordPages } from '../../shared/climateRecordAbout.ts';
 import { allowRequest } from '../../shared/floodGate.ts';
 
@@ -54,38 +54,24 @@ const shapeCartoon = (i: any) => ({
   for_line: i.for_line || '',
 });
 
-// ── THE ROLL ────────────────────────────────────────────────────────────────────
-// The only people a reader may ever find by name are the ones who wrote a line for
-// themselves. The guest list is closed, so this is read with the service role and then
-// narrowed to the two things that are already public — a name, and that person's own
-// words. No address leaves this function. A keeper who has not written a line is not
-// findable at any price, which is why a search for their name can honestly come back
-// with nothing: the record will not hand out who works here.
-const readRoll = async (base44: any, words: string[], anyOfWords: boolean) => {
-  const page = await base44.asServiceRole.entities.ClimateChecker.list('-created_date', 200);
-  const rows = page.items || page || [];
-  const holdsWords = (hay: string) =>
-    anyOfWords ? words.some((w) => hay.includes(w)) : words.every((w) => hay.includes(w));
-  return rows
-    .filter((r: any) => r.active !== false && String(r.public_line || '').trim())
-    .filter((r: any) => holdsWords(`${r.name || ''} ${r.public_line}`.toLowerCase()))
-    .slice(0, 8)
-    .map((r: any) => ({
-      id: r.id,
-      name: r.name || 'On the record’s roll',
-      role: r.is_keeper ? 'keeper' : 'checker',
-      line: String(r.public_line).trim(),
-    }));
-};
+// The roll is read through the shared reader, like every other room: it needs the service
+// role and the closed guest list, and the record will not hand out who works here. It used to
+// be written out inside this function, which meant this search could find a checker by name
+// and the record's own answering engine could not. One reader now, both callers.
+// A reader who types "checkers", "keepers" or "witnesses" is asking about the roll itself,
+// and none of those words is in anybody's own line — so the plainest search for the people
+// who check this record came back with nothing. When the words are about the roll, the roll
+// answers: up to eight people, each with their own line and nothing else about them.
+const ABOUT_ROLL = /^(check|checks|checker|checkers|checking|keeper|keepers|roll|witness|witnesses|volunteer|volunteers)/;
 
-// The roll is read here and only here: it needs the service role and the closed guest list,
-// and the record will not hand out who works here. The music, the drawings, the credited
-// pictures and the comments come from the shared reader, so this search and the record's own
-// answering engine read exactly the same rooms.
-const readRoomsWithRoll = async (base44: any, words: string[], anyOfWords: boolean, limit: number) => ({
-  ...(await readRooms(base44, words, anyOfWords, limit)),
-  people: await readRoll(base44, words, anyOfWords),
-});
+const readRoomsWithRoll = async (base44: any, words: string[], anyOfWords: boolean, limit: number) => {
+  const rooms = await readRooms(base44, words, anyOfWords, limit);
+  let people = await readRoll(base44, words, anyOfWords);
+  if (people.length === 0 && words.some((w) => ABOUT_ROLL.test(w))) {
+    people = await readRoll(base44, [], false);
+  }
+  return { ...rooms, people };
+};
 
 const shapeSolution = (i) => ({
   id: i.id,

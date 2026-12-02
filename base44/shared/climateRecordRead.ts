@@ -17,7 +17,13 @@ export const FIELDS: Record<string, string[]> = {
   // The music and the drawings. A track is searchable by the words of the song as well as
   // its title, and a set by its tracklist, because those are the words the giver gave.
   ClimateTrack: ['title', 'artist_name', 'statement', 'lyric', 'tracklist', 'kind', 'spec'],
-  ClimateCartoon: ['title', 'artist_name', 'origin', 'for_line', 'credit'],
+  // ── A DRAWING IS FINDABLE BY THE COUNTRY IT WAS DRAWN IN ─────────────────────
+  // It was not, and the miss was concrete: a reader typing "cameroon" into the record found
+  // nothing, because the country sat on the drawing and was not among the words the search
+  // read. A panel looking for a country's cartoonists, or a school looking for drawings from
+  // its own region, should land on them — so the country is read like every other word on
+  // the drawing. (Francis's own page is the proof it matters: two of his four are Cameroon.)
+  ClimateCartoon: ['title', 'artist_name', 'origin', 'for_line', 'credit', 'country'],
   // The credited pictures, searched by what they show and by whose hand made them — a
   // photographer's name is part of what a picture says, and a panel looking for a body's
   // credited work should land on it.
@@ -160,4 +166,33 @@ export const readRooms = async (
     photos: photos.items || [],
     comments: comments.items || [],
   };
+};
+
+// ── THE ROLL, READ IN ONE PLACE ───────────────────────────────────────────────────
+// The only people a reader may ever find by name are the ones who wrote a line for
+// themselves. The guest list is closed, so this is read with the service role and then
+// narrowed to the two things that are already public — a name, and that person's own words.
+// No address leaves this module. A keeper who has not written a line is not findable at any
+// price, which is why a search for their name can honestly come back with nothing: the
+// record will not hand out who works here.
+//
+// It lived inside the search function, which meant the record's search could find a checker
+// by name and the record's own answering engine could not — two readers of one record
+// disagreeing about who is on it. That is the exact fault this whole module exists to stop,
+// so the roll is read here now and both callers use this one function.
+export const readRoll = async (base44: any, words: string[], anyOfWords: boolean) => {
+  const page = await base44.asServiceRole.entities.ClimateChecker.list('-created_date', 200);
+  const rows = page.items || page || [];
+  const holdsWords = (hay: string) =>
+    anyOfWords ? words.some((w) => hay.includes(w)) : words.every((w) => hay.includes(w));
+  return rows
+    .filter((r: any) => r.active !== false && String(r.public_line || '').trim())
+    .filter((r: any) => holdsWords(`${r.name || ''} ${r.public_line}`.toLowerCase()))
+    .slice(0, 8)
+    .map((r: any) => ({
+      id: r.id,
+      name: r.name || 'On the record’s roll',
+      role: r.is_keeper ? 'keeper' : 'checker',
+      line: String(r.public_line).trim(),
+    }));
 };
