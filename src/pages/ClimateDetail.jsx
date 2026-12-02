@@ -310,8 +310,20 @@ export default function ClimateDetail({ type: typeProp, id: idProp }) {
           a river came up as a black-and-white photograph of a river — the greyest thing on the
           page the reader had just decided to care about. */}
       {heroImage ? (
-        <div className="record-detail-image record-media-mount relative h-64 bg-record-ink lg:h-[420px]">
-          <img src={heroImage} alt={image.illustrative ? image.label : record.title} fetchpriority="high" decoding="async" onError={image.onError} className="w-full h-full object-cover" style={{ filter: 'saturate(1.06) contrast(1.04)' }} />
+        <div className="record-detail-image record-media-mount relative h-64 overflow-hidden bg-record-ink lg:h-[420px]">
+          {/* ── NO PHOTOGRAPH IS EVER CUT TO FIT THE PAGE ──────────────────────────
+              Brian, 3 December: "when click on images in climate crisis you know they get
+              cut off a bit". They did, and it was this line: the picture was forced into a
+              band with object-cover, so a photograph taller than the band lost its top and
+              its bottom — the sky, the horizon, the thing the photographer decided to
+              include. A record cannot crop a photograph and still call it the photograph.
+              So the whole picture is here, uncut, and the space either side of it is filled
+              with the same photograph, softened and held back — a plate mounted on its own
+              light rather than two dead bars. Nothing is invented and nothing is removed:
+              the reader sees every edge of what was filed, and the band still holds its
+              shape on a page that must stay calm. */}
+          <img src={heroImage} alt="" aria-hidden="true" draggable="false" className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-55 blur-2xl" />
+          <img src={heroImage} alt={image.illustrative ? image.label : record.title} fetchpriority="high" decoding="async" onError={image.onError} className="relative h-full w-full object-contain" style={{ filter: 'saturate(1.06) contrast(1.04)' }} />
           <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(20,18,16,0.3), rgba(20,18,16,0.5) 50%, #efe7d6 100%)' }} />
           <button onClick={back} aria-label={backLabel} title={backLabel} className="absolute top-4 left-4 min-w-11 h-11 px-3 gap-2 flex items-center justify-center bg-[#efe7d6] border-2 border-[#141210] text-[#141210] active:bg-[#e2602a] transition-colors z-10">
             <ArrowLeft className="w-5 h-5" /><span className="text-sm">{backLabel}</span>
