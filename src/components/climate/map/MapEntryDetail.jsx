@@ -17,7 +17,17 @@ export default function MapEntryDetail({ entry, here, onPick, onClose, category 
         <span className="record-meta text-record-muted">{labels[entry.type]}</span>
         <button type="button" onClick={onClose} aria-label="Close entry details" className="ml-auto grid h-11 w-11 shrink-0 place-items-center"><X size={18} /></button>
       </div>
-      {entry.country && <p className="record-meta mt-1 text-record-muted">{entry.country}</p>}
+      {/* ── WHERE A DRAWING STANDS, AND WHY ────────────────────────────────────────
+          A drawing is placed on the plate by the country it was made in, not by the place it
+          is about — a crisis in the Sahel drawn in India stands in India, because that is
+          where the hand was. The line under the mark printed the bare country, which let a
+          reader take it for the place the drawing was of. It says which one it is now: the
+          record never lets a reader infer something the record did not mean. */}
+      {entry.country && (
+        <p className="record-meta mt-1 text-record-muted">
+          {entry.type === 'cartoon' ? `Drawn in ${entry.country}` : entry.country}
+        </p>
+      )}
       {/* ── THE DRAWING ITSELF, ON THE PLATE ──────────────────────────────────────
           A cartoon selected on the map used to give its title, its line and a link away to
           the wall — everything except the drawing. On a plate made of drawings, that was the
