@@ -1,5 +1,14 @@
 import React from 'react';
-import { ArrowRight, Sprout, AlertTriangle, Hand } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { KindMark } from '@/components/climate/RoomMarks';
+
+// ── THE THREE CONNECTED THINGS WEAR THE RECORD'S OWN MARKS ─────────────────────
+// This row stood on every entry page drawing a solution as a sprout, a crisis as a
+// warning triangle and an action as a hand — three pictures borrowed from a general
+// icon set, on the one line of the page whose whole job is to say "these three are the
+// same thing seen from three sides". Beside the entry's own drawn mark they read as a
+// second hand, which is exactly what Brian asked to have unified on 3 December.
+// They are the record's broken mass, mended mass and riser now, at sixteen pixels.
 
 // Connects the triangle: when you open any entry, shows related entries
 // from the other two types in the same category — Janine's vision made intelligent.
@@ -35,7 +44,7 @@ export default function RelatedTriangle({ category, items = [], actions = [], cu
             onClick={() => onOpenItem?.(s)}
             className="w-full flex items-center gap-2.5 p-2.5 bg-record-paper border border-record-botanical/40 hover:border-record-botanical active:scale-[0.98] transition-all text-left"
           >
-            <Sprout className="w-4 h-4 text-record-botanical flex-shrink-0" />
+            <KindMark kind="solution" size={16} className="shrink-0 text-record-ink" />
             <div className="flex-1 min-w-0">
               <span className="text-[9px] font-black font-mono uppercase tracking-widest text-record-botanical block">Solution</span>
               <span className="text-[11px] font-mono font-bold text-[#141210] block truncate">{s.title}</span>
@@ -49,7 +58,7 @@ export default function RelatedTriangle({ category, items = [], actions = [], cu
             onClick={() => onOpenItem?.(c)}
             className="w-full flex items-center gap-2.5 p-2.5 bg-[#f7f1e5] border border-[#b3261e]/40 hover:border-[#b3261e] active:scale-[0.98] transition-all text-left"
           >
-            <AlertTriangle className="w-4 h-4 text-[#b3261e] flex-shrink-0" />
+            <KindMark kind="crisis" size={16} className="shrink-0 text-record-ink" />
             <div className="flex-1 min-w-0">
               <span className="text-[9px] font-black font-mono uppercase tracking-widest text-[#b3261e] block">Crisis</span>
               <span className="text-[11px] font-mono font-bold text-[#141210] block truncate">{c.title}</span>
@@ -63,7 +72,7 @@ export default function RelatedTriangle({ category, items = [], actions = [], cu
             onClick={() => onOpenAction?.(a)}
             className="w-full flex items-center gap-2.5 p-2.5 bg-record-paper border border-record-action/40 hover:border-record-action active:scale-[0.98] transition-all text-left"
           >
-            <Hand className="w-4 h-4 text-record-action flex-shrink-0" />
+            <KindMark kind="action" size={16} className="shrink-0 text-record-ink" />
             <div className="flex-1 min-w-0">
               <span className="text-[9px] font-black font-mono uppercase tracking-widest text-record-action block">Action</span>
               <span className="text-[11px] font-mono font-bold text-[#141210] block truncate">{a.title}</span>
