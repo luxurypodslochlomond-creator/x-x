@@ -17,7 +17,7 @@ export default function RecordEntryPicture({ image, className = '', priority = f
           src={image.src}
           alt=""
           loading={priority ? 'eager' : 'lazy'}
-          fetchPriority={priority ? 'high' : 'auto'}
+          fetchpriority={priority ? 'high' : 'auto'}
           decoding="async"
           onError={image.onError}
           className="absolute inset-0 h-full w-full object-contain"

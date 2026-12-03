@@ -15,7 +15,10 @@ export default function RecordEntryRow({ item, index = 0, lead = false }) {
       data-record-kind={recordKindOf(item.entry_type)}
       className={`record-entry-row group flex min-w-0 flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-record-mark${lead ? ' record-entry-row--lead' : ''}`}
     >
-      <RecordEntryPicture image={image} />
+      {/* The lead entry is on the first screen of its room, so its picture is asked
+          for at once. It was being requested lazily like the thirtieth card, which is
+          why the top of every room arrived a beat after the words. */}
+      <RecordEntryPicture image={image} priority={lead} />
       <div className="record-row-copy flex flex-1 flex-col">
         <div className="flex items-center gap-2.5">
           <span className="text-xs tabular-nums text-record-muted">{String(index + 1).padStart(2, '0')}</span>

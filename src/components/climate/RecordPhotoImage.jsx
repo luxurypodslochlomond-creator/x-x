@@ -13,7 +13,7 @@ export default function RecordPhotoImage({ photo, priority = false }) {
         width="900"
         height="600"
         loading={priority ? 'eager' : 'lazy'}
-        fetchPriority={priority ? 'high' : 'auto'}
+        fetchpriority={priority ? 'high' : 'auto'}
         decoding="async"
         draggable="false"
         onLoad={() => { setState('loaded'); void storeClimatePhotos([photo]); }}

@@ -42,5 +42,12 @@
     "room_code",
     "target_note",
     "target_freq"
-  ]
+  ],
+  "rls": {
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
 }
