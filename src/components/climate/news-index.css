@@ -138,3 +138,33 @@
 .news-references-content a { color: rgb(var(--record-ink)); text-decoration: underline; text-underline-offset: 3px; }
 
 @media print { .news-tools,.news-about,.news-key,.news-lead-actions,.news-row-actions,.news-index-foot,.news-load-more,.news-send { display: none; }.news-row { break-inside: avoid; } }
+
+/* ── THE MARK PLATE ─────────────────────────────────────────────────────────────
+   A picture-less entry wears the record's own drawn mark on the record's bone, so the wire
+   is a printed page with a mark on every entry rather than a column of sentences with a
+   picture on one of them. See NewsMarkPlate for why this is a mark and not a stock
+   photograph: a picture of somewhere else sitting on a story reads as evidence of that
+   story. The plate is sized like the thumbnail it stands in for, so a row keeps its shape
+   whether it holds a photograph or a mark. */
+.news-mark { margin: 0 0 .9rem; }
+.news-mark-plate {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 4.75rem; padding: .65rem; border-radius: 12px;
+  background: rgb(var(--record-bone)); border: 1px solid rgb(var(--record-ink) / .12);
+}
+.news-mark--lead .news-mark-plate { min-height: 11rem; padding: 1.5rem; }
+.news-mark-kind { display: flex; color: rgb(var(--record-ink)); }
+.news-mark .news-credit { margin-top: .4rem; }
+
+/* ── THE SUBJECT IS A DOOR, NOT A TAG ────────────────────────────────────────────
+   The subject is the one thing a wire entry shares with the record's own entries, so it is
+   printed as a way through rather than kept as a label. A reader can leave the diary at any
+   entry and land among the solutions and crises about the same thing. An entry that names no
+   subject prints no door, because a guess here would file somebody's story under a heading
+   nobody chose for it. */
+.news-row-subject, .news-lead-subject { margin-top: .6rem; font-size: 11px; line-height: 1.6; }
+.news-row-subject a, .news-lead-subject a {
+  color: rgb(var(--record-mark)); font-weight: 700; text-decoration: none;
+  border-bottom: 1px solid rgb(var(--record-mark) / .45);
+}
+.news-row-subject a:hover, .news-lead-subject a:hover { border-bottom-color: rgb(var(--record-mark)); }
