@@ -20,6 +20,7 @@ import SubjectMark from '@/components/climate/SubjectMark';
 import SignalBeacon from '@/components/climate/SignalBeacon';
 import RecordHomeVoice from '@/components/climate/RecordHomeVoice';
 import SmallGesturesBand from '@/components/climate/SmallGesturesBand';
+import RecordWallBand from '@/components/climate/cartoons/RecordWallBand';
 import DefinitionsBand from '@/components/climate/DefinitionsBand';
 import RecordSectionHeading from '@/components/climate/RecordSectionHeading';
 import RecordStandfirst from '@/components/climate/RecordStandfirst';
@@ -846,6 +847,15 @@ export default function TogetherChangeClimate() {
             )}
           </section>
         )}
+
+        {/* ── THE WALL — the drawings, on the front page at last ──
+               Brian, 3 December, before publishing: "cartoons not mapped coolasfuck bro in
+               places." Every other room had a band on this page and the wall had none, so a
+               reader could walk the whole front of the record and never learn that anybody
+               had drawn anything for it. Its own band, under its own heading, like groups. */}
+        <div className="record-defer">
+          <RecordWallBand />
+        </div>
 
         {/* ── SMALLEST GESTURES — Janine's list: what any of us can copy this afternoon ── */}
         <div className="record-defer">
