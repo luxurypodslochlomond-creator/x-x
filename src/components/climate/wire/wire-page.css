@@ -236,3 +236,37 @@ html .climate-record[data-record-page="ClimateWire"] .record-book {
   #record-wire .wire-hero,
   #record-wire .wire-hero * { animation: none; transition: none; }
 }
+
+/* ── EVERY SUBJECT, AS A DOOR ON THE WIRE ──────────────────────────────────────
+   The row sits under the search and the kinds, on the same sheet, and scrolls sideways on
+   a phone so the page never grows a second column of furniture. Each door is the record's
+   own mark beside the record's own name; the chosen one is ink with the mark's red detail
+   still showing, which is the same inversion the record's other chosen states use. */
+.news-index .wire-subjects { margin: 0 0 .9rem; }
+.news-index .wire-subjects ul {
+  display: flex; gap: .4rem; margin: 0; padding: 0 0 .2rem;
+  list-style: none; overflow-x: auto; scrollbar-width: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.news-index .wire-subjects ul::-webkit-scrollbar { display: none; }
+.news-index .wire-subjects li { flex: 0 0 auto; }
+.news-index .wire-subject {
+  display: inline-flex; align-items: center; gap: .45rem;
+  min-height: 2.5rem; padding: .35rem .7rem;
+  border: 1px solid rgb(var(--record-ink) / .35);
+  background: transparent; color: rgb(var(--record-ink));
+  font-family: var(--font-record-ui); font-size: .76rem; font-weight: 700;
+  letter-spacing: .01em; white-space: nowrap; cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+.news-index .wire-subject:hover { border-color: rgb(var(--record-mark)); }
+.news-index .wire-subject[data-on] {
+  background: rgb(var(--record-ink)); color: rgb(var(--record-paper));
+  border-color: rgb(var(--record-ink));
+}
+.news-index .wire-subject[data-on] svg { color: rgb(var(--record-paper)); }
+.news-index .wire-subject[data-on] svg path:last-child { color: rgb(var(--record-signal)); }
+.news-index .wire-subject:focus-visible { outline: 2px solid rgb(var(--record-mark)); outline-offset: 2px; }
+@media (min-width: 1024px) {
+  .news-index .wire-subjects ul { flex-wrap: wrap; overflow-x: visible; }
+}

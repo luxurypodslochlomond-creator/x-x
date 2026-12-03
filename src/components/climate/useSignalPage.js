@@ -22,20 +22,21 @@ function readKeptWire() {
 }
 
 const FIELDS = ['headline', 'what_changed', 'replicable', 'source_name', 'source_author', 'where_label', 'country', 'category', 'publisher_type', 'when_label', 'image_credit', 'corroborating_source', 'editor'];
-export default function useSignalPage({ query, kind, verification }) {
+export default function useSignalPage({ query, kind, verification, subject = 'all' }) {
   const [search, setSearch] = useState(query);
   useEffect(() => { const timer = setTimeout(() => setSearch(query), 250); return () => clearTimeout(timer); }, [query]);
   const words = search.trim().split(/\s+/).filter(word => word.length > 1).map(word => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-  const plain = !search.trim() && kind === 'all' && verification === 'all';
+  const plain = !search.trim() && kind === 'all' && verification === 'all' && subject === 'all';
   const kept = useMemo(() => (plain ? readKeptWire() : null), [plain]);
   const readingKept = !!kept && typeof navigator !== 'undefined' && !navigator.onLine;
   const result = useInfiniteQuery({
-    queryKey: ['wire-signals', search, kind, verification],
+    queryKey: ['wire-signals', search, kind, verification, subject],
     initialPageParam: null,
     queryFn: ({ pageParam }) => base44.entities.ClimateNews.filter({
       status: 'published',
       ...(kind !== 'all' ? { kind } : {}),
       ...(verification !== 'all' ? { verification } : {}),
+      ...(subject !== 'all' ? { category: subject } : {}),
       ...(words.length ? { $and: words.map(word => ({ $or: FIELDS.map(field => ({ [field]: { $regex: word, $options: 'i' } })) })) } : {}),
     }, { sort: '-when_date', limit: 12, ...(pageParam ? { cursor: pageParam } : {}) }),
     getNextPageParam: page => page.has_more ? page.next_cursor : undefined,
