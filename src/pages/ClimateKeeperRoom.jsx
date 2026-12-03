@@ -11,6 +11,7 @@ const WallLinks = lazy(() => import('@/components/climate/cartoons/keeper/WallLi
 import WorkDock from '@/components/climate/keeper/WorkDock';
 import RoomOverview from '@/components/climate/keeper/RoomOverview';
 import RecordLife from '@/components/climate/keeper/RecordLife';
+import RoomTools from '@/components/climate/keeper/RoomTools';
 import { CUSTODIAN, CUSTODIANS_ROOM } from '@/components/climate/recordWords';
 const AdminClimateDesk = lazy(() => import('@/pages/AdminClimateDesk'));
 const DueDiligencePanel = lazy(() => import('@/components/climate/DueDiligencePanel'));
@@ -87,10 +88,6 @@ export default function ClimateKeeperRoom() {
   }, [state, count]);
 
   const n = counts || {};
-  // The names, in the order the record holds them. A keeper should be able to see who she is
-  // keeping the record with before she decides anything.
-  const keeperNames = (n.keeper_names || []).join(' · ');
-  const checkingNow = n.checkers || 0;
   const yes = n.decide || 0;
   const read = n.check || 0;
   const asks = n.people || 0;
@@ -100,17 +97,25 @@ export default function ClimateKeeperRoom() {
   // than its own place in the total.
   const total = who.isKeeper ? yes + asks : read;
 
+  // ── ONE SENTENCE THAT SAYS WHAT IS ACTUALLY WAITING ────────────────────────────
+  // "Three things waiting" made a keeper open a door to find out what the three things
+  // were, and a number with no noun is a riddle. The sentence names the work now. It still
+  // counts once, and a failed count still says so rather than saying "clear".
+  const waitingLine = () => {
+    if (yes && asks) return `${yes} to decide, and ${asks} ${asks === 1 ? 'person' : 'people'} asking in.`;
+    if (yes) return yes === 1 ? 'One entry is waiting for your decision.' : `${yes} entries are waiting for your decision.`;
+    if (asks) return asks === 1 ? 'One person is asking to join the record.' : `${asks} people are asking to join the record.`;
+    if (read) return read === 1 ? 'One source is waiting for a second look.' : `${read} sources are waiting for a second look.`;
+    return 'Nothing is waiting. The record is up to date.';
+  };
+
   const headline = !who.isKeeper
     ? 'Open a source and leave your note.'
     : failed
     ? 'The record could not be counted.'
     : !counts
     ? 'Looking at the record…'
-    : total === 0
-    ? 'No new decisions or invitations waiting.'
-    : total === 1
-    ? 'One thing waiting.'
-    : `${total} things waiting.`;
+    : waitingLine();
 
   // Where the room opens: the work actually in front of her, never a guess. A checker's room
   // has the one door, so she is never shown a mark she cannot open.
@@ -180,12 +185,8 @@ export default function ClimateKeeperRoom() {
             headline={headline}
             total={total}
             counted={!who.isKeeper || Boolean(counts)}
-            summary={counts}
             failed={failed}
-            keeperNames={keeperNames}
-            checkingNow={checkingNow}
             onRefresh={refresh}
-            onInvite={activeView !== 'people' ? () => setView('people') : undefined}
           />
 
           {/* The work's own index, directly above the work on every screen. */}
@@ -225,6 +226,11 @@ export default function ClimateKeeperRoom() {
             )}
             </Suspense>
           </div>
+
+          {/* The record's own tools, out of the row of doors: the counts and where a claim
+              came from, and the desk that ties a drawing to the entry it answers. Two quiet
+              lines under the work, so the three doors above stay three doors. */}
+          <RoomTools view={activeView} onView={setView} />
 
           {/* The other half of the room: not what is left to do, but what the record has
               actually done lately. A keeper should be able to close this page knowing the

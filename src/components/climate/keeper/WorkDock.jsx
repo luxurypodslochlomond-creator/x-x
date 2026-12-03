@@ -11,17 +11,16 @@ import React from 'react';
 // and they are the whole door.
 //
 // One word per job, and the same word on the phone and on the desk.
+// ── THREE DOORS, BECAUSE THREE OF THE FIVE ARE THE DAY'S WORK ─────────────────
+// Brian, 3 December: "make it simpler bro … anyone coming in as a keeper should be blown
+// away with our simplicity." Five equal-looking doors made a keeper choose between five
+// things when only three of them are the day's work. Record and Wall are the record's own
+// tool cupboard, so they now sit under the work as two quiet lines (RoomTools) instead of
+// standing in this row. Every door still opens exactly what it opened before.
 const TABS = [
   { id: 'decide', word: 'Decide', unit: 'to decide', keeperOnly: true },
   { id: 'check', word: 'Check', unit: 'to read' },
   { id: 'people', word: 'People', unit: 'need attention', keeperOnly: true },
-  { id: 'record', word: 'Record', unit: '', keeperOnly: true },
-  // ── THE WALL'S JOIN, IN THE ROOM IT BELONGS TO ──────────────────────────────
-  // Brian, 27 November, half an hour after the desk was built: "why have keepers room
-  // and the new wall lost room?" He was right — two doors to one person's work is one
-  // door too many, and the wall's join was standing in the street beside the room that
-  // holds everything else. It is the fifth door here now, and its old address opens it.
-  { id: 'wall', word: 'Wall', unit: 'joined', keeperOnly: true },
 ];
 
 export default function WorkDock({ counts, keeper, view, onView, failed }) {
