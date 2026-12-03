@@ -105,6 +105,25 @@
   #root .record-unified-map .record-map-opening a { color: rgb(var(--record-signal)); border-color: rgb(var(--record-signal) / .6); }
   #root .record-unified-map .record-map-opening a[href="#reach-details"] { color: rgb(var(--record-paper)); border-color: rgb(var(--record-paper) / .4); }
 
+  /* ── THE WORLD OPENS THE PAGE IN THE HAND ────────────────────────────────────
+     Brian, 3 December: "anything else make it go holy fuck that's coolasfuck?"
+     On a phone the plate was the fifth thing a reader met: a back bar, an eyebrow, a
+     title, a paragraph and four figures before the world itself — and the world is the
+     one picture this page exists for. So in the hand the order is the plate, then the
+     sentence that explains it, then the figures. Nothing is removed and nothing is
+     rewritten; the geography simply comes first, the way it does in an atlas, and the
+     plate runs edge to edge of the glass between two rules rather than sitting in a box
+     eight pixels inside it. A desk keeps the page it already had. */
+  #root .record-unified-map.record-map-page { display: flex; flex-direction: column; }
+  #root .record-unified-map .record-back-bar { order: 0; }
+  #root .record-unified-map #founder-figures { order: 1; border-block: 2px solid rgb(var(--record-signal)); }
+  /* The plate already carries the signal rule above it, so the opening does not draw a
+     second one three pixels under it. */
+  #root .record-unified-map .record-map-opening { order: 2; border-top: 0; }
+  #root .record-unified-map > :not(.record-back-bar):not(#founder-figures):not(.record-map-opening) { order: 3; }
+  #root .record-unified-map .record-map-band > div { padding: 0; }
+  #root .record-unified-map .record-map-frame { padding: 0; border-inline: 0; border-block: 0; }
+
   /* ── THE WAVES ARE DRAWN FOR A DESK, NOT FOR A PALM ──────────────────────────
      Every mark on the plate sends a ring that grows to seven times its size. On a
      wide plate that is a signal leaving a place; on a phone the whole world is four
