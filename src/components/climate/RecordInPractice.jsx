@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { entryAddress } from '@/components/climate/recordSlug';
 
-const STANDING = { single_source: 'One source', corroborated: 'Corroborated', official_record: 'Official record' };
+const STANDING = { single_source: 'One voice', corroborated: 'Two voices agree', official_record: 'Official record' };
 
 export default function RecordInPractice() {
   const { data, isPending, isError } = useQuery({

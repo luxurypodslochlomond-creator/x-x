@@ -22,8 +22,8 @@ function badgeFor(entry) {
   const { BONE, INK, SIGNAL_BRIGHT } = recordCardPalette();
   const badges = {
     official_record: { label: 'Official record', bg: '#1e3a2b', fg: BONE },
-    corroborated: { label: 'Corroborated', bg: SIGNAL_BRIGHT, fg: INK },
-    single_source: { label: 'Single source', bg: INK, fg: BONE },
+    corroborated: { label: 'Two voices agree', bg: SIGNAL_BRIGHT, fg: INK },
+    single_source: { label: 'One voice', bg: INK, fg: BONE },
   };
   // Corroboration still requires a named second origin, regardless of the design.
   return entry?.verification === 'corroborated' && !String(entry?.corroborating_source || '').trim()

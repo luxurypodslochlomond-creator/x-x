@@ -6,7 +6,7 @@ import RecordKindStamp from '@/components/climate/RecordKindStamp';
 import recordKindOf from '@/components/climate/recordKinds';
 import { KindMark } from '@/components/climate/RoomMarks';
 import stampFor from '@/components/climate/kindStamp';
-import { verificationOf } from '@/components/climate/verification';
+import { verificationOf, VERIFICATION } from '@/components/climate/verification';
 import RecordDrawnPlate from '@/components/climate/RecordDrawnPlate';
 import { useDrawingsForEntry } from '@/components/climate/cartoons/useDrawingForEntry';
 
@@ -25,7 +25,10 @@ export default function SolutionCard({ item, lead = false }) {
   // it in the record's own words, and the mark says it in the record's own hand: a mend made
   // by two hands is drawn as two stitches, and only where a second origin is actually named.
   const known = verificationOf(item);
-  const secondSays = known.label === 'Corroborated';
+  // Compared against the level itself, never against the label's own text: the words a
+  // reader sees are allowed to change (Brian, 3 December: plain words, not courtroom
+  // jargon), and a test on the printed string would have gone quietly wrong the day they did.
+  const secondSays = known === VERIFICATION.corroborated;
   const secondOrigin = String(item.corroborating_source || '').trim();
   // The handset answers the same question as the desk and as the entry's own page, so a
   // reader who reads on a phone and then on a laptop is not shown two different records.

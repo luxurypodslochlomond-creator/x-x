@@ -13,10 +13,15 @@
 // default on the entities themselves, so an entry cannot buy certainty by staying
 // quiet. Only a person (an admin) may raise it.
 
+// The labels are the plain words, not the courtroom ones. Brian, 3 December: "you sure
+// corroborate etc not confusing it making more complex bro?" He was right — "corroborated"
+// is a word a lawyer uses. The stored values stay exactly as they are (single_source,
+// corroborated, official_record) so no data moves; only what a reader is shown changed.
+// One voice, two voices agreeing, or the body's own record. That is the whole ladder.
 export const VERIFICATION = {
   official_record: { label: 'Official record', tone: 'bg-[#1e3a2b] text-[#efe7d6]' },
-  corroborated: { label: 'Corroborated', tone: 'bg-[#e2602a] text-[#141210]' },
-  single_source: { label: 'Single source', tone: 'bg-[#141210] text-[#efe7d6]' },
+  corroborated: { label: 'Two voices agree', tone: 'bg-[#e2602a] text-[#141210]' },
+  single_source: { label: 'One voice', tone: 'bg-[#141210] text-[#efe7d6]' },
 };
 
 // A second, independent origin actually named on the entry — the only thing that makes

@@ -6,8 +6,8 @@ import BaseOneSources from '@/components/climate/search/BaseOneSources';
 
 const CONFIDENCE = {
   high: 'Official record',
-  medium: 'Corroborated',
-  low: 'One source, or none named',
+  medium: 'Two voices agree',
+  low: 'One voice, or none named',
 };
 
 export default function BaseOneAnswer({ answer }) {

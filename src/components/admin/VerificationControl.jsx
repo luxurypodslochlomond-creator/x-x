@@ -59,7 +59,7 @@ export default function VerificationControl({ entry, entityName, onSaved }) {
     // here before that standing can be saved. Without it the record would be claiming more
     // than a reader can check — the one thing it never does.
     if (level === 'corroborated' && !second.trim()) {
-      setError('Name the second, independent origin before setting corroborated. Until one exists, this entry is a single source.');
+      setError('Name the second, independent origin before setting two voices. Until one exists, this entry stands on one voice.');
       return;
     }
     setSaving(true);

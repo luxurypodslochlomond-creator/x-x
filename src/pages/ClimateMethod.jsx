@@ -71,8 +71,8 @@ export default function ClimateMethod() {
         <p>Every entry carries one of three labels, and a reader sees it before the headline:</p>
         <Rule>
           <strong>Official record</strong> — the body responsible has put it on the record itself.<br />
-          <strong>Corroborated</strong> — two independent origins say the same thing.<br />
-          <strong>Single source</strong> — one origin says so. Honestly labelled, not hidden.
+          <strong>Two voices agree</strong> — two independent origins say the same thing.<br />
+          <strong>One voice</strong> — one origin says so. Honestly labelled, not hidden.
         </Rule>
         <p>Labelling is the whole method. A record that admits which entries rest on one voice is worth more than one that pretends everything is equally certain.</p>
       </Block>

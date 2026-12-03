@@ -21,8 +21,8 @@ import SubjectMark from '@/components/climate/SubjectMark';
 // photograph of it. So this plate is what an entry without a photograph wears, and the
 // drawings made about it are printed beside the entry further down its own page.
 const STANDING = {
-  single_source: 'Single source',
-  corroborated: 'Corroborated',
+  single_source: 'One voice',
+  corroborated: 'Two voices agree',
   official_record: 'Official record',
 };
 
@@ -30,7 +30,7 @@ export default function RecordEntryHeroPlate({ entry, isSolution }) {
   const subject = entry?.category || 'other';
   const subjectWord = (entry?.category || 'other').replaceAll('_', ' ');
   const place = [entry?.country, entry?.region_rough].filter(Boolean).join(' · ');
-  const standing = STANDING[entry?.verification] || 'Single source';
+  const standing = STANDING[entry?.verification] || 'One voice';
 
   return (
     <div className="absolute inset-0 overflow-hidden">

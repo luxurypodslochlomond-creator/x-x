@@ -51,7 +51,7 @@ export default function SecondSourceSweep() {
           <p className="text-[10px] font-mono text-[#1a1612] leading-relaxed">
             <b className="font-black">{report.resting_total}</b> {report.resting_total === 1 ? 'entry rests' : 'entries rest'} on one origin
             {report.resting_total > 0 && <> · <b className="font-black">{candidates.length}</b> with a second voice found{report.remaining > 0 ? ` · ${report.remaining} still to look for` : ''}</>}
-            {report.applied && <> · <b className="font-black text-[#1e3a2b]">{report.written}</b> now corroborated</>}
+            {report.applied && <> · <b className="font-black text-[#1e3a2b]">{report.written}</b> now on two voices</>}
             {report.applied && report.noted > 0 && <> · <b className="font-black">{report.noted}</b> marked as looked at, still one voice</>}
           </p>
 
@@ -103,7 +103,7 @@ export default function SecondSourceSweep() {
             disabled={busy}
             className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 min-h-[44px] bg-[#1e3a2b] border-2 border-[#1e3a2b] text-[#f4efe4] text-[10px] font-black font-mono uppercase active:bg-[#1a1612] active:border-[#1a1612] transition-colors disabled:opacity-50"
           >
-            <Plus className="w-3.5 h-3.5" /> Write {candidates.length} and mark corroborated
+            <Plus className="w-3.5 h-3.5" /> Write {candidates.length} and set two voices
           </button>
         )}
       </div>

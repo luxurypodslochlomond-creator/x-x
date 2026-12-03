@@ -28,8 +28,8 @@ import '@/components/climate/record-drawn-plate.css';
 // what changed — because the record's own drawing of the facts is a picture it can stand
 // behind, and it should not look like the absence of one.
 const VERIFICATION = {
-  single_source: 'Single source',
-  corroborated: 'Corroborated',
+  single_source: 'One voice',
+  corroborated: 'Two voices agree',
   official_record: 'Official record',
 };
 
@@ -40,7 +40,7 @@ const VERIFICATION = {
 export default function RecordDrawnPlate({ entry, ratio = '4 / 3' }) {
   const subject = entry?.category || 'other';
   const place = entry?.region_rough || entry?.country || '';
-  const verification = VERIFICATION[entry?.verification] || 'Single source';
+  const verification = VERIFICATION[entry?.verification] || 'One voice';
   const kind = recordKindOf(entry?.entry_type);
 
   return (

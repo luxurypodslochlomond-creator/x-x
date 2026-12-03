@@ -80,7 +80,7 @@ const READING = [
   {
     label: 'Who says so',
     to: createPageUrl('ClimateMethod'),
-    what: 'Every entry names its origin, and says out loud how well it is known: one source, corroborated, or the body\u2019s own record.',
+    what: 'Every entry names its origin, and says out loud how well it is known: one voice, two voices agreeing, or the body\u2019s own record.',
   },
   {
     label: 'Copy the citation',
