@@ -60,9 +60,27 @@ const byEnglish = new Intl.Collator('en', { sensitivity: 'base', numeric: true }
 const inOrder = (items) => [...items].sort((a, b) =>
   byEnglish.compare(TONGUE_EN[a.code] || a.label, TONGUE_EN[b.code] || b.label));
 
-export default function TonguePickerList({ theme, query, found, lang, detected, chosen, nameFor, onChoose }) {
+export default function TonguePickerList({ theme, query, found, places = [], lang, detected, chosen, nameFor, onChoose }) {
   const { divide, dim, rowIdle, rowOn, accent } = theme;
   const searching = Boolean(query.trim());
+
+  // ── A PLACE IS ANSWERED AS A PLACE ─────────────────────────────────────────────
+  // Brian, 3 December: he typed "Chile" and the list said nothing back. A reader who arrives
+  // with the name of a country is not confused — a country is what they know. So when what was
+  // typed is a place, the tongues spoken there are shown first, under the place's own name, and
+  // the reader chooses. Nothing claims the country is one tongue: this is the same correction
+  // the list already makes for Nigeria, Russia and Spain, said in the order the reader arrived.
+  // A tongue the search already found is not printed again underneath a place, and a place
+  // that adds nothing new is not printed at all: typing "Welsh" answers with Welsh, and
+  // typing "Chile" answers with the tongues of Chile, which the search could not have found.
+  const taken = new Set(found.map((language) => language.code));
+  const placeSections = (searching ? places : [])
+    .map(({ place, languages }) => {
+      const items = languages.filter((language) => !taken.has(language.code));
+      items.forEach((language) => taken.add(language.code));
+      return { key: `place-${place}`, title: `Where ${place} is — the tongues spoken there`, items };
+    })
+    .filter((section) => section.items.length);
 
   // The tongues in their places, in the groups' own order. Anything the groups do not know
   // still renders — a reader never loses a tongue because somebody forgot to file it.
@@ -81,8 +99,9 @@ export default function TonguePickerList({ theme, query, found, lang, detected, 
   } else {
     // A search answers in one alphabet, whatever places the hits come from: the reader has
     // already said what they are looking for, and the headings would only stand between them
-    // and it.
-    sections.push({ key: 'found', title: '', items: inOrder(found) });
+    // and it. The place sections above hold only tongues the search itself did not find.
+    sections.push(...placeSections);
+    if (found.length) sections.push({ key: 'found', title: '', items: inOrder(found) });
   }
 
   const row = (language) => {
@@ -133,9 +152,10 @@ export default function TonguePickerList({ theme, query, found, lang, detected, 
           <div className="sm:grid sm:grid-cols-2">{section.items.map(row)}</div>
         </section>
       ))}
-      {found.length === 0 && (
+      {found.length === 0 && placeSections.length === 0 && (
         <p className={`px-3 py-6 text-center text-[11px] font-mono leading-relaxed ${dim}`}>
-          No language on the list by that name. Type it below and the record will speak it.
+          No language on the list by that name, and no place by it either. Type the tongue below
+          and the record will speak it.
         </p>
       )}
     </div>

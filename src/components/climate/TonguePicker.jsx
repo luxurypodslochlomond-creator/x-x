@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import MarkTongue from '@/components/climate/MarkTongue';
 import { LANGS } from './useClimateLanguage';
 import { tongueMatches, languageFromTyped } from './tongueNames';
+import { findPlaces } from './tonguePlaces';
 
 import TonguePickerDialog from '@/components/climate/TonguePickerDialog';
 import TonguePickerPanel from '@/components/climate/TonguePickerPanel';
@@ -78,6 +79,19 @@ export default function TonguePicker({ lang, detected, onChange, tone = 'paper',
     return LANGS.filter(l => tongueMatches(l, query));
   }, [query]);
 
+  // A place answers too, in its own words: "Chile" is not a tongue, and a reader who types it
+  // is not wrong — the tongues spoken there are. Resolved to the list's own rows so choosing
+  // one behaves exactly like choosing any other tongue.
+  const places = useMemo(() => {
+    if (!query.trim()) return [];
+    return findPlaces(query)
+      .map((entry) => ({
+        place: entry.place,
+        languages: entry.codes.map((code) => LANGS.find((l) => l.code === code)).filter(Boolean),
+      }))
+      .filter((entry) => entry.languages.length);
+  }, [query]);
+
   // The panel is drawn into the page rather than inside the strip it was opened from.
   // It used to be absolutely positioned inside the record's masthead, and every masthead
   // on the record is overflow-hidden so the cover cannot bleed out of it — which meant
@@ -151,7 +165,14 @@ export default function TonguePicker({ lang, detected, onChange, tone = 'paper',
     setRefusal('');
     // Typed in the English word for a tongue already on the list? Take the tongue it means,
     // so the reader lands on the kept one instead of making a second Français by another name.
-    onChange(languageFromTyped(typed, LANGS) || typed);
+    const known = languageFromTyped(typed, LANGS);
+    if (known) { onChange(known); setManual(''); close(); return; }
+    // Typed the name of a PLACE — "Chile", "Babylon", "Wales"? A country is not a tongue, and
+    // the record will not set a whole page into one. The name goes into the search instead, so
+    // the reader is shown the tongues actually spoken there and picks one. Brian found this on
+    // 3 December by typing Chile: before, the record would have tried to speak a country.
+    if (findPlaces(typed).length) { setQuery(typed); setManual(''); setOtherOpen(false); return; }
+    onChange(typed);
     setManual('');
     close();
   };
@@ -167,7 +188,7 @@ export default function TonguePicker({ lang, detected, onChange, tone = 'paper',
     <TonguePickerPanel theme={{ ink, accent, field, panel, divide, rowIdle, rowOn, dim }}
       above={above}
       mobile={mobile} onClose={close} searchRef={searchRef} query={query} setQuery={setQuery}
-      listProps={{ found, lang, detected, chosen, nameFor, onChoose: choose }}
+      listProps={{ found, places, lang, detected, chosen, nameFor, onChoose: choose }}
       manualProps={{ otherOpen, setOtherOpen, manual, setManual, refusal, setRefusal, manualRef, onCommit: commit }} />
   );
 

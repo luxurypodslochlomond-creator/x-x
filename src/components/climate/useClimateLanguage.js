@@ -302,6 +302,38 @@ export const LANGS = [
   { code: 'cop', label: 'Coptic (Egypt)' },
   { code: 'pi', label: 'Pāli' },
   { code: 'non', label: 'Norrœnt mál (Old Norse)' },
+
+  // ── THE TONGUES A READER TYPES THAT WERE SIMPLY NOT HERE ───────────────────────
+  // Brian, 3 December: "I tried to type Chile or chilean into tongue... we don't do that
+  // bro." Two faults came out of that one attempt. The list answered only to the name of a
+  // tongue, so a reader who arrived with the name of a place got nothing back — tonguePlaces.js
+  // answers the place now. And beside it, tongues a person reaches for were not on the list at
+  // all: Sanskrit was missing from a list that carried Pali and Latin; Aramaic and Babylonian
+  // were missing from a list that carried Sumerian and Akkadian; and Bislama — the free-typing
+  // box's own example — was not on it, which meant the box promised a tongue the record did not
+  // have. These are put back, in their own spelling, and marked thin in translateClimate so the
+  // machine never invents a word in a tongue with little written material to check against.
+  { code: 'sa', label: 'संस्कृतम् (Sanskrit)' },
+  { code: 'arc', label: 'Ārāmāyā (Aramaic)' },
+  { code: 'bab', label: 'Bābili (Babylonian)' },
+  { code: 'hit', label: 'Ḫattili (Hittite)' },
+  { code: 'phn', label: 'Pōnnīm (Phoenician)' },
+  { code: 'peo', label: 'Āriyā (Old Persian)' },
+  { code: 'bi', label: 'Bislama' },
+  { code: 'ain', label: 'Aynu itak (Ainu)' },
+  { code: 'ch', label: 'Chamoru' },
+  { code: 'mh', label: 'Kajin M̧ajeļ (Marshallese)' },
+  { code: 'tvl', label: 'Te Ggana Tuvalu (Tuvaluan)' },
+  { code: 'pau', label: 'Tekoi er a Belau (Palauan)' },
+  { code: 'pap', label: 'Papiamentu' },
+  { code: 'srn', label: 'Sranan Tongo' },
+  { code: 'nr', label: 'isiNdebele' },
+  { code: 'ss', label: 'siSwati' },
+  { code: 've', label: 'Tshivenḓa' },
+  { code: 'ts', label: 'Xitsonga' },
+  { code: 'bem', label: 'Ichibemba (Bemba)' },
+  { code: 'ki', label: 'Gĩkũyũ (Kikuyu)' },
+  { code: 'luo', label: 'Dholuo (Luo)' },
 ];
 
 // Right-to-left tongues. Pashto was on the list and missing from this set, so a Pashto

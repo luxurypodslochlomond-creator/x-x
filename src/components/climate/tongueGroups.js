@@ -71,7 +71,8 @@ export const TONGUE_GROUPS = [
     key: 'east-asia',
     title: 'East and South-East Asia',
     codes: ['zh', 'zh-TW', 'yue', 'nan', 'ja', 'ko', 'my', 'km', 'lo', 'th', 'vi', 'id', 'ms', 'tl', 'mn', 'bo', 'jv', 'su', 'ceb', 'hmn',
-      'wuu', 'hak', 'cjy', 'hsn', 'gan', 'mad', 'min', 'ilo', 'hil'],
+      'wuu', 'hak', 'cjy', 'hsn', 'gan', 'mad', 'min', 'ilo', 'hil',
+      'ain'],
   },
   {
     key: 'africa',
@@ -82,22 +83,24 @@ export const TONGUE_GROUPS = [
       'nup', 'igl', 'idu', 'bom',
       'af', 'om', 'ti', 'rw', 'ln', 'mg', 'bm', 'ak', 'ee', 'st', 'tn', 'ny', 'zgh',
       'pcm', 'arz', 'mos', 'lg', 'mnk', 'din', 'kri', 'gaa', 'dag',
+      'nr', 'ss', 've', 'ts', 'bem', 'ki', 'luo',
     ],
   },
   {
     key: 'pacific',
     title: 'The Pacific',
-    codes: ['haw', 'mi', 'sm', 'fj', 'to', 'tpi'],
+    codes: ['haw', 'mi', 'sm', 'fj', 'to', 'tpi', 'bi', 'ch', 'mh', 'tvl', 'pau'],
   },
   {
     key: 'americas',
     title: 'The Americas',
     codes: ['qu', 'gn', 'ay', 'nah', 'yua', 'ht', 'nv', 'lkt', 'ojb', 'iu', 'cr', 'moh', 'hop', 'apw', 'chr',
-      'jam', 'quc', 'arn'],
+      'jam', 'quc', 'arn', 'pap', 'srn'],
   },
   {
     key: 'ancient',
     title: 'The ancient world',
-    codes: ['la', 'grc', 'egy', 'sux', 'akk', 'annunaki', 'rongorongo', 'cop', 'pi', 'non'],
+    codes: ['la', 'grc', 'egy', 'sux', 'akk', 'annunaki', 'rongorongo', 'cop', 'pi', 'non',
+      'sa', 'arc', 'bab', 'hit', 'phn', 'peo'],
   },
 ];

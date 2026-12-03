@@ -249,6 +249,14 @@ async function askModel(base44, words, lang) {
     // cannot vouch for a word, the English stands and nothing is invented in a mother tongue.
     'syl', 'hne', 'awa', 'mnk', 'din', 'gaa', 'dag', 'kri', 'mos', 'rhg', 'mad', 'quc',
     'arn', 'rom', 'bal',
+    // Added 3 December with the places index: the tongues a reader types that were missing,
+    // and every one of them a tongue where a fluent guess would be a wrong answer. Sanskrit
+    // and the ancient Near East are read by scholars, not by a model's confidence; Ainu,
+    // Chamorro, Marshallese, Tuvaluan, Palauan, Papiamento and Bislama have small written
+    // corpora; and the southern African tongues below are routinely answered in the language
+    // of the state next door. English stands rather than an invented word.
+    'sa', 'arc', 'bab', 'hit', 'phn', 'peo', 'bi', 'ain', 'ch', 'mh', 'tvl', 'pau',
+    'pap', 'srn', 'nr', 'ss', 've', 'ts', 'bem', 'ki', 'luo',
   ]);
   const thin = THIN.has(String(lang).trim().toLowerCase());
   const thinNote = thin

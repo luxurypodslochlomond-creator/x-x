@@ -25,7 +25,7 @@ export default function TonguePickerPanel({ theme, mobile, above = false, onClos
         <div className="relative">
           <Search aria-hidden="true" className={`absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 ${dim}`} />
           <input ref={searchRef} value={query} onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search a language" aria-label="Search a language" autoComplete="off" autoCapitalize="none" spellCheck={false}
+            placeholder="Search a tongue or a place — Chile, Babylon" aria-label="Search a tongue or a place" autoComplete="off" autoCapitalize="none" spellCheck={false}
             className={`w-full border pl-8 pr-2 py-2 min-h-[38px] text-[16px] sm:text-[12px] font-mono outline-none ${field}`} />
         </div>
       </div>

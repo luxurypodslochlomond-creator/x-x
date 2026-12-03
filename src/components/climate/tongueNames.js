@@ -261,6 +261,29 @@ export const TONGUE_EN = {
   cop: 'Coptic',
   pi: 'Pali',
   non: 'Old Norse',
+  // Added 3 December, with the places index: the tongues a reader types that the list did
+  // not carry. Each is named in English here so it can be found by the word a reader knows.
+  sa: 'Sanskrit',
+  arc: 'Aramaic',
+  bab: 'Babylonian',
+  hit: 'Hittite',
+  phn: 'Phoenician',
+  peo: 'Old Persian',
+  bi: 'Bislama',
+  ain: 'Ainu',
+  ch: 'Chamorro',
+  mh: 'Marshallese',
+  tvl: 'Tuvaluan',
+  pau: 'Palauan',
+  pap: 'Papiamento',
+  srn: 'Sranan Tongo',
+  nr: 'Ndebele',
+  ss: 'Swazi',
+  ve: 'Venda',
+  ts: 'Tsonga',
+  bem: 'Bemba',
+  ki: 'Kikuyu',
+  luo: 'Luo',
 };
 
 // Accents off, case off — so a phone keyboard without é still finds Français.
