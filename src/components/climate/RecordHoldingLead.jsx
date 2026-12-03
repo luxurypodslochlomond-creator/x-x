@@ -8,7 +8,7 @@ export default function RecordHoldingLead({ item, ratio = '16/10' }) {
   const image = useRecordImage(item, { entryOnly: true });
   return (
     <Link to={`/ClimateDetail/${item.entry_type}/${item.id}`} className="group block min-w-0">
-      <RecordEntryPicture image={image} priority ratio={ratio} />
+      <RecordEntryPicture image={image} entry={item} priority ratio={ratio} />
       <div className="record-holding-copy mt-3">
         <RecordEntryKind item={item} />
         <h3 className="record-holding-title mt-2 leading-tight text-record-ink group-hover:text-record-red">{item.title}</h3>
