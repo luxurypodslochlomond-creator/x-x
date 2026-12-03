@@ -16,19 +16,24 @@ import React from 'react';
 // to say so — and naming one man would date a line that should still be true when he is gone.
 // The record has no enemies list. It has a test, and the test does not care who is shouting.
 //
+// Then he said the rest of it on the same night: "should be defence of life and intelligence
+// and the planet." Which is the third line below, and the reason the band exists at all. A
+// record of the climate is not only about carbon — it is about what is alive, what can think,
+// and the ground both of them stand on, and none of the three is anybody's property.
+//
 // One band, five sentences, on the record's yellow, because the page around it has just been
 // through the evidence and needs one breath of plain speech before the tools arrive.
 const LINES = [
   'It is not true because a crown says so, or a party, or a border, or a man who would like to own it.',
   'It is true when somebody with nothing to gain can repeat it. That is the whole test, and it has never needed an owner.',
-  'What the extractors take is not the finding. It is the wall they put in front of it.',
+  'Intelligence is not a private asset either: not the machine’s, not the institute’s, and not the kind that lives in a forest, a whale or a child who has not been asked yet.',
 ];
 
 export default function XEqualsXDiscovery() {
   return (
     <section id="discovery" className="covenant-discovery" aria-labelledby="discovery-heading">
       <div className="covenant-discovery-inner">
-        <p className="covenant-kicker">What discovery is</p>
+        <p className="covenant-kicker">In defence of life, intelligence and the planet</p>
         <h2 id="discovery-heading">A discovery is not property.</h2>
         <p className="covenant-discovery-lead">It belongs to whoever can check it, and to nobody who can only buy it.</p>
         <ol className="covenant-discovery-lines">
