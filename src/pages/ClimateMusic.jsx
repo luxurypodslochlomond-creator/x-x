@@ -9,6 +9,7 @@ import MusicFind from '@/components/climate/music/MusicFind';
 import MusicTerms from '@/components/climate/music/MusicTerms';
 import ThemeSignal from '@/components/climate/music/ThemeSignal';
 import RoomWaiting from '@/components/climate/music/RoomWaiting';
+import HeldPieces from '@/components/climate/music/HeldPieces';
 import Transmission from '@/components/climate/Transmission';
 import { givenStamp } from '@/components/climate/music/stamp';
 
@@ -47,6 +48,9 @@ export default function ClimateMusic() {
   const [kinds, setKinds] = useState([]);
   const [total, setTotal] = useState(0);
   const [themeTrack, setThemeTrack] = useState(null);
+  // Everything on the record that is not already standing — read only for a keeper, so
+  // the human check Janine asked for has somewhere to happen.
+  const [held, setHeld] = useState([]);
   // A keeper alone decides which piece stands as the record's theme; nobody else ever sees the control.
   const [isAdmin, setIsAdmin] = useState(false);
 
@@ -120,6 +124,28 @@ export default function ClimateMusic() {
     if (!already) await base44.entities.ClimateTrack.update(track.id, { theme: true });
     const page = await base44.entities.ClimateTrack.filter({ theme: true }, { limit: 1 });
     setThemeTrack(page.items?.[0] || null);
+  };
+
+  // ── THE PIECES THAT ARE WAITING, FOR A KEEPER ONLY ────────────────────────────
+  // Read off the record itself rather than a copy kept here, so a piece given a minute
+  // ago is in the list. Only a keeper is shown it, and only a keeper ever hears these.
+  useEffect(() => {
+    if (!isAdmin) return;
+    base44.entities.ClimateTrack.filter({}, { sort: '-created_date', limit: 100 })
+      .then((page) => setHeld((page.items || []).filter((t) => !(t.status === 'published' && t.theme))))
+      .catch(() => setHeld([]));
+  }, [isAdmin]);
+
+  // Standing a piece is what lets it through: the check is a person hearing it, so this
+  // is the only door, and it puts up the one that was heard.
+  const standHeld = async (track) => {
+    if (!track) return;
+    await base44.entities.ClimateTrack.updateMany({ theme: true }, { $set: { theme: false } });
+    await base44.entities.ClimateTrack.update(track.id, { theme: true, status: 'published' });
+    const page = await base44.entities.ClimateTrack.filter({ theme: true }, { limit: 1 });
+    setThemeTrack(page.items?.[0] || null);
+    setHeld((prev) => prev.filter((t) => t.id !== track.id));
+    load();
   };
 
   const active = tracks.find((t) => t.id === activeId) || null;
@@ -205,7 +231,10 @@ export default function ClimateMusic() {
              gap between the hold note and the terms — which reads as a broken page,
              not as a room waiting for the first piece. The plate says what the place
              promises before it has anything to play. */
-          <RoomWaiting />
+          <>
+            <RoomWaiting />
+            {isAdmin && held.length > 0 && <HeldPieces tracks={held} onStand={standHeld} />}
+          </>
         )
       ) : (
         <>
