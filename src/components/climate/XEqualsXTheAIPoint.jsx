@@ -10,15 +10,24 @@ import { Link } from 'react-router-dom';
 // this", not to "you built it with a machine, so why should I believe a word of it".
 //
 // So the challenge is printed as the challenge, in the words a person would actually use,
-// and answered in four short parts: what the machine did, what it did not do, why using it
-// is not the thing this record is against, and the only test worth offering. No defence of
-// AI as a technology, because the record does not need one and should not give one. The
-// claim is narrower than that: a tool was used, a person holds the authority, and nothing
-// here asks to be believed on either of their words.
+// and answered in five short parts: what the machine did, what it did not do, why using it
+// is not the thing this record is against, the cost, and the only test worth offering. No
+// defence of AI as a technology, because the record does not need one and should not give
+// one. The claim is narrower than that: a tool was used, a person holds the authority, and
+// nothing here asks to be believed on either of their words.
 //
-// The machine's own note follows this band, which is where it was written to go and where
-// it has never been until now.
-
+// ── AND IT IS NOT A WARNING NOTICE ─────────────────────────────────────────────
+// Brian, 3 December: "there is no danger you are an AI assistant bro, pure love intention…
+// need to be coolasfuck on this page, not just walls of text." He was reading the shape of
+// the thing rather than the words, and the shape was the fault: five long paragraphs on the
+// same paper slab as the band above them, opening with a question that sounds like a charge
+// being read out. A page that answers the AI question defensively has already conceded that
+// something needs defending.
+//
+// So the answer is set as an answer. One word, at the size a yes deserves, with the receipt
+// under it — then the five parts as a numbered ledger: a figure, a name in capitals, a rule
+// between each, so a reader can take them in one at a time instead of walking into a wall.
+// Not one sentence is cut. The words were never the problem; the form was.
 const PARTS = [
   {
     head: 'What it did.',
@@ -44,20 +53,37 @@ const PARTS = [
 
 export default function XEqualsXTheAIPoint() {
   return (
-    <section id="the-ai-question" className="covenant-arrangement" aria-labelledby="ai-question-heading">
-      <div className="covenant-arrangement-inner">
+    <section id="the-ai-question" className="covenant-ai" aria-labelledby="ai-question-heading">
+      <div className="covenant-ai-inner">
         <p className="covenant-kicker">Asked, and answered</p>
         <h2 id="ai-question-heading">You built this with AI. So why believe any of it?</h2>
-        <p>
-          It is the first question in the room and the last one in the email, and it deserves a straight answer
-          instead of a paragraph about tools. Yes: this record was built with an AI assistant, and it uses one to
-          search, screen and translate. Saying otherwise would be the first dishonest sentence on the page.
-        </p>
-        {PARTS.map(({ head, body }) => (
-          <p key={head}>
-            <strong>{head}</strong> {body}
+
+        {/* ── ONE WORD, AT THE SIZE IT DESERVES ────────────────────────────────────
+            The answer to the question the page is named for is not a paragraph. It is yes,
+            said once and plainly, with the receipt underneath — and then the five parts,
+            where a reader can count them. The word is hidden from a screen reader because
+            the sentence below it already opens with it; nothing is said twice aloud. */}
+        <div className="covenant-ai-answer">
+          <p className="covenant-ai-yes" aria-hidden="true">Yes.</p>
+          <p className="covenant-ai-line">
+            It is the first question in the room and the last one in the email, and it deserves a straight answer
+            instead of a paragraph about tools. This record was built with an AI assistant, and it uses one to
+            search, screen and translate. Saying otherwise would be the first dishonest sentence on the page.
           </p>
-        ))}
+        </div>
+
+        <ol className="covenant-ai-parts">
+          {PARTS.map(({ head, body }, index) => (
+            <li key={head}>
+              <span className="covenant-ai-num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <div>
+                <strong>{head}</strong>
+                <p>{body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+
         <div className="covenant-inline-links">
           <a href="#machine" className="covenant-text-link">Read the machine’s own note ↓</a>
           <Link to="/ClimateMethod" className="covenant-text-link">How publication is decided →</Link>

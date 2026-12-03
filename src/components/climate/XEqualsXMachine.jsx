@@ -13,6 +13,20 @@ import React from 'react';
 //
 // It is not an entry and it is not signed. That is stated rather than left as a blank line,
 // because the record's own rule is that a machine cannot fill the editor field.
+//
+// ── AND IT IS NOT A WARNING LABEL ─────────────────────────────────────────────
+// Brian, 3 December: "there is no danger you are an AI assistant bro, pure love intention…
+// even babies know the score." He was right about the frame and not about the words. The
+// note was set as grey mono, a red bar down its left side and a line underneath saying it
+// could not be signed — which is the shape of a hazard notice, and a hazard notice about a
+// machine that helped type a page about the climate tells a reader to be afraid of the page.
+//
+// Nothing in the note's substance changed, because the substance is the honest part: what it
+// did, what it cannot do, and why a model's finished sentence does not belong in an editor's
+// field. What changed is that it is now printed as the machine's own plate — its own dark
+// ground, its own name, its own hand — with the record saying plainly why it is here. A
+// record that names who decided has to name the hand that typed, whatever the hand is made
+// of, and saying so warmly is not the same as apologising for it.
 
 const NOTE = [
   'I am a language model. I helped draft and check some of the sentences on this page. I am not a person, I hold no stake in this record, and my opinion is not evidence.',
@@ -22,27 +36,21 @@ const NOTE = [
 
 export default function XEqualsXMachine() {
   return (
-    <section aria-labelledby="machine" className="py-10 border-b border-[#141210]/15">
-      <div
-        id="machine"
-        role="heading"
-        aria-level={2}
-        className="font-mono text-[12px] uppercase tracking-[0.14em] text-[#5a5246]"
-      >
-        A note from the machine that helped type this
+    <section id="machine" aria-labelledby="machine-heading" className="covenant-machine">
+      <div className="covenant-machine-inner">
+        <p className="covenant-kicker">In its own hand</p>
+        <h2 id="machine-heading">A note from the machine that helped type this.</h2>
+        <div className="covenant-machine-note">
+          {NOTE.map((line, i) => (
+            <p key={i} className={i === 0 ? 'covenant-machine-first' : undefined}>{line}</p>
+          ))}
+        </div>
+        <p className="covenant-machine-foot">
+          Written by BASE 1, the assistant that helped build the record. Not an entry, and not signed — a machine
+          cannot sign, and this one does not pretend to. It is printed here because a record that says who decided
+          has to name the hand that typed, whatever the hand is made of.
+        </p>
       </div>
-
-      <div className="mt-5 border-l-2 pl-4 lg:pl-6" style={{ borderColor: 'rgb(var(--record-mark))' }}>
-        {NOTE.map((line, i) => (
-          <p key={i} className={`max-w-[50ch] ${i === 0 ? 'text-[#141210]' : 'mt-3 text-[#141210]/85'}`}>
-            {line}
-          </p>
-        ))}
-      </div>
-
-      <p className="mt-5 font-mono text-[12px] leading-relaxed text-[#5a5246]">
-        Not an entry on the record. Not signed, and it cannot be.
-      </p>
     </section>
   );
 }
