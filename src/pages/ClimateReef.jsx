@@ -22,7 +22,7 @@ const ASKS = [
 ];
 
 const STILL_OPEN = [
-  ['A photograph', 'Asked for, not given. The entry carries no picture until they say yes and name the credit.'],
+  ['Their own photographs', 'Asked for, not given. A freely licensed photograph, credited to the hand that made it, stands on the entry until they say yes to one of theirs.'],
   ['A second origin', 'The entry says “one origin” out loud until an independent source is actually named.'],
   ['A name on it', 'A keeper signs the entry. A machine has no name to sign with, so it waits.'],
   ['Her two decisions', 'Whether this is the entry she wants, and whether cartoons should be lodged against a crisis like this one.'],
@@ -50,7 +50,7 @@ export default function ClimateReef() {
       statement="The entry, the request to them, and the note back to her. Copy any of it straight from here."
       returnTo="/ClimateWire"
       returnLabel="The wire"
-      footer="No photograph appears on the entry until the Foundation says yes and gives the credit line."
+      footer="The picture on the entry is a freely licensed photograph, credited to its photographer. The Foundation’s own photographs are still asked for."
     >
       <section className="reef-section" style={{ borderTop: 0, paddingTop: 0, marginTop: 0 }}>
         <p className="reef-page-heading">The entry, as the record holds it</p>

@@ -47,6 +47,8 @@ I have read the Foundation's page and drafted the entry from it rather than from
 
 The draft request to them is on the same sheet, ready to copy, and the entry is on that sheet too: https://cb51.io/reef . It asks for one or more of their photographs and the credit line, says the platform is in test phase, states its purpose, and carries the mantra. I have not invented an address for them: the letter goes to whichever enquiries address their contact page gives, and you can add a name if you have one.
 
+The two things you noted are done. You are named as the submitter on the entry, and it carries a photograph now: a CC0 one, which reserves no rights at all, credited to the photographer who made it. Their own pictures are still asked for, and if they would rather we used one of theirs, it replaces this one.
+
 Two things only you can settle: whether this is the entry you want, and whether the cartoons should be tied to a crisis like this one. Nothing is waiting on the second: the entry stands without a drawing.
 
 Thank you for the example. Send as many as you like, in this form or in any other.`;

@@ -70,6 +70,17 @@ export default function DrawingsAbout({ entryId }) {
         Drawn about this · {drawings.length}
       </p>
 
+      {/* ── A CARTOON IS NEVER SHOWN WITHOUT AN EXPLANATION ────────────────────────
+          Janine, 3 December: "when using cartoons, please do not use them without an
+          explanation." So the block says what these are before it shows one: not a photograph
+          of the place, but a hand's answer to what the entry says, printed as it was given and
+          credited to whoever made it. It is the same sentence on every entry, because it is
+          the record's rule rather than a note about this one. */}
+      <p className="mt-2 max-w-[54ch] text-[14px] leading-relaxed text-record-ink/80" style={{ fontFamily: 'var(--font-record-reading)' }}>
+        These are drawings, not photographs of the place: each one is a hand's answer to what
+        this entry says, printed as it was given and credited to the person who made it.
+      </p>
+
       {many && (
         <p className="mt-2.5 max-w-[54ch] text-[15px] leading-[1.55] text-record-ink/85" style={{ fontFamily: 'var(--font-record-reading)' }}>
           {many}
