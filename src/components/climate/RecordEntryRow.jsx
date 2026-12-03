@@ -23,13 +23,22 @@ export default function RecordEntryRow({ item, index = 0, lead = false }) {
         </div>
         <h3 className="record-row-title mt-3 leading-tight text-record-ink">{item.title}</h3>
         {item.summary && <p className="mt-3 text-sm leading-relaxed text-record-ink/80">{item.summary}</p>}
+        {!image.src && <span className="mt-3 text-xs text-record-muted">{image.missingLabel}</span>}
+        {/* ── THE CARD ENDS ON ITS OWN FACTS ────────────────────────────────────────
+            Every card used to finish on the same line — "Read entry →" — and a row of
+            identical arrows down the page is the last thing that made this read as a feed.
+            The whole card is the door and always was; the arrow said nothing the picture
+            and the title had not already said, and it said it thirty times.
+            So a card now ends on what the entry itself carries: its source, its country.
+            That is the only line that differs from card to card, and it differs because
+            the record differs, not because a template decided to. The first entry still
+            leads the page on its own weight — a record has a lead, and that is the tight
+            reason — and every card beneath it is filed as what it holds. */}
         {(item.source_name || item.country) && (
-          <p className="record-meta mt-3 text-xs leading-relaxed text-record-muted">
+          <p className="record-meta mt-auto pt-5 text-xs leading-relaxed text-record-muted">
             {[item.source_name, item.country].filter(Boolean).join(' · ')}
           </p>
         )}
-        {!image.src && <span className="mt-3 text-xs text-record-muted">{image.missingLabel}</span>}
-        <span className="mt-auto block pt-5 font-body text-xs font-bold text-record-mark">Read entry <span aria-hidden="true">→</span></span>
       </div>
     </Link>
   );
