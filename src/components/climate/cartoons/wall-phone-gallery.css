@@ -98,9 +98,31 @@
   /* The sheet under the room starts closer to the band, and the four doors and the
      invitation lose their spare air. The invitation still stands before the drawings. */
   #root .record-cartoon-field .press-room.record-room-painted .record-room-content { margin-top: 0; padding: .75rem 1rem 1.5rem; }
-  #root .record-cartoon-field .press-room .wall-room .cartoon-room-jump a { min-height: 4rem; padding: .4rem .1rem; gap: .2rem; }
-  #root .record-cartoon-field .press-room .wall-room .cartoon-room-jump svg { width: 1.5rem; height: 1.5rem; }
-  #root .record-cartoon-field .press-room .wall-room > .cartoon-room-jump { margin-bottom: .55rem; }
+  /* ── ONE STRIP, NOT A SECOND MASTHEAD ────────────────────────────────────────
+     Brian, 3 December: "check two level nav bro it's out of balance bro is it too big
+     maybe". He is reading the page correctly, and it is arithmetic rather than taste.
+     The doors above the strip are the record's; the strip is the wall's own four chapters.
+     It was drawing itself as a second block of furniture — a mark stacked over a word in
+     four bordered cells, four rem tall — directly under a masthead that is already a red
+     rule, a yellow band and a row of seven doors. Three bands of navigation before a single
+     drawing, which is why the wall felt like a page you had to get through.
+     It is one line now: the mark beside its word, half the height, every word still there
+     and still its own target. Nothing came off the wall — the drawings come up the glass
+     a band sooner, and the strip still says where you are. */
+  #root .record-cartoon-field .press-room .wall-room > .cartoon-room-jump { padding: .3rem 0; margin-bottom: .35rem; }
+  #root .record-cartoon-field .press-room .wall-room .cartoon-room-jump ul { gap: .15rem; }
+  #root .record-cartoon-field .press-room .wall-room .cartoon-room-jump a {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: .28rem;
+    min-height: 2.25rem;
+    padding: .25rem .1rem;
+    font-size: .66rem;
+    line-height: 1.15;
+    text-align: left;
+  }
+  #root .record-cartoon-field .press-room .wall-room .cartoon-room-jump svg { width: .95rem; height: .95rem; }
   #root .record-cartoon-field .press-room .wall-room .wall-event-notice { margin-block: .55rem; padding: .75rem; }
   #root .record-cartoon-field .press-room .wall-room .press-wall { margin-top: .35rem; }
 
