@@ -5,6 +5,7 @@ import NewsSubmitForm from '@/components/climate/NewsSubmitDoor';
 import useRecordViewState from '@/components/climate/useRecordViewState';
 import useSignalPage from '@/components/climate/useSignalPage';
 import recordKindOf from '@/components/climate/recordKinds';
+import '@/components/climate/wire/wire-sheet.css';
 export default function ClimateWire() {
   const [filter, setFilter] = useRecordViewState('verification', 'all');
   const [kind, setKind] = useRecordViewState('kind', 'all');

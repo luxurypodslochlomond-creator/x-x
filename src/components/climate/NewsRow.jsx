@@ -7,7 +7,7 @@ import ShareCardButton from '@/components/climate/ShareCardButton';
 import useWireImage from '@/components/climate/wire/useWireImage';
 import NewsPlate from '@/components/climate/wire/NewsPlate';
 import SubjectMark from '@/components/climate/SubjectMark';
-import { useDrawingsForEntry } from '@/components/climate/cartoons/useDrawingForEntry';
+import { useWireDrawings } from '@/components/climate/wire/WireMediaProvider';
 // The subject an entry is filed under is the one thing it shares with the record's own
 // entries, so it is printed as a door rather than kept as a tag: a reader can leave the
 // diary here and land among the solutions and crises about the same thing. No subject
@@ -18,10 +18,8 @@ const subjectHref = (entry) => entry.category
 export default function NewsRow({ entry }) {
   const to = `/ClimateWireEntry/${entry.id}`;
   const photo = useWireImage(entry);
-  // The drawings a hand made about this story, where a keeper has tied any. A row shows the
-  // first and says how many there are, so a crisis thirty hands answered never reads as a
-  // crisis one hand answered.
-  const drawings = useDrawingsForEntry(entry.id);
+  // The keeper's exact links take precedence over explicitly labelled editorial pairings.
+  const drawings = useWireDrawings(entry.id);
   const subject = String(entry.category || '').trim();
   // ── A ROW PRINTS A PICTURE WHERE THERE IS ONE, AND NO FRAME WHERE THERE IS NOT ──
   // Brian, 3 December: "why does wire feel broken to me?" A row with no picture used to

@@ -30,7 +30,7 @@ export default function WireOpening({ onAdd }) {
   return (
     <RecordPaintedBand continuous className="wire-hero">
       <div className="wire-hero-inner">
-        <p className="wire-kicker">The record · dated, sourced, checkable</p>
+        <p className="wire-kicker"><Link to="/TogetherChangeClimate">The Commons</Link> · dated, sourced, checkable</p>
         <h1 id="the-wire" className="wire-title">The Wire</h1>
         <p className="wire-standfirst">
           Dated updates, filed as a crisis, a solution or an action — each one carrying the day it

@@ -7,6 +7,7 @@ import NewsRow from '@/components/climate/NewsRow';
 import NewsTruthKey from '@/components/climate/NewsTruthKey';
 import WireSubjects from '@/components/climate/wire/WireSubjects';
 import NewsIndexFoot from '@/components/climate/NewsIndexFoot';
+import WireMediaProvider from '@/components/climate/wire/WireMediaProvider';
 import '@/components/climate/news-index.css';
 import '@/components/climate/wire-mobile.css';
 import '@/components/climate/wire-desktop.css';
@@ -17,7 +18,7 @@ export default function NewsIndex({ entries, keptDay, loading, query, onQueryCha
   // and one quiet line says it is looking. Only a first load has nothing to keep.
   const firstLoad = loading && !entries.length;
   const searching = loading && entries.length > 0;
-  return <section className="news-index" data-record-layout="compact" aria-label="The Wire">
+  return <WireMediaProvider entries={entries}><section className="news-index" data-record-layout="compact" aria-label="The Wire">
     {/* The name, the standfirst and the way in are the opening band's, so the list begins
         with the tools and the entries rather than repeating its own heading. */}
 
@@ -33,5 +34,5 @@ export default function NewsIndex({ entries, keptDay, loading, query, onQueryCha
       <div className="news-context"><NewsTruthKey /><SignalsWhoAnswers /></div>
     </>}
     <NewsIndexFoot query={query} />
-  </section>;
+  </section></WireMediaProvider>;
 }

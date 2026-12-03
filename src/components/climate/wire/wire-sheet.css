@@ -1,0 +1,34 @@
+/* Keep the Wire's opening, controls and stories on one sheet at desktop sizes.
+   The shared painting remains around the record, not between its title and entries. */
+@media (min-width: 1024px) {
+  #record-wire .wire-hero,
+  #record-wire .news-index { background: rgb(var(--record-paper) / .98); color: rgb(var(--record-ink)); }
+  #record-wire .wire-hero { border-bottom: 1px solid rgb(var(--record-ink) / .2); }
+  #record-wire .wire-hero-inner,
+  #record-wire .news-index { max-width: none; width: 100%; margin: 0; padding-inline: clamp(1.5rem, 4vw, 3rem); }
+  #record-wire .wire-hero-inner { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 0 3rem; padding-block: 1.7rem 1.35rem; }
+  #root #record-wire .wire-kicker { grid-column: 1 / -1; margin: 0 0 1.2rem; padding: 0; color: rgb(var(--record-mark)); font-size: .75rem !important; line-height: 1.5 !important; letter-spacing: .08em; text-transform: none; }
+  #record-wire .wire-kicker::before { display: none; }
+  #record-wire .wire-kicker a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+  #root #record-wire .wire-title { grid-column: 1; grid-row: 2 / 4; align-self: center; color: rgb(var(--record-ink)); font-size: clamp(3.5rem, 5vw, 5rem); line-height: 1 !important; letter-spacing: -.055em !important; text-shadow: none; }
+  #root #record-wire .wire-standfirst { grid-column: 2; grid-row: 2; margin: 0; max-width: 58ch; color: rgb(var(--record-ink)); font-size: 1rem !important; line-height: 1.6 !important; text-shadow: none; }
+  #record-wire .wire-keys { grid-column: 2; grid-row: 3; margin-top: .9rem; gap: .5rem 1rem; }
+  #root #record-wire .wire-key { color: rgb(var(--record-muted)); font-size: .8rem !important; line-height: 1.5 !important; }
+  #record-wire .wire-hero-actions { grid-column: 1 / -1; margin-top: 1.25rem; }
+  #record-wire .wire-record-door { color: rgb(var(--record-ink)); border-color: rgb(var(--record-ink) / .25); }
+  #record-wire .wire-record-door:hover { color: rgb(var(--record-mark)); border-color: currentColor; }
+  #root #record-wire .wire-hero-foot { grid-column: 1 / -1; margin-top: .65rem; color: rgb(var(--record-muted)); font-size: .75rem !important; line-height: 1.5 !important; text-transform: none; letter-spacing: 0; }
+  #record-wire .wire-hero-foot a { color: rgb(var(--record-mark)); }
+  #record-wire .news-index { padding-top: 1.2rem; }
+  #record-wire .news-tools { margin-bottom: 1.35rem; }
+  #record-wire .news-row[data-has-image="true"] { grid-template-columns: minmax(15rem, 20rem) minmax(0, 1fr) auto; }
+  #record-wire .news-row-thumb img { max-height: none; height: auto; }
+}
+.news-source-plate { position: relative; }
+.news-source-plate img { object-fit: contain; }
+.news-film-mark { position: absolute; inset-inline-start: .6rem; bottom: .6rem; display: inline-flex; align-items: center; gap: .4rem; padding: .35rem .5rem; background: rgb(var(--record-ink)); color: rgb(var(--record-paper)); font-size: .75rem; font-weight: 700; }
+.news-drawing-relation { display: block; margin-bottom: .35rem; color: rgb(var(--record-mark)); font-weight: 700; }
+.news-drawing-copyright { display: block; margin-top: .4rem; }
+.news-drawing-reason { margin-top: .4rem; }
+.news-drawing-reason summary { width: fit-content; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+.news-drawing-reason p { margin: .4rem 0; font-size: inherit; line-height: 1.6; }
