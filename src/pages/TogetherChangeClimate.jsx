@@ -848,14 +848,18 @@ export default function TogetherChangeClimate() {
         )}
 
         {/* ── SMALLEST GESTURES — Janine's list: what any of us can copy this afternoon ── */}
-        <SmallGesturesBand onAdd={(label) => openContribution('solution', label)} />
+        <div className="record-defer">
+          <SmallGesturesBand onAdd={(label) => openContribution('solution', label)} />
+        </div>
 
         {/* ── DEFINITIONS ── each term in the words of the body that defined it,
                and the way through to that body so it can be checked. ── */}
-        <DefinitionsBand heading={t.defs} />
+        <div className="record-defer">
+          <DefinitionsBand heading={t.defs} />
+        </div>
 
         {/* ── GOVERNANCE ── */}
-        <section className="record-home-governance border-t-4 border-record-red bg-record-ink px-4 py-8 text-record-paper lg:px-10 lg:py-14">
+        <section className="record-home-governance record-defer border-t-4 border-record-red bg-record-ink px-4 py-8 text-record-paper lg:px-10 lg:py-14">
           <h2 className="mb-5 font-display text-[27px] font-bold uppercase leading-tight text-record-signal lg:text-[42px]">{t.govern}</h2>
           <p className="max-w-full font-body text-[15px] leading-[1.75] text-record-paper lg:max-w-[640px]">{t.govern_body}</p>
           {/* The two ways out of this paragraph, side by side and the same size. They were a

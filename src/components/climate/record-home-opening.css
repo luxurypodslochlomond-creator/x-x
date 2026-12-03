@@ -139,20 +139,27 @@ html .climate-record.record-home-field .record-book {
     background-color: transparent;
   }
 }
-/* ── THE ROOM BREATHES, ON THE COMPOSITOR ──────────────────────────────────────
-   The painting drifts and swells by a few per cent over three minutes: the planet
-   turning in the window rather than a slideshow. Transform and opacity only, on the one
-   image already loaded, so this costs no bytes and no repaint. A reader who asked their
-   device for less movement gets it perfectly still. */
-@keyframes record-ground-drift {
-  0%   { transform: scale(1.06) translate3d(0, 0, 0); }
-  50%  { transform: scale(1.11) translate3d(-1.6%, -1%, 0); }
-  100% { transform: scale(1.06) translate3d(0, 0, 0); }
-}
-.record-environment .record-ground { animation: record-ground-drift 190s ease-in-out infinite; will-change: transform; }
-@media (prefers-reduced-motion: reduce) {
-  .record-environment .record-ground { animation: none; }
-}
+/* ── THE ROOM STANDS STILL, AND THE PAGE IS FASTER FOR IT ──────────────────────
+   The painting used to drift and swell by a few per cent over three minutes, with
+   will-change: transform sitting on it. That is a full-viewport layer — a 4K image scaled
+   up by a tenth — reserved in memory and kept compositing for as long as the tab is open,
+   on every page of the record, behind text nobody is watching it through. The same
+   argument this record already made about its grain applies here: the painting is the
+   ground, and a ground does not crawl.
+
+   Same painting, same framing, same paper over it. It simply holds still, so scrolling
+   stops paying for a movement at three per cent that no eye ever caught. A reader who
+   asked their device for less movement was already getting exactly this.
+   One line to put the drift back if it is ever wanted. */
+.record-environment .record-ground { animation: none; will-change: auto; }
+
+/* ── THE TAIL OF THE PAGE IS PAINTED WHEN IT IS NEARED ─────────────────────────
+   The record is long on purpose. Everything below the last room — the smallest gestures,
+   the definitions, the governance — is laid out and painted only as it comes up the
+   glass, which is the difference between a page that opens at once and one that paints a
+   whole document before it lets you read the top of it. Nothing is hidden, nothing is
+   dropped, and a link that jumps to one of these bands still lands on it. */
+.record-home-page .record-defer { content-visibility: auto; contain-intrinsic-size: auto 800px; }
 
 @media print {
   html .climate-record.record-home-field .record-book { background-color: rgb(var(--record-paper)); }
