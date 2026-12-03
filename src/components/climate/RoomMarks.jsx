@@ -121,6 +121,26 @@ export function RoomMarkGroups({ size = 40, className = '' }) {
   );
 }
 
+// ── THE FIFTH MARK, FOR A KIND THE RECORD CANNOT NAME ─────────────────────────
+// Brian, 3 December: "yes please honesty coolasfuck always". Until now an entry whose kind
+// was not one of the four was drawn as an ACTION — the fallback in the lookup below — so a
+// mistyped or half-written kind read to a reader as a deed somebody had done. That is the
+// record making a claim it was never given.
+//
+// So the fallback is now its own mark, and it says only what is true: one mass, and a red
+// mass standing off it, unassigned. It is the same idea as the subject mark for a thing not
+// yet placed, drawn in this vocabulary, and it is deliberately unlike all four rooms — a
+// reader who sees it knows the record has not placed this entry, rather than being told
+// something nobody said.
+export function RoomMarkUnplaced({ size = 40, className = '' }) {
+  return (
+    <svg {...FRAME} width={size} height={size} className={className}>
+      <rect x="3" y="19" width="20" height="16" {...MASS} />
+      <rect x="27" y="5" width="10" height="10" {...ACCENT} />
+    </svg>
+  );
+}
+
 // ── ONE HAND, IN EVERY ROOM ────────────────────────────────────────────────────
 // Brian, 3 December: "why our marks change across crisis etc bro need to be unified".
 //
@@ -139,6 +159,7 @@ const DRAWN = {
   solution: RoomMarkSolution,
   action: RoomMarkAction,
   group: RoomMarkGroups,
+  unplaced: RoomMarkUnplaced,
 };
 
 // The stored ids are never being renamed — they sit in the records, the filters and every
@@ -157,6 +178,8 @@ const SAME_IDEA = {
 };
 
 export function KindMark({ kind, size = 40, className = '', second = false }) {
-  const Mark = DRAWN[SAME_IDEA[kind] || kind] || RoomMarkAction;
+  // A kind the record cannot name is drawn as unplaced, never as an action: the fallback is
+  // a statement, and the only statement this record may make about an entry is what it knows.
+  const Mark = DRAWN[SAME_IDEA[kind] || kind] || RoomMarkUnplaced;
   return <Mark size={size} className={className} second={second} />;
 }

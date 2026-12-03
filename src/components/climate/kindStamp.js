@@ -18,6 +18,12 @@ const KINDS = {
   solution: { word: 'Solution', tone: 'text-record-botanical' },
   action: { word: 'Action', tone: 'text-record-action' },
   group: { word: 'Group', tone: 'text-record-ink' },
+  // ── WHAT AN ENTRY WEARS WHEN NOBODY HAS SAID WHAT IT IS ──────────────────────
+  // This used to be 'Action', so a kind that had been mistyped, half-written or never set
+  // was printed to a reader as a deed somebody had done. Brian, 3 December: "honesty
+  // coolasfuck always". The word is now the truth and the ink is the quiet one, because a
+  // record that has not placed an entry should say so in the quietest voice on the page.
+  unplaced: { word: 'Unclassified', tone: 'text-record-muted' },
 };
 
 const SAME_IDEA = {
@@ -33,5 +39,5 @@ const SAME_IDEA = {
 };
 
 export default function stampFor(kind) {
-  return KINDS[SAME_IDEA[kind] || kind] || KINDS.action;
+  return KINDS[SAME_IDEA[kind] || kind] || KINDS.unplaced;
 }

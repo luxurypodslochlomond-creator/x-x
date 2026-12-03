@@ -25,10 +25,10 @@ export default function WhoSigns() {
 
       <div className="space-y-2.5 text-[12px] lg:text-[13px] font-mono leading-relaxed lg:leading-[1.75] text-[#141210]">
         <p>
-          Only a named person can put an entry on this record, or correct one. A machine may read
-          an entry, advise on it and flag it for a human look — and that is the whole of its part.
-          It cannot sign, it cannot publish, and it cannot correct anything. Nothing on this record
-          is signed by a machine, now or later.
+          Only a named person can put an entry on this record, or correct one. BASE 1 may read an
+          entry, advise on it and flag it for a human look, and that is the whole of its part. It
+          cannot sign, it cannot publish, and it cannot correct anything. No signature on this
+          record is anybody's but a person's, now or later.
         </p>
         <p>
           The names that hold signing rights are the record's admins. The rule is written here
