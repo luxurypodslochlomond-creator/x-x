@@ -37,8 +37,20 @@ export default function SmallGestureStep({ gesture, index, onAdd }) {
     <article
       ref={ref}
       id={id}
-      className={`flex flex-col border border-record-ink/25 border-t-[3px] border-t-record-mark bg-record-paper text-record-ink ${
-        index === 0 ? 'p-5 md:col-span-2 xl:col-span-3' : 'p-4'
+      /* ── A BEAT, NOT A CARD ──────────────────────────────────────────────────────
+         Brian, 3 December: "why smallest gestures not feel like us?" Because fourteen of
+         them were boxes. Seven plates and seven rail tiles, each one a bordered panel with
+         a three-pixel red bar across its top — a red bar spent fourteen times on the same
+         page to mean nothing, when this record's own rule is that the red is never
+         decoration and only ever marks the part that matters. A grid of bordered panels
+         with coloured caps is a product page, whatever face the words are set in.
+
+         The record prints beats, not cards: a hairline across, the thing itself on the
+         paper, the credit under it. So the box, its background and its red cap are gone,
+         and what is left is what the page actually is — seven drawings, each with its name
+         and its first move, standing on the same paper as everything else. */
+      className={`flex flex-col border-t border-record-ink/30 pt-4 text-record-ink ${
+        index === 0 ? 'md:col-span-2 xl:col-span-3' : ''
       }`}
       style={{ scrollMarginTop: 'calc(var(--record-masthead, 7rem) + 7rem)' }}
     >

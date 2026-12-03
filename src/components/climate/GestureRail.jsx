@@ -31,7 +31,10 @@ export default function GestureRail() {
             <button
               type="button"
               onClick={() => go(gesture.slug)}
-              className="flex w-[92px] flex-col items-start gap-2 border border-record-ink/25 border-t-[3px] border-t-record-mark bg-record-paper p-2.5 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-record-mark active:bg-record-ink/5"
+              /* No box, no red cap: the drawings are the rail. A row of bordered tiles
+                 with coloured tops is a settings bar; a row of marks under a hairline is
+                 an index, which is what this is. */
+              className="flex w-[92px] flex-col items-start gap-2 border-t border-record-ink/30 pt-2.5 text-left transition-colors hover:border-record-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-record-mark active:opacity-60"
             >
               <span aria-hidden="true"><GestureMark slug={gesture.slug} size={36} /></span>
               <span className="font-mono text-[10px] font-bold uppercase leading-tight tracking-[0.06em] text-record-ink">

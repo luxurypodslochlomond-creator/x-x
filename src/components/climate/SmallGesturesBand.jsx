@@ -33,7 +33,7 @@ export default function SmallGesturesBand({ onAdd }) {
         Seven things small enough to do today. Nothing to buy, nothing to sign, nothing ranked, and
         every one of them is the whole of it.
       </p>
-      <div className="grid gap-2.5 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-x-8 gap-y-7 md:grid-cols-2 xl:grid-cols-3">
         {doors.map((gesture, index) => <SmallGestureStep key={gesture.slug} gesture={gesture} index={index} onAdd={onAdd} />)}
       </div>
       <p className="mt-4 max-w-[78ch] text-xs leading-relaxed text-record-muted">
