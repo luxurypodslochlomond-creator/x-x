@@ -23,7 +23,7 @@ import { markFor } from '@/components/climate/pageMarks';
 // like a label under a cut mark, which is right for a word — but x = x is a mark, not a
 // word, and it is lower case wherever else the record prints it. `plainCase` leaves the
 // caption's tracking alone and only stops it shouting the covenant.
-export default function RecordNavDoor({ to, label, what, active = false, size = 44, className = '', onClick, asButton = false, expanded, controls, popup = 'dialog', mark, plainCase = false }) {
+export default function RecordNavDoor({ to, label, compactLabel, what, active = false, size = 44, className = '', onClick, asButton = false, expanded, controls, popup = 'dialog', mark, plainCase = false }) {
   // A door may bring its own drawing. Explore is the one door that is not a destination —
   // it opens the index of all the others — so it carries its own mark rather than the
   // picture of the page it happens to name in its `to`.
@@ -67,7 +67,9 @@ export default function RecordNavDoor({ to, label, what, active = false, size = 
       className={`rec-art-door ${active ? 'rec-art-door-active' : ''} ${className}`}
     >
       <span className="rec-art-drawing" aria-hidden="true"><Mark size={size} /></span>
-      <span className={`rec-art-caption${plainCase ? ' rec-art-caption-plain' : ''}`} style={plainCase ? { textTransform: 'none' } : undefined}>{label}</span>
+      <span className={`rec-art-caption${plainCase ? ' rec-art-caption-plain' : ''}`} style={plainCase ? { textTransform: 'none' } : undefined}>
+        {compactLabel ? <><span className="hidden sm:inline">{label}</span><span className="sm:hidden">{compactLabel}</span></> : label}
+      </span>
     </Door>
   );
 }

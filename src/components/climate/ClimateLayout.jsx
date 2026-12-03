@@ -246,7 +246,7 @@ export default function ClimateLayout({ children, currentPage }) {
           off the top is a way through you have to go looking for, and deep in a long page
           there is nothing at all above you saying which record you are standing in. It pins
           the same everywhere, and every jump down to the record allows for its height. */}
-      <header className="sticky top-0 z-50 bg-record-paper text-record-ink">
+      <header className="record-masthead sticky top-0 z-50 bg-record-paper text-record-ink">
         {/* ── THE YELLOW SITS ON THE RED, EDGE TO EDGE ─────────────────────────────
             The band was drawn inside the book's column, eight pixels below the red hairline,
             so at desk width there was a strip of paper above it and the painting showing
@@ -264,7 +264,7 @@ export default function ClimateLayout({ children, currentPage }) {
             desktop bro feel like wasted… top nav could be have more". The nav now takes the
             desk; the pages under it keep their reading measure, which is the one thing on this
             record that must not be stretched. */}
-        <div className={`mx-auto w-full max-w-[1100px] px-4 lg:max-w-[1440px] lg:px-10${isRoom ? ' pb-2.5' : ''}`}>
+        <div className={`record-mast-content mx-auto w-full max-w-[1100px] px-4 lg:max-w-[1440px] lg:px-10${isRoom ? ' pb-2.5' : ''}`}>
           {/* ── THE NAME OPENS A WORKED ROOM, AND ONLY A WORKED ROOM ────────────────
               On a page that is read, the record's name at the top said what the yellow
               line beneath it already said, in a second voice, and took forty pixels of a
@@ -317,7 +317,7 @@ export default function ClimateLayout({ children, currentPage }) {
               The sentence, and the tongue. Worked rooms still go without it, for the same
               reason they go without the rule and the imprint: in a room the work is the only
               thing on the glass. */}
-          {!isRoom && <RecordRule />}
+          {!isRoom && <RecordRule className="record-mast-rule" />}
 
           {!isRoom && <RecordImprint onOpenContents={openContents} contentsOpen={contentsOpen} />}
         </div>
