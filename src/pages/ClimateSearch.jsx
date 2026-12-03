@@ -136,7 +136,7 @@ export default function ClimateSearch() {
                   <SearchSectionHead index={0} label="About the record" count={about.length} />
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                     {about.map((a, i) => (
-                      <div key={`${a.path}-${a.label}`} className="bo-rise" style={{ animationDelay: `${Math.min(i, 6) * 45}ms` }}>
+                      <div key={`${a.path}-${a.label}`} className="bo-rise record-result-defer" style={{ animationDelay: `${Math.min(i, 6) * 45}ms` }}>
                       <Link
                         to={a.path}
                         className="record-search-result block border-b border-record-ink/20 py-5 text-record-ink transition-colors hover:border-record-mark"
@@ -162,7 +162,7 @@ export default function ClimateSearch() {
                   />
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                     {s.items.map((item, idx) => (
-                      <div key={`${s.key}-${item.id}`} className="bo-rise" style={{ animationDelay: `${Math.min(idx, 6) * 45}ms` }}>
+                      <div key={`${s.key}-${item.id}`} className="bo-rise record-result-defer" style={{ animationDelay: `${Math.min(idx, 6) * 45}ms` }}>
                         <RecordResultCard kind={s.kind} item={item} />
                       </div>
                     ))}

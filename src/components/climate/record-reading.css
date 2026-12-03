@@ -535,3 +535,16 @@ html[data-tongue="th"] #root .record-pages :is(p, blockquote, li) {
   background: rgb(var(--record-red));
   animation: record-wait 900ms ease-in-out infinite;
 }
+
+/* ── A LONG ANSWER PAINTS ONLY THE PART YOU ARE LOOKING AT ─────────────────────
+   One search can return a hundred entries across ten kinds, and every one of them
+   was being laid out and painted before the reader had scrolled past the first
+   three — which is what "the record feels slow" actually is on a phone. A card
+   below the fold now skips that work until it comes near the screen. The height
+   it last had is remembered, so the page never jumps and the scrollbar never lies,
+   and the cards themselves are untouched: same markup, same picture, same words.
+   Nothing is hidden from a reader, a crawler or the browser's own find. */
+.record-search-results .record-result-defer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 260px;
+}

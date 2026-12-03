@@ -20,9 +20,29 @@ describe('deliberate destination loading', () => {
     expect(mount()).toBe('/ClimateWire');
     expect(prefetchPath).not.toHaveBeenCalled();
   });
-  it('does not import rooms on hover or the beginning of a touch scroll', () => {
+  // A hover that keeps moving is a sweep across a rail, not a choice, so it must import
+  // nothing. A hover that comes to rest on one door is a choice, and on a desktop it is
+  // the only warning the record gets before the press — so that one is started.
+  it('imports nothing when the pointer sweeps across a door', () => {
     mount();
-    fireEvent.mouseOver(screen.getByText('Method'));
+    vi.useFakeTimers();
+    fireEvent.pointerOver(screen.getByText('Method'));
+    fireEvent.pointerOut(screen.getByText('Method'));
+    vi.advanceTimersByTime(400);
+    expect(prefetchPath).not.toHaveBeenCalled();
+    vi.useRealTimers();
+  });
+  it('starts the door a pointer comes to rest on', () => {
+    mount();
+    vi.useFakeTimers();
+    fireEvent.pointerOver(screen.getByText('Method'));
+    expect(prefetchPath).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(200);
+    expect(prefetchPath).toHaveBeenLastCalledWith('/ClimateMethod');
+    vi.useRealTimers();
+  });
+  it('does not import rooms on the beginning of a touch scroll', () => {
+    mount();
     fireEvent.touchStart(screen.getByText('Method'));
     expect(prefetchPath).not.toHaveBeenCalled();
   });
