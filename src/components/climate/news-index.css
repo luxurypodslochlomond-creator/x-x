@@ -156,6 +156,17 @@
 .news-mark-kind { display: flex; color: rgb(var(--record-ink)); }
 .news-mark .news-credit { margin-top: .4rem; }
 
+/* ── A DRAWING IS PRINTED WHOLE, AND NAMED ────────────────────────────────────────
+   The wire's drawing is somebody's work, not decoration, so it is never cropped: it sits on
+   the record's bone and fits inside the plate, exactly as the wall prints it. The line under
+   it carries the hand, the drawing's own page and any rights holder, and the two doors in it
+   are the record's red so a reader can see there is somewhere to walk to. */
+.news-plate-drawing { display: block; background: rgb(var(--record-bone)); }
+.news-row-thumb.news-plate-drawing img { max-height: 22rem; }
+.news-drawing-credit { text-wrap: pretty; }
+.news-drawing-door { color: rgb(var(--record-red)); text-decoration: underline; text-underline-offset: 2px; }
+.news-drawing-door:hover { text-decoration-thickness: 2px; }
+
 /* ── THE SUBJECT IS A DOOR, NOT A TAG ────────────────────────────────────────────
    The subject is the one thing a wire entry shares with the record's own entries, so it is
    printed as a way through rather than kept as a label. A reader can leave the diary at any

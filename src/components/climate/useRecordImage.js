@@ -24,9 +24,11 @@ const isBorrowed = (candidate) => {
   return STOCK_HOSTS.test(src) || KNOWN_STOCK.includes(src);
 };
 
-export default function useRecordImage(entry, { entryOnly = false, compact = false } = {}) {
+export default function useRecordImage(entry, { entryOnly = false, compact = false, noDrawing = false } = {}) {
   const [failed, setFailed] = useState([]);
-  const drawing = useDrawingForEntry(entry?.id);
+  // A screen that has its own answer for the drawing — the wire prints it with the hand that
+  // made it, as a door — asks for the entry's own photograph alone.
+  const drawing = useDrawingForEntry(noDrawing ? null : entry?.id);
   const cover = window.matchMedia('(max-width: 639px)').matches ? RECORD_COVER_SCREEN : IMAGES.cover;
   const category = compact || entry?.entry_type === 'solution' ? CATEGORY_IMAGE(entry.category) : null;
   const candidates = [

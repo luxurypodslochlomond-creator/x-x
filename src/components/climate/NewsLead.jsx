@@ -6,15 +6,17 @@ import ArtworkShareButton from '@/components/climate/ArtworkShareButton';
 import NewsKindStamp from '@/components/climate/NewsKindStamp';
 import NewsEntryStanding from '@/components/climate/NewsEntryStanding';
 import useWireImage from '@/components/climate/wire/useWireImage';
-import NewsMarkPlate from '@/components/climate/wire/NewsMarkPlate';
+import NewsPlate from '@/components/climate/wire/NewsPlate';
+import { useDrawingsForEntry } from '@/components/climate/cartoons/useDrawingForEntry';
 import { recordAddress } from '@/components/climate/recordAddress';
 export default function NewsLead({ entry }) {
   const to = `/ClimateWireEntry/${entry.id}`;
-  const image = useWireImage(entry);
+  const photo = useWireImage(entry);
+  const drawings = useDrawingsForEntry(entry.id);
   const subject = String(entry.category || '').trim();
-  return <article className="news-lead" data-kind={entry.kind} data-has-image={!!image?.src} data-record-layout="compact">
+  return <article className="news-lead" data-kind={entry.kind} data-has-image={!!(photo?.src || drawings.length)} data-record-layout="compact">
     <div className="news-lead-kicker"><NewsKindStamp kind={entry.kind} /><span className="news-lead-when">{entry.when_label || entry.when_date || 'Date not recorded'}</span></div>
-    {image?.src ? <figure><Link to={to} className="news-lead-plate" aria-label={`Read ${entry.headline}`}><img src={image.src} alt={image.borrowed ? '' : entry.headline} loading="eager" decoding="async" onError={image.onError} /></Link>{image.credit && <figcaption className="news-credit">{image.credit}</figcaption>}</figure> : <NewsMarkPlate entry={entry} lead />}
+    <NewsPlate entry={entry} to={to} photo={photo} drawings={drawings} lead />
     <div className="news-lead-copy">
       <h2 className="news-lead-heading"><Link to={to}>{entry.headline}</Link></h2>
       <p className="news-lead-standfirst">{entry.what_changed}</p>

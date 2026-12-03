@@ -5,7 +5,8 @@ import NewsKindStamp from '@/components/climate/NewsKindStamp';
 import NewsEntryStanding from '@/components/climate/NewsEntryStanding';
 import ShareCardButton from '@/components/climate/ShareCardButton';
 import useWireImage from '@/components/climate/wire/useWireImage';
-import NewsMarkPlate from '@/components/climate/wire/NewsMarkPlate';
+import NewsPlate from '@/components/climate/wire/NewsPlate';
+import { useDrawingsForEntry } from '@/components/climate/cartoons/useDrawingForEntry';
 // The subject an entry is filed under is the one thing it shares with the record's own
 // entries, so it is printed as a door rather than kept as a tag: a reader can leave the
 // diary here and land among the solutions and crises about the same thing. No subject
@@ -15,10 +16,14 @@ const subjectHref = (entry) => entry.category
   : null;
 export default function NewsRow({ entry }) {
   const to = `/ClimateWireEntry/${entry.id}`;
-  const image = useWireImage(entry);
+  const photo = useWireImage(entry);
+  // The drawings a hand made about this story, where a keeper has tied any. A row shows the
+  // first and says how many there are, so a crisis thirty hands answered never reads as a
+  // crisis one hand answered.
+  const drawings = useDrawingsForEntry(entry.id);
   const subject = String(entry.category || '').trim();
-  return <article className="news-row" data-kind={entry.kind} data-has-image={!!image?.src} data-record-layout="compact">
-    {image?.src ? <figure><Link to={to} className="news-row-thumb" aria-label={`Read ${entry.headline}`}><img src={image.src} alt={image.borrowed ? '' : entry.headline} loading="lazy" decoding="async" onError={image.onError} /></Link>{image.credit && <figcaption className="news-credit">{image.credit}</figcaption>}</figure> : <NewsMarkPlate entry={entry} />}
+  return <article className="news-row" data-kind={entry.kind} data-has-image={!!(photo?.src || drawings.length)} data-record-layout="compact">
+    <NewsPlate entry={entry} to={to} photo={photo} drawings={drawings} />
     <div className="news-row-copy">
       <div className="news-row-meta"><NewsKindStamp kind={entry.kind} /><span className="news-row-when">{entry.when_label || entry.when_date || 'Undated'}</span></div>
       <h3 className="news-row-heading"><Link to={to}>{entry.headline}</Link></h3>
