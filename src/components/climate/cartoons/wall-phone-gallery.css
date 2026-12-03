@@ -70,7 +70,13 @@
   #root .record-cartoon-field .press-room .wall-room .press-sheet-by { grid-column: 1; grid-row: 1; margin: 0; font: 750 1.2rem/1.25 var(--font-record-ui); letter-spacing: -.025em; }
   #root .record-cartoon-field .press-room .wall-room .press-sheet-title { grid-column: 1; grid-row: 2; display: block; margin: 0; font: italic 400 1rem/1.4 var(--font-record-ui); color: rgb(var(--record-muted)); }
   #root .record-cartoon-field .press-room .wall-room :is(.press-sheet-number, .press-sheet-subject, .press-sheet-origin, .press-sheet-link, .press-sheet-provenance) { display: none; }
-  #root .record-cartoon-field .press-room .wall-room .press-sheet-words { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin: .3rem 0 0; padding: 0; border: 0; font-size: 1rem; line-height: 1.5; }
+  /* ── ONE NUMBER FOR THE LINES UNDER A DRAWING ────────────────────────────────
+     This said three lines here and two in the grid's own file, and both were phone rules
+     with the same weight — so which one won depended on the order two stylesheets happened
+     to load in, and cells came out with different numbers of lines under them. That is the
+     "some higher, not on the same line" Brian kept seeing after the rows were meant to be
+     equal. There is one number now, and it is two, everywhere on the phone. */
+  #root .record-cartoon-field .press-room .wall-room .press-sheet-words { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: .3rem 0 0; padding: 0; border: 0; font-size: .88rem; line-height: 1.35; }
   #root .record-cartoon-field .press-room .wall-room .press-wall-swipe { display: block; }
   #root .record-cartoon-field .press-room .wall-room .press-wall-foot { margin-top: 1rem; padding: 1rem 0 0; border-left: 0; border-top: 1px solid rgb(var(--record-ink) / .2); background: none; }
 

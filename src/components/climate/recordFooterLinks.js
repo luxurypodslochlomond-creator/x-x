@@ -260,8 +260,19 @@ const DOORS_DOOR = {
 // because a foot that repeats the head teaches the reader that neither one matters.
 const [COMMONS_DOOR, WIRE_DOOR, BASE_ONE_RAIL, MAP_DOOR, WALL_DOOR] = PRIMARY_NAV;
 
+// ── THE WALL COMES TO THE MARK, AND THE MACHINE GOES TO THE EDGE ─────────────
+// Brian, 3 December: "order of nav you happy with bro". I was not, and the reason was not
+// taste. The row read: three rooms, x = x, the machine, the wall, the index — so the one
+// cell that is a room a reader can walk into stood on the far side of the two cells that
+// are tools, and the room a person is actually standing in came sixth of seven.
+//
+// The mark does not move. It is the fourth of seven and it has been dead centre since the
+// map arrived, and a covenant that drifts a cell left to tidy a list is not a covenant. So
+// the rooms keep the left of the row, the wall takes the cell beside the mark — a room next
+// to the line the record rests on — and the machine and the index sit at the end, together,
+// which is where a reader goes when the rooms have not answered them.
 export const PHONE_NAV_ROWS = [
-  [COMMONS_DOOR, WIRE_DOOR, MAP_DOOR, PLATFORM_DOOR, BASE_ONE_RAIL, WALL_DOOR],
+  [COMMONS_DOOR, WIRE_DOOR, MAP_DOOR, PLATFORM_DOOR, WALL_DOOR, BASE_ONE_RAIL],
 ];
 
 // ── TWO ROWS ON A DESK, BECAUSE A SHEET WAS DOING A MASTHEAD'S JOB ────────────
