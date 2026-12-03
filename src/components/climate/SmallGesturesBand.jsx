@@ -38,9 +38,9 @@ export default function SmallGesturesBand({ onAdd }) {
       </div>
       <p className="mt-4 max-w-[78ch] text-xs leading-relaxed text-record-muted">
         The first five are from Janine Selendy’s own list, written in the north — a wardrobe, a
-        fridge, a bus. The sixth is the record’s own and works anywhere; the seventh is already in
-        your pocket. The gesture where you live is the one we want next: add it and it stands
-        beside hers.
+        fridge, a bus. The sixth is already in your pocket; the seventh is the record’s own and
+        works anywhere there is somebody to tell. The gesture where you live is the one we want
+        next: add it and it stands beside hers.
       </p>
       <p className="mt-3">
         <Link to="/play" className="font-mono text-[11px] uppercase tracking-[0.16em] text-record-mark underline-offset-4 hover:underline">

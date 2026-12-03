@@ -11,12 +11,27 @@
 // changed — one line to catch somebody, one short paragraph to tell them the first move, and
 // the honesty kept where it matters (if walking is not possible for you, that is not a
 // failure; take another one).
+//
+// ── THIRD PASS, 3 DECEMBER: EVERY ONE OF THEM NOW SAYS WHY ─────────────────────
+// Brian: "smallest gestures not feel like us coolasfuck bro, for all right reasons — food
+// rarely goes off — need coolasfuck language for tight reasons, zero bullshit."
+//
+// He put his finger on the weakest line on the page. "Eat what is going off" was asking a
+// reader to eat something they had already decided was bad, which almost nobody will do, and
+// it was also not the truth: most of the food a household throws away never went off at all.
+// It was bought to be eaten, pushed to the back of a shelf and forgotten. So the gesture says
+// that instead, and it says the one thing about dates that is actually true — a best-before is
+// a guess at quality, a use-by is about safety — because a record that shortens a fact to make
+// a nicer line has started lying to be liked.
+//
+// The other four carry their reason too. Not a slogan and not a statistic: the one sentence
+// that makes the step worth taking. If the reason is thin, the gesture does not belong here.
 export const GESTURE_STEPS = [
   {
     slug: 'repairing-knitwear',
     label: 'Mend one thing',
     start: 'Pick the thing you keep meaning to fix.',
-    step: 'One hole, one seam, ten minutes. A needle and whatever thread you already have will do, and so will a shoe, a bike puncture or a cracked phone case. It does not have to be invisible.',
+    step: 'One hole, one seam, ten minutes. A needle and whatever thread you already have will do, and so will a shoe, a bike puncture or a cracked phone case. It does not have to be invisible. The materials were paid for the day it was made; a repair is the only thing you can buy that costs nothing to make.',
     source: 'Repair What You Wear',
     guide: 'Watch the mends',
     href: 'https://repairwhatyouwear.com/knitwear-mends/',
@@ -25,7 +40,7 @@ export const GESTURE_STEPS = [
     slug: 'buying-less',
     label: 'Use what you have',
     start: 'Before you buy it, look for it.',
-    step: 'Check the cupboard, the drawer, the back of the wardrobe first. If it is not there, borrow it, mend it, or find it second-hand.',
+    step: 'Check the cupboard, the drawer, the back of the wardrobe first. If it is not there, borrow it, mend it, or find it second-hand. The one already in your house is the only one nobody had to make again for you.',
     source: 'United Nations · ActNow',
     guide: 'The ten actions',
     href: 'https://www.un.org/en/actnow/ten-actions',
@@ -34,7 +49,7 @@ export const GESTURE_STEPS = [
     slug: 'walking',
     label: 'Walk one trip',
     start: 'One journey you would have driven.',
-    step: 'Pick a short trip you make every week and walk it. If walking is not possible for you, take another one from this list — that is not a failure.',
+    step: 'Pick a short trip you make every week and walk it. If walking is not possible for you, take another one from this list — that is not a failure. A short trip is the one a car is worst at: the engine never warms up, so it burns most per mile on exactly the journeys your legs were for.',
     source: 'United Nations · ActNow',
     guide: 'The transport guidance',
     href: 'https://www.un.org/en/actnow/transport',
@@ -43,16 +58,16 @@ export const GESTURE_STEPS = [
     slug: 'mass-transportation',
     label: 'Take the bus once',
     start: 'One journey on a bus or a train.',
-    step: 'Look up the route, the fare and the step-free access for a trip you already make. Then take it, once.',
+    step: 'Look up the route, the fare and the step-free access for a trip you already make. Then take it, once. The bus runs whether or not you are on it — so the seat you take costs the road nothing it was not already spending.',
     source: 'United Nations · ActNow',
     guide: 'The public transport guidance',
     href: 'https://www.un.org/en/actnow/transport',
   },
   {
     slug: 'not-wasting-food',
-    label: 'Eat what is going off',
-    start: 'Cook the thing that is nearly done.',
-    step: 'Look in the fridge before you shop, and build the next meal around whatever is closest to its date.',
+    label: 'Cook what you forgot',
+    start: 'The thing at the back of the fridge.',
+    step: 'Look in the fridge before you shop, then build the next meal around whatever has been in there longest. Most of what a household bins never went off — it was bought to be eaten, pushed out of sight, and forgotten. A best-before date is a guess at how good something still tastes; a use-by date is the one that is about safety.',
     source: 'WRAP · Love Food Hate Waste',
     guide: 'Storage and leftovers',
     href: 'https://www.lovefoodhatewaste.com/',
