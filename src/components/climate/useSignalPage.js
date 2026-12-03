@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
+import inWireOrder from '@/components/climate/wire/wireOrder';
 
 // ── THE WIRE, KEPT ON THE PHONE ───────────────────────────────────────────────
 // The room's pages are already kept by the worker, but the Wire's entries are fetched, so
@@ -58,7 +59,9 @@ export default function useSignalPage({ query, kind, verification, subject = 'al
   return {
     ...result,
     keptDay: readingKept ? kept.day : null,
-    entries: readingKept ? kept.entries : result.data?.pages.flatMap(page => page.items || []) || [],
+    // Ordered by what each entry states itself, so a story that gives a month or a year
+    // takes its place instead of falling to the foot of the page. See wireOrder.js.
+    entries: inWireOrder(readingKept ? kept.entries : result.data?.pages.flatMap(page => page.items || []) || []),
     searching: search !== query,
   };
 }

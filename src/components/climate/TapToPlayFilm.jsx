@@ -56,6 +56,18 @@ export default function TapToPlayFilm({ url, title, credit, poster, compact = fa
               src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&iv_load_policy=3&modestbranding=1`}
               title={title}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              /* ── YOUTUBE NEEDS TO KNOW WHERE THE FILM IS PLAYING ────────────────────
+                 Brian, 3 December: "videos not playing on the wire saying configuration
+                 error … they were playing yesterday." That message is YouTube's Error 153,
+                 and it has one cause: the request arrived with no referrer, so the player
+                 cannot tell which page it was asked to play on and refuses. Nothing in this
+                 file changed — what changed is that the browser (or a stricter page policy)
+                 stopped sending the referrer with the frame.
+
+                 Saying it here, on the frame itself, overrides that default for this one
+                 request. It sends the record's own origin and nothing else: no path, no
+                 query, so the page a reader was on is still not told to YouTube. */
+              referrerPolicy="strict-origin-when-cross-origin"
               allowFullScreen
               className="absolute inset-0 w-full h-full"
               style={{ border: 0 }}
