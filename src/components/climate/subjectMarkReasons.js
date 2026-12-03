@@ -48,6 +48,8 @@ const subjectMarkReasons = {
   agroforestry: 'Trees and crops grown on the same ground.',
   desertification: 'Ground turning to desert, and what holds it.',
   other: 'Entries that do not fit the rest of the list.',
+  waste_plastics: 'Plastic, rubbish and what is built out of waste.',
+  housing_shelter: 'Homes, shelter and what people live in.',
 };
 
 export default subjectMarkReasons;

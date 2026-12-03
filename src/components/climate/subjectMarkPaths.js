@@ -96,5 +96,16 @@ const subjectMarkPaths = {
   // subject the record cannot name wears, so it must never be mistakable for "everything" —
   // it used to be the same three bars as `all` and as air quality.
   other: ['M5 22h30v8H5z', 'M26 6h9v9h-9z'],
+  // ── TWO SUBJECTS THE RECORD WAS MISSING ────────────────────────────────────────
+  // Brian, 3 December: "can we not have other — feels not intelligent." He was right that a
+  // bucket called Other is an admission, not a subject: six of the Wire's twenty stories had
+  // gone into it because the list had no home for plastics or for shelter. Two subjects, drawn
+  // to the same rule, so those stories file under something a reader can name.
+  // Plastics & Waste: a material and the pieces it comes apart into — one mass, two pieces
+  // set apart, the lower one in red because the part that is thrown away is the point.
+  waste_plastics: ['M4 8h20v24H4zM28 8h8v10h-8z', 'M28 22h8v10h-8z'],
+  // Housing & Shelter: an enclosure with one way in — an arch, not a roof on a box, because
+  // a pitched triangle is already the forest's mark.
+  housing_shelter: ['M2 34V18a18 18 0 0 1 36 0v16Z', 'M15 34v-9a5 5 0 0 1 10 0v9Z'],
 };
 export default subjectMarkPaths;

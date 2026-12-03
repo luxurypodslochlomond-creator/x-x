@@ -184,6 +184,15 @@
     top: var(--record-masthead, 7rem);
     z-index: 30;
     order: -2;
+    /* ── A BAND THAT PINS HAS TO BE A BAND ───────────────────────────────────────
+       It was a transparent wrapper around four coloured plates, so once it pinned, the
+       subject line and the "Climate crises" heading travelled up through the gaps between
+       the plates and appeared to be printed on top of them. Brian, 3 December: "I still see
+       the subject and every subject on the commons page and it's overlapping the climate
+       crisis section." Paper behind the plates, edge to edge, so what passes underneath
+       stays underneath. The plates keep their own grounds; only the strip behind them
+       becomes solid. */
+    background: rgb(var(--record-paper));
     box-shadow: 0 14px 22px -20px rgb(var(--record-ink) / .9);
   }
 
