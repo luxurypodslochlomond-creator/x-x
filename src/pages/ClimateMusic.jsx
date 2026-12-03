@@ -9,6 +9,7 @@ import MusicFind from '@/components/climate/music/MusicFind';
 import MusicTerms from '@/components/climate/music/MusicTerms';
 import ThemeSignal from '@/components/climate/music/ThemeSignal';
 import RoomWaiting from '@/components/climate/music/RoomWaiting';
+import RoomAlive from '@/components/climate/music/RoomAlive';
 import HeldPieces from '@/components/climate/music/HeldPieces';
 import Transmission from '@/components/climate/Transmission';
 import { givenStamp } from '@/components/climate/music/stamp';
@@ -158,25 +159,32 @@ export default function ClimateMusic() {
 
   const active = tracks.find((t) => t.id === activeId) || null;
 
-  // ── THE ROOM IS CALLED WHAT IT DOES ───────────────────────────────────────────
-  // Brian, 26 November: "why music not right word now bro is FORK a better name".
-  // Because the room already forks: when an artist hands over a master they choose take it
-  // whole or hear it here only, and that choice is the whole of it. A name that says what a
-  // room does is worth more than one that says what it holds.
+  // ── THE ROOM IS CALLED WHAT IT IS ─────────────────────────────────────────────
+  // Brian, 3 December: "FORK is daft what's it bri". He was right, and the word was mine,
+  // not his. A fork is a decision about a file; this is a room where music is put on for
+  // people and nobody is charged at the door. So it is the living room — the one in a
+  // house where the records are, where somebody puts a track on for everybody else.
+  // It needs no explaining, which is the test every word on this record has to pass.
   //
-  // The way in still says Music, because a cold reader has to be able to find it — the fork
-  // is what you meet once you are through the door, not a word to decode in the navigation.
+  // The way in still says Music, because a cold reader has to be able to find it.
   return (
     <>
     <ClimateRecordShell
       painted
       eyebrow="The record's music"
       marker="Given to the record · never sold · no plays counted, no cut taken"
-      title="FORK"
-      statement="Music, given away to be copied. Free to hear, the master whole, the artist's name kept on it."
+      title="THE LIVING ROOM"
+      statement="The room where music is put on for everybody. Free to hear, the master whole, the artist's name kept on it."
       returnTo={createPageUrl('TogetherChangeClimate')}
       returnLabel="Back to the record"
     >
+      {/* ── THE ROOM ITSELF, BREATHING ──
+          While nothing stands, the head of the page is the room's own quiet: dust turning
+          in the light, drifting, and it stirs when a hand passes through it. It is not a
+          player and never pretends to be music — the moment a master stands, the deck takes
+          the head of the page and this steps aside. */}
+      {!loading && tracks.length === 0 && !word.trim() && !kind && <RoomAlive />}
+
       {/* The record's own signal, above the field — pressed to play, never played at anyone. */}
       <ThemeSignal track={themeTrack} />
 
