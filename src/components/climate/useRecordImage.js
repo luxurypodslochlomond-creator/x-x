@@ -1,6 +1,15 @@
 import { useState } from 'react';
 import { CATEGORY_IMAGE, IMAGES, RECORD_COVER_SCREEN } from '@/components/climate/categoryImages';
-import useDrawingForEntry from '@/components/climate/cartoons/useDrawingForEntry';
+
+// ── A DRAWING IS NEVER AN ENTRY'S PHOTOGRAPH ───────────────────────────────────
+// Janine, 3 December: "I am concerned that when I hit to bring up a solution, it brings up
+// a cartoon." She is right, and it was ours. A drawing about an entry had been put in the
+// entry's own picture slot to stop a card being blank, which is the wrong lever: a drawing
+// is somebody's answer to an entry, never evidence of what the entry is about.
+//
+// So it is out of this frame. An entry wears its own photograph, and where it has none it
+// wears the record's drawn plate. The drawings stay on the record and are shown beside the
+// entry itself, on the entry's own page, with the hand named under them.
 
 // ── A BORROWED PICTURE IS NOT THE ENTRY'S PICTURE ──────────────────────────────
 // This used to answer one question: what shall we show? It now answers two, because the
@@ -26,24 +35,13 @@ const isBorrowed = (candidate) => {
 
 export default function useRecordImage(entry, { entryOnly = false, compact = false, noDrawing = false } = {}) {
   const [failed, setFailed] = useState([]);
-  // A screen that has its own answer for the drawing — the wire prints it with the hand that
-  // made it, as a door — asks for the entry's own photograph alone.
-  const drawing = useDrawingForEntry(noDrawing ? null : entry?.id);
   const cover = window.matchMedia('(max-width: 639px)').matches ? RECORD_COVER_SCREEN : IMAGES.cover;
   const category = compact || entry?.entry_type === 'solution' ? CATEGORY_IMAGE(entry.category) : null;
   const candidates = [
     entry?.image_url && { src: entry.image_url, credit: entry.image_credit, illustrative: false },
-    // ── A DRAWING MADE ABOUT THIS ENTRY IS THE ENTRY'S OWN PICTURE ───────────────
-    // Brian, 2 December: "if we have no image we can use the coolasfuck cartoons instead."
-    // Only where a hand actually drew about this entry — the join a keeper makes on the
-    // wall — so nothing is ever borrowed from one subject to decorate another. It stands
-    // above the record's own artwork because it is not a stand-in: it was made for this
-    // entry, and the credit under it names the hand that made it.
-    drawing?.image_url && {
-      src: drawing.image_url,
-      credit: `${drawing.artist_name} · drawn about this entry`,
-      illustrative: false,
-    },
+    // A drawing used to stand here, where a photograph belongs. It does not any more: see
+    // the note at the head of this file. The join a keeper makes between a drawing and an
+    // entry is untouched, and the drawing is printed beside the entry, not in its place.
     // ── A PHONE CARD KEEPS ITS NET ────────────────────────────────────────────────
     // Brian, 1 December: "why image mangrove missing but when click it see it?" Because
     // the entry page kept a fallback and the phone card did not. The entry's own picture
@@ -81,16 +79,10 @@ export default function useRecordImage(entry, { entryOnly = false, compact = fal
     .filter(Boolean)
     .filter(candidate => !STOCK_HOSTS.test(candidate.src));
   const image = candidates.find(candidate => !failed.includes(candidate.src));
-  // ── WHICH PICTURE THIS IS ──────────────────────────────────────────────────────
-  // Brian, 3 December: "why cartoons not tied coolasfuck bro, can't say drawn about this
-  // entry." The join was there and the words were there, but the words were nine pixels of
-  // uppercase in a credit line under the picture, which is where a reader looks for who took
-  // a photograph and not for what the picture is. So the card is told, plainly, when the
-  // picture it is showing is a hand's answer to this entry rather than a photograph of it.
-  const drawnAbout = Boolean(drawing?.image_url) && image?.src === drawing.image_url;
+  // Nothing in this frame can be a drawing any more, so nothing here has to say whether it
+  // is one. What the frame shows is a photograph of the entry, or the record's drawn plate.
   return {
     ...image,
-    drawnAbout,
     borrowed: isBorrowed(image),
     // A stock address is not a photograph of this entry, so it is never called one: the
     // card says the record holds no photograph of its own, which is the truth, rather than

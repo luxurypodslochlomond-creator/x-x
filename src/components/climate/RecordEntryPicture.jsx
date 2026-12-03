@@ -47,27 +47,12 @@ export default function RecordEntryPicture({ image, entry = null, className = ''
           className="absolute inset-0 h-full w-full object-contain"
         />
       </div>
-      {/* ── DRAWN ABOUT THIS ENTRY ────────────────────────────────────────────────
-          Brian, 3 December: "why cartoons not tied coolasfuck bro, can't say drawn about this
-          entry." A picture made about an entry is the strongest thing the record can put on
-          a card — somebody read this and answered it in ink — and it was being announced in
-          the same nine-pixel grey as a stock photograph's library credit. It gets a stamp
-          now, in the record's own ink and bone, and the hand that made it is named under it.
-          The stamp never covers the drawing: a picture made about an entry is the last thing
-          on this record that should have a label put over its face. */}
-      {image.drawnAbout && (
-        <p className="record-drawn-about mt-2 inline-block border-2 border-record-ink bg-record-bone px-2 py-1 font-mono text-[9px] font-black uppercase leading-none tracking-[0.16em] text-record-ink">
-          Drawn about this entry
-        </p>
-      )}
+      {/* The stamp that said "drawn about this entry" came off with the drawings themselves:
+          no drawing stands in this frame any more, so there is nothing here to announce. The
+          drawings are printed beside the entry, on its own page, credited to the hand. */}
       <figcaption className="record-picture-credit mt-1.5 text-[11px] leading-relaxed text-record-muted">
         {image.borrowed && <span>{image.label} · </span>}
-        {/* The stamp above already says it was drawn about this entry, so the credit is the
-            hand's name alone — saying the same sentence twice under one picture is how a
-            page stops sounding like a person wrote it. */}
-        {image.drawnAbout
-          ? (image.credit || '').replace(/\s*·\s*drawn about this entry$/i, '')
-          : (image.credit || 'Image credit not supplied')}
+        {image.credit || 'Image credit not supplied'}
       </figcaption>
     </figure>
   );

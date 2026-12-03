@@ -16,8 +16,10 @@ import SubjectMark from '@/components/climate/SubjectMark';
 // borrowed, and the line at the foot says plainly what the reader is looking at, so a drawing
 // can never be mistaken for a photograph of the place.
 //
-// Where a hand has drawn about the entry, that drawing is shown instead — see useRecordImage,
-// which puts it above everything else here.
+// A drawing about an entry no longer replaces this plate. Janine, 3 December: pressing a
+// solution brought up a cartoon, and a drawing is somebody's answer to an entry, never a
+// photograph of it. So this plate is what an entry without a photograph wears, and the
+// drawings made about it are printed beside the entry further down its own page.
 const STANDING = {
   single_source: 'Single source',
   corroborated: 'Corroborated',
