@@ -134,7 +134,7 @@ export default function RecordDesktopSections({ onNavigate, layout = 'desk' }) {
                 the sheet went back to one across he said so plainly: "made a mistake, it was
                 getting there". So this is the version the glass keeps: two ruled columns, the
                 marks in a true grid, the shelf's name finished with a rule and its count. */}
-            <ul className={`grid ${phone ? 'grid-cols-2' : 'grid-cols-3 gap-x-4'}`}>
+            <ul className={`grid ${phone ? 'grid-cols-2' : 'grid-cols-3 gap-x-4 xl:grid-cols-4'}`}>
               {doors.map(({ label, to, what }) => {
                 const Mark = markFor(to);
                 const here = pathname === to;

@@ -198,3 +198,18 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* ── THREE DOORS ON A WIDE DESK ──────────────────────────────────────────────────
+   The band of three rooms was drawn for a page about 1180 pixels wide, where a third of
+   the sheet and a door's worth of words are roughly the same size. A desk at 1945 gives
+   each cell 630 pixels and each door about 290, pinned to the left edge of its cell — so
+   the eye reads three wide boxes with a hole in each, and the doors stop looking like
+   doors. The band still runs edge to edge (it is a band, not a card); each door now holds
+   its own measure and stands in the middle of its third, so the row reads as three doors
+   at an even rhythm instead of as a table that ran out of words. */
+@media screen and (min-width: 1440px) {
+  .climate-record.record-home-field .record-home-page .record-room-link {
+    max-width: 30rem;
+    margin-inline: auto;
+  }
+}

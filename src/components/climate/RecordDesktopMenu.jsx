@@ -29,7 +29,15 @@ export default function RecordDesktopMenu({ open, onClose }) {
       {/* Plain paper, by his own word: the painting behind it was tried and he asked for the
           clean sheet back. Nothing sits between the reader and the words. */}
       <div className="min-h-0 overflow-hidden border-t-2 border-record-mark/70">
-        <div className="mx-auto max-h-[min(65vh,620px)] max-w-[1100px] overflow-y-auto overscroll-contain bg-record-bone px-10 pb-3 pt-2">
+        {/* ── THE INDEX USES THE DESK IT IS ON ────────────────────────────────────────
+            This sheet was cut to 1100 pixels, which was the record's page width when it was
+            drawn. The desk now runs far wider than that, so the index arrived as a narrow
+            strip under a full-bleed masthead, its doors in three small columns with a third
+            of the glass standing empty either side — the one screen of the record still
+            shaped like the older, narrower page. On a wide desk it now takes the width it is
+            given, and the doors go four across so each door keeps the width it was drawn at
+            instead of the sheet simply stretching. */}
+        <div className="mx-auto max-h-[min(65vh,620px)] max-w-[1100px] overflow-y-auto overscroll-contain bg-record-bone px-10 pb-3 pt-2 xl:max-w-[1440px]">
           <div className="mb-1 flex items-center justify-between gap-4">
             <p className="record-header-type text-lg text-record-mark">Explore the record</p>
             {/* The same drawn close as the phone's sheet: a page with its corner turned
