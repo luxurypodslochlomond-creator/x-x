@@ -15,23 +15,34 @@ import NewsKindIcon from '@/components/climate/NewsKindIcon';
 // mark at plate size, on the record's bone — the same drawing the record's own navigation
 // uses, so the wire's picture and the record's door are the same mark. An entry that names
 // no subject wears the mark of its kind, because the kind is known and nothing more is
-// claimed. Neither is a photograph and neither pretends to be: a mark is the record pointing
-// at a story, never a picture of it, and the line under the plate says exactly that.
+// claimed. Neither is a photograph and neither pretends to be.
+//
+// ── AND THEN BRIAN SAID IT FELT BROKEN, WHICH IT DID ────────────────────────────
+// Brian, 3 December: "why does wire feel broken to me?" Because the lead was a pale empty
+// box with a small glyph in the middle of it and a line underneath apologising for not being
+// a photograph — the exact shape of a picture that failed to load. The mark was right; the
+// plate around it was the fault, and the words under it turned a drawing into a missing file.
+//
+// So the lead's plate is now a printed plate and not a frame: the record's ink, the mark
+// drawn large in paper with its one part in signal, and the subject's own name set under it
+// in the record's hand. It is the same object as the record's other dark plates — a thing
+// printed on purpose, not a hole where a photograph should be. The line beneath it states the
+// fact ("no photograph supplied") instead of apologising, because a fact is not a fault.
 export default function NewsMarkPlate({ entry, lead = false }) {
   const subject = String(entry?.category || '').trim();
   const label = subject ? subject.replaceAll('_', ' ') : null;
-  const size = lead ? 96 : 44;
+  const size = lead ? 168 : 44;
   return (
     <figure className={`news-mark${lead ? ' news-mark--lead' : ''}`}>
-      <span className="news-mark-plate" aria-hidden="true">
+      <span className={`news-mark-plate${lead ? ' news-mark-plate--lead' : ''}`} aria-hidden="true">
         {subject
-          ? <SubjectMark subject={subject} size={size} />
+          ? <SubjectMark subject={subject} size={size} className={lead ? 'text-record-paper' : ''} />
           : <span className="news-mark-kind"><NewsKindIcon kind={entry?.kind} size={size} /></span>}
+        {lead && label && <span className="news-mark-name">{label}</span>}
       </span>
       <figcaption className="news-credit">
-        {label
-          ? <>The record’s mark for {label} · a mark, not a photograph</>
-          : <>The record’s mark for this kind of story · a mark, not a photograph</>}
+        {label ? `The record’s mark for ${label}` : 'The record’s mark for this kind of story'}
+        {' · no photograph supplied'}
       </figcaption>
     </figure>
   );
