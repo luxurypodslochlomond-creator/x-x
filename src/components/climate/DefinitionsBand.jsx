@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { DEFINITIONS } from '@/components/climate/climateDefinitions';
 import { RECORD_KINDS } from '@/components/climate/recordKindWords';
@@ -55,7 +56,8 @@ export default function DefinitionsBand({ heading }) {
       </div>
 
       <p className="mt-2 mb-3 max-w-[52ch] text-[11px] font-mono leading-relaxed text-[#5a5246]">
-        Below: terms in the words of the body that defined them. Follow the source and read it there.
+        Below: terms in the words of the body that defined them. Each one goes two ways now — out to
+        that body, and in to what the record already holds on it.
       </p>
 
       <dl className="border-b border-record-ink/20">
@@ -70,16 +72,32 @@ export default function DefinitionsBand({ heading }) {
             </dt>
             <dd className="mt-1.5 md:mt-0">
               <p className="max-w-[62ch] font-body text-[14.5px] leading-relaxed text-record-ink/90">{d.text}</p>
-              <a
-                href={d.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-1.5 inline-flex items-start gap-1 font-mono text-[10px] uppercase leading-relaxed tracking-[0.12em] text-record-muted underline decoration-dotted underline-offset-4 transition-colors hover:text-record-red"
-              >
-                Source: {d.source}
-                <ArrowUpRight className="mt-[1px] h-3 w-3 shrink-0" aria-hidden="true" />
-                <span className="sr-only"> (opens a new tab)</span>
-              </a>
+              {/* ── THE WORD GOES BACK INTO THE RECORD, NOT ONLY OUT OF IT ────────
+                  This is the whole of Brian's complaint, answered where it was true. Nine of
+                  these ten words are not the record's: they belong to the IPCC, the UN, NOAA,
+                  Soulé and Noss, and no styling will make a borrowed word feel like home.
+                  What was actually missing was the other direction — a way in. A definition
+                  that only points outward is an appendix to somebody else's website; one that
+                  also opens the entries the record holds on the word is an index, and an index
+                  is the one form that belongs to the book it sits in. */}
+              <div className="mt-1.5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <a
+                  href={d.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-start gap-1 font-mono text-[10px] uppercase leading-relaxed tracking-[0.12em] text-record-muted underline decoration-dotted underline-offset-4 transition-colors hover:text-record-red"
+                >
+                  Source: {d.source}
+                  <ArrowUpRight className="mt-[1px] h-3 w-3 shrink-0" aria-hidden="true" />
+                  <span className="sr-only"> (opens a new tab)</span>
+                </a>
+                <Link
+                  to={`/ClimateSearch?q=${encodeURIComponent(d.term)}`}
+                  className="inline-flex items-center gap-1 font-mono text-[10px] uppercase leading-relaxed tracking-[0.12em] text-record-mark underline decoration-dotted underline-offset-4 hover:underline"
+                >
+                  Find it on the record →
+                </Link>
+              </div>
             </dd>
           </div>
         ))}

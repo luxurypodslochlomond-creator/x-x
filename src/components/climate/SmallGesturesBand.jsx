@@ -7,33 +7,43 @@ import GestureRationale from '@/components/climate/GestureRationale';
 
 // onAdd is the record's own form, opened with the gesture already named. Janine, 1 December:
 // "ask your children to add solutions, if they can: recycling, swapping sweaters, reducing
-// plastics." The five steps were already here; what was missing was a way from a step to the
-// record, so a thing somebody actually did had nowhere to go. Each step carries that door now.
+// plastics." The steps were already here; what was missing was a way from a step to the
+// record, so a thing somebody actually did had nowhere to go. Each plate carries that door now.
+//
+// ── A CAPTION ABOVE THE EXHIBIT IS NOT THE EXHIBIT ─────────────────────────────
+// Brian, 3 December, again: "small gestures and definitions still dont feel coolafuck for
+// right reasons bro and us why bro?" The answer is one sentence and it is the same answer for
+// both bands: they were written *about* the record instead of being part of it.
+//
+// Here it was a paragraph standing above the seven plates, explaining where the gestures came
+// from — a wardrobe, a fridge, a bus — before the reader had seen one of them. Provenance is
+// the record's strongest habit and it was being spent as an introduction. It is a credit now,
+// set at the foot where a credit belongs, and the band opens with the one thing that is
+// actually cool about these: nothing here costs anything, nothing is ranked, nothing is sold.
+// The plates themselves are open on the page (see SmallGestureStep) and the first one runs the
+// full width, because seven identical boxes are a feature grid and a lead plate is a page.
 export default function SmallGesturesBand({ onAdd }) {
   const doors = useGestureDoors();
   return (
     <section id="small-gestures" className="record-small-gestures px-4 pb-7 pt-9 lg:px-10 lg:pt-12">
       <RecordSectionHeading title="The smallest gestures" />
       <p className="mb-5 max-w-[46ch] text-base leading-relaxed text-record-muted">
-        Seven things small enough to do today. The first five came from one list, written in the north — a wardrobe, a fridge, a bus. The sixth is the record’s own and works anywhere: teach one person one true thing. The seventh is already in your pocket. Open any of them for the first move, and if you have done it, put it on the record so someone else can copy you.
+        Seven things small enough to do today. Nothing to buy, nothing to sign, nothing ranked, and
+        every one of them is the whole of it.
       </p>
-      <p className="mb-5">
-        <Link to="/play" className="font-mono text-[11px] uppercase tracking-[0.16em] text-record-mark underline-offset-4 hover:underline">
-          Play the three doors →
-        </Link>
-      </p>
-      {/* ── SEVEN PLATES, NOT SEVEN ROWS ────────────────────────────────────────
-          Brian, 3 December: "why smallest gestures feel disconnected and old to me?" The
-          marks had been drawn and the voice had been fixed, and the band still read as a
-          list of settings, because a stack of identical rows is exactly what a settings
-          screen is. Seven small things a person can do are not a menu: they are seven
-          plates, so they stand beside one another on a wide screen and one at a time on a
-          phone, each with its drawing at the size a drawing deserves. */}
       <div className="grid gap-2.5 md:grid-cols-2 xl:grid-cols-3">
         {doors.map((gesture, index) => <SmallGestureStep key={gesture.slug} gesture={gesture} index={index} onAdd={onAdd} />)}
       </div>
-      <p className="mt-4 text-xs leading-relaxed text-record-muted">
-        The first five are from Janine Selendy’s own list. The gesture where you live is the one we want next — add it and it stands beside hers.
+      <p className="mt-4 max-w-[78ch] text-xs leading-relaxed text-record-muted">
+        The first five are from Janine Selendy’s own list, written in the north — a wardrobe, a
+        fridge, a bus. The sixth is the record’s own and works anywhere; the seventh is already in
+        your pocket. The gesture where you live is the one we want next: add it and it stands
+        beside hers.
+      </p>
+      <p className="mt-3">
+        <Link to="/play" className="font-mono text-[11px] uppercase tracking-[0.16em] text-record-mark underline-offset-4 hover:underline">
+          Play the three doors →
+        </Link>
       </p>
       <GestureRationale />
     </section>
