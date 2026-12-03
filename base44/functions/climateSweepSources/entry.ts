@@ -24,11 +24,150 @@ const TYPES = [
 // Bounded so a run always finishes: every entry with no source is listed, and the first few
 // get a researched candidate. Running it again picks up the next ones.
 const RESEARCH_LIMIT = 5;
+const SECOND_RESEARCH_LIMIT = 5;
+
+// ── THE SECOND VOICE ───────────────────────────────────────────────────────────
+// Janine, 3 December: "Remember always that everything we share has to be accurate." Every
+// entry on this record already carries one origin. An entry resting on ONE origin is the
+// honest weak spot on a record that otherwise traces everything — and the record says so out
+// loud on the entry rather than pretending otherwise. What it can do is go and look for a
+// second, independent voice, so "corroborated" means something when it is printed.
+//
+// Same deal as the first sweep: the machine proposes, a person presses. A second origin
+// found by a machine and never read by anybody would be worth exactly as much as a made-up
+// one, which is nothing.
+async function secondSourceSweep(base44: any, apply: boolean) {
+  const resting: any[] = [];
+  for (const t of TYPES) {
+    const page = await base44.entities[t.entity].filter({ status: 'published' }, { limit: 200, sort: '-created_date' });
+    for (const i of page.items || []) {
+      const hasFirst = String(i.source_url || '').trim() !== '';
+      const hasSecond = String(i.corroborating_source || '').trim() !== '';
+      const strong = i.verification === 'corroborated' || i.verification === 'official_record';
+      // An entry already looked at for a second voice and found wanting is not hunted again,
+      // or the same five would be researched forever and the other twenty-three never reached.
+      const looked = String(i.ai_assessment || '').includes('[SECOND VOICE]');
+      if (hasFirst && !hasSecond && !strong && !looked) {
+        resting.push({
+          entity: t.entity,
+          label: t.label,
+          id: i.id,
+          title: i.title || i.headline || '(untitled)',
+          assessment: i.ai_assessment || '',
+          first_name: i.source_name || '',
+          first_url: i.source_url || '',
+          first_author: i.source_author || '',
+          when: i.source_date || i.when_label || '',
+        });
+      }
+    }
+  }
+
+  const toResearch = resting.slice(0, SECOND_RESEARCH_LIMIT);
+  for (const item of toResearch) {
+    try {
+      const found = await base44.asServiceRole.integrations.Core.InvokeLLM({
+        add_context_from_internet: true,
+        model: 'gemini_3_flash',
+        prompt: `You are looking for a SECOND, INDEPENDENT origin for one claim on a public climate record. The record already carries one origin. Before it may call the claim corroborated it needs a different body reporting the same fact.
+
+RULES — these matter more than finding anything:
+- The second origin must be a DIFFERENT body from the first: not the same publisher on another page, not a reprint, syndication, aggregator, press-release pickup, or a social post about it.
+- It must state the same fact the entry claims. A related story is not a second origin.
+- Only return a URL you have actually found. Never invent, complete or guess one: a made-up link would sit on the record looking verified, which is worse than none.
+- If you cannot find a genuinely independent second origin, return found=false and say so in "why". That is a good answer, not a failure.
+
+THE ENTRY — ${item.label}
+Title / headline: ${item.title}
+The origin it already carries: ${item.first_name || '(unnamed)'}${item.first_url ? ` — ${item.first_url}` : ''}
+${item.first_author ? `Who wrote that one: ${item.first_author}` : ''}
+${item.when ? `When it was published: ${item.when}` : ''}`,
+        response_json_schema: {
+          type: 'object',
+          properties: {
+            found: { type: 'boolean' },
+            url: { type: 'string' },
+            who: { type: 'string', description: 'The body or person that published the second origin.' },
+            why: { type: 'string', description: 'One sentence on why this is independent and says the same thing.' },
+            independent: { type: 'boolean', description: 'true only if this body is not the first origin, its publisher, or a repost of it.' },
+            same_fact: { type: 'boolean', description: 'true only if it states the same fact the entry claims.' },
+          },
+          required: ['found', 'why', 'independent', 'same_fact'],
+        },
+      });
+      const good = found?.found && found?.url && found?.independent && found?.same_fact;
+      item.candidate_url = good ? found.url : '';
+      item.candidate_who = good ? found.who || '' : '';
+      item.candidate_why = found?.why || '';
+    } catch (e: any) {
+      console.error('climateSweepSources second-source research failed:', item.id, e.message);
+      item.candidate_url = '';
+      item.candidate_why = 'Could not be researched automatically — look by hand.';
+    }
+  }
+
+  // Only on a person's say-so, and only where a candidate was actually found. An entry with
+  // no second voice is left exactly as it is: still on the record, still printed as resting
+  // on one origin. Nothing here ever takes an entry off the record.
+  let written = 0;
+  let noted = 0;
+  if (apply) {
+    for (const item of resting) {
+      try {
+        if (item.candidate_url) {
+          await base44.entities[item.entity].update(item.id, {
+            corroborating_source: `${item.candidate_who ? `${item.candidate_who} — ` : ''}${item.candidate_url}`,
+            verification: 'corroborated',
+          });
+          written++;
+        } else {
+          // No second voice found. The entry is not touched in any way that a reader sees —
+          // it stays on the record, still printed as one origin — but the hunt is written
+          // down in the advisory note, so the next run looks at the next five instead of
+          // asking the same question about the same entry for ever.
+          await base44.entities[item.entity].update(item.id, {
+            ai_assessment: `${item.assessment ? `${item.assessment} · ` : ''}[SECOND VOICE] Looked for a second, independent origin on ${new Date().toISOString().slice(0, 10)}; none found. The entry stays on the record printed as resting on one voice.`,
+          });
+          noted++;
+        }
+      } catch (e: any) {
+        console.error('climateSweepSources second-source write failed:', item.id, e.message);
+      }
+    }
+  }
+
+  return Response.json({
+    mode: 'second_source',
+    applied: apply,
+    written,
+    noted,
+    resting_total: resting.length,
+    researched: toResearch.length,
+    remaining: Math.max(0, resting.length - SECOND_RESEARCH_LIMIT),
+    entries: resting.map((i) => ({
+      entity: i.entity,
+      label: i.label,
+      id: i.id,
+      title: i.title,
+      first_name: i.first_name,
+      first_url: i.first_url,
+      candidate_url: i.candidate_url || '',
+      candidate_who: i.candidate_who || '',
+      candidate_why: i.candidate_why || '',
+    })),
+  });
+}
 
 export default async function (req: Request): Promise<Response> {
   try {
     const base44 = createClientFromRequest(req);
-    const { apply = false, log = false } = await req.json().catch(() => ({}));
+    const { apply = false, log = false, mode = 'missing' } = await req.json().catch(() => ({}));
+
+    // Two sweeps, one function, because they are the same question asked twice: is there an
+    // origin, and is there a SECOND one. The first was built when entries with no link were
+    // the risk; the second was built the evening Janine wrote "everything we share has to be
+    // accurate", when the weaker spot turned out to be entries resting on one voice.
+    if (mode === 'second_source') return await secondSourceSweep(base44, apply);
 
     // 1. Every published entry with no link to its origin.
     const missing: any[] = [];

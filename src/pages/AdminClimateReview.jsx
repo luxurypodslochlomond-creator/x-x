@@ -4,6 +4,7 @@ import { createPageUrl } from '@/utils';
 import { base44 } from '@/api/base44Client';
 import { Check, X, AlertTriangle, FileText, MessageSquare, Calendar, Eye, Leaf, RefreshCw, Globe, Tag, Music, Play } from 'lucide-react';
 import ProvenanceSweep from '@/components/admin/ProvenanceSweep';
+import SecondSourceSweep from '@/components/admin/SecondSourceSweep';
 import PictureCreditSweep from '@/components/admin/PictureCreditSweep';
 import SourceLinkRow from '@/components/admin/SourceLinkRow';
 import ListenerLinesPanel from '@/components/admin/ListenerLinesPanel';
@@ -365,6 +366,9 @@ export default function AdminClimateReview() {
 
         {/* Provenance sweep — no entry without its origin */}
         <ProvenanceSweep />
+
+        {/* Second voice — one origin is not corroboration */}
+        <SecondSourceSweep />
 
         {/* Picture and credit sweep — every picture carries who made it */}
         <PictureCreditSweep />
