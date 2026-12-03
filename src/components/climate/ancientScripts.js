@@ -17,8 +17,13 @@ const ANCIENT = [
 ];
 
 // Said plainly, wherever such a tongue is read.
+// Said plainly, wherever such a tongue is read. It used to promise machine wording in the
+// script and warn that nobody could check it — which is no longer what happens, and it made
+// a deliberate refusal look like a fault. Brian, 3 December, choosing Babylonian: "not
+// working". It is working exactly as the record promised: nothing is invented in a script no
+// living reader can check, so the English stands, and the page says why.
 export const ANCIENT_SCRIPT_NOTE =
-  "Machine wording in an ancient script — nobody alive can check it. Read it as a machine's attempt, not an inscription.";
+  'This tongue is older than anyone alive can check, so the record leaves these words in English rather than inventing them. A quoted inscription, with its reading and its source named beside it, is the stronger door.';
 
 export function isAncientScript(text) {
   const asked = String(text || '').toLowerCase();

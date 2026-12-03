@@ -42,7 +42,7 @@ const TERMS = [
   {
     n: '03',
     claim: 'A person stands behind every check, and the roll is public.',
-    body: 'Spam is screened automatically, but a check is not a machine’s word: anything unclear waits for a named human, and everyone who checks this record is listed with what they checked.',
+    body: 'Spam is screened automatically, but a check is not BASE 1’s word: anything unclear waits for a named human, and everyone who checks this record is listed with what they checked.',
     to: '/ClimateRoll',
     door: 'The people who check it',
   },

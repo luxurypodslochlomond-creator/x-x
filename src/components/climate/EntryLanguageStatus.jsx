@@ -9,7 +9,7 @@ export default function EntryLanguageStatus({ translation }) {
       {tr.translating && <p className="text-[10px] font-mono text-record-muted mt-4">Translating into your language…</p>}
       {tr.error && (
         <p data-no-translate role="status" className="text-[11px] font-mono text-record-muted mt-4">
-          Some entry text could not be translated.{' '}
+          This entry has not come through in this tongue. The original stands.{' '}
           <button type="button" onClick={retryLanguage} className="underline underline-offset-2">Try again</button>
         </p>
       )}

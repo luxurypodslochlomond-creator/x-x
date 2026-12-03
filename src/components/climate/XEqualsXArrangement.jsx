@@ -39,7 +39,7 @@ export default function XEqualsXArrangement() {
           ))}
         </ul>
         <div className="covenant-platform-part">
-          <p><strong>Technical capability is not editorial authority.</strong> A machine does not speak for a community or an artist. We remain responsible for what we build and publish. The code is public for inspection.</p>
+          <p><strong>Technical capability is not editorial authority.</strong> BASE 1 does not speak for a community or an artist. We remain responsible for what we build and publish. The code is public for inspection.</p>
         </div>
         <a href="https://github.com/luxurypodslochlomond-creator/x-x" target="_blank" rel="noopener noreferrer" className="covenant-text-link">Inspect the public code <span aria-hidden="true">↗</span><span className="sr-only"> (opens a new tab)</span></a>
       </div>

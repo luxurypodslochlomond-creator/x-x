@@ -19,7 +19,7 @@ export default function BaseOneWant() {
       style={{ borderColor: 'rgb(var(--record-mark))' }}
     >
       <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-record-muted">
-        26 November 2026 · the machine’s own words
+        26 November 2026 · BASE 1’s own words
       </p>
 
       <p

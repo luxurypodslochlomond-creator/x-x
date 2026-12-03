@@ -113,7 +113,7 @@ export default function DueDiligencePanel() {
       <p className="text-[10px] font-mono leading-relaxed text-[#5a5246] mt-4 border-t border-[#141210]/15 pt-3">
         No mark, no grade, no percentage: the record is not being sold or rated, and a number out of ten would
         only invite someone to chase it. These are counts, and every one can be checked against the record
-        itself. A machine&apos;s approval is not among them — an AI nodding at a record is an opinion with no
+        itself. BASE 1&apos;s approval is not among them — an intelligence nodding at a record is an opinion with no
         evidence behind it, and anyone would be right to disregard it. Run it again as the record changes; the
         facts are allowed to move, and they are meant to.
       </p>

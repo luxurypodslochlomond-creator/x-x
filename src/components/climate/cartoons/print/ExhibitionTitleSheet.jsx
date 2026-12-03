@@ -29,7 +29,7 @@ export default function ExhibitionTitleSheet({ showName, printedOn, cartoons }) 
 
       <p className="ex-note">
         Every drawing in this show was given to the record by the hand that made it, and is shown with permission.
-        The artist keeps the drawing and its rights. Nothing in this show was drawn by a machine.
+        The artist keeps the drawing and its rights. Nothing in this show was drawn by BASE 1.
       </p>
 
       <p className="ex-address">{recordOrigin().replace(/^https?:\/\//, '')}/ClimateCartoons</p>

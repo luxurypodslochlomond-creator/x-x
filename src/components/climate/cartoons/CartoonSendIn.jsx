@@ -191,7 +191,7 @@ export default function CartoonSendIn({ goal = null }) {
       setMachineLine(res?.data?.line || '');
       setLooksLike(res?.data?.looks_like || []);
     } catch {
-      setError('The machine could not read it. You can still send the drawing with your own words.');
+      setError('BASE 1 could not read it. You can still send the drawing with your own words.');
     } finally { setReadingBusy(false); }
   };
 
@@ -316,15 +316,15 @@ export default function CartoonSendIn({ goal = null }) {
             </p>
           )}
 
-          <button type="button" className="block min-h-[44px] text-sm underline text-record-muted" onClick={suggestLine} disabled={readingBusy}>{readingBusy ? 'Reading the drawing…' : 'Ask the machine for a description · optional'}</button>
+          <button type="button" className="block min-h-[44px] text-sm underline text-record-muted" onClick={suggestLine} disabled={readingBusy}>{readingBusy ? 'Reading the drawing…' : 'Ask BASE 1 for a description · optional'}</button>
           {machineLine && (
             <div className="mt-3 border-l-2 border-record-red/50 pl-3">
               <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-record-muted">
-                Machine suggestion, not the artist’s words
+                BASE 1’s suggestion, not the artist’s words
               </p>
               <p className="mt-1 text-[13.5px] leading-[1.55] text-record-ink" style={reading}>{machineLine}</p>
               <p className="mt-1 text-[11.5px] leading-[1.5] text-record-muted" style={reading}>
-                A machine wrote that, and it may be wrong. It has not been put into your words below.
+                BASE 1 wrote that, and it may be wrong. It has not been put into your words below.
               </p>
             </div>
           )}

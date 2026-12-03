@@ -18,7 +18,7 @@ export default function LanguageStatus() {
   const note = isAncientScript(chosen)
     ? ANCIENT_SCRIPT_NOTE
     : !isEnglish && name
-      ? `${name} here is made by a machine, and no speaker of it has checked the wording. The entry behind each link is still in its original words, so anything that reads wrong can be checked against what the source actually said.`
+      ? `${name} here was made by BASE 1, and no speaker of it has checked the wording. The entry behind each link is still in its original words, so anything that reads wrong can be checked against what the source actually said.`
       : '';
   if (!translationError && !note) return null;
   return (

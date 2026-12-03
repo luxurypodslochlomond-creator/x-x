@@ -1,9 +1,19 @@
 import { getDictionary, pullDictionary, translateWords } from '@/components/shared/translation/translationCache';
 import { eachWord, isOurWrite, scanWords, visitWord } from '@/components/shared/translation/translationDom';
+import { isAncientScript } from '@/components/climate/ancientScripts';
 
 // A page/language gets its own queue and lifetime. It never shares a busy flag with its replacement.
 export default function translationSession(lang, update) {
   let active = true, working = false, ready = false, timer;
+  // ── WHAT A READER IS TOLD WHEN A WORD HAS NO WORDING IN THEIR TONGUE ──────────
+  // It used to say "Some words could not be translated. Original text is shown." — which
+  // reads like a fault report from something that gave up. Brian, 3 December: "feel weird to
+  // me bro … Babylonian not working". It is neither a fault nor an accident: in an ancient
+  // script the record refuses to invent a word, and in a thinly written tongue the English is
+  // the honest answer. So the line now says which of those it is, in the record's own voice.
+  const unfinished = isAncientScript(lang)
+    ? 'No one alive can check BASE 1 in this script, so these words stand in English.'
+    : 'A few words have no wording in this tongue yet. They stand as they were written.';
   const dict = getDictionary(lang);
   const queue = new Set();
   const touched = new Set();
@@ -25,7 +35,7 @@ export default function translationSession(lang, update) {
       if (active) {
         // One final synchronous paint, rather than a reflow after every returned piece.
         scanWords(dict);
-        update(false, incomplete ? 'Some words could not be translated. Original text is shown.' : '');
+        update(false, incomplete ? unfinished : '');
       }
     } finally {
       working = false;

@@ -62,7 +62,7 @@ export default function CartoonsWaiting() {
             Waiting for a custodian · {items.length}
           </p>
           <p className="mt-1 text-[12.5px] leading-[1.6] text-record-muted" style={reading}>
-            Only a custodian sees this strip. A drawing goes on the wall because a person said yes, never because a machine did.
+            Only a custodian sees this strip. A drawing goes on the wall because a person said yes, never because BASE 1 did.
           </p>
 
           <div className="mt-3 space-y-4">
@@ -92,7 +92,7 @@ export default function CartoonsWaiting() {
                       <p className="mt-1 text-[13px] leading-[1.5] text-record-ink" style={reading}>{item.for_line}</p>
                     )}
                     {item.machine_line && item.machine_line !== item.for_line && (
-                      <p className="mt-1 font-mono text-[10px] leading-[1.5] text-record-muted">machine: {item.machine_line}</p>
+                      <p className="mt-1 font-mono text-[10px] leading-[1.5] text-record-muted">BASE 1: {item.machine_line}</p>
                     )}
                   </div>
                 </div>
