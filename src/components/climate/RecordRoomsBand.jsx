@@ -13,9 +13,9 @@ import '@/components/climate/record-rooms-band.css';
 // same hand and the same words, one line deep, at the head of every other page — and each
 // one opens the room it names on the front page.
 const ROOMS = [
-  { key: 'climate_crisis', label: 'Crises', Mark: RoomMarkCrisis },
-  { key: 'solution', label: 'Solutions', Mark: RoomMarkSolution },
-  { key: 'actions', label: 'Actions', Mark: RoomMarkAction },
+  { key: 'climate_crisis', kind: 'crisis', label: 'Crises', Mark: RoomMarkCrisis },
+  { key: 'solution', kind: 'solution', label: 'Solutions', Mark: RoomMarkSolution },
+  { key: 'actions', kind: 'action', label: 'Actions', Mark: RoomMarkAction },
 ];
 
 // One read per visit, shared by every page: the counts are the record's own, taken the way
@@ -43,8 +43,8 @@ export default function RecordRoomsBand() {
 
   return (
     <nav aria-label="The three rooms of the record" className="record-rooms-band">
-      {ROOMS.map(({ key, label, Mark }) => (
-        <Link key={key} to={`/TogetherChangeClimate#record-room-${key}`} className="record-rooms-room">
+      {ROOMS.map(({ key, kind, label, Mark }) => (
+        <Link key={key} to={`/TogetherChangeClimate#record-room-${key}`} className="record-rooms-room" data-record-kind={kind}>
           <span className="record-rooms-mark" aria-hidden="true"><Mark size={22} /></span>
           <span className="record-rooms-name">{label}</span>
           {typeof counts[key] === 'number' && <span className="record-rooms-count">{counts[key]}</span>}
