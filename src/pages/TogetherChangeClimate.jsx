@@ -14,6 +14,7 @@ import { seedTranslations } from '@/components/shared/translation/translationCac
 import { useSiteLanguage } from '@/components/shared/SiteLanguage';
 import SubjectRail from '@/components/climate/SubjectRail';
 import SubjectHand from '@/components/climate/SubjectHand';
+import RecordTerms from '@/components/climate/RecordTerms';
 import SubjectPickerSheet from '@/components/climate/SubjectPickerSheet';
 import SubjectMark from '@/components/climate/SubjectMark';
 import SignalBeacon from '@/components/climate/SignalBeacon';
@@ -860,7 +861,15 @@ export default function TogetherChangeClimate() {
         {/* ── GOVERNANCE ── */}
         <section className="record-home-governance record-defer border-t-4 border-record-red bg-record-ink px-4 py-8 text-record-paper lg:px-10 lg:py-14">
           <h2 className="mb-5 font-display text-[27px] font-bold uppercase leading-tight text-record-signal lg:text-[42px]">{t.govern}</h2>
-          <p className="max-w-full font-body text-[15px] leading-[1.75] text-record-paper lg:max-w-[640px]">{t.govern_body}</p>
+          {/* ── THE SAME FACTS, AS SEVEN THINGS THAT CAN BE CHECKED ────────────────
+              Brian, 3 December: "make sure Harvard can't disagree or any Ivy League host
+              please? and any human or intelligence bro from top to bottom."
+              The paragraph that stood here said all of this in one breath, in the quietest
+              type on the page, and asked to be believed — which is how a brochure reads to a
+              reviewer. The rules are unchanged and none of them were dropped; they are now
+              stated one to a line, in the order somebody testing this record would ask them,
+              and every line opens the page that proves it. See RecordTerms for the argument. */}
+          <RecordTerms />
           {/* The two ways out of this paragraph, side by side and the same size. They were a
               stack of two differently-cut buttons with a line of small print under them, which
               made the foot of the page read as an afterthought to the argument above it. */}
