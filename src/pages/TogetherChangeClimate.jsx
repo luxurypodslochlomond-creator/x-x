@@ -793,7 +793,7 @@ export default function TogetherChangeClimate() {
             {filteredGroups.length > 0 ? (
               <div className="space-y-2 md:grid md:grid-cols-2 md:gap-2.5 md:space-y-0">
                 {filteredGroups.map(g => (
-                  <div key={g.id} className="record-group-entry border border-record-ink/30 border-t-4 border-t-record-signal bg-record-paper p-4">
+                  <div key={g.id} className="record-group-entry border border-record-ink/25 bg-record-paper p-4">
                     {/* ── A GROUP WEARS THE MARK OF THE THING IT WORKS ON ────────────
                         Brian, 3 December: "groups not feel coolasfuck and connected." A
                         gathering is started with one subject chosen by the organiser, and
@@ -802,18 +802,30 @@ export default function TogetherChangeClimate() {
                         subject row above, beside the name of the people working on it. A
                         group that chose no subject shows no mark, because the record does
                         not guess one for anybody. */}
-                    <div className="flex items-start gap-2.5">
-                      {g.category && <span className="mt-0.5 shrink-0" aria-hidden="true"><SubjectMark subject={g.category} size={30} /></span>}
-                      <h4 className="font-display text-lg font-bold uppercase leading-tight text-record-ink">{g.name}</h4>
+                    {/* ── A GATHERING IS A PLATE, NOT A LISTING ──────────────────────
+                        Brian, 3 December: "and groups bro too bro." The mark of the subject
+                        was the join; the box around it was still the shape of a directory
+                        entry — a strip of colour along the top and the same four fields in
+                        the same order as every other card on the internet. A group is people
+                        who have agreed to work on one thing together, so it is set the same
+                        way the seven gestures are: the drawing at the size a drawing
+                        deserves, the name in the record's own hand, the place in the
+                        machine's, and the organiser's own words under it. Nothing about the
+                        data changed, and a group with no subject still shows no mark. */}
+                    <div className="flex items-start gap-3">
+                      {g.category && <span className="shrink-0" aria-hidden="true"><SubjectMark subject={g.category} size={40} /></span>}
+                      <div className="min-w-0 flex-1">
+                        <h4 className="font-display text-lg font-bold uppercase leading-tight text-record-ink">{g.name}</h4>
+                        <div className="mt-1 flex items-center gap-1.5 text-record-muted">
+                          <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
+                          <span className="font-mono text-[10px] uppercase tracking-[0.16em]">{g.region || 'Global'}</span>
+                        </div>
+                      </div>
                     </div>
                     {g.topic && (
-                      <span className="inline-block text-[9px] font-black font-mono uppercase tracking-widest bg-[#ffd447] text-[#141210] border border-[#141210] px-1.5 py-0.5 mt-1.5">{g.topic}</span>
+                      <span className="mt-2 inline-block border border-record-ink bg-record-signal px-1.5 py-0.5 font-mono text-[9px] font-black uppercase tracking-[0.14em] text-record-ink">{g.topic}</span>
                     )}
-                    <div className="flex items-center gap-1.5 text-[#141210] mt-1.5">
-                      <MapPin className="w-3 h-3" />
-                      <span className="text-[10px] font-black font-mono uppercase tracking-widest">{g.region || 'Global'}</span>
-                    </div>
-                    <p className="text-[12.5px] text-[#3a342c] leading-relaxed mt-2">{g.description}</p>
+                    <p className="mt-2 font-body text-[13.5px] leading-relaxed text-record-ink/85">{g.description}</p>
                     {/* The subject the organiser chose is the join between this group and
                         the entries about the same thing. Nothing chosen, nothing shown. */}
                     <GroupSubjectLinks category={g.category} items={items} actions={actions} groupId={g.id} />

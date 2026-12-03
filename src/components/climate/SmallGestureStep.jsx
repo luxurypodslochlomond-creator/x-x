@@ -16,25 +16,23 @@ export default function SmallGestureStep({ gesture, index, onAdd }) {
     return () => cancelAnimationFrame(frame);
   }, [hash, id]);
   return (
-    <details ref={ref} id={id} className="group border-b border-record-ink/20 text-record-ink" style={{ scrollMarginTop: 'calc(var(--record-masthead, 7rem) + 7rem)' }}>
-      <summary className="flex min-h-20 cursor-pointer list-none items-center gap-4 py-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-record-mark [&::-webkit-details-marker]:hidden">
+    <details ref={ref} id={id} className="group border border-record-ink/25 bg-record-paper p-4 text-record-ink open:border-record-ink/45" style={{ scrollMarginTop: 'calc(var(--record-masthead, 7rem) + 7rem)' }}>
+      <summary className="flex cursor-pointer list-none items-start gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-record-mark [&::-webkit-details-marker]:hidden">
         {/* ── A GESTURE IS SOMETHING YOU PICK UP, NOT A LINE IN A MENU ──────────
             The number alone told a reader this was the third item in a list. The mark
             tells them it is a needle, a cupboard, a bus — and it is the same ink and the
             same red detail as every subject and room on the record, which is how seven
             small things stop being a settings screen and become part of the same book. */}
-        <span className="mt-0.5 shrink-0" aria-hidden="true"><GestureMark slug={gesture.slug} size={30} /></span>
-        <span className="flex-1">
-          <span className="block font-heading text-lg font-bold leading-tight lg:text-xl">
-            <span className="mr-2 align-middle font-mono text-[10px] font-normal tabular-nums tracking-[0.18em] text-record-muted">{String(index + 1).padStart(2, '0')}</span>
-            {gesture.label}
-          </span>
+        <span className="shrink-0" aria-hidden="true"><GestureMark slug={gesture.slug} size={44} /></span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-mono text-[10px] tabular-nums tracking-[0.2em] text-record-muted">{String(index + 1).padStart(2, '0')}</span>
+          <span className="mt-1 block font-display text-lg font-bold uppercase leading-tight">{gesture.label}</span>
           <span className="mt-1 block text-sm leading-relaxed text-record-muted">{gesture.start}</span>
         </span>
-        <span aria-hidden="true" className="font-mono text-2xl text-record-mark group-open:hidden">+</span>
-        <span aria-hidden="true" className="hidden font-mono text-2xl text-record-mark group-open:block">−</span>
+        <span aria-hidden="true" className="font-mono text-xl leading-none text-record-mark group-open:hidden">+</span>
+        <span aria-hidden="true" className="hidden font-mono text-xl leading-none text-record-mark group-open:block">−</span>
       </summary>
-      <div className="pb-5 pl-[2.9rem]">
+      <div className="mt-3 border-t border-record-ink/20 pt-3">
         <p className="max-w-[65ch] text-base leading-relaxed">{gesture.step}</p>
         {/* ── NOT EVERY GESTURE HAS SOMEBODY ELSE TO POINT AT ────────────────────
             Low power mode's only honest source is the phone's own settings screen, and a

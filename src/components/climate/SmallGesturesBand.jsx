@@ -22,7 +22,14 @@ export default function SmallGesturesBand({ onAdd }) {
           Play the three doors →
         </Link>
       </p>
-      <div className="border-t border-record-ink/20">
+      {/* ── SEVEN PLATES, NOT SEVEN ROWS ────────────────────────────────────────
+          Brian, 3 December: "why smallest gestures feel disconnected and old to me?" The
+          marks had been drawn and the voice had been fixed, and the band still read as a
+          list of settings, because a stack of identical rows is exactly what a settings
+          screen is. Seven small things a person can do are not a menu: they are seven
+          plates, so they stand beside one another on a wide screen and one at a time on a
+          phone, each with its drawing at the size a drawing deserves. */}
+      <div className="grid gap-2.5 md:grid-cols-2 xl:grid-cols-3">
         {doors.map((gesture, index) => <SmallGestureStep key={gesture.slug} gesture={gesture} index={index} onAdd={onAdd} />)}
       </div>
       <p className="mt-4 text-xs leading-relaxed text-record-muted">
