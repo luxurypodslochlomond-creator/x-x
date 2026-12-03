@@ -565,3 +565,59 @@ html[data-tongue="th"] #x-equals-x :is(p, li) { line-height: 1.95 !important; ov
 @media (min-width: 1024px) {
   #x-equals-x .covenant-machine { margin: 1.1rem 2.5rem; padding: 2.4rem; }
 }
+
+/* ── WHAT A DISCOVERY IS ───────────────────────────────────────────────────────
+   The page had argued its way through power, sources, seals and tools without once saying,
+   in a sentence, what it thinks a discovery is. This is that sentence, on the record's
+   signal yellow: the one band on the page that is a statement rather than a proof, standing
+   between the evidence and the tools so the reader gets a breath of plain speech in the
+   middle of the argument. Ink on yellow, the mark's own pairing, and no link at the foot —
+   a poster that offers a door stops being a poster. */
+#x-equals-x .covenant-discovery {
+  background: rgb(var(--record-signal));
+  color: rgb(var(--record-ink));
+  border-top: 3px solid rgb(var(--record-ink));
+  padding: 2.2rem 1.25rem;
+}
+#x-equals-x .covenant-discovery-inner { max-width: 52rem; margin-inline: auto; }
+#x-equals-x .covenant-discovery .covenant-kicker {
+  display: inline-block; margin-bottom: .9rem; padding: .3rem .6rem;
+  background: rgb(var(--record-ink)); color: rgb(var(--record-signal));
+}
+#x-equals-x .covenant-discovery .covenant-kicker::before { display: none; }
+#x-equals-x .covenant-discovery h2 {
+  color: rgb(var(--record-ink));
+  font-size: clamp(1.9rem, 4.4vw, 3rem) !important;
+  line-height: 1.03 !important;
+  letter-spacing: -.02em;
+  margin-bottom: .9rem;
+  max-width: 24ch;
+}
+#x-equals-x .covenant-discovery-lead {
+  max-width: 34rem; margin: 0 0 1.3rem !important;
+  padding-bottom: 1.1rem; border-bottom: 2px solid rgb(var(--record-ink));
+  font-size: 1.05rem !important; line-height: 1.5 !important;
+  color: rgb(var(--record-ink) / .92);
+}
+#x-equals-x .covenant-discovery-lines { list-style: none; margin: 0; padding: 0; }
+#x-equals-x .covenant-discovery-lines li {
+  display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); column-gap: 1rem;
+  padding: .8rem 0; border-top: 1px solid rgb(var(--record-ink) / .28);
+}
+#x-equals-x .covenant-discovery-lines li:first-child { border-top: 0; padding-top: .1rem; }
+#x-equals-x .covenant-discovery-lines li > span {
+  font-family: var(--font-record-ui); font-size: .66rem; font-weight: 700;
+  letter-spacing: .14em; padding-top: .32rem;
+}
+#x-equals-x .covenant-discovery-lines p {
+  margin: 0 !important; font-size: .95rem !important; line-height: 1.6 !important;
+}
+#x-equals-x .covenant-discovery-close {
+  margin: 1.2rem 0 0 !important; padding-top: 1rem;
+  border-top: 2px solid rgb(var(--record-ink));
+  font-size: .88rem !important; line-height: 1.6 !important;
+  color: rgb(var(--record-ink) / .85);
+}
+@media (min-width: 1024px) {
+  #x-equals-x .covenant-discovery { margin: 1.1rem 2.5rem; padding: 2.4rem; }
+}

@@ -10,6 +10,7 @@ import XEqualsXArrangement from '@/components/climate/XEqualsXArrangement';
 import XEqualsXTheAIPoint from '@/components/climate/XEqualsXTheAIPoint';
 import XEqualsXMachine from '@/components/climate/XEqualsXMachine';
 import XEqualsXStand from '@/components/climate/XEqualsXStand';
+import XEqualsXDiscovery from '@/components/climate/XEqualsXDiscovery';
 import XEqualsXOnRecord from '@/components/climate/XEqualsXOnRecord';
 import XEqualsXPromises from '@/components/climate/XEqualsXPromises';
 import XEqualsXCheck from '@/components/climate/XEqualsXCheck';
@@ -42,6 +43,9 @@ export default function XEqualsX() {
           page stops explaining itself backwards. */}
       <XEqualsXWhyTheName />
       <XEqualsXStand />
+      {/* One breath of plain speech between the evidence and the tools: what the record
+          thinks a discovery is, in the record's own logic. Asked for by name on 3 December. */}
+      <XEqualsXDiscovery />
       <XEqualsXArrangement />
       <XEqualsXTheAIPoint />
       <XEqualsXMachine />
