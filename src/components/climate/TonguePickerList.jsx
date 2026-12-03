@@ -3,6 +3,7 @@ import { Check } from 'lucide-react';
 import { TongueMark, MarkGlobe } from './tongueMarks';
 import { englishBeside, TONGUE_EN } from './tongueNames';
 import { TONGUE_GROUPS } from './tongueGroups';
+import { isAncientScript } from './ancientScripts';
 
 // ── THE LIST OF THE WORLD'S TONGUES, AND WHAT IT HAS TO DO ──────────────────────
 // Brian, 20 November: "some of the languages are coolasfuck but don't know the name in English
@@ -120,6 +121,20 @@ export default function TonguePickerList({ theme, query, found, places = [], lan
           <span data-no-translate className="block text-[13px] leading-snug break-words">{language.label}</span>
           {english && (
             <span data-no-translate className={`block mt-0.5 text-[9px] font-mono uppercase tracking-[0.16em] leading-tight ${on ? 'opacity-70' : dim}`}>{english}</span>
+          )}
+          {/* ── SAID BEFORE THE CHOICE, NOT AFTER IT ──────────────────────────────
+              Brian, 3 December: "we have no Babylonian symbols or words because everything
+              English haha". He is right, and the list was the reason it felt like a fault:
+              a reader chose cuneiform and only found out at the foot of the record that
+              nothing is invented in a script no one speaks. The rule has not changed — the
+              record will not put invented signs in a dead script — but the row now carries
+              the fact, so choosing Babylonian is an informed choice rather than a surprise.
+              The mark beside the name is the record's own cut, so a script with no living
+              speaker still has its own hand on the page. */}
+          {isAncientScript(language.code) && (
+            <span className={`block mt-0.5 text-[9px] font-mono uppercase tracking-[0.16em] leading-tight ${on ? 'opacity-70' : dim}`}>
+              no living speaker · English stands
+            </span>
           )}
         </span>
         {on && <Check className="w-3.5 h-3.5 flex-shrink-0 mt-1" style={{ color: accent }} />}
