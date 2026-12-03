@@ -1,5 +1,7 @@
 import React from 'react';
 import SubjectMark from '@/components/climate/SubjectMark';
+import { KindMark } from '@/components/climate/RoomMarks';
+import recordKindOf from '@/components/climate/recordKinds';
 
 // ── WHEN THE RECORD HAS NO PICTURE OF ITS OWN, IT DRAWS ONE ─────────────────────
 // Brian, 18 November: "on mobile images look fake bri, not sure why."
@@ -30,11 +32,12 @@ export default function RecordDrawnPlate({ entry, ratio = '4 / 3' }) {
   const subject = entry?.category || 'other';
   const place = entry?.region_rough || entry?.country || '';
   const verification = VERIFICATION[entry?.verification] || 'Single source';
+  const kind = recordKindOf(entry?.entry_type);
 
   return (
     <span className="record-drawn-plate relative block w-full shrink-0 overflow-hidden bg-record-bone" style={{ aspectRatio: ratio }}>
-      {/* The subject, drawn twice: once big and pale as the plate's own ground, once at
-          reading size so the mark is legible as a mark rather than as texture. */}
+      {/* The subject, as the plate's own pale ground: the card still looks like the thing it
+          is about, without a second mark competing with the room's mark at reading size. */}
       <SubjectMark
         subject={subject}
         size={156}
@@ -42,7 +45,16 @@ export default function RecordDrawnPlate({ entry, ratio = '4 / 3' }) {
       />
       <span className="absolute inset-0 flex flex-col justify-between p-3.5">
         <span className="flex items-start justify-between gap-2">
-          <SubjectMark subject={subject} size={40} />
+          {/* ── THE ROOM'S OWN MARK, DRAWN BY THE ONE HAND THAT DRAWS IT ──────────
+              Brian, 3 December: "why our marks change from image to image?" Because this
+              plate carried the SUBJECT's mark and nothing else, so a crisis and a solution
+              about the same subject — mangroves, say — were the same picture twice, and no
+              reader could tell from the picture which room the entry stood in. The kind is
+              drawn here by the same hand that draws it on the doors, the filters and the
+              game, so a solution wears the mended mass on every card it appears on and a
+              crisis wears the broken one. The subject keeps the plate's pale ground, so the
+              card still looks like the thing it is about. */}
+          <KindMark kind={kind} size={34} />
           <span className="font-mono text-[9px] uppercase leading-[1.5] tracking-[0.14em] text-record-muted">
             {verification}
           </span>

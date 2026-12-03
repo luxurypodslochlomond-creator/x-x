@@ -3,9 +3,14 @@ import { Link } from 'react-router-dom';
 import useRecordImage from '@/components/climate/useRecordImage';
 import SubjectMark from '@/components/climate/SubjectMark';
 import RecordKindStamp from '@/components/climate/RecordKindStamp';
+import recordKindOf from '@/components/climate/recordKinds';
 
 export default function SolutionCard({ item, lead = false }) {
   const isSolution = item.entry_type === 'solution';
+  // The card names the entry's own kind, translated from its stored id — see the note in
+  // RecordEntryKind: this used to answer "solution, or else crisis", which stamped an action
+  // as a crisis in red.
+  const kind = recordKindOf(item.entry_type);
   // The handset answers the same question as the desk and as the entry's own page, so a
   // reader who reads on a phone and then on a laptop is not shown two different records.
   // A stand-in is always named in the credit under it. See RecordEntryRow for the whole note.
@@ -45,7 +50,7 @@ export default function SolutionCard({ item, lead = false }) {
             reader scanning the pictures can see two entries on the same subject before
             reading a word. */}
         <div className="mb-3 flex items-center gap-2">
-          <RecordKindStamp kind={isSolution ? 'solution' : 'crisis'} />
+          <RecordKindStamp kind={kind} />
           {item.category && <SubjectMark subject={item.category} size={18} className="shrink-0" />}
         </div>
         <h3 className={['record-header-type text-[15px] uppercase leading-[1.4] sm:text-lg', titleSize].join(' ')}>
