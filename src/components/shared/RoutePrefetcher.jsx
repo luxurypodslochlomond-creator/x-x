@@ -2,9 +2,8 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { prefetchPath } from '@/lib/routePrefetch';
 
-// One passive listener on the whole document: the instant a finger lands on
-// (or a cursor rests on) an internal link, that page's code starts downloading.
-// The tap then lands on code that is already there — the app-native feel.
+// A press or keyboard focus starts only that destination. Hover and touchstart
+// are not navigation: moving a mouse or scrolling must not import whole rooms.
 export default function RoutePrefetcher() {
   const { pathname } = useLocation();
   useEffect(() => {
@@ -14,14 +13,14 @@ export default function RoutePrefetcher() {
   }, [pathname]);
 
   useEffect(() => {
-    let last = '';
-
     const onIntent = (event) => {
+      if (event.type === 'pointerdown' && event.button !== 0) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const target = event.target;
       if (!(target instanceof Element)) return;
 
       const link = target.closest('a[href]');
-      if (!link) return;
+      if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
 
       const href = link.getAttribute('href');
       if (!href || href.startsWith('#')) return;
@@ -33,22 +32,14 @@ export default function RoutePrefetcher() {
         return;
       }
       if (url.origin !== window.location.origin) return;
-      if (url.pathname === last) return;
-
-      last = url.pathname;
       prefetchPath(url.pathname);
     };
 
-    const options = { passive: true };
-    document.addEventListener('touchstart', onIntent, options);
-    document.addEventListener('pointerdown', onIntent, options);
-    document.addEventListener('mouseover', onIntent, options);
+    document.addEventListener('pointerdown', onIntent, { passive: true });
     document.addEventListener('focusin', onIntent);
 
     return () => {
-      document.removeEventListener('touchstart', onIntent);
       document.removeEventListener('pointerdown', onIntent);
-      document.removeEventListener('mouseover', onIntent);
       document.removeEventListener('focusin', onIntent);
     };
   }, []);

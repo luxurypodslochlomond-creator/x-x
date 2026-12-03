@@ -1,6 +1,7 @@
-// ── INSTANT TAPS ──
-// Start loading a page's code the moment a finger touches or a cursor rests on
-// its link, so the tap finishes before the network does.
+import { resolveRecordPath } from '@/lib/recordRoutes';
+
+// Load a destination on a deliberate press or keyboard focus, never by sweeping
+// across links or importing every room while the current page is still opening.
 // Each entry is a lazy chunk App.jsx already loads on navigation — nothing is
 // fetched twice, and a page listed here that turns out to be eager is a no-op.
 
@@ -58,6 +59,19 @@ const HUBS = {
   // reader could see.
   climatewire: () => import('@/pages/ClimateWire'),
   climatewireentry: () => import('@/pages/ClimateWireEntry'),
+  climatewireshort: () => import('@/pages/ClimateWireShort'),
+  climateentryshort: () => import('@/pages/ClimateEntryShort'),
+  climatecartoonshort: () => import('@/pages/ClimateCartoonShort'),
+  climatecartoonhands: () => import('@/pages/ClimateCartoonHands'),
+  climatecartoonhand: () => import('@/pages/ClimateCartoonHand'),
+  climatehelpshort: () => import('@/pages/ClimateHelpShort'),
+  climateadding: () => import('@/pages/ClimateAdding'),
+  climategame: () => import('@/pages/ClimateGame'),
+  climateforreview: () => import('@/pages/ClimateForReview'),
+  climateledger: () => import('@/pages/ClimateLedger'),
+  climateworkshop: () => import('@/pages/ClimateWorkshop'),
+  climateworkshopanswers: () => import('@/pages/ClimateWorkshopAnswers'),
+  whatwebuilt: () => import('@/pages/WhatWeBuilt'),
   climatemethod: () => import('@/pages/ClimateMethod'),
   climatesearch: () => import('@/pages/ClimateSearch'),
   climateguide: () => import('@/pages/ClimateGuide'),
@@ -79,6 +93,9 @@ const HUBS = {
   'climatecartoons/francis': () => import('@/pages/ClimateCartoonFrancis'),
   'climatecartoons/whatthisis': () => import('@/pages/ClimateCartoonsWhatThisIs'),
   'climatecartoons/caib': () => import('@/pages/ClimateCartoonsCAIB'),
+  'climatecartoons/paid': () => import('@/pages/ClimateCartoonsPaid'),
+  'climatecartoons/answered': () => import('@/pages/ClimateCartoonsAnswered'),
+  'climatecartoons/share': () => import('@/pages/ClimateCartoonsShare'),
   'climatecartoons/print': () => import('@/pages/ClimateCartoonPrint'),
   'climatecartoons/exhibition': () => import('@/pages/ClimateCartoonExhibition'),
   'climatecartoons/thread': () => import('@/pages/ClimateCartoonsThread'),
@@ -103,7 +120,7 @@ const HUBS = {
 const started = new Set();
 
 export function prefetchPath(pathname) {
-  const parts = pathname.toLowerCase().split('/').filter(Boolean);
+  const parts = resolveRecordPath(pathname).toLowerCase().split('/').filter(Boolean);
   // A BASE 1 visit must fetch BASE 1, not the entire unrelated Wall page.
   const name = parts[0] === 'climatecartoons' && parts[1] ? parts.slice(0, 2).join('/') : parts[0];
   if (!name || started.has(name)) return;
@@ -116,31 +133,5 @@ export function prefetchPath(pathname) {
   });
 }
 
-// Desktop warming only. Importing a page also evaluates its dependencies and loads
-// its styles, even in an idle callback. Phones should spend that work on the door
-// actually touched, through RoutePrefetcher, not a dozen speculative destinations.
-export const RECORD_DOORS = [
-  '/TogetherChangeClimate',
-  '/ClimateWire',
-  '/ClimateSearch',
-  '/ClimateMap',
-  '/ClimateCartoons',
-  '/ClimateMethod',
-  '/ClimateFounder',
-  '/XEqualsX',
-  '/ClimateSeals',
-  '/ClimateMusic',
-  '/ClimateGuide',
-  '/ClimateRoll',
-];
-
-export function warmRecordDoors() {
-  if (typeof window === 'undefined' || window.matchMedia('(max-width: 1023px)').matches || navigator.connection?.saveData) return;
-  const run = () => RECORD_DOORS.forEach(prefetchPath);
-  if (typeof window.requestIdleCallback === 'function') {
-    const idle = window.requestIdleCallback(run, { timeout: 2500 });
-    return () => window.cancelIdleCallback(idle);
-  }
-  const timer = window.setTimeout(run, 1200);
-  return () => window.clearTimeout(timer);
-}
+// No background room sweep: an idle import still downloads and executes a room
+// and its dependencies. Only prefetchPath's deliberate callers start that work.

@@ -1,17 +1,15 @@
 import { prefetchPath } from '@/lib/routePrefetch';
+import { usesRecordLayout } from '@/lib/recordRoutes';
 
-// Run before the router downloads, not in an effect after it mounts.
-// Only the address being opened is loaded; this is not background route warming.
-const RECORD_PATH = /^\/(?:Climate[^/]*|AdminClimate[^/]*|CustodianRoom|TogetherChangeClimate|XEqualsX(?:Notes)?|ExtractionProofCovenant|OpenSourceDeclaration|Studio)(?:\/|$)/i;
-const STANDALONE = /^\/ClimateCartoons\/(?:Sheet|Francis|Exhibition)(?:\/|$)/i;
+// Run before the router downloads, including the short addresses people share.
+// Only the opened address loads; this is not background room warming.
 
 export default function preloadEntry(pathname) {
   prefetchPath(pathname === '/' ? '/Welcome' : pathname);
 
-  if (RECORD_PATH.test(pathname) && !STANDALONE.test(pathname)) {
+  if (usesRecordLayout(pathname)) {
     import('@/components/climate/ClimateLayout').catch(() => {});
   }
-  if (/^\/CustodianRoom\/?$/i.test(pathname)) prefetchPath('/ClimateKeeperRoom');
   if (/^\/(?:Sorted[^/]*|Family51)\/?$/i.test(pathname)) {
     import('@/components/family51/SortedLayout').catch(() => {});
   }

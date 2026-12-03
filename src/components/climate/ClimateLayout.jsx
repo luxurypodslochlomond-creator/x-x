@@ -10,7 +10,7 @@ import '@/components/climate/record-connected.css';
 import '@/components/climate/record-kind.css';
 import { Link, useLocation } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { warmRecordDoors } from '@/lib/routePrefetch';
+
 import { SiteLanguageProvider } from '@/components/shared/SiteLanguage';
 import SiteTranslator from '@/components/shared/SiteTranslator';
 import RecordImprint from '@/components/climate/RecordImprint';
@@ -119,9 +119,8 @@ export default function ClimateLayout({ children, currentPage }) {
   const isRoom = ROOM_PAGES.includes(currentPage);
   const isCartoonRoom = currentPage === 'ClimateCartoons';
   useRecordScroll(readingRef);
-  // Desktop-only warming; phones load the chosen door on touch instead of downloading
-  // the whole record, including the map, while the current page is still opening.
-  useEffect(() => warmRecordDoors(), []);
+  // Load only the chosen destination. Importing other rooms here also evaluates
+  // their dependencies and installs their styles while this page is being read.
 
   // Her identity, not UF51's. Runs once per climate page.
   useEffect(() => {

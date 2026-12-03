@@ -17,6 +17,7 @@ const RoomAtItsRightAddress = () => (
 );
 import SortedPageTransition from '@/components/shared/SortedPageTransition';
 import RoutePrefetcher from '@/components/shared/RoutePrefetcher';
+import { isRecordPath } from '@/lib/recordRoutes';
 import AdminOnly from '@/components/shared/AdminOnly';
 import KeeperKey from '@/components/climate/KeeperKey';
 import RecordSectionRedirect from '@/components/climate/RecordSectionRedirect';
@@ -310,7 +311,7 @@ const AuthenticatedApp = () => {
   useEffect(() => {
     // Do not rasterise the record's long pages, fine navigation and fixed artwork
     // into a whole-page transition bitmap. Render the actual text and image instead.
-    const isRecordPage = /^\/(?:Climate[^/]*|AdminClimate[^/]*|TogetherChangeClimate|XEqualsX(?:Notes)?|ExtractionProofCovenant|OpenSourceDeclaration|Studio)(?:\/|$)/.test(location.pathname);
+    const isRecordPage = isRecordPath(location.pathname);
     if (isRecordPage) {
       document.documentElement.style.viewTransitionName = '';
       setIsTransitioning(false);
