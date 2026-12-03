@@ -21,8 +21,12 @@ export function useSortedUsage() {
     const applyStatus = (data) => {
       setUses(data.used || 0);
       setIsPaid(!!data.paid);
-      setRemaining(data.paid ? Infinity : (data.remaining ?? 10));
-      setIsLocked(!data.allowed && !data.paid);
+      setRemaining(data.remaining ?? Infinity);
+      // ── NOBODY IS EVER LOCKED OUT ───────────────────────────────────────────
+      // Brian, 3 December: no subscriptions, no paywall, never. The server still counts
+      // uses so a runaway script cannot empty the credits, but the count no longer closes
+      // the door on a person. There is nothing left to pay for, so there is nothing to lock.
+      setIsLocked(false);
     };
 
     const check = async () => {
@@ -78,9 +82,9 @@ export function useSortedUsage() {
       const data = res?.data ?? res;
       setUses(data.used || 0);
       setIsPaid(!!data.paid);
-      setRemaining(data.paid ? Infinity : (data.remaining ?? 0));
-      setIsLocked(!data.allowed && !data.paid);
-      return { allowed: data.allowed || !!data.paid };
+      setRemaining(data.remaining ?? Infinity);
+      setIsLocked(false);
+      return { allowed: true };
     } catch {
       // On error — allow through, never block a real person
       return { allowed: true };

@@ -583,7 +583,6 @@ const LayoutInner = ({ children, currentPageName }) => {
       { title: "Press Center", url: createPageUrl("PetSounds51Press"), icon: FileText, highlight: true, description: "For journalists" },
       { title: "Marketing Assets", url: createPageUrl("PetSounds51MarketingAssets"), icon: Image, highlight: true, description: "Download graphics" },
       { title: "Live Dataset", url: createPageUrl("PetSounds51Data"), icon: Activity, highlight: true, description: "Response data" },
-      { title: "📄 Investor Brief", url: createPageUrl("PetSounds51InvestorPress"), icon: FileText, highlight: true, description: "ESG · B2B · vet partnerships" },
       { title: "Terms", url: createPageUrl("PetSounds51Terms"), icon: Scale },
       { title: "Privacy", url: createPageUrl("PetSounds51Privacy"), icon: Eye },
     ];
@@ -606,8 +605,6 @@ const LayoutInner = ({ children, currentPageName }) => {
       { title: "Decode a Letter", url: createPageUrl("Sorted"), icon: FileText, highlight: true, description: "Plain English advice" },
       { title: "Write a Reply", url: createPageUrl("Sorted"), icon: Mail, highlight: true, description: "We'll help you say it" },
       { title: "Resolve Conflict", url: createPageUrl("Sorted"), icon: Shield, highlight: true, description: "Find a way through it" },
-      { title: "📄 Investor Brief", url: createPageUrl("SortedInvestorPress"), icon: FileText, highlight: true, description: "ESG · B2B · financial services" },
-      { title: "🤝 Referral Showcase", url: createPageUrl("SortedReferralShowcase"), icon: FileText, highlight: true, description: "Beneficiary · partners · viability" },
       { title: "Terms", url: "/SortedTerms", icon: Scale },
       { title: "Privacy", url: "/SortedPrivacy", icon: Eye },
     ];
@@ -655,16 +652,12 @@ const LayoutInner = ({ children, currentPageName }) => {
       { title: "🔔 PWA Push Guide", url: createPageUrl("AdminPWAPushGuide"), icon: Bell, description: "How we cracked iOS push notifications" },
       { title: "📄 Brian Hughes CV", url: createPageUrl("BrianHughesCV"), icon: User, description: "One-pager CV · download PDF" },
       { title: "⚽ Fergus Hughes Profile", url: createPageUrl("FergusHughesProfile"), icon: User, description: "Player profile for Greg / Tony Begg" },
-      { title: "🤝 Chris Walsh Pitch", url: createPageUrl("WalshyPitch"), icon: Handshake, description: "£20k · 17% · Graeme · private pitch" },
-      { title: "📄 Graeme One-Pager", url: createPageUrl("GraemeOnePager"), icon: FileText, description: "3 products · market facts · PDF download" },
-      { title: "📊 Partner Evidence Pack", url: createPageUrl("PartnerEvidence"), icon: FileText, description: "Sourced research · market data · PDF download" },
       { title: "🌳 National Parklife Logos", url: createPageUrl("AdminNationalParklife"), icon: Image, description: "Hammock brand · logo lab" },
       { title: "Climate Review Queue", url: createPageUrl("AdminClimateReview"), icon: CheckCircle, description: "Review draft submissions · AI advisory note" },
       { title: "Climate Categories", url: createPageUrl("AdminClimateCategories"), icon: Tag, description: "Add, edit, and reorder categories" },
       { title: "📓 Custodian's Log", url: "/AdminClimateLog", icon: FileText, description: "Feedback · decisions · what's next" },
       { title: "Top Crawl Photos", url: createPageUrl("AdminClimatePhotos"), icon: Image, description: "Credited pictures · shrunk for phones" },
       { title: "🔐 Secure Vault", url: createPageUrl("AdminSecureVault"), icon: Lock, description: "Private records · admins only" },
-      { title: "🎟️ Sponsor Route", url: createPageUrl("AdminSponsorRoute"), icon: Shield, description: "CIC sponsorship ladder · costs · dates" },
       { title: "🔥 UF51 ROAD", url: createPageUrl("Uf51Road"), icon: FileText, description: "Merrick · first employee · download the PDF" },
     ] : [];
 

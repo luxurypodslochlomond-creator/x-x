@@ -103,15 +103,15 @@ const SortedHome = React.lazy(() => import('./pages/SortedHome'));
 const SortedTermsPage = React.lazy(() => import('./pages/SortedTerms'));
 const SortedPrivacyPage = React.lazy(() => import('./pages/SortedPrivacy'));
 const SortedFAQPage = React.lazy(() => import('./pages/SortedFAQ'));
-const SortedInvestorPressPage = React.lazy(() => import('./pages/SortedInvestorPress'));
-const PetSounds51InvestorPressPage = React.lazy(() => import('./pages/PetSounds51InvestorPress'));
+// The two investor briefs came off the record on 3 December: no raise, no private
+// equity, nothing for sale. Their addresses below now land on the product itself.
 const SortedForOrgsPage = React.lazy(() => import('./pages/SortedForOrgs'));
 const SortedLayout = React.lazy(() => import('./components/family51/SortedLayout'));
 const ClimateLayout = React.lazy(() => import('./components/climate/ClimateLayout'));
 const SortedGlobalAccessPage = React.lazy(() => import('./pages/SortedGlobalAccess'));
 const SortedAboutPage = React.lazy(() => import('./pages/SortedAbout'));
 const SortedResearchBriefPage = React.lazy(() => import('./pages/SortedResearchBrief'));
-const SortedReferralShowcasePage = React.lazy(() => import('./pages/SortedReferralShowcase'));
+
 const ST51Page = React.lazy(() => import('./pages/ST51'));
 const AdminHMRCTrackerPage = React.lazy(() => import('./pages/AdminHMRCTracker'));
 const AdminLogoUploadPage = React.lazy(() => import('./pages/AdminLogoUpload'));
@@ -153,7 +153,7 @@ const CB51VotePage = React.lazy(() => import('./pages/CB51Vote'));
 const CB51JoinPage = React.lazy(() => import('./pages/CB51Join'));
 const CB51MainPage = React.lazy(() => import('./pages/CB51'));
 const CB51HowPage = React.lazy(() => import('./pages/CB51How'));
-const WalshyPitchPage = React.lazy(() => import('./pages/WalshyPitch'));
+
 const ZappPage = React.lazy(() => import('./pages/Zapp'));
 const ZappAboutPage = React.lazy(() => import('./pages/ZappAbout'));
 const ZappTermsPage = React.lazy(() => import('./pages/ZappTerms'));
@@ -170,8 +170,7 @@ const FergusRoomPage = React.lazy(() => import('./pages/FergusRoom'));
 // The card he can screenshot and send: one name, four facts, one line.
 const FergusCardPage = React.lazy(() => import('./pages/FergusCard'));
 const RealityCheckPage = React.lazy(() => import('./pages/RealityCheck'));
-const GraemeOnePagerPage = React.lazy(() => import('./pages/GraemeOnePager'));
-const PartnerEvidencePage = React.lazy(() => import('./pages/PartnerEvidence'));
+
 const Franklin51Page = React.lazy(() => import('./pages/Franklin51'));
 const AletheiaPage = React.lazy(() => import('./pages/Aletheia'));
 const XEqualsXPage = React.lazy(() => import('./pages/XEqualsX'));
@@ -195,7 +194,7 @@ const ClimateCheckingPage = React.lazy(() => import('./pages/ClimateChecking'));
 const AdminClimateCheckersPage = React.lazy(() => import('./pages/AdminClimateCheckers'));
 const AdminClimateDeskPage = React.lazy(() => import('./pages/AdminClimateDesk'));
 const AdminSecureVaultPage = React.lazy(() => import('./pages/AdminSecureVault'));
-const AdminSponsorRoutePage = React.lazy(() => import('./pages/AdminSponsorRoute'));
+
 // ── THE FILING, IN ONE PLACE ──
 // The reminder that arrived on 20 November named a date and a penalty, and nothing about
 // what to do first. The company's facts were already in the vault; this page puts them
@@ -429,13 +428,17 @@ const AuthenticatedApp = () => {
       <Route path="/SortedTerms" element={<SortedLayout currentPage="SortedTerms"><SortedTermsPage /></SortedLayout>} />
       <Route path="/SortedPrivacy" element={<SortedLayout currentPage="SortedPrivacy"><SortedPrivacyPage /></SortedLayout>} />
       <Route path="/SortedFAQ" element={<SortedLayout currentPage="SortedFAQ"><SortedFAQPage /></SortedLayout>} />
-      <Route path="/SortedInvestorPress" element={<SortedLayout currentPage="SortedInvestorPress"><SortedInvestorPressPage /></SortedLayout>} />
-      <Route path="/PetSounds51InvestorPress" element={<SortedLayout currentPage="PetSounds51InvestorPress"><PetSounds51InvestorPressPage /></SortedLayout>} />
+      {/* ── TAKEN DOWN, 3 DECEMBER ─────────────────────────────────────────────
+          Brian: "investor bullshit and paywalls down... never private equity." The two
+          investor briefs are off the record. The addresses stay alive and land on the
+          product, so a link already sent cannot open a dead page. */}
+      <Route path="/SortedInvestorPress" element={<Navigate to="/Sorted" replace />} />
+      <Route path="/PetSounds51InvestorPress" element={<Navigate to="/PetSounds51" replace />} />
       <Route path="/SortedForOrgs" element={<SortedLayout currentPage="SortedForOrgs"><SortedForOrgsPage /></SortedLayout>} />
       <Route path="/SortedGlobalAccess" element={<SortedLayout currentPage="SortedGlobalAccess"><SortedGlobalAccessPage /></SortedLayout>} />
       <Route path="/SortedAbout" element={<SortedLayout currentPage="SortedAbout"><SortedAboutPage /></SortedLayout>} />
       <Route path="/SortedResearchBrief" element={<SortedLayout currentPage="SortedResearchBrief"><SortedResearchBriefPage /></SortedLayout>} />
-      <Route path="/SortedReferralShowcase" element={<SortedLayout currentPage="SortedReferralShowcase"><SortedReferralShowcasePage /></SortedLayout>} />
+      <Route path="/SortedReferralShowcase" element={<Navigate to="/Sorted" replace />} />
       <Route path="/Family51" element={<RedirectToSorted />} />
       <Route path="/BrianHughesCV" element={<BrianHughesCVPage />} />
       {/* ── MAGIC51/LEARN51 — same page, no layout ── */}
@@ -473,7 +476,7 @@ const AuthenticatedApp = () => {
       <Route path="/CheeseAndOnionBake" element={<CheeseAndOnionBakePage />} />
       <Route path="/TechnicalSpecification" element={<TechnicalSpecificationPage />} />
       <Route path="/PrivacyMathematics" element={<PrivacyMathematicsPage />} />
-      <Route path="/WalshyPitch" element={<WalshyPitchPage />} />
+      <Route path="/WalshyPitch" element={<Navigate to="/" replace />} />
 
       <Route path="/Zapp" element={<ZappPage />} />
       <Route path="/ZappAbout" element={<ZappAboutPage />} />
@@ -485,8 +488,8 @@ const AuthenticatedApp = () => {
       <Route path="/FergusRoom" element={<FergusRoomPage />} />
       <Route path="/FergusCard" element={<FergusCardPage />} />
       <Route path="/RealityCheck" element={<RealityCheckPage />} />
-      <Route path="/GraemeOnePager" element={<GraemeOnePagerPage />} />
-      <Route path="/PartnerEvidence" element={<PartnerEvidencePage />} />
+      <Route path="/GraemeOnePager" element={<Navigate to="/" replace />} />
+      <Route path="/PartnerEvidence" element={<Navigate to="/" replace />} />
       {/* The covenant is the record's own page — it wears the record's shell and its nav,
           so a reader arriving from the record's governance line stays in the record. */}
       <Route path="/ExtractionProofCovenant" element={<ClimateLayout currentPage="ExtractionProofCovenant"><ExtractionProofCovenantPage /></ClimateLayout>} />
@@ -740,7 +743,7 @@ const AuthenticatedApp = () => {
           desk is the counts room; it now lands on it. */}
       <Route path="/AdminClimateDesk" element={<Navigate to="/CustodianRoom?tab=counts" replace />} />
       <Route path="/AdminSecureVault" element={<LayoutWrapper currentPageName="AdminSecureVault"><AdminOnly><AdminSecureVaultPage /></AdminOnly></LayoutWrapper>} />
-      <Route path="/AdminSponsorRoute" element={<LayoutWrapper currentPageName="AdminSponsorRoute"><AdminOnly><AdminSponsorRoutePage /></AdminOnly></LayoutWrapper>} />
+      <Route path="/AdminSponsorRoute" element={<Navigate to="/" replace />} />
       <Route path="/Uf51Road" element={<LayoutWrapper currentPageName="Uf51Road"><AdminOnly><Uf51RoadPage /></AdminOnly></LayoutWrapper>} />
       <Route path="/ClimateImpact" element={<RecordSectionRedirect to="/ClimateMap" fallbackHash="#reach" />} />
       <Route path="/ClimateTerms" element={<ClimateLayout currentPage="ClimateTerms"><ClimateTermsPage /></ClimateLayout>} />

@@ -210,7 +210,7 @@ export default function SortedHome() {
             Free for people. Funded by orgs.
           </p>
           <p style={{ fontSize: FONT.bodySmall, color: MUTED, margin: '0 0 14px', lineHeight: 1.6 }}>
-            SORTED stays free for anyone in a panic — no paywall, no account, ever. Organisations pay to bring it to the people they serve. That's what keeps it free for you.
+            SORTED is free for anyone in a panic — no paywall, no subscription, no account, ever. Nothing to buy, nothing held back, nobody to answer to.
           </p>
           <Link to="/SortedForOrgs" style={{
             display: 'inline-flex', alignItems: 'center', gap: 6,

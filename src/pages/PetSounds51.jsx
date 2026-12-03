@@ -182,11 +182,10 @@ export default function PetSounds51() {
   };
 
   const handleSelect = (protocolKey, fromSmartFinder = false) => {
-    if (!FREE_PROTOCOLS.includes(protocolKey) && !isSubscribed) {
-      setShowPaywall(true);
-      return;
-    }
-    if (isSubscribed) localStorage.setItem('ps51_subscribed', '1');
+    // ── EVERY PROTOCOL IS OPEN ────────────────────────────────────────────────
+    // There is no paywall left to reach, so there is nothing to check before playing.
+    // Brian, 3 December: free forever, zero extraction, end of story.
+    localStorage.setItem('ps51_subscribed', '1');
     // Log session start — returns a stop function
     const stopLog = logPS51SessionStart({
       protocol: protocolKey,
@@ -264,14 +263,9 @@ export default function PetSounds51() {
           <p className="text-xs text-center mt-2 font-bold text-[#b3261e]">Free forever — not a trial. Just leave it playing on your TV or laptop.</p>
         </div>
 
-        {!isSubscribed && (
-          <div className="flex items-center justify-center gap-2 mb-2">
-            <button onClick={() => setShowPaywall(true)} className="px-4 py-2 flex items-center gap-2 hover:opacity-80 transition-opacity cursor-pointer text-sm font-bold" style={{ background: 'rgba(179,38,30,0.1)', border: '2px solid #b3261e', color: '#b3261e' }}>
-              <Lock size={14} />
-              Unlock all 13 protocols — £29.99/year
-            </button>
-          </div>
-        )}
+        <p className="text-xs text-center mb-2 font-bold" style={{ color: '#b3261e' }}>
+          All 14 protocols, open. No card, no subscription, no account.
+        </p>
       </div>
 
       {/* AI SMART FINDER — hero position */}
@@ -430,7 +424,8 @@ export default function PetSounds51() {
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {cat.items.map((item) => {
-                  const isFree = FREE_PROTOCOLS.includes(item.key);
+                  // Every protocol is free now, so no item wears a lock.
+                  const isFree = true;
                   const isPremium = !isFree && !isSubscribed;
                   const isUnlocked = isFree || isSubscribed;
                   const ItemIcon = item.icon ? PS51Icons[item.icon] : null;
