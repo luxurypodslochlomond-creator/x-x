@@ -4,6 +4,9 @@ import useRecordImage from '@/components/climate/useRecordImage';
 import SubjectMark from '@/components/climate/SubjectMark';
 import RecordKindStamp from '@/components/climate/RecordKindStamp';
 import recordKindOf from '@/components/climate/recordKinds';
+import { KindMark } from '@/components/climate/RoomMarks';
+import stampFor from '@/components/climate/kindStamp';
+import { verificationOf } from '@/components/climate/verification';
 
 export default function SolutionCard({ item, lead = false }) {
   const isSolution = item.entry_type === 'solution';
@@ -11,6 +14,17 @@ export default function SolutionCard({ item, lead = false }) {
   // RecordEntryKind: this used to answer "solution, or else crisis", which stamped an action
   // as a crisis in red.
   const kind = recordKindOf(item.entry_type);
+  // ── HOW WELL IT IS KNOWN, SAID ON THE CARD ───────────────────────────────────
+  // Brian, 3 December: "why solutions single source or any source not have right coolasfuck
+  // mark symbol and intelligence beyond myself?" The record already held the answer — the
+  // three levels in verification.js, and the second origin's own name — and only the entry's
+  // own page ever printed it. A card that shows a claim without showing what holds it up is
+  // asking to be believed, which is the one thing this record never asks. So the card says
+  // it in the record's own words, and the mark says it in the record's own hand: a mend made
+  // by two hands is drawn as two stitches, and only where a second origin is actually named.
+  const known = verificationOf(item);
+  const secondSays = known.label === 'Corroborated';
+  const secondOrigin = String(item.corroborating_source || '').trim();
   // The handset answers the same question as the desk and as the entry's own page, so a
   // reader who reads on a phone and then on a laptop is not shown two different records.
   // A stand-in is always named in the credit under it. See RecordEntryRow for the whole note.
@@ -50,13 +64,21 @@ export default function SolutionCard({ item, lead = false }) {
             reader scanning the pictures can see two entries on the same subject before
             reading a word. */}
         <div className="mb-3 flex items-center gap-2">
+          {/* The kind, drawn, before it is named: the same four marks every other room uses. */}
+          <span className={stampFor(kind).tone}>
+            <KindMark kind={kind} size={18} second={secondSays} className="shrink-0" />
+          </span>
           <RecordKindStamp kind={kind} />
           {item.category && <SubjectMark subject={item.category} size={18} className="shrink-0" />}
         </div>
         <h3 className={['record-header-type text-[15px] uppercase leading-[1.4] sm:text-lg', titleSize].join(' ')}>
           {item.title}
         </h3>
-        {!image.src && <span className="mt-2 block text-xs text-record-muted">{image.missingLabel}</span>}
+        <span className="mt-2 block font-mono text-[9px] uppercase leading-[1.5] tracking-[0.14em] text-record-muted">
+          {known.label}
+          {secondSays && secondOrigin ? ` · ${secondOrigin}` : ''}
+        </span>
+        {!image.src && <span className="mt-1 block text-xs text-record-muted">{image.missingLabel}</span>}
       </div>
       {image.src && image.credit && <span className="record-entry-credit hidden">{image.credit}</span>}
     </Link>

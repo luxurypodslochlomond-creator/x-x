@@ -61,11 +61,27 @@ export function RoomMarkCrisis({ size = 40, className = '' }) {
 // the record's red and the repair is left showing, because a solution here is never a clean
 // new thing: it is the same ground, mended, and the mending is what the record is pointing
 // at. Read the two together and the argument is the pair: one open, one closed.
-export function RoomMarkSolution({ size = 40, className = '' }) {
+//
+// ── THE SECOND STITCH ─────────────────────────────────────────────────────────
+// Brian, 3 December: "why solutions single source or any source not have right coolasfuck
+// mark symbol and intelligence beyond myself?" The record already knows the difference —
+// verification.js has held it all along, and the entry's own page prints it — but the mark
+// did not carry it, so a claim resting on one origin wore exactly the same picture as one
+// two independent origins agree on. That is the one thing this record must never do.
+// A mend made by two hands is drawn as two stitches in the same break, and it is drawn only
+// where a second origin is actually named on the entry. Everything else keeps the one stitch.
+export function RoomMarkSolution({ size = 40, className = '', second = false }) {
   return (
     <svg {...FRAME} width={size} height={size} className={className}>
       <rect x="3" y="17" width="34" height="19" {...MASS} />
-      <path d="M18.4 17 H21.6 L22.4 36 H17.6 Z" {...ACCENT} />
+      {second ? (
+        <>
+          <path d="M17.6 17 H19.4 L19.6 36 H16.9 Z" {...ACCENT} />
+          <path d="M20.9 17 H22.4 L23.1 36 H20.4 Z" {...ACCENT} />
+        </>
+      ) : (
+        <path d="M18.4 17 H21.6 L22.4 36 H17.6 Z" {...ACCENT} />
+      )}
     </svg>
   );
 }
@@ -84,25 +100,23 @@ export function RoomMarkAction({ size = 40, className = '' }) {
   );
 }
 
-// Groups — the same mass with a room cut in it: a place held open, and one person in it.
+// Groups — the mass multiplied and gathered, one of them the record's red.
 //
-// This is the second drawing of the day. The first quartered the mass into four panes with
-// the fourth in red — and Brian saw it in one glance: "groups icon same as explore." He was
-// right, and the fault was worse than a lookalike. The record's own Explore door is four
-// panes with the fourth in red, drawn in the same hand, so the front page was showing a
-// reader the same picture twice and meaning two different things by it.
-//
-// A mark has to survive one glance beside its neighbours, so this one is the only mark of
-// the four with a hole in it. The hole is the room; the red in it is a person. Nothing else
-// on the record is a frame, which is why it cannot be mistaken for one.
+// Third drawing of this mark, 3 December, because Brian asked the question that matters:
+// "why groups feel not coolasfuck alive bro?" The second drawing was a mass with a room cut
+// out of it — the only mark of the four that was a frame, and a frame is furniture: an empty
+// box waiting to be filled reads as a window, a screen, a placeholder. Nothing gathers in a
+// box. A gathering is masses standing near each other, which is what this draws now: four
+// unequal masses, off the grid, one of them in the record's red and standing among the
+// others rather than alone in a hole. Unequal on purpose — four equal panes are the Explore
+// door's own picture, and no mark may be mistakable for another at one glance.
 export function RoomMarkGroups({ size = 40, className = '' }) {
   return (
     <svg {...FRAME} width={size} height={size} className={className}>
-      <rect x="3" y="3" width="34" height="12" {...MASS} />
-      <rect x="3" y="25" width="34" height="12" {...MASS} />
-      <rect x="3" y="15" width="12" height="10" {...MASS} />
-      <rect x="25" y="15" width="12" height="10" {...MASS} />
-      <rect x="15" y="15" width="10" height="10" {...ACCENT} />
+      <rect x="2" y="6" width="16" height="14" {...MASS} />
+      <rect x="21" y="2" width="17" height="15" {...MASS} />
+      <rect x="2" y="23" width="13" height="15" {...MASS} />
+      <rect x="18" y="20" width="20" height="18" {...ACCENT} />
     </svg>
   );
 }
@@ -142,7 +156,7 @@ const SAME_IDEA = {
   gatherings: 'group',
 };
 
-export function KindMark({ kind, size = 40, className = '' }) {
+export function KindMark({ kind, size = 40, className = '', second = false }) {
   const Mark = DRAWN[SAME_IDEA[kind] || kind] || RoomMarkAction;
-  return <Mark size={size} className={className} />;
+  return <Mark size={size} className={className} second={second} />;
 }
