@@ -27,6 +27,9 @@ import '@/components/climate/cartoons/press/press-credit.css';
 // the cascade by being after it. See the file's own note.
 import '@/components/climate/cartoons/wall-phone-ground.css';
 import '@/components/climate/cartoons/wall-phone-gallery.css';
+// Last of all: the phone wall. It answers the carousel above with a wall of drawings, so
+// it has to be read after it. See the file for why a phone could not find the cartoons.
+import '@/components/climate/cartoons/wall-phone-grid.css';
 
 export default function ClimateCartoons() {
   return (
