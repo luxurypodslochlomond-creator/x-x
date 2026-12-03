@@ -9,10 +9,29 @@ import DrawingConnections from '@/components/climate/cartoons/DrawingConnections
 
 export default function CartoonCaption({ cartoon, instant = false, onNavigate }) {
   const { title, artist_name, origin, for_line, who_line, credit, source_url, crisis_id, crisis_title, goal } = cartoon;
+  // A placeholder is not a name, so it is never a door: a drawing whose hand is not yet known
+  // prints the gap the record leaves rather than opening an artist's page that holds nothing.
+  const named = artist_name && !/hand not yet named/i.test(artist_name);
 
   return (
     <figcaption className="cartoon-caption">
-      <p className="cartoon-byline record-meta">{artist_name}{origin && <span> · {origin}</span>}</p>
+      {/* ── THE HAND IS A DOOR, NOT JUST A NAME ─────────────────────────────────────
+          Brian, 3 December: "when you tap on the images… need to find artist too, know what
+          I mean bro when tap click through."
+          He is right, and it was the plainest fault left in the room. A reader could tap a
+          drawing, read the name under it, and then find no way to reach that person: the
+          artist's own page existed, the index of hands existed, and the caption under every
+          single drawing printed the name as text and stopped there. The one place a reader
+          meets a cartoonist is the one place that would not take them to them.
+          So the name is now the door to everything that hand has given the record — their
+          drawings, their own words, the address they can be sent on by — and it sits exactly
+          where it always sat, under the drawing, as a signature rather than a title. */}
+      <p className="cartoon-byline record-meta">
+        {named
+          ? <Link className="cartoon-byline-hand" to={`/ClimateCartoons/Artist/${encodeURIComponent(artist_name)}`} onClick={onNavigate}>{artist_name}</Link>
+          : artist_name}
+        {origin && <span> · {origin}</span>}
+      </p>
       {title && <h3>{title}</h3>}
       {/* Who the hand is, in the sender's own words, where the sender gave one. A line under
           one picture, never a profile page: most hands send nothing here, and the wall then

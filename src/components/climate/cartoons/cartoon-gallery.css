@@ -71,6 +71,12 @@
 .cartoon-room .comic-wall .record-cartoon-plate .cartoon-caption { padding: 1.05rem 1.25rem .5rem; border: 0; background: none; }
 .record-pages .cartoon-room .cartoon-byline { font-size: .8rem; font-weight: 700; line-height: 1.5; }
 .cartoon-byline span { font-weight: 400; color: rgb(var(--record-muted)); }
+/* The name under a drawing is a door to that hand's own page. It keeps the weight of a
+   signature — no button, no arrow — and only underlines, which is how a name has always
+   said "there is more of me here" on a printed page. */
+.cartoon-byline .cartoon-byline-hand { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: rgb(var(--record-ink) / .35); }
+.cartoon-byline .cartoon-byline-hand:hover,
+.cartoon-byline .cartoon-byline-hand:focus-visible { text-decoration-color: rgb(var(--record-red)); color: rgb(var(--record-red)); }
 .record-pages .cartoon-room .cartoon-caption h3 { margin: .45rem 0 .7rem; font-size: 1.55rem; letter-spacing: -.035em !important; line-height: 1.13 !important; }
 .record-pages .cartoon-room .cartoon-own-words { font-size: .91rem; line-height: 1.65; font-weight: 400; max-inline-size: 52ch; }
 /* Who the hand is, in the sender's own words. Smaller and quieter than the drawing's own
