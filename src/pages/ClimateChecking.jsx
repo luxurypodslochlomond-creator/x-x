@@ -6,6 +6,7 @@ import { Check, X, HelpCircle, ExternalLink, RefreshCw } from 'lucide-react';
 import useKeeperMobile from '@/components/climate/keeper/useKeeperMobile';
 import KeeperEntryText from '@/components/climate/keeper/KeeperEntryText';
 import AskTheRecord from '@/components/climate/AskTheRecord';
+import TwoWordsBand from '@/components/climate/TwoWordsBand';
 
 // The checking room. One page, three buttons, no training: open the source, then say whether
 // it says what the entry claims. A volunteer here is not junior staff being kept away from the
@@ -171,6 +172,9 @@ export default function ClimateChecking({ plain = false, onChange }) {
         {!plain && (
           <p className="text-[9px] font-mono font-black uppercase tracking-[0.3em] text-record-red mb-3">checking the record</p>
         )}
+        {/* The two words, above the queue rather than in a glossary somewhere else: a
+            volunteer should not have to leave the work to find out what she is called. */}
+        {plain && <TwoWordsBand className="mb-4" />}
         {/* Inside the keeper's room this is part of a page, not a page of its own: the
             headline steps down so the work is the loudest thing on the screen. */}
         {/* Inside the room the sentence above has already told her what she is doing. A

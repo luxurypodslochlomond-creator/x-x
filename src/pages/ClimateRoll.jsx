@@ -7,6 +7,7 @@ import RollCounts from '@/components/climate/roll/RollCounts';
 import RollOwnLine from '@/components/climate/roll/RollOwnLine';
 import ShareCardButton from '@/components/climate/ShareCardButton';
 import { buildCheckerShareCard } from '@/components/climate/roll/checkerCard';
+import TwoWordsBand from '@/components/climate/TwoWordsBand';
 
 // ── THE ROLL ────────────────────────────────────────────────────────────────
 // The founder asked, 13 November: a page for the people who check this record, so they
@@ -55,6 +56,10 @@ export default function ClimateRoll() {
       returnLabel="Back to the record"
       footer="Everyone here is on the record's own list. Nothing about a person is printed until they have written it themselves."
     >
+      {/* The roll is the page a volunteer is sent to before her first hour, so the two jobs
+          are printed here too — the same two lines as the room, not a second explanation. */}
+      <TwoWordsBand className="mb-5" />
+
       {data?.me && <RollOwnLine me={data.me} onSaved={load} />}
 
       {/* ── THE CARD, NOT A PAGE ────────────────────────────────────────────────
