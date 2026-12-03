@@ -284,6 +284,13 @@ html .climate-record[data-record-page="ClimateWire"] .record-book {
 .news-index .wire-subject:hover { border-bottom-color: rgb(var(--record-ink) / .3); }
 .news-index .wire-subject[data-on] { border-bottom-color: rgb(var(--record-mark)); }
 .news-index .wire-subject[data-on] svg path:last-child { color: rgb(var(--record-mark)); }
+/* ── A SUBJECT THE WIRE IS NOT HOLDING ──────────────────────────────────────────
+   Still the record's own drawing, still in its place in the hand, drawn in the quiet ink
+   instead of hidden. A hand with the empty fingers cut off would tell a reader nothing about
+   the record and something false about the world; this says plainly that there is no news
+   under it this week, which is the truth. */
+.news-index .wire-subject[data-empty] svg { color: rgb(var(--record-ink) / .26); }
+.news-index .wire-subject[data-empty]:hover { border-bottom-color: rgb(var(--record-ink) / .3); }
 .news-index .wire-subject:focus-visible { outline: 2px solid rgb(var(--record-mark)); outline-offset: 2px; }
 /* The one line that keeps the week and the record apart, and joins them. */
 .news-index .wire-subject-elsewhere {
