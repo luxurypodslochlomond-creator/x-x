@@ -44,21 +44,37 @@
     scroll-snap-align: none;
   }
 
-  /* The picture leads, whole, in a square — the same rule the wall keeps on a desk. */
+  /* The picture leads, whole, in a square — the same rule the wall keeps on a desk.
+     The plate behind it is paper rather than nothing: Hanan's two are 4 MB print scans, and
+     while one of those is arriving the cell used to be an empty hole, which reads as a
+     drawing that has gone missing. Now it reads as a plate waiting for its drawing.
+     The tap flash is the phone's own violet, not ours — it made a record of drawings look
+     like an app being pressed. */
   #root .record-cartoon-field .press-room .wall-room .press-wall .press-sheet-art {
     aspect-ratio: 1 / 1;
     width: 100%;
+    background: rgb(var(--record-bone, 239 231 214));
     border: 1px solid rgb(var(--record-ink) / 0.14);
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
   }
 
   /* One name, two lines of the drawer's own words, and the share mark. Everything else
      waits in the close reading, one tap away — a wall of thirty-two captions is not a
      wall, it is a list. */
+  /* ── EVERY CELL THE SAME HEIGHT, SO NOTHING SITS HIGHER THAN ITS NEIGHBOUR ──
+     Brian, 3 December: "some look out of balance next to each other as some higher". They
+     did, because a drawing with a line to say was taller than one without, so the second
+     column's picture started below the first column's and the rows ran ragged.
+     The caption block is now given the height of a name, two lines and the share mark
+     whether or not the drawing fills it — the words are never cut to fit, only the space
+     beneath them is reserved, and every row on the phone now hangs on one line. */
   #root .record-cartoon-field .press-room .wall-room .press-sheet-rail {
     display: flex;
     flex-direction: column;
-    gap: 0.15rem;
+    gap: 0.12rem;
     width: 100%;
+    min-height: 5.75rem;
     margin: 0;
     padding: 0;
   }
@@ -69,6 +85,9 @@
     margin: 0;
     font: 750 0.92rem/1.25 var(--font-record-ui);
     letter-spacing: -0.012em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   #root .record-cartoon-field .press-room .wall-room .press-sheet-words {
     display: -webkit-box;

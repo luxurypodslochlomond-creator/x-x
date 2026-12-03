@@ -35,6 +35,20 @@ export default function PressWall({ visible = true }) {
     return () => clearTimeout(timer);
   }, [marked]);
 
+  // ── THE ENLARGED VIEW KNOWS THE WHOLE WALL ──────────────────────────────────
+  // The wall arrives sixteen at a time, and the close reading counted only what had
+  // arrived — so a reader who opened the sixteenth drawing was told "16 / 16", as though
+  // the room ended there while thirty-two drawings hung in it. Brian, 3 December: "it only
+  // shows 16 when you enlarge to show the rest". When the reader reaches the last drawing
+  // that has arrived, the next page is asked for, so turning on from it carries straight
+  // onto the drawings behind it instead of stopping at the edge of a page.
+  useEffect(() => {
+    if (reading === null) return;
+    if (reading < wall.cartoons.length - 1) return;
+    if (!wall.hasNextPage || wall.isFetchingNextPage) return;
+    wall.fetchNextPage();
+  }, [reading, wall.cartoons.length, wall.hasNextPage, wall.isFetchingNextPage, wall]);
+
   // A link from a cartoonist's own page — or one they sent to a gallery — carries the drawing's
   // id in the address, so the wall opens at that drawing rather than at the top of the room.
   const wanted = window.location.hash.startsWith('#drawing-') ? window.location.hash.slice(9) : requested || new URLSearchParams(window.location.search).get('drawing');
