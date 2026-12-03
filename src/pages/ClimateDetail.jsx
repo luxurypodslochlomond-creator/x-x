@@ -14,7 +14,6 @@ import EntryLanguageStatus from '@/components/climate/EntryLanguageStatus';
 import { useClimateCategories } from '@/hooks/useClimateCategories';
 import SignalCode from '@/components/climate/SignalCode';
 import SubjectMark from '@/components/climate/SubjectMark';
-import SignalBeacon from '@/components/climate/SignalBeacon';
 import RecordCitation from '@/components/climate/RecordCitation';
 import ShareCardButton from '@/components/climate/ShareCardButton';
 import SignedBy from '@/components/climate/SignedBy';
@@ -27,6 +26,7 @@ import { entryAddress } from '@/components/climate/recordSlug';
 import { verificationNoteOf } from '@/components/climate/verification';
 import VerificationControl from '@/components/admin/VerificationControl';
 import useRecordImage from '@/components/climate/useRecordImage';
+import RecordEntryHeroPlate from '@/components/climate/RecordEntryHeroPlate';
 import recordKindOf from '@/components/climate/recordKinds';
 
 const CATEGORIES = [
@@ -146,7 +146,13 @@ export default function ClimateDetail({ type: typeProp, id: idProp }) {
   const { chosen: lang } = useSiteLanguage();
   const tr = useEntryTranslation(record, lang);
   const { categories } = useClimateCategories();
-  const image = useRecordImage(record);
+  // ── THE ENTRY'S OWN PICTURE, OR NONE ───────────────────────────────────────────
+  // entryOnly, because the record's cover is not a picture of this entry. Without it the
+  // page fell through to the same painting of the whole earth on every entry that had no
+  // photograph of its own — three entries, one picture. What is left is the entry's own
+  // photograph, or a drawing a hand made about this entry; and where neither exists the
+  // page draws the entry itself (RecordEntryHeroPlate) rather than showing somebody else's.
+  const image = useRecordImage(record, { entryOnly: true });
 
   if (loading) {
     return (
@@ -335,14 +341,14 @@ export default function ClimateDetail({ type: typeProp, id: idProp }) {
           </div>
         </div>
       ) : (
-        <div className="relative min-h-[180px] lg:min-h-[300px] bg-[#f7f1e5] border-b-2 border-[#141210] flex flex-col items-center justify-center gap-3 px-5 lg:px-10 py-8">
+        <div className="relative h-64 lg:h-[420px] bg-[#f7f1e5] border-b-2 border-[#141210] overflow-hidden">
+          {/* The entry drawn from what the record knows about it — its subject, its place
+              and how well the claim stands — so it opens on a picture of itself rather than
+              on the record's cover, which every other photographless entry was wearing. */}
+          <RecordEntryHeroPlate entry={record} isSolution={isSolution} />
           <button onClick={back} aria-label={backLabel} title={backLabel} className="absolute top-4 left-4 min-w-11 h-11 px-3 gap-2 flex items-center justify-center bg-[#efe7d6] border-2 border-[#141210] text-[#141210] active:bg-[#e2602a] transition-colors z-10">
             <ArrowLeft className="w-5 h-5" /><span className="text-sm">{backLabel}</span>
           </button>
-          <SignalBeacon size={36} color="rgb(var(--record-kind-ink))" />
-          <span className={`text-[10px] font-black font-mono uppercase tracking-widest px-2 py-1 border border-[#141210] ${isSolution ? 'bg-record-botanical text-record-paper' : 'bg-record-red text-record-paper'}`}>
-            {isSolution ? 'Solution' : 'Crisis'}
-          </span>
         </div>
       )}
 
@@ -382,6 +388,15 @@ export default function ClimateDetail({ type: typeProp, id: idProp }) {
             </Link>
           </div>
         )}
+
+        {/* ── THE DRAWING SITS BESIDE THE ENTRY ──────────────────────────────────
+            Brian, 3 December: "when click coral bleaching etc why no cartoons or images?"
+            Where a drawing answers an entry it was already printed — at the very foot of the
+            page, behind the source block, the citation, the share card and the triangle, so
+            a reader had to scroll past everything to find the one picture made about the
+            thing they had just read. It is here now, while the entry is still in front of
+            them. A drawing is the entry's other face, not an appendix to it. */}
+        <DrawingsAbout entryId={record.id} />
 
         <VerificationControl entry={record} entityName="ClimateSolution" onSaved={setRecord} />
 
@@ -440,15 +455,6 @@ export default function ClimateDetail({ type: typeProp, id: idProp }) {
         />
 
         <WorkingGroupLine category={record.category} />
-
-        {/* A drawing that answers this entry shows here, because the room of cartoons and the
-            record are one thing: the drawing answers this entry, and this entry is where a
-            reader who cares about it already is.
-            It used to print for a crisis only. So a solution that had been drawn about — the
-            electric-vehicle entry, the renewables entry, the coastal-defence entry — showed
-            nothing at all, and every drawing tied to one was reachable from the wall alone.
-            Half a join is not a join. */}
-        <DrawingsAbout entryId={record.id} />
 
         <ClimateCommentSection entryId={record.id} entryType={record.entry_type} />
       </div>
