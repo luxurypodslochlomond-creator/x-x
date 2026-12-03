@@ -41,6 +41,31 @@ function isKnownCountryName(input) {
   return knownCountryNames.has(input.trim().toLowerCase());
 }
 
+// ── THE STAMP ────────────────────────────────────────────────────────────────
+// Brian, 3 December: "anything else you love or coolasfuck missing bro?" This was one.
+// Everything else the record prints is dated; its readership was not, so a reader could not
+// tell an hour-old figure from a year-old one, and a funder holding the page had no moment to
+// check it against. It carries the moment the count was read, in UK time, because that is
+// where the record is kept.
+function readStamp(ms) {
+  if (!ms) return null;
+  try {
+    const d = new Date(ms);
+    const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' }).format(d);
+    const time = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Europe/London' }).format(d);
+    return `${time}, ${day}`;
+  } catch {
+    return null;
+  }
+}
+
+// ── FIND YOUR PLACE ─────────────────────────────────────────────────────────
+// The second thing missing. A gazetteer is a long list, and there was no way to look for
+// your own country in it — you scrolled and hoped. This folds case and accents, so "brasil"
+// finds Brasil and "cote" finds Côte d'Ivoire, and a place with no reads answers plainly
+// instead of not answering at all.
+const foldPlace = (text) => String(text || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+
 // ── THE BREAKDOWN, AS A LEDGER RATHER THAN A LIST ──
 // Rows of name, number and bar read as a table, and a table is a column you scroll
 // forever. These are plates instead: the leading place given the full width and the
@@ -100,7 +125,8 @@ function Ledger({ rows, tone, href, label }) {
 export default function ClimateImpact({ embedded = false }) {
   // Shares one read of the numbers with the record's impact strip: tapping through
   // from the record shows them at once, and the page refreshes them behind the scenes.
-  const { data: stats, isPending, refetch } = useClimateImpactStats();
+  const { data: stats, isPending, refetch, dataUpdatedAt } = useClimateImpactStats();
+  const [find, setFind] = useState('');
   const [readerRegion, setReaderRegion] = useState('');
   const [savedRegion, setSavedRegion] = useState(false);
   const [countryNotice, setCountryNotice] = useState(false);
@@ -155,6 +181,14 @@ export default function ClimateImpact({ embedded = false }) {
   const countries = Array.isArray(stats?.countries) ? stats.countries : [];
   const regions = Array.isArray(stats?.regions) ? stats.regions : [];
 
+  // One line finds a place in either list, and the figure says when it was read.
+  const stamp = readStamp(dataUpdatedAt);
+  const q = foldPlace(find);
+  const shownRegions = q ? regions.filter((r) => foldPlace(r.region).includes(q)) : regions;
+  const shownCountries = q
+    ? countries.filter((c) => foldPlace(countryName(c.country)).includes(q) || foldPlace(c.country).includes(q))
+    : countries;
+
   return (
     <div className="record-reach-page min-h-screen bg-record-bone text-record-ink" style={{ fontFamily: 'var(--font-body)' }}>
       {/* The same bar, the same way back, as every other page of the record. */}
@@ -167,6 +201,39 @@ export default function ClimateImpact({ embedded = false }) {
       {(embedded || regions.length > 0) && (
         <div id="nations" className="record-page-plate px-4 lg:px-8 py-6 bg-record-paper">
           <div className="mx-auto max-w-[1100px]">
+            {/* When the figures were read, then the one line that finds a place in them. */}
+            <p className="mb-4 font-record-ui text-[11px] font-bold uppercase tracking-[0.16em] text-record-muted">
+              {stamp ? `Figures read at ${stamp}, UK time · they refresh every five minutes` : 'Reading the counts…'}
+            </p>
+            <div className="mb-5 flex flex-wrap items-end gap-x-4 gap-y-1">
+              <div className="flex-1 min-w-[220px] max-w-[340px]">
+                <label htmlFor="reach-find" className="block font-record-ui text-[11px] font-extrabold uppercase tracking-[0.2em] text-record-red">
+                  Find your place
+                </label>
+                <input
+                  id="reach-find"
+                  type="search"
+                  value={find}
+                  onChange={(e) => setFind(e.target.value)}
+                  placeholder="Scotland, Nigeria, Brasil…"
+                  autoComplete="off"
+                  className="mt-1 w-full border-0 border-b border-record-ink/30 bg-transparent px-0 py-2 font-body text-[15px] text-record-ink placeholder:text-record-muted/70 focus:border-record-ink focus:outline-none"
+                />
+              </div>
+              {q ? (
+                <button
+                  type="button"
+                  onClick={() => setFind('')}
+                  className="min-h-11 font-record-ui text-[11px] font-bold uppercase tracking-[0.16em] text-record-red underline underline-offset-4"
+                >
+                  Clear
+                </button>
+              ) : (
+                <p className="max-w-[46ch] font-body text-[13px] leading-relaxed text-record-muted">
+                  A country from a device, or a nation in a reader’s own word. Both are searched.
+                </p>
+              )}
+            </div>
             {/* A printed sub-head: the name in the record's own display face on a rule.
                 The little lucide glyph beside it was one more borrowed object on a page
                 that draws all of its own. */}
@@ -185,9 +252,13 @@ export default function ClimateImpact({ embedded = false }) {
               nations have no country code of their own. One reader naming one nation is counted on
               every entry they open, so this figure is usually one person reading, not a crowd.
             </p>
-            {regions.length === 0 && <p role="status" className="text-sm text-record-muted">{isPending ? 'Reading the counts…' : 'No reader-named nations yet.'}</p>}
+            {shownRegions.length === 0 && (
+              <p role="status" className="font-body text-sm text-record-muted">
+                {isPending ? 'Reading the counts…' : q ? `No reader has named “${find.trim()}” yet.` : 'No reader-named nations yet.'}
+              </p>
+            )}
             <Ledger
-              rows={regions}
+              rows={shownRegions}
               tone="red"
               href={(r) => `/ClimateReachPlace/nation/${encodeURIComponent(r.region)}`}
               label={(r) => r.region}
@@ -211,9 +282,13 @@ export default function ClimateImpact({ embedded = false }) {
               A country comes from a reader's device settings, not their IP address or a precise location. It may not be where they are physically reading. Missing places are not guessed.
               {countries.length === 1 && ' Only one country has been stated so far.'}
             </p>
-            {countries.length === 0 && <p role="status" className="text-sm text-record-muted">{isPending ? 'Reading the counts…' : 'No countries stated yet.'}</p>}
+            {shownCountries.length === 0 && (
+              <p role="status" className="font-body text-sm text-record-muted">
+                {isPending ? 'Reading the counts…' : q ? `Nothing has been read from a place matching “${find.trim()}” yet.` : 'No countries stated yet.'}
+              </p>
+            )}
             <Ledger
-              rows={countries}
+              rows={shownCountries}
               tone="orange"
               href={(c) => `/ClimateReachPlace/country/${c.country}`}
               label={(c) => countryName(c.country)}

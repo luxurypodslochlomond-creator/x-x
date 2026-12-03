@@ -11,6 +11,8 @@ import MapArtworkView from '@/components/climate/map/MapArtworkView';
 import ClimateImpact from '@/pages/ClimateImpact';
 import { useClimateImpactStats } from '@/hooks/useClimateImpactStats';
 import { reachPlaces } from '@/components/climate/reachPlaces';
+import useMapEntries from '@/components/climate/map/useMapEntries';
+import { resolveCoords } from '@/components/climate/countryCentroids';
 import '@/components/climate/unified-map.css';
 import '@/components/climate/map/map-workspace.css';
 
@@ -19,6 +21,21 @@ import '@/components/climate/map/map-workspace.css';
 export default function ClimateMapPage() {
   const { data } = useClimateImpactStats();
   const lights = useMemo(() => reachPlaces(data), [data]);
+
+  // ── WHAT IS NOT ON THE PLATE, COUNTED ────────────────────────────────────────
+  // The colophon has always said an entry without a place is not guessed onto the plate, and
+  // never said how many there are — so the promise had to be believed rather than checked.
+  // This reads the same query the plate reads (one cache, no second round trip) and prints
+  // the figure. It prints nothing at all when every published entry has not been seen, because
+  // a number worked out from a page of entries would be a guess wearing a figure's clothes.
+  const { data: mapData } = useMapEntries();
+  const unplaced = useMemo(() => {
+    const entries = mapData?.entries || [];
+    const total = mapData?.publishedTotal || 0;
+    if (!total || entries.length < total) return null;
+    const placed = entries.filter((e) => resolveCoords(e.country, e.region)).length;
+    return { total, unplaced: Math.max(0, total - placed) };
+  }, [mapData]);
 
   return (
     <div className="record-map-page record-unified-map text-record-ink">
@@ -110,6 +127,9 @@ export default function ClimateMapPage() {
         <p>
           Entry locations are approximate. An entry without a place stays on the record, but is not
           guessed onto the plate.{' '}
+          {unplaced
+            ? `${unplaced.unplaced} of the record’s ${unplaced.total} entries name no place, so they stand on the record without a mark here. `
+            : null}
           <Link to="/ClimateMethod">Method &amp; corrections →</Link>
         </p>
       </div>
