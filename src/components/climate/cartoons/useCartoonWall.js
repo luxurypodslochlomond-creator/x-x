@@ -57,6 +57,7 @@ export default function useCartoonWall(watch = false) {
     const keptAt = kept?.day ? new Date(kept.day).getTime() : 0;
     if (Date.now() - keptAt < 6 * 60 * 60 * 1000) return;
     let alive = true;
+    let warmTimer = null;
     (async () => {
       try {
         const all = [];
@@ -72,16 +73,28 @@ export default function useCartoonWall(watch = false) {
         if (!alive || !all.length) return;
         const cartoons = orderWall(all);
         localStorage.setItem(KEPT_WALL, JSON.stringify({ day: new Date().toISOString(), cartoons }));
-        cartoons.forEach((cartoon) => {
-          if (!cartoon.display_image_url) return;
+        // ── THE SWEEP WAITS ITS TURN ──────────────────────────────────────────
+        // This runs once every six hours and asks for the whole wall: 23 MB, because three
+        // of the drawings are print scans. Started the instant the page opened, it raced
+        // the drawings a reader was actually looking at — so the wall felt slower on the
+        // first visit of the day than on the second, when the cache was already warm, and
+        // the phone looked like the problem. It still happens, and every drawing still ends
+        // up held for the room with no signal; it simply waits until the wall has opened,
+        // and then asks for them one at a time instead of thirty-two at once.
+        const warmOne = (index) => {
+          if (!alive || index >= cartoons.length) return;
+          const cartoon = cartoons[index];
+          if (!cartoon.display_image_url) { warmOne(index + 1); return; }
           const picture = new Image();
+          picture.onload = picture.onerror = () => { if (alive) warmOne(index + 1); };
           picture.src = cartoon.display_image_url;
-        });
+        };
+        warmTimer = setTimeout(() => warmOne(0), 9000);
       } catch {
         // A full disk, a private window, or a picture that will not load: the wall keeps what it had.
       }
     })();
-    return () => { alive = false; };
+    return () => { alive = false; if (warmTimer) clearTimeout(warmTimer); };
   }, [wall.data, kept]);
   // Hung in the room's own order, not in the order rows were typed in.
   const keptDay = wall.isError && kept ? kept.day : null;
