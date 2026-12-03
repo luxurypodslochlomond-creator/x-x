@@ -73,8 +73,14 @@ html .climate-record.record-home-field .record-book {
     display: grid;
     grid-template-areas: 'title' 'summary' 'quotation' 'pass';
     min-height: 0;
-    gap: 1.1rem;
-    padding: 1.5rem 1.25rem;
+    /* ── THE THREE ROOMS HAVE TO BE ON THE FIRST SCREEN ─────────────────────────
+       Brian, 3 December: "if we can move crisis solutions actions up slightly means can
+       see when land in mobile bro… these are very important for us." Nothing moved out of
+       the opening and nothing was cut: the same voice, the same sentence, the same share
+       plate, set a little closer together, so the record's backbone is in the hand the
+       moment the page opens rather than one scroll under it. */
+    gap: .8rem;
+    padding: 1.1rem 1.25rem .9rem;
   }
   .record-home-page .record-home-title-block { display: contents; }
   .record-pages .record-home-page .record-opening-title {
@@ -101,7 +107,7 @@ html .climate-record.record-home-field .record-book {
     grid-template-columns: 44px minmax(0, 1fr);
     gap: .55rem;
     width: 100%;
-    padding-top: .75rem;
+    padding-top: .5rem;
     border-top: 1px solid rgb(var(--record-paper) / .25);
   }
   .record-home-page .record-home-quotation > p { grid-column: 2; grid-row: 1; margin: 0; text-align: start; }

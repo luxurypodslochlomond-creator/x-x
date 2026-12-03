@@ -22,6 +22,7 @@ import RecordReachDeferred from '@/components/climate/RecordReachDeferred';
 import RecordCover from '@/components/climate/RecordCover';
 import RecordSky from '@/components/climate/RecordSky';
 import RecordPagesPanel from '@/components/climate/RecordPagesPanel';
+import RecordRoomsBand from '@/components/climate/RecordRoomsBand';
 import RecordDesktopMenu from '@/components/climate/RecordDesktopMenu';
 
 import { recordAddress, recordOrigin } from '@/components/climate/recordAddress';
@@ -327,6 +328,13 @@ export default function ClimateLayout({ children, currentPage }) {
       {/* Only the page waits for its content. The shared masthead remains mounted;
           its mobile width is owned by the shared frame, not by individual pages. */}
       <main ref={readingRef} className="record-pages">
+        {/* ── WHAT THE RECORD IS MADE OF, SAID ON EVERY ROOM ──────────────────────
+            Crises, solutions and actions stood only on the front page, so a reader who
+            arrived on the wire, the wall or the map never met the record's backbone. The
+            same three rooms now head every other page — one line, the record's own marks,
+            the record's own counts — and each opens the room it names. The front page
+            keeps its full band, because there the three rooms are the page. */}
+        {!isRoom && currentPage !== 'TogetherChangeClimate' && <RecordRoomsBand />}
         {/* ── A ROOM THAT IS COMING, NOT A PAGE THAT HAS GONE ──────────────────────
             This used to print "LOADING · x = x" in the middle of the glass, at the size of
             a headline, every time a door was pressed — so the record told a reader it had

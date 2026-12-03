@@ -24,7 +24,9 @@
   #root .record-home-page .record-home-pass > span { font-size: .65rem; letter-spacing: .08em !important; }
 
   /* One compact, thumb-sized rail. The measured masthead offset remains authoritative. */
-  #root .record-home-page .record-home-doors { position: sticky; top: var(--record-masthead, 10rem); z-index: 30; margin: 0; background: rgb(var(--record-signal)); }
+  /* The masthead scrolls away on a handset now, so the rooms pin to the glass itself
+     rather than hanging a header's height below the top of it. */
+  #root .record-home-page .record-home-doors { position: sticky; top: 0; z-index: 30; margin: 0; background: rgb(var(--record-signal)); }
   #root .record-home-page .record-room-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); background: rgb(var(--record-signal)); }
   #root .record-home-page .record-room-cell { min-width: 0; border: 0; }
   #root .record-home-page .record-room-cell + .record-room-cell { border-inline-start: 1px solid rgb(var(--record-ink) / .18); }

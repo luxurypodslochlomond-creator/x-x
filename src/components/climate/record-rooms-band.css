@@ -1,0 +1,50 @@
+/* The record's backbone: three rooms, one line, at the head of every other page. */
+.record-rooms-band {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: rgb(var(--record-bone));
+  border-bottom: 1px solid rgb(var(--record-ink) / .18);
+}
+.record-rooms-room {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-width: 0;
+  min-height: 44px;
+  padding: .4rem .5rem;
+  color: rgb(var(--record-ink));
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.record-rooms-room + .record-rooms-room { border-inline-start: 1px solid rgb(var(--record-ink) / .14); }
+.record-rooms-room:is(:hover, :active) { background: rgb(var(--record-mark) / .06); }
+.record-rooms-room:focus-visible { outline: 2px solid rgb(var(--record-mark)); outline-offset: -2px; }
+.record-rooms-mark { display: flex; flex: none; align-items: center; }
+.record-rooms-name {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-family: var(--font-record-ui);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.record-rooms-count {
+  flex: none;
+  font-family: var(--font-record-ui);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  color: rgb(var(--record-muted));
+}
+@media (min-width: 640px) {
+  .record-rooms-band { max-width: 1100px; margin-inline: auto; border-block: 1px solid rgb(var(--record-ink) / .14); }
+  .record-rooms-name { font-size: 12px; letter-spacing: .1em; }
+  .record-rooms-room { min-height: 40px; }
+}
+@media (max-width: 639px) {
+  .record-rooms-band { border-bottom: 1px solid rgb(var(--record-ink) / .14); }
+  .record-rooms-mark svg { width: 18px; height: 18px; }
+}
