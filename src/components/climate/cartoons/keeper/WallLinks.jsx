@@ -24,10 +24,17 @@ export default function WallLinks() {
   const [said, setSaid] = useState('');
 
   const load = useCallback(async () => {
-    const [c, s, a] = await Promise.all([
+    const [c, s, a, n] = await Promise.all([
       base44.entities.ClimateCartoon.filter({ status: 'published' }, { sort: '-created_date', limit: 200 }),
       base44.entities.ClimateSolution.list('-created_date', 200),
       base44.entities.ClimateAction.list('-created_date', 200),
+      // ── THE WIRE, WHICH WAS MISSING ────────────────────────────────────────────
+      // Brian, 3 December: "why wire have no images in places, should cartoons be in there".
+      // They could not be, and this was why: a drawing could only be tied to a crisis, a
+      // solution or an action, so a cartoonist drawing about this week's news had nowhere to
+      // say so and the Wire could never receive a drawing. The Wire is one of the record's
+      // doors too, so it is on the list.
+      base44.entities.ClimateNews.filter({ status: 'published' }, { sort: '-created_date', limit: 200 }),
     ]);
     // A page and a plain list are both possible answers here, and reading the wrong one
     // would leave the picker empty on the one evening it is needed.
@@ -35,6 +42,7 @@ export default function WallLinks() {
     const solutions = rows(s);
     setDrawings(rows(c));
     setGroups([
+      { label: 'The Wire', items: rows(n) },
       { label: 'Climate crises', items: solutions.filter((e) => e.entry_type === 'climate_crisis') },
       { label: 'Solutions', items: solutions.filter((e) => e.entry_type !== 'climate_crisis') },
       { label: 'Actions', items: rows(a) },
@@ -75,8 +83,8 @@ export default function WallLinks() {
         Which entry does each drawing answer?
       </h1>
       <p className="mt-2 max-w-[52ch] text-[14px] leading-[1.65] text-record-muted" style={reading}>
-        A drawing that answers a crisis, a solution or an action opens that entry when a reader taps it — and the entry
-        shows the drawing underneath it. The record will not guess this for you, so it is said here, by hand, one at a
+        A drawing that answers a crisis, a solution, an action or a story on the Wire opens that entry when a reader
+        taps it — and the entry shows the drawing underneath it. The record will not guess this for you, so it is said here, by hand, one at a
         time. Nothing goes public until you choose it.
       </p>
       <p className="mt-2 max-w-[52ch] text-[13px] leading-[1.6] text-record-muted" style={reading}>
@@ -134,7 +142,7 @@ export default function WallLinks() {
                 {groups.map((group) => (
                   <optgroup key={group.label} label={`${group.label} · ${group.items.length}`}>
                     {group.items.map((entry) => (
-                      <option key={entry.id} value={entry.id}>{entry.title}</option>
+                      <option key={entry.id} value={entry.id}>{entry.title || entry.headline}</option>
                     ))}
                   </optgroup>
                 ))}

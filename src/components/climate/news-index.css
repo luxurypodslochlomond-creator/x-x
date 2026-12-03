@@ -99,7 +99,18 @@
 .news-authorship { padding: 1rem 0 0; }.news-authorship h2 { display: flex; align-items: center; gap: .5rem; font-size: 14px; font-weight: 700; letter-spacing: -.01em; color: rgb(var(--record-red)); }.news-authorship-people { display: grid; gap: .4rem; margin-top: .65rem; }.news-authorship details { padding: .5rem .8rem; border: 1px solid rgb(var(--record-ink)/.1); border-radius: 12px; }.news-authorship summary { display: flex; align-items: center; justify-content: space-between; gap: .65rem; min-height: 38px; cursor: pointer; list-style: none; }.news-authorship summary::-webkit-details-marker { display: none; }.news-authorship summary strong { display: block; font-size: 12px; }.news-authorship small { display: block; margin-top: .2rem; color: rgb(var(--record-muted)); font-size: 11px; }.news-authorship details p { margin-block: .7rem; font-size: 13px; line-height: 1.6; color: rgb(var(--record-muted)); }.news-authorship details a { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; font-size: 12px; color: rgb(var(--record-red)); }.news-authorship details[open] summary > svg { transform: rotate(180deg); }
 .news-rows { display: grid; grid-template-columns: minmax(0,1fr); gap: .8rem; }.news-row { display: flex; flex-direction: column; min-width: 0; padding: 1.1rem; border: 1px solid rgb(var(--record-ink)/.13); border-radius: 18px; background: rgb(var(--record-bone)/.25); }.news-row-thumb { display: block; overflow: hidden; margin-bottom: .9rem; border-radius: 12px; }.news-row-thumb img { width: 100%; max-height: 260px; object-fit: contain; }.news-row-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; color: rgb(var(--record-muted)); }.news-row-meta > svg { color: rgb(var(--record-mark)); flex-shrink: 0; }
 /* The subject's own mark, standing in the entry's line where no picture was supplied. */
-.news-row-meta .news-row-mark { display: flex; align-items: center; flex-shrink: 0; }.news-row-when { font-size: 11px; line-height: 1.4; }.news-row-heading { margin-top: .85rem; font-size: 22px; font-weight: 700; line-height: 1.18; letter-spacing: -.025em; text-transform: none; }.news-row-excerpt { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: .6rem; font-size: 14px; line-height: 1.6; color: rgb(var(--record-muted)); }.news-row-source { margin-top: .85rem; font-size: 11px; line-height: 1.6; color: rgb(var(--record-muted)); overflow-wrap: anywhere; }.news-row-actions { margin-top: auto; padding-top: .7rem; }
+/* ── THE ROW'S MARK IS A STAMP ON THE DOCUMENT, NOT A THUMBNAIL ─────────────────
+   Brian, 3 December: "why wire still have empty images". A picture-less row used to hold a
+   20px glyph in the colour of the paper around it, which reads as a smudge where a picture
+   should be. It is now a small ink stamp with the mark in paper — the same object as the
+   lead's plate, at the size a stamp is. A document with a stamp on it is a document; a
+   document with a gap in it is a fault. */
+.news-row-meta .news-row-mark {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 1.85rem; height: 1.85rem; background: rgb(var(--record-ink));
+}
+.news-row-meta .news-row-mark svg { color: rgb(var(--record-paper)); }
+.news-row-meta .news-row-mark svg path:last-child { color: rgb(var(--record-signal)); }.news-row-when { font-size: 11px; line-height: 1.4; }.news-row-heading { margin-top: .85rem; font-size: 22px; font-weight: 700; line-height: 1.18; letter-spacing: -.025em; text-transform: none; }.news-row-excerpt { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: .6rem; font-size: 14px; line-height: 1.6; color: rgb(var(--record-muted)); }.news-row-source { margin-top: .85rem; font-size: 11px; line-height: 1.6; color: rgb(var(--record-muted)); overflow-wrap: anywhere; }.news-row-actions { margin-top: auto; padding-top: .7rem; }
 .news-load-more { display: flex; align-items: center; justify-content: center; gap: .6rem; min-height: 48px; width: 100%; margin-top: 1rem; padding: .7rem; border: 1px solid rgb(var(--record-ink)/.18); border-radius: 13px; font-size: 14px; font-weight: 700; }.news-load-more:disabled { opacity: .5; }
 .news-state { display: flex; align-items: center; justify-content: center; gap: .7rem; padding-block: 3rem; font-size: 14px; line-height: 1.6; color: rgb(var(--record-muted)); }
 .news-searching { margin: -.6rem 0 1rem; font-size: 12px; line-height: 1.5; color: rgb(var(--record-muted)); }.news-text-action { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; color: rgb(var(--record-red)); font-size: 13px; }
@@ -151,24 +162,32 @@
 .news-mark { margin: 0 0 .9rem; }
 .news-mark-plate {
   display: flex; align-items: center; justify-content: center;
-  min-height: 4.75rem; padding: .65rem; border-radius: 12px;
-  background: rgb(var(--record-bone)); border: 1px solid rgb(var(--record-ink) / .12);
+  min-height: 4.75rem; padding: .65rem;
+  background: rgb(var(--record-bone));
 }
-.news-mark-kind { display: flex; color: rgb(var(--record-ink)); }
+
+/* ── THE MARK IS PRINTED IN THE COLOUR OF ITS OWN GROUND'S OPPOSITE ──────────────
+   This is the whole fault, in one line. The mark's component carries its own colour, and the
+   plate's colour was added on top of it, so on an ink plate the glyph was drawn in ink and the
+   lead of the Wire read as a black box with nothing in it. The plate now states the mark's
+   colour itself: paper for the drawing, signal for its one part. Two colours, one element,
+   decided in one place. */
+.news-mark-ink { display: flex; }
+.news-mark-ink svg { color: rgb(var(--record-paper)); }
+.news-mark-ink svg path:last-child { color: rgb(var(--record-signal)); }
 .news-mark .news-credit { margin-top: .4rem; }
 
 /* ── THE LEAD'S PLATE IS PRINTED, NOT A HOLE ─────────────────────────────────────
-   This was a pale empty box with a small glyph in the middle and a line under it apologising
-   for not being a photograph — the exact shape of a picture that failed to load, which is why
-   the wire felt broken while nothing was actually broken. It is now the same object as the
+   It was a pale empty box with a small glyph in the middle and a line under it apologising for
+   not being a photograph — the exact shape of a picture that failed to load, which is why the
+   wire felt broken while nothing was actually broken. It is now the same object as the
    record's other dark plates: ink ground, the mark drawn large in paper with its one part in
    signal, and the subject's own name set beneath it. A thing printed on purpose. */
 .news-mark-plate--lead {
   flex-direction: column; gap: 1.1rem;
   min-height: clamp(12rem, 34vw, 20rem); padding: 2rem 1.5rem;
-  border: 0; border-radius: 0; background: rgb(var(--record-ink));
+  background: rgb(var(--record-ink));
 }
-.news-mark-plate--lead svg path:last-child { color: rgb(var(--record-signal)); }
 .news-mark-name {
   font-family: var(--font-display); font-weight: 700; text-transform: uppercase;
   font-size: clamp(1.3rem, 2vw, 2rem); line-height: 1.02; letter-spacing: -.02em;

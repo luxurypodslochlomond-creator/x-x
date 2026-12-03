@@ -173,12 +173,18 @@ html .climate-record[data-record-page="ClimateWire"] .record-book {
 #record-wire .wire-hero-foot a { color: rgb(var(--record-signal)); text-decoration: underline; text-underline-offset: .2em; }
 
 /* ── THE READING, ON A SHEET LAID ON THE PAINTING ─────────────────────────────── */
+/* ── THE SHEET IS BOUND TO THE BAND, NOT FLOATING BELOW IT ───────────────────────
+   Brian, 3 December: "why feel disconnected". Part of the answer was physical: the dark
+   opening band ended in a yellow rule, then a strip of the painting showed through, then the
+   paper sheet began again with a red rule of its own — two edges and a gap, which is what a
+   page looks like when two pages have been stapled together. The sheet now sits flush under
+   the band, so the yellow rule is the single seam between ink and paper and the two are one
+   object. Nothing is removed; the gap is. */
 #record-wire .news-index {
   max-width: 68rem;
-  margin: 1.15rem auto 2rem;
+  margin: 0 auto 2rem;
   padding: 2.2rem clamp(1rem, 3vw, 2.4rem) 2.4rem;
   background: rgb(var(--record-paper) / .98);
-  border-top: 3px solid rgb(var(--record-mark));
 }
 #record-wire .news-index :is(a, button, input, summary):focus-visible {
   outline: 2px solid rgb(var(--record-mark));
@@ -250,22 +256,24 @@ html .climate-record[data-record-page="ClimateWire"] .record-book {
 }
 .news-index .wire-subjects ul::-webkit-scrollbar { display: none; }
 .news-index .wire-subjects li { flex: 0 0 auto; }
+/* ── A HAND OF MARKS, NOT A TOOLBAR ─────────────────────────────────────────────
+   These were thirty-four bordered buttons in a wrapping grid — a dashboard's filter strip,
+   which is the one object this record is not, and the biggest single reason the top of the
+   Wire felt stitched on rather than printed. The marks are the record's own drawings, so they
+   are shown as the record shows them everywhere else: bare, one line, the chosen one marked in
+   the record's red. Same hand, same order, same list as the record's front page. */
 .news-index .wire-subject {
-  display: inline-flex; align-items: center; gap: .45rem;
-  min-height: 2.5rem; padding: .35rem .7rem;
-  border: 1px solid rgb(var(--record-ink) / .35);
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.75rem; height: 2.75rem;
+  border: 0; border-bottom: 2px solid transparent;
   background: transparent; color: rgb(var(--record-ink));
-  font-family: var(--font-record-ui); font-size: .76rem; font-weight: 700;
-  letter-spacing: .01em; white-space: nowrap; cursor: pointer;
-  transition: background 120ms ease, border-color 120ms ease;
+  cursor: pointer;
+  transition: border-color 120ms ease;
 }
-.news-index .wire-subject:hover { border-color: rgb(var(--record-mark)); }
-.news-index .wire-subject[data-on] {
-  background: rgb(var(--record-ink)); color: rgb(var(--record-paper));
-  border-color: rgb(var(--record-ink));
-}
-.news-index .wire-subject[data-on] svg { color: rgb(var(--record-paper)); }
-.news-index .wire-subject[data-on] svg path:last-child { color: rgb(var(--record-signal)); }
+.news-index .wire-subject svg { color: rgb(var(--record-ink)); }
+.news-index .wire-subject:hover { border-bottom-color: rgb(var(--record-ink) / .3); }
+.news-index .wire-subject[data-on] { border-bottom-color: rgb(var(--record-mark)); }
+.news-index .wire-subject[data-on] svg path:last-child { color: rgb(var(--record-mark)); }
 .news-index .wire-subject:focus-visible { outline: 2px solid rgb(var(--record-mark)); outline-offset: 2px; }
 /* The one line that keeps the week and the record apart, and joins them. */
 .news-index .wire-subject-elsewhere {
@@ -275,5 +283,6 @@ html .climate-record[data-record-page="ClimateWire"] .record-book {
   color: rgb(var(--record-red)); text-decoration: underline; text-underline-offset: 2px;
 }
 @media (min-width: 1024px) {
-  .news-index .wire-subjects ul { flex-wrap: wrap; overflow-x: visible; }
+    /* One line on a wide screen too: a rail that wraps grows taller than the list it narrows. */
+  .news-index .wire-subjects ul { flex-wrap: nowrap; overflow-x: auto; }
 }

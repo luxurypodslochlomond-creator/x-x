@@ -209,6 +209,18 @@ export default async function (req: Request): Promise<Response> {
             ? (solution.entry_type === 'climate_crisis' ? 'climate_crisis' : 'solution')
             : 'action';
         }
+        // ── AND THE WIRE, WHICH IS ALSO ONE OF THE RECORD'S DOORS ────────────────
+        // A story is not a crisis, a solution or an action, so it is resolved last and named
+        // as what it is — but resolved the same way, against the record itself, and only
+        // when it is published. A drawing sent from a Wire entry now comes back to it.
+        if (!crisis_id) {
+          const story = await base44.asServiceRole.entities.ClimateNews.get(askedEntry).catch(() => null);
+          if (story && story.status === 'published') {
+            crisis_id = story.id;
+            crisis_title = clean(story.headline, 160);
+            crisis_type = 'news';
+          }
+        }
       }
 
       // ── THE GOAL IT WAS SENT FROM ───────────────────────────────────────────────
@@ -310,20 +322,35 @@ export default async function (req: Request): Promise<Response> {
 
       let entry: any = null;
       let kind = '';
+      let entryTitle = '';
       const solution = await base44.asServiceRole.entities.ClimateSolution.get(entryId).catch(() => null);
       if (solution) {
         entry = solution;
         kind = solution.entry_type === 'climate_crisis' ? 'climate_crisis' : 'solution';
+        entryTitle = clean(solution.title, 200);
       } else {
         const action_ = await base44.asServiceRole.entities.ClimateAction.get(entryId).catch(() => null);
         if (action_) {
           entry = action_;
           kind = 'action';
+          entryTitle = clean(action_.title, 200);
+        } else {
+          // ── A DRAWING MAY ANSWER A STORY ON THE WIRE ─────────────────────────────
+          // The join knew the record's three doors and not the room where the newest things
+          // arrive, so the Wire could never receive a drawing — which is why its entries wore
+          // the record's mark and nothing else. A story is resolved here the same way the
+          // others are: by the record itself, by its own headline, and only when published.
+          const story = await base44.asServiceRole.entities.ClimateNews.get(entryId).catch(() => null);
+          if (story && story.status === 'published') {
+            entry = story;
+            kind = 'news';
+            entryTitle = clean(story.headline, 200);
+          }
         }
       }
       if (!entry) return Response.json({ error: 'That entry is not on the record.' }, { status: 404 });
 
-      const crisis_title = clean(entry.title, 200);
+      const crisis_title = entryTitle;
       await base44.asServiceRole.entities.ClimateCartoon.update(id, {
         crisis_id: entryId,
         crisis_title,

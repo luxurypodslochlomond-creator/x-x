@@ -1,7 +1,7 @@
 {
   "name": "ClimateCartoon",
   "type": "object",
-  "description": "A drawing given to the record for the room of cartoons, opened for Janine's workshop on 29 November 2026. Every drawing carries the same three things: who drew it, where it came from, and one line in the drawer's own words on what it is for. A drawing may also answer one entry on the record \u2014 the crisis it is looking at \u2014 and then the crisis and the drawing point at each other. A drawing may also be offered for one of the seventeen goals, from that goal's own panel, and then it is filed against that goal in the sender's own word. A drawing sent in from the open page waits for a keeper: nothing goes on the wall because it was typed into a table with the word 'published' in its hand. The record's machine may add one line about what it can see in a drawing; that line is kept separately from the drawer's words, because a machine's reading is not a person's, and it is labelled as what it is. The sender's own email is kept so the record can reach them about their drawing, and is never shown to a reader.",
+  "description": "A drawing given to the record for the room of cartoons, opened for Janine's workshop on 29 November 2026. Every drawing carries the same three things: who drew it, where it came from, and one line in the drawer's own words on what it is for. A drawing may also answer one entry on the record \u2014 a crisis, a solution, an action, or since 3 December an entry on the Wire \u2014 and then the entry and the drawing point at each other. A drawing may also be offered for one of the seventeen goals, from that goal's own panel, and then it is filed against that goal in the sender's own word. A drawing sent in from the open page waits for a keeper: nothing goes on the wall because it was typed into a table with the word 'published' in its hand. The record's machine may add one line about what it can see in a drawing; that line is kept separately from the drawer's words, because a machine's reading is not a person's, and it is labelled as what it is. The sender's own email is kept so the record can reach them about their drawing, and is never shown to a reader.",
   "properties": {
     "title": {
       "type": "string",
@@ -33,7 +33,7 @@
     },
     "crisis_id": {
       "type": "string",
-      "description": "The entry on the record this drawing answers \u2014 a climate crisis, a solution or an action, when a keeper says so. Resolved against the record by its own server, never taken on trust from a browser: an id that is not a published entry leaves the drawing unlinked rather than putting a wrong headline under somebody's work. Empty means the drawing stands on the wall on its own, which most drawings do."
+      "description": "The entry on the record this drawing answers \u2014 a climate crisis, a solution, an action, or an entry on the Wire, when a keeper says so. Resolved against the record by its own server, never taken on trust from a browser: an id that is not a published entry leaves the drawing unlinked rather than putting a wrong headline under somebody's work. Empty means the drawing stands on the wall on its own, which most drawings do."
     },
     "crisis_title": {
       "type": "string",
@@ -44,14 +44,16 @@
       "enum": [
         "climate_crisis",
         "solution",
-        "action"
+        "action",
+        "news"
       ],
       "enumColors": [
         "red",
         "green",
-        "blue"
+        "blue",
+        "purple"
       ],
-      "description": "Which of the record's three doors the tied entry lives behind \u2014 a crisis, a solution or an action \u2014 so the drawing opens the right one. Read off the entry itself by the record's server when the link was made, never chosen by a browser. Empty on a drawing that is not tied to anything, and on the older links made before this was kept, which were all crises."
+      "description": "Which door the tied entry lives behind \u2014 a crisis, a solution, an action, or a story on the Wire \u2014 so the drawing opens the right one. Read off the entry itself by the record's server when the link was made, never chosen by a browser. Empty on a drawing that is not tied to anything, and on the older links made before this was kept, which were all crises."
     },
     "goal": {
       "type": "number",
