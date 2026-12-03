@@ -387,6 +387,9 @@ export const ELSEWHERE_NAV = [
   // repeats the masthead teaches a reader that neither one matters.
   { label: 'The founder', to: '/ClimateFounder', what: 'Janine M. H. Selendy, and the record she asked for.' },
   { label: 'Become a witness', to: '/ClimateFellows', what: 'What reading for the record involves, and how to ask to take part.' },
+  // The page a volunteer is sent on their first day. It sits beside the one that asks people
+  // to join, because the two questions are one: what is this, and how do I put something in.
+  { label: 'Adding to the record', to: '/ClimateAdding', what: 'What counts as a crisis or a solution, the one rule, and what happens after you send it.' },
   // ── THE ROLL, AND WHY IT IS A DOOR HERE AND NOT ON THE RAIL ────────────────
   // The founder, 13 November: something coolasfuck for the checkers and volunteers that
   // is not a social network — their names, their own words, and the work that is actually

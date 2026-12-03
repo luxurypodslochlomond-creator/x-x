@@ -215,6 +215,9 @@ const ClimateWireEntryPage = React.lazy(() => import('./pages/ClimateWireEntry')
 // One wire entry's own name as its address: /wire/antarctic-ozone-hole-closes
 const ClimateWireShortPage = React.lazy(() => import('./pages/ClimateWireShort'));
 const ClimateGuidePage = React.lazy(() => import('./pages/ClimateGuide'));
+// The page Janine sends to a volunteer on their first day — what counts, the one rule and
+// what happens after they send it. One address, so it can be pasted into a message.
+const ClimateAddingPage = React.lazy(() => import('./pages/ClimateAdding'));
 // ── THE TEACHING GAME ──
 // Janine, 1 December: tie climate in with teaching games, on the platform. It deals real
 // entries from the record, so it has no content of its own to go stale.
@@ -517,6 +520,12 @@ const AuthenticatedApp = () => {
           short one, because the card is what actually gets passed on. */}
       <Route path="/wire/:slug" element={<ClimateLayout currentPage="ClimateWire"><ClimateWireShortPage /></ClimateLayout>} />
       <Route path="/ClimateGuide" element={<ClimateLayout currentPage="ClimateGuide"><ClimateGuidePage /></ClimateLayout>} />
+      {/* ── THE PAGE A VOLUNTEER IS SENT ──
+          Janine is bringing Chloe and others in to add solutions and crises. This is the one
+          address she can send them: what counts, the one rule, and what happens after they
+          send it. /add is the short door, because it gets typed into a message by hand. */}
+      <Route path="/ClimateAdding" element={<ClimateLayout currentPage="ClimateAdding"><ClimateAddingPage /></ClimateLayout>} />
+      <Route path="/add" element={<Navigate to="/ClimateAdding" replace />} />
       {/* ── THREE DOORS — the teaching game ──
           /play is the address a child is given: sayable, typeable, and short enough to read
           out in a classroom. It wears the record's shell, because the game is the record's. */}

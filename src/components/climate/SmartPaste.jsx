@@ -46,7 +46,13 @@ export default function SmartPaste({ kind, accept, onParsed, note, categories, c
   const Wrapper = compact ? 'details' : 'div';
   return (
     <Wrapper className={compact ? 'contribution-optional mb-4' : 'mb-5 border-l-2 border-l-[#e2602a] pl-4 py-1'}>
-      {compact && <summary>Use a link or an email instead <span className="text-xs font-normal text-record-muted">Optional</span></summary>}
+      {/* ── THE FAST WAY IN IS NOT AN OPTIONAL EXTRA ──────────────────────────────
+          Janine is bringing volunteers in to add solutions and crises, and a volunteer
+          arrives holding a link. This box was folded shut and labelled "Optional", which
+          reads as a footnote for people who could not manage the form — so the fastest path
+          on the whole record was the one a newcomer was least likely to open. Same box, same
+          behaviour, same folding: the line now says what it is for. */}
+      {compact && <summary>Have a link or an email? Paste it and this fills itself <span className="text-xs font-normal text-record-muted">Fastest</span></summary>}
       <div>
       {!compact && <div className="flex items-center gap-2 mb-2">
         <Wand2 className="w-3.5 h-3.5 text-[#e2602a] flex-shrink-0" />
