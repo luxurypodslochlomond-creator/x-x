@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import SubjectMark from '@/components/climate/SubjectMark';
 import { useClimateCategories } from '@/hooks/useClimateCategories';
 
@@ -19,6 +20,7 @@ import { useClimateCategories } from '@/hooks/useClimateCategories';
 export default function WireSubjects({ subject, onSubjectChange }) {
   const { categories } = useClimateCategories();
   const doors = [{ id: 'all', label: 'Every subject' }, ...(categories || [])];
+  const chosen = (categories || []).find((category) => category.id === subject);
   return (
     <div className="wire-subjects">
       <ul aria-label="Narrow the Wire by subject">
@@ -37,6 +39,23 @@ export default function WireSubjects({ subject, onSubjectChange }) {
           </li>
         ))}
       </ul>
+      {/* ── THE WEEK IS NOT THE RECORD ─────────────────────────────────────────────
+          Brian, 3 December: "if we have every subject on the wire do we need it on the
+          commons?" Yes, because these two rows answer different questions and only one of
+          them can be answered by news. This row says what has ARRIVED about a subject — a
+          week of it, at most. The record's own contents say what it HOLDS about that
+          subject, ever: every solution, crisis and action filed under it, including the
+          ones no journalist has written about and the ones that arrived before the wire
+          existed. A reader who picks seagrass here and finds nothing must not conclude the
+          record knows nothing about seagrass — so the moment a subject is chosen, this line
+          says which of the two they are reading and opens the other one. */}
+      {chosen && (
+        <p className="wire-subject-elsewhere">
+          This is the news on {chosen.label}.
+          {' '}
+          <Link to={`/ClimateSearch?q=${encodeURIComponent(chosen.label)}`}>Everything the record holds on it →</Link>
+        </p>
+      )}
     </div>
   );
 }

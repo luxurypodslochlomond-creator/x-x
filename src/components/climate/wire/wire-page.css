@@ -267,6 +267,13 @@ html .climate-record[data-record-page="ClimateWire"] .record-book {
 .news-index .wire-subject[data-on] svg { color: rgb(var(--record-paper)); }
 .news-index .wire-subject[data-on] svg path:last-child { color: rgb(var(--record-signal)); }
 .news-index .wire-subject:focus-visible { outline: 2px solid rgb(var(--record-mark)); outline-offset: 2px; }
+/* The one line that keeps the week and the record apart, and joins them. */
+.news-index .wire-subject-elsewhere {
+  margin: .45rem 0 0; font-size: 12px; line-height: 1.5; color: rgb(var(--record-muted));
+}
+.news-index .wire-subject-elsewhere a {
+  color: rgb(var(--record-red)); text-decoration: underline; text-underline-offset: 2px;
+}
 @media (min-width: 1024px) {
   .news-index .wire-subjects ul { flex-wrap: wrap; overflow-x: visible; }
 }
