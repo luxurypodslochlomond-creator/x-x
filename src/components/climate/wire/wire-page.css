@@ -289,7 +289,13 @@ html .climate-record[data-record-page="ClimateWire"] .record-book {
    instead of hidden. A hand with the empty fingers cut off would tell a reader nothing about
    the record and something false about the world; this says plainly that there is no news
    under it this week, which is the truth. */
-.news-index .wire-subject[data-empty] svg { color: rgb(var(--record-ink) / .26); }
+/* Drawn, not ghosted. At a quarter ink these read as disabled buttons — a row of dead
+   controls, which is the opposite of what the hand is for. At just under half they read as
+   the record's own marks with less ink on them, which is exactly what they are: present,
+   and quiet because there is no news under them this week. The red detail is dimmed with
+   the rest, so an empty mark never shows one live red finger. */
+.news-index .wire-subject[data-empty] svg { color: rgb(var(--record-ink) / .42); }
+.news-index .wire-subject[data-empty] svg path:last-child { color: rgb(var(--record-mark) / .35); }
 .news-index .wire-subject[data-empty]:hover { border-bottom-color: rgb(var(--record-ink) / .3); }
 .news-index .wire-subject:focus-visible { outline: 2px solid rgb(var(--record-mark)); outline-offset: 2px; }
 /* The one line that keeps the week and the record apart, and joins them. */
