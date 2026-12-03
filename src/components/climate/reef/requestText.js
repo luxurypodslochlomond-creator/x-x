@@ -8,7 +8,10 @@
 // contact page, and a made-up address is a letter that never arrives.
 
 export const ORIGIN_URL = 'https://www.barrierreef.org/the-reef/threats';
-export const PLATFORM_URL = 'https://cb51.io/TogetherChangeClimate';
+// Brian, 3 December: "mind we are https://uf51.love/ then climate pages." The record lives on
+// its own address, so a letter that leaves the record sends a reader to the record and not to
+// the building's front door.
+export const PLATFORM_URL = 'https://uf51.love/TogetherChangeClimate';
 
 export const REQUEST_SUBJECT =
   'Request to quote your Reef threats page, and for a photograph and its credit line';
@@ -45,7 +48,7 @@ Thank you, and yes, this is a good one.
 
 I have read the Foundation's page and drafted the entry from it rather than from anything I already knew: that climate change is the greatest threat facing the Reef, that there have been five mass bleaching events in the last eight years, and that rising water temperatures, poorer water quality from sediment run-off and pollution, more severe cyclones and crown-of-thorns outbreaks are combining into what the Foundation itself calls a perfect storm. All of it in their words, with their page named as the origin and linked.
 
-The draft request to them is on the same sheet, ready to copy, and the entry is on that sheet too: https://cb51.io/reef . It asks for one or more of their photographs and the credit line, says the platform is in test phase, states its purpose, and carries the mantra. It goes to their general enquiries address, info@barrierreef.org, which is printed on their own contact page, and a name and role are added at the foot by hand before it is sent.
+The draft request to them is on the same sheet, ready to copy, and the entry is on that sheet too: https://uf51.love/reef . It asks for one or more of their photographs and the credit line, says the platform is in test phase, states its purpose, and carries the mantra. It goes to their general enquiries address, info@barrierreef.org, which is printed on their own contact page, and a name and role are added at the foot by hand before it is sent.
 
 The two things you noted are done. You are named as the submitter on the entry, and it carries a photograph now: a CC0 one, which reserves no rights at all, credited to the photographer who made it. Their own pictures are still asked for, and if they would rather we used one of theirs, it replaces this one.
 

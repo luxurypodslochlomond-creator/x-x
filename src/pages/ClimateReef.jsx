@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
 import ClimateRecordShell from '@/components/climate/ClimateRecordShell';
 import CopyLine from '@/components/climate/CopyLine';
+import useKeeper from '@/components/climate/useKeeper';
 import { NOTE_TO_JANINE, ORIGIN_URL, REQUEST_FULL, REQUEST_PARAGRAPHS } from '@/components/climate/reef/requestText';
 import '@/components/climate/reef/reef-page.css';
 
@@ -30,6 +31,14 @@ const STILL_OPEN = [
 
 export default function ClimateReef() {
   const [entry, setEntry] = useState(null);
+  // Who may read the note to her: a custodian of the record, or whoever keeps it. Asked of the
+  // record itself, so a keeper who is not an administrator of the building still opens it.
+  const isKeeper = useKeeper();
+  const [isAdmin, setIsAdmin] = useState(false);
+  useEffect(() => {
+    base44.auth.me().then((u) => setIsAdmin(u?.role === 'admin')).catch(() => {});
+  }, []);
+  const canReadNote = isKeeper || isAdmin;
 
   useEffect(() => {
     let live = true;
@@ -87,12 +96,27 @@ export default function ClimateReef() {
         </div>
       </section>
 
+      {/* ── A NOTE TO A PERSON IS NOT A PAGE FOR THE WORLD ─────────────────────────
+          Brian, 3 December: "you sure not causing headaches here by putting info in public about
+          emails we are sending?" He was right to stop me. The draft request to the Foundation
+          stays open on this sheet, because Janine was sent the sheet to read it before it goes.
+          The note back to her is a letter between two people, so it prints only for a custodian
+          of the record; everybody else is told plainly why it is not here. */}
       <section className="reef-section">
         <p className="reef-page-heading">The note back to Janine</p>
-        <div className="reef-letter">{NOTE_TO_JANINE}</div>
-        <div className="mt-3">
-          <CopyLine text={NOTE_TO_JANINE} label="Copy the note" />
-        </div>
+        {canReadNote ? (
+          <>
+            <div className="reef-letter">{NOTE_TO_JANINE}</div>
+            <div className="mt-3">
+              <CopyLine text={NOTE_TO_JANINE} label="Copy the note" />
+            </div>
+          </>
+        ) : (
+          <p className="reef-lede">
+            A letter to a person, so it is not printed on an open page. It goes to her by email,
+            and a custodian of the record can read and copy it here.
+          </p>
+        )}
       </section>
 
       <section className="reef-section">
