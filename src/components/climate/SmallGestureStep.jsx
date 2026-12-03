@@ -37,20 +37,20 @@ export default function SmallGestureStep({ gesture, index, onAdd }) {
     <article
       ref={ref}
       id={id}
-      className={`flex flex-col border border-record-ink/25 bg-record-paper p-4 text-record-ink ${
-        index === 0 ? 'md:col-span-2 xl:col-span-3' : ''
+      className={`flex flex-col border border-record-ink/25 border-t-[3px] border-t-record-mark bg-record-paper text-record-ink ${
+        index === 0 ? 'p-5 md:col-span-2 xl:col-span-3' : 'p-4'
       }`}
       style={{ scrollMarginTop: 'calc(var(--record-masthead, 7rem) + 7rem)' }}
     >
       <div className="flex items-start gap-3">
-        <span className="shrink-0" aria-hidden="true"><GestureMark slug={gesture.slug} size={44} /></span>
+        <span className="shrink-0" aria-hidden="true"><GestureMark slug={gesture.slug} size={index === 0 ? 64 : 44} /></span>
         <div className="min-w-0 flex-1">
-          <h3 className="mt-0.5 font-display text-lg font-bold uppercase leading-tight">{gesture.label}</h3>
-          <p className="mt-1 text-sm leading-relaxed text-record-muted">{gesture.start}</p>
+          <h3 className={`mt-0.5 font-display font-bold uppercase leading-tight ${index === 0 ? 'text-2xl' : 'text-lg'}`}>{gesture.label}</h3>
+          <p className={`mt-1 leading-relaxed text-record-muted ${index === 0 ? 'text-[15px]' : 'text-sm'}`}>{gesture.start}</p>
         </div>
       </div>
 
-      <p className={`mt-3 text-base leading-relaxed ${index === 0 ? 'max-w-[70ch]' : ''}`}>{gesture.step}</p>
+      <p className={`mt-3 leading-relaxed ${index === 0 ? 'max-w-[70ch] text-[17px]' : 'text-base'}`}>{gesture.step}</p>
 
       <div className="mt-auto pt-3">
         {gesture.href && (
@@ -62,14 +62,14 @@ export default function SmallGestureStep({ gesture, index, onAdd }) {
             </a>
           )
         )}
-        <p className="mt-2 font-mono text-xs text-record-muted">
+        <p className="mt-2 font-mono text-[11px] leading-relaxed text-record-muted">
           {gesture.href ? `Guide: ${gesture.source}.` : `Source: ${gesture.source}.`} First step written by the record.
         </p>
         {onAdd && (
           <button
             type="button"
             onClick={() => onAdd(gesture.label)}
-            className="mt-3 inline-flex min-h-11 items-center gap-2 border-2 border-record-ink bg-record-paper px-3 py-2 font-body text-sm font-bold text-record-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-record-mark"
+            className="mt-3 inline-flex min-h-11 items-center gap-1.5 border-b border-record-ink/40 font-body text-sm font-bold text-record-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-record-mark"
           >
             <span aria-hidden="true" className="font-mono text-base leading-none text-record-mark">+</span>
             Add this to the record

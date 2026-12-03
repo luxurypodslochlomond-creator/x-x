@@ -5,6 +5,25 @@ import { DEFINITIONS } from '@/components/climate/climateDefinitions';
 import { RECORD_KINDS } from '@/components/climate/recordKindWords';
 import RecordSectionHeading from '@/components/climate/RecordSectionHeading';
 import KindMark from '@/components/climate/game/KindMark';
+import SubjectMark from '@/components/climate/SubjectMark';
+
+// ── EVERY TERM THAT HAS A DRAWING WEARS IT ──────────────────────────────────────
+// Brian, 3 December: "definitions why not feel like us and connected coolasfuck?" The
+// register was honest and it was still a wall: twelve rows of the same weight and the
+// same small sliver of colour, so the eye had nothing to land on between one term and
+// the next. Every one of these words is a subject the record already draws — a reader
+// met the same mark on the subject rail, on the entries about it, and now here. The two
+// terms the record has no drawing for keep the plain sliver rather than borrowing one,
+// because a wrong mark is worse than no mark.
+const SUBJECT_MARKS = {
+  Geodesign: 'urban_geodesign',
+  Rewilding: 'rewilding',
+  Heat: 'heat',
+  'Blue Carbon': 'oceans',
+  Biodiversity: 'biodiversity',
+  Desertification: 'desertification',
+  'Food Security': 'food_security',
+};
 
 // ── DEFINITIONS ──
 // Every term stands on its own card, and every card ends with the body that defined it —
@@ -55,23 +74,26 @@ export default function DefinitionsBand({ heading }) {
         ))}
       </div>
 
-      <p className="mt-2 mb-3 max-w-[52ch] text-[11px] font-mono leading-relaxed text-[#5a5246]">
-        Below: terms in the words of the body that defined them. Each one goes two ways now — out to
-        that body, and in to what the record already holds on it.
-      </p>
-
-      <dl className="border-b border-record-ink/20">
+      {/* ── A SPREAD, NOT A SCROLL ──────────────────────────────────────────────
+          Twelve rows in one column is a scroll whatever is printed in them. Two
+          columns on a desk make it what it is — an index of the record's working
+          words, read across rather than down. On a phone it stays one column. */}
+      <dl className="grid gap-x-10 border-t border-record-ink/20 md:grid-cols-2">
         {DEFINITIONS.map(d => (
           <div
             key={d.term}
-            className="border-t border-record-ink/20 py-4 md:grid md:grid-cols-[minmax(9rem,15rem)_minmax(0,1fr)] md:gap-8"
+            className="border-b border-record-ink/20 py-4"
           >
-            <dt className="flex items-baseline gap-2">
-              <span aria-hidden="true" className={`inline-block h-3 w-[3px] shrink-0 self-center ${d.tone === 'green' ? 'bg-record-botanical' : 'bg-record-red'}`} />
+            <dt className="flex items-center gap-2.5">
+              {SUBJECT_MARKS[d.term] ? (
+                <span aria-hidden="true" className="shrink-0"><SubjectMark subject={SUBJECT_MARKS[d.term]} size={26} /></span>
+              ) : (
+                <span aria-hidden="true" className={`inline-block h-3 w-[3px] shrink-0 ${d.tone === 'green' ? 'bg-record-botanical' : 'bg-record-red'}`} />
+              )}
               <span className="font-display text-[17px] font-bold uppercase leading-tight text-record-ink">{d.term}</span>
             </dt>
-            <dd className="mt-1.5 md:mt-0">
-              <p className="max-w-[62ch] font-body text-[14.5px] leading-relaxed text-record-ink/90">{d.text}</p>
+            <dd className="mt-1.5">
+              <p className="max-w-[52ch] font-body text-[14.5px] leading-relaxed text-record-ink/90">{d.text}</p>
               {/* ── THE WORD GOES BACK INTO THE RECORD, NOT ONLY OUT OF IT ────────
                   This is the whole of Brian's complaint, answered where it was true. Nine of
                   these ten words are not the record's: they belong to the IPCC, the UN, NOAA,
@@ -102,6 +124,14 @@ export default function DefinitionsBand({ heading }) {
           </div>
         ))}
       </dl>
+
+      {/* The sentence that explains the register belongs under it, as a credit —
+          the same place this record puts every other note about where a thing
+          came from. Above the words it was a caption standing in front of them. */}
+      <p className="mt-3 max-w-[78ch] text-[11px] font-mono leading-relaxed text-[#5a5246]">
+        Terms in the words of the body that defined them. Each one goes two ways — out to that body,
+        and in to what the record already holds on it.
+      </p>
     </section>
   );
 }
