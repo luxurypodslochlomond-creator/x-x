@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import RecordSectionHeading from '@/components/climate/RecordSectionHeading';
 import useGestureDoors from '@/components/climate/useGestureDoors';
 import SmallGestureStep from '@/components/climate/SmallGestureStep';
+import GestureRail from '@/components/climate/GestureRail';
 import GestureRationale from '@/components/climate/GestureRationale';
 
 // onAdd is the record's own form, opened with the gesture already named. Janine, 1 December:
@@ -27,6 +28,7 @@ export default function SmallGesturesBand({ onAdd }) {
   return (
     <section id="small-gestures" className="record-small-gestures px-4 pb-7 pt-9 lg:px-10 lg:pt-12">
       <RecordSectionHeading title="The smallest gestures" />
+      <GestureRail />
       <p className="mb-5 max-w-[46ch] text-base leading-relaxed text-record-muted">
         Seven things small enough to do today. Nothing to buy, nothing to sign, nothing ranked, and
         every one of them is the whole of it.

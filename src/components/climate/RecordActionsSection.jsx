@@ -11,7 +11,7 @@ import { RoomMarkAction } from '@/components/climate/RoomMarks';
 // fault Janine hit in the other two rooms.
 export default function RecordActionsSection({ actions, totalCount, copy, onAdd }) {
   return (
-    <section data-record-kind="action" className="px-4 lg:px-10 pt-9 pb-7 lg:pt-12 lg:pb-11">
+    <section data-record-kind="action" className="record-image-section px-4 lg:px-10 pt-9 pb-7 lg:pt-12 lg:pb-11">
       <RecordSectionHeading title={copy.actions} count={actions.length} tone="text-record-action" mark={RoomMarkAction} />
       <RecordStandfirst>{copy.actions_sub}</RecordStandfirst>
       {onAdd && (

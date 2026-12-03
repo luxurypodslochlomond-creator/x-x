@@ -780,7 +780,7 @@ export default function TogetherChangeClimate() {
                gathering, and the record carries ONLY the one contact line they chose to publish.
                Their account email is never shown, and nothing is invented on their behalf. ── */}
         {selectedCategory === 'all' && (selectedType === 'all' || selectedType === 'groups') && (
-          <section id="record-room-groups" data-record-kind="group" className="px-4 lg:px-10 pt-9 pb-7 lg:pt-12 lg:pb-11">
+          <section id="record-room-groups" data-record-kind="group" className="record-image-section px-4 lg:px-10 pt-9 pb-7 lg:pt-12 lg:pb-11">
             <RecordSectionHeading title={t.groups} count={filteredGroups.length} tone="bg-[#ffd447] text-[#141210] px-1.5 py-0.5" mark={RoomMarkGroups} />
             <RecordStandfirst>{t.groups_sub}</RecordStandfirst>
             {/* Said out loud, on the section itself, so nobody has to guess how far the record
