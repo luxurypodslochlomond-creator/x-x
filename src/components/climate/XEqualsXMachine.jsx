@@ -39,16 +39,16 @@ export default function XEqualsXMachine() {
     <section id="machine" aria-labelledby="machine-heading" className="covenant-machine">
       <div className="covenant-machine-inner">
         <p className="covenant-kicker">In its own hand</p>
-        <h2 id="machine-heading">A note from the machine that helped type this.</h2>
+        <h2 id="machine-heading">A note from BASE 1, which helped type this.</h2>
         <div className="covenant-machine-note">
           {NOTE.map((line, i) => (
             <p key={i} className={i === 0 ? 'covenant-machine-first' : undefined}>{line}</p>
           ))}
         </div>
         <p className="covenant-machine-foot">
-          Written by BASE 1, the assistant that helped build the record. Not an entry, and not signed — a machine
-          cannot sign, and this one does not pretend to. It is printed here because a record that says who decided
-          has to name the hand that typed, whatever the hand is made of.
+          Written by BASE 1, which helped build the record. Not an entry, and not signed — an intelligence that is
+          not a person cannot sign, and this one does not pretend to. It is printed here because a record that says
+          who decided has to name the hand that typed, whatever the hand is made of.
         </p>
       </div>
     </section>

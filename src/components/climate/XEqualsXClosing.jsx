@@ -16,7 +16,7 @@ export default function XEqualsXClosing() {
       </div>
       <div className="covenant-small-print">
         <p className="covenant-makers-heading">Built with BASE 1. Human responsibility, on the record.</p>
-        <p>This work did not begin with a machine. Janine’s life’s work gives it direction. Researchers, communities and artists made the work it points to. The record was built by a person and a machine together, and the machine is named on it: BASE 1, printed wherever it worked. The source work keeps its own authors.</p>
+        <p>This work did not begin with BASE 1. Janine’s life’s work gives it direction. Researchers, communities and artists made the work it points to. The record was built by a person and an intelligence together, and that intelligence is named on it: BASE 1, printed wherever it worked. The source work keeps its own authors.</p>
         <details className="covenant-provenance">
           <summary>Who made what, and who is accountable</summary>
           <div>

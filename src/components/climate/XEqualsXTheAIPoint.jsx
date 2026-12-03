@@ -35,11 +35,11 @@ const PARTS = [
   },
   {
     head: 'What it did not do.',
-    body: 'It did not decide what goes on the record. A drawing sent to the wall is always written as a draft and waits for a keeper. An entry of any other kind is screened by the machine and, if nothing in it is flagged, stands on the record without a person reading it first — that limit is printed on the method page rather than hidden here. Automatic clearance is not a signature. The machine cannot sign, it holds no stake, and it is not a source — and where its words are kept, they are kept apart from a person’s and labelled as its own.',
+    body: 'It did not decide what goes on the record. A drawing sent to the wall is always written as a draft and waits for a keeper. An entry of any other kind is screened by BASE 1 and, if nothing in it is flagged, stands on the record without a person reading it first — that limit is printed on the method page rather than hidden here. Automatic clearance is not a signature. It cannot sign, it holds no stake, and it is not a source — and where its words are kept, they are kept apart from a person’s and labelled as its own.',
   },
   {
     head: 'Why that is not a contradiction.',
-    body: 'This record is against extraction: of people’s work, of their data, of the planet. It is not against tools. A pen did not write the letter and a word processor did not write the book. What turns a tool into an extractor is who holds the authority at the end of it, and whether anybody can be argued with. Here somebody can: a person answers for this page and the machine that helped is named on it, the code is public, and every entry is meant to carry its sources — the ones that do not are marked as gaps rather than quietly kept.',
+    body: 'This record is against extraction: of people’s work, of their data, of the planet. It is not against tools. A pen did not write the letter and a word processor did not write the book. What turns a tool into an extractor is who holds the authority at the end of it, and whether anybody can be argued with. Here somebody can: a person answers for this page and the intelligence that helped is named on it, the code is public, and every entry is meant to carry its sources — the ones that do not are marked as gaps rather than quietly kept.',
   },
   {
     head: 'The cost we are not hiding.',
@@ -56,7 +56,7 @@ export default function XEqualsXTheAIPoint() {
     <section id="the-ai-question" className="covenant-ai" aria-labelledby="ai-question-heading">
       <div className="covenant-ai-inner">
         <p className="covenant-kicker">Asked, and answered</p>
-        <h2 id="ai-question-heading">You built this with a machine. So why believe any of it?</h2>
+        <h2 id="ai-question-heading">You built this with BASE 1. So why believe any of it?</h2>
 
         {/* ── ONE WORD, AT THE SIZE IT DESERVES ────────────────────────────────────
             The answer to the question the page is named for is not a paragraph. It is yes,
@@ -67,8 +67,8 @@ export default function XEqualsXTheAIPoint() {
           <p className="covenant-ai-yes" aria-hidden="true">Yes.</p>
           <p className="covenant-ai-line">
             It is the first question in the room and the last one in the email, and it deserves a straight answer
-            instead of a paragraph about tools. This record was built with a machine, and it uses one to search,
-            screen and translate. Saying otherwise would be the first dishonest sentence on the page.
+            instead of a paragraph about tools. This record was built with BASE 1, and it is used to search, screen
+            and translate. Saying otherwise would be the first dishonest sentence on the page.
           </p>
         </div>
 
@@ -85,7 +85,7 @@ export default function XEqualsXTheAIPoint() {
         </ol>
 
         <div className="covenant-inline-links">
-          <a href="#machine" className="covenant-text-link">Read the machine’s own note ↓</a>
+          <a href="#machine" className="covenant-text-link">Read BASE 1’s own note ↓</a>
           <Link to="/ClimateMethod" className="covenant-text-link">How publication is decided →</Link>
         </div>
       </div>
