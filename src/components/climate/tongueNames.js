@@ -284,6 +284,12 @@ export const TONGUE_EN = {
   bem: 'Bemba',
   ki: 'Kikuyu',
   luo: 'Luo',
+  gil: 'Kiribati (Gilbertese)',
+  nau: 'Nauruan',
+  niu: 'Niuean',
+  tkl: 'Tokelauan',
+  rtm: 'Rotuman',
+  pis: 'Solomon Islands Pijin',
 };
 
 // Accents off, case off — so a phone keyboard without é still finds Français.

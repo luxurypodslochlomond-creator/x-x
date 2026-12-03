@@ -89,7 +89,8 @@ export const TONGUE_GROUPS = [
   {
     key: 'pacific',
     title: 'The Pacific',
-    codes: ['haw', 'mi', 'sm', 'fj', 'to', 'tpi', 'bi', 'ch', 'mh', 'tvl', 'pau'],
+    codes: ['haw', 'mi', 'sm', 'fj', 'to', 'tpi', 'bi', 'ch', 'mh', 'tvl', 'pau',
+      'gil', 'nau', 'niu', 'tkl', 'rtm', 'pis'],
   },
   {
     key: 'americas',

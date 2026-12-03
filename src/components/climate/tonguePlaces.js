@@ -126,7 +126,12 @@ export const PLACES = [
   { place: 'Guam and the Marianas', names: ['guam', 'chamorro', 'marianas'], codes: ['ch'] },
   { place: 'Papua New Guinea', names: ['papua new guinea'], codes: ['tpi'] },
   { place: 'Vanuatu', names: ['vanuatu'], codes: ['bi'] },
-  { place: 'The Solomon Islands', names: ['solomon islands'], codes: ['tpi'] },
+  { place: 'The Solomon Islands', names: ['solomon islands'], codes: ['tpi', 'pis'] },
+  { place: 'Kiribati', names: ['kiribati', 'gilbertese'], codes: ['gil'] },
+  { place: 'Nauru', names: ['nauru', 'nauruan'], codes: ['nau'] },
+  { place: 'Niue', names: ['niue', 'niuean'], codes: ['niu'] },
+  { place: 'Tokelau', names: ['tokelau', 'tokelauan'], codes: ['tkl'] },
+  { place: 'Rotuma', names: ['rotuma', 'rotuman'], codes: ['rtm'] },
   { place: 'Rapa Nui', names: ['easter island', 'rapa nui'], codes: ['rongorongo'] },
 
   // ── Africa ──
@@ -197,6 +202,10 @@ export const PLACES = [
   { place: 'Sumer', names: ['sumer', 'sumerian', 'uruk'], codes: ['sux', 'annunaki'] },
   { place: 'Akkad and Assyria', names: ['akkad', 'akkadian', 'assyria', 'assyrian'], codes: ['akk'] },
   { place: 'Rome', names: ['rome', 'roman', 'latium'], codes: ['la'] },
+  // Brian, 3 December: "the Dead Sea scrolls what language was that". Aramaic, Hebrew, and a
+  // little Greek — so the reader who types the place the scrolls were found in is handed
+  // exactly those three, which is the honest answer to the question he actually asked.
+  { place: 'Qumran and the Dead Sea', names: ['qumran', 'dead sea', 'dead sea scrolls'], codes: ['arc', 'he', 'grc'] },
   { place: 'Anatolia', names: ['anatolia', 'hittite', 'hittites'], codes: ['hit'] },
   { place: 'Phoenicia', names: ['phoenicia', 'phoenician', 'carthage', 'carthaginian'], codes: ['phn'] },
   { place: 'The Maya lands', names: ['maya', 'mayan', 'yucatan', 'yucatán'], codes: ['yua', 'quc'] },

@@ -11,6 +11,7 @@
 const ANCIENT = [
   'hieroglyph', 'hieratic', 'egyptian demotic', 'ancient egyptian', 'middle egyptian', 'old egyptian', 'egy',
   'cuneiform', 'sumerian', 'akkadian', 'hittite', 'elamite', 'sux', 'akk',
+  'babylonian', 'bab', 'hittite', 'hit', 'phoenician', 'phn', 'old persian', 'peo',
   'linear a', 'linear b', 'rongorongo', 'easter island', 'annunaki', 'anunnaki', 'proto-sinaitic', 'ugaritic', 'oracle bone',
   'maya glyph', 'mayan glyph', 'maya hieroglyph', 'mayan hieroglyph', 'maya script', 'mayan script',
 ];

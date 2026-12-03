@@ -257,6 +257,17 @@ async function askModel(base44, words, lang) {
     // of the state next door. English stands rather than an invented word.
     'sa', 'arc', 'bab', 'hit', 'phn', 'peo', 'bi', 'ain', 'ch', 'mh', 'tvl', 'pau',
     'pap', 'srn', 'nr', 'ss', 've', 'ts', 'bem', 'ki', 'luo',
+    // The six island tongues added the same day — Kiribati, Nauru, Niue, Tokelau, Rotuma and
+    // Solomon Islands Pijin. Each has a few thousand speakers and almost nothing written that
+    // a machine can check itself against, so English stands rather than a fluent invention.
+    'gil', 'nau', 'niu', 'tkl', 'rtm', 'pis',
+    // And the scripts nobody alive writes. Brian asked on 3 December whether the hieroglyphs
+    // really work. The drawn mark beside the name does — it is cut by the record's own hand,
+    // so no device needs a hieroglyph font to show it. The wording is another matter: a model
+    // asked for hieroglyphs or cuneiform will produce signs that look like signs and that no
+    // living reader can check. So the same rule as everywhere above applies to the scripts
+    // where checking is impossible — nothing is invented, and the English stands.
+    'egy', 'sux', 'akk', 'annunaki', 'rongorongo',
   ]);
   const thin = THIN.has(String(lang).trim().toLowerCase());
   const thinNote = thin

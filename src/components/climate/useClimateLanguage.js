@@ -334,6 +334,18 @@ export const LANGS = [
   { code: 'bem', label: 'Ichibemba (Bemba)' },
   { code: 'ki', label: 'Gĩkũyũ (Kikuyu)' },
   { code: 'luo', label: 'Dholuo (Luo)' },
+  // ── THE ISLANDS WITH NO LOBBY ──────────────────────────────────────────────────
+  // Brian, 3 December: "when poor people across the world don't get looked after". This is
+  // the same pattern the two-letter alphabet left behind, at its smallest: six nations whose
+  // whole tongue has fewer speakers than a suburb, and not one of them was on the list. They
+  // are here for the same reason Edo and Fon are here — a record that says every tongue and
+  // then carries the ones with a state to sponsor them has not been looking at the world.
+  { code: 'gil', label: 'Taetae ni Kiribati (Gilbertese)' },
+  { code: 'nau', label: 'Dorerin Naoero (Nauruan)' },
+  { code: 'niu', label: 'Ko e vagahau Niuē (Niuean)' },
+  { code: 'tkl', label: 'Gagana Tokelau' },
+  { code: 'rtm', label: 'Fäeag Rotuma' },
+  { code: 'pis', label: 'Pijin (Solomon Islands)' },
 ];
 
 // Right-to-left tongues. Pashto was on the list and missing from this set, so a Pashto
