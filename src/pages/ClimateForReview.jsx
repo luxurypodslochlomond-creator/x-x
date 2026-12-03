@@ -39,8 +39,9 @@ const SECTIONS = [
     number: '03',
     title: 'What an entry carries',
     body: [
-      'A date. A source, named and linked. The hand that signed it. Which of the record’s doors it belongs behind — a crisis, a solution, an action. And, where it has been changed, the correction, printed with the date it was made rather than quietly overwritten.',
+      'A date. A source, named and linked. Which of the record’s doors it belongs behind — a crisis, a solution, an action. And, where it has been changed, the correction, printed with the date it was made rather than quietly overwritten.',
       'An entry with no source is not admitted. That is the whole of the editorial rule, and it is enforced by a person rather than by a score.',
+      'The last part is the name of the person who signed it onto the record, and it is the one part not yet filled in on every entry. Where a name is missing the entry says so in plain words rather than showing a blank, because a reader who finds an unsigned entry should learn that from the record and not from a hunch.',
     ],
   },
   {
@@ -71,6 +72,7 @@ const SECTIONS = [
       'Translation is uneven. Major languages read well; several minority tongues still fall back to English, and the record says so on the page rather than pretending otherwise.',
       'The correction log is young. It is honest and it is public, but it has not yet been tested by years of use.',
       'The custodians are few. A record that rests on two or three pairs of eyes is a record that can be improved by adding more, and that is the next thing being built.',
+      'Signing is the largest gap. Every entry carries its source, but a person’s name has not yet been put to each one, and until it has, an entry says so on its face. It is the next thing being done rather than a thing being hidden.',
     ],
   },
   {
