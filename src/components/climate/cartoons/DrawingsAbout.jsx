@@ -17,12 +17,10 @@ import { useDrawingsForEntry } from '@/components/climate/cartoons/useDrawingFor
 //
 // ── AND NOT JUST ONE ─────────────────────────────────────────────────────────
 // Brian, 3 December: "are we missing something here with coolasfuck cartoons and not just
-// one?" Yes. The entry's first drawing was already its face at the top of the page, but
-// every drawing after it was printed as a pair of thumbnails two inches wide in a two-column
-// grid, under a grey label — thirty hands answering one crisis, shown as a contact sheet
-// nobody would stop to read. A drawing is the best picture this record can give an entry, so
-// the ones that follow the first are shown as pictures: one to a column on a phone, three
-// across on a desk, each with its own name and the hand that made it, opening its own page.
+// one?" Yes. They were printed as thumbnails two inches wide in a two-column grid, under a
+// grey label — thirty hands answering one crisis, shown as a contact sheet nobody would stop
+// to read. They are shown as pictures now: one to a column on a phone, three across on a
+// desk, each with its own name and the hand that made it, opening its own page.
 //
 // Brian, 3 December, again: "or more than one?" The count is the point, so it is set at the
 // top of the block in the record's own red rather than buried in a grey label, and the
@@ -31,8 +29,15 @@ import { useDrawingsForEntry } from '@/components/climate/cartoons/useDrawingFor
 // with eleven-pixel captions was making it quietly.
 //
 // The drawings come from the hook the entry's own picture reads, so the whole page asks for
-// them once rather than twice, and this block can never disagree with the picture above it
-// about how many there are.
+// them once rather than twice.
+//
+// ── EVERY DRAWING IS PRINTED HERE NOW ────────────────────────────────────────
+// This block used to skip the first drawing, because the first one stood in the entry's own
+// picture slot at the top of the page. Janine, 3 December: pressing a solution brought up a
+// cartoon. A drawing is not a photograph of an entry, so that slot now holds the entry's own
+// photograph or the record's drawn plate and nothing else — which means the drawing that used
+// to be at the top belongs here, with the rest. Skipping it here as well would have quietly
+// taken a drawing off the record: an entry answered by one hand would have shown none.
 //
 // The block prints nothing at all when there are no drawings — no heading, no empty state,
 // no invitation. A crisis that nobody has drawn yet should read as a crisis, not as a page
@@ -43,12 +48,6 @@ export default function DrawingsAbout({ entryId }) {
   const drawings = useDrawingsForEntry(entryId);
 
   if (!drawings || drawings.length === 0) return null;
-
-  // The first drawing is already the entry's own picture, printed at the top of the page and
-  // credited under the text. It is not repeated here: a page that shows the same drawing
-  // twice is telling a reader there are two.
-  const lead = drawings[0];
-  const rest = drawings.slice(1);
 
   // ── MORE THAN ONE HAND ON THE SAME ENTRY ─────────────────────────────────────
   // Brian, 2 December: "what if more than one artist drew about this bro — be good to have
@@ -77,42 +76,32 @@ export default function DrawingsAbout({ entryId }) {
         </p>
       )}
 
-      {rest.length === 0 ? (
-        <p className="mt-2 max-w-[54ch] text-[14px] leading-relaxed text-record-ink/80" style={{ fontFamily: 'var(--font-record-reading)' }}>
-          {lead.artist_name}
-          {lead.country ? `, in ${lead.country},` : ''} drew the picture at the top of this page.{' '}
-          <Link to={`/w/${cartoonSlug(lead)}`} className="font-semibold text-record-red underline underline-offset-4">
-            See it on its own
+      <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {drawings.map((drawing) => (
+          <Link
+            key={drawing.id}
+            to={`/w/${cartoonSlug(drawing)}`}
+            className="block border-2 border-record-ink bg-record-paper transition-colors hover:border-record-red"
+          >
+            <img
+              src={drawing.image_url}
+              alt={drawing.title || `A drawing by ${drawing.artist_name}`}
+              loading="lazy"
+              className="block aspect-[4/3] w-full border-b-2 border-record-ink bg-record-bone object-contain"
+            />
+            {/* The drawing's own name, then the hand and the country it came from. A card
+                that names only the artist asks a reader to open it to find out what it is
+                about, which is the one thing a picture on an entry page should not do. */}
+            <p className="px-3 py-2.5 text-[13px] leading-snug">
+              <span className="block font-record-ui font-bold text-record-ink">{drawing.title || drawing.artist_name}</span>
+              <span className="mt-0.5 block text-record-muted">
+                {drawing.title ? drawing.artist_name : ''}
+                {drawing.country ? `${drawing.title ? ' · ' : ''}${drawing.country}` : ''}
+              </span>
+            </p>
           </Link>
-        </p>
-      ) : (
-        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {rest.map((drawing) => (
-            <Link
-              key={drawing.id}
-              to={`/w/${cartoonSlug(drawing)}`}
-              className="block border-2 border-record-ink bg-record-paper transition-colors hover:border-record-red"
-            >
-              <img
-                src={drawing.image_url}
-                alt={drawing.title || `A drawing by ${drawing.artist_name}`}
-                loading="lazy"
-                className="block aspect-[4/3] w-full border-b-2 border-record-ink bg-record-bone object-contain"
-              />
-              {/* The drawing's own name, then the hand and the country it came from. A card
-                  that names only the artist asks a reader to open it to find out what it is
-                  about, which is the one thing a picture on an entry page should not do. */}
-              <p className="px-3 py-2.5 text-[13px] leading-snug">
-                <span className="block font-record-ui font-bold text-record-ink">{drawing.title || drawing.artist_name}</span>
-                <span className="mt-0.5 block text-record-muted">
-                  {drawing.title ? drawing.artist_name : ''}
-                  {drawing.country ? `${drawing.title ? ' · ' : ''}${drawing.country}` : ''}
-                </span>
-              </p>
-            </Link>
-          ))}
-        </div>
-      )}
+        ))}
+      </div>
 
       <Link
         to="/ClimateCartoons"

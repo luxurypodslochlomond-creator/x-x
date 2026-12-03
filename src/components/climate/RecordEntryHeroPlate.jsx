@@ -37,15 +37,19 @@ export default function RecordEntryHeroPlate({ entry, isSolution }) {
       {/* The subject's own hand, drawn twice: enormous as the ground, so the plate has a
           picture in it rather than a blank band, and again at reading size so the mark is
           legible as a mark. */}
+      {/* Brian, 3 December: an entry with no photograph "sometimes looks odd when you get
+          there". The marks were set so faint that the band read as an empty beige strip with
+          a line of small type at the bottom. They are drawn darker now, so the plate is a
+          picture the reader can see rather than a gap with a caption. */}
       <SubjectMark
         subject={subject}
         size={520}
-        className="pointer-events-none absolute -right-24 -top-32 opacity-[0.10]"
+        className="pointer-events-none absolute -right-24 -top-32 opacity-[0.18]"
       />
       <SubjectMark
         subject={subject}
         size={240}
-        className="pointer-events-none absolute -left-14 -bottom-24 opacity-[0.06]"
+        className="pointer-events-none absolute -left-14 -bottom-24 opacity-[0.12]"
       />
 
       <div className="absolute inset-x-0 bottom-0 flex flex-col gap-2 p-5 lg:p-10">
