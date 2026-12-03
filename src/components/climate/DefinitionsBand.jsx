@@ -6,6 +6,7 @@ import { RECORD_KINDS } from '@/components/climate/recordKindWords';
 import RecordSectionHeading from '@/components/climate/RecordSectionHeading';
 import KindMark from '@/components/climate/game/KindMark';
 import SubjectMark from '@/components/climate/SubjectMark';
+import '@/components/climate/band-thread.css';
 
 // ── EVERY TERM THAT HAS A DRAWING WEARS IT ──────────────────────────────────────
 // Brian, 3 December: "definitions why not feel like us and connected coolasfuck?" The
@@ -78,11 +79,18 @@ export default function DefinitionsBand({ heading, onAdd }) {
           Twelve rows in one column is a scroll whatever is printed in them. Two
           columns on a desk make it what it is — an index of the record's working
           words, read across rather than down. On a phone it stays one column. */}
-      <dl className="grid gap-x-10 border-t border-record-ink/20 md:grid-cols-2">
+      {/* ── THE REGISTER IS ON ONE THREAD ───────────────────────────────────────────
+          Brian, 3 December, third time of asking: "definitions still not connected like
+          mycelium bro?" Each line of the register now reaches sideways into the gap and
+          meets its neighbour, so the twelve terms and the seven drawings that head them
+          hang off one unbroken filament instead of standing in twelve separate cells.
+          Same words, same marks, same three doors on every line; the rules simply stop
+          stopping. The register closes with its own rule at the foot. */}
+      <dl className="band-thread grid gap-x-10 border-t border-b border-record-ink/20 md:grid-cols-2">
         {DEFINITIONS.map(d => (
           <div
             key={d.term}
-            className="border-b border-record-ink/20 py-4"
+            className="border-t border-record-ink/20 py-4"
           >
             <dt className="flex items-center gap-2.5">
               {SUBJECT_MARKS[d.term] ? (

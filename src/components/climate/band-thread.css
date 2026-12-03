@@ -1,0 +1,42 @@
+/* ── ONE THREAD, AND EVERYTHING HANGING OFF IT ───────────────────────────────────
+   Brian, 3 December, for the third time: "why definitions and smallest gestures still
+   not feeling coolasfuck like us and connected like mycelium bro?"
+
+   The first two answers were both about the items: take the boxes off them, take the
+   red caps off them, make the whole plate a door. All of that was right and none of it
+   was the complaint. The complaint was that seven gestures and twelve definitions sat
+   in a grid of separate cells, each one starting and stopping its own little rule, so
+   the eye read a table of things rather than a living thing — and a table is exactly
+   what this record is not.
+
+   Mycelium is one filament with everything growing off it. That is what these two
+   bands are now, and it took one line of geometry rather than a redesign: every item
+   already draws a hairline across its own top, so each of those hairlines is extended
+   sideways into the column gap beside it. Two neighbours reach for each other and meet
+   in the middle of the gap, and a row of cells becomes one unbroken thread running the
+   full width of the band, with the drawings and the words hanging from it.
+
+   Nothing moved, nothing was added, no item changed. The rules the record already
+   prints simply stopped stopping.
+
+   A phone keeps its own rhythm: one column, no gaps to reach across, and every item's
+   rule already runs edge to edge — so the thread is only needed, and only drawn, from
+   the width where the cells actually separate. */
+@media (min-width: 768px) {
+  .band-thread > * {
+    position: relative;
+  }
+
+  .band-thread > *::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    /* Wider than half the widest gap these two bands use, so neighbours always meet
+       in the middle rather than leaving a hairline of daylight between them. */
+    left: -1.3rem;
+    right: -1.3rem;
+    height: 1px;
+    background: rgb(var(--record-ink) / .3);
+    pointer-events: none;
+  }
+}

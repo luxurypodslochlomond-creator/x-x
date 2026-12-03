@@ -5,6 +5,7 @@ import useGestureDoors from '@/components/climate/useGestureDoors';
 import SmallGestureStep from '@/components/climate/SmallGestureStep';
 import GestureRail from '@/components/climate/GestureRail';
 import GestureRationale from '@/components/climate/GestureRationale';
+import '@/components/climate/band-thread.css';
 
 // onAdd is the record's own form, opened with the gesture already named. Janine, 1 December:
 // "ask your children to add solutions, if they can: recycling, swapping sweaters, reducing
@@ -33,7 +34,12 @@ export default function SmallGesturesBand({ onAdd }) {
         Seven things small enough to do today. Nothing to buy, nothing to sign, nothing ranked, and
         every one of them is the whole of it.
       </p>
-      <div className="grid gap-x-8 gap-y-7 md:grid-cols-2 xl:grid-cols-3">
+      {/* ── ONE FILAMENT, SEVEN THINGS GROWING OFF IT ──────────────────────────────
+          Brian, 3 December, third time of asking: "connected like mycelium bro?" The
+          cells are not separate any more — each plate's own hairline reaches into the
+          gap beside it, so the row is one unbroken thread and the drawings hang from
+          it. See band-thread.css; no plate changed. */}
+      <div className="band-thread grid gap-x-8 gap-y-7 md:grid-cols-2 xl:grid-cols-3">
         {doors.map((gesture, index) => <SmallGestureStep key={gesture.slug} gesture={gesture} index={index} onAdd={onAdd} />)}
       </div>
       <p className="mt-4 max-w-[78ch] text-xs leading-relaxed text-record-muted">
