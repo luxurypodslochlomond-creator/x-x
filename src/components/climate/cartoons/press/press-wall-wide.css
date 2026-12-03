@@ -31,21 +31,42 @@
   #root .record-cartoon-field .press-room .wall-room.wall-continuous .wall-event-actions { gap: .3rem 1rem; margin: 0; }
   #root .record-cartoon-field .press-room .wall-room.wall-continuous .wall-event-join { margin-top: 0; padding-top: 0; }
 
-  /* Equal tiles, in numbered rows. The art fits the space; it is never cropped. */
+  /* Equal tiles, in numbered rows. The art fits the space; it is never cropped.
+     ── AND THE SHEET BELONGS TO THE DRAWING, NOT TO THE RECORD ────────────────────
+     Brian, 3 December: "why wall feel out of balance and colours etc not tight as
+     fuck bro". Three faults, all mine, all of them here.
+
+     1. Every drawing sat in a beige panel at 45% opacity — thirty-nine pale
+        rectangles, one per drawing, so the artist's own paper was never the paper a
+        reader saw. A drawing is a sheet pinned to a wall, and the wall is the ground.
+        The panel is gone; the drawing stands on the record's paper.
+     2. Red was spent three times on every sheet — the count, the quote rule and the
+        links — thirty-nine times each, so the one colour that means "this is the part
+        that matters" stopped meaning anything. The count goes back to the record's
+        quiet ink, because it is the machine's number and not the hand's, and the
+        drawer's own words keep the only red on the sheet.
+     3. The rows were ragged: each sheet was as tall as its own caption, so the
+        hairlines under the drawings stopped at forty different heights and the eye had
+        nothing to travel along. Every sheet now fills its row and pushes its
+        provenance to the foot, so the rules run level across the whole wall. */
   #root .record-cartoon-field .press-room .wall-room.wall-continuous .press-wall-section { padding: 1.1rem 1.4rem; background: rgb(var(--record-paper)); }
   #root .record-cartoon-field .press-room .wall-room.wall-continuous .press-wall-head { padding: 0 0 .8rem; border: 0; background: transparent; box-shadow: none; }
   #root .record-cartoon-field .press-room .wall-room.wall-continuous .press-wall-title { font-size: 2rem; margin: .25rem 0 0; }
-  #root .record-cartoon-field .press-room .wall-room.wall-continuous .press-wall-section .press-wall { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1.25rem; margin: 0; align-items: start; }
+  #root .record-cartoon-field .press-room .wall-room.wall-continuous .press-wall-section .press-wall { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 1.4rem; margin: 0; align-items: stretch; }
   #root .record-cartoon-field .press-room .wall-room.wall-continuous .press-wall > .press-sheet,
-  #root .record-cartoon-field .press-room .wall-room.wall-continuous .press-wall > .press-sheet:first-child { display: flex; flex-direction: column; grid-column: auto; grid-template-columns: none; align-self: start; align-items: stretch; gap: .6rem; min-width: 0; padding: 0 0 1rem; margin: 0; border: 0; border-bottom: 1px solid rgb(var(--record-ink) / .25); background: transparent; box-shadow: none; }
-  #root .record-cartoon-field .press-room .wall-room.wall-continuous .press-wall .press-sheet-art { display: grid; place-items: center; width: 100%; height: auto; min-height: 0; aspect-ratio: 4 / 3; padding: .4rem; margin: 0; background: rgb(var(--record-bone) / .45); }
-  #root .record-cartoon-field .press-room .wall-room.wall-continuous .press-wall .press-sheet-art .comic-wall-artwork { position: absolute; inset: .4rem; width: calc(100% - .8rem); height: calc(100% - .8rem); max-height: none; min-height: 0; max-width: none; margin: 0; aspect-ratio: auto; object-fit: contain; }
-  #root .record-cartoon-field .press-room .wall-room.wall-continuous .press-sheet-rail { display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem; padding: 0; }
-  #root .record-cartoon-field .press-room .wall-room.wall-continuous .press-sheet-by { font-size: 1.2rem; line-height: 1.2; }
-  #root .record-cartoon-field .press-room .wall-room.wall-continuous .press-sheet-title { font-size: 1.05rem; line-height: 1.3; }
-  #root .record-cartoon-field .press-room .wall-room.wall-continuous .press-sheet-origin { font-size: .7rem; line-height: 1.4; letter-spacing: .035em; }
-  #root .record-cartoon-field .press-room .wall-room.wall-continuous .press-sheet-words { font-size: .9rem; line-height: 1.5; margin: .25rem 0; padding-left: .65rem; }
-  #root .record-cartoon-field .press-room .wall-room.wall-continuous .press-sheet-provenance { margin-top: .25rem; padding-top: .4rem; }
+  #root .record-cartoon-field .press-room .wall-room.wall-continuous .press-wall > .press-sheet:first-child { display: flex; flex-direction: column; grid-column: auto; grid-template-columns: none; align-self: stretch; height: 100%; align-items: stretch; gap: .5rem; min-width: 0; padding: 0 0 .9rem; margin: 0; border: 0; border-bottom: 1px solid rgb(var(--record-ink) / .25); background: transparent; box-shadow: none; }
+  #root .record-cartoon-field .press-room .wall-room.wall-continuous .press-wall .press-sheet-art { display: grid; place-items: center; width: 100%; height: auto; min-height: 0; aspect-ratio: 4 / 3; padding: 0; margin: 0; background: transparent; }
+  #root .record-cartoon-field .press-room .wall-room.wall-continuous .press-wall .press-sheet-art .comic-wall-artwork { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; min-height: 0; max-width: none; margin: 0; aspect-ratio: auto; object-fit: contain; }
+  /* The rail is a column that fills the sheet, so the provenance can be pushed to the
+     foot and every hairline in a row lands on the same line. */
+  #root .record-cartoon-field .press-room .wall-room.wall-continuous .press-sheet-rail { display: flex; flex-direction: column; gap: .3rem; flex: 1; padding: 0; }
+  #root .record-cartoon-field .press-room .wall-room.wall-continuous .press-sheet-meta { gap: .5rem; }
+  #root .record-cartoon-field .press-room .wall-room.wall-continuous .press-sheet-number { color: rgb(var(--record-muted)); font-weight: 600; letter-spacing: .14em; }
+  #root .record-cartoon-field .press-room .wall-room.wall-continuous .press-sheet-by { font-size: 1.25rem; line-height: 1.15; }
+  #root .record-cartoon-field .press-room .wall-room.wall-continuous .press-sheet-title { font-size: 1rem; line-height: 1.25; }
+  #root .record-cartoon-field .press-room .wall-room.wall-continuous .press-sheet-origin { font-size: .68rem; line-height: 1.4; letter-spacing: .035em; }
+  #root .record-cartoon-field .press-room .wall-room.wall-continuous .press-sheet-words { font-size: .92rem; line-height: 1.45; margin: .15rem 0; padding-left: .65rem; }
+  #root .record-cartoon-field .press-room .wall-room.wall-continuous .press-sheet-provenance { margin-top: auto; padding-top: .5rem; }
   #root .record-cartoon-field .press-room .wall-room.wall-continuous .press-wall-foot { margin-top: 1rem; padding: .75rem 0 0; background: transparent; box-shadow: none; }
   #root .record-cartoon-field .press-room .wall-room.wall-continuous .press-wall-colophon { margin-top: 0; }
   #root .press-room .wall-drawings-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; }
@@ -54,8 +75,13 @@
 @media screen and (min-width: 1280px) {
   #root .record-cartoon-field .press-room .wall-room.wall-continuous .press-wall-section .press-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+/* ── THREE A CROSS IS THE WALL; FOUR WAS A CONTACT SHEET ─────────────────────────
+   On a desk this ran four columns of about 380px, which left the caption rail a
+   third of the width of the drawing it describes: every line wrapped to five or six
+   words, and the text under a drawing grew taller than the drawing itself. At 1720
+   and wider it now stops at three, so the sheet breathes and the drawing leads. */
 @media screen and (min-width: 1720px) {
-  #root .record-cartoon-field .press-room .wall-room.wall-continuous .press-wall-section .press-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #root .record-cartoon-field .press-room .wall-room.wall-continuous .press-wall-section .press-wall { gap: 1.8rem 1.6rem; }
 }
 .wall-drawings-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; padding-block: .45rem; font: 700 .8rem/1.5 var(--font-record-ui); }
 .wall-drawings-tools a { color: rgb(var(--record-red)); text-decoration: underline; text-underline-offset: .2em; }
