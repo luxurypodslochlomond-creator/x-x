@@ -65,6 +65,17 @@ export default function ClimateAdding() {
         <p className="text-[12px] font-mono text-[#f4efe4]/75 leading-relaxed mt-2">
           One link to where the claim comes from, or the words of the person who saw it. That is the whole of what is asked. It is not to be difficult: an entry with no source is a rumour, and a rumour costs this record the only thing it has.
         </p>
+        {/* ── HER LINE, UNDER THE RULE ──────────────────────────────────────────
+            Janine, 3 December: "Remember always that everything we share has to be accurate."
+            It is the one rule said in her own words by the person the record is built in
+            honour of, so it is printed under the rule and signed — not paraphrased into the
+            record's voice, because her voice is the reason anybody trusts the rule. */}
+        <p className="mt-4 border-t border-[#f4efe4]/20 pt-3 text-[13.5px] leading-relaxed text-[#f4efe4]/90" style={{ fontFamily: 'var(--font-reading)' }}>
+          &ldquo;Remember always that everything we share has to be accurate.&rdquo;
+          <span className="mt-1.5 block text-[10px] font-black font-mono uppercase tracking-[0.2em] text-[#f4efe4]/55">
+            Janine Selendy · the one rule, in her words
+          </span>
+        </p>
       </section>
 
       <AskTheRecord
