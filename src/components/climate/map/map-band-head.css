@@ -1,0 +1,133 @@
+/* ── THE BANDS UNDER THE WORLD, SET IN THE RECORD'S HAND ─────────────────────────
+   Above the plate the page is already printed: one ground, the record's display voice,
+   ink rules, no boxes. Below it the same page was still wearing a product page's
+   clothes — a 24-pixel bold heading, a fifteen-pixel grey standfirst, a ten-pixel mono
+   eyebrow, and a note at the foot that read like a cookie line.
+
+   Nothing there was wrong. It was simply lighter than the world standing above it, so
+   the room lost its weight the moment a reader scrolled past the plate — and a page
+   whose top is a record and whose bottom is a landing page is two pages stapled
+   together.
+
+   So the bands below take the same hand the opening took: a rule across the top, the
+   record's display face at plate scale, the standfirst in the reading voice, and the
+   three reasons set as three printed beats rather than three grey paragraphs. No cards,
+   no shadows, no chips: this record prints its words on the page. */
+
+.record-map-bandhead {
+  background: rgb(var(--record-paper));
+  border-top: 3px solid rgb(var(--record-ink));
+  padding: 1.5rem clamp(1rem, 2vw, 2rem) 1.25rem;
+}
+.record-map-bandhead--red { border-top-color: rgb(var(--record-red)); }
+
+.record-map-bandhead-eyebrow {
+  margin: 0;
+  font-family: var(--font-record-ui);
+  font-size: .7rem;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: rgb(var(--record-red));
+}
+.record-map-bandhead h2,
+.record-map-why h2 {
+  margin: .55rem 0 0;
+  max-width: 26ch;
+  font-family: var(--font-record-ui);
+  font-size: clamp(1.7rem, 2.7vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -.028em;
+  color: rgb(var(--record-ink));
+}
+.record-map-why h2 { font-size: clamp(1.5rem, 2.2vw, 2.1rem); max-width: 32ch; }
+
+.record-map-bandhead-standfirst {
+  margin: .75rem 0 0;
+  max-width: 68ch;
+  font-family: var(--font-record-reading);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgb(var(--record-ink) / .78);
+}
+
+/* ── WHY THE PLATE IS HERE: THREE BEATS, NOT THREE PARAGRAPHS ────────────────────
+   The mark, the claim and the reason, each hung off one ink rule. The claim is set in
+   the display face because it is a claim the plate can be checked against; the reason
+   is set in the reading voice because it is prose. */
+.record-map-why {
+  background: rgb(var(--record-paper));
+  border-top: 3px solid rgb(var(--record-red));
+  padding: 1.5rem clamp(1rem, 2vw, 2rem) 1.6rem;
+}
+.record-map-why-grid { display: grid; gap: 1.25rem; margin-top: 1.5rem; }
+.record-map-why-beat {
+  border-left: 3px solid rgb(var(--record-signal));
+  padding-left: .85rem;
+}
+.record-map-why-mark {
+  margin: 0;
+  font-family: var(--font-record-ui);
+  font-size: .95rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  font-variant-numeric: tabular-nums;
+  color: rgb(var(--record-red));
+}
+.record-map-why-line {
+  margin: .3rem 0 0;
+  font-family: var(--font-record-ui);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -.012em;
+  color: rgb(var(--record-ink));
+}
+.record-map-why-body {
+  margin: .4rem 0 0;
+  font-family: var(--font-record-reading);
+  font-size: .9375rem;
+  line-height: 1.62;
+  color: rgb(var(--record-ink) / .76);
+}
+
+/* ── THE FOOT: A COLOPHON, NOT A DISCLAIMER ──────────────────────────────────────
+   What the plate does not claim belongs at the foot of the plate, in the record's own
+   red rule and its reading voice — the same weight the opening gives it, so a reader
+   who arrives from a link and a reader who scrolled the whole world are told the same
+   thing in the same voice. */
+.record-map-colophon {
+  background: rgb(var(--record-paper));
+  border-top: 3px solid rgb(var(--record-red));
+  padding: 1.1rem clamp(1rem, 2vw, 2rem) 1.75rem;
+}
+.record-map-colophon p {
+  margin: 0;
+  max-width: 76ch;
+  font-family: var(--font-record-reading);
+  font-size: .9375rem;
+  line-height: 1.68;
+  color: rgb(var(--record-ink) / .8);
+}
+.record-map-colophon a {
+  color: rgb(var(--record-red));
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.record-map-colophon a:hover { color: rgb(var(--record-ink)); }
+
+/* Inside the desk the page is already on one ground and already inset, so the head and
+   the colophon take that ground and that inset rather than laying a second sheet of
+   paper on it. */
+@media screen and (min-width: 1024px) {
+  .record-map-desk .record-map-bandhead,
+  .record-map-desk .record-map-colophon { padding-inline: 0; background: transparent; }
+}
+.record-map-desk :is(.record-map-bandhead, .record-map-colophon) { background: transparent; }
+
+@media screen and (min-width: 640px) {
+  .record-map-why-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+}

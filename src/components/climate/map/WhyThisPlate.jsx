@@ -1,4 +1,5 @@
 import React from 'react';
+import '@/components/climate/map/map-band-head.css';
 
 /* ── WHY THIS PLATE IS ON THE RECORD ────────────────────────────────────────────────
    The map page showed a world with marks on it and never said what it was for. A reader
@@ -8,6 +9,13 @@ import React from 'react';
    So the page says it, in three beats, in the record's own colours: the yellow plate, the
    red rule, the ink and the paper. Each beat is a claim the plate itself can be checked
    against, and none of them is a boast about reach.
+
+   ── AND IT IS PRINTED, NOT WHISPERED ────────────────────────────────────────────
+   The three beats were ten-pixel mono numerals over thirteen-pixel grey paragraphs, on a
+   page whose top is a world held at ink. Read against the plate above, the argument for
+   the plate was the quietest thing on it. The marks are set at reading size now, each
+   claim in the record's display face, each reason in its reading voice, all three hung
+   off the same ink rule — the shape the record uses when it means something.
 
    Kept as its own file because it is one thought, and because the numbers in the plate
    above it will change every week while this will not. */
@@ -31,22 +39,17 @@ const BEATS = [
 
 export default function WhyThisPlate() {
   return (
-    <section
-      aria-labelledby="why-plate-title"
-      className="border-t-[3px] border-record-red bg-record-paper px-4 py-6 lg:px-8 lg:py-7"
-    >
-      <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-record-red">
-        Why this plate is on the record
-      </p>
-      <h2 id="why-plate-title" className="mt-2 max-w-[38ch] text-2xl font-bold leading-tight text-record-ink">
+    <section aria-labelledby="why-plate-title" className="record-map-why">
+      <p className="record-map-bandhead-eyebrow">Why this plate is on the record</p>
+      <h2 id="why-plate-title">
         A map is the one page where the record can be checked against the world.
       </h2>
-      <div className="mt-5 grid gap-5 sm:grid-cols-3 sm:gap-6">
+      <div className="record-map-why-grid">
         {BEATS.map((beat) => (
-          <div key={beat.mark} className="border-l-2 border-record-signal pl-3">
-            <p className="font-mono text-[10px] font-black tracking-[0.18em] text-record-red">{beat.mark}</p>
-            <p className="mt-1 text-[15px] font-bold leading-snug text-record-ink">{beat.line}</p>
-            <p className="mt-1.5 text-[13px] leading-relaxed text-record-muted">{beat.body}</p>
+          <div key={beat.mark} className="record-map-why-beat">
+            <p className="record-map-why-mark">{beat.mark}</p>
+            <p className="record-map-why-line">{beat.line}</p>
+            <p className="record-map-why-body">{beat.body}</p>
           </div>
         ))}
       </div>

@@ -5,6 +5,7 @@ import RecordWorldMap from '@/components/climate/RecordWorldMap';
 import NextActionNear from '@/components/climate/NextActionNear';
 import ImpactSignal from '@/components/climate/ImpactSignal';
 import WhyThisPlate from '@/components/climate/map/WhyThisPlate';
+import MapBandHead from '@/components/climate/map/MapBandHead';
 import FounderGestures from '@/components/climate/map/FounderGestures';
 import MapArtworkView from '@/components/climate/map/MapArtworkView';
 import ClimateImpact from '@/pages/ClimateImpact';
@@ -25,28 +26,28 @@ export default function ClimateMapPage() {
 
       <section className="record-map-opening">
         <div className="relative z-10 mx-auto max-w-[1100px] px-4 py-9 lg:px-10 lg:py-8">
-          <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#b3261e]">
+          <p className="font-record-ui text-[11px] font-extrabold uppercase tracking-[0.2em] text-record-red">
             Where it stands · where it is read
           </p>
           <h1
-            className="mt-4 max-w-[24ch] leading-[1.03] text-[#141210]"
+            className="mt-4 max-w-[24ch] leading-[1.03] text-record-ink"
             style={{ fontSize: 'clamp(34px, 5vw, 60px)', letterSpacing: '-0.02em' }}
           >
             One world. One record.
           </h1>
           <p
-            className="mt-4 max-w-[62ch] text-[14px] leading-[1.7] text-[#3a342c] lg:text-[16px]"
+            className="mt-4 max-w-[62ch] text-[15px] leading-[1.65] text-record-ink/80 lg:text-[16px]"
             style={{ fontFamily: 'var(--font-reading)' }}
           >
             Entries where their sources place them. Readership where readers’ devices or their own
             words state a place. Two separate observations, not proof that a particular story was
             read there. Approximate locations only.
           </p>
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono text-[10px] uppercase tracking-[0.18em]">
-            <Link to="/ClimateFounder" className="inline-flex min-h-11 items-center border-b border-[#b3261e]/60 text-[#b3261e] transition-colors hover:text-[#141210]">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-record-ui text-[11px] font-bold uppercase tracking-[0.16em]">
+            <Link to="/ClimateFounder" className="inline-flex min-h-11 items-center border-b border-record-red/60 text-record-red transition-colors hover:text-record-ink">
               The record Janine asked for →
             </Link>
-            <a href="#reach-details" className="inline-flex min-h-11 items-center border-b border-[#141210]/25 text-[#3a342c] transition-colors hover:text-[#141210]">
+            <a href="#reach-details" className="inline-flex min-h-11 items-center border-b border-record-ink/25 text-record-ink/80 transition-colors hover:text-record-ink">
               Who is reading ↓
             </a>
             <MapArtworkView />
@@ -90,23 +91,28 @@ export default function ClimateMapPage() {
       <div className="record-reading-panel record-map-near"><NextActionNear /></div>
 
       <section id="reach-details" aria-labelledby="map-reach-title" className="scroll-mt-36">
-        <div className="record-map-reach-heading bg-record-paper px-4 pb-1 pt-6 lg:px-8">
-          <h2 id="map-reach-title" className="text-2xl font-bold">The reach, in the open</h2>
-          <p className="mt-2 text-[15px] leading-relaxed text-record-muted">
-            The places, the entries being opened and the actions coming up. Readership is not proof
-            that the climate has improved.
-          </p>
-        </div>
+        {/* The second observation, given the same head as the first: a rule, the name of
+            the band at plate scale, and the sentence that says what it can and cannot prove. */}
+        <MapBandHead
+          eyebrow="The second observation"
+          title="The reach, in the open"
+          standfirst="The places, the entries being opened and the actions coming up. Readership is not proof that the climate has improved."
+          titleId="map-reach-title"
+          red
+        />
         <ClimateImpact embedded />
       </section>
 
-      <p className="record-map-note bg-record-paper px-4 py-6 text-[14px] leading-relaxed text-record-muted lg:px-8">
-        Entry locations are approximate. An entry without a place stays on the record, but is not
-        guessed onto the plate.{' '}
-        <Link to="/ClimateMethod" className="font-bold text-record-red underline underline-offset-4">
-          Method &amp; corrections →
-        </Link>
-      </p>
+      {/* What the plate does not claim belongs at the foot of the plate, at the same weight
+          the opening gives it — so a reader arriving from a link and one who scrolled the
+          whole world are told the same thing in the same voice. */}
+      <div className="record-map-colophon">
+        <p>
+          Entry locations are approximate. An entry without a place stays on the record, but is not
+          guessed onto the plate.{' '}
+          <Link to="/ClimateMethod">Method &amp; corrections →</Link>
+        </p>
+      </div>
       </div>
     </div>
   );
