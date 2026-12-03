@@ -119,27 +119,58 @@
 .record-map-artwork button:focus-visible { outline: 2px solid rgb(var(--record-signal)); outline-offset: 3px; }
 
 @media screen and (min-width: 1024px) {
-  /* The opening sits on the painting rather than under another slab of paper. */
-  .record-unified-map .record-map-opening { background: transparent; border: 0; margin-top: 0; }
-  .record-unified-map .record-map-opening > div {
-    display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    gap: 0 1.25rem; padding: 1.25rem 0;
+  /* ── THE OPENING IS THE SKY ABOVE THE WORLD, NOT THREE CARDS ON IT ────────────
+     Brian, 3 December: "why does map feel not coolasfuck bro?" The plate below is a
+     world — the record's painting held at ink, the five signals lit on it, the harm
+     counted on the same ground — and the words above it were three separate slabs of
+     paper laid over the painting, with three paper chips floating at the right of them.
+     Type in boxes, buttons in boxes, an illustration underneath: that is the shape of a
+     landing page, and nothing about it said record.
+
+     The record prints its words on the page, never in cards. So the opening takes the
+     ground the phone has had all along — the painting, held at ink, with the signal rule
+     along its top — and the type stands directly on it: the kicker, the name of the room,
+     and the sentence that says what the plate is and is not. The three doors sit under it
+     as a plain rail in the record's own signal and paper, the way every other door in this
+     book is printed. One ground, from the top of the room to the bottom of the world.
+
+     Nothing is cut and no mark moves. Every line of the disclaimer is still here, in paper
+     on ink, in the place a reader will actually read it. */
+  .record-unified-map .record-map-opening {
+    background-color: rgb(var(--record-ink));
+    background-image: linear-gradient(rgb(var(--record-ink) / .62), rgb(var(--record-ink) / .86)), var(--record-cover);
+    background-size: cover; background-position: center 34%;
+    border: 0; border-top: 3px solid rgb(var(--record-signal)); border-bottom: 1px solid rgb(var(--record-paper) / .22);
+    margin-top: 1rem;
+    color: rgb(var(--record-paper));
   }
-  .record-unified-map .record-map-opening > div > :is(p, h1) {
-    grid-column: 1; width: fit-content; max-width: 100%; margin: 0; padding: .6rem 1rem;
-    background: rgb(var(--record-paper)); color: rgb(var(--record-ink));
+  .record-unified-map .record-map-opening > div { display: block; padding: 2.5rem 2rem 1.75rem; }
+  .record-unified-map .record-map-opening > div > p:first-child { margin: 0; color: rgb(var(--record-signal)); }
+  .record-unified-map .record-map-opening h1 {
+    margin: .75rem 0 0;
+    font-size: clamp(2.25rem, 3.6vw, 3.75rem) !important;
+    line-height: 1.04 !important;
+    letter-spacing: -.02em !important;
+    color: rgb(var(--record-paper)) !important;
   }
-  .record-unified-map .record-map-opening > div > p:first-child { color: rgb(var(--record-red)); padding-bottom: 0; }
-  .record-unified-map .record-map-opening h1 { font-size: clamp(1.8rem, 2.3vw, 2.7rem) !important; }
-  .record-unified-map .record-map-opening p:not(.uppercase) { margin-top: 0; font-size: .95rem !important; line-height: 1.5 !important; }
+  .record-unified-map .record-map-opening p:not(.uppercase) {
+    max-width: 66ch; margin-top: 1rem;
+    font-size: 1rem !important; line-height: 1.6 !important;
+    color: rgb(var(--record-paper) / .84) !important;
+  }
   .record-unified-map .record-map-opening > div > div {
-    grid-column: 2; grid-row: 1 / span 3; align-self: end; justify-content: flex-end;
-    gap: 0 .9rem; margin: 0;
+    justify-content: flex-start; gap: 0 1.5rem; margin-top: 1.1rem;
   }
   .record-unified-map .record-map-opening :is(a, .record-map-artwork-door) {
-    padding-inline: .65rem; background: rgb(var(--record-paper)); color: rgb(var(--record-ink));
-    border: 0; font-size: .75rem;
+    padding-inline: 0; background: transparent; font-size: .8rem;
+    color: rgb(var(--record-signal)); border-bottom: 1px solid rgb(var(--record-signal) / .6);
   }
+  .record-unified-map .record-map-opening a[href="#reach-details"] {
+    color: rgb(var(--record-paper)); border-bottom-color: rgb(var(--record-paper) / .4);
+  }
+  /* The world needs no mount. The opening above is already its sky, so the frame comes off
+     and the plate meets the paper below it directly — where the key's red rule signs it. */
+  .record-unified-map .record-map-frame { padding: 0; border: 0; }
 
   /* The plate and its reading stand side by side: a press never opens an answer off-screen. */
   .record-unified-map .record-map-stage { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; align-items: stretch; }
