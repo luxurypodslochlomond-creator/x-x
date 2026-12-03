@@ -12,7 +12,7 @@ export default function translationSession(lang, update) {
   // script the record refuses to invent a word, and in a thinly written tongue the English is
   // the honest answer. So the line now says which of those it is, in the record's own voice.
   const unfinished = isAncientScript(lang)
-    ? 'No one alive can check BASE 1 in this script, so these words stand in English.'
+    ? 'No one alive speaks this tongue, so these words stand in English rather than being invented.'
     : 'A few words have no wording in this tongue yet. They stand as they were written.';
   const dict = getDictionary(lang);
   const queue = new Set();

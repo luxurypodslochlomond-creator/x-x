@@ -263,7 +263,7 @@ export default function ClimateGuide() {
       <GuideBand
         number="04"
         heading="Every tongue a reader can name"
-        note="Nobody is left out of the record for the language they were born into. Living tongues are carried whole; dead scripts are carried too, marked plainly as a machine's attempt, because nobody alive can check one."
+        note="Nobody is left out of the record for the language they were born into. Living tongues are carried whole. A script with no living speaker is never invented: the English stands, and an inscription is quoted with its reading and the name of the reader who gave it."
         items={TONGUE}
       />
 

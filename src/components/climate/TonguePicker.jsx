@@ -156,9 +156,9 @@ export default function TonguePicker({ lang, detected, onChange, tone = 'paper',
     setOtherOpen(false);
   };
   const choose = (code) => { onChange(code); close(); };
-  // Every tongue is taken, ancient scripts included. Nothing is refused at the door: the
-  // whole record goes into the reader's script, and the page says out loud that an ancient
-  // wording is a machine's attempt that nobody alive can check.
+  // Every tongue is taken, ancient scripts included. Nothing is refused at the door — but a
+  // script with no living speaker is never invented: the English stands, and the page says so
+  // plainly rather than dressing a guess up as the record's own words.
   const commit = () => {
     const typed = manual.trim();
     if (!typed) return;

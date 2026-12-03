@@ -1,12 +1,10 @@
 // ── ANCIENT SCRIPTS ──
-// The record carries machine wording into every tongue a reader asks for, ancient scripts
-// included: hieroglyphs, cuneiform, Linear B. Nobody alive writes some of these, so a
-// machine's wording in them cannot be checked by anyone — and the record never pretends
-// otherwise. The note below stands on the page while such a tongue is chosen, so what a
-// reader gets is the whole record in their script, marked honestly as a machine's attempt.
-//
-// A real inscription, quoted with its reading and its source named beside it, is still the
-// stronger door, and that door stays open.
+// A script with no living speaker is not a gap in the record and not a puzzle for it to fill
+// in. It is the place where the record stops and says so: nothing is invented in cuneiform or
+// hieroglyphs, so the English stands while such a tongue is chosen, and the note below stands
+// with it. That is not a claim that no one can read these scripts. It is the opposite: a
+// reading is worth printing when a reader stands behind it, named, which is the door the
+// scholar who worked on the Dead Sea Scrolls opens for this record.
 
 const ANCIENT = [
   'hieroglyph', 'hieratic', 'egyptian demotic', 'ancient egyptian', 'middle egyptian', 'old egyptian', 'egy',
@@ -16,14 +14,13 @@ const ANCIENT = [
   'maya glyph', 'mayan glyph', 'maya hieroglyph', 'mayan hieroglyph', 'maya script', 'mayan script',
 ];
 
-// Said plainly, wherever such a tongue is read.
-// Said plainly, wherever such a tongue is read. It used to promise machine wording in the
-// script and warn that nobody could check it — which is no longer what happens, and it made
-// a deliberate refusal look like a fault. Brian, 3 December, choosing Babylonian: "not
-// working". It is working exactly as the record promised: nothing is invented in a script no
-// living reader can check, so the English stands, and the page says why.
+// Said plainly, wherever such a tongue is read. It used to call itself a machine's attempt
+// and warn that nobody alive could check it — which read as a fault and, worse, as a slight
+// against the people who do read these scripts. Brian, 3 December: "doesn't feel right to me
+// bro". The truth is smaller and better: the record does not invent words in a script no one
+// speaks, and a reading it does print carries the name of the person who gave it.
 export const ANCIENT_SCRIPT_NOTE =
-  'This tongue is older than anyone alive can check, so the record leaves these words in English rather than inventing them. A quoted inscription, with its reading and its source named beside it, is the stronger door.';
+  'No one alive speaks this tongue, so the record does not invent words in its script: the English stands. A quoted inscription is printed with its reading and the name of the reader who gave it.';
 
 export function isAncientScript(text) {
   const asked = String(text || '').toLowerCase();
