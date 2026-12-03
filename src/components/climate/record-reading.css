@@ -484,3 +484,25 @@ html[data-tongue="th"] #root .record-pages :is(p, blockquote, li) {
   text-wrap: pretty;
 }
 .record-description--tight { font-size: 13px; line-height: 1.5; }
+
+/* ── THE ART IS NEVER CROPPED, AND NEVER DEPENDS ON A NEW BROWSER ────────────────
+   Brian, 3 December: "why do images lose their coolasfuck — need not to fuck with the
+   art, all devices, older ones too." He was right, and the fault was one word: cover. An
+   entry's picture was cropped to fill a frame it was not drawn for, so the top of a
+   drawing or the edge of a photograph was simply not shown — and a record that trims a
+   picture to fit its own furniture has edited the thing it is keeping.
+   So a picture is shown whole, on the record's bone, and the frame takes the room that is
+   left. Nothing is cut and nothing is stretched: it keeps its own proportions at every
+   width, in the hand and on the desk.
+   The second half is for the phone in a drawer. The frame's shape is set with
+   aspect-ratio, which a browser older than 2021 ignores — and a frame with no height,
+   holding a picture positioned inside it, is a blank space where the art should be. The
+   rule below gives that frame a height the old way, with padding, so the same picture
+   still arrives on a handset that has not been updated in years. It never applies to a
+   browser that understands aspect-ratio. */
+@supports not (aspect-ratio: 16 / 10) {
+  .record-picture-frame { height: 0; padding-bottom: 62.5%; }
+  /* The solutions' own plates carry their picture in a 4:3 frame. Same fallback, same
+     reason: the shape is a convenience, the picture is the thing that must arrive. */
+  .record-entry-image { height: 0; padding-bottom: 75%; }
+}

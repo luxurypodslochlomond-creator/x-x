@@ -28,7 +28,9 @@ export default function SolutionCard({ item, lead = false }) {
       {image.src && <span className="record-entry-image relative block aspect-[4/3] w-full shrink-0 overflow-hidden bg-record-bone">
         {/* The picture stays, and so does its credit: a picture with its source on it is the
             honest thing, and taking them away left the record blank (Brian, 18 November). */}
-        <img src={image.src} alt="" loading={lead ? 'eager' : 'lazy'} decoding="async" className="absolute inset-0 h-full w-full object-cover" onError={image.onError} />
+        {/* Whole, never cropped: the picture keeps its own proportions and the bone takes
+            the room that is left. Same rule as every other picture on the record. */}
+        <img src={image.src} alt="" loading={lead ? 'eager' : 'lazy'} decoding="async" className="absolute inset-0 h-full w-full object-contain" onError={image.onError} />
         {image.credit && (
           <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-record-ink via-record-ink/70 to-transparent px-2 pb-1.5 pt-7 font-mono text-[9px] uppercase leading-[1.4] tracking-[0.12em] text-record-paper/90">
             {image.credit}

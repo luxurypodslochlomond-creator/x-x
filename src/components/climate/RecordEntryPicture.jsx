@@ -9,7 +9,10 @@ export default function RecordEntryPicture({ image, className = '', priority = f
   if (!image?.src) return null;
   return (
     <figure className={`min-w-0 ${className}`}>
-      <div className="relative overflow-hidden bg-record-bone" style={{ aspectRatio: ratio }}>
+      {/* The art is shown whole, never cropped to fill the frame. object-cover was the one
+          word that lost a picture's cool: a drawing was being trimmed to fit furniture it
+          was not drawn for. See the note in record-reading.css. */}
+      <div className="record-picture-frame relative overflow-hidden bg-record-bone" style={{ aspectRatio: ratio }}>
         <img
           src={image.src}
           alt=""
@@ -17,7 +20,7 @@ export default function RecordEntryPicture({ image, className = '', priority = f
           fetchPriority={priority ? 'high' : 'auto'}
           decoding="async"
           onError={image.onError}
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-contain"
         />
       </div>
       <figcaption className="record-picture-credit mt-1.5 text-[11px] leading-relaxed text-record-muted">

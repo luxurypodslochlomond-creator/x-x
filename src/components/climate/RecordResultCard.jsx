@@ -160,7 +160,7 @@ export default function RecordResultCard({ kind, item }) {
               src={item.image_url}
               alt={item.caption || item.credit || 'A credited picture on the record'}
               loading="lazy"
-              className="block aspect-[3/2] w-full object-cover"
+              className="block aspect-[3/2] w-full bg-record-bone object-contain"
             />
           )}
           {item.caption && (
