@@ -20,8 +20,26 @@
 // The rule that keeps these from being clip art, kept here so it survives us: solid
 // masses only, nothing thinner than the mass, two shapes and no more, and exactly one red
 // element — the point of the mark, never decoration.
+//
+// ── AND THE RULE WAS NOT ENOUGH ON ITS OWN ─────────────────────────────────────
+// Brian, 3 December: "how come the marks/symbols are mostly the same in places bro is that
+// on purpose?" Half of it was: one hand, one ink, one red. The other half was a fault of
+// this file, and it was his eye that found it. Drawn to the same rule, the marks had drifted
+// into the same GESTURE — twenty-one of the thirty-three were stacked bars of different
+// lengths — so on the rail at phone size a reader was shown one shape over and over. Worst
+// of all, three were the same drawing: `all`, `other` (what anything unclassified wears) and
+// air quality were three bars at slightly different lengths, so "everything", "not yet
+// classified" and "the air" were literally the same picture. Two blocks with a red column
+// between them was drought, and it was also sanitation.
+//
+// So the rule now has a second half, kept here for whoever adds the thirty-fourth mark: a
+// mark is not different because its bars are a different length, it is different because its
+// ARRANGEMENT is different — a cross, a step, a pair kept apart, a level that has fallen.
+// Each of the five below was redrawn to a silhouette nothing else in this file uses, and
+// subjectMarkPaths.test.jsx fails if two of them ever collapse back into one another.
 const subjectMarkPaths = {
-  all: ['M6 7h28v6H6zM6 17h28v6H6z', 'M6 27h19v6H6z'],
+  // Everything. Not three bars — a cross: every direction at once, and the crossing in red.
+  all: ['M17 4h6v32h-6z', 'M4 17h32v6H4z'],
   agriculture: ['M17 16h6v18h-6zM7 12c8 0 13 4 13 11-8 0-13-4-13-11Z', 'M21 17c0-8 5-12 12-12 0 8-5 12-12 12Z'],
   // A vessel part-filled: the level is the red, and it sits off-centre because a level
   // that sits dead centre is a graphic, not a measurement.
@@ -46,14 +64,21 @@ const subjectMarkPaths = {
   // Something leaving the water and being caught: a column rising out of a vessel.
   solar_desalination: ['M4 26h32v10H4z', 'M17 6h6v16h-6z'],
   // Ground with a seam through it — the crack is the red.
-  drought: ['M4 24h13v12H4zM23 24h13v12H23z', 'M17 18h6v18h-6z'],
+  // The level fallen: ground high, water low, and the water in red. It used to be two blocks
+  // with a red column between them, which was sanitation's drawing to the millimetre.
+  drought: ['M4 8h32v8H4z', 'M4 28h32v8H4z'],
   // Water standing between a fixed level and the ground it is covering.
   flooding: ['M4 10h32v5H4zM4 31h32v5H4z', 'M4 20h32v6H4z'],
   // Force arriving from above into a base.
   extreme_weather: ['M4 30h32v6H4zM7 6h26v6H7z', 'M20 15 12 27h16z'],
   // Clean separated from not-clean, with the separation in red.
-  sanitation_hygiene: ['M6 10h10v22H6zM24 10h10v22H24z', 'M17 4h6v32h-6z'],
-  air_quality: ['M5 9h29v6H5zM5 20h22v6H5z', 'M5 31h15v6H5z'],
+  // Kept apart: two masses of the same size with clean air standing between them, and the
+  // thing being kept away from the other in red. Separation is the whole meaning here, so
+  // the gap is the drawing — not a column run through the middle of it.
+  sanitation_hygiene: ['M4 8h13v26H4z', 'M23 8h13v26h-13z'],
+  // Air that does not line up. Three bands of the same length, each one slid along, the
+  // middle in red — the one reading of this mark that is not a chart and not a sun.
+  air_quality: ['M4 8h24v6H4zM4 26h24v6H4z', 'M12 17h24v6H12z'],
   biodiversity: ['M17 19h6v17h-6zM20 21C9 21 5 14 5 6c10 0 15 5 15 15Z', 'M22 17C22 8 27 4 35 4c0 9-5 13-13 13Z'],
   // A branch, with one live tip in red.
   coral_reefs: ['M17 10h6v26h-6zM5 18h12v5H5zM23 24h12v5H23z', 'M8 4h5v14H8z'],
@@ -67,6 +92,9 @@ const subjectMarkPaths = {
   food_security: ['M6 6h4v28H6zM30 6h4v28h-4zM6 6h28v4H6z', 'M6 30h28v4H6z'],
   agroforestry: ['M4 30h32v6H4zM12 4 2 24h20Z', 'M25 11h7v14h-7z'],
   desertification: ['M3 32c9-15 24-15 34 0v4H3Z', 'M27 3a7 7 0 1 1 0 14 7 7 0 0 1 0-14Z'],
-  other: ['M6 7h28v6H6zM6 18h19v6H6z', 'M6 29h10v6H6z'],
+  // Not yet placed: one thing, and one red mass standing off it, unassigned. This is what a
+  // subject the record cannot name wears, so it must never be mistakable for "everything" —
+  // it used to be the same three bars as `all` and as air quality.
+  other: ['M5 22h30v8H5z', 'M26 6h9v9h-9z'],
 };
 export default subjectMarkPaths;
