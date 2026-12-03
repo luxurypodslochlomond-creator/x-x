@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Play, Pause } from 'lucide-react';
-import COOLASFUCKTuningFork from '@/components/shared/COOLASFUCKTuningFork';
+import LivingRoomMark from '@/components/climate/music/LivingRoomMark';
 
 // ── THE RECORD'S THEME ─────────────────────────────────────────────────────────────
 // One piece stands as the record's own signal. It is a signal, not a prize: marking it
@@ -37,7 +37,7 @@ export default function ThemeSignal({ track }) {
     return (
       <section className="mb-4 border-2 border-[#141210]/15 bg-[#efe7d6] px-4 py-4">
         <div className="flex items-center gap-1.5 mb-2 text-[10px] font-black font-mono uppercase tracking-[0.2em] text-[#e2602a]">
-          <COOLASFUCKTuningFork size={12} tone="signal" /> The record's theme
+          <LivingRoomMark size={13} tone="signal" /> The record's theme
         </div>
         <p className="text-[13px] leading-relaxed text-[#1a1612]">
           The theme is being made by Dillon Squire. It will stand here, pressed to play.
@@ -70,7 +70,7 @@ export default function ThemeSignal({ track }) {
       />
 
       <div className="flex items-center gap-1.5 px-4 pt-4 text-[10px] font-black font-mono uppercase tracking-[0.2em] text-[#e2602a]">
-        <COOLASFUCKTuningFork size={12} tone="signal" /> The record's theme
+        <LivingRoomMark size={13} tone="signal" /> The record's theme
       </div>
 
       <div className="px-4 pt-2 pb-4 flex items-start gap-3">

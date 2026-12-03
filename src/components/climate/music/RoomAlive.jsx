@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import LivingRoomMark from '@/components/climate/music/LivingRoomMark';
 
 // ── THE ROOM ITSELF, BREATHING ──────────────────────────────────────────────────
 // A room with nothing playing in it is not an empty room: it is a quiet one, and quiet
@@ -177,7 +178,9 @@ export default function RoomAlive({ line = 'The room is quiet. Put a hand in it.
         className="pointer-events-none absolute inset-x-0 bottom-0 px-4 pb-3 pt-12"
         style={{ background: 'linear-gradient(to top, rgba(20,18,16,0.94) 0%, rgba(20,18,16,0) 100%)' }}
       >
-        <p className="text-[10px] font-black font-mono uppercase tracking-[0.24em] text-[#e2602a]">The room is open</p>
+        <p className="flex items-center gap-1.5 text-[10px] font-black font-mono uppercase tracking-[0.24em] text-[#e2602a]">
+          <LivingRoomMark size={13} tone="signal" /> The room is open
+        </p>
         <p className="mt-1 text-[13px] font-mono leading-snug text-[#efe7d6]/70">{line}</p>
       </div>
     </section>

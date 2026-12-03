@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import COOLASFUCKTuningFork from '@/components/shared/COOLASFUCKTuningFork';
+import LivingRoomMark from '@/components/climate/music/LivingRoomMark';
 
 // ── THE KEY THE ROOM WAS HOLDING ON THE INSIDE ──────────────────────────────────
 // Janine's condition, 9 November 2026: every piece is heard by a person first — no war
@@ -33,7 +33,7 @@ export default function HeldPieces({ tracks, onStand }) {
     <section className="mt-4 border-2 border-[#141210]/25 bg-[#efe7d6]">
       <div className="px-4 py-4">
         <p className="flex items-center gap-1.5 text-[10px] font-black font-mono uppercase tracking-[0.24em] text-[#5a5246]">
-          <COOLASFUCKTuningFork size={12} tone="signal" /> A custodian&rsquo;s ear only
+          <LivingRoomMark size={13} tone="signal" /> A custodian&rsquo;s ear only
         </p>
 
         <p className="mt-2 text-[12px] font-mono leading-relaxed text-[#141210]">

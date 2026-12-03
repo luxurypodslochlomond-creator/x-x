@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Play, Pause, Volume2, VolumeX } from 'lucide-react';
-import COOLASFUCKTuningFork from '@/components/shared/COOLASFUCKTuningFork';
+import LivingRoomMark from '@/components/climate/music/LivingRoomMark';
 import useMusicGlobe from './useMusicGlobe';
 import PresenceMark from './PresenceMark';
 
@@ -182,7 +182,7 @@ export default function MusicDeck({ track }) {
 
         <span className="absolute left-4 right-16 top-4 block">
           <span className="flex items-center gap-1.5 text-[10px] font-black font-mono uppercase tracking-[0.2em] text-[#e2602a]">
-            <COOLASFUCKTuningFork size={12} tone="signal" /> On the record
+            <LivingRoomMark size={13} tone="signal" /> On the record
           </span>
           <span className="mt-1 block text-[20px] leading-tight font-black font-mono uppercase text-[#efe7d6] break-words">
             {track.title}

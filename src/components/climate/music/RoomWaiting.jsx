@@ -1,5 +1,5 @@
 import React from 'react';
-import COOLASFUCKTuningFork from '@/components/shared/COOLASFUCKTuningFork';
+import LivingRoomMark from '@/components/climate/music/LivingRoomMark';
 
 // ── THE ROOM BEFORE THE FIRST MASTER ────────────────────────────────────────────
 // Brian, 30 November 2026: "be good if music room could be coolasfuck for the upload…
@@ -30,7 +30,7 @@ export default function RoomWaiting({ waiting = 0 }) {
     <section className="border-2 border-[#141210] bg-[#141210] text-[#efe7d6]">
       <div className="px-4 py-6 sm:px-6">
         <p className="flex items-center gap-1.5 text-[10px] font-black font-mono uppercase tracking-[0.24em] text-[#e2602a]">
-          <COOLASFUCKTuningFork size={12} tone="signal" /> The room is open
+          <LivingRoomMark size={13} tone="signal" /> The room is open
         </p>
 
         <p className="mt-3 text-[22px] font-black font-mono uppercase leading-[1.12]">

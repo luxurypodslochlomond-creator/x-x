@@ -52,6 +52,7 @@ import {
 
 import { COOLASFUCKHeart, COOLASFUCKWaves, COOLASFUCKHouse, COOLASFUCKHouse51, COOLASFUCKSorted, COOLASFUCKPaw } from '@/components/shared/COOLASFUCKIcon';
 import COOLASFUCKTuningFork from '@/components/shared/COOLASFUCKTuningFork';
+import LivingRoomMark from '@/components/climate/music/LivingRoomMark';
 import CustomSaxIcon from '@/components/shared/CustomSaxIcon';
 import LiveClock from '@/components/shared/LiveClock';
 import { AnonymousAuthProvider } from '@/components/shared/AnonymousAuth';
@@ -447,6 +448,13 @@ const LayoutInner = ({ children, currentPageName }) => {
   const navs = React.useMemo(() => {
     // 1. PRODUCTS (paid / subscription tools)
     const productsNav = [
+      // ── THE MUSIC GOES FIRST, BECAUSE IT IS THE POINT ──────────────────────────
+      // Brian, 3 December: "put music back in the nav, in the right order... future bye
+      // bye music management haha". The room where the music actually lives was reachable
+      // only from inside the record, so the one thing everybody comes for had no door on
+      // the front. It stands first now, free and ad-free, with the management tools behind
+      // it rather than in front of it.
+      { title: "THE LIVING ROOM", url: "/ClimateMusic", icon: LivingRoomMark, highlight: true, description: "Music on for everybody · free · no ads" },
       // The Studio is the door now, and ZAPP opens inside it — so a child who taps ZAPP
       // lands in a place with a masthead, a way out and a reason, rather than on a page
       // that could belong to anything.
