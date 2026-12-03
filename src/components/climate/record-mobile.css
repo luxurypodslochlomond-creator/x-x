@@ -83,7 +83,22 @@
    Lives in the shared sheet so a direct Wire visit gets the same phone sizing. */
 @media screen and (max-width: 639px) {
   #root .climate-record:is([data-record-page="TogetherChangeClimate"], [data-record-page="ClimateWire"]) .rec-mast-doors { padding-block: .15rem; }
-  #root .climate-record:is([data-record-page="TogetherChangeClimate"], [data-record-page="ClimateWire"]) .rec-mast-doors .rec-art-door { min-height: 44px !important; padding: .25rem .1rem; gap: .15rem; border-radius: 0; }
-  #root .climate-record:is([data-record-page="TogetherChangeClimate"], [data-record-page="ClimateWire"]) .rec-mast-doors .rec-art-caption { font-size: 10px; line-height: 1.15; }
+  /* ── THE NAMES ON THE DOORS ARE A SIZE, NOT A LAYOUT ─────────────────────────
+     Brian, 3 December: "it's the actual size of text in nav… can't see BASE 1 properly
+     and it looks squashed to me bro." He is reading it exactly right, and the fault is
+     arithmetic rather than spacing: seven doors in 393 pixels is about fifty-six pixels a
+     cell, and the caption was set at nine pixels on most pages and ten on two of them — so
+     the longest names wrapped onto two lines of type too small to read, which looks squashed
+     rather than small, and PLATFORM, having no space in it, could not wrap at all and sat on
+     its neighbours.
+     Every phone page now sets these at eleven, on the wall as well (it was still on nine),
+     the cell gives its text the whole width by taking its own padding down to a hair, and
+     the one label with no break in it keeps a smaller size of its own so it stays inside
+     its cell. The tap target keeps its forty-four pixels and a name that needs two lines is
+     allowed two. The row gets a few pixels taller, which is the right trade: a door you
+     cannot read is not a door. */
+  #root .climate-record .rec-mast-doors .rec-art-door { min-height: 44px !important; padding: .22rem .04rem; gap: .12rem; border-radius: 0; }
+  #root .climate-record .rec-mast-doors .rec-art-caption { font-size: 11px; line-height: 1.1; letter-spacing: -.01em; }
+  #root .climate-record .rec-mast-doors .rec-art-door[href="/XEqualsX"] .rec-art-caption { font-size: 9.5px; letter-spacing: .02em; }
   #root .climate-record:is([data-record-page="TogetherChangeClimate"], [data-record-page="ClimateWire"]) .record-reach-reserved { min-height: 24rem; background: rgb(var(--record-ink)); }
 }
