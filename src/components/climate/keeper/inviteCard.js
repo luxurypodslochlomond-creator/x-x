@@ -21,9 +21,10 @@ const W = 1080;
 const H = 1350;
 const PAD = 64;
 const MAXW = W - PAD * 2;
-const FOOTER_TOP = H - 150;
+const FOOTER_TOP = H - 300;
 
 import { loadRecordCardFonts } from '@/components/climate/recordTypography';
+import QRCode from 'qrcode';
 
 const ROWS = [
   { label: 'ONE ADDRESS', line: 'A record of what people are doing about the climate, with sources kept beside the claims. No account needed to add one.' },
@@ -152,20 +153,54 @@ export async function buildInviteCard(person = {}, options = {}) {
     Math.min(y + 16, FOOTER_TOP - 44)
   );
 
+  // ── THE SAME DOOR, SCANNABLE ────────────────────────────────────────────────
+  // Brian, 3 December: "you think we could use QR code instead bro … thinking we're feeling
+  // clunky and it doesn't feel simple." The email still has to go, because that is how a
+  // person learns they were invited. But the card now carries a mark as well as the
+  // address, so nobody types it: it can be held up in a room and scanned, or opened on a
+  // laptop from a message on a phone. It encodes exactly the line printed beside it — one
+  // address, the same one — so the card and the mark can never point at different doors.
+  const destination = keeper ? RECORD_WORKROOM : `${origin}/TogetherChangeClimate`;
+
+  // The mark is drawn the record's own way — ink on the record's paper, every square the
+  // same size, whole pixels per module — so it reads off a cheap camera under a kitchen
+  // light and not only off the phone that made it.
+  const probe = QRCode.create(destination, { errorCorrectionLevel: 'H' });
+  const modules = probe.modules.size;
+  const scale = Math.max(4, Math.round(200 / modules));
+  const qrCanvas = document.createElement('canvas');
+  await QRCode.toCanvas(qrCanvas, destination, {
+    errorCorrectionLevel: 'H',
+    margin: 0,
+    width: modules * scale,
+    color: { dark: '#1a1612', light: '#f4efe4' },
+  });
+  const qr = qrCanvas.width;
+  const qrX = W - PAD - qr;
+
   ctx.fillStyle = INK;
-  ctx.fillRect(0, FOOTER_TOP, W, 150);
+  ctx.fillRect(0, FOOTER_TOP, W, H - FOOTER_TOP);
   ctx.fillStyle = SIGNAL_BRIGHT;
-  ctx.font = `700 24px ${MONO}`;
-  ctx.fillText('THE COMMONS', PAD, FOOTER_TOP + 52);
+  ctx.font = `700 26px ${MONO}`;
+  ctx.fillText('THE COMMONS', PAD, FOOTER_TOP + 116);
   ctx.textAlign = 'right';
   ctx.fillStyle = MARK;
   ctx.font = `700 22px ${MONO}`;
-  ctx.fillText('x = x', W - PAD, FOOTER_TOP + 52);
+  ctx.fillText('x = x', qrX - 30, FOOTER_TOP + 116);
   ctx.textAlign = 'left';
   ctx.fillStyle = BONE;
-  ctx.font = `700 18px ${MONO}`;
-  const destination = keeper ? RECORD_WORKROOM.replace(/^https?:\/\//, '') : `${origin}/TogetherChangeClimate`;
-  ctx.fillText(fit(ctx, destination, MAXW), PAD, FOOTER_TOP + 100);
+  ctx.font = `700 20px ${MONO}`;
+  ctx.fillText(fit(ctx, destination.replace(/^https?:\/\//, ''), MAXW - qr - 46), PAD, FOOTER_TOP + 160);
+  ctx.globalAlpha = 0.55;
+  ctx.font = `400 18px ${MONO}`;
+  ctx.fillText('Scan it, or type it.', PAD, FOOTER_TOP + 200);
+  ctx.globalAlpha = 1;
+
+  // The mark sits in a light block, because a code on a dark ground is a code half the
+  // world's cameras refuse.
+  ctx.fillStyle = '#f4efe4';
+  ctx.fillRect(qrX - 12, FOOTER_TOP + 38, qr + 24, qr + 24);
+  ctx.drawImage(qrCanvas, qrX, FOOTER_TOP + 50);
 
   ctx.fillStyle = SIGNAL;
   ctx.fillRect(0, 74, 8, H - 74);
