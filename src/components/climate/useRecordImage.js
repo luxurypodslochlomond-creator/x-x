@@ -81,8 +81,16 @@ export default function useRecordImage(entry, { entryOnly = false, compact = fal
     .filter(Boolean)
     .filter(candidate => !STOCK_HOSTS.test(candidate.src));
   const image = candidates.find(candidate => !failed.includes(candidate.src));
+  // ── WHICH PICTURE THIS IS ──────────────────────────────────────────────────────
+  // Brian, 3 December: "why cartoons not tied coolasfuck bro, can't say drawn about this
+  // entry." The join was there and the words were there, but the words were nine pixels of
+  // uppercase in a credit line under the picture, which is where a reader looks for who took
+  // a photograph and not for what the picture is. So the card is told, plainly, when the
+  // picture it is showing is a hand's answer to this entry rather than a photograph of it.
+  const drawnAbout = Boolean(drawing?.image_url) && image?.src === drawing.image_url;
   return {
     ...image,
+    drawnAbout,
     borrowed: isBorrowed(image),
     // A stock address is not a photograph of this entry, so it is never called one: the
     // card says the record holds no photograph of its own, which is the truth, rather than
