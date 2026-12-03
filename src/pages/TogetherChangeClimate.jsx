@@ -571,9 +571,15 @@ export default function TogetherChangeClimate() {
           it is in each room — printed flat on the ink, with nothing blinking. It also
           does the work of the old four-figure bar: the total and its breakdown, on one
           line, before the reader is asked to choose a room. */}
-      <div className="record-home-tally bg-[#241d16] px-4 py-2.5 lg:px-10 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#efe7d6]/75">The record holds</span>
-        <span className="text-[11px] font-mono tracking-[0.04em] text-[#efe7d6]">
+      {/* ── ONE DARK, NOT TWO ─────────────────────────────────────────────────────────
+          This strip was painted #241d16, a brown-black made up for it, while the
+          governance band at the foot of the same page is the record's ink #141210. Two
+          dark browns a few screens apart is the sort of thing nobody can name and
+          everybody feels: the page stops looking printed and starts looking assembled.
+          It is the record's ink now, and its words are the record's paper. */}
+      <div className="record-home-tally bg-record-ink px-4 py-2.5 lg:px-10 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-record-paper/70">The record holds</span>
+        <span className="text-[11px] font-mono tracking-[0.04em] text-record-paper">
           {items.length + actions.length} {t.entries_now} — {doorCounts.solution} solutions · {doorCounts.climate_crisis} crises · {doorCounts.actions} actions · {doorCounts.groups} groups
         </span>
       </div>
@@ -680,7 +686,7 @@ export default function TogetherChangeClimate() {
                 onClick={() => selectTheme('all')}
                 className="w-full flex items-center justify-between gap-3 px-4 lg:px-10 pt-5 pb-3 text-left"
               >
-                <span className="text-[10px] font-black font-mono uppercase tracking-widest text-[#3a342c]">
+                <span className="text-[10px] font-black font-mono uppercase tracking-widest text-record-ink">
                   {activeSubject ? activeSubject.label : `Showing ${openDoor.label} only`}
                 </span>
                 <span className="text-[10px] font-black font-mono uppercase tracking-widest text-[#b3261e]">
@@ -794,7 +800,7 @@ export default function TogetherChangeClimate() {
             {filteredGroups.length > 0 ? (
               <div className="space-y-2 md:grid md:grid-cols-2 md:gap-2.5 md:space-y-0">
                 {filteredGroups.map(g => (
-                  <div key={g.id} className="record-group-entry border border-record-ink/25 bg-record-paper p-4">
+                  <div key={g.id} className="record-group-entry pt-4 pb-1">
                     {/* ── A GROUP WEARS THE MARK OF THE THING IT WORKS ON ────────────
                         Brian, 3 December: "groups not feel coolasfuck and connected." A
                         gathering is started with one subject chosen by the organiser, and
