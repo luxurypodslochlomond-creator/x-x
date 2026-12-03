@@ -106,3 +106,43 @@ export function RoomMarkGroups({ size = 40, className = '' }) {
     </svg>
   );
 }
+
+// ── ONE HAND, IN EVERY ROOM ────────────────────────────────────────────────────
+// Brian, 3 December: "why our marks change across crisis etc bro need to be unified".
+//
+// He was looking at three hands drawing one set of ideas. These four marks are the record's
+// own. The Wire's kind filter was drawing a warning triangle, a flag and a sprout borrowed
+// from a general icon set. The teaching game was drawing a cracked disc, a shoot and an
+// arrow. Same four meanings, three drawings — so a reader moving from the record to the
+// Wire to the game had to learn the pictures again in every room, which is the quietest
+// way a record stops feeling like one thing.
+//
+// This is the only lookup now. Everything that names a kind of entry draws from here: the
+// rooms, the filters, the definitions, the cards in the game, the doors in the game. A
+// crisis is the same broken mass wherever it is met, and a solution is the same mended one.
+const DRAWN = {
+  crisis: RoomMarkCrisis,
+  solution: RoomMarkSolution,
+  action: RoomMarkAction,
+  group: RoomMarkGroups,
+};
+
+// The stored ids are never being renamed — they sit in the records, the filters and every
+// entry people have already sent in — so they are translated here instead, once, rather
+// than each screen inventing a second vocabulary for the same four things.
+const SAME_IDEA = {
+  climate_crisis: 'crisis',
+  emergency: 'crisis',
+  problem: 'crisis',
+  milestone: 'solution',
+  fix: 'solution',
+  actions: 'action',
+  initiative: 'action',
+  groups: 'group',
+  gatherings: 'group',
+};
+
+export function KindMark({ kind, size = 40, className = '' }) {
+  const Mark = DRAWN[SAME_IDEA[kind] || kind] || RoomMarkAction;
+  return <Mark size={size} className={className} />;
+}

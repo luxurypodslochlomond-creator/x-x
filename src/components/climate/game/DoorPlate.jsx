@@ -27,7 +27,15 @@ export default function DoorPlate({ door, open, quiet, onOpen }) {
             boxShadow: 'inset 0 0 0 5px rgba(244,239,228,0.16)',
           }}
         >
-          <KindMark kind={door.kind} className="h-7 w-7 text-record-paper sm:h-9 sm:w-9" />
+          {/* ── THE ONE PART THAT IS RED IS PAPER HERE ──────────────────────────
+              These marks keep one part in the record's red — the break, the repair, the
+              riser — because that part is the point. On a door painted in that same red
+              the point would vanish into its own ground, so the door hands the mark the
+              ink it is drawn in instead. It is the one place the accent is allowed to be
+              anything but red, and only because red on red is nothing at all. */}
+          <span style={{ '--room-accent': 'currentColor' }}>
+            <KindMark kind={door.kind} className="h-7 w-7 text-record-paper sm:h-9 sm:w-9" />
+          </span>
           <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-record-paper sm:text-[10px]">{door.word}</span>
           <span className="absolute right-2 top-1/2 h-1.5 w-1.5 rounded-full bg-record-paper" />
         </span>
