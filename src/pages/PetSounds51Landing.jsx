@@ -20,8 +20,8 @@ const WHAT_YOU_GET = [
   { Icon: PS51Icons.Science,   text: 'Tuned to your pet\'s hearing biology (dogs, cats, horses hear differently)' },
   { Icon: PS51Icons.Speaker,   text: 'Works on any speaker, TV or laptop — no headphones, no effort' },
   { Icon: PS51Icons.Trust,     text: 'Leave it playing in the background. That\'s it. That\'s all you do.' },
-  { Icon: PS51Icons.Heart,     text: '10% of every subscription goes to animal rescue via UF51 CIC' },
-  { Icon: PS51Icons.Safe,      text: '30-day full refund if it doesn\'t help. No questions.' },
+  { Icon: PS51Icons.Heart,     text: 'Nothing to pay, ever — and 10% of anything given to us goes to animal rescue via UF51 CIC' },
+  { Icon: PS51Icons.Safe,      text: 'No card, no account, nothing to cancel. Ever.' },
 ];
 
 export default function PetSounds51Landing() {
@@ -56,11 +56,11 @@ export default function PetSounds51Landing() {
 
         {/* PRICE ANCHOR — show value immediately */}
         <div className="inline-flex items-center gap-3 px-5 py-3 rounded-2xl mb-6" style={{ background: 'rgba(212,160,23,0.1)', border: '1px solid rgba(212,160,23,0.3)' }}>
-          <span className="text-2xl font-black" style={{ color: '#d4a017' }}>£29.99/year</span>
+          <span className="text-2xl font-black" style={{ color: '#d4a017' }}>Free</span>
           <span style={{ color: '#6b5e3a' }}>·</span>
-          <span className="text-sm font-bold" style={{ color: '#a89870' }}>8p a day</span>
+          <span className="text-sm font-bold" style={{ color: '#a89870' }}>14 protocols</span>
           <span style={{ color: '#6b5e3a' }}>·</span>
-          <span className="text-sm font-bold" style={{ color: '#a89870' }}>less than one treat bag</span>
+          <span className="text-sm font-bold" style={{ color: '#a89870' }}>no card</span>
         </div>
 
         {/* TWO CTAs */}
@@ -71,7 +71,7 @@ export default function PetSounds51Landing() {
             style={{ background: 'linear-gradient(135deg, #d4a017, #f0c040)', color: '#1a1a0a', boxShadow: '0 0 30px rgba(212,160,23,0.4)' }}
           >
             <Heart size={20} />
-            Start Now — £29.99/year
+            Start listening — free
           </button>
           <Link
             to={createPageUrl("PetSounds51")}
@@ -82,7 +82,7 @@ export default function PetSounds51Landing() {
             Try FREE first
           </Link>
         </div>
-        <p className="text-xs mt-2" style={{ color: '#6b5e3a' }}>30-day refund · No questions · Apple Pay &amp; Google Pay accepted</p>
+        <p className="text-xs mt-2" style={{ color: '#6b5e3a' }}>No card · No subscription · Nothing to cancel</p>
       </div>
 
       {/* THE PROBLEM — with PS51 icons */}
@@ -135,10 +135,10 @@ export default function PetSounds51Landing() {
           ))}
           <div className="pt-4 mt-2" style={{ borderTop: '1px solid rgba(138,171,58,0.2)' }}>
             <p className="text-center font-black" style={{ color: '#d4a017' }}>
-              £29.99/year = 8p a day = less than one treat bag a month.
+              Free. All 14 protocols. No card, no account.
             </p>
             <p className="text-center text-xs mt-1" style={{ color: '#6b5e3a' }}>
-              And if it doesn't help — full refund, 30 days, no questions.
+              Nothing to cancel, because there is nothing to pay.
             </p>
           </div>
         </div>
@@ -182,7 +182,7 @@ export default function PetSounds51Landing() {
           <Heart size={24} />
           Help Your Pet Today
         </button>
-        <p className="text-xs mt-3" style={{ color: '#6b5e3a' }}>£29.99/year · 14 protocols · 30-day refund · Apple Pay accepted</p>
+        <p className="text-xs mt-3" style={{ color: '#6b5e3a' }}>Free · 14 protocols · No card · No account</p>
 
         {/* TRUST ROW */}
         <div className="flex justify-center gap-6 mt-8 mb-6">

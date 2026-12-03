@@ -1,8 +1,11 @@
-import React, { useState } from 'react';
-import { Heart, Shield, Zap, ArrowLeft, Star } from 'lucide-react';
-import { petSoundsCheckout } from '@/functions/petSoundsCheckout';
-import { sendPS51ConfirmationEmail } from '@/functions/sendPS51ConfirmationEmail';
+import React from 'react';
+import { Heart, Shield, ArrowLeft, Star } from 'lucide-react';
 import PS51Icon, { PS51Icons } from '@/components/petsounds/PS51CustomIcons';
+
+// ── NO PRICE, NO CARD, NO PAYWALL ────────────────────────────────────────────
+// Brian, 3 December: free forever, zero extraction. This panel used to ask £29.99 a
+// year and hand the visitor to Stripe. It now lists what is free and opens it. There
+// is nothing left in here that can take money, and nothing is held back.
 
 const PROTOCOLS = [
   { icon: 'Science', name: 'Thunderstorm & Fireworks', detail: 'Broad-spectrum noise masking · suppresses sudden sound spikes' },
@@ -18,32 +21,6 @@ const PROTOCOLS = [
 ];
 
 export default function PS51Paywall({ onClose }) {
-  const [loading, setLoading] = useState(false);
-
-  const handleStart = async () => {
-    if (window.self !== window.top) {
-      alert('Payment works from the published app — not inside the preview.');
-      return;
-    }
-    setLoading(true);
-    try {
-      const res = await petSoundsCheckout({
-        successUrl: window.location.origin + '/PetSounds51?subscribed=true',
-        cancelUrl: window.location.origin + '/PetSounds51',
-      });
-      if (res.data?.url) {
-        window.location.href = res.data.url;
-      } else {
-        alert('Could not connect to payment. Please try again.');
-      }
-    } catch (e) {
-      console.error(e);
-      alert('Something went wrong. Please try again.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
   return (
     <div className="min-h-screen text-white" style={{ background: 'linear-gradient(160deg, #1a0a2e 0%, #0d1f1a 50%, #1a1000 100%)' }}>
       <div className="max-w-lg mx-auto px-5 py-8 pb-16">
@@ -61,15 +38,15 @@ export default function PS51Paywall({ onClose }) {
             <span style={{ color: '#f59e0b' }}>Forever frequencies.</span>
           </h1>
           <p className="text-gray-400 text-base leading-relaxed">
-            MIT-proven sound therapy. Separation anxiety, thunderstorms, pain, grief, dementia — one subscription covers all. Science that works.
+            MIT-proven sound therapy. Separation anxiety, thunderstorms, pain, grief, dementia — all of them, free. Science that works.
           </p>
         </div>
 
         {/* PRICE CARD */}
         <div className="rounded-2xl p-6 mb-6 text-center" style={{ background: 'rgba(245,158,11,0.08)', border: '2px solid rgba(245,158,11,0.4)' }}>
-          <p className="text-5xl font-black text-white mb-1">£29.99</p>
-          <p className="text-amber-400 font-bold mb-1">per year</p>
-          <p className="text-gray-500 text-xs">≈ 8p a day · Cancel any time · Full refund if it doesn't help</p>
+          <p className="text-5xl font-black text-white mb-1">Free</p>
+          <p className="text-amber-400 font-bold mb-1">always</p>
+          <p className="text-gray-500 text-xs">No card · No subscription · No account needed</p>
         </div>
 
         {/* PROTOCOLS LIST */}
@@ -91,7 +68,7 @@ export default function PS51Paywall({ onClose }) {
         {/* TRUST */}
         <div className="grid grid-cols-3 gap-3 mb-7">
           {[
-            { icon: Shield, label: '30-day refund', sub: 'no questions' },
+            { icon: Shield, label: 'No card needed', sub: 'nothing to cancel' },
             { icon: Heart, label: '10% to rescue', sub: 'animal charities' },
             { icon: Star, label: 'Peer-reviewed', sub: 'published research' },
           ].map(({ icon: Icon, label, sub }, i) => (
@@ -105,28 +82,21 @@ export default function PS51Paywall({ onClose }) {
 
         {/* CTA */}
          <button
-            onClick={handleStart}
-            disabled={loading}
-            className="w-full py-5 rounded-2xl font-black text-xl text-white transition-all active:scale-95 mb-3 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+            onClick={onClose}
+            className="w-full py-5 rounded-2xl font-black text-xl text-white transition-all active:scale-95 mb-3 flex items-center justify-center gap-2"
             style={{
-              background: loading ? '#374151' : 'linear-gradient(135deg, #d4a017, #f59e0b)',
-              boxShadow: loading ? 'none' : '0 8px 40px rgba(212,160,23,0.4)',
-              color: loading ? '#9ca3af' : '#fff',
+              background: 'linear-gradient(135deg, #d4a017, #f59e0b)',
+              boxShadow: '0 8px 40px rgba(212,160,23,0.4)',
+              color: '#fff',
             }}
           >
             <PS51Icons.Heart size={22} style={{ color: '#fff' }} animate={true} />
-            <span>{loading ? 'Connecting...' : 'Start Now — £29.99/year'}</span>
+            <span>Start listening — free</span>
           </button>
 
-        {/* Stripe Link = one tap if they've ever paid with Stripe before */}
-        <div className="flex items-center justify-center gap-2 mt-3 mb-1">
-          <span className="text-gray-500 text-xs">Pays in one tap if you've used Stripe before</span>
-        </div>
-        <div className="flex items-center justify-center gap-3 mb-2">
-          {['Apple Pay', 'Google Pay', '🔗 Link', 'Card'].map(m => (
-            <span key={m} className="text-xs font-bold text-gray-500 bg-white/5 px-2 py-1 rounded-md">{m}</span>
-          ))}
-        </div>
+        <p className="text-center text-xs text-gray-500 mt-3 mb-2">
+          No payment of any kind. Nothing is held back.
+        </p>
 
         <p className="text-center text-xs text-gray-700">
           Not a substitute for vet care. Complements treatment.

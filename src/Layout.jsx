@@ -453,8 +453,8 @@ const LayoutInner = ({ children, currentPageName }) => {
       { title: "STUDIO", url: "/Studio", icon: Sparkles, highlight: true, description: "Make a game · draw a mark · no sign-up" },
       { title: "ZAPP", url: "/Studio/Zapp", icon: Zap, highlight: true, description: "Build anything with AI · for kids" },
 
-      { title: "SORTED", url: createPageUrl("Sorted"), icon: COOLASFUCKSorted, highlight: true, description: "Decode scary letters · subscription" },
-      { title: "PetSounds51", url: createPageUrl("PetSounds51"), icon: COOLASFUCKPaw, highlight: true, description: "Sound therapy for animals · subscription" },
+      { title: "SORTED", url: createPageUrl("Sorted"), icon: COOLASFUCKSorted, highlight: true, description: "Decode scary letters · free" },
+      { title: "PetSounds51", url: createPageUrl("PetSounds51"), icon: COOLASFUCKPaw, highlight: true, description: "Sound therapy for animals · free" },
       { title: "CB51", url: createPageUrl("CB51"), icon: Radio, highlight: true, description: "Manage your artists · avoid the noise" },
       { title: "BuzzStop", url: createPageUrl("BuzzStop"), icon: Zap, highlight: true, description: "Cancel tinnitus · AI radar engine" },
       { title: "BuzzTrip", url: createPageUrl("BuzzTrip"), icon: BuzzTripIcon, highlight: true, description: "Vagal reset · anxiety · withdrawal · sleep" },

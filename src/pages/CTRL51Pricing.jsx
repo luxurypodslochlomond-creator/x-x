@@ -1,44 +1,15 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import CTRL51Icon from '@/components/ctrl51/CTRL51Icon';
 import CTRL51Header from '@/components/ctrl51/CTRL51Header';
-import { base44 } from '@/api/base44Client';
 
+// ── NOTHING ON THIS PAGE IS SOLD ─────────────────────────────────────────────
+// Brian, 3 December: free forever, zero extraction, end of story. The £5,000 a month
+// this page used to ask a council for is gone, and so is the checkout behind it. The
+// pilot opens the dashboard, and there is no control left here that can take money.
 export default function CTRL51Pricing() {
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
 
-  const handleCheckout = async (plan) => {
-    setLoading(true);
-    setError(null);
-
-    // Check if in iframe (builder preview)
-    if (window.self !== window.top) {
-      alert('Checkout only works on the published app. This is the builder preview.');
-      setLoading(false);
-      return;
-    }
-
-    try {
-      const response = await base44.functions.invoke('createCTRL51Checkout', {
-        plan,
-        success_url: `${window.location.origin}/CTRL51CheckoutSuccess?session_id={CHECKOUT_SESSION_ID}`,
-        cancel_url: `${window.location.origin}/CTRL51Pricing`,
-      });
-
-      if (response.data?.checkout_url) {
-        window.location.href = response.data.checkout_url;
-      } else {
-        setError('Failed to create checkout session');
-      }
-    } catch (err) {
-      console.error('Checkout error:', err);
-      setError(err?.message || 'Checkout failed. Please try again.');
-    } finally {
-      setLoading(false);
-    }
-  };
   return (
     <div className="min-h-screen bg-gradient-to-br from-black via-[#0a0f1a] to-black text-white">
       <CTRL51Header showBack={true} />
@@ -50,8 +21,8 @@ export default function CTRL51Pricing() {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-16"
         >
-          <h1 className="text-5xl font-black mb-4">Transparent Pricing</h1>
-          <p className="text-lg text-gray-400">No surprises. Start controlling spend today.</p>
+          <h1 className="text-5xl font-black mb-4">Free. For public bodies.</h1>
+          <p className="text-lg text-gray-400">No invoice, no contract, no upsell. Start controlling spend today.</p>
         </motion.div>
 
         {/* VALUE PROPOSITION */}
@@ -72,7 +43,7 @@ export default function CTRL51Pricing() {
             </div>
             <div>
               <div className="text-4xl font-black text-amber-400 mb-2">2-3 weeks</div>
-              <p className="text-sm text-gray-400">Payback period for the £5k/month investment</p>
+              <p className="text-sm text-gray-400">Weeks to the first recovery — at no cost to the council</p>
             </div>
           </div>
         </motion.div>
@@ -89,8 +60,8 @@ export default function CTRL51Pricing() {
             <div className="mb-8">
               <h2 className="text-3xl font-black mb-6">Pilot Plan</h2>
               <div className="space-y-1">
-                <div className="text-5xl font-black text-cyan-400">£5,000</div>
-                <p className="text-sm text-gray-400">per month, billed monthly</p>
+                <div className="text-5xl font-black text-cyan-400">Free</div>
+                <p className="text-sm text-gray-400">for councils and public bodies, no contract</p>
               </div>
             </div>
             
@@ -112,8 +83,8 @@ export default function CTRL51Pricing() {
                 'AI analysis & alerts',
                 'Real-time dashboard',
                 'Email support',
-                '7-day free trial',
-                'Cancel anytime',
+                'No invoice, no contract',
+                'Free forever',
               ].map((feature, i) => (
                 <div key={i} className="flex gap-3 text-sm">
                   <div className="w-1.5 h-1.5 rounded-full bg-cyan-400 flex-shrink-0 mt-2" />
@@ -122,13 +93,12 @@ export default function CTRL51Pricing() {
               ))}
             </div>
 
-            <button
-              onClick={() => handleCheckout('pilot')}
-              disabled={loading}
-              className="w-full py-4 bg-gradient-to-r from-cyan-500 to-cyan-600 text-black font-bold rounded-lg hover:from-cyan-400 hover:to-cyan-500 transition disabled:opacity-50 disabled:cursor-not-allowed"
+            <Link
+              to="/CTRL51Dashboard"
+              className="block w-full py-4 bg-gradient-to-r from-cyan-500 to-cyan-600 text-black font-bold rounded-lg hover:from-cyan-400 hover:to-cyan-500 transition text-center"
             >
-              {loading ? 'Processing...' : 'Start 7-Day Pilot'}
-            </button>
+              Open the dashboard — free
+            </Link>
           </motion.div>
 
           {/* ENTERPRISE */}
@@ -145,8 +115,8 @@ export default function CTRL51Pricing() {
             <div className="mb-8 pt-4">
               <h2 className="text-3xl font-black mb-6">Enterprise</h2>
               <div className="space-y-1">
-                <div className="text-3xl font-black text-amber-400">Custom</div>
-                <p className="text-sm text-gray-400">tailored to your needs</p>
+                <div className="text-3xl font-black text-amber-400">Free</div>
+                <p className="text-sm text-gray-400">across a whole region, same terms</p>
               </div>
             </div>
             
@@ -181,17 +151,6 @@ export default function CTRL51Pricing() {
           </motion.div>
         </div>
 
-        {/* ERROR MESSAGE */}
-        {error && (
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mb-8 p-4 bg-red-500/10 border border-red-500/30 rounded-lg text-red-400 text-sm"
-          >
-            {error}
-          </motion.div>
-        )}
-
         {/* FAQ */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -208,24 +167,24 @@ export default function CTRL51Pricing() {
                 a: 'Based on typical UK council procure-to-pay data: £4-5M annual spend, 12-15% fragmentation (£500k/year). Conservative estimate: 12% × £5M = £600k/year ÷ 12 = £50k/month baseline. Realistic extraction: 10-15% of baseline = £60-75k/month.',
               },
               {
-                q: 'What\'s your payback calculation for 2-3 weeks?',
-                a: '£60-75k monthly savings ÷ £5k monthly cost = 12-15x ROI. Monthly payback achieved in days. Annual: £720-900k savings vs £60k cost = 12-15x return.',
+                q: 'What does CTRL51 cost?',
+                a: 'Nothing. There is no invoice, no contract and no trial clock — the pilot opens the dashboard and the dashboard stays open. If a council ever wants hands-on help, that is a conversation, not a price list.',
               },
               {
                 q: 'Can we scale to multiple councils?',
-                a: 'Yes. Enterprise plan supports unlimited councils with custom pricing per region. 5-council deployment typically negotiated at £3-4k/council/month.',
+                a: 'Yes. Regional deployment covers unlimited councils on the same terms: free. Nothing scales up except the work it does for you.',
               },
               {
-                q: 'What\'s included in the 7-day trial?',
-                a: 'Full Pilot access. Upload your actual procurement data, run analysis, see real insights. No credit card required. Full features.',
+                q: 'How do we start?',
+                a: 'Open the dashboard and upload a CSV. No card, no sign-up form, no procurement exercise. Your data stays yours and is deleted after 90 days unless you keep it.',
               },
               {
                 q: 'How secure is our procurement data?',
                 a: 'Bank-grade encryption (AES-256 at rest, TLS 1.3 in transit). SOC2 Type II certified. Data deleted after 90 days unless retained.',
               },
               {
-                q: 'Do you offer annual discounts?',
-                a: 'Yes. Annual Pilot contracts (prepaid) get 15% off (£51k/year instead of £60k). Enterprise: negotiate quarterly/annual terms.',
+                q: 'Is it really free — what is the catch?',
+                a: 'There is no catch and no upsell. CTRL51 is built by the same small outfit behind the rest of this platform, and nothing here is for sale. The only thing we ask is that a council tells us what it found.',
               },
               {
                 q: 'What format does the CSV need to be?',
@@ -252,19 +211,19 @@ export default function CTRL51Pricing() {
           className="text-center py-16 border-t border-cyan-500/20"
         >
           <h2 className="text-3xl font-black mb-2">Ready to Start?</h2>
-          <p className="text-gray-400 mb-8">No credit card needed. 7-day trial. Cancel anytime.</p>
+          <p className="text-gray-400 mb-8">No card, no invoice, no trial clock. Free, and it stays free.</p>
           <div className="flex gap-4 justify-center flex-wrap">
             <Link
               to="/CTRL51Dashboard"
               className="px-8 py-3 bg-gradient-to-r from-cyan-500 to-cyan-600 text-black font-bold rounded-lg hover:from-cyan-400 hover:to-cyan-500 transition"
             >
-              Start Trial Now
+              Open the dashboard
             </Link>
             <a
               href="mailto:hello@ctrl51.uk"
               className="px-8 py-3 border border-cyan-500/30 text-cyan-400 font-bold rounded-lg hover:border-cyan-500 transition"
             >
-              Talk to Sales
+              Talk to us
             </a>
           </div>
         </motion.div>

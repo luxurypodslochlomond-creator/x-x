@@ -23,8 +23,8 @@ const plans = [
   },
   {
     name: 'Operational',
-    price: '£1,200',
-    sub: 'per site / month',
+    price: 'Free',
+    sub: 'per site',
     desc: 'Full deployment for operational sites. Includes integration and onboarding.',
     highlight: true,
     cta: 'Request Quote',
