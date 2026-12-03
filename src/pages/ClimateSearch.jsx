@@ -74,7 +74,7 @@ export default function ClimateSearch() {
       {loading && (
         <p role="status" className="mt-8 flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-record-muted">
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-record-mark" />
-          Reading the whole record…
+          Reading the whole record{query?.trim() ? ` for “${query.trim()}”` : ''}…
         </p>
       )}
 

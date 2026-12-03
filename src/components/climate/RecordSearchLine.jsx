@@ -68,8 +68,15 @@ export default function RecordSearchLine({ value, onSearch, loading }) {
     <form
       role="search"
       onSubmit={submit}
-      className="border-b border-record-ink/20 bg-cartoon-sun px-4 pb-4 pt-2 sm:px-6"
+      className="relative overflow-hidden border-b border-record-ink/20 bg-cartoon-sun px-4 pb-4 pt-2 sm:px-6"
     >
+      {/* ── THE BAND IS BEING READ ───────────────────────────────────────────────────
+          A search here reads every room of the record at once, and for a second and a half
+          the reader was given a pulsing dot to look at. This is the record saying it is
+          working in its own hand: one red line crossing the yellow band from left to right,
+          the way a signal crosses a plate. It is drawn only while a search is in flight,
+          it is one compositor layer, and it stops the moment the answer lands. */}
+      {loading && <span aria-hidden="true" className="record-search-sweep" />}
       {/* The plate above the band already says whose index this is, so the band itself goes
           straight to the work: one field, the mark's red on the one control that answers. */}
       <div
