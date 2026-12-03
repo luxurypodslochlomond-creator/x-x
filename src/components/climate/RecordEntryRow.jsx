@@ -6,14 +6,14 @@ import RecordEntryKind from '@/components/climate/RecordEntryKind';
 import recordKindOf from '@/components/climate/recordKinds';
 
 // Desktop entries form one picture-led grid; the handset keeps its existing cards.
-export default function RecordEntryRow({ item, index = 0 }) {
+export default function RecordEntryRow({ item, index = 0, lead = false }) {
   const image = useRecordImage(item);
   return (
     <Link
       to={`/ClimateDetail/${item.entry_type}/${item.id}`}
       data-has-image={Boolean(image.src)}
       data-record-kind={recordKindOf(item.entry_type)}
-      className="record-entry-row group flex min-w-0 flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-record-mark"
+      className={`record-entry-row group flex min-w-0 flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-record-mark${lead ? ' record-entry-row--lead' : ''}`}
     >
       <RecordEntryPicture image={image} />
       <div className="record-row-copy flex flex-1 flex-col">

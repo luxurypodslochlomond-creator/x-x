@@ -22,7 +22,7 @@ export default function RecordEntryList({ items = [] }) {
     return (
       <div className="record-desktop-entry-grid">
         {items.map((item, i) => (
-          <RecordEntryRow key={item.id} item={item} index={i} />
+          <RecordEntryRow key={item.id} item={item} index={i} lead={i === 0} />
         ))}
       </div>
     );

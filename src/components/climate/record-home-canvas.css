@@ -107,6 +107,37 @@
     font-size: clamp(1.25rem, 1.4vw, 1.6rem);
     font-weight: 700;
   }
+  /* ── THE FIRST ENTRY IS NOT THE FOURTH ENTRY ──────────────────────────────────
+     Brian, 3 December: "why does the Commons look like a standard media site?"
+     Because it was one. Every entry printed as the same card — picture on top, headline,
+     one-line summary, "Read entry →" — three to a row at 1440px, and a grid of identical
+     cards is the shape of a feed, not of a record. Nothing was wrong with the cards; the
+     fault was that the record gave its first entry exactly the weight of its thirtieth.
+     A record has a lead: one entry given the width of the page, its picture beside its
+     words rather than above them, and its title set at the size a title is set. Everything
+     else stays filed beneath in the same ruled cards, which now read as the filing rather
+     than as the whole page. This is the only structural difference and it is made once,
+     in the row that already knows its own index. */
+  .climate-record.record-home-field .record-home-page .record-entry-row--lead {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .climate-record.record-home-field .record-home-page .record-entry-row--lead > figure > div {
+    aspect-ratio: 4 / 3 !important;
+  }
+  .climate-record.record-home-field .record-home-page .record-entry-row--lead .record-row-copy {
+    padding: 2rem 2.25rem;
+  }
+  .climate-record.record-home-field .record-home-page .record-entry-row--lead .record-row-title {
+    font-size: clamp(1.75rem, 2.4vw, 2.5rem);
+    line-height: 1.08;
+  }
+  .climate-record.record-home-field .record-home-page .record-entry-row--lead .record-row-copy > p {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
   .climate-record.record-home-field .record-holding-copy {
     padding: 1.25rem;
     margin-top: 0;
