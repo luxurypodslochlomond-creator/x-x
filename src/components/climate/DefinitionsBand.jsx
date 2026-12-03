@@ -49,7 +49,7 @@ const SUBJECT_MARKS = {
 // between one line and the next. The three words the record uses for everything on it
 // come first, and they carry the marks the whole record already uses for them, so the
 // reader meets the same three drawings here that stamp every entry on the wire.
-export default function DefinitionsBand({ heading }) {
+export default function DefinitionsBand({ heading, onAdd }) {
   return (
     <section className="record-definitions px-4 lg:px-10 pt-9 pb-7 lg:pt-12 lg:pb-11">
       <RecordSectionHeading title={heading} count={DEFINITIONS.length + RECORD_KINDS.length} tone="text-[#1e3a2b]" />
@@ -117,8 +117,27 @@ export default function DefinitionsBand({ heading }) {
                   to={`/ClimateSearch?q=${encodeURIComponent(d.term)}`}
                   className="inline-flex items-center gap-1 font-mono text-[10px] uppercase leading-relaxed tracking-[0.12em] text-record-mark underline decoration-dotted underline-offset-4 hover:underline"
                 >
-                  Find it on the record →
+                  Search the record for this word →
                 </Link>
+                {/* ── AND THE THIRD WAY, WHICH WAS MISSING ─────────────────────────
+                    Brian, 3 December: "definitions feel not alive bro, don't go anywhere."
+                    He was right and it was measurable: asked what the record holds on
+                    Rewilding and on Biodiversity, the search answers with nothing at all.
+                    So those two words ended in a page that said the record had nothing,
+                    and there was no way from there to do anything about it — a register of
+                    borrowed words that a reader can only look at, never add to.
+                    Every term now has a door that acts: it opens the record's own form
+                    with the word already in it. A definition nobody has an entry for yet is
+                    the best place on the page to ask for one. */}
+                {onAdd && (
+                  <button
+                    type="button"
+                    onClick={() => onAdd(d.term)}
+                    className="inline-flex items-center gap-1 font-mono text-[10px] uppercase leading-relaxed tracking-[0.12em] text-record-ink underline decoration-dotted underline-offset-4 hover:text-record-red"
+                  >
+                    Add the first entry on this word →
+                  </button>
+                )}
               </div>
             </dd>
           </div>
@@ -129,8 +148,8 @@ export default function DefinitionsBand({ heading }) {
           the same place this record puts every other note about where a thing
           came from. Above the words it was a caption standing in front of them. */}
       <p className="mt-3 max-w-[78ch] text-[11px] font-mono leading-relaxed text-[#5a5246]">
-        Terms in the words of the body that defined them. Each one goes two ways — out to that body,
-        and in to what the record already holds on it.
+        Terms in the words of the body that defined them. Each one goes three ways — out to that body,
+        in to what the record already holds on it, and open for the first entry on the word itself.
       </p>
     </section>
   );

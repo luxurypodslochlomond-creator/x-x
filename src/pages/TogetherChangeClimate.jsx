@@ -855,7 +855,7 @@ export default function TogetherChangeClimate() {
         {/* ── DEFINITIONS ── each term in the words of the body that defined it,
                and the way through to that body so it can be checked. ── */}
         <div className="record-defer">
-          <DefinitionsBand heading={t.defs} />
+          <DefinitionsBand heading={t.defs} onAdd={(term) => openContribution('solution', term)} />
         </div>
 
         {/* ── GOVERNANCE ── */}
