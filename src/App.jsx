@@ -215,6 +215,11 @@ const ClimateSearchPage = React.lazy(() => import('./pages/ClimateSearch'));
 const ClimateWireEntryPage = React.lazy(() => import('./pages/ClimateWireEntry'));
 // One wire entry's own name as its address: /wire/antarctic-ozone-hole-closes
 const ClimateWireShortPage = React.lazy(() => import('./pages/ClimateWireShort'));
+// ── JANINE'S EXAMPLE, DONE IN ONE PLACE ──
+// Her email of 3 December was one link and five instructions. The entry is on the record;
+// the request for the photograph and the note back to her live on this one sheet, so the
+// request is not lost in a mail thread and can be copied from a phone.
+const ClimateReefPage = React.lazy(() => import('./pages/ClimateReef'));
 const ClimateGuidePage = React.lazy(() => import('./pages/ClimateGuide'));
 // The page Janine sends to a volunteer on their first day — what counts, the one rule and
 // what happens after they send it. One address, so it can be pasted into a message.
@@ -502,6 +507,12 @@ const AuthenticatedApp = () => {
           chooses: the record never opens the wrong thing under the right name. */}
       <Route path="/e/:slug" element={<ClimateLayout currentPage="TogetherChangeClimate"><ClimateEntryShortPage /></ClimateLayout>} />
       <Route path="/ClimateWire" element={<ClimateLayout currentPage="ClimateWire"><ClimateWirePage /></ClimateLayout>} />
+      {/* ── JANINE'S EXAMPLE, ON ONE SHEET ──
+          The reef crisis is an entry on the record like any other; this address carries the
+          work around it, the request to the Foundation and the note back to her. /reef is the
+          short door, because it gets typed into a message by hand. */}
+      <Route path="/ClimateReef" element={<ClimateLayout currentPage="ClimateReef"><ClimateReefPage /></ClimateLayout>} />
+      <Route path="/reef" element={<Navigate to="/ClimateReef" replace />} />
       <Route path="/ClimateMethod" element={<ClimateLayout currentPage="ClimateMethod"><ClimateMethodPage /></ClimateLayout>} />
       {/* ── FOR A READER WHO IS CHECKING US ──
           A panel, a funder, a fellow, a journalist: they all ask the same six questions, and
