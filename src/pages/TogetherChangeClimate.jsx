@@ -794,7 +794,18 @@ export default function TogetherChangeClimate() {
               <div className="space-y-2 md:grid md:grid-cols-2 md:gap-2.5 md:space-y-0">
                 {filteredGroups.map(g => (
                   <div key={g.id} className="record-group-entry border border-record-ink/30 border-t-4 border-t-record-signal bg-record-paper p-4">
-                    <h4 className="font-display text-lg font-bold uppercase leading-tight text-record-ink">{g.name}</h4>
+                    {/* ── A GROUP WEARS THE MARK OF THE THING IT WORKS ON ────────────
+                        Brian, 3 December: "groups not feel coolasfuck and connected." A
+                        gathering is started with one subject chosen by the organiser, and
+                        that subject already has a drawing on this record. Showing it here
+                        is the whole join made visible: the same mark a reader met on the
+                        subject row above, beside the name of the people working on it. A
+                        group that chose no subject shows no mark, because the record does
+                        not guess one for anybody. */}
+                    <div className="flex items-start gap-2.5">
+                      {g.category && <span className="mt-0.5 shrink-0" aria-hidden="true"><SubjectMark subject={g.category} size={30} /></span>}
+                      <h4 className="font-display text-lg font-bold uppercase leading-tight text-record-ink">{g.name}</h4>
+                    </div>
                     {g.topic && (
                       <span className="inline-block text-[9px] font-black font-mono uppercase tracking-widest bg-[#ffd447] text-[#141210] border border-[#141210] px-1.5 py-0.5 mt-1.5">{g.topic}</span>
                     )}

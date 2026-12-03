@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
+import GestureMark from '@/components/climate/GestureMark';
 
 // onAdd opens the record's own form with this gesture already named, so a person who has
 // just done the thing — or a child Janine has asked to add something — can put it on the
@@ -17,15 +18,23 @@ export default function SmallGestureStep({ gesture, index, onAdd }) {
   return (
     <details ref={ref} id={id} className="group border-b border-record-ink/20 text-record-ink" style={{ scrollMarginTop: 'calc(var(--record-masthead, 7rem) + 7rem)' }}>
       <summary className="flex min-h-20 cursor-pointer list-none items-center gap-4 py-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-record-mark [&::-webkit-details-marker]:hidden">
-        <span className="font-mono text-sm tabular-nums text-record-muted">{String(index + 1).padStart(2, '0')}</span>
+        {/* ── A GESTURE IS SOMETHING YOU PICK UP, NOT A LINE IN A MENU ──────────
+            The number alone told a reader this was the third item in a list. The mark
+            tells them it is a needle, a cupboard, a bus — and it is the same ink and the
+            same red detail as every subject and room on the record, which is how seven
+            small things stop being a settings screen and become part of the same book. */}
+        <span className="mt-0.5 shrink-0" aria-hidden="true"><GestureMark slug={gesture.slug} size={30} /></span>
         <span className="flex-1">
-          <span className="block font-heading text-lg font-bold leading-tight lg:text-xl">{gesture.label}</span>
+          <span className="block font-heading text-lg font-bold leading-tight lg:text-xl">
+            <span className="mr-2 align-middle font-mono text-[10px] font-normal tabular-nums tracking-[0.18em] text-record-muted">{String(index + 1).padStart(2, '0')}</span>
+            {gesture.label}
+          </span>
           <span className="mt-1 block text-sm leading-relaxed text-record-muted">{gesture.start}</span>
         </span>
         <span aria-hidden="true" className="font-mono text-2xl text-record-mark group-open:hidden">+</span>
         <span aria-hidden="true" className="hidden font-mono text-2xl text-record-mark group-open:block">−</span>
       </summary>
-      <div className="pb-5 pl-9">
+      <div className="pb-5 pl-[2.9rem]">
         <p className="max-w-[65ch] text-base leading-relaxed">{gesture.step}</p>
         {/* ── NOT EVERY GESTURE HAS SOMEBODY ELSE TO POINT AT ────────────────────
             Low power mode's only honest source is the phone's own settings screen, and a
