@@ -65,9 +65,9 @@
   text-transform: uppercase;
   font-variant-numeric: tabular-nums;
 }
-.news-stamp-emergency { color: rgb(var(--record-red)); }
-.news-stamp-milestone { color: rgb(var(--record-botanical)); }
-.news-stamp-initiative { color: rgb(var(--record-action)); }
+/* The stamp's ink is not set here any more. It comes from kindStamp.js, the one vocabulary
+   the record's own stamp reads too, so the Wire cannot print a crisis in a colour the
+   record does not use for one. `.news-stamp` keeps only the typography and the rule. */
 .news-emergency { color: rgb(var(--record-red)); }
 
 /* ── ONE WORD, ONE DOOR ────────────────────────────────────────────────────────
