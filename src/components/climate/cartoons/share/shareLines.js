@@ -74,7 +74,7 @@ export function workshopLines({ join } = {}) {
     },
     {
       id: 'invite', where: 'With the artists named',
-      text: `Climate cartoons. The people who draw them.\n\n${when}.\n\nJanine Selendy hosts. Francis Umendu Odupute introduces the cartoonists, including Anoop Radhakrishnan, Shaunak Samvatsar, Devki Deshmukh and Ashok Adepal. Alina Sen presents CEEW’s What On Earth!.\n\n${joinLine}\n\nThe wall: ${ROOM_ADDRESS}`,
+      text: `Climate cartoons. The people who draw them.\n\n${when}.\n\nJanine Selendy hosts. Francis Umendu Odupute introduces the cartoonists, including Anoop Radhakrishnan, Shaunak Samvatsar, Cartoonist Ira and Ashok Adepal. Alina Sen presents CEEW’s What On Earth!.\n\n${joinLine}\n\nThe wall: ${ROOM_ADDRESS}`,
     },
     {
       id: 'invite-short', where: 'Just the essentials',
@@ -159,7 +159,7 @@ export function shareLines(count) {
       id: 'linkedin',
       where: 'For an institution’s feed',
       note: 'For the institutions. It leads with the credit, because the credit is the part they check. Their feed takes the address; paste the words in with it.',
-      text: `A wall of ${count ? count : 'the'} climate cartoons has gone up, and it will still be standing when the festival closes.\n\nThe drawings come from the 8th CartoonAFRICA International Biennial and from CEEW's What On Earth! series — hands including Anoop Radhakrishnan, Shaunak Samvatsar, Devki Deshmukh and Francis Umendu Odupute, who started the biennial in 2012.\n\nTwo things make it more than a gallery post: every drawing carries the name of the hand that made it and the credit that holds it, and nothing is ranked, counted or sold.\n\nJanine Selendy's workshop is Sunday 29 November, 3pm West Africa · 2pm UK, online. The room: ${room}`,
+      text: `A wall of ${count ? count : 'the'} climate cartoons has gone up, and it will still be standing when the festival closes.\n\nThe drawings come from the 8th CartoonAFRICA International Biennial and from CEEW's What On Earth! series — hands including Anoop Radhakrishnan, Shaunak Samvatsar, Cartoonist Ira and Francis Umendu Odupute, who started the biennial in 2012.\n\nTwo things make it more than a gallery post: every drawing carries the name of the hand that made it and the credit that holds it, and nothing is ranked, counted or sold.\n\nJanine Selendy's workshop is Sunday 29 November, 3pm West Africa · 2pm UK, online. The room: ${room}`,
     },
     {
       id: 'short',
