@@ -50,6 +50,10 @@
 }
 #root .press-room .wall-sources-door:hover,
 #root .press-room .wall-sources-door:focus-visible { background: rgb(var(--record-ink)); color: rgb(var(--record-paper)); }
+/* Two doors now, in the order the room came in: the biennial first, CEEW's series second.
+   They sit side by side where there is room and stack where there is not, and neither is
+   given more weight than the other, because both are the reason a drawing is here. */
+#root .press-room .wall-sources-doors { display: flex; flex-wrap: wrap; gap: .5rem; }
 #root .press-room .wall-sources-list { margin-top: 1.2rem; border-top: 1px solid rgb(var(--record-ink) / .25); border-bottom: 1px solid rgb(var(--record-ink) / .25); }
 #root .press-room .wall-sources-list > summary {
   display: flex;

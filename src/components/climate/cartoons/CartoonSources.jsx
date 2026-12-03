@@ -1,5 +1,6 @@
 import React from 'react';
-import { ArrowUpRight, ChevronDown } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react';
 
 const SERIES = [
   { name: 'Stacking Up Resilience', when: '2026', to: 'https://www.ceew.in/what-on-earth' },
@@ -22,16 +23,36 @@ const SERIES = [
 export default function CartoonSources() {
   return <section className="wall-sources" aria-labelledby="wall-sources-title">
     <h3 className="wall-sources-title" id="wall-sources-title">Where the drawings come from</h3>
+    {/* ── WHOSE THE ROOM IS, IN THE ORDER IT CAME ────────────────────────────────
+        Brian, 3 December: "on the wall… the order still not right as got CEEW in places
+        where should be CAIB first, sir, is that on purpose?"
+        It was not on purpose, and it was worse than an order: this band is called Where the
+        drawings come from, and it named only CEEW. The biennial the room was gathered for —
+        Francis Umendu Odupute's, since 2012, the reason a wall exists here at all, and where
+        most of the drawings came in — was not mentioned in it anywhere. So the provenance
+        band credited one group and left out the one that started it.
+        The biennial now comes first because it did come first, in the record and in time, and
+        both are named with a door each: the room's own page for CAIB, CEEW's own page for the
+        series. Nothing about CEEW's credit is reduced — it is exactly as it was, one line
+        further down, which is where it belongs and not where it was put by accident. */}
     <p className="wall-sources-lede">
-      The climate cartoons from India are CEEW’s, from their series <em>What On Earth!®</em>.
-      They stay CEEW’s. They hang here with permission, and every one keeps CEEW’s credit and
-      its link to where it was first published.
+      The drawings here come from two places, and each keeps the credit of whoever holds it.
+      The room began with the 8th CartoonAFRICA International Biennial (CAIB) at the National
+      Museum, Benin City, 28–30 November 2026 — Francis Umendu Odupute’s, since 2012 — and much
+      of what hangs here came in through it. The climate cartoons from India are CEEW’s, from
+      their series <em>What On Earth!®</em>. They stay CEEW’s: they hang here with permission,
+      and every one keeps CEEW’s credit and its link to where it was first published.
     </p>
-    <a className="wall-sources-door" href="https://www.ceew.in/what-on-earth" target="_blank" rel="noopener noreferrer">
-      What On Earth!® at CEEW <ArrowUpRight size={18} aria-hidden="true" />
-    </a>
+    <div className="wall-sources-doors">
+      <Link className="wall-sources-door" to="/ClimateCartoons/CAIB">
+        CartoonAFRICA and this record <ArrowRight size={18} aria-hidden="true" />
+      </Link>
+      <a className="wall-sources-door" href="https://www.ceew.in/what-on-earth" target="_blank" rel="noopener noreferrer">
+        What On Earth!® at CEEW <ArrowUpRight size={18} aria-hidden="true" />
+      </a>
+    </div>
     <details className="wall-sources-list">
-      <summary>All ten drawings in the series <ChevronDown size={16} aria-hidden="true" /></summary>
+      <summary>All ten CEEW drawings in the series <ChevronDown size={16} aria-hidden="true" /></summary>
       <ol>
         {SERIES.map((item, index) => <li key={item.name}>
           <a href={item.to} target="_blank" rel="noopener noreferrer">

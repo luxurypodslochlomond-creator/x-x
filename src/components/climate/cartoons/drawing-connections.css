@@ -3,7 +3,10 @@
 .drawing-connections .drawing-goal-connection { display: inline-flex; align-items: center; gap: .55rem; }
 .drawing-connections .drawing-goal-number { display: flex; flex-direction: column; justify-content: center; align-items: center; min-width: 2.65rem; min-height: 2.8rem; border-left: 3px solid rgb(var(--record-red)); background: rgb(var(--record-bone)); font-size: 1.5rem; font-weight: 850; line-height: 1; }
 .drawing-connections small { display: block; margin-top: .2rem; font-size: .63rem; font-weight: 450; color: rgb(var(--record-muted)); }
-.drawing-connections .drawing-goal-number small { margin: 0 0 .15rem; color: rgb(var(--record-red)); font-size: .5rem; font-weight: 750; letter-spacing: .1em; }
+/* The label takes the chip's own ink, so it stays readable on all seventeen of the UN's
+   colours instead of being red on navy for goal 17. The red rule on the left is now the
+   goal's colour, set inline, so the chip reads as one solid block of that goal. */
+.drawing-connections .drawing-goal-number small { margin: 0 0 .15rem; color: inherit; opacity: .72; font-size: .5rem; font-weight: 750; letter-spacing: .1em; }
 .drawing-connections .drawing-support-connection { width: 100%; min-height: 2rem; padding-block: .3rem; color: rgb(var(--record-red)); font-size: .75rem; text-decoration: underline; text-underline-offset: .2em; }
 .drawing-connections a:focus-visible { outline: 2px solid rgb(var(--record-red)); outline-offset: 3px; }
 .drawing-connections a:hover { color: rgb(var(--record-red)); }
