@@ -30,9 +30,9 @@ export default function ActionCard({ action }) {
   return (
     <Link
       to={`/ClimateDetail/action/${action.id}`}
-      className="record-action-entry relative flex min-h-[110px] w-full flex-col border border-record-ink/30 border-t-4 border-t-record-action bg-record-paper text-left transition-transform duration-100 active:scale-95"
+      className="record-action-entry relative flex min-h-[140px] w-full flex-col border border-record-ink/30 border-t-[3px] border-t-record-action bg-record-paper text-left transition-transform duration-100 active:scale-95"
     >
-      <div className="p-3 flex-1">
+      <div className="flex-1 p-4">
         <div className="flex items-center gap-2 mb-1.5">
           {/* The same stamp a solution and a crisis wear, so the three kinds are one
               vocabulary rather than three labels in three different hands. */}
@@ -53,7 +53,7 @@ export default function ActionCard({ action }) {
           {action.description}
         </p>
       </div>
-      <div className="px-3 pb-3 flex items-center gap-2 text-[9px] font-mono text-[#5a5246]">
+      <div className="flex items-center gap-2 px-4 pb-4 text-[9px] font-mono text-[#5a5246]">
         {action.date && (
           <span className="flex items-center gap-1">
             <Calendar className="w-3 h-3" />{fmtDate(action.date)}

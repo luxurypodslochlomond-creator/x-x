@@ -2,7 +2,14 @@
 [data-record-kind="solution"] { --record-kind-ink: var(--record-botanical); }
 [data-record-kind="crisis"] { --record-kind-ink: var(--record-red); }
 [data-record-kind="action"] { --record-kind-ink: var(--record-action); }
-[data-record-kind="group"] { --record-kind-ink: var(--record-ink); }
+/* ── GROUPS WERE THE ONE ROOM WITH NO COLOUR ─────────────────────────────────
+   Crises open red, solutions green, actions ocean — and groups opened in plain
+   ink, so the fourth room read as grey furniture at the foot of the page rather
+   than as a peer of the three above it. Their door has always been yellow; the
+   yellow itself is too light to set a word in on paper, so the room wears the
+   record's ochre, which is that same yellow taken down until it can be read.
+   Same pigment, one shade darker, exactly as solutions wear goal 13's green. */
+[data-record-kind="group"] { --record-kind-ink: var(--record-ochre); }
 
 /* Opaque paper beneath a restrained tint: no reading text depends on the painting behind it. */
 #root .record-home-page[data-record-kind] .record-home-title-block {
@@ -28,6 +35,18 @@
 }
 #root .record-home-page [data-record-kind] .record-section-heading :is(h2, .record-section-count) { color: rgb(var(--record-kind-ink)); background: transparent; }
 #root .record-home-page [data-record-kind] .record-row-copy { border-top-color: rgb(var(--record-kind-ink)); }
+/* ── EVERY CARD IN A ROOM WEARS THAT ROOM'S EDGE ─────────────────────────────
+   Entry plates carry a rule in their room's ink and action cards carry their own.
+   A group card was the only card on the page with no coloured edge at all, so a
+   gathering read as a note in a box while the entries above it read as filings.
+   One rule, in the room's own ink, and the fourth room joins the other three. */
+/* From tablet up only: on a phone the four rooms are one list under hairlines, and a
+   3px edge on one card would break that single rhythm rather than join it. */
+@media (min-width: 640px) {
+  #root .record-home-page [data-record-kind] .record-group-entry {
+    border-top: 3px solid rgb(var(--record-kind-ink));
+  }
+}
 #root .record-home-page [data-record-kind] .record-entry-row:hover .record-row-title { color: rgb(var(--record-kind-ink)); }
 
 .record-kind-detail[data-record-kind],

@@ -18,7 +18,7 @@ export default function RecordActionsSection({ actions, totalCount, copy, onAdd 
         <RecordRoomAdd kind="action" label="Add an action" ink="text-record-action" onAdd={onAdd} />
       )}
       {actions.length > 0 ? (
-        <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2 xl:grid-cols-3">
           {actions.map(action => <ActionCard key={action.id} action={action} />)}
         </div>
       ) : (
