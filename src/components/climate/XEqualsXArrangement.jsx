@@ -26,7 +26,7 @@ export default function XEqualsXArrangement() {
       <div className="covenant-arrangement-inner">
         <p className="covenant-kicker">Technology · accountability</p>
         <h2 id="arrangement-heading">How the tools are used.</h2>
-        <p>AI assists search, screening and translation. It can make mistakes; automatic screening is not independent verification. Brian Hughes builds the platform with BASE 1, the name used here for the AI assistant.</p>
+        <p>A machine assists search, screening and translation here. It can make mistakes; automatic screening is not independent verification. The machine’s name is BASE 1, and it is printed wherever it worked.</p>
         <ul className="covenant-tools">
           {THREE.map(({ name, body, to, Mark }) => (
             <li key={name}>

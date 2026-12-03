@@ -16,11 +16,11 @@ export default function XEqualsXClosing() {
       </div>
       <div className="covenant-small-print">
         <p className="covenant-makers-heading">Built with BASE 1. Human responsibility, on the record.</p>
-        <p>This work did not begin with AI. Janine’s life’s work gives it direction. Researchers, communities and artists made the work it points to. Brian Hughes built this platform with BASE 1, the name used here for the AI assistant. The source work keeps its own authors.</p>
+        <p>This work did not begin with a machine. Janine’s life’s work gives it direction. Researchers, communities and artists made the work it points to. The record was built by a person and a machine together, and the machine is named on it: BASE 1, printed wherever it worked. The source work keeps its own authors.</p>
         <details className="covenant-provenance">
           <summary>Who made what, and who is accountable</summary>
           <div>
-            <p>BASE 1 helped draft, organise, check links and build the platform. AI also assists search, screening and translation. These contributions are named so they can be questioned, not presented as scientific validation. No machine output counts as independent verification or a person’s sign-off.</p>
+            <p>BASE 1 drafted, organised, checked links and built the platform, and it assists search, screening and translation. These contributions are named so they can be questioned, not presented as scientific validation. No machine output counts as independent verification or a person’s sign-off.</p>
             <p>People decide what stays and are accountable for what is published. The method discloses automatically cleared and unsigned entries. Machine readings of drawings are labelled separately from the artist’s own words.</p>
             <Link to="/ClimateMethod">Read the editorial account →</Link>
           </div>

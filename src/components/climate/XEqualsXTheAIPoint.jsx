@@ -39,7 +39,7 @@ const PARTS = [
   },
   {
     head: 'Why that is not a contradiction.',
-    body: 'This record is against extraction: of people’s work, of their data, of the planet. It is not against tools. A pen did not write the letter and a word processor did not write the book. What turns a tool into an extractor is who holds the authority at the end of it, and whether anybody can be argued with. Here somebody can: a name is on this page, the code is public, and every entry is meant to carry its sources — the ones that do not are marked as gaps rather than quietly kept.',
+    body: 'This record is against extraction: of people’s work, of their data, of the planet. It is not against tools. A pen did not write the letter and a word processor did not write the book. What turns a tool into an extractor is who holds the authority at the end of it, and whether anybody can be argued with. Here somebody can: a person answers for this page and the machine that helped is named on it, the code is public, and every entry is meant to carry its sources — the ones that do not are marked as gaps rather than quietly kept.',
   },
   {
     head: 'The cost we are not hiding.',
@@ -56,7 +56,7 @@ export default function XEqualsXTheAIPoint() {
     <section id="the-ai-question" className="covenant-ai" aria-labelledby="ai-question-heading">
       <div className="covenant-ai-inner">
         <p className="covenant-kicker">Asked, and answered</p>
-        <h2 id="ai-question-heading">You built this with AI. So why believe any of it?</h2>
+        <h2 id="ai-question-heading">You built this with a machine. So why believe any of it?</h2>
 
         {/* ── ONE WORD, AT THE SIZE IT DESERVES ────────────────────────────────────
             The answer to the question the page is named for is not a paragraph. It is yes,
@@ -67,8 +67,8 @@ export default function XEqualsXTheAIPoint() {
           <p className="covenant-ai-yes" aria-hidden="true">Yes.</p>
           <p className="covenant-ai-line">
             It is the first question in the room and the last one in the email, and it deserves a straight answer
-            instead of a paragraph about tools. This record was built with an AI assistant, and it uses one to
-            search, screen and translate. Saying otherwise would be the first dishonest sentence on the page.
+            instead of a paragraph about tools. This record was built with a machine, and it uses one to search,
+            screen and translate. Saying otherwise would be the first dishonest sentence on the page.
           </p>
         </div>
 

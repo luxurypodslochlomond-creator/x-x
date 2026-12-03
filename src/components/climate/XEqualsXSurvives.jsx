@@ -20,7 +20,7 @@ import { MarkSeal, MarkSignature, MarkMusic, MarkSignal, MarkHorizon, MarkEqual 
 const READERS = [
   {
     Mark: MarkSeal,
-    who: 'An AI research institute',
+    who: 'A machine intelligence lab',
     ask: 'Show me the primary source, or take the claim off the page.',
     answer: (
       <>

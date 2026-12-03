@@ -35,7 +35,7 @@ export default function XEqualsXOpening() {
             <p className="covenant-access">Free to read. No account needed.</p>
           </div>
         </div>
-        <p className="covenant-cover-credit">Painting made for the record with BASE 1 (AI).</p>
+        <p className="covenant-cover-credit">Painting made for the record with BASE 1.</p>
       </div>
       <XEqualsXRooms />
     </section>
