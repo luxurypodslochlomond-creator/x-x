@@ -63,7 +63,6 @@ import RecordCoverPlate from '@/components/climate/RecordCoverPlate';
 import RecordRoomNavigation from '@/components/climate/RecordRoomNavigation';
 import recordKindOf from '@/components/climate/recordKinds';
 import RecordHolding from '@/components/climate/RecordHolding';
-import RollThisWeek from '@/components/climate/roll/RollThisWeek';
 import RecordEntryList from '@/components/climate/RecordEntryList';
 
 // ── Interface language support — Janine's "all languages" spec: broad preset list + free-type any language (AI-translated live) ──
@@ -584,13 +583,6 @@ export default function TogetherChangeClimate() {
           {items.length + actions.length} {t.entries_now} — {doorCounts.solution} solutions · {doorCounts.climate_crisis} crises · {doorCounts.actions} actions · {doorCounts.groups} groups
         </span>
       </div>
-
-      {/* ── ONE HAND, FOR A WEEK ────────────────────────────────────────────────────
-          The tally says how much is on the record; this says who keeps it honest — one
-          person on the roll, in their own words, printed under the numbers for a week.
-          It changes on a Monday, it is chosen by the calendar rather than by anybody here,
-          and it is silent if the roll cannot be read. */}
-      <RollThisWeek />
 
       {/* ── THE PICTURES — what people are doing and what is at risk, held up now that the
              reader knows what the record is made of. The space is held while it loads, so

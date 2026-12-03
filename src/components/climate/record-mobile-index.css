@@ -24,9 +24,12 @@
   #root .record-home-page .record-home-pass > span { font-size: .65rem; letter-spacing: .08em !important; }
 
   /* One compact, thumb-sized rail. The measured masthead offset remains authoritative. */
-  /* The masthead scrolls away on a handset now, so the rooms pin to the glass itself
-     rather than hanging a header's height below the top of it. */
-  #root .record-home-page .record-home-doors { position: sticky; top: 0; z-index: 30; margin: 0; background: rgb(var(--record-signal)); }
+  /* ── ONE PINNED BAND, NOT TWO ────────────────────────────────────────────────
+     The masthead pins again on a handset (see record-mobile.css), so the four rooms go
+     back to scrolling with the page. Two bars frozen at the top of a phone — a header and
+     a band under it — is the "squashed" screen this record already ruled out once, and the
+     masthead's own rail carries the same way through. */
+  #root .record-home-page .record-home-doors { position: static; margin: 0; background: rgb(var(--record-signal)); }
   #root .record-home-page .record-room-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); background: rgb(var(--record-signal)); }
   #root .record-home-page .record-room-cell { min-width: 0; border: 0; }
   #root .record-home-page .record-room-cell + .record-room-cell { border-inline-start: 1px solid rgb(var(--record-ink) / .18); }

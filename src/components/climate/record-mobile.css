@@ -83,7 +83,13 @@
    Short names remove wrapping; equal drawing slots remove the uneven baselines.
    All seven destinations remain, with x=x in the fourth, centred cell. */
 @media screen and (max-width: 639px) {
-  #root .climate-record .record-masthead { position: static; }
+  /* ── THE WAY THROUGH DOES NOT SCROLL AWAY ────────────────────────────────────
+     It was let go on a handset to buy back a band of glass, and the cost was the thing
+     Brian kept noticing on 3 December: "the top nav disappears when scrolling." Deep in a
+     long page there was then nothing above you saying where you are or how to move. It
+     pins again, the same as it does on a desk — the record's own comment at the header has
+     always said it pins on every glass, and a phone is a glass. */
+  #root .climate-record .record-masthead { position: sticky; top: 0; }
   #root .climate-record .record-mast-content { padding-inline: .5rem; }
   #root .climate-record .record-mast-rule { display: none; }
   #root .climate-record .record-imprint { padding-bottom: 0; }
