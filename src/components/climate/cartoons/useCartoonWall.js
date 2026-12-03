@@ -57,7 +57,7 @@ export default function useCartoonWall(watch = false) {
     const keptAt = kept?.day ? new Date(kept.day).getTime() : 0;
     if (Date.now() - keptAt < 6 * 60 * 60 * 1000) return;
     let alive = true;
-    let warmTimer = null;
+    let stopWarming = null;
     (async () => {
       try {
         const all = [];
@@ -73,14 +73,19 @@ export default function useCartoonWall(watch = false) {
         if (!alive || !all.length) return;
         const cartoons = orderWall(all);
         localStorage.setItem(KEPT_WALL, JSON.stringify({ day: new Date().toISOString(), cartoons }));
-        // ── THE SWEEP WAITS ITS TURN ──────────────────────────────────────────
+        // ── THE SWEEP GOES THE MOMENT THE ROOM IS QUIET ───────────────────────
         // This runs once every six hours and asks for the whole wall: 23 MB, because three
         // of the drawings are print scans. Started the instant the page opened, it raced
         // the drawings a reader was actually looking at — so the wall felt slower on the
         // first visit of the day than on the second, when the cache was already warm, and
-        // the phone looked like the problem. It still happens, and every drawing still ends
-        // up held for the room with no signal; it simply waits until the wall has opened,
-        // and then asks for them one at a time instead of thirty-two at once.
+        // the phone looked like the problem.
+        //
+        // A stopwatch was the wrong answer to that. Nine seconds is nine seconds, and it is
+        // still a guess about when the reader has finished opening the room. So the sweep
+        // now starts on the browser's own idle signal: the instant the wall has painted and
+        // nothing is being drawn, moved or tapped. It is one picture at a time, so it can
+        // never starve the drawing somebody is looking at, and nothing on screen waits for
+        // it — the wall's own pictures arrive by the browser's lazy loading either way.
         const warmOne = (index) => {
           if (!alive || index >= cartoons.length) return;
           const cartoon = cartoons[index];
@@ -89,12 +94,18 @@ export default function useCartoonWall(watch = false) {
           picture.onload = picture.onerror = () => { if (alive) warmOne(index + 1); };
           picture.src = cartoon.display_image_url;
         };
-        warmTimer = setTimeout(() => warmOne(0), 9000);
+        if (window.requestIdleCallback) {
+          const id = window.requestIdleCallback(() => warmOne(0), { timeout: 2000 });
+          stopWarming = () => window.cancelIdleCallback(id);
+        } else {
+          const id = setTimeout(() => warmOne(0), 800);
+          stopWarming = () => clearTimeout(id);
+        }
       } catch {
         // A full disk, a private window, or a picture that will not load: the wall keeps what it had.
       }
     })();
-    return () => { alive = false; if (warmTimer) clearTimeout(warmTimer); };
+    return () => { alive = false; if (stopWarming) stopWarming(); };
   }, [wall.data, kept]);
   // Hung in the room's own order, not in the order rows were typed in.
   const keptDay = wall.isError && kept ? kept.day : null;
