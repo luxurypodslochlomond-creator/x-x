@@ -104,6 +104,14 @@ export default function ClimateMusic() {
     base44.entities.ClimateTrack.count(MUSIC_HOLD ? { status: 'published', theme: true } : { status: 'published' }).then(setTotal);
   }, []);
 
+  // ── HOW MUCH MUSIC THE RECORD IS ACTUALLY HOLDING ────────────────────────────
+  // A count, never a list: nothing held is named before it stands. The empty plate needs
+  // it, because a room holding twenty masters must not tell a musician the wall is empty.
+  const [waiting, setWaiting] = useState(0);
+  useEffect(() => {
+    base44.entities.ClimateTrack.count({}).then(setWaiting).catch(() => setWaiting(0));
+  }, []);
+
   // The theme is read off the record itself, never from a list kept here, so the day it is
   // given it is simply standing.
   useEffect(() => {
@@ -232,7 +240,7 @@ export default function ClimateMusic() {
              not as a room waiting for the first piece. The plate says what the place
              promises before it has anything to play. */
           <>
-            <RoomWaiting />
+            <RoomWaiting waiting={waiting} />
             {isAdmin && held.length > 0 && <HeldPieces tracks={held} onStand={standHeld} />}
           </>
         )

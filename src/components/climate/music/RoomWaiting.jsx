@@ -11,14 +11,21 @@ import COOLASFUCKTuningFork from '@/components/shared/COOLASFUCKTuningFork';
 // terms of the place, in the place's own hand, and understand in one look that nothing
 // here costs them anything: no plays counted, no cut taken, no place for sale.
 //
-// Nothing on this plate is about any one artist. It is the room saying what it is.
+// ── AND IT MUST NOT SAY THE ROOM IS EMPTY WHEN IT IS NOT ────────────────────────
+// "Nothing on the wall yet" was printed whether the record held nothing or held twenty
+// masters waiting for a person to hear them. Those are different rooms, and telling a
+// musician his piece is not here when it is here, held, is the one thing this page
+// cannot do. The count is a count and never a list: nothing held is named before it
+// stands, because being named here is what standing means.
 const PROMISES = [
   { head: 'Free', line: 'to hear, always' },
   { head: 'Whole', line: 'the master, untouched' },
   { head: 'Yours', line: 'your name stays on it' },
 ];
 
-export default function RoomWaiting() {
+export default function RoomWaiting({ waiting = 0 }) {
+  const held = waiting > 0;
+
   return (
     <section className="border-2 border-[#141210] bg-[#141210] text-[#efe7d6]">
       <div className="px-4 py-6 sm:px-6">
@@ -27,12 +34,15 @@ export default function RoomWaiting() {
         </p>
 
         <p className="mt-3 text-[22px] font-black font-mono uppercase leading-[1.12]">
-          Nothing on the wall yet.
+          {held
+            ? `${waiting} ${waiting === 1 ? 'master is' : 'masters are'} here, waiting to be heard.`
+            : 'Nothing on the wall yet.'}
         </p>
 
         <p className="mt-2 text-[12px] font-mono leading-relaxed text-[#efe7d6]/70">
-          A master arrives here whole. Nothing is converted, cut or re-encoded to make it
-          play, and nothing is counted while it does.
+          {held
+            ? 'Every piece is heard by a person before it stands here. Nothing has been deleted, cut or turned away — they sit on the record whole, in the order they were given, until someone has listened.'
+            : 'A master arrives here whole. Nothing is converted, cut or re-encoded to make it play, and nothing is counted while it does.'}
         </p>
 
         <div className="mt-4 grid grid-cols-3 gap-px border border-[#efe7d6]/20 bg-[#efe7d6]/20">
@@ -45,9 +55,9 @@ export default function RoomWaiting() {
         </div>
 
         <p className="mt-4 border-t border-[#efe7d6]/15 pt-3 text-[11px] font-mono leading-relaxed text-[#efe7d6]/60">
-          No plays counted. No cut taken. No one can buy a place beside you.
-          The first name on this wall is going to be somebody&rsquo;s — it may as well be
-          the one who got here first.
+          {held
+            ? 'No plays counted. No cut taken. No one can buy a place beside you. Nothing here is ranked, and no piece is worth more than another for having been played more.'
+            : 'No plays counted. No cut taken. No one can buy a place beside you. The first name on this wall is going to be somebody\u2019s — it may as well be the one who got here first.'}
         </p>
       </div>
     </section>
