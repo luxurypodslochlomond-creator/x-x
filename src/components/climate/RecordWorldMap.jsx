@@ -8,12 +8,22 @@ import MapKey from '@/components/climate/map/MapKey';
 import MapFigures from '@/components/climate/map/MapFigures';
 import FounderFigureReading from '@/components/climate/map/FounderFigureReading';
 import { founderMarks, founderPlaces } from '@/components/climate/map/founderPlaces';
+import { nudge } from './worldPlate';
 import WorldPlate from './WorldPlate';
 import PlatePlaceIndex from './PlatePlaceIndex';
 
 import { useClimateCategories } from '@/hooks/useClimateCategories';
 
 const EMPTY_ENTRIES = [];
+
+// What each kind is called when the plate says how many stand in a place.
+const KIND_WORDS = {
+  crisis: ['crisis', 'crises'],
+  solution: ['solution', 'solutions'],
+  action: ['action', 'actions'],
+  wire: ['wire entry', 'wire entries'],
+  cartoon: ['drawing', 'drawings'],
+};
 
 // How long ago the newest thing on the plate arrived, in words rather than a timestamp.
 // The plate has no clock on it; this is the one place it admits that time passes.
@@ -77,17 +87,35 @@ export default function RecordWorldMap({ lights = [], alive = false, tone = 'pap
     }));
   }, [entries, only]);
 
-  // One target per approximate coordinate; every entry is named in its place's list.
+  // ── ONE MARK FOR EACH KIND, IN EACH PLACE ──────────────────────────────────────
+  // This grouped every entry in a country into a single mark, coloured by whichever entry
+  // happened to come first. So a country holding a crisis, a drawing and a line on the wire
+  // wore one colour and hid the other two: the plate said "one world, one record" and then
+  // showed one kind of thing standing in it. Nigeria is exactly that case — drawings and a
+  // wire entry in the same place — and the drawings were the ones being hidden.
+  //
+  // A place now carries one mark for each kind standing in it, set a little apart by the
+  // same nudge the reach lights already use, so a country's whole contents are visible at
+  // once. Pressing any of them still opens every entry standing there, because the reading
+  // panel lists the place and not the kind.
   const clusters = useMemo(() => {
     const groups = new Map();
     marks.forEach((mark) => {
-      const key = `${mark.lat},${mark.lng}`;
+      const key = `${mark.lat},${mark.lng},${mark.type}`;
       if (!groups.has(key)) groups.set(key, []);
       groups.get(key).push(mark);
     });
+    const at = new Map();
     return [...groups.values()].map((group) => {
       const mark = group.find((entry) => entry.id === picked?.id) || group[0];
-      return { ...mark, count: group.length, aria: `${mark.country || mark.region}: ${group.length} ${group.length === 1 ? 'entry' : 'entries'}`, title: group.length > 1 ? `${mark.country || mark.region} · ${group.length} entries` : mark.title };
+      const place = `${mark.lat},${mark.lng}`;
+      const index = at.get(place) || 0;
+      at.set(place, index + 1);
+      const [dx, dy] = nudge(index);
+      const words = KIND_WORDS[mark.type] || ['entry', 'entries'];
+      const many = `${group.length} ${words[group.length === 1 ? 0 : 1]}`;
+      const name = mark.country || mark.region;
+      return { ...mark, dx, dy, count: group.length, aria: `${name}: ${many}`, title: group.length > 1 ? `${name} · ${many}` : mark.title };
     });
   }, [marks, picked?.id]);
 

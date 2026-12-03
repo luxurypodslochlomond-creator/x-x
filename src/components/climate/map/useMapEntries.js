@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import cartoonImageSource from '@/components/climate/cartoons/cartoonImageSources';
+import recordKindOf from '@/components/climate/recordKinds';
 
 const common = ['country', 'source_url', 'created_date'];
 const verified = ['category', 'verification', 'corroborating_source'];
@@ -24,14 +25,22 @@ export default function useMapEntries() {
     queryFn: async () => {
       const query = { status: 'published' };
       const results = await Promise.all(sources.map(async ([entity, fields], i) => {
-        const [page, total] = await Promise.all([
-          base44.entities[entity].filter(query, { sort: '-created_date', limit: 200, fields: [...common, ...(i === 3 ? [] : verified), ...fields] }),
-          base44.entities[entity].count(query),
-        ]);
+        // ── THE COUNT IS ONLY ASKED FOR WHEN THE PAGE CANNOT ANSWER IT ──────────
+        // Every load made eight round trips: a page of entries and a count, for each of four
+        // tables. A page that came back short of its own limit has already told us the total,
+        // so the count was a second question with the same answer — and four needless round
+        // trips are most of why this page felt slow on a phone. A full page still asks,
+        // because only then is there more behind it than the page can see.
+        const page = await base44.entities[entity].filter(query, { sort: '-created_date', limit: 200, fields: [...common, ...(i === 3 ? [] : verified), ...fields] });
+        const total = page.has_more ? await base44.entities[entity].count(query) : page.items.length;
         return {
           total,
           entries: page.items.map((row) => {
-            const type = i === 0 && row.entry_type === 'climate_crisis' ? 'crisis' : types[i];
+            // The record's own vocabulary, read once: a crisis filed as `climate_crisis`,
+            // `crisis` or `emergency` is a crisis on the plate, and a solution stays a
+            // solution. Keyed on one stored string, any other spelling would have been
+            // drawn as the wrong kind of mark in the wrong colour.
+            const type = i === 0 ? (recordKindOf(row.entry_type) || types[i]) : types[i];
             return {
               ...row,
               id: `${type}-${row.id}`, entryId: row.id, type,

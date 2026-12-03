@@ -1,0 +1,83 @@
+/* ── THE GAZETTEER UNDER THE PLATE ───────────────────────────────────────────────
+   Set like the index of an atlas: a rule across the top, the name at reading size, the
+   figure small and quiet beside it, and the whole thing in columns so a country can be
+   found by where the alphabet puts it. No pills, no chips, no ranking — an index lists,
+   it does not score. */
+.record-map-gazetteer {
+  padding: .9rem clamp(.75rem, 2vw, 1.6rem) 1.2rem;
+  background: rgb(var(--record-paper));
+  border-top: 3px solid rgb(var(--record-ink));
+}
+.record-map-gazetteer-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .3rem 1rem;
+  margin: 0 0 .7rem;
+  font-family: var(--font-record-ui);
+  font-size: .68rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: rgb(var(--record-muted));
+}
+.record-map-gazetteer-head strong {
+  color: rgb(var(--record-red));
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+.record-map-gazetteer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  column-gap: clamp(1rem, 3vw, 2.6rem);
+}
+.record-map-gazetteer-list button {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .75rem;
+  width: 100%;
+  min-height: 44px;
+  padding: .3rem .5rem;
+  border: 0;
+  border-bottom: 1px solid rgb(var(--record-ink) / .18);
+  background: transparent;
+  color: rgb(var(--record-ink));
+  text-align: left;
+  cursor: pointer;
+}
+.record-map-gazetteer-place {
+  font-family: var(--font-record-ui);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -.012em;
+}
+.record-map-gazetteer-count {
+  flex-shrink: 0;
+  font-family: var(--font-record-ui);
+  font-size: .8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: rgb(var(--record-muted));
+}
+.record-map-gazetteer-list button:hover .record-map-gazetteer-place { color: rgb(var(--record-red)); }
+.record-map-gazetteer-list button[aria-pressed="true"] {
+  background: rgb(var(--record-ink));
+  border-bottom-color: rgb(var(--record-ink));
+  color: rgb(var(--record-paper));
+}
+.record-map-gazetteer-list button[aria-pressed="true"] .record-map-gazetteer-place { color: rgb(var(--record-paper)); }
+.record-map-gazetteer-list button[aria-pressed="true"] .record-map-gazetteer-count { color: rgb(var(--record-paper) / .7); }
+.record-map-gazetteer-list button:focus-visible {
+  outline: 2px solid rgb(var(--record-mark));
+  outline-offset: 2px;
+}
+@media screen and (max-width: 639px) {
+  .record-map-gazetteer-list { grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); }
+  .record-map-gazetteer-place { font-size: .95rem; }
+}
