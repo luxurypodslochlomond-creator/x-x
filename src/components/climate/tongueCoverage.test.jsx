@@ -3,6 +3,9 @@ import { LANGS } from '@/components/climate/useClimateLanguage';
 import { TONGUE_EN, tongueMatches, languageFromTyped } from '@/components/climate/tongueNames';
 import { TONGUE_GROUPS } from '@/components/climate/tongueGroups';
 import { PLACES, findPlaces } from '@/components/climate/tonguePlaces';
+import { SCRIPT_MARKS } from '@/components/climate/tongueScriptMarks';
+import { scriptOf } from '@/components/climate/tongueScripts';
+import TongueMark, { MarkEveryTongue } from '@/components/climate/tongueMarks';
 
 // ── HOW WE KNOW WHAT IS MISSING ─────────────────────────────────────────────────
 // Brian, 3 December: "if we don't do this there must be other missing bro... how can we
@@ -34,6 +37,24 @@ describe('every tongue on the record', () => {
   it('is findable by the English word for it', () => {
     const unreachable = LANGS.filter((language) => !tongueMatches(language, TONGUE_EN[language.code]));
     expect(unreachable.map((l) => l.code)).toEqual([]);
+  });
+
+  it('carries a mark — its own, or the mark of the system it is written in', () => {
+    // Brian, 3 December: the marks land with him, and only five tongues had one. Every tongue
+    // now resolves to a drawn mark, so no row in the panel is ever a bare word with a gap
+    // beside it. A tongue whose script is its own keeps the deeper mark it already had.
+    const blank = LANGS.filter((language) => !SCRIPT_MARKS[scriptOf(language.code)]);
+    expect(blank.map((l) => l.code)).toEqual([]);
+    // Codes with a capital in them are still asked for in lower case, so Traditional Chinese
+    // wears the mark of the Han hand rather than falling back to Latin.
+    expect(scriptOf('zh-TW')).toBe('han');
+    expect(scriptOf('ar')).toBe('arabic');
+    expect(scriptOf('iu')).toBe('syllabics');
+  });
+
+  it('draws a mark for the whole list, and one for any tongue asked for', () => {
+    expect(typeof MarkEveryTongue).toBe('function');
+    expect(typeof TongueMark).toBe('function');
   });
 
   it('resolves the examples the free-typing box promises on its own placeholder', () => {

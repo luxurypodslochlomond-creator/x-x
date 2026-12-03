@@ -110,10 +110,11 @@ export default function TonguePickerList({ theme, query, found, places = [], lan
     return (
       <button key={language.code} type="button" role="option" aria-selected={on} onClick={() => onChoose(language.code)}
         className={`w-full flex items-start gap-2.5 px-3 py-2.5 min-h-[46px] text-left border-b ${divide} ${on ? rowOn : rowIdle}`}>
-        {/* A tongue whose own script this record cannot print carries its cut mark here
-            instead of a borrowed character. Everything else needs none: the script is the
-            mark. The slot is held open either way, so every name in the list starts on the
-            same line down the page rather than stepping in and out. */}
+        {/* Every tongue carries a cut mark here now — its own, where its script is its own
+            (Egyptian, Sumerian, Rongorongo), and otherwise the mark of the system it is
+            written in, cut in the same hand. Never a borrowed character and never a font the
+            device might not have. The slot is held open either way, so every name in the list
+            starts on the same line down the page rather than stepping in and out. */}
         <span className="w-4 flex-shrink-0 mt-[3px]"><TongueMark code={language.code} size={15} /></span>
         <span className="flex-1 min-w-0">
           <span data-no-translate className="block text-[13px] leading-snug break-words">{language.label}</span>

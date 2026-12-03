@@ -1,4 +1,6 @@
 import React from 'react';
+import { SCRIPT_MARKS } from './tongueScriptMarks';
+import { scriptOf } from './tongueScripts';
 
 // ── THE ANCIENT TONGUES GET CUT, NOT BORROWED ──────────────────────────────────
 // Brian, 20 November: "noticed some weird emojis in language bro... we need proper marks for
@@ -107,9 +109,28 @@ export function MarkGlobe({ size = 14, className = '' }) {
   );
 }
 
-// Only the tongues whose own signs the record cannot print get a cut mark. Every other tongue
-// on the list is already written in its own living script — Français, हिन्दी, ᏣᎳᎩ — and needs
-// no drawing beside it: the script is the mark.
+// Every language, every tongue — one short stroke repeated in eight hands around one mass, and
+// exactly one of them in the record's red. It says the thing the list says: the same mark, made
+// by every hand on earth, and the one you are reading is the one lit. Nothing borrowed, nothing
+// fetched — eight rotated rectangles and a centre, so it renders anywhere, at any size.
+export function MarkEveryTongue({ size = 15, className = '' }) {
+  const ray = (deg) => ({ x: 18.2, y: 4.4, width: 3.6, height: 9.6, transform: `rotate(${deg} 20 20)` });
+  return (
+    <svg {...FRAME} width={size} height={size} className={className}>
+      {[0, 45, 90, 135, 180, 225, 270].map((deg) => <rect key={deg} {...ray(deg)} {...MASS} />)}
+      <rect {...ray(315)} {...RED} />
+      <rect x="16.4" y="16.4" width="7.2" height="7.2" {...MASS} />
+    </svg>
+  );
+}
+
+// ── AND NOW EVERY TONGUE CARRIES ONE ──────────────────────────────────────────
+// These five are the tongues whose own signs this record cannot print, so each gets a mark cut
+// for that tongue itself. Every other tongue on the list is written in a living system —
+// Latin, Cyrillic, Arabic, Devanagari, Han, Hangul — and now wears the mark of that system,
+// cut in the same hand in tongueScriptMarks.jsx. Brian asked for it on 3 December because the
+// marks land with him, and it is honest: a script is a fact about a tongue, not a symbol
+// invented for a people. A tongue whose script is its own keeps the deeper mark.
 const MARKS = {
   egy: MarkEgyptian,
   sux: MarkSumerian,
@@ -119,7 +140,8 @@ const MARKS = {
 };
 
 export function TongueMark({ code, size = 15, className = '' }) {
-  const Mark = MARKS[String(code || '').toLowerCase()];
+  const key = String(code || '').toLowerCase();
+  const Mark = MARKS[key] || SCRIPT_MARKS[scriptOf(key)];
   return Mark ? <Mark size={size} className={className} /> : null;
 }
 

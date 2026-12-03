@@ -3,6 +3,7 @@ import { Search, X } from 'lucide-react';
 import { LANGS } from '@/components/climate/useClimateLanguage';
 import TonguePickerList from '@/components/climate/TonguePickerList';
 import TonguePickerManual from '@/components/climate/TonguePickerManual';
+import { MarkEveryTongue } from '@/components/climate/tongueMarks';
 
 export default function TonguePickerPanel({ theme, mobile, above = false, onClose, searchRef, query, setQuery, listProps, manualProps }) {
   const { panel, divide, dim, field } = theme;
@@ -12,7 +13,12 @@ export default function TonguePickerPanel({ theme, mobile, above = false, onClos
         {/* The label is set in the record's own bone rather than in the mark's red: the red is
             the rule and the ticks on this dark panel, and nine-pixel red on near-black is the
             one place the mark goes quiet. The colour stays where it reads. */}
-        <span className={`text-[9px] font-black font-mono uppercase tracking-[0.2em] ${dim}`}>Every tongue on Earth</span>
+        {/* The mark for the whole list: one stroke in eight hands, one of them lit. It sits
+            before the words because it is what the words mean. */}
+        <span className={`flex items-center gap-1.5 min-w-0 text-[9px] font-black font-mono uppercase tracking-[0.2em] ${dim}`}>
+          <span className="shrink-0" aria-hidden="true"><MarkEveryTongue size={13} /></span>
+          <span className="truncate">Every tongue on Earth</span>
+        </span>
         <span className={`text-[9px] font-mono ${dim}`}><span>{LANGS.length + 1}</span>{' '}<span>on the list</span></span>
         {mobile && (
           <button type="button" autoFocus onClick={onClose} aria-label="Close language picker"
