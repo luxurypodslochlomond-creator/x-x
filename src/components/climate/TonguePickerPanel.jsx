@@ -5,7 +5,7 @@ import TonguePickerList from '@/components/climate/TonguePickerList';
 import TonguePickerManual from '@/components/climate/TonguePickerManual';
 import { MarkEveryTongue } from '@/components/climate/tongueMarks';
 import AncientNameBand from '@/components/climate/ancient/AncientNameBand';
-import { isEgyptianTongue } from '@/components/climate/ancient/egyptianSigns';
+import { scriptFor } from '@/components/climate/ancient/inscriptionWriter';
 
 export default function TonguePickerPanel({ theme, mobile, above = false, onClose, searchRef, query, setQuery, listProps, manualProps }) {
   const { panel, divide, dim, field } = theme;
@@ -37,9 +37,11 @@ export default function TonguePickerPanel({ theme, mobile, above = false, onClos
             className={`w-full border pl-8 pr-2 py-2 min-h-[38px] text-[16px] sm:text-[12px] font-mono outline-none ${field}`} />
         </div>
       </div>
-      {/* Hieroglyphs are the one ancient script the record can actually cut, so choosing it
-          opens the one thing it can do honestly in it: a name, by sound, in a cartouche. */}
-      {isEgyptianTongue(listProps?.chosen) && <AncientNameBand theme={theme} />}
+      {/* An old script is not an empty promise any more: choosing one opens the one thing the
+          record can do honestly in it — a name, cut by sound, in real signs, with the reading
+          printed underneath. Rongorongo opens nothing, because there is nothing to check it
+          against, and the record will not invent a tablet. */}
+      {scriptFor(listProps?.chosen) && <AncientNameBand theme={theme} code={listProps?.chosen} />}
       <TonguePickerList theme={theme} query={query} {...listProps} />
       <TonguePickerManual theme={theme} {...manualProps} />
     </div>
