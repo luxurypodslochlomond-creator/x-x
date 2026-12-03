@@ -22,13 +22,17 @@ const VERIFICATION = {
   official_record: 'Official record',
 };
 
-export default function RecordDrawnPlate({ entry }) {
+// The plate's shape follows the frame it is standing in: a card in the record's mosaic holds
+// its pictures at 16:10 and its lead at 4:3, so a drawn plate that always drew itself at 4:3
+// stood taller than every photograph beside it and broke the row. The shape is given in, and
+// 4:3 stays the default so the card that has always used it is unchanged.
+export default function RecordDrawnPlate({ entry, ratio = '4 / 3' }) {
   const subject = entry?.category || 'other';
   const place = entry?.region_rough || entry?.country || '';
   const verification = VERIFICATION[entry?.verification] || 'Single source';
 
   return (
-    <span className="record-drawn-plate relative block aspect-[4/3] w-full shrink-0 overflow-hidden bg-record-bone">
+    <span className="record-drawn-plate relative block w-full shrink-0 overflow-hidden bg-record-bone" style={{ aspectRatio: ratio }}>
       {/* The subject, drawn twice: once big and pale as the plate's own ground, once at
           reading size so the mark is legible as a mark rather than as texture. */}
       <SubjectMark
