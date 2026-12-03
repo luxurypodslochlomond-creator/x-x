@@ -67,6 +67,27 @@ export const GESTURE_STEPS = [
   // It carries no outside source, and that is not laziness — it is the one gesture whose
   // source is this record. Inventing a link for a gesture we cannot source would put the
   // first lie on the record, which is the one thing it cannot survive.
+  // ── THE ONE THAT IS ALREADY IN YOUR POCKET ──────────────────────────────────
+  // Brian, 3 December, with a screenshot of his own battery page: "you think a small gesture
+  // could be low power mode too but need to make sure zero bullshit".
+  //
+  // He is right, and it passes the same test the sixth one passes: it needs nothing, it works
+  // in every country, and a child can do it. It is the one switch on a phone that makes the
+  // machine do LESS rather than more, which is why it belongs on a record that refuses to
+  // sell anybody anything.
+  //
+  // Zero bullshit is the reason it carries no link. Every other gesture points at a page
+  // somebody else keeps, and the one honest source for this is the phone's own settings
+  // screen — so it names that and links nowhere, rather than inventing a support address
+  // that might 404 in a year. And the step says out loud that a phone is a tiny load: a
+  // gesture that oversells itself is the first lie on the record.
+  {
+    slug: 'low-power-mode',
+    label: 'Turn the phone down',
+    start: 'One switch that is already on your phone.',
+    step: 'Open Settings, then Battery, and turn on Low Power Mode on an iPhone or Battery Saver on an Android. The phone stops fetching mail in the background, downloading updates it does not need and lighting up for every notification, and it lasts longer between charges. It is a small thing and it is called a small gesture on purpose — a phone is a tiny load. But it is one switch that makes the machine do less instead of more, and almost nothing sold to you does that.',
+    source: 'Your phone · Settings, then Battery',
+  },
   {
     slug: 'teach-it-once',
     label: 'Teach it once',

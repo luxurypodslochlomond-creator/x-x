@@ -16,9 +16,19 @@ import SubjectMark from '@/components/climate/SubjectMark';
 // So the marks that actually carry something stand here, together, under the theme line. Not
 // all thirty-three: the ones with entries in them, because those are the record's real
 // subjects today, and a mark with a nought under it is a promise nobody has kept yet. Each
-// one is the way into its subject, and the count under it is the same count the rail says.
-// The full plate — every mark, including the ones still waiting — is one tap away in the
-// picker, where each mark also says why it is drawn that way.
+// one is the way into its subject. The full plate — every mark, including the ones still
+// waiting — is one tap away in the picker, where each mark also says why it is drawn that
+// way and how much is under it.
+//
+// ── THE NUMBERS CAME OFF THE MARKS ──────────────────────────────────────────────
+// Brian, 3 December: "every subject on the commons... looks not quite right on the commons."
+// He was right and it was the numbers. The record holds 19 entries across 16 subjects, so
+// this strip was sixteen marks with a 1 under fourteen of them — a menu of folders holding
+// one sheet each, which is not what a hand of marks is for. The counts are not lost and not
+// hidden: the line above says how many subjects carry something, the rail says how much is
+// under the one you are standing in, the tooltip carries each count, and the picker prints
+// every one of them beside the mark and the reason it is drawn that way. What is gone is a
+// row of ones pretending to be information.
 export default function SubjectHand({ subjects = [], selected = 'all', onSelect }) {
   if (!subjects.length) return null;
   return (
@@ -44,12 +54,11 @@ export default function SubjectHand({ subjects = [], selected = 'all', onSelect 
                 onClick={() => onSelect(subject.id)}
                 aria-pressed={on}
                 title={`${subject.label} · ${subject.count} ${subject.count === 1 ? 'entry' : 'entries'}`}
-                className={`flex min-h-12 w-14 flex-col items-center justify-start gap-0.5 border-t-2 pt-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-record-mark ${
+                className={`flex min-h-12 w-12 flex-col items-center justify-center border-t-2 pt-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-record-mark ${
                   on ? 'border-record-mark' : 'border-transparent hover:border-record-ink/25'
                 }`}
               >
-                <SubjectMark subject={subject.id} size={26} />
-                <span className="font-mono text-[10px] tabular-nums leading-none text-record-muted">{subject.count}</span>
+                <SubjectMark subject={subject.id} size={28} />
               </button>
             </li>
           );

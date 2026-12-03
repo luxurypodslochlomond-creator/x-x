@@ -15,7 +15,7 @@ export default function SmallGesturesBand({ onAdd }) {
     <section id="small-gestures" className="record-small-gestures px-4 pb-7 pt-9 lg:px-10 lg:pt-12">
       <RecordSectionHeading title="The smallest gestures" />
       <p className="mb-5 max-w-[46ch] text-base leading-relaxed text-record-muted">
-        Six things small enough to do today. The first five came from one list, written in the north — a wardrobe, a fridge, a bus. The sixth is the record’s own and works anywhere: teach one person one true thing. Open any of them for the first move, and if you have done it, put it on the record so someone else can copy you.
+        Seven things small enough to do today. The first five came from one list, written in the north — a wardrobe, a fridge, a bus. The sixth is the record’s own and works anywhere: teach one person one true thing. The seventh is already in your pocket. Open any of them for the first move, and if you have done it, put it on the record so someone else can copy you.
       </p>
       <p className="mb-5">
         <Link to="/play" className="font-mono text-[11px] uppercase tracking-[0.16em] text-record-mark underline-offset-4 hover:underline">

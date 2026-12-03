@@ -27,10 +27,18 @@ export default function SmallGestureStep({ gesture, index, onAdd }) {
       </summary>
       <div className="pb-5 pl-9">
         <p className="max-w-[65ch] text-base leading-relaxed">{gesture.step}</p>
-        <a href={gesture.href} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center border-b border-record-mark font-body text-sm font-bold text-record-mark focus-visible:outline focus-visible:outline-2 focus-visible:outline-record-mark">
-          {gesture.guide} ↗<span className="sr-only"> (opens a new tab)</span>
-        </a>
-        <p className="mt-2 font-mono text-xs text-record-muted">Guide: {gesture.source}. First step written by the record.</p>
+        {/* ── NOT EVERY GESTURE HAS SOMEBODY ELSE TO POINT AT ────────────────────
+            Low power mode's only honest source is the phone's own settings screen, and a
+            link invented to fill this slot would be the first lie on the record. So the
+            door is drawn only where there is a page behind it. */}
+        {gesture.href && (
+          <a href={gesture.href} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center border-b border-record-mark font-body text-sm font-bold text-record-mark focus-visible:outline focus-visible:outline-2 focus-visible:outline-record-mark">
+            {gesture.guide} ↗<span className="sr-only"> (opens a new tab)</span>
+          </a>
+        )}
+        <p className="mt-2 font-mono text-xs text-record-muted">
+          {gesture.href ? `Guide: ${gesture.source}.` : `Source: ${gesture.source}.`} First step written by the record.
+        </p>
         {onAdd && (
           <button
             type="button"
