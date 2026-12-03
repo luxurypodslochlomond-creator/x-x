@@ -194,9 +194,12 @@ html .climate-record[data-record-page="ClimateWire"] .record-book {
 /* The lead wears its kind as a rule, the way each row wears it as a bar — so on a desktop,
    where the rows run full width, colour still says what the entry is before it is read. */
 #record-wire .news-lead { border-radius: 0; }
-#record-wire .news-lead[data-kind="emergency"] { border-top: 3px solid rgb(var(--record-red)); }
-#record-wire .news-lead[data-kind="milestone"] { border-top: 3px solid rgb(var(--record-botanical)); }
-#record-wire .news-lead[data-kind="initiative"] { border-top: 3px solid rgb(var(--record-action)); }
+/* Keyed on the kind itself, not on the id the Wire happens to store, so an entry filed as
+   `crisis`, `solution` or `action` wears its colour here too. */
+#record-wire .news-lead[data-record-kind="crisis"] { border-top: 3px solid rgb(var(--record-red)); }
+#record-wire .news-lead[data-record-kind="solution"] { border-top: 3px solid rgb(var(--record-botanical)); }
+#record-wire .news-lead[data-record-kind="action"] { border-top: 3px solid rgb(var(--record-action)); }
+#record-wire .news-lead[data-record-kind="group"] { border-top: 3px solid rgb(var(--record-ink)); }
 
 /* ── IN THE HAND ──────────────────────────────────────────────────────────────── */
 /* On a handset the book is solid paper, so the band carries the painting itself — the same

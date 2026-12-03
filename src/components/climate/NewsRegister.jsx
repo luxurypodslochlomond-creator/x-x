@@ -1,5 +1,8 @@
 import React from 'react';
 import { verificationOf, verificationNoteOf } from '@/components/climate/verification';
+import stampFor from '@/components/climate/kindStamp';
+import recordKindOf from '@/components/climate/recordKinds';
+import { KindMark } from '@/components/climate/RoomMarks';
 import '@/components/climate/news-register.css';
 
 // ── THE REGISTER LINE ─────────────────────────────────────────────────────────
@@ -23,11 +26,12 @@ import '@/components/climate/news-register.css';
 // serial. "Filed" is the moment the record stored it, in UTC so nobody has to guess whose
 // clock. "Corrected" says "none recorded" when nothing has been corrected, because an empty
 // space there would read as "nothing wrong" when it only means "nothing changed".
-const KIND = {
-  emergency: { word: 'Crisis', ink: 'crisis' },
-  milestone: { word: 'Solution', ink: 'solution' },
-  initiative: { word: 'Action', ink: 'action' },
-};
+// ── ONE VOCABULARY, NOT A FOURTH COPY ──────────────────────────────────────────
+// This map held its own three words, so an entry stored with the record's own vocabulary —
+// `crisis`, `solution`, `action`, `climate_crisis` — fell through to the fallback and printed
+// "Action" on the register of a crisis. The word now comes from kindStamp and the ink from
+// recordKinds, the same two lookups every other room reads, so the register cannot disagree
+// with the stamp on the card that opened it.
 
 // 6a3f2211-90bc-… → 6A3F 2211 90BC — the same id, in a form a person can say out loud.
 const stampId = (id = '') => {
@@ -44,13 +48,14 @@ const filedAt = (iso) => {
 };
 
 export default function NewsRegister({ entry }) {
-  const kind = KIND[entry.kind] || KIND.initiative;
+  const kind = stampFor(entry.kind);
+  const ink = recordKindOf(entry.kind) || 'action';
   const standing = verificationOf(entry);
 
   return (
-    <section className={`news-register news-register--${kind.ink}`} aria-label="This entry's register line">
+    <section className={`news-register news-register--${ink}`} aria-label="This entry's register line">
       <div className="news-register-head">
-        <span className="news-register-kind">{kind.word}</span>
+        <span className="news-register-kind"><KindMark kind={entry.kind} size={18} />{kind.word}</span>
         <span className="news-register-id" title="This entry's own id on the record">RECORD ID · {stampId(entry.id)}</span>
       </div>
       <dl className="news-register-lines">

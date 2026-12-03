@@ -10,9 +10,19 @@
   .climate-record .news-search, .climate-record .news-source-menu summary { border: 0; border-bottom: 1px solid rgb(var(--record-ink) / .3); border-radius: 0; background: transparent; }
   .climate-record .news-search { padding-inline: 0; }
   .climate-record .news-kinds { display: flex; flex-wrap: wrap; gap: 1.25rem; margin: 0; }
-  .climate-record .news-kinds button { min-height: 49px; padding: .65rem 0; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: transparent; font-size: .8rem; }
-  .climate-record .news-kinds button > svg { display: none; }
+  .climate-record .news-kinds button { display: inline-flex; align-items: center; gap: .45rem; min-height: 49px; padding: .65rem 0; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: transparent; font-size: .8rem; }
+  /* ── THE MARKS ARE THE FILTER'S OWN HAND ──────────────────────────────────────
+     They were hidden on a wide screen and on a phone, so the record's own drawn marks —
+     the broken mass, the mended one, the riser — appeared nowhere in the one control built
+     to choose between them. They are drawn here now, in the record's ink with its red part,
+     beside the word they belong to. */
+  .climate-record .news-kinds button > svg { display: block; flex-shrink: 0; width: 1.15rem; height: 1.15rem; color: rgb(var(--record-ink)); }
   .climate-record .news-kinds button[aria-pressed="true"] { border-bottom-color: rgb(var(--record-mark)); color: rgb(var(--record-ink)); background: transparent; }
+  /* Each kind keeps its own ink when chosen: red for a crisis, green for a solution, blue for
+     an action. One colour per kind, the same colour the entry's own bar and wash wear. */
+  .climate-record .news-kinds button[data-record-kind="crisis"][aria-pressed="true"] { border-bottom-color: rgb(var(--record-red)); color: rgb(var(--record-red)); }
+  .climate-record .news-kinds button[data-record-kind="solution"][aria-pressed="true"] { border-bottom-color: rgb(var(--record-botanical)); color: rgb(var(--record-botanical)); }
+  .climate-record .news-kinds button[data-record-kind="action"][aria-pressed="true"] { border-bottom-color: rgb(var(--record-action)); color: rgb(var(--record-action)); }
   .climate-record .news-filter-current { grid-column: 1 / -1; margin: 0; }
   .climate-record .news-lead { padding: 0 0 2.25rem; border: 0; border-bottom: 1px solid rgb(var(--record-ink) / .3); border-radius: 0; background: transparent; }
   .climate-record .news-lead[data-has-image="true"] { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 0 2.25rem; align-items: start; }

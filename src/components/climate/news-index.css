@@ -53,6 +53,7 @@
 .news-stamp {
   display: inline-flex;
   align-items: center;
+  gap: .38rem;
   padding: 0 0 .18rem;
   border-radius: 0;
   border-bottom: 2px solid currentColor;
@@ -68,6 +69,15 @@
 /* The stamp's ink is not set here any more. It comes from kindStamp.js, the one vocabulary
    the record's own stamp reads too, so the Wire cannot print a crisis in a colour the
    record does not use for one. `.news-stamp` keeps only the typography and the rule. */
+/* The mark inside the stamp is drawn in the record's ink with its one red part, never in the
+   kind's colour: a red crisis mark inside a red word loses the break that is the whole point
+   of the drawing. The word carries the colour; the mark carries the hand. */
+.news-stamp > svg {
+  flex-shrink: 0;
+  width: 1.15em;
+  height: 1.15em;
+  color: rgb(var(--record-ink));
+}
 .news-emergency { color: rgb(var(--record-red)); }
 
 /* ── ONE WORD, ONE DOOR ────────────────────────────────────────────────────────
@@ -90,9 +100,16 @@
    bar survives the desktop rules that strip the card's border and follows its corners. */
 /* A straight bar cannot run down a rounded corner, so the entry is squared off here: the
    Wire is a register, and a register has edges, not soft cards. */
-.news-row[data-kind="emergency"] { background: rgb(var(--record-red) / .1); box-shadow: inset 6px 0 0 rgb(var(--record-red)); border-radius: 0; }
-.news-row[data-kind="milestone"] { background: rgb(var(--record-botanical) / .11); box-shadow: inset 6px 0 0 rgb(var(--record-botanical)); border-radius: 0; }
-.news-row[data-kind="initiative"] { background: rgb(var(--record-action) / .1); box-shadow: inset 6px 0 0 rgb(var(--record-action)); border-radius: 0; }
+/* ── COLOUR COMES FROM THE KIND ITSELF, NOT FROM THE STORED ID ──────────────────
+   These rules used to be keyed on `emergency`, `milestone` and `initiative` — the ids the
+   Wire happens to store. Any entry filed with the record's own vocabulary (`crisis`,
+   `solution`, `action`, `climate_crisis`) then printed with no wash and no bar at all, so the
+   colour a reader relies on simply disappeared for that entry. `data-record-kind` carries the
+   translated kind, so every entry is coloured by what it IS, whatever id it was stored under. */
+.news-row[data-record-kind="crisis"] { background: rgb(var(--record-red) / .1); box-shadow: inset 6px 0 0 rgb(var(--record-red)); border-radius: 0; }
+.news-row[data-record-kind="solution"] { background: rgb(var(--record-botanical) / .11); box-shadow: inset 6px 0 0 rgb(var(--record-botanical)); border-radius: 0; }
+.news-row[data-record-kind="action"] { background: rgb(var(--record-action) / .1); box-shadow: inset 6px 0 0 rgb(var(--record-action)); border-radius: 0; }
+.news-row[data-record-kind="group"] { background: rgb(var(--record-ink) / .06); box-shadow: inset 6px 0 0 rgb(var(--record-ink)); border-radius: 0; }
 .news-lead-plate { display: block; margin-top: 1rem; overflow: hidden; border-radius: 15px; background: rgb(var(--record-paper)); }.news-lead-plate img { display: block; width: 100%; max-height: 32rem; object-fit: contain; }
 .news-lead-heading { margin: 1.1rem 0 0; max-width: 29ch; font-size: clamp(1.85rem,4vw,3.2rem); font-weight: 700; line-height: 1.08; letter-spacing: -.035em; text-transform: none; }.news-lead-heading a,.news-row-heading a { display: block; color: inherit; text-decoration: none; text-wrap: pretty; }
 .news-lead-standfirst { margin: 1rem 0 0; font-size: 15px; line-height: 1.65; color: rgb(var(--record-ink)/.8); }.news-lead-meta { display: flex; flex-wrap: wrap; gap: .35rem .8rem; margin-top: 1rem; font-size: 12px; line-height: 1.5; color: rgb(var(--record-muted)); }.news-credit { margin: .5rem 0 0; font-size: 11px; line-height: 1.5; color: rgb(var(--record-muted)); }

@@ -5,6 +5,7 @@ import NewsKindStamp from '@/components/climate/NewsKindStamp';
 import NewsEntryStanding from '@/components/climate/NewsEntryStanding';
 import ShareCardButton from '@/components/climate/ShareCardButton';
 import useWireImage from '@/components/climate/wire/useWireImage';
+import recordKindOf from '@/components/climate/recordKinds';
 import NewsPlate from '@/components/climate/wire/NewsPlate';
 import SubjectMark from '@/components/climate/SubjectMark';
 import { useWireDrawings } from '@/components/climate/wire/WireMediaProvider';
@@ -29,10 +30,10 @@ export default function NewsRow({ entry }) {
   // not to look like something is missing. So the frame is gone where there is nothing to
   // put in it, and the subject's own mark stands small in the entry's own line instead.
   const hasPicture = !!(photo?.src || drawings.length);
-  return <article className="news-row" data-kind={entry.kind} data-has-image={hasPicture} data-record-layout="compact">
+  return <article className="news-row" data-kind={entry.kind} data-record-kind={recordKindOf(entry.kind)} data-has-image={hasPicture} data-record-layout="compact">
     {hasPicture && <NewsPlate entry={entry} to={to} photo={photo} drawings={drawings} />}
     <div className="news-row-copy">
-      <div className="news-row-meta">{!hasPicture && <span className="news-row-mark"><SubjectMark subject={subject || 'other'} size={20} /></span>}<NewsKindStamp kind={entry.kind} /><span className="news-row-when">{entry.when_label || entry.when_date || 'Undated'}</span></div>
+      <div className="news-row-meta">{!hasPicture && <span className="news-row-mark"><SubjectMark subject={subject || 'other'} size={20} /></span>}<NewsKindStamp kind={entry.kind} withMark /><span className="news-row-when">{entry.when_label || entry.when_date || 'Undated'}</span></div>
       <h3 className="news-row-heading"><Link to={to}>{entry.headline}</Link></h3>
       <p className="news-row-excerpt">{entry.what_changed}</p>
       <NewsEntryStanding entry={entry} className="news-row-source" />
