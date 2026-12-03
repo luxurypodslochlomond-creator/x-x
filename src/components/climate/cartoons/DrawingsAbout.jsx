@@ -24,6 +24,12 @@ import { useDrawingsForEntry } from '@/components/climate/cartoons/useDrawingFor
 // the ones that follow the first are shown as pictures: one to a column on a phone, three
 // across on a desk, each with its own name and the hand that made it, opening its own page.
 //
+// Brian, 3 December, again: "or more than one?" The count is the point, so it is set at the
+// top of the block in the record's own red rather than buried in a grey label, and the
+// sentence about how many hands and how many countries drew about this one entry is printed
+// at reading size — because that sentence is the record's argument, and a thumbnail grid
+// with eleven-pixel captions was making it quietly.
+//
 // The drawings come from the hook the entry's own picture reads, so the whole page asks for
 // them once rather than twice, and this block can never disagree with the picture above it
 // about how many there are.
@@ -59,45 +65,46 @@ export default function DrawingsAbout({ entryId }) {
     : null;
 
   return (
-    <section className="mt-6 border-t-2 border-[#141210] pt-4">
-      <p className="font-mono text-[10px] font-black uppercase tracking-[0.14em] text-[#6b6258]">
-        <span style={{ display: 'inline-block', verticalAlign: '-0.28em', marginRight: '.4rem' }}><BalloonStar size={17} /></span>
+    <section className="mt-7 border-t-[3px] border-record-ink pt-4">
+      <p className="font-record-ui text-[11px] font-extrabold uppercase tracking-[0.18em] text-record-red">
+        <span style={{ display: 'inline-block', verticalAlign: '-0.28em', marginRight: '.4rem' }}><BalloonStar size={18} /></span>
         Drawn about this · {drawings.length}
       </p>
+
       {many && (
-        <p className="mt-2 max-w-[52ch] text-[13px] leading-snug text-[#3a342c]" style={{ fontFamily: 'var(--font-reading)' }}>
+        <p className="mt-2.5 max-w-[54ch] text-[15px] leading-[1.55] text-record-ink/85" style={{ fontFamily: 'var(--font-record-reading)' }}>
           {many}
         </p>
       )}
 
       {rest.length === 0 ? (
-        <p className="mt-2 max-w-[52ch] text-[13px] leading-snug text-[#3a342c]" style={{ fontFamily: 'var(--font-reading)' }}>
+        <p className="mt-2 max-w-[54ch] text-[14px] leading-relaxed text-record-ink/80" style={{ fontFamily: 'var(--font-record-reading)' }}>
           {lead.artist_name}
           {lead.country ? `, in ${lead.country},` : ''} drew the picture at the top of this page.{' '}
-          <Link to={`/w/${cartoonSlug(lead)}`} className="font-semibold underline decoration-2 underline-offset-2">
+          <Link to={`/w/${cartoonSlug(lead)}`} className="font-semibold text-record-red underline underline-offset-4">
             See it on its own
           </Link>
         </p>
       ) : (
-        <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {rest.map((drawing) => (
             <Link
               key={drawing.id}
               to={`/w/${cartoonSlug(drawing)}`}
-              className="block border-2 border-[#141210] bg-[#f7f1e5]"
+              className="block border-2 border-record-ink bg-record-paper transition-colors hover:border-record-red"
             >
               <img
                 src={drawing.image_url}
                 alt={drawing.title || `A drawing by ${drawing.artist_name}`}
                 loading="lazy"
-                className="block aspect-[4/3] w-full bg-[#efe7d6] object-contain"
+                className="block aspect-[4/3] w-full border-b-2 border-record-ink bg-record-bone object-contain"
               />
               {/* The drawing's own name, then the hand and the country it came from. A card
                   that names only the artist asks a reader to open it to find out what it is
                   about, which is the one thing a picture on an entry page should not do. */}
-              <p className="border-t border-[#141210]/20 px-2 py-1.5 text-[11px] leading-tight">
-                <span className="block font-bold">{drawing.title || drawing.artist_name}</span>
-                <span className="block">
+              <p className="px-3 py-2.5 text-[13px] leading-snug">
+                <span className="block font-record-ui font-bold text-record-ink">{drawing.title || drawing.artist_name}</span>
+                <span className="mt-0.5 block text-record-muted">
                   {drawing.title ? drawing.artist_name : ''}
                   {drawing.country ? `${drawing.title ? ' · ' : ''}${drawing.country}` : ''}
                 </span>
@@ -109,9 +116,9 @@ export default function DrawingsAbout({ entryId }) {
 
       <Link
         to="/ClimateCartoons"
-        className="mt-3 inline-block text-[12px] font-semibold underline decoration-2 underline-offset-2"
+        className="mt-4 inline-block border-b border-record-red/60 text-[12px] font-record-ui font-bold uppercase tracking-[0.14em] text-record-red transition-colors hover:text-record-ink"
       >
-        The room of cartoons
+        The room of cartoons →
       </Link>
     </section>
   );

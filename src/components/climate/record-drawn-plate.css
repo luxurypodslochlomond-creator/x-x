@@ -1,0 +1,86 @@
+/* ── THE PLATE THE RECORD DRAWS WHEN IT HAS NO PHOTOGRAPH ────────────────────────
+   Brian, 3 December, looking at a room of entries: "why no images in places?" Because
+   where the record holds no photograph of a place it draws the entry instead — and the
+   drawing was so faint it read as an empty grey box. The subject mark sat at eight per
+   cent in a corner, the kind mark was thirty-four pixels, and everything that said what
+   the plate was (the place, the standing of the claim) was set at nine and ten pixels of
+   mono. Honest, and invisible: a reader saw a hole in the page, not a drawing.
+
+   So the plate is printed now, the way the record prints a plate: a ruled frame with an
+   inner hairline, the subject engraved large and centred as its ground, the room's mark
+   at reading size, the standing of the claim stamped in the record's red, and the place
+   set in the display face — the one thing a reader needs from a picture they cannot have.
+   Nothing is invented and nothing is borrowed; it simply looks like what it is. */
+.record-drawn-plate {
+  position: relative;
+  display: block;
+  width: 100%;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: rgb(var(--record-bone));
+  border: 1px solid rgb(var(--record-ink) / .3);
+}
+.record-drawn-plate::after {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgb(var(--record-ink) / .16);
+  pointer-events: none;
+}
+.record-drawn-plate-ground {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: .18;
+  pointer-events: none;
+}
+.record-drawn-plate-subject {
+  width: clamp(120px, 46%, 220px);
+  height: auto;
+  aspect-ratio: 1;
+}
+.record-drawn-plate-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: .85rem 1rem;
+}
+.record-drawn-plate-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .75rem;
+}
+.record-drawn-plate-verification {
+  padding-bottom: .18rem;
+  border-bottom: 2px solid rgb(var(--record-red) / .55);
+  font-family: var(--font-record-ui);
+  font-size: .62rem;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: rgb(var(--record-red));
+}
+.record-drawn-plate-foot { display: block; }
+.record-drawn-plate-place {
+  display: block;
+  font-family: var(--font-record-ui);
+  font-size: clamp(.95rem, 1.6vw, 1.2rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: .015em;
+  text-transform: uppercase;
+  color: rgb(var(--record-ink));
+}
+.record-drawn-plate-note {
+  display: block;
+  margin-top: .35rem;
+  font-family: var(--font-record-reading);
+  font-size: .78rem;
+  line-height: 1.4;
+  color: rgb(var(--record-ink) / .62);
+}
