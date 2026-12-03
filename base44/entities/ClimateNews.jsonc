@@ -84,6 +84,28 @@
       "type": "string",
       "description": "Category, managed through the ClimateCategory entity. Left empty when the entry sits outside the taxonomy."
     },
+    "about_entry_id": {
+      "type": "string",
+      "description": "The entry on the record this story is about \u2014 a solution, a crisis or an action \u2014 when a keeper says so. Resolved against the record by its own server, never taken on trust from a browser: an id that is not a published entry leaves the story standing on its own rather than printing a wrong headline under it. Empty means the story is a report in its own right, which most are. This is the thread between the Wire and the three doors: a reader on a story can open the entry it is about, and a reader on the entry can see what the world has reported about it since."
+    },
+    "about_entry_title": {
+      "type": "string",
+      "description": "That entry's own title, copied from the entry itself at the moment the thread was made, so the Wire can name it without a lookup and without anybody's paraphrase standing in for it."
+    },
+    "about_entry_type": {
+      "type": "string",
+      "enum": [
+        "solution",
+        "climate_crisis",
+        "action"
+      ],
+      "enumColors": [
+        "green",
+        "red",
+        "blue"
+      ],
+      "description": "Which door the entry behind this thread lives behind, read off the entry itself by the record's server when the thread was made \u2014 never chosen by a browser. Empty on a story that is about nothing but itself."
+    },
     "image_url": {
       "type": "string",
       "description": "A copyright-free picture, stored publicly so the wire can show it to everyone."

@@ -9,6 +9,7 @@ import RelatedTriangle from '@/components/climate/RelatedTriangle';
 import WorkingGroupLine from '@/components/climate/WorkingGroupLine';
 import ClimateCommentSection from '@/components/climate/ClimateCommentSection';
 import DrawingsAbout from '@/components/climate/cartoons/DrawingsAbout';
+import StoriesAbout from '@/components/climate/wire/StoriesAbout';
 import { useEntryTranslation } from '@/hooks/useEntryTranslation';
 import { useSiteLanguage } from '@/components/shared/SiteLanguage';
 import EntryLanguageStatus from '@/components/climate/EntryLanguageStatus';
@@ -299,6 +300,8 @@ export default function ClimateDetail({ type: typeProp, id: idProp }) {
 
           <WorkingGroupLine category={record.category} />
 
+          <StoriesAbout entryId={record.id} />
+
           <ClimateCommentSection entryId={record.id} entryType="action" />
         </div>
       </div>
@@ -397,6 +400,10 @@ export default function ClimateDetail({ type: typeProp, id: idProp }) {
             thing they had just read. It is here now, while the entry is still in front of
             them. A drawing is the entry's other face, not an appendix to it. */}
         <DrawingsAbout entryId={record.id} />
+
+        {/* The other half of the thread: what the world has reported about this entry, opening
+            the story's own page. Prints nothing at all where nothing has been reported. */}
+        <StoriesAbout entryId={record.id} />
 
         <VerificationControl entry={record} entityName="ClimateSolution" onSaved={setRecord} />
 

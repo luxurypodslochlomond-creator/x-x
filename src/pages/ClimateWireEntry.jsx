@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
 import NewsEntryReferences from '@/components/climate/NewsEntryReferences';
+import StoryAboutLine from '@/components/climate/wire/StoryAboutLine';
 import '@/components/climate/news-index.css';
 import '@/components/climate/wire-mobile.css';
 import RecordBackBar from '@/components/climate/RecordBackBar';
@@ -56,6 +57,18 @@ export default function ClimateWireEntry({ id: idProp }) {
         {!loading && !entry && <div className="news-state"><p>This account is not available on the public record.</p><Link to="/ClimateWire" className="news-text-action">← Back to the Wire</Link></div>}
         {entry && <>
           <NewsEntryBody entry={entry} />
+          {/* ── THE THREAD TO THE ENTRY THIS STORY IS ABOUT ────────────────────────
+              A reader on a story can open the entry behind it; a keeper reading the story
+              can make that thread here, which is where the judgement actually happens. */}
+          <StoryAboutLine
+            entry={entry}
+            onChanged={(data) => setEntry((prev) => ({
+              ...prev,
+              about_entry_id: data?.about_entry_id || '',
+              about_entry_title: data?.about_entry_title || '',
+              about_entry_type: data?.about_entry_type || '',
+            }))}
+          />
           <TapToPlayFilm url={entry.source_url} title={entry.headline} credit={entry.image_credit ? `Film · ${entry.image_credit}` : entry.source_name ? `Film · ${entry.source_name}` : null} />
           <NewsEntryReferences entry={entry} citation={citation} />
           <p className="news-detail-note">Something wrong? <Link to="/ClimateMethod#say">Report it</Link>. Corrections stay with the account, dated and visible.</p>
