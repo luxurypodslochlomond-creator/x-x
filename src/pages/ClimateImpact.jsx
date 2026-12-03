@@ -3,9 +3,8 @@ import { Link } from 'react-router-dom';
 import RecordBackBar from '@/components/climate/RecordBackBar';
 import { createPageUrl } from '@/utils';
 import { base44 } from '@/api/base44Client';
-import { Globe, Users, MapPin, Heart } from 'lucide-react';
+import { Globe, Heart } from 'lucide-react';
 import ImpactSignal from '@/components/climate/ImpactSignal';
-import SignalBeacon from '@/components/climate/SignalBeacon';
 import WorldReadingFeed from '@/components/climate/WorldReadingFeed';
 import WorldActionFeed from '@/components/climate/WorldActionFeed';
 import { useClimateImpactStats } from '@/hooks/useClimateImpactStats';
@@ -52,39 +51,38 @@ function isKnownCountryName(input) {
 // the plate that made "Sudan · 34" the loudest thing on this page was taking one person's
 // reading and printing it at the size of a finding — which is exactly the vanity figure this
 // record exists to refuse. Nations are now set at the size they are: a list.
-function Ledger({ rows, tone, href, label, lead = true }) {
-  const accent = tone === 'red' ? 'text-[#b3261e]' : 'text-[#e2602a]';
-  const bar = tone === 'red' ? 'bg-[#b3261e]' : 'bg-[#e2602a]';
-  const top = rows[0]?.views || 1;
+// ── A GAZETTEER, NOT A LEADERBOARD ────────────────────────────────────────────
+// Brian, 3 December, on the map's reach band: "why the reach in the open feel old and not us
+// and love bro?" Because it was a grid of bordered cells, each one carrying an eight-pixel
+// mono index, a progress bar and a coloured numeral — the furniture of a web analytics panel,
+// which is the one thing this record is not. A bar beside a name is a ranking: it says this
+// place matters more than that one, and the length of the bar is the only thing the eye reads.
+// None of that was ever the claim. The claim is simply that these places opened entries, and
+// how many times, in the same type as everything else on the page.
+//
+// So it is set the way the map's own index is set, because it is the same fact said in the
+// same room: a rule, the name at reading size, the figure small and quiet beside it, in
+// columns. No bars, no boxes, no rank numbers, no colour doing work it has not earned. The
+// order is the order of reads and the band's standfirst says so, so nothing is hidden and
+// nothing is scored.
+function Ledger({ rows, tone, href, label }) {
+  const accent = tone === 'red' ? 'text-record-red' : 'text-record-mark';
 
   return (
-    <div className="grid grid-cols-2 gap-px bg-[#141210]/15 border border-[#141210]/15">
-      {rows.map((row, i) => {
-        const isLead = lead && i === 0;
-        return (
+    <ul className="mt-3 grid list-none grid-cols-1 gap-x-8 p-0 sm:grid-cols-2 lg:grid-cols-3">
+      {rows.map((row) => (
+        <li key={href(row)} className="border-b border-record-ink/20">
           <Link
-            key={href(row)}
             to={href(row)}
             aria-label={`${label(row)}, ${row.views.toLocaleString()} reads, open the stories`}
-            className={`relative flex flex-col justify-between bg-[#f7f1e5] hover:bg-[#efe7d6] active:bg-[#efe7d6] transition-colors p-3 ${isLead ? 'col-span-2' : ''}`}
+            className="flex min-h-11 items-baseline justify-between gap-3 py-2 transition-colors hover:text-record-red"
           >
-            {isLead && (
-              <span aria-hidden="true" className="pointer-events-none absolute -right-2 -top-4 opacity-[0.12]">
-                <SignalBeacon size={80} />
-              </span>
-            )}
-            <span className="text-[8px] font-mono tracking-[0.2em] text-[#5a5246]/70">{String(i + 1).padStart(2, '0')}</span>
-            <span className="relative mt-2 flex items-end justify-between gap-1.5">
-              <span className={`font-mono font-bold text-[#141210] leading-[1.15] break-words ${isLead ? 'text-[15px]' : 'text-[11px]'}`}>{label(row)}</span>
-              <span className={`font-black font-mono flex-shrink-0 ${accent} ${isLead ? 'text-[21px]' : 'text-[13px]'}`}>{row.views.toLocaleString()}</span>
-            </span>
-            <span className={`relative mt-2.5 block bg-[#141210]/10 ${isLead ? 'h-1.5' : 'h-1'}`}>
-              <span className={`block h-full ${bar}`} style={{ width: `${Math.max(4, (row.views / top) * 100)}%` }} />
-            </span>
+            <span className="font-body text-[15px] font-semibold leading-snug text-record-ink">{label(row)}</span>
+            <span className={`shrink-0 font-mono text-[13px] font-bold tabular-nums ${accent}`}>{row.views.toLocaleString()}</span>
           </Link>
-        );
-      })}
-    </div>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -169,19 +167,20 @@ export default function ClimateImpact({ embedded = false }) {
       {(embedded || regions.length > 0) && (
         <div id="nations" className="record-page-plate px-4 lg:px-8 py-6 bg-record-paper">
           <div className="mx-auto max-w-[1100px]">
-            <div className="flex items-center gap-2 mb-4">
-              <MapPin className="w-4 h-4 text-[#b3261e]" />
-              <h2 className="font-black uppercase text-[#141210]" style={{ fontFamily: 'var(--font-display)', fontSize: '20px', letterSpacing: '-0.02em' }}>
+            {/* A printed sub-head: the name in the record's own display face on a rule.
+                The little lucide glyph beside it was one more borrowed object on a page
+                that draws all of its own. */}
+            <div className="mb-3 border-b border-record-ink/25 pb-1.5">
+              <h2 className="font-display text-[19px] font-bold uppercase leading-tight tracking-[-0.02em] text-record-ink">
                 Named by the reader
               </h2>
-              <div className="flex-1 h-px bg-[#141210]/20" />
             </div>
             {/* The two headings on this page used to be "By Nation" and "By Country", and a
                 reader had to stop and work out the difference — which means the page had not
                 said it. It says it in the headings now. A nation here is a name the reader
                 typed about themselves, because some nations have no country code of their
                 own; a country below is where the connection came from. */}
-            <p className="text-[10px] text-[#5a5246] leading-relaxed mb-4 max-w-[62ch]" style={{ fontFamily: 'var(--font-reading)' }}>
+            <p className="mb-4 max-w-[62ch] font-body text-[13.5px] leading-relaxed text-record-muted">
               A name a reader gave for themselves — Scotland, Catalonia, Kurdistan — because some
               nations have no country code of their own. One reader naming one nation is counted on
               every entry they open, so this figure is usually one person reading, not a crowd.
@@ -190,7 +189,6 @@ export default function ClimateImpact({ embedded = false }) {
             <Ledger
               rows={regions}
               tone="red"
-              lead={false}
               href={(r) => `/ClimateReachPlace/nation/${encodeURIComponent(r.region)}`}
               label={(r) => r.region}
             />
@@ -201,17 +199,15 @@ export default function ClimateImpact({ embedded = false }) {
       {(embedded || countries.length > 0) && (
         <div id="countries" className={`record-page-plate px-4 lg:px-8 py-6 bg-record-paper ${regions.length ? 'border-t border-[#141210]/10' : ''}`}>
           <div className="mx-auto max-w-[1100px]">
-            <div className="flex items-center gap-2 mb-4">
-              <Users className="w-4 h-4 text-[#1e3a2b]" />
-              <h2 className="font-black uppercase text-[#141210]" style={{ fontFamily: 'var(--font-display)', fontSize: '20px', letterSpacing: '-0.02em' }}>
+            <div className="mb-3 border-b border-record-ink/25 pb-1.5">
+              <h2 className="font-display text-[19px] font-bold uppercase leading-tight tracking-[-0.02em] text-record-ink">
                 Countries stated by readers’ devices
               </h2>
-              <div className="flex-1 h-px bg-[#141210]/20" />
             </div>
             {/* The honest caveat, before the numbers rather than under them: a country of
                 connection is not a country of people, and on this record that distinction is
                 the difference between evidence and a vanity figure. */}
-            <p className="text-[10px] text-[#5a5246] leading-relaxed mb-4 max-w-[62ch]" style={{ fontFamily: 'var(--font-reading)' }}>
+            <p className="mb-4 max-w-[62ch] font-body text-[13.5px] leading-relaxed text-record-muted">
               A country comes from a reader's device settings, not their IP address or a precise location. It may not be where they are physically reading. Missing places are not guessed.
               {countries.length === 1 && ' Only one country has been stated so far.'}
             </p>
