@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import RecordInNumbers from '@/components/climate/RecordInNumbers';
 
 // ── FOR A READER WHO IS CHECKING US ──────────────────────────────────────────
 // Written for the one reader the record has never had a page for: somebody whose job is to
@@ -114,6 +115,8 @@ export default function ClimateForReview() {
         evidence for it lives.
       </p>
 
+      <RecordInNumbers />
+
       <div className="space-y-8">
         {SECTIONS.map((section) => (
           <section key={section.number} style={{ borderTop: '1px solid rgba(26,22,18,0.15)', paddingTop: '20px' }}>
@@ -151,6 +154,42 @@ export default function ClimateForReview() {
           </section>
         ))}
       </div>
+
+      {/* ── WHAT WE WOULD ASK OF A READER LIKE YOU ──────────────────────────────
+          The ask is deliberately not an endorsement. A university putting its name to a
+          record it has not tested would be the least useful thing it could do, and the
+          record would have no way to prove it deserved it. So what is asked for is the one
+          thing that can be checked: read it, break it, and send it something from your own
+          work that we can hold to the same standard. */}
+      <section className="mt-10 pt-6" style={{ borderTop: '1px solid rgba(26,22,18,0.15)' }}>
+        <p className="mb-3" style={{ ...mono, fontSize: '10px', letterSpacing: '0.24em', color: '#b3261e' }}>
+          WHAT WE WOULD ASK OF YOU
+        </p>
+        <p className="mb-3" style={{ ...reading, fontSize: '17px', lineHeight: 1.7, color: '#1a1612' }}>
+          Not an endorsement. An endorsement would be the least useful thing you could give a
+          record you have not tested, and the one thing this record could not prove it had earned.
+        </p>
+        <p className="mb-3" style={{ ...reading, fontSize: '16px', lineHeight: 1.75, color: '#2b2622' }}>
+          Take one entry end to end and follow it to its source. If the source does not support
+          what the entry says, tell us — that is the only failure here that matters.
+        </p>
+        <p className="mb-3" style={{ ...reading, fontSize: '16px', lineHeight: 1.75, color: '#2b2622' }}>
+          Run a seal in your own browser. It checks that what you are reading is what was saved.
+          It does not check whether the claim is true, and the record would rather you knew that
+          difference than trusted the mark.
+        </p>
+        <p className="mb-3" style={{ ...reading, fontSize: '16px', lineHeight: 1.75, color: '#2b2622' }}>
+          If it holds up, the useful thing is to send it one entry from your own work — and one
+          reader who will check it. A record grows by being argued with, not by being praised.
+        </p>
+        <Link
+          to="/ClimateMethod"
+          className="inline-block mt-1"
+          style={{ ...reading, fontSize: '15px', fontWeight: 600, color: '#1a1612', borderBottom: '2px solid #b3261e', paddingBottom: '1px' }}
+        >
+          How an entry is checked, held back and corrected
+        </Link>
+      </section>
 
       <p
         className="mt-10 pt-6"
