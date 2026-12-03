@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { motion } from 'framer-motion';
-import { Sprout } from 'lucide-react';
+import { KindMark } from '@/components/climate/RoomMarks';
 
 // The "doing" signal — what's happening next on the ground.
 // Calm, non-ranked, soonest-first. No popularity, no counters.
@@ -37,7 +37,7 @@ export default function WorldActionFeed({ actions }) {
       `}</style>
 
       <div className="flex items-center gap-2 mb-1">
-        <Sprout className="w-4 h-4 text-[#1e3a2b]" style={{ animation: 'action-pulse 3s ease-in-out infinite' }} />
+        <KindMark kind="action" size={16} className="text-[#1e3a2b]" />
         <h2 className="font-black uppercase text-[#141210]" style={{ fontFamily: 'var(--font-display)', fontSize: '20px', letterSpacing: '-0.02em' }}>
           The world is acting
         </h2>

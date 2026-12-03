@@ -1,16 +1,17 @@
 import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { MapPin, Calendar, ArrowRight, X, Users, Sprout, Recycle, FileText, Hammer, Eye, Hand } from 'lucide-react';
+import { MapPin, Calendar, ArrowRight, X } from 'lucide-react';
+import ActionTypeMark from '@/components/climate/ActionTypeMark';
 import RelatedTriangle from './RelatedTriangle';
 
 const ACTION_TYPES = {
-  cleanup: { label: 'Cleanup', icon: Recycle, color: '#1e3a2b' },
-  planting: { label: 'Planting', icon: Sprout, color: '#1e3a2b' },
-  meeting: { label: 'Meeting', icon: Users, color: '#0f5f7a' },
-  policy_submission: { label: 'Policy Submission', icon: FileText, color: '#0f5f7a' },
-  workshop: { label: 'Workshop', icon: Hammer, color: '#0f5f7a' },
-  monitoring: { label: 'Monitoring', icon: Eye, color: '#1e3a2b' },
-  other: { label: 'Action', icon: Hand, color: '#5a5246' },
+  cleanup: { label: 'Cleanup', color: '#1e3a2b' },
+  planting: { label: 'Planting', color: '#1e3a2b' },
+  meeting: { label: 'Meeting', color: '#0f5f7a' },
+  policy_submission: { label: 'Policy Submission', color: '#0f5f7a' },
+  workshop: { label: 'Workshop', color: '#0f5f7a' },
+  monitoring: { label: 'Monitoring', color: '#1e3a2b' },
+  other: { label: 'Action', color: '#5a5246' },
 };
 
 function fmtDate(d) {
@@ -24,7 +25,6 @@ function fmtDate(d) {
 
 export default function ActionModal({ action, onClose, items = [], actions = [], onOpenItem, onOpenAction }) {
   const meta = ACTION_TYPES[action.action_type] || ACTION_TYPES.other;
-  const Icon = meta.icon;
 
   useEffect(() => {
     const prev = document.body.style.overflow;
@@ -51,7 +51,7 @@ export default function ActionModal({ action, onClose, items = [], actions = [],
             <X className="w-5 h-5" />
           </button>
           <div className="flex items-center gap-2 mb-2">
-            <Icon className="w-5 h-5 text-[#efe7d6]" />
+            <ActionTypeMark type={action.action_type} size={18} className="text-[#efe7d6]" />
             <span className="text-[10px] font-black font-mono uppercase tracking-widest text-[#efe7d6]">{meta.label}</span>
           </div>
           <h2 className="text-2xl font-black uppercase text-[#efe7d6] leading-none" style={{ fontFamily: 'var(--font-display)', letterSpacing: '-0.02em' }}>

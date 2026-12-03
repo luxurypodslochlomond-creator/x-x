@@ -3,7 +3,8 @@ import { useParams, useNavigate, useLocation, Link } from 'react-router-dom';
 import useRecordBack from '@/components/climate/useRecordBack';
 import { base44 } from '@/api/base44Client';
 import { motion } from 'framer-motion';
-import { MapPin, ArrowLeft, ArrowRight, X, Calendar, Users, Sprout, Recycle, FileText, Hammer, Eye, Hand, Globe } from 'lucide-react';
+import { MapPin, ArrowLeft, ArrowRight, X, Calendar, Sprout, Globe } from 'lucide-react';
+import ActionTypeMark from '@/components/climate/ActionTypeMark';
 import RelatedTriangle from '@/components/climate/RelatedTriangle';
 import WorkingGroupLine from '@/components/climate/WorkingGroupLine';
 import ClimateCommentSection from '@/components/climate/ClimateCommentSection';
@@ -53,13 +54,13 @@ const CATEGORIES = [
 ];
 
 const ACTION_TYPES = {
-  cleanup: { label: 'Cleanup', icon: Recycle, color: '#1e3a2b' },
-  planting: { label: 'Planting', icon: Sprout, color: '#1e3a2b' },
-  meeting: { label: 'Meeting', icon: Users, color: '#0f5f7a' },
-  policy_submission: { label: 'Policy Submission', icon: FileText, color: '#0f5f7a' },
-  workshop: { label: 'Workshop', icon: Hammer, color: '#0f5f7a' },
-  monitoring: { label: 'Monitoring', icon: Eye, color: '#1e3a2b' },
-  other: { label: 'Action', icon: Hand, color: '#5a5246' },
+  cleanup: { label: 'Cleanup', color: '#1e3a2b' },
+  planting: { label: 'Planting', color: '#1e3a2b' },
+  meeting: { label: 'Meeting', color: '#0f5f7a' },
+  policy_submission: { label: 'Policy Submission', color: '#0f5f7a' },
+  workshop: { label: 'Workshop', color: '#0f5f7a' },
+  monitoring: { label: 'Monitoring', color: '#1e3a2b' },
+  other: { label: 'Action', color: '#5a5246' },
 };
 
 function fmtDate(d) {
@@ -181,7 +182,6 @@ export default function ClimateDetail({ type: typeProp, id: idProp }) {
   // Action detail
   if (isAction) {
     const meta = ACTION_TYPES[record.action_type] || ACTION_TYPES.other;
-    const Icon = meta.icon;
     const catCode = categories.find(c => c.id === record.category)?.code || 'OT';
     return (
       <div data-record-kind={recordKindOf(isAction ? 'action' : record.entry_type)} className="record-kind-detail min-h-screen text-record-ink" style={{ fontFamily: 'var(--font-body)' }}>
@@ -191,7 +191,7 @@ export default function ClimateDetail({ type: typeProp, id: idProp }) {
             <ArrowLeft className="w-5 h-5" /><span className="text-sm">{backLabel}</span>
           </button>
           <div className="flex items-center gap-2 min-w-0">
-            <Icon className="w-5 h-5 text-[#efe7d6] flex-shrink-0" />
+            <ActionTypeMark type={record.action_type} size={18} className="text-[#efe7d6] flex-shrink-0" />
             <span className="text-[10px] font-black font-mono uppercase tracking-widest text-[#efe7d6] truncate">{meta.label}</span>
           </div>
         </div>

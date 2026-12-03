@@ -1,18 +1,20 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Calendar, Users, Sprout, Recycle, FileText, Hammer, Eye, Hand } from 'lucide-react';
+import { MapPin, Calendar } from 'lucide-react';
+import ActionTypeMark from '@/components/climate/ActionTypeMark';
 import SubjectMark from '@/components/climate/SubjectMark';
 import RecordKindStamp from '@/components/climate/RecordKindStamp';
 
-// Action types from Janine's spec — each gets its own glyph so the card reads at a glance
+// Action types from Janine's spec — each gets its own drawn mark (ActionTypeMark), in
+// the record's own hand rather than a borrowed glyph, so the card reads at a glance.
 const ACTION_TYPES = {
-  cleanup: { label: 'Cleanup', icon: Recycle, color: '#1e3a2b' },
-  planting: { label: 'Planting', icon: Sprout, color: '#1e3a2b' },
-  meeting: { label: 'Meeting', icon: Users, color: '#0f5f7a' },
-  policy_submission: { label: 'Policy', icon: FileText, color: '#0f5f7a' },
-  workshop: { label: 'Workshop', icon: Hammer, color: '#0f5f7a' },
-  monitoring: { label: 'Monitoring', icon: Eye, color: '#1e3a2b' },
-  other: { label: 'Action', icon: Hand, color: '#5a5246' },
+  cleanup: { label: 'Cleanup', color: '#1e3a2b' },
+  planting: { label: 'Planting', color: '#1e3a2b' },
+  meeting: { label: 'Meeting', color: '#0f5f7a' },
+  policy_submission: { label: 'Policy', color: '#0f5f7a' },
+  workshop: { label: 'Workshop', color: '#0f5f7a' },
+  monitoring: { label: 'Monitoring', color: '#1e3a2b' },
+  other: { label: 'Action', color: '#5a5246' },
 };
 
 function fmtDate(d) {
@@ -26,7 +28,6 @@ function fmtDate(d) {
 
 export default function ActionCard({ action }) {
   const meta = ACTION_TYPES[action.action_type] || ACTION_TYPES.other;
-  const Icon = meta.icon;
   return (
     <Link
       to={`/ClimateDetail/action/${action.id}`}
@@ -41,7 +42,7 @@ export default function ActionCard({ action }) {
               used to sit: an action on water and a solution on water now wear the same mark. */}
           {action.category
             ? <SubjectMark subject={action.category} size={15} className="shrink-0" />
-            : <Icon className="h-3.5 w-3.5 text-record-action" />}
+            : <ActionTypeMark type={action.action_type} size={14} className="text-record-action" />}
           <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-record-muted">
             {meta.label}
           </span>
