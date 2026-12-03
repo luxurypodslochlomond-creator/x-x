@@ -6,6 +6,7 @@ import NextActionNear from '@/components/climate/NextActionNear';
 import ImpactSignal from '@/components/climate/ImpactSignal';
 import WhyThisPlate from '@/components/climate/map/WhyThisPlate';
 import MapBandHead from '@/components/climate/map/MapBandHead';
+import MapOpeningFigures from '@/components/climate/map/MapOpeningFigures';
 import FounderGestures from '@/components/climate/map/FounderGestures';
 import MapArtworkView from '@/components/climate/map/MapArtworkView';
 import ClimateImpact from '@/pages/ClimateImpact';
@@ -60,6 +61,11 @@ export default function ClimateMapPage() {
             words state a place. Two separate observations, not proof that a particular story was
             read there. Approximate locations only.
           </p>
+          {/* The argument, printed as figures rather than only described: how much of the
+              record stands on the plate, how much of it honestly does not, and how much of
+              the world has opened it. Read from the same queries the plate reads. */}
+          <MapOpeningFigures publishedTotal={mapData?.publishedTotal} unplaced={unplaced} stats={data} />
+
           <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-record-ui text-[11px] font-bold uppercase tracking-[0.16em]">
             <Link to="/ClimateFounder" className="inline-flex min-h-11 items-center border-b border-record-red/60 text-record-red transition-colors hover:text-record-ink">
               The record Janine asked for →
