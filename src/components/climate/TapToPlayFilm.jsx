@@ -16,11 +16,36 @@ const youtubeId = (url = '') => {
 // natively: no third party in the middle, and the picture comes straight from us.
 const fileVideo = (url = '') => /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(String(url));
 
+// ── THE FILM, IN THE RECORD'S OWN HOUSE WHERE THE RECORD HAS THE FILE ─────────
+// Brian, 3 December: "want to watch videos and images … in-house, no diverts to nonsense
+// and ads." A film given to the record as its own file plays here, from us, in a plain
+// native player: no third party in the middle, no advert in front of it, no suggestions
+// beside it, and the reader's own data only spent once they have asked for it.
+//
+// A film that only exists on YouTube cannot be played in-house — the file is not ours to
+// serve — so it opens in the no-cookie player with the suggestions panel switched off and
+// annotations disabled. That is the cleanest an outside film can be, and it still never
+// starts by itself.
 export default function TapToPlayFilm({ url, title, credit, poster, compact = false }) {
   const [playing, setPlaying] = useState(false);
   const id = youtubeId(url);
   const isFile = !id && fileVideo(url);
+  // The still is asked for at its full 16:9 size, because the smaller one is 4:3 and was
+  // being cropped to fill a 16:9 frame — the top and bottom of somebody's film were cut off
+  // before the reader had even pressed play. If the full still does not exist, it steps down
+  // once; if neither does, the frame keeps its own ground rather than showing a broken image.
+  const [still, setStill] = useState(
+    id ? `https://i.ytimg.com/vi/${id}/maxresdefault.jpg` : (poster || null)
+  );
   if (!id && !isFile) return null;
+
+  const stepDown = () => {
+    if (still && still.includes('/maxresdefault.jpg')) {
+      setStill(still.replace('/maxresdefault.jpg', '/hqdefault.jpg'));
+    } else {
+      setStill(null);
+    }
+  };
 
   return (
     <figure className={`mt-4 border-2 border-[#141210] bg-[#141210]${compact ? ' w-[190px] max-w-full sm:w-[240px]' : ''}`}>
@@ -28,7 +53,7 @@ export default function TapToPlayFilm({ url, title, credit, poster, compact = fa
         <div className="relative w-full" style={{ aspectRatio: '16 / 9' }}>
           {id ? (
             <iframe
-              src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`}
+              src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&iv_load_policy=3&modestbranding=1`}
               title={title}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowFullScreen
@@ -55,13 +80,14 @@ export default function TapToPlayFilm({ url, title, credit, poster, compact = fa
           className="relative block w-full text-left"
           style={{ aspectRatio: '16 / 9' }}
         >
-          {id || poster ? (
+          {still ? (
             <img
-              src={id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : poster}
+              src={still}
               alt=""
               loading="lazy"
               decoding="async"
-              className="absolute inset-0 w-full h-full object-cover"
+              onError={stepDown}
+              className="absolute inset-0 w-full h-full object-contain bg-[#141210]"
               style={{ filter: 'saturate(1.06) contrast(1.04)' }}
             />
           ) : null}
