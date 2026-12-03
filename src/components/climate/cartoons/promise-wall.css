@@ -1,0 +1,55 @@
+/* Only this chapter: artwork first, a quiet goal rail, then readable evidence.
+   Separate names keep the old index styles out of this composition. */
+#root .record-cartoon-field .press-room .wall-room .cartoon-goals.promise-wall {
+  display: block; width: 100%; padding: clamp(1.1rem, 2.5vw, 2.5rem);
+  background: rgb(var(--record-paper)); color: rgb(var(--record-ink));
+}
+.promise-wall .promise-opening { display: grid; gap: 1rem 3rem; align-items: end; padding-block: .5rem 1rem; }
+.promise-wall .promise-opening > div { min-width: 0; }
+.promise-wall .promise-kicker { display: table; margin: 0 0 1rem; padding: .3rem .6rem; background: rgb(var(--record-signal)); color: rgb(var(--record-ink)); font: 750 .72rem/1.4 var(--font-record-ui); letter-spacing: .12em; text-transform: uppercase; }
+#root .press-room .promise-wall .promise-title { margin: 0; color: rgb(var(--record-red)); font: 850 clamp(2.7rem, 5.3vw, 6.2rem)/.98 var(--font-record-ui); letter-spacing: -.055em; text-transform: uppercase; }
+.promise-wall .promise-lede { max-width: 38ch; margin: 0; font: 500 clamp(1.05rem, 1.3vw, 1.35rem)/1.5 var(--font-record-ui); }
+.promise-wall .promise-method { max-width: 78ch; margin: 0 0 2rem; font: 400 .95rem/1.6 var(--font-record-ui); color: rgb(var(--record-muted)); }
+.promise-wall .promise-goal-rail { min-width: 0; padding-block: 1.3rem 0; border-top: 3px solid rgb(var(--record-ink)); }
+.promise-wall .promise-rail-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.promise-wall .promise-rail-head h3 { margin: 0; font: 800 clamp(1.4rem, 2vw, 2rem)/1.2 var(--font-record-ui); letter-spacing: -.025em; }
+.promise-wall .promise-rail-head > div { display: flex; gap: .4rem; }
+.promise-wall .promise-rail-head button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid rgb(var(--record-ink) / .3); background: transparent; color: rgb(var(--record-ink)); }
+.promise-wall .promise-rail-scroll { position: relative; display: flex; gap: .5rem; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: rgb(var(--record-red)) rgb(var(--record-bone)); padding-block: 1rem; }
+.promise-wall .promise-rail-scroll button { display: flex; align-items: center; gap: .65rem; flex: 0 0 auto; max-width: 21rem; min-height: 3.5rem; padding: .65rem 1rem .65rem .4rem; border-bottom: 3px solid transparent; text-align: left; background: transparent; color: rgb(var(--record-ink)); font: 650 .95rem/1.35 var(--font-record-ui); }
+.promise-wall .promise-rail-scroll button[aria-pressed="true"] { border-bottom-color: rgb(var(--record-red)); background: rgb(var(--record-bone)); }
+.promise-wall .promise-rail-scroll button > span { flex-shrink: 0; display: grid; place-items: center; min-width: 2rem; min-height: 2rem; border-top: 5px solid; background: rgb(var(--record-paper)); color: rgb(var(--record-ink)); font-weight: 800; }
+.promise-wall .promise-goal-panels { padding: 0; margin: 1.6rem 0 2rem; list-style: none; }
+.promise-wall .promise-goal-heading { display: grid; align-items: start; gap: 1rem 2rem; padding-block: 1.5rem 2rem; border-top: 1px solid rgb(var(--record-ink) / .3); }
+.promise-wall .promise-goal-number { display: table; margin: 0 0 .75rem; padding: .25rem .6rem; border-left: 6px solid; background: rgb(var(--record-bone)); color: rgb(var(--record-ink)); font: 800 .8rem/1.4 var(--font-record-ui); }
+#root .press-room .promise-wall .promise-goal-heading h3 { margin: 0; font: 800 clamp(1.9rem, 3.3vw, 3.7rem)/1.05 var(--font-record-ui); letter-spacing: -.04em; color: rgb(var(--record-ink)); }
+.promise-wall .promise-goal-heading .cartoon-goal-asks-text { margin-block: .3rem .6rem; font: 500 1.05rem/1.5 var(--font-record-ui); }
+.promise-wall .promise-goal-heading .cartoon-goal-label { font-size: .75rem; }
+.promise-wall .promise-readings { list-style: none; padding: 0; margin: 0; }
+.promise-wall .promise-reading { display: grid; align-items: start; gap: 1.4rem 2.5rem; padding-block: 2rem; border-top: 1px solid rgb(var(--record-ink) / .25); }
+.promise-wall .promise-reading:first-child { border-top: 0; padding-top: 0; }
+.promise-wall .promise-reading-figure { min-width: 0; margin: 0; }
+.promise-wall .promise-reading-art { display: block; width: 100%; padding: 0; border: 0; background: transparent; text-align: left; cursor: zoom-in; }
+.promise-wall .promise-reading-art img { display: block; width: 100%; height: auto; object-fit: contain; }
+.promise-wall .promise-reading-art > span { display: block; padding-block: .6rem; color: rgb(var(--record-red)); font: 650 .8rem/1.5 var(--font-record-ui); text-decoration: underline; text-underline-offset: .2em; }
+.promise-wall .promise-reading-figure figcaption { font: 400 .8rem/1.6 var(--font-record-ui); color: rgb(var(--record-muted)); overflow-wrap: anywhere; }
+.promise-wall .promise-reading-words { display: grid; gap: 1.5rem; min-width: 0; }
+#root .press-room .promise-wall .promise-reading-title { margin: 0; color: rgb(var(--record-ink)); font: 800 clamp(1.4rem, 2.2vw, 2.35rem)/1.12 var(--font-record-ui); letter-spacing: -.025em; overflow-wrap: anywhere; }
+.promise-wall .promise-reading-artist { margin: .6rem 0 0; font: 600 1rem/1.5 var(--font-record-ui); }
+.promise-wall .promise-reading-claim { padding-top: 1rem; border-top: 3px solid rgb(var(--record-red)); }
+.promise-wall .promise-reading-label { margin: 0 0 .65rem; color: rgb(var(--record-red)); font: 800 .78rem/1.4 var(--font-record-ui); letter-spacing: .1em; text-transform: uppercase; }
+.promise-wall .promise-reading-claim > p:last-child { margin: 0; font: 500 clamp(1rem, 1.2vw, 1.2rem)/1.65 var(--font-record-ui); }
+.promise-wall .promise-reading-quote { margin: 0; }
+.promise-wall .promise-reading-quote blockquote { padding: 0; margin: 0; font: 400 1.05rem/1.65 var(--font-record-ui); }
+.promise-wall .promise-note { margin: 0 0 1.8rem; color: rgb(var(--record-muted)); font: 400 .9rem/1.6 var(--font-record-ui); }
+.promise-wall :is(.promise-goal-rail button, .promise-reading-art):focus-visible { outline: 3px solid rgb(var(--record-red)); outline-offset: 3px; }
+.promise-wall :is(.promise-rail-head button, .promise-rail-scroll button):hover { color: rgb(var(--record-red)); }
+@media (min-width: 901px) {
+  .promise-wall .promise-opening { grid-template-columns: minmax(0, 1.45fr) minmax(0, .65fr); }
+  .promise-wall .promise-goal-heading { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .promise-wall .promise-reading { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+}
+@media (max-width: 639px) {
+  #root .press-room .promise-wall .promise-title { font-size: clamp(2.3rem, 10vw, 3.4rem); }
+  .promise-wall .promise-reading { padding-block: 1.5rem; }
+}

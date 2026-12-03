@@ -1,0 +1,83 @@
+/* Image Gallery 12, in the record's own ink. Original artwork is always contained,
+   never cropped or rewritten. The mat leaves room for the original hover enlargement. */
+#root .press-room .promise-gallery {
+  --g11-text-color: rgb(var(--record-red));
+  --g11-font-family: var(--font-record-ui);
+  width: 100%; margin: 0; padding: clamp(1.5rem, 3vw, 3rem) 0;
+  background: transparent; font-family: var(--g11-font-family);
+}
+.promise-gallery .g11-container { width: 100%; container-type: inline-size; container-name: g11; }
+.promise-gallery .g11-stage { position: relative; width: 100%; aspect-ratio: 2350 / 1043.75; }
+.promise-gallery .g11-item {
+  position: absolute; display: flex; flex-direction: column; gap: .243em;
+  min-width: 0; color: var(--g11-text-color); text-decoration: none; border: 0;
+  font-size: clamp(.8rem, 1.1cqi, 1.2rem); font-family: var(--g11-font-family);
+  clip-path: inset(0 100% 100% 0); animation: promise-gallery-reveal .9s ease-in forwards;
+}
+.promise-gallery .g11-item:nth-child(1) { animation-delay: 0s; }
+.promise-gallery .g11-item:nth-child(2) { animation-delay: .45s; }
+.promise-gallery .g11-item:nth-child(3) { animation-delay: .9s; }
+.promise-gallery .g11-item:nth-child(4) { animation-delay: 1.35s; }
+.promise-gallery .g11-item:nth-child(5) { animation-delay: 1.8s; }
+@keyframes promise-gallery-reveal {
+  from { clip-path: inset(0 100% 100% 0); }
+  to { clip-path: inset(-5rem 0 0 0); }
+}
+.promise-gallery .g11-photo {
+  display: grid; place-items: center; overflow: hidden; border-radius: 0;
+  width: 100%; flex: 1 1 auto; min-height: 0; background: rgb(var(--record-bone));
+}
+.promise-gallery .g11-photo img {
+  display: block; width: 95%; height: 95%; min-height: 0; object-fit: contain;
+  transition: transform .3s ease;
+}
+.promise-gallery .g11-caption {
+  flex-shrink: 0; color: var(--g11-text-color); font: 600 1em/1.12 var(--g11-font-family);
+  overflow-wrap: anywhere; text-transform: none;
+}
+/* Keep these clamps: every frame also carries the complete title and credit. */
+.promise-gallery .g11-caption p {
+  display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden;
+  margin: 0; line-height: 1.12;
+}
+.promise-gallery .g11-caption p:first-child { -webkit-line-clamp: 2; }
+.promise-gallery .g11-caption p + p { -webkit-line-clamp: 1; font-weight: 400; color: rgb(var(--record-muted)); }
+.promise-gallery .g11-item[data-slot="cocktail"] { left: 0%; top: 40.598%; width: 17.021%; height: 59.282%; flex-direction: column-reverse; }
+.promise-gallery .g11-item[data-slot="cocktail"] .g11-caption { width: 87%; }
+.promise-gallery .g11-item[data-slot="headlight"] { left: 17.021%; top: 7.545%; width: 17.553%; height: 45.988%; }
+.promise-gallery .g11-item[data-slot="headlight"] .g11-caption { margin-left: 1.818%; width: 75.7%; }
+.promise-gallery .g11-item[data-slot="portrait"] { left: 34.574%; top: 1.078%; width: 30.851%; height: 98.922%; display: block; }
+.promise-gallery .g11-item[data-slot="portrait"] .g11-photo { position: absolute; left: 0; top: 6.537%; width: 100%; height: 93.463%; }
+.promise-gallery .g11-item[data-slot="portrait"] .g11-caption { position: absolute; left: 0; bottom: calc(93.463% + .243em); width: 56.1%; }
+.promise-gallery .g11-item[data-slot="portrait"] .g11-caption p:first-child { -webkit-line-clamp: 1; }
+.promise-gallery .g11-item[data-slot="aloe"] { left: 65.426%; top: 7.545%; width: 20.106%; height: 62.994%; }
+.promise-gallery .g11-item[data-slot="aloe"] .g11-caption { margin-left: 1.587%; width: 85.3%; }
+.promise-gallery .g11-item[data-slot="wheel"] { left: 85.532%; top: 57.590%; width: 14.468%; height: 42.395%; flex-direction: column-reverse; }
+.promise-gallery .g11-item[data-slot="wheel"] .g11-caption { margin-left: 2.206%; width: 80.9%; }
+.promise-gallery .g11-item:focus-visible { outline: 3px solid rgb(var(--record-red)); outline-offset: 4px; clip-path: none; }
+@container g11 (min-width: 901px) {
+  .promise-gallery .g11-item:hover .g11-photo img { transform: scale(1.05); }
+}
+@container g11 (max-width: 900px) {
+  .promise-gallery .g11-stage { aspect-ratio: 440 / 1465; }
+  .promise-gallery .g11-item { font-size: clamp(.8rem, 3.409cqi, 2rem); gap: .5333em; }
+  .promise-gallery .g11-item[data-slot="cocktail"] { left: 1.818%; top: 15.904%; width: 48.182%; height: 19.522%; flex-direction: column-reverse; animation-delay: .45s; }
+  .promise-gallery .g11-item[data-slot="cocktail"] .g11-caption { margin-left: 0; width: 82.2%; }
+  .promise-gallery .g11-item[data-slot="headlight"] { left: 50%; top: 1.433%; width: 48.182%; height: 17.065%; flex-direction: column-reverse; animation-delay: 0s; }
+  .promise-gallery .g11-item[data-slot="headlight"] .g11-caption { margin-left: 0; width: 73.7%; }
+  .promise-gallery .g11-item[data-slot="portrait"] { left: 1.818%; top: 32.833%; width: 96.364%; height: 34.744%; }
+  .promise-gallery .g11-item[data-slot="portrait"] .g11-caption { left: 51.887%; width: 48%; bottom: calc(93.463% + .5333em); }
+  .promise-gallery .g11-item[data-slot="aloe"] { left: 1.818%; top: 67.577%; width: 62.955%; height: 26.212%; }
+  .promise-gallery .g11-item[data-slot="aloe"] .g11-caption { margin-left: 0; width: 73%; }
+  .promise-gallery .g11-item[data-slot="wheel"] { left: 64.773%; top: 88.584%; width: 33.409%; height: 11.399%; flex-direction: column-reverse; }
+  .promise-gallery .g11-item[data-slot="wheel"] .g11-caption { margin-left: 5.442%; width: 93.3%; }
+}
+/* A smaller future holding never produces blank or invented frames. */
+.promise-gallery .g11-stage:not([data-count="5"]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; aspect-ratio: auto; }
+.promise-gallery .g11-stage:not([data-count="5"]) .g11-item { position: static; display: flex; flex-direction: column; width: 100%; height: auto; }
+.promise-gallery .g11-stage:not([data-count="5"]) .g11-photo { position: static; width: 100%; height: auto; aspect-ratio: 3 / 4; }
+.promise-gallery .g11-stage:not([data-count="5"]) .g11-caption { position: static; width: 100%; margin: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .promise-gallery .g11-item { animation: none; clip-path: none; }
+  .promise-gallery .g11-photo img { transition: none; }
+}
