@@ -31,7 +31,35 @@ export default function SmallGestureStep({ gesture, index, onAdd }) {
   // The sixth gesture's door is a page of this record, so it opens here rather than in a
   // new tab. Everything else points at a page somebody else keeps and leaves the record.
   const isRecordPage = typeof gesture.href === 'string' && gesture.href.startsWith('/');
-  const doorClass = 'mt-3 inline-flex min-h-11 items-center border-b border-record-mark font-body text-sm font-bold text-record-mark focus-visible:outline focus-visible:outline-2 focus-visible:outline-record-mark';
+  const doorClass = 'inline-flex min-h-11 items-center border-b border-record-mark font-body text-sm font-bold text-record-mark';
+
+  // ── THE WHOLE PLATE IS THE DOOR ───────────────────────────────────────────────
+  // Brian, 3 December: "mend one thing bro and use what you hasve and walk one trip etc why
+  // not coolasfuck feel like us and not tappable?" He is right, and this was the last piece of
+  // old technology left in the band: the drawing, the name, the first move and the whole step
+  // were printed on the paper, and the only thing a thumb could actually hit was one thin
+  // underlined line at the foot of it. On a phone that is a dead card with a link on it, and a
+  // record that asks somebody to mend a jumper should not make them aim first.
+  //
+  // So the plate is the door. The drawing, the name, the first move, the step and its guide
+  // are one tap target — the guide line stays where it was, as the thing that says where the
+  // tap goes rather than the only place it works. The source and the record's own "add this"
+  // button sit under it, outside the door, because a button inside a link is two doors in one
+  // place and a thumb cannot tell them apart. A gesture with nothing outside the record to
+  // point at — the phone switch — stays plain paper, because a plate that taps to nowhere is
+  // the one kind of door this record does not hang.
+  const Plate = gesture.href ? (isRecordPage ? Link : 'a') : 'div';
+  const plateProps = gesture.href
+    ? (isRecordPage
+      ? { to: gesture.href }
+      : { href: gesture.href, target: '_blank', rel: 'noopener noreferrer' })
+    : {};
+  const plateClass = 'flex flex-1 flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-record-mark';
+  // A plate only looks tappable where it is tappable: the one gesture with nothing outside
+  // the record to point at keeps a plain rule and no hover, because an invitation to press
+  // something that does not open is worse than no invitation.
+  const beatRule = gesture.href ? 'border-record-ink/30 hover:border-record-mark' : 'border-record-ink/30';
+  const titleFeel = gesture.href ? 'group-hover:underline group-hover:decoration-record-mark group-hover:decoration-1 group-hover:underline-offset-4' : '';
 
   return (
     <article
@@ -49,32 +77,34 @@ export default function SmallGestureStep({ gesture, index, onAdd }) {
          paper, the credit under it. So the box, its background and its red cap are gone,
          and what is left is what the page actually is — seven drawings, each with its name
          and its first move, standing on the same paper as everything else. */
-      className={`flex flex-col border-t border-record-ink/30 pt-4 text-record-ink ${
+      className={`group flex flex-col border-t pt-4 text-record-ink transition-colors ${beatRule} ${
         index === 0 ? 'md:col-span-2 xl:col-span-3' : ''
       }`}
       style={{ scrollMarginTop: 'calc(var(--record-masthead, 7rem) + 7rem)' }}
     >
-      <div className="flex items-start gap-3">
-        <span className="shrink-0" aria-hidden="true"><GestureMark slug={gesture.slug} size={index === 0 ? 64 : 44} /></span>
-        <div className="min-w-0 flex-1">
-          <h3 className={`mt-0.5 font-display font-bold uppercase leading-tight ${index === 0 ? 'text-2xl' : 'text-lg'}`}>{gesture.label}</h3>
-          <p className={`mt-1 leading-relaxed text-record-muted ${index === 0 ? 'text-[15px]' : 'text-sm'}`}>{gesture.start}</p>
+      <Plate {...plateProps} className={`${plateClass} text-left`}>
+        <div className="flex items-start gap-3">
+          <span className="shrink-0" aria-hidden="true"><GestureMark slug={gesture.slug} size={index === 0 ? 64 : 44} /></span>
+          <div className="min-w-0 flex-1">
+            <h3 className={`mt-0.5 font-display font-bold uppercase leading-tight ${titleFeel} ${index === 0 ? 'text-2xl' : 'text-lg'}`}>{gesture.label}</h3>
+            <p className={`mt-1 leading-relaxed text-record-muted ${index === 0 ? 'text-[15px]' : 'text-sm'}`}>{gesture.start}</p>
+          </div>
         </div>
-      </div>
 
-      <p className={`mt-3 leading-relaxed ${index === 0 ? 'max-w-[70ch] text-[17px]' : 'text-base'}`}>{gesture.step}</p>
+        <p className={`mt-3 leading-relaxed ${index === 0 ? 'max-w-[70ch] text-[17px]' : 'text-base'}`}>{gesture.step}</p>
 
-      <div className="mt-auto pt-3">
         {gesture.href && (
-          isRecordPage ? (
-            <Link to={gesture.href} className={doorClass}>{gesture.guide} →</Link>
-          ) : (
-            <a href={gesture.href} target="_blank" rel="noopener noreferrer" className={doorClass}>
-              {gesture.guide} ↗<span className="sr-only"> (opens a new tab)</span>
-            </a>
-          )
+          <span className="mt-auto pt-3">
+            <span className={doorClass}>
+              {gesture.guide} {isRecordPage ? '→' : '↗'}
+              {!isRecordPage && <span className="sr-only"> (opens a new tab)</span>}
+            </span>
+          </span>
         )}
-        <p className="mt-2 font-mono text-[11px] leading-relaxed text-record-muted">
+      </Plate>
+
+      <div className={gesture.href ? 'pt-3' : 'mt-auto pt-3'}>
+        <p className="font-mono text-[11px] leading-relaxed text-record-muted">
           {gesture.href ? `Guide: ${gesture.source}.` : `Source: ${gesture.source}.`} First step written by the record.
         </p>
         {onAdd && (
