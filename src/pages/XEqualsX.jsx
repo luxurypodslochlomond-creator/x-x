@@ -27,11 +27,24 @@ export default function XEqualsX() {
     <div id="x-equals-x" className="covenant-page" data-record-technical>
       <XEqualsXOpening />
       <XEqualsXCollective />
+      {/* ── THE NAME, EXPLAINED WHERE IT IS SHOWN ──────────────────────────────────
+          Brian, 3 December: "love x=x page but as you go down the page doesn't feel or
+          sound like us… doesn't feel coolasfuck connected."
+          He was feeling something exact, and it was the order rather than the words. The
+          page prints X = X at the size of a headline in its first screen and then does not
+          say what it means until the seventh section — after the tools, after the AI
+          question, after the machine's note. So a reader carried the record's own name
+          through six bands waiting for it to be explained, and by the time it was, it
+          arrived as an aside in the middle of the machinery.
+          Nothing is rewritten and nothing is cut. The principle now stands where the mark is
+          first shown: the position (the planet is not content), then the principle it rests
+          on (no life is disposable), then the evidence, then the tools. One move, and the
+          page stops explaining itself backwards. */}
+      <XEqualsXWhyTheName />
       <XEqualsXStand />
       <XEqualsXArrangement />
       <XEqualsXTheAIPoint />
       <XEqualsXMachine />
-      <XEqualsXWhyTheName />
       <XEqualsXJanineStory />
       <XEqualsXOnRecord />
       <XEqualsXPromises />
