@@ -78,8 +78,8 @@ export default function ClimateReef() {
       <section className="reef-section">
         <p className="reef-page-heading">The request to the Foundation</p>
         <p className="reef-lede" style={{ marginBottom: '.8rem' }}>
-          There is no address in it, because their enquiries address is theirs to give: it goes to
-          whatever their contact page says. Add a name if you have one.
+          Send it to <b>info@barrierreef.org</b>, their general enquiries address, printed on their
+          own contact page. Add your name and role at the foot before it goes.
         </p>
         <div className="reef-letter">{REQUEST_PARAGRAPHS.join('\n\n')}</div>
         <div className="mt-3 flex flex-wrap gap-2">

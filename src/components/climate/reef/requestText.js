@@ -28,8 +28,8 @@ Universal Frequency 51 CIC, registered in Scotland SC870603`;
 
 export const REQUEST_FULL = `${REQUEST_SUBJECT}
 
-To: Great Barrier Reef Foundation
-(address on their own contact page, barrierreef.org)
+To: Great Barrier Reef Foundation — info@barrierreef.org
+(their general enquiries address, from https://www.barrierreef.org/resources/contact)
 
 ${REQUEST_PARAGRAPHS.join('\n\n')}
 
@@ -45,7 +45,7 @@ Thank you, and yes, this is a good one.
 
 I have read the Foundation's page and drafted the entry from it rather than from anything I already knew: that climate change is the greatest threat facing the Reef, that there have been five mass bleaching events in the last eight years, and that rising water temperatures, poorer water quality from sediment run-off and pollution, more severe cyclones and crown-of-thorns outbreaks are combining into what the Foundation itself calls a perfect storm. All of it in their words, with their page named as the origin and linked.
 
-The draft request to them is on the same sheet, ready to copy, and the entry is on that sheet too: https://cb51.io/reef . It asks for one or more of their photographs and the credit line, says the platform is in test phase, states its purpose, and carries the mantra. I have not invented an address for them: the letter goes to whichever enquiries address their contact page gives, and you can add a name if you have one.
+The draft request to them is on the same sheet, ready to copy, and the entry is on that sheet too: https://cb51.io/reef . It asks for one or more of their photographs and the credit line, says the platform is in test phase, states its purpose, and carries the mantra. It goes to their general enquiries address, info@barrierreef.org, which is printed on their own contact page, and a name and role are added at the foot by hand before it is sent.
 
 The two things you noted are done. You are named as the submitter on the entry, and it carries a photograph now: a CC0 one, which reserves no rights at all, credited to the photographer who made it. Their own pictures are still asked for, and if they would rather we used one of theirs, it replaces this one.
 
