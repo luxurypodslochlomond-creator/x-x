@@ -14,6 +14,8 @@
 .news-lead { padding: 1.15rem; border: 1px solid rgb(var(--record-ink)/.13); border-radius: 22px; background: rgb(var(--record-bone)/.5); }
 .news-lead-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; font-size: 11px; }.news-kind-emblem { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: rgb(var(--record-signal)); color: rgb(var(--record-ink)); }.news-lead[data-kind="emergency"] .news-kind-emblem { color: rgb(var(--record-red)); background: rgb(var(--record-red)/.08); }.news-lead[data-kind="initiative"] .news-kind-emblem { background: rgb(var(--record-paper)); color: rgb(var(--record-botanical)); }
 .news-lead-when { margin-left: auto; max-width: 22ch; font-size: 11px; line-height: 1.4; color: rgb(var(--record-muted)); font-variant-numeric: tabular-nums; }
+/* The mark a text story carries, at the size a printed mark is — never a frame. */
+.news-lead-mark { display: inline-flex; flex-shrink: 0; color: rgb(var(--record-ink)); }
 /* ── A DATE SET LIKE A STAMP, NOT LIKE PROSE ────────────────────────────────────
    Brian, 26 November: the dates in the Wire should feel like a document — typeset,
    official, timeless — "not code, just looks like it", and never too big.
@@ -152,47 +154,13 @@
 
 @media print { .news-tools,.news-about,.news-key,.news-lead-actions,.news-row-actions,.news-index-foot,.news-load-more,.news-send { display: none; }.news-row { break-inside: avoid; } }
 
-/* ── THE MARK PLATE ─────────────────────────────────────────────────────────────
-   A picture-less entry wears the record's own drawn mark on the record's bone, so the wire
-   is a printed page with a mark on every entry rather than a column of sentences with a
-   picture on one of them. See NewsMarkPlate for why this is a mark and not a stock
-   photograph: a picture of somewhere else sitting on a story reads as evidence of that
-   story. The plate is sized like the thumbnail it stands in for, so a row keeps its shape
-   whether it holds a photograph or a mark. */
-.news-mark { margin: 0 0 .9rem; }
-.news-mark-plate {
-  display: flex; align-items: center; justify-content: center;
-  min-height: 4.75rem; padding: .65rem;
-  background: rgb(var(--record-bone));
-}
-
-/* ── THE MARK IS PRINTED IN THE COLOUR OF ITS OWN GROUND'S OPPOSITE ──────────────
-   This is the whole fault, in one line. The mark's component carries its own colour, and the
-   plate's colour was added on top of it, so on an ink plate the glyph was drawn in ink and the
-   lead of the Wire read as a black box with nothing in it. The plate now states the mark's
-   colour itself: paper for the drawing, signal for its one part. Two colours, one element,
-   decided in one place. */
-.news-mark-ink { display: flex; }
-.news-mark-ink svg { color: rgb(var(--record-paper)); }
-.news-mark-ink svg path:last-child { color: rgb(var(--record-signal)); }
-.news-mark .news-credit { margin-top: .4rem; }
-
-/* ── THE LEAD'S PLATE IS PRINTED, NOT A HOLE ─────────────────────────────────────
-   It was a pale empty box with a small glyph in the middle and a line under it apologising for
-   not being a photograph — the exact shape of a picture that failed to load, which is why the
-   wire felt broken while nothing was actually broken. It is now the same object as the
-   record's other dark plates: ink ground, the mark drawn large in paper with its one part in
-   signal, and the subject's own name set beneath it. A thing printed on purpose. */
-.news-mark-plate--lead {
-  flex-direction: column; gap: 1.1rem;
-  min-height: clamp(12rem, 34vw, 20rem); padding: 2rem 1.5rem;
-  background: rgb(var(--record-ink));
-}
-.news-mark-name {
-  font-family: var(--font-display); font-weight: 700; text-transform: uppercase;
-  font-size: clamp(1.3rem, 2vw, 2rem); line-height: 1.02; letter-spacing: -.02em;
-  text-align: center; color: rgb(var(--record-paper)); text-wrap: balance;
-}
+/* ── NO FRAME WHERE THERE IS NO PICTURE ──────────────────────────────────────────
+   A plate used to stand here for entries with no photograph — first a pale empty box, then
+   an ink one with a warning triangle in it, which read as an alert banner sitting between a
+   date and a headline. Brian, 3 December, photographed it and said it was not cool, and he
+   was right: a text story is a text story. The subject's own mark rides in the lead's kicker
+   and in each row's meta line, at the size a printed mark is, and no frame is drawn for a
+   picture that does not exist. The rules went with the plate. */
 
 /* ── A DRAWING IS PRINTED WHOLE, AND NAMED ────────────────────────────────────────
    The wire's drawing is somebody's work, not decoration, so it is never cropped: it sits on

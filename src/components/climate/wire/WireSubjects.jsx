@@ -1,27 +1,43 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { base44 } from '@/api/base44Client';
 import SubjectMark from '@/components/climate/SubjectMark';
 import { useClimateCategories } from '@/hooks/useClimateCategories';
 
-// ── EVERY SUBJECT, IN THE RECORD'S OWN HAND ───────────────────────────────────
+// ── ONLY THE SUBJECTS THE WIRE ACTUALLY HOLDS ─────────────────────────────────
 // Brian, 3 December: "you sure every subject right? shouldn't it be on the wire bro?"
 //
-// He had found a real hole: the Wire could only be narrowed by kind and by words, so a
-// reader who came for seagrass had to type it and hope. The doors were added — and then they
-// were the wrong object. Thirty-four bordered buttons in a wrapping grid read as a filter
-// toolbar from a dashboard, which is the one thing this record is not, and it was the single
-// largest reason the page above the list felt stitched on rather than part of the book.
+// He was right that they should be here, and the first version overshot: it printed all
+// thirty-four subjects on the record, of which the Wire holds eight. So a reader could tap a
+// mark and land on an empty list, which is the worst thing a filter can do — and the rail was
+// a dense grid of glyphs above the lead, which is what he photographed and called not cool.
 //
-// So the Wire carries the same hand the record's own front page carries: one line of marks,
-// no boxes, no labels, the chosen one marked in the record's red. Same drawings, same order,
-// same list — so a subject Janine adds in the desk appears in both rooms without anybody
-// editing either file, and a reader who has learned the hand on one page can read it on the
-// other. The chosen subject is named in a line beneath, because a mark alone should never be
-// the only place a word lives.
+// The Wire's own subjects are read from the Wire itself, in one call, so the rail can only
+// offer something that has something under it. Nothing is hard-coded, so a subject Janine
+// adds in the desk appears here the moment a story arrives under it.
 export default function WireSubjects({ subject, onSubjectChange }) {
   const { categories } = useClimateCategories();
-  const doors = [{ id: 'all', label: 'Every subject' }, ...(categories || [])];
+  const [held, setHeld] = useState(null);
+
+  useEffect(() => {
+    let live = true;
+    base44.entities.ClimateNews.list({ distinct: 'category' })
+      .then((r) => { if (live) setHeld((r?.items || []).filter(Boolean)); })
+      // A rail that cannot be read is not a fault a reader should meet: it simply is not shown.
+      .catch(() => { if (live) setHeld([]); });
+    return () => { live = false; };
+  }, []);
+
+  const present = new Set(held || []);
+  const doors = [
+    { id: 'all', label: 'Every subject' },
+    ...(categories || []).filter((c) => present.has(c.id) || c.id === subject),
+  ];
   const chosen = (categories || []).find((category) => category.id === subject);
+
+  // Nothing to narrow by, so no rail at all — one mark is not a hand.
+  if (held === null || doors.length < 3) return null;
+
   return (
     <div className="wire-subjects">
       <ul aria-label="Narrow the Wire by subject">

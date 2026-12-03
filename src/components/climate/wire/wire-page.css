@@ -249,9 +249,16 @@ html .climate-record[data-record-page="ClimateWire"] .record-book {
    own mark beside the record's own name; the chosen one is ink with the mark's red detail
    still showing, which is the same inversion the record's other chosen states use. */
 .news-index .wire-subjects { margin: 0 0 .9rem; }
+/* ── ONE LINE, ALWAYS — IT WRAPPED ONCE AND READ AS A DIAGRAM ───────────────────
+   Brian, 3 December: a photograph of the Wire with the marks folded into a dense grid of
+   glyphs above the lead. A rail with a beginning and an end reads as a hand; a grid of
+   thirty-four abstract marks reads as a circuit diagram, and it was the noisiest thing on
+   the page. nowrap is stated here rather than left to the default, and the overflow is a
+   swipe, so it can never fold again at any width. */
 .news-index .wire-subjects ul {
-  display: flex; gap: .4rem; margin: 0; padding: 0 0 .2rem;
-  list-style: none; overflow-x: auto; scrollbar-width: none;
+  display: flex; flex-wrap: nowrap; gap: .1rem; margin: 0; padding: 0 0 .2rem;
+  list-style: none; overflow-x: auto; overflow-y: hidden;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
   -webkit-tap-highlight-color: transparent;
 }
 .news-index .wire-subjects ul::-webkit-scrollbar { display: none; }

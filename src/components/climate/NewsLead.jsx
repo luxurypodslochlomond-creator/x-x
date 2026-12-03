@@ -7,6 +7,7 @@ import NewsKindStamp from '@/components/climate/NewsKindStamp';
 import NewsEntryStanding from '@/components/climate/NewsEntryStanding';
 import useWireImage from '@/components/climate/wire/useWireImage';
 import NewsPlate from '@/components/climate/wire/NewsPlate';
+import SubjectMark from '@/components/climate/SubjectMark';
 import { useDrawingsForEntry } from '@/components/climate/cartoons/useDrawingForEntry';
 import { recordAddress } from '@/components/climate/recordAddress';
 export default function NewsLead({ entry }) {
@@ -15,7 +16,10 @@ export default function NewsLead({ entry }) {
   const drawings = useDrawingsForEntry(entry.id);
   const subject = String(entry.category || '').trim();
   return <article className="news-lead" data-kind={entry.kind} data-has-image={!!(photo?.src || drawings.length)} data-record-layout="compact">
-    <div className="news-lead-kicker"><NewsKindStamp kind={entry.kind} /><span className="news-lead-when">{entry.when_label || entry.when_date || 'Date not recorded'}</span></div>
+    {/* The subject's own mark rides in the kicker, at the size a printed mark is. It is the
+        whole picture a text story carries, and it belongs beside the date rather than in a
+        frame of its own. */}
+    <div className="news-lead-kicker">{subject && <span className="news-lead-mark"><SubjectMark subject={subject} size={22} /></span>}<NewsKindStamp kind={entry.kind} /><span className="news-lead-when">{entry.when_label || entry.when_date || 'Date not recorded'}</span></div>
     <NewsPlate entry={entry} to={to} photo={photo} drawings={drawings} lead />
     <div className="news-lead-copy">
       <h2 className="news-lead-heading"><Link to={to}>{entry.headline}</Link></h2>

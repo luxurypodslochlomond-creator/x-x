@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { cartoonSlug } from '@/components/climate/cartoons/cartoonSlug';
-import NewsMarkPlate from '@/components/climate/wire/NewsMarkPlate';
 
 // ── THE PICTURE A WIRE ENTRY WEARS, AND WHY IT WEARS THAT ONE ───────────────────
 // Brian, 3 December: "why wire have no images in places, should cartoons be in there and
@@ -73,6 +72,16 @@ export default function NewsPlate({ entry, to, photo, drawings = [], lead = fals
     );
   }
 
-  // Nothing was made about this entry yet, so the record shows its own mark and says so.
-  return <NewsMarkPlate entry={entry} lead={lead} />;
+  // ── NO PICTURE MEANS NO FRAME ─────────────────────────────────────────────────
+  // Brian, 3 December, holding up a photograph of the Wire: "why getting this not coolasfuck."
+  // He was looking at the lead — a tall black plate with a yellow warning triangle and the
+  // word CRISIS in it, sitting between the date and the headline. It had been built to fill
+  // the space a photograph would have taken, and it filled it with a hazard sign: a story
+  // that looked like an alert, and the headline pushed below the fold of its own lead.
+  //
+  // A wire entry with no photograph and no drawing is a text story. A record's diary prints
+  // type when there is no picture — it does not print an empty frame and then decorate the
+  // frame to hide that it is empty. The subject's own mark still rides in the lead's kicker
+  // and in every row's meta line, small and printed, so nothing reads as missing.
+  return null;
 }
