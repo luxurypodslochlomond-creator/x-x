@@ -90,7 +90,7 @@ export default function RecordWorldMap({ lights = [], alive = false, tone = 'pap
   // ── ONE MARK FOR EACH KIND, IN EACH PLACE ──────────────────────────────────────
   // This grouped every entry in a country into a single mark, coloured by whichever entry
   // happened to come first. So a country holding a crisis, a drawing and a line on the wire
-  // wore one colour and hid the other two: the plate said "one world, one record" and then
+  // wore one colour and hid the other two: the plate said "one planet, one record" and then
   // showed one kind of thing standing in it. Nigeria is exactly that case — drawings and a
   // wire entry in the same place — and the drawings were the ones being hidden.
   //

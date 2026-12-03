@@ -50,7 +50,7 @@ export default function ClimateMapPage() {
             className="mt-4 max-w-[24ch] leading-[1.03] text-record-ink"
             style={{ fontSize: 'clamp(34px, 5vw, 60px)', letterSpacing: '-0.02em' }}
           >
-            One world. One record.
+            One planet. One record.
           </h1>
           <p
             className="mt-4 max-w-[62ch] text-[15px] leading-[1.65] text-record-ink/80 lg:text-[16px]"
