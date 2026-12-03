@@ -506,3 +506,32 @@ html[data-tongue="th"] #root .record-pages :is(p, blockquote, li) {
      reason: the shape is a convenience, the picture is the thing that must arrive. */
   .record-entry-image { height: 0; padding-bottom: 75%; }
 }
+
+/* ── A ROOM ARRIVES, RATHER THAN REPLACING THE LAST ONE ────────────────────────
+   Between two rooms of the record there was a hard cut: the old page vanished, the middle
+   of the glass went empty, and the new page appeared when its code and its entries were
+   both in hand. That reads as a stutter even when it is quick, because the eye is given
+   nothing to follow.
+
+   So the arriving room fades up over a fifth of a second — opacity only, on the one
+   element that changes, so the compositor does the work and nothing re-lays out for it.
+   Long enough to be felt as an arrival, short enough that it never becomes a wait. A
+   reader who asked their device for less movement gets it instantly, from the global rule
+   that already stills every animation in the record. */
+@keyframes record-arrive { from { opacity: 0; } to { opacity: 1; } }
+.record-pages > * { animation: record-arrive 180ms cubic-bezier(0, 0, .2, 1) both; }
+
+/* ── THE LINE THAT SAYS SOMETHING IS COMING ────────────────────────────────────
+   The record's waiting state, in place of a word: one red line crossing the top of the
+   paper it is about to fill. Nothing is written, nothing is centred, and the height is
+   already held — so when the room arrives, the page does not jump under the thumb. */
+@keyframes record-wait { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+.record-wait-line { height: 2px; overflow: hidden; background: rgb(var(--record-red) / .16); }
+.record-wait-line::after {
+  content: '';
+  display: block;
+  height: 100%;
+  width: 38%;
+  background: rgb(var(--record-red));
+  animation: record-wait 900ms ease-in-out infinite;
+}

@@ -328,13 +328,16 @@ export default function ClimateLayout({ children, currentPage }) {
       {/* Only the page waits for its content. The shared masthead remains mounted;
           its mobile width is owned by the shared frame, not by individual pages. */}
       <main ref={readingRef} className="record-pages">
+        {/* ── A ROOM THAT IS COMING, NOT A PAGE THAT HAS GONE ──────────────────────
+            This used to print "LOADING · x = x" in the middle of the glass, at the size of
+            a headline, every time a door was pressed — so the record told a reader it had
+            broken before it told them anything else. Nothing is said now: the paper holds
+            the height it will need, and one red line runs at the top of it, which is what
+            every other thing that waits in this world does. */}
         <Suspense
           fallback={
-            <div
-              className="flex min-h-[60vh] items-center justify-center"
-              style={{ background: 'rgb(var(--record-paper) / .97)' }}
-            >
-              <p role="status" className="font-mono text-[11px] uppercase tracking-[0.3em] text-record-muted">LOADING · x = x</p>
+            <div className="min-h-[60vh]" style={{ background: 'rgb(var(--record-paper) / .97)' }}>
+              <div className="record-wait-line" role="status" aria-label="Opening" />
             </div>
           }
         >

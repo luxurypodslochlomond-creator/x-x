@@ -424,7 +424,6 @@ export default function TogetherChangeClimate() {
     () => subjectIndex.filter(s => s.count > 0).sort((a, b) => b.count - a.count),
     [subjectIndex]
   );
-  const emptySubjects = useMemo(() => subjectIndex.filter(s => s.count === 0), [subjectIndex]);
   const activeSubject = subjectIndex.find(s => s.id === selectedCategory) || null;
   // A subject with nothing under it is a door, not a dead end — but only when the reader has
   // not typed something of their own, because then the honest answer is "no match".
@@ -652,7 +651,7 @@ export default function TogetherChangeClimate() {
         <SubjectPickerSheet
           open={showIndex}
           onClose={() => setShowIndex(false)}
-          subjects={[...filledSubjects, ...emptySubjects]}
+          subjects={filledSubjects}
           totalEntries={items.length + actions.length}
           selected={selectedCategory}
           onSelect={selectTheme}
