@@ -14,7 +14,12 @@ export default function useBaseOneAnswer(question) {
     queryKey: ['base-1-answer', q],
     enabled: q.length >= 2,
     queryFn: async () => {
-      const response = await base44.functions.invoke('aletheiaQuery', { question: q });
+      // The page's own tongue, so an answer to a two-word question comes back in the
+      // language the reader is already reading rather than in whatever the guess landed on.
+      // Read off the document because the record sets it there for every page and every
+      // tongue — no extra context to depend on, and nothing stored.
+      const tongue = typeof document !== 'undefined' ? document.documentElement.lang || '' : '';
+      const response = await base44.functions.invoke('aletheiaQuery', { question: q, language: tongue });
       if (response?.data?.error) throw new Error(response.data.error);
       return response.data;
     },

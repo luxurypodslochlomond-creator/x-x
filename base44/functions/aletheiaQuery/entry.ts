@@ -2,6 +2,7 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.52';
 import { toWords, searchRecord, searchRecordAny, scoreMatches, readRooms, readRoll, readRecentDrawings } from '../../shared/climateRecordRead.ts';
 import { matchRecordPages } from '../../shared/climateRecordAbout.ts';
 import { allowRequest } from '../../shared/floodGate.ts';
+import { recordDoctrine, EVIDENCE_RULE } from '../../shared/recordDoctrine.ts';
 
 // ALETHEIA — the record answering for itself. Public, no login.
 //
@@ -25,7 +26,11 @@ interface Claim {
 export default async function (req: Request): Promise<Response> {
   try {
     const base44 = createClientFromRequest(req);
-    const { question } = await req.json();
+    const { question, language } = await req.json();
+    // The reader's own tongue, handed over by the page rather than guessed from a two-word
+    // question. Used only as a hint: the question's own language always wins, because a
+    // reader who types in Welsh on an English page means Welsh.
+    const tongue = typeof language === 'string' ? language.trim().slice(0, 12) : '';
 
     if (!question || typeof question !== 'string' || question.trim().length < 2) {
       return Response.json({ error: 'A question is required.' }, { status: 400 });
@@ -201,6 +206,12 @@ RULES (non-negotiable):
 4. If the material is empty, say only that the record holds nothing on this question — in the question's language — and put the same in gaps. DO NOT answer the question yourself.
 5. Never state more than the material supports. An entry that carries no outside origin must not be presented as verified.
 6. ${langInstruction}
+7. ${tongue ? `The reader's interface is set to "${tongue}". If the question is too short or ambiguous to tell its language, answer in that one.` : 'If the question is too short to tell its language, answer in English.'}
+8. If the question is about this record itself — who pays for it, who checks it, how a mistake is corrected, whether any of it can be trusted, what it does not claim — answer from THE RECORD'S OWN TERMS below, not from the entries, and name the page that proves it.
+9. ${EVIDENCE_RULE}
+
+THE RECORD'S OWN TERMS — facts about this record, never to be contradicted:
+${recordDoctrine()}
 
 QUESTION:
 ${cleanQuestion}
