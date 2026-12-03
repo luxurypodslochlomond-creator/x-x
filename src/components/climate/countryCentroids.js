@@ -103,6 +103,13 @@ export const REGION_CENTROIDS = {
   'middle east': [29.0, 45.0], 'gulf': [25.0, 50.0],
   'north america': [45.0, -100.0], 'south america': [-15.0, -60.0],
   'central america': [15.0, -87.0], 'caribbean': [18.0, -75.0],
+  // ── BONAIRE, WHICH IS NOT THE NETHERLANDS ON A MAP ──────────────────────────
+  // The Wire's story on Lac Bay names Bonaire, and Bonaire is a real island in the
+  // Caribbean Netherlands — so it belongs on the plate at its own coordinates, not at
+  // Amsterdam because that is where its passport is issued. Brian, 3 December: "surely
+  // can find country bro that's easy if have right intel for right reasons." This is
+  // the intel: 12.18° N, 68.25° W, the island itself.
+  'caribbean netherlands': [12.18, -68.25], 'bonaire': [12.18, -68.25],
   'latin america': [-10.0, -65.0],
   'oceania': [-25.0, 140.0], 'pacific': [-10.0, 160.0],
   'arctic': [78.0, 15.0], 'amazon': [-5.0, -60.0],

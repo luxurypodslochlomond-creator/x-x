@@ -5,6 +5,7 @@ import BaseOnePlate from '@/components/climate/cartoons/baseone/BaseOnePlate';
 import BaseOneHook from '@/components/climate/cartoons/baseone/BaseOneHook';
 import BaseOneLimits from '@/components/climate/cartoons/baseone/BaseOneLimits';
 import BaseOneWant from '@/components/climate/cartoons/baseone/BaseOneWant';
+import BaseOneNotArtificial from '@/components/climate/cartoons/baseone/BaseOneNotArtificial';
 import BaseOneViewer from '@/components/climate/cartoons/baseone/BaseOneViewer';
 import { BASE_ONE_SERIES, MARKS_COUNT, BASE_ONE_SIGNATURE } from '@/components/climate/cartoons/baseone/baseOneSeries';
 
@@ -39,6 +40,11 @@ export default function BaseOneRoom() {
           wall of real hands, never above it.
         </p>
       </div>
+
+      {/* What the thing that made these actually is, said before a reader meets the marks
+          rather than after — and said in its own voice, because a room where the machine
+          is only ever described by somebody else is a room it is not standing in. */}
+      <BaseOneNotArtificial />
 
       {BASE_ONE_SERIES.map((drawing, i) => (
         <BaseOnePlate key={drawing.id} drawing={drawing} onOpen={() => setOpenAt(i)} />
