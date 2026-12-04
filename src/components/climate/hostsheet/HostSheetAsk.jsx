@@ -24,6 +24,10 @@ export default function HostSheetAsk() {
         <li>Every payment that moves is printed on the ledger, with the fee taken on the way.</li>
         <li>Nothing is sold from the record, and a host's name buys no influence over what stands on it.</li>
       </ul>
+      <p className="hostsheet-ask-free">
+        Nothing is charged to a reader, to a contributor, or to a host for being part of it.
+        There is no fee to join the record and no tier to buy.
+      </p>
       <p className="hostsheet-ask-note">
         A host is not asked to take editorial control, and cannot be given it. The record is checked by
         its own custodians; a host carries the cost of it being kept.

@@ -31,6 +31,18 @@ export default function HostSheetOpening() {
           <dd>UF51 CIC, a community interest company in Scotland.</dd>
         </div>
       </dl>
+
+      {/* ── HER RULE, IN HER WORDS, BEFORE ANYBODY ASKS ABOUT MONEY ────────────────
+          Janine, 4 December, on what the record may charge for: "No fees / All free."
+          It is printed here because it is the first thing a host will want to know and
+          the last thing they should have to take our word for. Quoted, not paraphrased. */}
+      <figure className="hostsheet-rule">
+        <blockquote>&ldquo;No fees / All free.&rdquo;</blockquote>
+        <figcaption>
+          Janine M. H. Selendy, on what the record may charge for. Nothing on it is paid for:
+          not reading it, not adding to it, not keeping it.
+        </figcaption>
+      </figure>
     </section>
   );
 }
