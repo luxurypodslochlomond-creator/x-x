@@ -13,11 +13,7 @@ import LivingRoomMark from '@/components/climate/music/LivingRoomMark';
 // and it is not a player: the moment a master stands, the deck takes the head of the
 // page and this steps aside.
 
-const INK = '20,18,16';
-const BONE = '239,231,214';
-const SIGNAL = '226,96,42';
-
-export default function RoomAlive({ line = 'The room is quiet. Put a hand in it.' }) {
+export default function RoomAlive({ line = 'The room is quiet. No music is playing.' }) {
   const wrapRef = useRef(null);
   const canvasRef = useRef(null);
 
@@ -27,6 +23,11 @@ export default function RoomAlive({ line = 'The room is quiet. Put a hand in it.
     if (!wrap || !canvas) return undefined;
     const ctx = canvas.getContext('2d');
     if (!ctx) return undefined;
+    const tokens = window.getComputedStyle(document.documentElement);
+    const colour = (token) => tokens.getPropertyValue(token).trim().split(/\s+/).join(',');
+    const INK = colour('--record-bone');
+    const BONE = colour('--record-ink');
+    const SIGNAL = colour('--record-mark');
 
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -168,20 +169,14 @@ export default function RoomAlive({ line = 'The room is quiet. Put a hand in it.
   }, []);
 
   return (
-    <section ref={wrapRef} className="relative mb-4 border-2 border-[#141210] bg-[#141210] overflow-hidden">
-      <canvas
-        ref={canvasRef}
-        className="block w-full h-[190px] sm:h-[230px] touch-pan-y"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 px-4 pb-3 pt-12"
-        style={{ background: 'linear-gradient(to top, rgba(20,18,16,0.94) 0%, rgba(20,18,16,0) 100%)' }}
-      >
-        <p className="flex items-center gap-1.5 text-[10px] font-black font-mono uppercase tracking-[0.24em] text-[#e2602a]">
-          <LivingRoomMark size={13} tone="signal" /> The room is open
-        </p>
-        <p className="mt-1 text-[13px] font-mono leading-snug text-[#efe7d6]/70">{line}</p>
+    <section ref={wrapRef} className="music-room-idle" aria-label="The living room, waiting for music">
+      <canvas ref={canvasRef} aria-hidden="true" />
+      <div className="music-room-idle-copy">
+        <p className="music-room-kicker"><LivingRoomMark size={16} animate={false} /> The room is open</p>
+        <div>
+          <p className="music-room-idle-title"><span>Sound.</span><span>Image.</span><span>Word.</span></p>
+          <p className="music-room-idle-note">{line}</p>
+        </div>
       </div>
     </section>
   );

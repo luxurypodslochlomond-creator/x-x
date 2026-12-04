@@ -15,7 +15,7 @@ import ListenerWords from './ListenerWords';
 // The picture, if the artist gave one, travels with its credit on the card — the
 // record's oldest rule, and it holds for music exactly as it holds for a photograph.
 
-export default function TrackPlate({ track }) {
+export default function TrackPlate({ track, wordsInPlayer = false }) {
   if (!track) return null;
 
   const given = givenStamp(track.created_date);
@@ -131,7 +131,7 @@ export default function TrackPlate({ track }) {
         </details>
       )}
 
-      {track.lyric && (
+      {!wordsInPlayer && track.lyric && (
         <details className="bg-[#efe7d6] px-5 lg:px-10 py-4 border-t-2 border-[#141210]">
           <summary className="text-[10px] font-black font-mono uppercase tracking-[0.2em] text-[#141210] min-h-[44px] flex items-center cursor-pointer">
             The words, as the artist wrote them

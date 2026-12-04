@@ -13,6 +13,7 @@ import RoomAlive from '@/components/climate/music/RoomAlive';
 import HeldPieces from '@/components/climate/music/HeldPieces';
 import Transmission from '@/components/climate/Transmission';
 import { givenStamp } from '@/components/climate/music/stamp';
+import '@/components/climate/music/living-room.css';
 
 // ── THE RECORD'S MUSIC ──────────────────────────────────────────────────────────
 // Music arrives here the same way a photograph or an entry does: someone gives it,
@@ -171,6 +172,8 @@ export default function ClimateMusic() {
     <>
     <ClimateRecordShell
       painted
+      wide
+      className="living-room-page"
       eyebrow="The record's music"
       marker="Given to the record · never sold · no plays counted, no cut taken"
       title="THE LIVING ROOM"
@@ -186,13 +189,13 @@ export default function ClimateMusic() {
       {!loading && tracks.length === 0 && !word.trim() && !kind && <RoomAlive />}
 
       {/* The record's own signal, above the field — pressed to play, never played at anyone. */}
-      <ThemeSignal track={themeTrack} />
+      {!active && <ThemeSignal track={themeTrack} />}
 
       {/* The sphere stands first, before anything asks for a word: you should be able to
           see and hear a piece, and feel whether it resonates, before you go looking. */}
       {active && (
         <div className="mb-4" id="music-deck">
-          <MusicDeck track={active} />
+          <MusicDeck key={active.id} track={active} />
         </div>
       )}
 
@@ -287,7 +290,7 @@ export default function ClimateMusic() {
             </div>
           )}
 
-          <TrackPlate track={active} />
+          <TrackPlate track={active} wordsInPlayer />
 
           {isAdmin && (
             <button

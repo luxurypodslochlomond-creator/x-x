@@ -103,6 +103,9 @@ export default function useMusicGlobe({ canvasRef, trailRef, graphRef, playingRe
     if (!canvas || !trail) return undefined;
     const tctx = trail.getContext('2d');
     if (!tctx) return undefined;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const mobile = window.matchMedia('(max-width: 639px)').matches;
+    let visible = true;
 
     let renderer;
     try {
@@ -200,7 +203,7 @@ export default function useMusicGlobe({ canvasRef, trailRef, graphRef, playingRe
       const w = canvas.clientWidth;
       const h = canvas.clientHeight;
       if (!w || !h) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2);
       renderer.setPixelRatio(dpr);
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
@@ -278,6 +281,8 @@ export default function useMusicGlobe({ canvasRef, trailRef, graphRef, playingRe
     let frame = 0;
 
     const loop = (now) => {
+      frame = 0;
+      if (!visible || document.hidden) return;
       const dt = Math.min(0.05, Math.max(0.001, (now - previous) / 1000));
       previous = now;
       elapsed += dt;
@@ -344,12 +349,35 @@ export default function useMusicGlobe({ canvasRef, trailRef, graphRef, playingRe
       tctx.drawImage(renderer.domElement, 0, 0, trail.width, trail.height);
       tctx.globalAlpha = 1;
 
+      if (!reducedMotion.matches) frame = requestAnimationFrame(loop);
+    };
+    const schedule = () => {
+      if (frame || !visible || document.hidden) return;
+      previous = performance.now();
       frame = requestAnimationFrame(loop);
     };
-    frame = requestAnimationFrame(loop);
+    const visibility = () => {
+      if (document.hidden) { cancelAnimationFrame(frame); frame = 0; }
+      else schedule();
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (!visible) { cancelAnimationFrame(frame); frame = 0; }
+      else schedule();
+    });
+    const dimensions = new ResizeObserver(() => { resize(); schedule(); });
+    observer.observe(trail);
+    dimensions.observe(trail);
+    document.addEventListener('visibilitychange', visibility);
+    reducedMotion.addEventListener('change', schedule);
+    schedule();
 
     return () => {
       cancelAnimationFrame(frame);
+      observer.disconnect();
+      dimensions.disconnect();
+      document.removeEventListener('visibilitychange', visibility);
+      reducedMotion.removeEventListener('change', schedule);
       window.removeEventListener('resize', resize);
       geometry.dispose();
       material.dispose();

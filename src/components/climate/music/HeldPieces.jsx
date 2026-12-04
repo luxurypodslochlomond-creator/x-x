@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import LivingRoomMark from '@/components/climate/music/LivingRoomMark';
+import MusicDeck from '@/components/climate/music/MusicDeck';
 
 // ── THE KEY THE ROOM WAS HOLDING ON THE INSIDE ──────────────────────────────────
 // Janine's condition, 9 November 2026: every piece is heard by a person first — no war
@@ -17,7 +18,7 @@ import LivingRoomMark from '@/components/climate/music/LivingRoomMark';
 export default function HeldPieces({ tracks, onStand }) {
   const [picked, setPicked] = useState(tracks[0]?.id || null);
   const [standing, setStanding] = useState(false);
-  const pickedTrack = tracks.find((t) => t.id === picked) || null;
+  const pickedTrack = tracks.find((t) => t.id === picked) || tracks[0] || null;
 
   const stand = async () => {
     if (!pickedTrack || standing) return;
@@ -43,18 +44,12 @@ export default function HeldPieces({ tracks, onStand }) {
         </p>
 
         {pickedTrack?.audio_url && (
-          <audio
-            key={pickedTrack.id}
-            src={pickedTrack.audio_url}
-            controls
-            preload="none"
-            className="mt-3 w-full"
-          />
+          <div className="mt-4"><MusicDeck key={pickedTrack.id} track={pickedTrack} /></div>
         )}
 
         <div className="mt-3 max-h-72 overflow-y-auto border border-[#141210]/15 bg-[#f4efe4]">
           {tracks.map((track) => {
-            const on = track.id === picked;
+            const on = track.id === pickedTrack?.id;
             return (
               <button
                 key={track.id}

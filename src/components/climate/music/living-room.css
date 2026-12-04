@@ -1,0 +1,65 @@
+.living-room-page .record-room-intro h1 { font-family: var(--font-heading) !important; font-weight: 900 !important; letter-spacing: -.065em !important; line-height: .94 !important; max-width: 11ch !important; font-size: clamp(3.3rem, 8vw, 7rem) !important; }
+.living-room-page .record-room-intro > p { max-width: 34ch; font-size: clamp(1.05rem, 1.5vw, 1.35rem); }
+.living-room-page .music-room-kicker { display: flex; align-items: center; gap: .5rem; font: 700 .65rem/1.5 var(--font-record-ui) !important; letter-spacing: .17em; text-transform: uppercase; color: rgb(var(--record-mark)); }
+.music-deck { min-width: 0; background: rgb(var(--record-paper)); border-top: .35rem solid rgb(var(--record-ink)); border-bottom: 1px solid rgb(var(--record-ink) / .3); }
+.music-deck-main, .music-track-companion { min-width: 0; }
+.music-deck-visual { position: relative; }
+.music-deck-presence { position: absolute; bottom: 3rem; right: 1.25rem; pointer-events: none; }
+.music-deck-heading { padding: 1.2rem 1.1rem .75rem; }
+.living-room-page .music-deck-heading h2 { margin: .7rem 0 .4rem; font-family: var(--font-heading) !important; font-size: clamp(2rem, 4.1vw, 3.7rem) !important; font-weight: 900 !important; line-height: 1 !important; letter-spacing: -.05em; overflow-wrap: anywhere; text-wrap: balance; }
+.living-room-page .music-deck-artist { margin: 0; font: 600 1rem/1.5 var(--font-record-ui) !important; color: rgb(var(--record-muted)); overflow-wrap: anywhere; }
+.music-deck-field { position: relative; display: block; width: 100%; height: clamp(15rem, 75vw, 29rem); overflow: hidden; border: 0; padding: 0; background: rgb(var(--record-ink)); touch-action: pan-y; }
+.music-deck-field::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgb(var(--record-ink) / .3), transparent 30%, transparent 70%, rgb(var(--record-ink) / .45)); }
+.music-deck-trail, .music-deck-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.music-deck-canvas { opacity: 0; }
+.music-deck-field-mark { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: rgb(var(--record-paper)); z-index: 1; }
+.living-room-page .music-deck-visual-caption { margin: 0; padding: .55rem 1.1rem; font: 500 .66rem/1.5 var(--font-record-ui) !important; color: rgb(var(--record-muted)); border-bottom: 1px solid rgb(var(--record-ink) / .2); }
+.music-deck-controls { padding: 1rem 1.1rem 1.4rem; }
+.music-deck-transport { display: flex; align-items: center; gap: .85rem; }
+.music-deck-play { display: grid; place-items: center; width: 3.6rem; height: 3.6rem; flex-shrink: 0; border: 0; border-radius: 0; color: rgb(var(--record-paper)); background: rgb(var(--record-mark)); }
+.music-deck-state { flex: 1; min-width: 0; display: grid; gap: .3rem; }
+.music-deck-state strong { font: 800 .91rem/1.3 var(--font-record-ui); }
+.music-deck-state > span { font: 500 .7rem/1.4 var(--font-record-ui); color: rgb(var(--record-muted)); }
+.music-deck-mute { display: grid; place-items: center; width: 2.8rem; height: 2.8rem; flex-shrink: 0; background: transparent; color: rgb(var(--record-ink)); border: 1px solid rgb(var(--record-ink) / .3); border-radius: 0; }
+.music-deck-seek { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 2.75rem; margin: .6rem 0 0; border: 0; border-radius: 0; cursor: pointer; background: linear-gradient(to right, rgb(var(--record-mark)) var(--music-progress, 0%), rgb(var(--record-ink) / .2) var(--music-progress, 0%)) center / 100% 3px no-repeat; }
+.music-deck-seek::-webkit-slider-runnable-track { height: 3px; background: transparent; }
+.music-deck-seek::-webkit-slider-thumb { -webkit-appearance: none; height: 1.25rem; width: 1.25rem; margin-top: -.53rem; background: rgb(var(--record-ink)); border: 3px solid rgb(var(--record-paper)); border-radius: 0; }
+.music-deck-seek::-moz-range-track { height: 3px; background: transparent; }
+.music-deck-seek::-moz-range-thumb { height: .9rem; width: .9rem; background: rgb(var(--record-ink)); border: 3px solid rgb(var(--record-paper)); border-radius: 0; }
+.music-deck-times { display: flex; justify-content: space-between; font: 500 .7rem/1.2 ui-monospace, monospace; color: rgb(var(--record-muted)); font-variant-numeric: tabular-nums; }
+.music-deck-modes { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; margin-top: 1.2rem; }
+.music-deck-modes button { min-height: 2.8rem; padding: .6rem .4rem; border: 1px solid rgb(var(--record-ink) / .3); border-radius: 0; background: transparent; color: rgb(var(--record-ink)); font: 700 .72rem/1.3 var(--font-record-ui); }
+.music-deck-modes button[aria-pressed='true'] { background: rgb(var(--record-ink)); color: rgb(var(--record-paper)); border-color: rgb(var(--record-ink)); }
+.living-room-page .music-deck-format { margin: 1rem 0 .4rem; font: 700 .71rem/1.6 ui-monospace, monospace !important; color: rgb(var(--record-ink)); }
+.living-room-page .music-deck-disclosure, .living-room-page .music-companion-note { margin: .35rem 0 0; font: 500 .7rem/1.6 var(--font-record-ui) !important; color: rgb(var(--record-muted)); }
+.living-room-page .music-deck-error { margin: .9rem 0 0; padding: .8rem; font: 600 .83rem/1.5 var(--font-record-ui) !important; border-left: 3px solid rgb(var(--record-mark)); background: rgb(var(--record-mark) / .06); color: rgb(var(--record-ink)); }
+.music-track-companion { padding: 1.3rem 1.1rem 1.8rem; border-top: 1px solid rgb(var(--record-ink) / .25); background: rgb(var(--record-bone)); }
+.music-track-cover { margin: 0 0 1.8rem; }
+.music-track-cover img { display: block; width: 100%; height: auto; max-height: 32rem; object-fit: contain; }
+.music-track-cover figcaption { margin-top: .6rem; font: 500 .65rem/1.5 var(--font-record-ui); color: rgb(var(--record-muted)); }
+.living-room-page .music-track-companion h3 { margin: 0 0 1rem; font: 800 .65rem/1.5 var(--font-record-ui) !important; text-transform: uppercase; letter-spacing: .16em; color: rgb(var(--record-mark)); }
+.music-track-statement { margin-bottom: 2rem; }
+.living-room-page .music-artist-text { font: 500 1.05rem/1.7 var(--font-reading) !important; white-space: pre-wrap; overflow-wrap: anywhere; }
+.music-lyric-text { font: 600 clamp(1.1rem, 1.75vw, 1.5rem)/1.7 var(--font-reading); white-space: pre-wrap; overflow-wrap: anywhere; }
+.music-track-lyrics { padding-top: 1.4rem; border-top: 3px solid rgb(var(--record-ink)); }
+.music-track-lyrics .music-companion-note { padding-top: 1rem; }
+.music-deck button:focus-visible, .music-deck-seek:focus-visible { outline: 3px solid rgb(var(--record-mark)); outline-offset: 4px; }
+.music-deck button:disabled { opacity: .5; cursor: not-allowed; }
+.music-room-idle { position: relative; margin: 0 0 1.4rem; overflow: hidden; background: rgb(var(--record-bone)); border-block: 3px solid rgb(var(--record-ink)); }
+.music-room-idle canvas { display: block; width: 100%; height: clamp(20rem, 84vw, 32rem); touch-action: pan-y; }
+.music-room-idle-copy { position: absolute; inset: 0; padding: 1.4rem 1.1rem; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(90deg, rgb(var(--record-paper) / .8), transparent); }
+.living-room-page .music-room-idle-title { margin: 1.5rem 0 1rem; font: 900 clamp(2.9rem, 9vw, 5.8rem)/.93 var(--font-heading) !important; letter-spacing: -.065em; text-transform: uppercase; color: rgb(var(--record-ink)); }
+.music-room-idle-title span { display: block; }
+.music-room-idle-title span:last-child { color: rgb(var(--record-mark)); }
+.living-room-page .music-room-idle-note { max-width: 27ch; margin: 0; font: 600 .8rem/1.5 var(--font-record-ui) !important; color: rgb(var(--record-muted)); }
+@media (min-width: 900px) {
+  .music-deck:has(.music-track-companion) { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; }
+  .music-track-companion { border-top: 0; border-left: 1px solid rgb(var(--record-ink) / .25); padding: 1.8rem; min-height: 100%; }
+  .music-deck-heading { padding: 1.6rem 1.6rem 1rem; }
+  .music-deck-controls { padding: 1.3rem 1.6rem 1.6rem; }
+  .music-deck-field { height: 25rem; }
+  .music-room-idle-copy { padding: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .music-deck *, .music-room-idle * { scroll-behavior: auto !important; }
+}
