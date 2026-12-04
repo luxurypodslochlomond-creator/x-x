@@ -1,0 +1,57 @@
+/* ── THE HOST SHEET ─────────────────────────────────────────────────────────────
+   One page, read on a phone, in about ninety seconds. It is set in the record's own hand —
+   warm paper, ink, one red — because a host is being asked to trust a record and the sheet
+   should look like it came out of the same book. Nothing here is a card with a shadow on it:
+   sections are separated by a rule, the way a printed sheet separates them. */
+.hostsheet { display: grid; gap: 0; }
+.hostsheet > section { padding: 1.6rem 0; border-bottom: 1px solid rgb(var(--record-ink) / .18); }
+.hostsheet > section:last-child { border-bottom: 0; padding-bottom: .4rem; }
+
+.hostsheet-kicker { margin: 0 0 .7rem; font: 800 .63rem/1.4 var(--font-record-ui); letter-spacing: .18em; text-transform: uppercase; color: rgb(var(--record-mark)); }
+
+.hostsheet h2 { margin: 0 0 1rem; font: 900 clamp(1.55rem, 6.4vw, 2.5rem)/1.02 var(--font-heading); letter-spacing: -.045em; text-wrap: balance; }
+
+.hostsheet p { margin: 0 0 .9rem; font: 500 1rem/1.62 var(--font-reading); color: rgb(var(--record-ink)); }
+.hostsheet .hostsheet-lead { font-size: 1.12rem; line-height: 1.5; font-weight: 600; }
+
+.hostsheet-facts { display: grid; gap: 0; margin: 1.4rem 0 0; border-top: 3px solid rgb(var(--record-ink)); }
+.hostsheet-facts > div { display: grid; grid-template-columns: 6.6rem minmax(0, 1fr); gap: .8rem; padding: .85rem 0; border-bottom: 1px solid rgb(var(--record-ink) / .15); }
+.hostsheet-facts dt { font: 800 .66rem/1.5 var(--font-record-ui); letter-spacing: .1em; text-transform: uppercase; color: rgb(var(--record-muted)); padding-top: .15rem; }
+.hostsheet-facts dd { margin: 0; font: 500 .92rem/1.55 var(--font-record-ui); color: rgb(var(--record-ink)); }
+
+.hostsheet-ask { background: rgb(var(--record-ink)); color: rgb(var(--record-paper)); margin-inline: -1rem; padding-inline: 1rem; }
+.hostsheet-ask h2, .hostsheet-ask p, .hostsheet-ask li, .hostsheet-ask a { color: rgb(var(--record-paper)); }
+.hostsheet-ask .hostsheet-kicker { color: rgb(var(--record-signal)); }
+.hostsheet-ask p { color: rgb(var(--record-paper) / .9); }
+.hostsheet-ask-note { margin-top: 1.2rem !important; padding-top: 1rem; border-top: 1px solid rgb(var(--record-paper) / .25); font-size: .86rem !important; line-height: 1.6 !important; color: rgb(var(--record-paper) / .72) !important; }
+
+.hostsheet-list { display: grid; gap: .7rem; margin: 1.1rem 0; padding: 0; list-style: none; }
+.hostsheet-list li { position: relative; padding-left: 1.15rem; font: 500 .92rem/1.55 var(--font-record-ui); color: rgb(var(--record-ink)); }
+.hostsheet-list li::before { content: ''; position: absolute; left: 0; top: .58rem; width: .5rem; height: 2px; background: rgb(var(--record-mark)); }
+.hostsheet-ask .hostsheet-list li::before { background: rgb(var(--record-signal)); }
+.hostsheet-list-gaps li::before { top: .35rem; width: .4rem; height: .4rem; border-radius: 50%; }
+
+.hostsheet-doors { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.2rem; }
+.hostsheet-doors a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .6rem .9rem; border: 1px solid rgb(var(--record-ink) / .35); border-radius: 0; font: 800 .7rem/1.3 var(--font-record-ui); letter-spacing: .08em; text-transform: uppercase; color: rgb(var(--record-ink)); text-decoration: none; }
+.hostsheet-doors a:hover { background: rgb(var(--record-ink)); color: rgb(var(--record-paper)); border-color: rgb(var(--record-ink)); }
+.hostsheet-ask .hostsheet-doors a { border-color: rgb(var(--record-paper) / .5); color: rgb(var(--record-paper)); }
+.hostsheet-ask .hostsheet-doors a:hover { background: rgb(var(--record-paper)); color: rgb(var(--record-ink)); }
+
+.hostsheet-gaps-foot { margin-top: 1.1rem !important; }
+.hostsheet-gaps-foot a { font: 800 .7rem/1.4 var(--font-record-ui); letter-spacing: .06em; text-transform: uppercase; color: rgb(var(--record-mark)); text-decoration: underline; text-underline-offset: .25rem; }
+
+.hostsheet-check-grid { display: grid; gap: 0; margin-top: 1rem; border-top: 3px solid rgb(var(--record-ink)); }
+.hostsheet-check { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .15rem 1rem; padding: 1rem 0; border-bottom: 1px solid rgb(var(--record-ink) / .15); text-decoration: none; }
+.hostsheet-check-label { grid-column: 1; font: 900 .95rem/1.25 var(--font-record-ui); letter-spacing: -.01em; color: rgb(var(--record-ink)); }
+.hostsheet-check-what { grid-column: 1; font: 500 .8rem/1.5 var(--font-record-ui); color: rgb(var(--record-muted)); }
+.hostsheet-check-arrow { grid-column: 2; grid-row: 1 / span 2; color: rgb(var(--record-mark)); }
+.hostsheet-check:hover .hostsheet-check-label { text-decoration: underline; text-underline-offset: .2rem; }
+.hostsheet-check:focus-visible, .hostsheet-doors a:focus-visible { outline: 3px solid rgb(var(--record-mark)); outline-offset: 3px; }
+
+@media (min-width: 640px) {
+  .hostsheet > section { padding: 2.2rem 0; }
+  .hostsheet-ask { margin-inline: -1.5rem; padding-inline: 1.5rem; }
+  .hostsheet-check-grid { grid-template-columns: 1fr 1fr; }
+  .hostsheet-check:nth-child(odd) { padding-right: 1.5rem; border-right: 1px solid rgb(var(--record-ink) / .15); }
+  .hostsheet-check:nth-child(even) { padding-left: 1.5rem; }
+}

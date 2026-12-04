@@ -220,6 +220,11 @@ const ClimateWireShortPage = React.lazy(() => import('./pages/ClimateWireShort')
 // request is not lost in a mail thread and can be copied from a phone.
 const ClimateReefPage = React.lazy(() => import('./pages/ClimateReef'));
 const ClimateGuidePage = React.lazy(() => import('./pages/ClimateGuide'));
+// ── ONE SHEET FOR A HOST ──
+// The record has a page for a sceptic and a page for Janine, and nothing for the person
+// deciding whether to carry the cost of it. This is that page: ninety seconds, the ask
+// stated, the gaps named, and four doors that let a stranger check it instead of believing it.
+const ClimateHostSheetPage = React.lazy(() => import('./pages/ClimateHostSheet'));
 // The page Janine sends to a volunteer on their first day — what counts, the one rule and
 // what happens after they send it. One address, so it can be pasted into a message.
 const ClimateAddingPage = React.lazy(() => import('./pages/ClimateAdding'));
@@ -535,6 +540,11 @@ const AuthenticatedApp = () => {
           short one, because the card is what actually gets passed on. */}
       <Route path="/wire/:slug" element={<ClimateLayout currentPage="ClimateWire"><ClimateWireShortPage /></ClimateLayout>} />
       <Route path="/ClimateGuide" element={<ClimateLayout currentPage="ClimateGuide"><ClimateGuidePage /></ClimateLayout>} />
+      {/* ── THE SHEET THAT GOES TO A HOST ──
+          /hostsheet is the short door, because this is the link that gets pasted into a
+          message to somebody who has never heard of any of it. */}
+      <Route path="/ClimateHostSheet" element={<ClimateLayout currentPage="ClimateHostSheet"><ClimateHostSheetPage /></ClimateLayout>} />
+      <Route path="/hostsheet" element={<Navigate to="/ClimateHostSheet" replace />} />
       {/* ── THE PAGE A VOLUNTEER IS SENT ──
           Janine is bringing Chloe and others in to add solutions and crises. This is the one
           address she can send them: what counts, the one rule, and what happens after they
