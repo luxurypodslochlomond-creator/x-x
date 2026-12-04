@@ -19,14 +19,6 @@
 .hostsheet-facts dt { font: 800 .66rem/1.5 var(--font-record-ui); letter-spacing: .1em; text-transform: uppercase; color: rgb(var(--record-muted)); padding-top: .15rem; }
 .hostsheet-facts dd { margin: 0; font: 500 .92rem/1.55 var(--font-record-ui); color: rgb(var(--record-ink)); }
 
-/* Her rule: quoted, set larger than the facts above it, with the mark's red as the bar —
-   the one place on this sheet where the record steps back and lets somebody else speak. */
-.hostsheet-rule { margin: 1.6rem 0 0; padding: 0 0 0 1rem; border-left: 3px solid rgb(var(--record-mark)); }
-.hostsheet-rule blockquote { margin: 0; font: 900 clamp(1.3rem, 5.6vw, 1.85rem)/1.18 var(--font-heading); letter-spacing: -.03em; color: rgb(var(--record-ink)); }
-.hostsheet-rule figcaption { margin-top: .7rem; font: 500 .82rem/1.55 var(--font-record-ui); color: rgb(var(--record-muted)); }
-
-.hostsheet-ask-free { font-weight: 700 !important; }
-
 .hostsheet-ask { background: rgb(var(--record-ink)); color: rgb(var(--record-paper)); margin-inline: -1rem; padding-inline: 1rem; }
 .hostsheet-ask h2, .hostsheet-ask p, .hostsheet-ask li, .hostsheet-ask a { color: rgb(var(--record-paper)); }
 .hostsheet-ask .hostsheet-kicker { color: rgb(var(--record-signal)); }

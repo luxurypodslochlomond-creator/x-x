@@ -1,22 +1,41 @@
 import React from 'react';
 
-// ── THE FIRST SCREEN, AND NOTHING ELSE ON IT ───────────────────────────────────
-// A host decides in about a minute, and what they decide on is not a brochure: it is
-// whether the thing in front of them is real. So the opening says what this is, who keeps
-// it, and what it costs a reader, in three lines. No adjectives, no mission statement, and
-// no ask yet — the ask comes after they know what they are looking at.
+// ── WHAT WE ARE, AND WHY ───────────────────────────────────────────────────────
+// Brian, 4 December: "we need a what we are bri and why… if not clear to me how can be
+// clear to anyone else… how do we give ourselves a chance of people getting involved
+// without saying unicorn."
+//
+// He is right, and the fault was the sheet's: it described a thing in the third person and
+// left the reason for it out entirely. So this is written in our own voice — we, not the
+// record — and it says the plain reason in plain words. No adjectives that would embarrass
+// anybody reading it, no claim that the thing is revolutionary, and nothing that sounds
+// like a pitch. A person should be able to read this screen and know what we are, why we
+// made it, and whether they want to be part of it.
 
 const reading = { fontFamily: 'var(--font-reading)' };
 
 export default function HostSheetOpening() {
   return (
     <section aria-labelledby="hostsheet-what" className="hostsheet-opening">
-      <p className="hostsheet-kicker">For a host · ninety seconds</p>
-      <h2 id="hostsheet-what">What this is</h2>
+      <p className="hostsheet-kicker">For a host</p>
+      <h2 id="hostsheet-what">What we are, and why</h2>
       <p style={reading} className="hostsheet-lead">
-        A public record of the climate. Solutions working where they are, and crises that need saying
-        out loud, each one dated, sourced and signed by the person who put it there.
+        We keep a public record of the climate. Solutions that are working where they are, and
+        crises that need saying out loud, each one dated, sourced and signed by the person who
+        put it there.
       </p>
+      <p style={reading}>
+        We made it because the work of fixing this is already happening, in thousands of places,
+        and most of it is never written down where anyone else can find it. And because a claim
+        about the climate should be kept next to the thing that backs it, in a place where any
+        reader can check it instead of taking somebody&rsquo;s word for it.
+      </p>
+      <p style={reading}>
+        That is the whole of it. We are not a campaign, not a news service, and not a company
+        selling something. We are a small community interest company in Scotland, and this is
+        the thing we have chosen to spend our time on.
+      </p>
+
       <dl className="hostsheet-facts">
         <div>
           <dt>Kept by</dt>
@@ -24,25 +43,17 @@ export default function HostSheetOpening() {
         </div>
         <div>
           <dt>Cost to a reader</dt>
-          <dd>Nothing. No account, no paywall, no advertising, and nothing can be paid into a better position.</dd>
+          <dd>Nothing. No account, no paywall, no advertising, and no way to pay for a better position.</dd>
         </div>
         <div>
           <dt>Run by</dt>
           <dd>UF51 CIC, a community interest company in Scotland.</dd>
         </div>
+        <div>
+          <dt>Paid for by</dt>
+          <dd>One host, carrying the cost of it being kept. That is what we are asking for.</dd>
+        </div>
       </dl>
-
-      {/* ── HER RULE, IN HER WORDS, BEFORE ANYBODY ASKS ABOUT MONEY ────────────────
-          Janine, 4 December, on what the record may charge for: "No fees / All free."
-          It is printed here because it is the first thing a host will want to know and
-          the last thing they should have to take our word for. Quoted, not paraphrased. */}
-      <figure className="hostsheet-rule">
-        <blockquote>&ldquo;No fees / All free.&rdquo;</blockquote>
-        <figcaption>
-          Janine M. H. Selendy, on what the record may charge for. Nothing on it is paid for:
-          not reading it, not adding to it, not keeping it.
-        </figcaption>
-      </figure>
     </section>
   );
 }

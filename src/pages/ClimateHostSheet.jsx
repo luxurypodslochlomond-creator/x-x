@@ -26,7 +26,7 @@ export default function ClimateHostSheet() {
       eyebrow="For a host"
       marker="Ninety seconds · then check it"
       title="Carry the record"
-      statement="What this is, what it costs to carry, what it has not got, and how to prove all of it without trusting anybody who built it."
+      statement="We keep a public record of the climate. Here is what it is, what it costs to keep, what we have not got, and how to check all of it without trusting us."
       returnTo="/TogetherChangeClimate"
       returnLabel="Back to the record"
       footer="Together we can change the course of climate change. Built in honour of Janine M. H. Selendy and Horizon International."
