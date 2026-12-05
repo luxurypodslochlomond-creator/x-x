@@ -26,12 +26,19 @@ const STYLES = [
 ];
 
 export default function GenerateLogoPage() {
-  const [mode, setMode] = useState('uf51');
+  // A cause's own mark arrives in the address, so the room opens with the thing already
+  // described rather than asking a child to type a brief. "logo" is an adult's word for a
+  // company's property; what a child makes here is a mark for something they care about,
+  // and the room's own placeholder has always said badge and mark.
+  const markFromAddress = typeof window === 'undefined'
+    ? ''
+    : (new URLSearchParams(window.location.search).get('mark') || '');
+  const [mode, setMode] = useState(markFromAddress ? 'custom' : 'uf51');
   const [isGenerating, setIsGenerating] = useState(false);
   const [logoUrl, setLogoUrl] = useState(null);
   const [error, setError] = useState(null);
 
-  const [customPrompt, setCustomPrompt] = useState('');
+  const [customPrompt, setCustomPrompt] = useState(markFromAddress);
   const [selectedStyle, setSelectedStyle] = useState('8bit');
   const [selectedPreset, setSelectedPreset] = useState(null);
 
