@@ -454,7 +454,7 @@ const LayoutInner = ({ children, currentPageName }) => {
       // only from inside the record, so the one thing everybody comes for had no door on
       // the front. It stands first now, free and ad-free, with the management tools behind
       // it rather than in front of it.
-      { title: "THE LIVING ROOM", url: "/ClimateMusic", icon: LivingRoomMark, highlight: true, description: "Music on for everybody · free · no ads" },
+      { title: "THE MUSIC ROOM", url: "/ClimateMusic", icon: LivingRoomMark, highlight: true, description: "Music on for everybody · free · no ads" },
       // The Studio is the door now, and ZAPP opens inside it — so a child who taps ZAPP
       // lands in a place with a masthead, a way out and a reason, rather than on a page
       // that could belong to anything.

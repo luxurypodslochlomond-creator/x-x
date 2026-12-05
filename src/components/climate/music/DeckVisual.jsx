@@ -8,7 +8,7 @@ export default function DeckVisual({ track, player }) {
   useMusicGlobe(player);
   return <div className="music-deck-visual">
     <header className="music-deck-heading">
-      <p className="music-room-kicker"><LivingRoomMark size={16} animate={false} />{track.theme ? 'The record’s theme' : 'The living room'}</p>
+      <p className="music-room-kicker"><LivingRoomMark size={16} animate={false} />{track.theme ? 'The record’s theme' : 'The music room'}</p>
       <h2 translate="no">{track.title}</h2>
       <p className="music-deck-artist" translate="no">{track.artist_name}</p>
     </header>

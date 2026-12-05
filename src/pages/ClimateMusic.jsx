@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { base44 } from '@/api/base44Client';
 import { createPageUrl } from '@/utils';
-import { Music, RefreshCw } from 'lucide-react';
+import { RefreshCw } from 'lucide-react';
 import ClimateRecordShell from '@/components/climate/ClimateRecordShell';
 import TrackPlate from '@/components/climate/music/TrackPlate';
 import MusicDeck from '@/components/climate/music/MusicDeck';
@@ -13,6 +13,7 @@ import RoomAlive from '@/components/climate/music/RoomAlive';
 import HeldPieces from '@/components/climate/music/HeldPieces';
 import Transmission from '@/components/climate/Transmission';
 import { givenStamp } from '@/components/climate/music/stamp';
+import { clock } from '@/components/climate/music/audioSpec';
 import '@/components/climate/music/living-room.css';
 
 // ── THE RECORD'S MUSIC ──────────────────────────────────────────────────────────
@@ -29,9 +30,13 @@ import '@/components/climate/music/living-room.css';
 // The band at the foot of the record is the same band, not a copy of it — one
 // component, drawn in both places.
 
-// A cultural check is a person hearing every piece, not a machine reading its title.
-// While it is being made, the record's own theme is the only music that stands.
-const MUSIC_HOLD = true;
+// ── THE MUSIC IS PUBLIC AGAIN ─────────────────────────────────────────────────────
+// It was held at Janine's asking on 9 November: every piece heard by a person before it
+// stood, against her test — no war symbols, nothing unkind, only what is positive. That
+// check was made, and on 5 December she said the music should be public now. So it is:
+// every published piece stands, and a keeper's own door (below) still lets a new one be
+// heard and stood, or taken down, by a person rather than by a machine.
+const MUSIC_HOLD = false;
 
 export default function ClimateMusic() {
   const [tracks, setTracks] = useState([]);
@@ -176,8 +181,8 @@ export default function ClimateMusic() {
       className="living-room-page"
       eyebrow="The record's music"
       marker="Given to the record · never sold · no plays counted, no cut taken"
-      title="THE LIVING ROOM"
-      statement="The room where music is put on for everybody. Free to hear, the master whole, the artist's name kept on it."
+      title="THE MUSIC ROOM"
+      statement="Music put on for everybody. Free to hear, the master whole, the artist's name kept on it."
       returnTo={createPageUrl('TogetherChangeClimate')}
       returnLabel="Back to the record"
     >
@@ -218,8 +223,10 @@ export default function ClimateMusic() {
           here, and the test is cultural — no war symbols, no unkind reference of any kind,
           only what is positive. Until a piece has passed that, it is held: nothing given is
           deleted, and only the record's own theme stands while the check is being made. */}
+      {/* The room's promise, said once, in the record's own voice — the same three things
+          the page's marker says at the top, because this is the whole of what it claims. */}
       <p className="mb-4 border-l-4 border-l-[#141210]/25 pl-3 text-[11px] font-mono leading-relaxed text-[#5a5246]">
-        Every piece is heard by a person first: no war symbols, nothing unkind, only what is positive.
+        Free to hear · the master whole · the artist&rsquo;s name kept on it. Nothing is sold here and no play is counted.
       </p>
 
       {loading ? (
@@ -257,37 +264,44 @@ export default function ClimateMusic() {
         )
       ) : (
         <>
-          {/* The rail — only when there is more than one track to choose between. */}
+          {/* ── THE SHELF ────────────────────────────────────────────────────────────
+              Brian, 5 December: the room "feels flat… the visual doesn't feel coolasfuck".
+              The shelf was the reason as much as anything: a bordered box of 12px mono rows,
+              which is the shape of a file manager, not of a room with music in it.
+              So it is a shelf of records now — a number, the title at a size you can read
+              from across the room, the hand that made it, how long it runs, and one hairline
+              between them. No box and no card, because nothing on this record is a card. */}
           {tracks.length > 1 && (
-            <div className="mb-4 border-2 border-[#141210]/15 bg-[#efe7d6]">
-              {tracks.map((track) => {
+            <ol className="music-shelf">
+              {tracks.map((track, index) => {
                 const on = track.id === activeId;
                 return (
-                  <button
-                    key={track.id}
-                    onClick={() => {
-                      setActiveId(track.id);
-                      // The sphere is the head of the page: choosing a track brings you back
-                      // to it, so what you picked is the thing you are looking at.
-                      document.getElementById('music-deck')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }}
-                    className={`w-full flex items-center gap-3 px-3 py-3 min-h-[52px] text-left border-b border-[#141210]/10 last:border-b-0 transition-colors ${
-                      on ? 'bg-[#141210] text-[#efe7d6]' : 'text-[#141210] active:bg-[#141210]/10'
-                    }`}
-                  >
-                    <Music className={`w-4 h-4 flex-shrink-0 ${on ? 'text-[#e2602a]' : 'text-[#5a5246]'}`} />
-                    <span className="flex-1 min-w-0">
-                      <span className="block text-[12px] font-black font-mono uppercase truncate">{track.title}</span>
-                      <span className={`block text-[10px] font-mono truncate ${on ? 'text-[#efe7d6]/60' : 'text-[#5a5246]'}`}>
-                        {track.artist_name}
-                        {givenStamp(track.created_date, 'short') ? ` · ${givenStamp(track.created_date, 'short')}` : ''}
-                        {track.seconds ? ` · ${Math.floor(track.seconds / 60)}:${String(Math.round(track.seconds % 60)).padStart(2, '0')}` : ''}
+                  <li key={track.id}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveId(track.id);
+                        // The deck is the head of the page: choosing a track brings you back
+                        // to it, so what you picked is the thing you are looking at.
+                        document.getElementById('music-deck')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      }}
+                      aria-current={on ? 'true' : undefined}
+                      className={`music-shelf-row${on ? ' is-on' : ''}`}
+                    >
+                      <span className="music-shelf-num">{String(index + 1).padStart(2, '0')}</span>
+                      <span className="music-shelf-words">
+                        <span className="music-shelf-title" translate="no">{track.title}</span>
+                        <span className="music-shelf-by" translate="no">
+                          {track.artist_name}
+                          {givenStamp(track.created_date, 'short') ? ` · given ${givenStamp(track.created_date, 'short')}` : ''}
+                        </span>
                       </span>
-                    </span>
-                  </button>
+                      <span className="music-shelf-time">{track.seconds ? clock(track.seconds) : ''}</span>
+                    </button>
+                  </li>
                 );
               })}
-            </div>
+            </ol>
           )}
 
           <TrackPlate track={active} wordsInPlayer />

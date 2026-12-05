@@ -63,6 +63,24 @@
   .music-deck-field { height: 25rem; }
   .music-room-idle-copy { padding: 2rem; }
 }
+/* ── THE SHELF ──────────────────────────────────────────────────────────────────
+   One row per piece, drawn in the record's own hand: a number in the signal red, the title
+   at display size, the artist under it, the running time at the edge. The chosen piece fills
+   with ink, the way the record marks a thing it has picked up. No box, no card, no shadow. */
+.music-shelf { list-style: none; margin: 0 0 1.6rem; padding: 0; border-top: 3px solid rgb(var(--record-ink)); }
+.music-shelf li { border-bottom: 1px solid rgb(var(--record-ink) / .22); }
+.music-shelf-row { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) auto; align-items: baseline; gap: .8rem; width: 100%; padding: .95rem .15rem; background: transparent; border: 0; border-radius: 0; text-align: left; color: rgb(var(--record-ink)); transition: background .18s ease, color .18s ease, padding .18s ease; }
+.music-shelf-row:hover { background: rgb(var(--record-ink) / .05); }
+.music-shelf-row.is-on { background: rgb(var(--record-ink)); color: rgb(var(--record-paper)); padding-inline: .85rem; }
+.music-shelf-num { font: 700 .7rem/1 ui-monospace, monospace; letter-spacing: .08em; color: rgb(var(--record-mark)); }
+.music-shelf-words { display: grid; gap: .32rem; min-width: 0; }
+.music-shelf-title { font: 900 clamp(1.3rem, 4.6vw, 2.05rem)/1.02 var(--font-heading); letter-spacing: -.045em; text-transform: uppercase; overflow-wrap: anywhere; }
+.music-shelf-by { font: 600 .68rem/1.4 var(--font-record-ui); letter-spacing: .1em; text-transform: uppercase; color: rgb(var(--record-muted)); overflow-wrap: anywhere; }
+.music-shelf-row.is-on .music-shelf-by { color: rgb(var(--record-paper) / .62); }
+.music-shelf-time { font: 500 .72rem/1 ui-monospace, monospace; color: rgb(var(--record-muted)); font-variant-numeric: tabular-nums; }
+.music-shelf-row.is-on .music-shelf-time { color: rgb(var(--record-paper) / .7); }
+.music-shelf-row:focus-visible { outline: 3px solid rgb(var(--record-mark)); outline-offset: 3px; }
+@media (min-width: 900px) { .music-shelf-row { padding-block: 1.1rem; } }
 @media (prefers-reduced-motion: reduce) {
   .music-deck *, .music-room-idle * { scroll-behavior: auto !important; }
 }
