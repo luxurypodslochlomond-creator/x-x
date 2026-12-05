@@ -30,7 +30,6 @@ const when = (d) => {
 
 export default function ClimateChecking({ plain = false, onChange }) {
   const compact = useKeeperMobile() && plain;
-  const Entry = compact ? 'details' : 'div';
   const RecordNote = compact ? 'details' : React.Fragment;
   const [me, setMe] = useState(null);
   const [entries, setEntries] = useState([]);
@@ -39,6 +38,7 @@ export default function ClimateChecking({ plain = false, onChange }) {
   const [error, setError] = useState('');
   const [drafts, setDrafts] = useState({});
   const [saving, setSaving] = useState(null);
+  const [skipped, setSkipped] = useState([]);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -63,6 +63,21 @@ export default function ClimateChecking({ plain = false, onChange }) {
   }, []);
 
   useEffect(() => { load(); }, [load]);
+
+  // ── ONE ENTRY AT A TIME ───────────────────────────────────────────────────────────
+  // Brian, 5 December: "there seems like walls of text". He was right, and the cause was not
+  // one long paragraph — it was seven entries stacked, each carrying its own paragraph, a
+  // source button, three answers and small print, so the queue read as a document rather than
+  // as work. A volunteer's job is one entry: open the source, say what you find, next.
+  //
+  // So the room shows the entry in front of them and the count behind it. "Skip" moves that
+  // entry to the back of the line in this browser only — it writes nothing, and the entry is
+  // still waiting for somebody else, which matters when three people are checking at once.
+  const queue = [...entries].sort(
+    (a, b) => (skipped.includes(a.id) ? 1 : 0) - (skipped.includes(b.id) ? 1 : 0),
+  );
+  const current = queue[0];
+  const rest = queue.length - 1;
 
   const setDraft = (id, patch) =>
     setDrafts((p) => ({ ...p, [id]: { ...(p[id] || {}), ...patch } }));
@@ -166,6 +181,10 @@ export default function ClimateChecking({ plain = false, onChange }) {
     );
   }
 
+  const entry = current;
+  const d = entry ? (drafts[entry.id] || {}) : {};
+  const already = entry ? checks.filter((c) => c.entry_id === entry.id) : [];
+
   return (
     <div className={plain ? '' : 'min-h-screen bg-record-paper pb-24'}>
       <div className={plain ? '' : 'max-w-2xl mx-auto px-4 pt-8'}>
@@ -175,19 +194,15 @@ export default function ClimateChecking({ plain = false, onChange }) {
         {/* The two words, above the queue rather than in a glossary somewhere else: a
             volunteer should not have to leave the work to find out what she is called. */}
         {plain && <TwoWordsBand className="mb-4" />}
-        {/* Inside the keeper's room this is part of a page, not a page of its own: the
-            headline steps down so the work is the loudest thing on the screen. */}
-        {/* Inside the room the sentence above has already told her what she is doing. A
-            second heading saying it again was the "two headers stacked" the page wore. */}
         {!plain && (
           <h1 className="font-black text-record-ink text-2xl leading-tight mb-2" style={{ fontFamily: 'var(--font-reading)' }}>
             {me?.name ? `${me.name}, open the source and say what you find.` : 'Open the source and say what you find.'}
           </h1>
         )}
-        <p className={plain ? 'text-[13.5px] text-record-ink/75 leading-relaxed mb-1' : 'text-sm text-record-ink/75 leading-relaxed mb-1'} style={{ fontFamily: 'var(--font-reading)' }}>
-          {compact ? 'Does the source support this entry?' : plain
-            ? 'Open the link, then say what you find. Nothing here publishes or edits anything.'
-            : 'Nothing here publishes, edits or deletes an entry. You say whether the link opens and whether it says what the entry claims, and a custodian decides with your words in front of them.'}
+        {/* One line, not a paragraph. Everything else a volunteer needs to know is said
+            beside the entry it is about, where it is read. */}
+        <p className="text-[13.5px] text-record-ink/75 leading-relaxed mb-1" style={{ fontFamily: 'var(--font-reading)' }}>
+          {compact ? 'Does the source support this entry?' : 'Open the link, then say what you find. Nothing here publishes or edits anything.'}
         </p>
         {/* Whose word this is. The row has carried the keeper's address since the place was
             given and it was never shown to the person it is about, so a volunteer arrived on
@@ -197,18 +212,11 @@ export default function ClimateChecking({ plain = false, onChange }) {
             {me.invited_by} put your name on this list.
           </p>
         )}
-        {!plain && (
-          <p className="text-[12px] text-record-muted mb-5" style={{ fontFamily: 'var(--font-reading)' }}>
-            {entries.length} {entries.length === 1 ? 'entry is' : 'entries are'} waiting · signed as {me?.name}
+        {entries.length > 0 && (
+          <p className="text-[12px] text-record-muted mb-4" style={{ fontFamily: 'var(--font-reading)' }}>
+            {rest > 0 ? `This one, then ${rest} more waiting` : 'The last one waiting'} · signed as {me?.name}
           </p>
         )}
-
-        {/* A checker with a question should not have to leave the queue to ask it — nor wait
-            for anybody's inbox. It sits above the work, answered from the record's own manual
-            in whatever tongue they are reading in, typed or spoken. */}
-        <div className="mt-4">
-          <AskTheRecord suggestions={['What does a witness actually do?', 'Who decides after my note?', 'Can I publish anything myself?']} />
-        </div>
 
         {error && error !== 'not_a_checker' && (
           <p className="text-[12.5px] text-record-red border-l-4 border-l-record-red pl-3 mb-5 leading-snug" style={{ fontFamily: 'var(--font-reading)' }}>{error}</p>
@@ -222,139 +230,140 @@ export default function ClimateChecking({ plain = false, onChange }) {
           </div>
         )}
 
-        <div className="space-y-3">
-          {entries.map((entry, index) => {
-            const d = drafts[entry.id] || {};
-            const already = checks.filter((c) => c.entry_id === entry.id);
-            return (
-              <Entry key={entry.id} className="room-check-entry bg-record-bone border-2 border-record-ink/20 p-3" {...(compact ? { open: index === 0, name: 'keeper-sources' } : {})}>
-                {compact ? (
-                  <summary className="room-check-summary">
-                    <span><span className="room-check-kind">{[entry.source_name || entry.type, when(entry.created_date)].filter(Boolean).join(' · ')}</span><span className="room-check-title">{entry.title}</span></span>
-                    <span className="room-check-toggle" aria-hidden="true" />
-                  </summary>
-                ) : <>
-                  <p className="text-[10.5px] font-mono uppercase tracking-[0.16em] text-record-muted mb-1.5">
-                    {entry.type === 'group' ? 'group' : entry.type}{entry.source_name ? ` · ${entry.source_name}` : ''}
-                  </p>
-                  {/* The date, and which job this is. The queue runs oldest first, so the date
-                      is the explanation for the order — and "waiting to go on" and "on the
-                      record" are two different promises being asked of a volunteer. */}
-                  <p className="text-[11px] text-record-muted mb-1.5" style={{ fontFamily: 'var(--font-reading)' }}>
-                    {entry.state === 'on_record'
-                      ? `On the record since ${when(entry.created_date)} · nobody has looked yet`
-                      : `Waiting to go on · sent in ${when(entry.created_date)}`}
-                  </p>
-                  <h2 className="text-record-ink text-[17px] leading-snug mb-2" style={{ fontFamily: 'var(--font-reading)', fontWeight: 600 }}>{entry.title}</h2>
-                </>}
-                <div className={compact ? 'room-check-body' : ''}>
-                {entry.body && entry.body !== entry.title && (compact ? <KeeperEntryText text={entry.body} /> :
-                  <p className="text-[14.5px] text-record-ink/85 leading-[1.65] mb-3 line-clamp-4" style={{ fontFamily: 'var(--font-reading)' }}>{entry.body}</p>
-                )}
+        {entry && (
+          <div className="room-check-entry bg-record-bone border-2 border-record-ink/20 p-3">
+            <p className="text-[10.5px] font-mono uppercase tracking-[0.16em] text-record-muted mb-1.5">
+              {entry.type === 'group' ? 'group' : entry.type}{entry.source_name ? ` · ${entry.source_name}` : ''}
+            </p>
+            {/* The date, and which job this is. The queue runs oldest first, so the date is the
+                explanation for the order — and "waiting to go on" and "on the record" are two
+                different promises being asked of a volunteer. */}
+            <p className="text-[11px] text-record-muted mb-1.5" style={{ fontFamily: 'var(--font-reading)' }}>
+              {entry.state === 'on_record'
+                ? `On the record since ${when(entry.created_date)} · nobody has looked yet`
+                : `Waiting to go on · sent in ${when(entry.created_date)}`}
+            </p>
+            <h2 className="text-record-ink text-[19px] leading-snug mb-2" style={{ fontFamily: 'var(--font-reading)', fontWeight: 600 }}>{entry.title}</h2>
 
-                {entry.source_url ? (
-                  <a
-                    href={entry.source_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="room-source-link inline-flex items-center gap-2 min-h-[44px] px-3.5 mb-3 border-2 border-record-ink text-[13px] font-semibold text-record-ink active:bg-record-ink active:text-record-paper"
-                    style={{ fontFamily: 'var(--font-reading)' }}
+            {entry.body && entry.body !== entry.title && (compact ? <KeeperEntryText text={entry.body} /> :
+              <p className="text-[14.5px] text-record-ink/85 leading-[1.65] mb-3 line-clamp-4" style={{ fontFamily: 'var(--font-reading)' }}>{entry.body}</p>
+            )}
+
+            {entry.source_url ? (
+              <a
+                href={entry.source_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="room-source-link inline-flex items-center gap-2 min-h-[44px] px-3.5 mb-3 border-2 border-record-ink text-[13px] font-semibold text-record-ink active:bg-record-ink active:text-record-paper"
+                style={{ fontFamily: 'var(--font-reading)' }}
+              >
+                <ExternalLink className="w-3.5 h-3.5" /> Open the source
+              </a>
+            ) : (
+              // A comment has nothing to open, so it is not a fault and it must not be
+              // printed in the record's warning red. It asks for the same thing in the
+              // same words, quietly: read it, then say what you make of it.
+              <p className="text-[12.5px] text-record-muted leading-snug mb-2.5" style={{ fontFamily: 'var(--font-reading)' }}>
+                No link on this one — read the words, then say what you make of them.
+              </p>
+            )}
+
+            {already.length > 0 && (
+              <div className="border-l-4 border-l-record-ink/30 bg-record-paper/60 pl-2 py-1 mb-3">
+                {already.map((c) => (
+                  <p key={c.id} className="text-[12.5px] text-record-ink/75 leading-[1.6]" style={{ fontFamily: 'var(--font-reading)' }}>
+                    <span className="font-semibold">{WORD[c.verdict] || c.verdict} · {c.checker_name}</span>
+                    {c.note ? ` — ${c.note}` : ''}
+                  </p>
+                ))}
+              </div>
+            )}
+
+            {/* ── THREE ANSWERS, ONE ROW ─────────────────────────────────────────
+                Four full-width buttons stacked under every entry made one comment taller
+                than the phone, and the last of them sat there greyed out looking broken
+                because nothing had been chosen yet. The three answers fit across a hand;
+                the note and the save only appear once there is something to save. */}
+            <div className="room-check-answers grid grid-cols-3 gap-1.5">
+              {ANSWERS.map(({ id, short, tone, Icon }) => {
+                const on = d.verdict === id;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => setDraft(entry.id, { verdict: id })}
+                    aria-pressed={on}
+                    className="flex min-h-[44px] flex-col items-center justify-center gap-0.5 border px-1 py-1.5 text-[11.5px] leading-none transition-colors active:opacity-70"
+                    style={{
+                      fontFamily: 'var(--font-reading)',
+                      borderColor: on ? tone : 'rgba(26,22,18,0.28)',
+                      color: on ? '#f4efe4' : tone,
+                      background: on ? tone : 'transparent',
+                    }}
                   >
-                    <ExternalLink className="w-3.5 h-3.5" /> Open the source
-                  </a>
-                ) : (
-                  // A comment has nothing to open, so it is not a fault and it must not be
-                  // printed in the record's warning red. It asks for the same thing in the
-                  // same words, quietly: read it, then say what you make of it.
-                  <p className="text-[12.5px] text-record-muted leading-snug mb-2.5" style={{ fontFamily: 'var(--font-reading)' }}>
-                    No link on this one — read the words, then say what you make of them.
-                  </p>
-                )}
+                    <Icon className="h-3.5 w-3.5" />
+                    {short}
+                  </button>
+                );
+              })}
+            </div>
 
-                {already.length > 0 && (
-                  <div className="border-l-4 border-l-record-ink/30 bg-record-paper/60 pl-2 py-1 mb-3">
-                    {already.map((c) => (
-                      <p key={c.id} className="text-[12.5px] text-record-ink/75 leading-[1.6]" style={{ fontFamily: 'var(--font-reading)' }}>
-                        <span className="font-semibold">{WORD[c.verdict] || c.verdict} · {c.checker_name}</span>
-                        {c.note ? ` — ${c.note}` : ''}
-                      </p>
-                    ))}
-                  </div>
-                )}
+            {d.verdict && (
+              <div className="mt-2">
+                <textarea
+                  value={d.note || ''}
+                  onChange={(e) => setDraft(entry.id, { note: e.target.value })}
+                  rows={2}
+                  aria-label="Your checking note"
+                  placeholder={
+                    d.verdict === 'holds'
+                      ? 'Anything worth adding (optional).'
+                      : 'What did you find? A few words is enough.'
+                  }
+                  className="w-full min-h-[44px] p-2.5 text-[15px] bg-record-paper border border-record-ink/25 text-record-ink mb-1.5"
+                  style={{ fontFamily: 'var(--font-reading)' }}
+                />
+                <button
+                  type="button"
+                  onClick={() => save(entry)}
+                  disabled={saving === entry.id}
+                  className="room-check-save w-full min-h-[44px] bg-record-ink text-record-paper text-[14px] font-semibold active:opacity-80 disabled:opacity-50"
+                  style={{ fontFamily: 'var(--font-reading)' }}
+                >
+                  {saving === entry.id ? 'Saving…' : 'Save my note'}
+                </button>
+              </div>
+            )}
 
-                {/* ── THREE ANSWERS, ONE ROW ─────────────────────────────────────────
-                    Four full-width buttons stacked under every entry made one comment taller
-                    than the phone, and the last of them sat there greyed out looking broken
-                    because nothing had been chosen yet. The three answers fit across a hand;
-                    the note and the save only appear once there is something to save, so the
-                    card is never more form than it is entry. */}
-                <div className="room-check-answers grid grid-cols-3 gap-1.5">
-                  {ANSWERS.map(({ id, short, tone, Icon }) => {
-                    const on = d.verdict === id;
-                    return (
-                      <button
-                        key={id}
-                        type="button"
-                        onClick={() => setDraft(entry.id, { verdict: id })}
-                        aria-pressed={on}
-                        className="flex min-h-[44px] flex-col items-center justify-center gap-0.5 border px-1 py-1.5 text-[11.5px] leading-none transition-colors active:opacity-70"
-                        style={{
-                          fontFamily: 'var(--font-reading)',
-                          borderColor: on ? tone : 'rgba(26,22,18,0.28)',
-                          color: on ? '#f4efe4' : tone,
-                          background: on ? tone : 'transparent',
-                        }}
-                      >
-                        <Icon className="h-3.5 w-3.5" />
-                        {short}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {d.verdict ? (
-                  <div className="mt-2">
-                    <textarea
-                      value={d.note || ''}
-                      onChange={(e) => setDraft(entry.id, { note: e.target.value })}
-                      rows={2}
-                      aria-label="Your checking note"
-                      placeholder={
-                        d.verdict === 'holds'
-                          ? 'Anything worth adding (optional).'
-                          : 'What did you find? A few words is enough.'
-                      }
-                      className="w-full min-h-[44px] p-2.5 text-[15px] bg-record-paper border border-record-ink/25 text-record-ink mb-1.5"
-                      style={{ fontFamily: 'var(--font-reading)' }}
-                    />
-                    <button
-                      type="button"
-                      onClick={() => save(entry)}
-                      disabled={saving === entry.id}
-                      className="room-check-save w-full min-h-[44px] bg-record-ink text-record-paper text-[14px] font-semibold active:opacity-80 disabled:opacity-50"
-                      style={{ fontFamily: 'var(--font-reading)' }}
-                    >
-                      {saving === entry.id ? 'Saving…' : 'Save my note'}
-                    </button>
-                  </div>
-                ) : !compact ? (
-                  <p className="mt-1.5 text-[12px] text-record-muted" style={{ fontFamily: 'var(--font-reading)' }}>
-                    Pick one of the three and a box appears for your words.
-                  </p>
-                ) : null}
-                </div>
-              </Entry>
-            );
-          })}
-        </div>
+            {/* Not a decision, and it writes nothing: it only puts this one at the back of
+                this browser's line, for an entry somebody cannot judge today. */}
+            {rest > 0 && (
+              <button
+                type="button"
+                onClick={() => setSkipped((s) => [...s, entry.id])}
+                className="mt-2 w-full min-h-[40px] text-[12.5px] text-record-muted underline"
+                style={{ fontFamily: 'var(--font-reading)' }}
+              >
+                Not today — show me the next one
+              </button>
+            )}
+          </div>
+        )}
 
         <button
           onClick={load}
-          className="mt-8 inline-flex min-h-[40px] items-center gap-2 text-[13px] text-record-muted"
+          className="mt-6 inline-flex min-h-[40px] items-center gap-2 text-[13px] text-record-muted"
           style={{ fontFamily: 'var(--font-reading)' }}
         >
           <RefreshCw className="w-3.5 h-3.5" /> Look again
         </button>
+
+        {/* A question used to sit above the queue and pushed the work down the screen. It
+            belongs under the entry, where a volunteer has just met the thing she wants to
+            ask about — and it answers from the record's own manual, typed or spoken. */}
+        <div className="mt-4">
+          <AskTheRecord suggestions={['What does a witness actually do?', 'Who decides after my note?', 'Can I publish anything myself?']} />
+        </div>
 
         {/* A checker's other job is her own work — an initiative of her own to put in. There
             is no publishing button here by design, so this is the way to the open door, one
