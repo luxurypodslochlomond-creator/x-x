@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import ZappVoiceInput from '@/components/zapp/ZappVoiceInput';
+import ZappPlanetIdeas from '@/components/zapp/ZappPlanetIdeas';
 
 const QUICK_IDEAS = [
   {
@@ -333,6 +334,9 @@ export default function ZappCreator({ onSubmit, onBreakItDown }) {
           ))}
         </div>
       </motion.div>
+
+      {/* The six the planet actually needs, in the same instant-build shape as the games. */}
+      <ZappPlanetIdeas onSubmit={onSubmit} />
 
       <p className="text-white/20 text-xs mt-6 font-mono text-center pb-4">
         no account needed · ideas checked for safety · first name optional

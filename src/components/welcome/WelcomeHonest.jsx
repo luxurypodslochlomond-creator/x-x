@@ -36,7 +36,11 @@ export default function WelcomeHonest() {
           <p>We use AI — but not to hook you, harvest your data, or keep you dependent. Most of what's here works without an account, without your data, and offline.</p>
           <p>We won't claim frequencies cure anything. What the research shows — masking tinnitus, supporting relaxation, matching known psychoacoustic patterns — we link every source. You decide.</p>
           <p>AI51 is not a therapist or doctor. It's just genuinely good to talk to and won't bullshit you or try to keep you hooked.</p>
-          <p className="text-[#1a1612] font-bold font-mono">Small team. Real problems. Zero extraction. ♾️</p>
+          {/* Brian, 5 December: "small outfit in Scotland — can we change to MADE IN SCOTLAND
+              FROM PHOTONS". It is the truer line and the better one: two people, a hill, and
+              nothing but light coming in. It also stops the sentence sounding like a company
+              apologising for its size. */}
+          <p className="text-[#1a1612] font-bold font-mono">MADE IN SCOTLAND FROM PHOTONS · zero extraction ♾️</p>
           <div className="flex gap-3 pt-2 flex-wrap">
             <Link to={createPageUrl('Whitepaper')} className="text-[#b3261e] hover:text-[#1a1612] font-mono text-xs underline">Technical Whitepaper</Link>
             <Link to="/ClimateMethod" className="text-[#b3261e] hover:text-[#1a1612] font-mono text-xs underline">How the record is made</Link>
