@@ -56,7 +56,9 @@ export default function ClimateCommentSection({ entryId, entryType }) {
       setSubmitted(true);
       setName(''); setEmail(''); setContent('');
     } catch (err) {
-      setError('Something went wrong. Please try again.');
+      // Same repair as the two doors above: the record's refusal, in the record's words.
+      const said = err?.response?.data?.error || err?.data?.error || '';
+      setError(typeof said === 'string' && said ? said : 'That did not send. Your words are still in the box — try again.');
     } finally {
       setSubmitting(false);
     }

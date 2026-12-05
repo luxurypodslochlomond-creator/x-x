@@ -94,8 +94,12 @@ export default function NewsSubmitForm({ onClose, onSent, initialKind, returnLab
       const res = await base44.functions.invoke('climateSubmitReview', { type: 'news', data: form });
       setPublished(res?.data?.status === 'published');
       setSent(true);
-    } catch {
-      setError('Something went wrong. Please try again.');
+    } catch (err) {
+      // The record's own words, not ours — the same repair the record's own door had. The
+      // turnstile and the keeper's ceiling both say something useful when they stop you,
+      // and "something went wrong" turned an honest limit into a broken page.
+      const said = err?.response?.data?.error || err?.data?.error || '';
+      setError(typeof said === 'string' && said ? said : 'That did not send. Everything you wrote is still on this sheet — try again.');
     } finally {
       setSubmitting(false);
     }
