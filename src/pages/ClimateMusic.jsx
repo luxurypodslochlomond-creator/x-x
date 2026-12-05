@@ -30,12 +30,12 @@ import '@/components/climate/music/living-room.css';
 // The band at the foot of the record is the same band, not a copy of it — one
 // component, drawn in both places.
 
-// ── THE MUSIC IS PUBLIC AGAIN ─────────────────────────────────────────────────────
-// It was held at Janine's asking on 9 November: every piece heard by a person before it
-// stood, against her test — no war symbols, nothing unkind, only what is positive. That
-// check was made, and on 5 December she said the music should be public now. So it is:
-// every published piece stands, and a keeper's own door (below) still lets a new one be
-// heard and stood, or taken down, by a person rather than by a machine.
+// ── THE ROOM IS OPEN, AND ONLY WHAT A PERSON STOOD STANDS ────────────────────────
+// Brian, 5 December: the music in this room is for Dillon's new record he is making, and
+// not for the rest of the catalogue "at the moment". So the room carries what a person has
+// actually stood here, and nothing else. The twenty older masters are still on the record,
+// whole and untouched, as drafts — not deleted, not turned away, simply not up. Dillon's
+// record is stood the same way, one piece at a time, and for now it is the only music here.
 const MUSIC_HOLD = false;
 
 export default function ClimateMusic() {
@@ -70,12 +70,11 @@ export default function ClimateMusic() {
     setLoading(true);
     try {
       const query = { status: 'published' };
-      // ── HELD AT JANINE'S ASKING, 9 NOVEMBER 2026 ──
-      // "Music needs to be checked for cultural sensitivity… no war symbols, no unkind
-      // references of any kind, only positive." Until each piece has been heard by a
-      // person against that test, only the record's own theme stands. Nothing is deleted:
-      // every track given is still on the record, whole and untouched, waiting. Turn this
-      // off (or set theme on the pieces that have passed) and they stand again.
+      // ── NOTHING GOES UP BECAUSE IT WAS GIVEN ──
+      // A piece stands here when a person has stood it. So the room asks for published
+      // pieces and only published pieces — which today means Dillon's new record, and
+      // nothing else. The older masters stay drafts on the record, whole and untouched.
+      // Turning this back on would narrow the room to the record's own theme alone.
       if (MUSIC_HOLD) query.theme = true;
       if (kind) query.kind = kind;
       const asked = word.trim();
@@ -168,9 +167,10 @@ export default function ClimateMusic() {
   // ── THE ROOM IS CALLED WHAT IT IS ─────────────────────────────────────────────
   // Brian, 3 December: "FORK is daft what's it bri". He was right, and the word was mine,
   // not his. A fork is a decision about a file; this is a room where music is put on for
-  // people and nobody is charged at the door. So it is the living room — the one in a
-  // house where the records are, where somebody puts a track on for everybody else.
-  // It needs no explaining, which is the test every word on this record has to pass.
+  // people and nobody is charged at the door. It was called the living room for two days
+  // and Brian, 5 December: "the living room sounds odd too bro" — he was right again. It
+  // is the music room. The plainest name for the plainest thing, which is the test every
+  // word on this record has to pass.
   //
   // The way in still says Music, because a cold reader has to be able to find it.
   return (
@@ -239,9 +239,7 @@ export default function ClimateMusic() {
           <div className="border-2 border-[#141210]/15 bg-[#efe7d6] px-4 py-10 text-center">
             <p className="text-[12px] font-black font-mono uppercase text-[#141210]">Nothing on the record holds that</p>
             <p className="text-[11px] font-mono text-[#5a5246] mt-2 leading-relaxed">
-              {MUSIC_HOLD
-                ? 'While the check is being made, only the record\u2019s theme stands here.'
-                : 'Try an artist\u2019s name, a word from a title, or the kind of piece it is.'}
+              Try an artist&rsquo;s name, a word from a title, or the kind of piece it is.
             </p>
             <button
               onClick={() => { setWord(''); setKind(''); }}
