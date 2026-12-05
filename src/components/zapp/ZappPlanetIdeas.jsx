@@ -87,11 +87,11 @@ export default function ZappPlanetIdeas({ onSubmit }) {
     <motion.div
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, delay: 0.28 }}
-      className="w-full max-w-2xl mt-10"
+      transition={{ duration: 0.4, delay: 0.18 }}
+      className="w-full max-w-2xl mt-8"
     >
       <div className="flex items-baseline justify-between gap-4 flex-wrap mb-1">
-        <p className="text-white/25 text-xs font-black tracking-widest uppercase">
+        <p className="text-[#f4efe4]/80 text-sm font-black tracking-widest uppercase">
           the planet needs builders
         </p>
         <p className="text-[#e2602a]/70 text-[10px] font-mono uppercase tracking-widest">
@@ -101,12 +101,22 @@ export default function ZappPlanetIdeas({ onSubmit }) {
 
       {/* The record's own three doors, said plainly, so a child leaves with the shape of
           the argument and not just a nice feeling about bees. */}
-      <p className="text-white/35 text-xs mb-3 leading-relaxed">
+      <p className="text-white/45 text-xs mb-3 leading-relaxed">
         Every one of these is a real thing happening now. Pick a door:
       </p>
-      <div className="flex flex-wrap gap-x-4 gap-y-1 mb-4">
+      <div className="flex flex-wrap gap-2 mb-4">
         {Object.entries(DOORS).map(([key, d]) => (
-          <span key={key} className="text-[10px] font-mono uppercase tracking-widest" style={{ color: d.colour }}>
+          <span
+            key={key}
+            className="px-2 py-1 font-mono uppercase"
+            style={{
+              fontSize: 9,
+              letterSpacing: '0.16em',
+              color: d.colour,
+              border: `1px solid ${d.colour}55`,
+              borderRadius: 4,
+            }}
+          >
             {d.word} · {d.note}
           </span>
         ))}
@@ -129,8 +139,8 @@ export default function ZappPlanetIdeas({ onSubmit }) {
                 background: 'rgba(244,239,228,0.04)',
                 border: `1.5px solid ${door.colour}55`,
                 borderRadius: 18,
-                padding: '14px 14px 12px',
-                minHeight: 128,
+                padding: '15px 14px 13px',
+                minHeight: 142,
                 boxShadow: `0 8px 28px ${door.colour}18`,
               }}
             >
@@ -145,7 +155,7 @@ export default function ZappPlanetIdeas({ onSubmit }) {
               </div>
               <span
                 className="font-black leading-tight whitespace-pre-line mt-3"
-                style={{ fontSize: 11, letterSpacing: '0.04em', color: '#f4efe4' }}
+                style={{ fontSize: 12, letterSpacing: '0.04em', color: '#f4efe4' }}
               >
                 {item.label}
               </span>
