@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { base44 } from '@/api/base44Client';
 import { Check, ImagePlus } from 'lucide-react';
 import RecordSheet from '@/components/climate/submit/RecordSheet';
-import Field, { fieldClass, hintClass } from '@/components/climate/submit/Field';
+import Field, { fieldClass } from '@/components/climate/submit/Field';
 import { useBodyScrollLock } from '@/hooks/useBodyScrollLock';
 
 // A photograph straight from a camera is often 10–20 MB. On a phone that is the
@@ -134,7 +134,7 @@ export default function ClimatePhotoForm({ onSaved, onClose }) {
         </div>
       </div>
 
-      <div className="contribution-footer sticky bottom-0 z-10 -mx-0 mt-0 px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] bg-[#efe7d6]/97 backdrop-blur border-t border-[#141210]/20">
+      <div className="contribution-footer sticky bottom-0 z-10 px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] bg-[#efe7d6]/97 backdrop-blur border-t border-[#141210]/20">
         <button
           type="button"
           onClick={handleSave}
