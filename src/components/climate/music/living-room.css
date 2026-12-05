@@ -12,6 +12,9 @@
 .music-deck-field::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgb(var(--record-ink) / .3), transparent 30%, transparent 70%, rgb(var(--record-ink) / .45)); }
 .music-deck-trail, .music-deck-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .music-deck-canvas { opacity: 0; }
+/* The mark steps back while the drawing runs — see DeckVisual. */
+.music-deck-field-mark { transition: opacity .5s ease, transform .5s ease; }
+.music-deck-field-mark--quiet { opacity: .14; transform: scale(.5); }
 .music-deck-field-mark { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: rgb(var(--record-paper)); z-index: 1; }
 .living-room-page .music-deck-visual-caption { margin: 0; padding: .55rem 1.1rem; font: 500 .66rem/1.5 var(--font-record-ui) !important; color: rgb(var(--record-muted)); border-bottom: 1px solid rgb(var(--record-ink) / .2); }
 .music-deck-controls { padding: 1rem 1.1rem 1.4rem; }

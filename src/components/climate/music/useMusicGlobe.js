@@ -1,218 +1,87 @@
 import { useEffect } from 'react';
-import * as THREE from 'three';
 
-// ── THE FIELD ───────────────────────────────────────────────────────────────────
-// Not a ball in a box. The shell of light is larger than the frame, so it leaves by the
-// top and the bottom and there is no edge to look at: you are standing in the field, not
-// watching an object. No outline, no ring, no drawn circle.
+// ── THE READING, DRAWN IN INK ───────────────────────────────────────────────────
+// The picture on a track was thirteen thousand points of light in a shell of their own:
+// beautiful, and a thing you watch rather than a thing the music made. Brian, 5 December:
+// "the music visual needs coolasfuck as well" — and the caption under it has been
+// promising "a reading of this sound, on this device" the whole time.
 //
-// Each point listens to its own part of the sound — bass low in the field, treble high —
-// so the picture is the master's own spectrum laid across a world, not three vague bands
-// breathing together. It is read from the file as it plays, by the browser's analyser: a
-// real reading of the real master, and the only honest kind of reacting there is.
+// So it is a reading now, drawn the way this record draws anything: in ink, by hand. Three
+// voices of the sound, each on its own line of the frame — the low end laid heaviest in
+// paper, the middle in bone, the top in the record's own yellow — written across the field
+// by a pen that only moves while the master plays. Where the music strikes, the record's
+// red is laid down as a tick. The past is washed back toward the ink each frame, so what
+// you see is the last few seconds of it, dimming, the way a place remembers.
 //
-// The beat is found, not guessed at: the frame-to-frame rise across the spectrum is
-// measured, and only a rise that clears what that piece has been doing lately counts as
-// an onset. Then the field is allowed to let go of it slowly. That is the difference
-// between moving with the music and twitching at it.
+// Nothing is faked: no analyser, no line. On Original audio the field stays quiet, because
+// a drawing that moves without hearing anything is a lie about the music. And there is no
+// ring, no bar chart and no ball in it — it is the sound, written.
 //
-// And it remembers. The picture is never cleared: each frame is laid over the last and
-// the past is washed a little toward the ink, so what you see is the music's own recent
-// memory — where it has just been, dimming. In a quiet passage the memory lingers; in a
-// loud one it clears fast, because there is more to see. Not a scroll, not a history:
-// the same place, remembering, which is what a place does.
+// The colours are the record's tokens, written out as triplets because a canvas cannot read
+// a CSS variable: --record-ink, --record-paper, --record-bone, --record-signal, and the
+// record's bright mark for the strike.
 
-const BANDS = 64;
-const COUNT = 13000;
-const GOLDEN = Math.PI * (3 - Math.sqrt(5));
-const INK = '#141210';
+const INK = '20, 18, 16';
+const PAPER = '244, 239, 228';
+const BONE = '239, 231, 214';
+const SIGNAL = '255, 212, 71';
+const MARK = '226, 96, 42';
 
-const VERTEX = `
-  uniform float uTime;
-  uniform float uBeat;
-  uniform float uSize;
-  uniform sampler2D uBands;
+const VOICES = [
+  { from: 32, to: 250, at: 0.30, reach: 0.155, rgb: PAPER, alpha: 0.94, weight: 2.9 },
+  { from: 250, to: 2000, at: 0.54, reach: 0.125, rgb: BONE, alpha: 0.70, weight: 2.0 },
+  { from: 2000, to: 16000, at: 0.78, reach: 0.105, rgb: SIGNAL, alpha: 0.92, weight: 1.4 },
+];
 
-  attribute float aSeed;
-  attribute float aBand;
+const at = (hz, nyquist, bins) => Math.min(bins - 1, Math.max(0, Math.round((hz / nyquist) * bins)));
 
-  varying float vDepth;
-  varying float vTone;
-
-  void main() {
-    // this point hears its own part of the sound
-    float tone = texture2D(uBands, vec2(aBand, 0.5)).r;
-    vTone = tone;
-
-    vec3 dir = normalize(position);
-    float drift = sin(uTime * 0.55 + aSeed * 6.2831) * 0.010;
-    float lift = 0.045 + 0.26 * tone + 0.020 * uBeat;
-
-    vec3 p = dir * (length(position) + lift + drift);
-    vec4 mv = modelViewMatrix * vec4(p, 1.0);
-
-    // near points bright, far points dim: depth, not a drawing
-    vDepth = smoothstep(-3.55, -1.40, mv.z);
-
-    gl_Position = projectionMatrix * mv;
-    gl_PointSize = uSize * (0.60 + 0.55 * vDepth) * (0.80 + 0.60 * tone + 0.45 * uBeat);
-  }
-`;
-
-const FRAGMENT = `
-  uniform float uTreble;
-
-  varying float vDepth;
-  varying float vTone;
-
-  void main() {
-    vec2 c = gl_PointCoord - vec2(0.5);
-    float r2 = dot(c, c);
-    if (r2 > 0.25) discard;
-
-    float core = 1.0 - smoothstep(0.0, 0.25, r2);
-
-    vec3 far = vec3(0.34, 0.31, 0.28);
-    vec3 near = vec3(0.96, 0.93, 0.86);
-    vec3 signal = vec3(0.886, 0.376, 0.165);
-
-    vec3 col = mix(far, near, vDepth);
-    col = mix(col, signal, clamp((0.28 * uTreble + 0.34 * vTone) * vDepth, 0.0, 0.7));
-
-    gl_FragColor = vec4(col, core * (0.08 + 0.92 * vDepth));
-  }
-`;
-
-const edgesFor = (analyser, sampleRate) => {
-  const n = analyser.frequencyBinCount;
-  const nyquist = (sampleRate || 44100) / 2;
-  const hi = Math.min(16000, nyquist);
-  const edges = new Int32Array(BANDS + 1);
-  for (let i = 0; i <= BANDS; i += 1) {
-    // bands are spaced by ear, not by arithmetic: low notes get room to be told apart
-    const f = 32 * Math.pow(hi / 32, i / BANDS);
-    edges[i] = Math.min(n - 1, Math.round((f / nyquist) * n));
-  }
-  return edges;
-};
-
-export default function useMusicGlobe({ canvasRef, trailRef, graphRef, playingRef }) {
+export default function useMusicGlobe({ trailRef, graphRef, playingRef }) {
   useEffect(() => {
-    const canvas = canvasRef.current;
-    const trail = trailRef.current;
-    if (!canvas || !trail) return undefined;
-    const tctx = trail.getContext('2d');
-    if (!tctx) return undefined;
+    const canvas = trailRef.current;
+    const ink = canvas ? canvas.getContext('2d') : null;
+    if (!canvas || !ink) return undefined;
+
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const mobile = window.matchMedia('(max-width: 639px)').matches;
     let visible = true;
+    let width = 0;
+    let height = 0;
+    let scale = 1;
 
-    let renderer;
-    try {
-      renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false });
-    } catch (err) {
-      // No WebGL here: the controls still work, nothing is faked in its place.
-      return undefined;
-    }
+    const pens = VOICES.map(() => ({ x: 0, y: 0, live: false }));
 
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
-    camera.position.z = 2.25;
-
-    const positions = new Float32Array(COUNT * 3);
-    const seeds = new Float32Array(COUNT);
-    const bandOf = new Float32Array(COUNT);
-
-    for (let i = 0; i < COUNT; i += 1) {
-      const y = 1 - (i / (COUNT - 1)) * 2;
-      const ring = Math.sqrt(Math.max(0, 1 - y * y));
-      const theta = GOLDEN * i;
-      const seed = Math.random();
-      seeds[i] = seed;
-      // an irregular shell, never a machined ball: no edge of the field is a perfect line
-      const radius = 1.30 * (0.93 + 0.13 * seed);
-      positions[i * 3] = Math.cos(theta) * ring * radius;
-      positions[i * 3 + 1] = y * radius;
-      positions[i * 3 + 2] = Math.sin(theta) * ring * radius;
-      // bass sits low in the field, treble high — with a little scatter so neighbouring
-      // points overlap in what they hear, the way a real room does
-      bandOf[i] = THREE.MathUtils.clamp((y * 0.5 + 0.5) * 0.9 + seed * 0.1, 0, 1);
-    }
-
-    const geometry = new THREE.BufferGeometry();
-    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    geometry.setAttribute('aSeed', new THREE.BufferAttribute(seeds, 1));
-    geometry.setAttribute('aBand', new THREE.BufferAttribute(bandOf, 1));
-
-    // the spectrum, handed to the points as they are drawn: one texel per band
-    const bandData = new Uint8Array(BANDS * 4);
-    const bandsTexture = new THREE.DataTexture(bandData, BANDS, 1, THREE.RGBAFormat);
-    bandsTexture.minFilter = THREE.LinearFilter;
-    bandsTexture.magFilter = THREE.LinearFilter;
-    bandsTexture.wrapS = THREE.ClampToEdgeWrapping;
-    bandsTexture.wrapT = THREE.ClampToEdgeWrapping;
-    bandsTexture.generateMipmaps = false;
-    bandsTexture.needsUpdate = true;
-
-    const uniforms = {
-      uTime: { value: 0 },
-      uBeat: { value: 0 },
-      uTreble: { value: 0 },
-      uSize: { value: 1.95 },
-      uBands: { value: bandsTexture },
+    // ── the quiet line: what the frame holds when nothing is playing ──
+    // One hand-drawn line, sagging a little, so an empty field is a line waiting for the
+    // sound rather than a black rectangle with a play button on it.
+    const resting = () => {
+      const middle = height * 0.5;
+      const step = Math.max(6, width / 110);
+      ink.strokeStyle = `rgba(${PAPER}, .16)`;
+      ink.lineWidth = Math.max(1, height * 0.0035);
+      ink.lineCap = 'round';
+      ink.beginPath();
+      ink.moveTo(0, middle);
+      for (let x = step; x <= width; x += step) {
+        const t = x / width;
+        ink.lineTo(x, middle + Math.sin(t * 6.4) * height * 0.005 + Math.sin(t * 2.1 + 1.3) * height * 0.012);
+      }
+      ink.stroke();
     };
-
-    const material = new THREE.ShaderMaterial({
-      uniforms,
-      vertexShader: VERTEX,
-      fragmentShader: FRAGMENT,
-      transparent: true,
-      depthWrite: false,
-      depthTest: false,
-      blending: THREE.AdditiveBlending,
-    });
-
-    const field = new THREE.Points(geometry, material);
-    scene.add(field);
-
-    // the sound at the centre of it — a warmth, not a lamp
-    const coreCanvas = document.createElement('canvas');
-    coreCanvas.width = 128;
-    coreCanvas.height = 128;
-    const coreCtx = coreCanvas.getContext('2d');
-    const glow = coreCtx.createRadialGradient(64, 64, 0, 64, 64, 64);
-    glow.addColorStop(0, 'rgba(255, 186, 132, 1)');
-    glow.addColorStop(0.28, 'rgba(226, 96, 42, 0.42)');
-    glow.addColorStop(1, 'rgba(226, 96, 42, 0)');
-    coreCtx.fillStyle = glow;
-    coreCtx.fillRect(0, 0, 128, 128);
-    const coreTexture = new THREE.CanvasTexture(coreCanvas);
-    const coreMaterial = new THREE.SpriteMaterial({
-      map: coreTexture,
-      blending: THREE.AdditiveBlending,
-      transparent: true,
-      depthWrite: false,
-      depthTest: false,
-      opacity: 0.18,
-    });
-    const core = new THREE.Sprite(coreMaterial);
-    core.scale.setScalar(0.8);
-    scene.add(core);
 
     const resize = () => {
       const w = canvas.clientWidth;
       const h = canvas.clientHeight;
       if (!w || !h) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2);
-      renderer.setPixelRatio(dpr);
-      renderer.setSize(w, h, false);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-
-      trail.width = Math.round(w * dpr);
-      trail.height = Math.round(h * dpr);
-      tctx.fillStyle = INK;
-      tctx.fillRect(0, 0, trail.width, trail.height);
+      scale = Math.min(window.devicePixelRatio || 1, mobile ? 2 : 2);
+      canvas.width = Math.round(w * scale);
+      canvas.height = Math.round(h * scale);
+      width = canvas.width;
+      height = canvas.height;
+      ink.setTransform(1, 0, 0, 1, 0, 0);
+      ink.fillStyle = `rgb(${INK})`;
+      ink.fillRect(0, 0, width, height);
+      resting();
+      pens.forEach((pen) => { pen.live = false; });
     };
     resize();
     window.addEventListener('resize', resize);
@@ -220,69 +89,55 @@ export default function useMusicGlobe({ canvasRef, trailRef, graphRef, playingRe
     // ── what the sound is doing, read from the master as it plays ──
     let raw = null;
     let before = null;
-    let edges = null;
+    let spans = null;
 
-    const readSound = (graph) => {
-      const { analyser, ctx } = graph;
-      const n = analyser.frequencyBinCount;
-      if (!raw || raw.length !== n) {
-        raw = new Uint8Array(n);
-        before = new Uint8Array(n);
-        edges = edgesFor(analyser, ctx?.sampleRate);
+    const hear = (graph) => {
+      const { analyser, ctx: context } = graph;
+      const bins = analyser.frequencyBinCount;
+      if (!raw || raw.length !== bins) {
+        raw = new Uint8Array(bins);
+        before = new Uint8Array(bins);
+        const nyquist = (context && context.sampleRate ? context.sampleRate : 44100) / 2;
+        spans = VOICES.map((voice) => {
+          const start = at(voice.from, nyquist, bins);
+          return [start, Math.max(start + 1, at(voice.to, nyquist, bins))];
+        });
       }
       analyser.getByteFrequencyData(raw);
 
-      let loud = 0;
-      let bright = 0;
-      let top = 0;
+      const values = spans.map(([start, end]) => {
+        let total = 0;
+        for (let i = start; i < end; i += 1) total += raw[i];
+        return total / ((end - start) * 255);
+      });
 
-      for (let b = 0; b < BANDS; b += 1) {
-        const from = edges[b];
-        const to = Math.max(from + 1, edges[b + 1]);
-        let peak = 0;
-        for (let i = from; i < to; i += 1) if (raw[i] > peak) peak = raw[i];
-        bandData[b * 4] = peak;
-        bandData[b * 4 + 1] = peak;
-        bandData[b * 4 + 2] = peak;
-        bandData[b * 4 + 3] = 255;
-        loud += peak;
-        if (b >= BANDS * 0.66) {
-          bright += peak;
-          top += 1;
-        }
-      }
-      bandsTexture.needsUpdate = true;
-
-      // how much the spectrum has just risen — the measure a beat is found from
+      // how much the spectrum has just risen — the measure a strike is found from
       let risen = 0;
-      for (let i = 0; i < n; i += 1) {
-        const d = raw[i] - before[i];
-        if (d > 0) risen += d;
+      for (let i = 0; i < bins; i += 1) {
+        const change = raw[i] - before[i];
+        if (change > 0) risen += change;
         before[i] = raw[i];
       }
 
       return {
-        loud: loud / (BANDS * 255),
-        bright: top ? bright / (top * 255) : 0,
-        risen: risen / (n * 255),
+        values,
+        loud: (values[0] + values[1] + values[2]) / 3,
+        risen: risen / (bins * 255),
       };
     };
 
-    const memory = new Float32Array(48);
-    let memoryAt = 0;
-    let habitual = 0.05;
-    let beat = 0;
+    let penX = 0;
     let level = 0;
-    let treble = 0;
+    let beat = 0;
+    let habitual = 0.05;
     let lastOnset = -1;
-    let spin = 0;
     let elapsed = 0;
     let previous = performance.now();
     let frame = 0;
 
     const loop = (now) => {
       frame = 0;
-      if (!visible || document.hidden) return;
+      if (!visible || document.hidden || !width || !height) return;
       const dt = Math.min(0.05, Math.max(0.001, (now - previous) / 1000));
       previous = now;
       elapsed += dt;
@@ -290,67 +145,83 @@ export default function useMusicGlobe({ canvasRef, trailRef, graphRef, playingRe
       const graph = graphRef.current;
       const hearing = Boolean(graph && playingRef.current);
 
+      // the wash: the past goes back toward the ink, slowly. A quiet passage keeps its
+      // memory; a loud one clears faster, because there is more of it to read.
+      ink.globalAlpha = hearing ? 0.055 + 0.13 * level : 0.05;
+      ink.fillStyle = `rgb(${INK})`;
+      ink.fillRect(0, 0, width, height);
+      ink.globalAlpha = 1;
+
       if (hearing) {
-        const heard = readSound(graph);
+        const heard = hear(graph);
 
-        memory[memoryAt] = heard.risen;
-        memoryAt = (memoryAt + 1) % memory.length;
         habitual += (heard.risen - habitual) * 0.05;
-
-        // a rise that clears what this piece has been doing lately is an onset; a rise
-        // that merely matches it is just the music carrying on
+        // a rise that clears what this piece has been doing lately is a strike; a rise that
+        // merely matches it is the music carrying on
         if (heard.risen > habitual * 1.55 + 0.012 && elapsed - lastOnset > 0.13) {
           lastOnset = elapsed;
           beat = 1;
         }
+        level += (heard.loud - level) * (heard.loud > level ? 0.5 : 0.1);
 
-        level += (heard.loud - level) * (heard.loud > level ? 0.45 : 0.09);
-        treble += (heard.bright - treble) * 0.2;
-      } else {
-        level += (0 - level) * 0.04;
-        treble += (0 - treble) * 0.06;
-        if (!graph) {
-          for (let b = 0; b < BANDS; b += 1) {
-            bandData[b * 4] = 0;
-            bandData[b * 4 + 1] = 0;
-            bandData[b * 4 + 2] = 0;
-            bandData[b * 4 + 3] = 255;
-          }
-          bandsTexture.needsUpdate = true;
+        penX += dt * width * (0.048 + 0.06 * level);
+        if (penX >= width) {
+          // the page turns: the pen starts at the left again and the field is washed once,
+          // hard, so a long track never silts up into a black square
+          penX = 0;
+          pens.forEach((pen) => { pen.live = false; });
+          ink.globalAlpha = 0.22;
+          ink.fillStyle = `rgb(${INK})`;
+          ink.fillRect(0, 0, width, height);
+          ink.globalAlpha = 1;
         }
+
+        VOICES.forEach((voice, index) => {
+          const value = heard.values[index];
+          const wobble = Math.sin(elapsed * 0.6 + index * 2.2) * height * 0.004;
+          const y = height * voice.at - value * height * voice.reach + wobble;
+          const pen = pens[index];
+
+          if (pen.live) {
+            ink.beginPath();
+            ink.moveTo(pen.x, pen.y);
+            ink.lineTo(penX, y);
+            // the wet edge first: the same line, wider and fainter, under the stroke, so
+            // the mark has the weight of ink rather than the thinness of a chart
+            ink.strokeStyle = `rgba(${voice.rgb}, ${voice.alpha * 0.12})`;
+            ink.lineWidth = Math.max(1, voice.weight * scale * (0.5 + 1.6 * value) * 3.2);
+            ink.stroke();
+            ink.strokeStyle = `rgba(${voice.rgb}, ${voice.alpha})`;
+            ink.lineWidth = Math.max(1, voice.weight * scale * (0.5 + 1.6 * value + 0.5 * beat));
+            ink.stroke();
+          }
+          pen.x = penX;
+          pen.y = y;
+          pen.live = true;
+
+          // the strike: the record's red, laid where the music hit
+          if (beat > 0.55) {
+            ink.strokeStyle = `rgba(${MARK}, ${0.35 + 0.5 * beat})`;
+            ink.lineWidth = Math.max(1, 1.5 * scale);
+            ink.beginPath();
+            ink.moveTo(penX, y - height * 0.018);
+            ink.lineTo(penX, y + height * (0.03 + 0.05 * value));
+            ink.stroke();
+          }
+        });
+      } else {
+        level += (0 - level) * 0.05;
+        penX = 0;
+        pens.forEach((pen) => { pen.live = false; });
+        resting();
       }
 
-      // and let go of the beat slowly, so nothing ever snaps
+      // and let go of the strike slowly, so nothing ever snaps
       beat *= Math.pow(0.02, dt);
-
-      uniforms.uTime.value = elapsed;
-      uniforms.uBeat.value = beat;
-      uniforms.uTreble.value = treble;
-      uniforms.uSize.value = 2.15 + treble * 0.9 + beat * 0.6;
-
-      spin += dt * (0.055 + 0.20 * level);
-      field.rotation.y = spin;
-      field.rotation.x = -0.12 + Math.sin(elapsed * 0.11) * 0.07;
-
-      core.scale.setScalar(0.62 + 0.9 * level);
-      coreMaterial.opacity = 0.10 + 0.26 * level;
-
-      renderer.render(scene, camera);
-
-      // ── the memory: wash the past toward ink, then lay this frame over it ──
-      // Quiet passage: the wash is gentle, so what has just happened lingers. Loud
-      // passage: it clears quickly, because there is more to read. Exponential by
-      // nature, and it never moves — the field stays where it is and remembers.
-      const wash = 0.045 + 0.16 * level;
-      tctx.globalAlpha = wash;
-      tctx.fillStyle = INK;
-      tctx.fillRect(0, 0, trail.width, trail.height);
-      tctx.globalAlpha = 0.92;
-      tctx.drawImage(renderer.domElement, 0, 0, trail.width, trail.height);
-      tctx.globalAlpha = 1;
 
       if (!reducedMotion.matches) frame = requestAnimationFrame(loop);
     };
+
     const schedule = () => {
       if (frame || !visible || document.hidden) return;
       previous = performance.now();
@@ -366,8 +237,8 @@ export default function useMusicGlobe({ canvasRef, trailRef, graphRef, playingRe
       else schedule();
     });
     const dimensions = new ResizeObserver(() => { resize(); schedule(); });
-    observer.observe(trail);
-    dimensions.observe(trail);
+    observer.observe(canvas);
+    dimensions.observe(canvas);
     document.addEventListener('visibilitychange', visibility);
     reducedMotion.addEventListener('change', schedule);
     schedule();
@@ -379,12 +250,6 @@ export default function useMusicGlobe({ canvasRef, trailRef, graphRef, playingRe
       document.removeEventListener('visibilitychange', visibility);
       reducedMotion.removeEventListener('change', schedule);
       window.removeEventListener('resize', resize);
-      geometry.dispose();
-      material.dispose();
-      bandsTexture.dispose();
-      coreTexture.dispose();
-      coreMaterial.dispose();
-      renderer.dispose();
     };
-  }, [canvasRef, trailRef, graphRef, playingRef]);
+  }, [trailRef, graphRef, playingRef]);
 }
