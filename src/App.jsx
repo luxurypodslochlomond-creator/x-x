@@ -530,6 +530,13 @@ const AuthenticatedApp = () => {
           the link that gets sent. */}
       <Route path="/ClimateForReview" element={<ClimateLayout currentPage="ClimateForReview"><ClimateForReviewPage /></ClimateLayout>} />
       <Route path="/review" element={<Navigate to="/ClimateForReview" replace />} />
+      {/* ── THE WORD TO SAY OUT LOUD ──
+          Brian, 5 December: "how do people get to review, is that right word?" It is not,
+          and he felt it: the record already uses "review" for the keeper's own queue, so
+          telling a stranger to "go to review" lands them in somebody else's desk. The page
+          itself has always been titled "For a reader who is checking us", so /check is the
+          word a person actually says in a room. /review keeps working. */}
+      <Route path="/check" element={<Navigate to="/ClimateForReview" replace />} />
       <Route path="/ClimateSearch" element={<ClimateLayout currentPage="ClimateSearch"><ClimateSearchPage /></ClimateLayout>} />
       <Route path="/ClimateWireEntry/:id" element={<ClimateLayout currentPage="ClimateWire"><ClimateWireEntryPage /></ClimateLayout>} />
       {/* ── AN ENTRY'S OWN NAME, AS AN ADDRESS ──

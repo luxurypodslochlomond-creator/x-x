@@ -15,7 +15,7 @@ const ALIASES = {
   '/roll': '/ClimateRoll', '/theroll': '/ClimateRoll',
   '/founder': '/ClimateFounder', '/thefounder': '/ClimateFounder',
   '/ledger': '/ClimateLedger', '/brief': '/ClimateBrief',
-  '/work': '/WhatWeBuilt', '/review': '/ClimateForReview',
+  '/work': '/WhatWeBuilt', '/review': '/ClimateForReview', '/check': '/ClimateForReview',
   '/workshop': '/ClimateWorkshop', '/answers': '/ClimateWorkshopAnswers',
   '/fellows': '/ClimateFellows', '/support': '/ClimateSupport',
   '/print': '/ClimateCartoons/Print', '/thread': '/ClimateCartoons/Thread',
