@@ -11,7 +11,7 @@ const GAPS = [
   'The map is slow on a poor connection and is being rebuilt for phones rather than desks.',
   'Not every published entry carries the name of the person who signed it onto the record. Where a name is missing, the entry says so in plain words rather than showing a blank.',
   'Some entries rest on a single source. The entry says which, on its face, rather than rounding up to "verified".',
-  'The music room holds masters given freely, and none of them is published yet: each waits for a person to hear it first.',
+  'The sound holds masters given freely, and only what a person has stood is up: the rest wait, whole, in draft.',
   'We are early. The record has been read, but it has not yet been tested by strangers sending things in at volume.',
 ];
 

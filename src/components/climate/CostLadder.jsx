@@ -38,7 +38,7 @@ export default function CostLadder() {
         </p>
         <p className="text-[11.5px] lg:text-[12.5px] font-mono leading-relaxed text-[#5a5246] mt-2">
           Reading is cheap. What is expensive is what the record keeps: a copy of every cited source, every
-          picture, every master given to the music room, and every tongue already translated. So cost
+          picture, every master given to the sound, and every tongue already translated. So cost
           follows storage, not popularity.
         </p>
         <p className="text-[11.5px] lg:text-[12.5px] font-mono leading-relaxed text-[#5a5246] mt-2">

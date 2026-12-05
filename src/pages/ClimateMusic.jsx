@@ -167,10 +167,18 @@ export default function ClimateMusic() {
   // ── THE ROOM IS CALLED WHAT IT IS ─────────────────────────────────────────────
   // Brian, 3 December: "FORK is daft what's it bri". He was right, and the word was mine,
   // not his. A fork is a decision about a file; this is a room where music is put on for
-  // people and nobody is charged at the door. It was called the living room for two days
-  // and Brian, 5 December: "the living room sounds odd too bro" — he was right again. It
-  // is the music room. The plainest name for the plainest thing, which is the test every
-  // word on this record has to pass.
+  // people and nobody is charged at the door. It was the living room for two days, and
+  // Brian, 5 December: "the living room sounds odd too bro" — he was right. The music room
+  // was closer but explained itself instead of naming itself, and he felt that too.
+  //
+  // So it is THE SOUND, and the reasoning is the record's own: every other room here is one
+  // plain word for the thing itself — the wire, the wall, the method, the roll, the ledger.
+  // A sound is what is in the room, not a sign pointing at it. It also holds the future
+  // without strain: a record, a set, a field recording, a child's first track all sit inside
+  // "the sound" and none of them needs the name changed to make room for it.
+  //
+  // And the test every word on this record has to pass: would a person say it out loud in a
+  // room without feeling daft? "Put the sound on" passes. That is the whole of the argument.
   //
   // The way in still says Music, because a cold reader has to be able to find it.
   return (
@@ -181,7 +189,7 @@ export default function ClimateMusic() {
       className="living-room-page"
       eyebrow="The record's music"
       marker="Given to the record · never sold · no plays counted, no cut taken"
-      title="THE MUSIC ROOM"
+      title="THE SOUND"
       statement="Music put on for everybody. Free to hear, the master whole, the artist's name kept on it."
       returnTo={createPageUrl('TogetherChangeClimate')}
       returnLabel="Back to the record"

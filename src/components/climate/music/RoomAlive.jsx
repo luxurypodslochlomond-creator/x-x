@@ -169,7 +169,7 @@ export default function RoomAlive({ line = 'The room is quiet. No music is playi
   }, []);
 
   return (
-    <section ref={wrapRef} className="music-room-idle" aria-label="The living room, waiting for music">
+    <section ref={wrapRef} className="music-room-idle" aria-label="The sound, waiting for music">
       <canvas ref={canvasRef} aria-hidden="true" />
       <div className="music-room-idle-copy">
         <p className="music-room-kicker"><LivingRoomMark size={16} animate={false} /> The room is open</p>

@@ -68,7 +68,7 @@ const SECTIONS = [
     title: 'What is unfinished',
     body: [
       'The map is slow on a poor connection, and is being rebuilt for phones rather than desks.',
-      'The music room is thin: tracks are held as drafts until the people who made them have said yes to how they are shown.',
+      'The sound is thin: tracks are held as drafts until the people who made them have said yes to how they are shown.',
       'Translation is uneven. Major languages read well; several minority tongues still fall back to English, and the record says so on the page rather than pretending otherwise.',
       'The correction log is young. It is honest and it is public, but it has not yet been tested by years of use.',
       'The custodians are few. A record that rests on two or three pairs of eyes is a record that can be improved by adding more, and that is the next thing being built.',

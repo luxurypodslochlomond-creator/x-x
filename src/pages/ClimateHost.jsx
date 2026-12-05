@@ -25,7 +25,7 @@ const DOORS = [
   { label: 'The record', page: 'TogetherChangeClimate', what: 'Front page: solutions, crises, actions, groups.' },
   { label: 'How it is made', page: 'ClimateMethod', what: 'Sources, verification, who decides, corrections.' },
   { label: 'The impact', page: 'ClimateImpact', what: 'Where it has been read.' },
-  { label: 'The music room', page: 'ClimateMusic', what: 'The record’s theme, pressed to play.' },
+  { label: 'The sound', page: 'ClimateMusic', what: 'The record’s theme, pressed to play.' },
   { label: 'The Buttons', page: 'ClimateGuide', what: 'Each control and the one thing it does.' },
   { label: 'The Brief', page: 'ClimateBrief', what: 'What is live, what is planned, and what is not built.' },
   { label: 'Terms', page: 'ClimateTerms', what: 'The ground it stands on.' },
@@ -82,7 +82,7 @@ export default function ClimateHost() {
         verdict="Nothing plays by itself"
         tone="yes"
         doors={[
-          { label: 'See the music room', to: createPageUrl('ClimateMusic') },
+          { label: 'See the sound', to: createPageUrl('ClimateMusic') },
           { label: 'Every music control', to: createPageUrl('ClimateGuide') },
         ]}
       >

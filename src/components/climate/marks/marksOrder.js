@@ -59,7 +59,7 @@ export const MARKS_IN_ORDER = [
   { name: 'Help check sources', Mark: MarkCheckers, to: '/ClimateFellows', door: 'Become a witness', means: 'Opens the witness introduction: how to volunteer to read sources and sign notes about what you found.' },
   { name: 'The roll', Mark: MarkRoll, to: '/ClimateRoll', door: 'The roll', means: 'Opens the roll: the people who check the record, in their own words.' },
   { name: 'Handover', Mark: MarkHandover, to: '/ClimateHost', door: 'Hosting the record', means: 'Opens the page on what carrying the record involves.' },
-  { name: 'Music', Mark: MarkMusic, to: '/ClimateMusic', door: 'The music room', means: 'Opens the music room: the record’s theme, pressed to play.' },
+  { name: 'Music', Mark: MarkMusic, to: '/ClimateMusic', door: 'The sound', means: 'Opens the sound: the record’s theme, pressed to play.' },
   { name: 'Studio', Mark: MarkStudio, to: '/Studio', door: 'The studio', means: 'Opens the studio.' },
   { name: 'The wall', Mark: MarkWall, to: '/ClimateCartoons', door: 'The cartoons room', means: 'Opens the wall: drawings given to the record, with the hand that made them.' },
   // The room Janine asked for, named by what it holds rather than by what a school would

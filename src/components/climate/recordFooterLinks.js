@@ -387,7 +387,7 @@ export const ELSEWHERE_NAV = [
   // the contents sheet invites nobody: you have to open the sheet and choose it. So the
   // request is kept and the room is reachable, which is the only version of this that
   // doesn't put the record in the position of quietly undoing her instruction.
-  { label: 'The music room', to: '/ClimateMusic', what: 'The record’s theme, pressed to play. Nothing plays at you.' },
+  { label: 'The sound', to: '/ClimateMusic', what: 'The record’s theme, pressed to play. Nothing plays at you.' },
   // ── THE ROOM OF CARTOONS LEFT THIS SHEET FOR THE RAIL ───────────────────────
   // It lived here and it was the wrong place for it — a room of drawings that has to be
   // found by opening a sheet is a room nobody walks into. It now stands on the rail with
