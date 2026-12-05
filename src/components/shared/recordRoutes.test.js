@@ -6,6 +6,7 @@ describe('record navigation metadata', () => {
     ['/wire', '/ClimateWire'], ['/TheWire/Method', '/ClimateMethod'],
     ['/record', '/TogetherChangeClimate'], ['/record/privacy', '/ClimatePrivacy'],
     ['/x=x', '/XEqualsX'], ['/wall/', '/ClimateCartoons'],
+    ['/check', '/ClimateForReview'], ['/witness', '/ClimateFellows'],
     ['/CustodianRoom?tab=check', '/ClimateKeeperRoom'],
     ['/wire/a-real-headline', '/ClimateWireShort/a-real-headline'],
     ['/e/a-real-entry', '/ClimateEntryShort/a-real-entry'],

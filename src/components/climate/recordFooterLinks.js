@@ -397,7 +397,7 @@ export const ELSEWHERE_NAV = [
   // Reach came off this list when it went onto the rail: one door, one place. A foot that
   // repeats the masthead teaches a reader that neither one matters.
   { label: 'The founder', to: '/ClimateFounder', what: 'Janine M. H. Selendy, and the record she asked for.' },
-  { label: 'Become a witness', to: '/ClimateFellows', what: 'What reading for the record involves, and how to ask to take part.' },
+  { label: 'Help check sources', to: '/ClimateFellows', what: 'Become a witness: open a source, read it and sign a note about what you found.' },
   // The page a volunteer is sent on their first day. It sits beside the one that asks people
   // to join, because the two questions are one: what is this, and how do I put something in.
   { label: 'Adding to the record', to: '/ClimateAdding', what: 'What counts as a crisis or a solution, the one rule, and what happens after you send it.' },
@@ -557,7 +557,7 @@ export const CONTENT_GROUPS = [
     line: 'How an entry is checked, what was put right, and what the money did.',
     doors: [
       FOOTER_NAV.find(({ to }) => to === '/ClimateMethod'),
-      { label: 'For a reader checking us', to: '/ClimateForReview', what: 'The six questions a panel, a funder or a journalist asks, answered in their order.' },
+      { label: 'Check this record', to: '/ClimateForReview', what: 'For anyone deciding whether to trust this record. No invitation needed.' },
       COVENANT_DOOR,
       { label: 'What money did', to: '/ClimateLedger', what: 'Every payment that moved, in the open — and what a drawing is worth here.' },
       ...TRUST_NAV,

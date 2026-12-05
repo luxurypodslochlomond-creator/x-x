@@ -5,6 +5,7 @@ import ClimateRecordShell from '@/components/climate/ClimateRecordShell';
 import ShareCardButton from '@/components/climate/ShareCardButton';
 import { buildGuideShareCard } from '@/components/climate/shareCardImage';
 import AskTheRecord from '@/components/climate/AskTheRecord';
+import { recordAddress } from '@/components/climate/recordAddress';
 
 // The note a volunteer reads before they arrive. It used to be nine blocks of prose at
 // twelve pixels — a briefing document, and nobody reads a briefing document on a phone.
@@ -46,14 +47,20 @@ export default function ClimateFellows() {
   return (
     <ClimateRecordShell
       painted
-      eyebrow="For whoever is coming to help"
-      marker="The job · what you keep · the way in"
-      title="If you are coming to help"
-      statement="Open the link. Read what the source actually says. Then say whether it holds. That is the whole job."
+      eyebrow="Help check sources"
+      marker="Witness · check a source · sign a note"
+      title="Become a witness"
+      statement="Open a source. Read what it actually says. Sign a note about what you found. A custodian decides what is published."
       returnTo="/TogetherChangeClimate"
       returnLabel="Back to the record"
       footer="Together we can change the course of climate change. Built in honour of Janine M. H. Selendy and Horizon International — and released to the world, the planet, all of us."
     >
+      <p className="mb-6 font-body text-sm leading-relaxed text-record-ink">
+        <strong>A witness is a source-checking volunteer, not a separate kind of checker.</strong>{' '}
+        Here to decide whether to trust us instead?{' '}
+        <Link to="/check" className="font-semibold text-record-mark underline underline-offset-4">Check this record →</Link>{' '}
+        No invitation needed.
+      </p>
       {/* ── THE ONE RULE ── */}
       {/* Ink, not a green box. Green was the one hue on this record that nothing else
           uses — it made the page read as a different product wearing the record's paper.
@@ -139,7 +146,7 @@ export default function ClimateFellows() {
           to={createPageUrl('ClimateChecking')}
           className="inline-flex w-full lg:w-auto items-center justify-center min-h-[52px] px-6 bg-[#141210] text-[#f4efe4] text-[13px] font-black font-mono uppercase tracking-[0.16em] active:translate-y-px"
         >
-          Open the witnesses’ room
+          Already invited? Open the witnesses’ room
         </Link>
       </section>
 
@@ -149,7 +156,7 @@ export default function ClimateFellows() {
           Most of it is boring. Most entries are broadly right and nobody will read your note on them. The interesting ones are rare — which is exactly why finding one is worth the afternoon. Stop after three sessions and you owe this record nothing.
         </p>
         <p className="text-[12.5px] text-[#141210]/70 leading-relaxed mt-2" style={{ fontFamily: 'var(--font-reading)' }}>
-          Two words inside this record: a <strong>custodian</strong> holds the keys — anything the screen flags waits for one, and any of them can take an entry off — and a <strong>witness</strong> reads a source and signs what they found, after the person who wrote it. That is what you are. Volunteer, fellow, witness: the same person, and Trebuchet’s word “fellow” is a good one.
+          Two roles, not three. A <strong>witness</strong> checks a source and signs a note about what it says; they are not claiming to have seen the event. A <strong>custodian</strong> makes publication decisions and handles corrections. “Checker” is an older word for a witness, not another role you need to join.
         </p>
       </section>
 
@@ -159,7 +166,7 @@ export default function ClimateFellows() {
         <p className="text-[13px] text-[#141210] leading-relaxed mb-3" style={{ fontFamily: 'var(--font-reading)' }}>
           Know somebody with an hour — a researcher, a student? Send them this page as a card. It carries its own address, so they land here rather than on a screenshot.
         </p>
-        <ShareCardButton entry={FELLOWS_CARD} instant build={buildGuideShareCard} label="Send this page as a card" includeMessage windowTitle="Send this page" />
+        <ShareCardButton entry={FELLOWS_CARD} link={recordAddress('/witness')} description={FELLOWS_CARD.body} instant build={buildGuideShareCard} label="Send this page as a card" includeMessage windowTitle="Send this page" />
       </section>
     </ClimateRecordShell>
   );
@@ -172,14 +179,14 @@ export default function ClimateFellows() {
 // off and nothing to open.
 const FELLOWS_CARD = {
   badge: 'BECOME A WITNESS',
-  marker: 'The job · what you keep · the way in',
-  title: 'If you are coming to help',
-  body: 'Open the link. Read what the source actually says. Then say whether it holds. That is the whole job.',
+  marker: 'Witness · check a source · sign a note',
+  title: 'Become a witness',
+  body: 'Open a source. Read what it actually says. Sign a note about what you found. A custodian decides what is published.',
   inside: [
     'Check three entries already waiting',
     'Bring one thing that deserves to be here',
     'Find one entry you think is wrong',
   ],
   closing: 'An hour is the real commitment. Nobody is counting it, and nobody will ask you for it.',
-  url_path: '/ClimateFellows',
+  url_path: '/witness',
 };

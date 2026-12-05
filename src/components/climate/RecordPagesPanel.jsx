@@ -5,6 +5,7 @@ import RecordDesktopSections from '@/components/climate/RecordDesktopSections';
 import useBodyScrollLock from '@/hooks/useBodyScrollLock';
 import { MarkClose, MarkContents, MarkExplore } from '@/components/climate/RecordFootMarks';
 import MarksPlate from '@/components/climate/marks/MarksPlate';
+import RecordCheckDoors from '@/components/climate/RecordCheckDoors';
 
 // ── THE INDEX, ON ONE SCREEN ───────────────────────────────────────────────────
 // This sheet was a page of drawn doors that ran past the top and bottom of a phone: a
@@ -176,6 +177,7 @@ export default function RecordPagesPanel({ open, onClose }) {
             </div>
           </div>
 
+          {!showNames && <RecordCheckDoors onNavigate={onClose} />}
           <div className={`rec-doors-body min-h-0 flex-1 overscroll-contain ${showNames ? 'overflow-y-auto' : 'rec-doors-body--marks'}`}>
             {showNames
               ? <RecordDesktopSections layout="phone" onNavigate={onClose} />

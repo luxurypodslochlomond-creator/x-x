@@ -882,6 +882,7 @@ const AuthenticatedApp = () => {
       <Route path="/workshop" element={<Navigate to="/ClimateWorkshop" replace />} />
       <Route path="/answers" element={<Navigate to="/ClimateWorkshopAnswers" replace />} />
       <Route path="/fellows" element={<Navigate to="/ClimateFellows" replace />} />
+      <Route path="/witness" element={<Navigate to="/ClimateFellows" replace />} />
       <Route path="/support" element={<Navigate to="/ClimateSupport" replace />} />
       <Route path="/print" element={<Navigate to="/ClimateCartoons/Print" replace />} />
       <Route path="/thread" element={<Navigate to="/ClimateCartoons/Thread" replace />} />
