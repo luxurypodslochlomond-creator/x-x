@@ -66,7 +66,7 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
   // line they were reading must be the line they come back to when it closes.
   useBodyScrollLock(true);
   const [form, setForm] = useState({
-    title: initialTitle || '', summary: '', details: '', category: initialCategory || 'agriculture',
+    title: initialTitle || '', summary: '', details: '', description: '', category: initialCategory || 'agriculture',
     // A group's subject is its own field and starts empty: the entry category above
     // defaults to agriculture, and a group quietly filed under a default would be a
     // connection nobody chose.
@@ -180,24 +180,41 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
 
     setSubmitting(true);
     try {
+      // ── AN EMPTY BOX IS NOT AN ANSWER ────────────────────────────────────────────
+      // Everything the sheet holds used to be sent, including every box left blank as an
+      // empty string. That is harmless for prose and not harmless for a date: an action
+      // carries a date-time field, the sheet started it empty, and "When" was never asked
+      // for by any of the four screens — so a perfectly good action could arrive with
+      // nothing where its date belongs and be refused by the record rather than by a
+      // person. Blank answers are dropped here now, and only what was actually written
+      // travels. (Nothing required is lost: every required box is checked above.)
+      const written = (source) => Object.fromEntries(
+        Object.entries(source).filter(([, value]) => value !== '' && value !== null && value !== undefined)
+      );
+
       // A group carries its own fields and no entry_type at all: a gathering is not a
       // solution, a crisis or an action, and filing it as one would be the small lie that
       // makes the rest of the record harder to believe.
       const res = await base44.functions.invoke('climateSubmitReview', {
         type: entryType,
         data: isGroup
-          ? {
+          ? written({
               name: form.name, topic: form.topic, region: form.region,
               description: form.description, contact_email: form.contact_email,
               category: form.group_category || null,
               submitter_name: form.submitter_name, submitter_email: form.submitter_email,
-            }
-          : { ...form, entry_type: entryType }
+            })
+          : { ...written(form), entry_type: entryType }
       });
       setPublished(res?.data?.status === 'published');
       setSubmitted(true);
     } catch (err) {
-      setError('Something went wrong. Please try again.');
+      // The record's own refusal, in the record's own words. The door has a turnstile and
+      // a keeper's queue has a ceiling, and both of them say something useful when they
+      // stop you; "Something went wrong" threw that away and made an honest limit look
+      // like a broken page. Nothing typed is lost either way — the sheet is still here.
+      const said = err?.response?.data?.error || err?.data?.error || '';
+      setError(typeof said === 'string' && said ? said : 'That did not send. Everything you wrote is still on this sheet — try again.');
     } finally {
       setSubmitting(false);
     }
@@ -349,7 +366,10 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
                       <option value="other">Other</option>
                     </select>
                   </Field>
-                  <Field label="When *">
+                  {/* No asterisk: nothing on this sheet ever checked it, and an action
+                      with no single date — a policy submission, an ongoing campaign — is
+                      still an action. It is asked for, not demanded. */}
+                  <Field label="When">
                     <input type="datetime-local" value={form.date} onChange={e => set('date', e.target.value)} className={fieldClass} />
                   </Field>
                 </div>
@@ -491,7 +511,7 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
             <button
               type="button"
               onClick={back}
-              className="flex items-center justify-center gap-1.5 px-3 py-3.5 min-h-[52px] text-[#6b6258] text-[12px] font-bold uppercase tracking-[0.1em] active:text-[#141210] transition-colors"
+              className="flex shrink-0 items-center justify-center gap-1.5 border border-[#141210]/25 px-3 min-h-[52px] text-[#141210] text-[12px] font-bold uppercase tracking-[0.08em] active:bg-[#141210]/5 transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               Back

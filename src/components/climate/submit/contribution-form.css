@@ -35,8 +35,52 @@
 .contribution-receipt p { margin-block: .75rem; line-height: 1.6; }
 .contribution-receipt > button { margin-top: 1.25rem; min-height: 48px; padding: .75rem 1.25rem; font-weight: 700; }
 @media (min-width: 640px) {
-  .record-contribution { display: block; }
-  .record-contribution .record-sheet { max-width: none; max-height: 100dvh; height: 100%; border-top: 0; }
-  .contribution-header { max-width: 720px; margin-inline: auto; padding-inline: 1.25rem; }
   .record-contribution .record-kind-form > div > div.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ── ON A DESK IT IS A SHEET LAID ON THE RECORD, NOT A PAGE THAT REPLACED IT ──────
+   Brian, 5 December: adding a crisis or a solution is "clunky on desktop". He was right,
+   and the cause was a decision made for the phone and left standing on a wide screen: the
+   sheet was told to be the whole page, so the record vanished, a 720px column floated in a
+   field of empty paper, and the one button that sends the thing sat at the very bottom of a
+   thousand-pixel window — a screen away from the words it was sending.
+
+   On a desk it is a sheet now: a measured panel, 780 at most, laid on the record which is
+   still standing behind it, dimmed. It is as tall as the question it is asking and no
+   taller, so the button stays under the fields. The phone keeps the sheet that rises from
+   the bottom edge, because there it is the right shape. */
+@media (min-width: 900px) {
+  .record-contribution { display: flex; align-items: center; justify-content: center; padding: clamp(1.25rem, 5vh, 3rem) 1.5rem; }
+  .record-contribution .record-sheet {
+    width: min(780px, 100%);
+    max-height: calc(100dvh - clamp(2.5rem, 10vh, 6rem));
+    height: auto;
+    /* A floor under the panel, so the sheet does not grow and shrink between the four
+       screens and leave the button jumping up and down the window. The send stays where
+       the hand last found it. */
+    min-height: min(30rem, calc(100dvh - 4rem));
+    border-top: 3px solid rgb(var(--record-kind-ink, var(--record-mark)));
+    box-shadow: 0 2px 0 rgb(var(--record-ink) / .14), 0 40px 90px rgb(var(--record-ink) / .4);
+  }
+  .contribution-header { max-width: none; }
+  .record-contribution .record-kind-form { max-width: none; }
+}
+
+/* ── ON A PHONE, THE QUESTION GETS THE ROOM ──────────────────────────────────────
+   The header was three stacked blocks and a 32px mark, and with the thumb's footer under
+   it the sheet showed barely three fields at once — the rest of the screen was furniture.
+   Same header, tighter: the room, the question, the line of three. */
+@media (max-width: 639px) {
+  .record-contribution .record-sheet { max-height: calc(100dvh - 1.25rem); }
+  .contribution-header { padding: .2rem 1rem 0; }
+  .contribution-location { font-size: .625rem; }
+  .contribution-return { font-size: .7rem; }
+  .contribution-heading { gap: .55rem; padding: .35rem 0 .7rem; }
+  .contribution-mark { padding-top: .1rem; }
+  .contribution-mark svg { width: 24px; height: 24px; }
+  .contribution-room { margin-bottom: .1rem; font-size: .68rem; }
+  .contribution-heading h2 { font-size: 1.32rem; line-height: 1.15; }
+  .record-contribution .record-kind-form { padding: 1rem 1rem 0; }
+  .record-contribution .contribution-footer { margin-inline: -1rem; padding: .6rem 1rem calc(.6rem + env(safe-area-inset-bottom)); }
+  .contribution-intro { font-size: .875rem; margin-bottom: .9rem; }
 }
