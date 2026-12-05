@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import { base44 } from '@/api/base44Client';
-import { Check, X, ImagePlus } from 'lucide-react';
+import { Check, ImagePlus } from 'lucide-react';
+import RecordSheet from '@/components/climate/submit/RecordSheet';
+import Field, { fieldClass, hintClass } from '@/components/climate/submit/Field';
+import { useBodyScrollLock } from '@/hooks/useBodyScrollLock';
 
 // A photograph straight from a camera is often 10–20 MB. On a phone that is the
 // difference between a picture appearing and a blank space, so it is shrunk here,
@@ -22,6 +25,13 @@ async function shrinkForWeb(file) {
 
 const size = (bytes) => (bytes > 1024 * 1024 ? `${(bytes / 1048576).toFixed(1)} MB` : `${Math.round(bytes / 1024)} KB`);
 
+/* ── THE LAST DOOR THAT REPLACED THE RECORD ───────────────────────────────────────
+   Adding a picture was the one door left standing in the old shape: a black bar across the
+   top and the whole page taken over at every size, so on a desk the record vanished and a
+   form sat in a field of empty paper. It is the same sheet as the record's other two doors
+   now — a panel laid on the record on a desk, rising from the bottom edge on a phone — with
+   the same header, the same ruled line to write on and the same ink for the one action.
+   The shrinking, the upload and the record it writes are untouched. */
 export default function ClimatePhotoForm({ onSaved, onClose }) {
   const [webFile, setWebFile] = useState(null);
   const [original, setOriginal] = useState(null);
@@ -30,6 +40,8 @@ export default function ClimatePhotoForm({ onSaved, onClose }) {
   const [credit, setCredit] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+
+  useBodyScrollLock(true);
 
   const handlePick = async (event) => {
     const picked = event.target.files?.[0];
@@ -67,58 +79,72 @@ export default function ClimatePhotoForm({ onSaved, onClose }) {
     }
   };
 
-  const field = 'w-full bg-[#f7f1e5] border border-[#141210] px-3 py-2.5 min-h-[44px] text-[16px] sm:text-[12px] font-mono text-[#141210] placeholder-[#5a5246] outline-none focus:border-[#e2602a]';
-  const label = 'text-[10px] font-black font-mono uppercase tracking-widest text-[#141210] block mb-1';
-
   return (
-    <div className="fixed inset-0 z-[100] bg-[#efe7d6] overflow-y-auto">
-      <div className="sticky top-0 z-10 flex items-center justify-between px-4 py-3 bg-[#141210] border-b-2 border-[#e2602a]">
-        <h2 className="font-black uppercase text-[#efe7d6]" style={{ fontFamily: 'var(--font-display)', fontSize: '20px', letterSpacing: '-0.02em' }}>
-          New picture
-        </h2>
-        <button onClick={onClose} className="w-10 h-10 flex items-center justify-center bg-[#efe7d6] border-2 border-[#efe7d6] text-[#141210] active:bg-[#e2602a] transition-colors">
-          <X className="w-5 h-5" />
-        </button>
+    <RecordSheet onClose={onClose} resetKey={preview}>
+      <header className="contribution-header">
+        <div className="contribution-location">
+          <span><b className="text-record-mark">x = x</b> · The Commons / The crawl</span>
+          <button type="button" onClick={onClose} className="contribution-return">
+            Back to the crawl <span aria-hidden="true">×</span>
+          </button>
+        </div>
+        <div className="contribution-heading">
+          <div>
+            <p className="contribution-room">Add a picture</p>
+            <h2 id="contribution-title" tabIndex={-1}>A picture for the crawl</h2>
+          </div>
+        </div>
+      </header>
+
+      <div className="record-kind-form px-4 pt-4">
+        <p className="contribution-intro">
+          One picture, and the name of whoever made it. The credit travels with the picture
+          everywhere the record shows it — never separated, never guessed.
+        </p>
+
+        <div className="space-y-4 pb-4">
+          <Field label="The picture">
+            <label className="flex items-center justify-center gap-2 w-full px-4 py-3 min-h-[52px] bg-[#141210] text-[#efe7d6] text-[12px] font-bold uppercase tracking-[0.08em] border-2 border-[#141210] cursor-pointer active:bg-[#e2602a] active:text-[#141210] transition-colors">
+              <ImagePlus className="w-4 h-4" />
+              {webFile ? 'Choose a different picture' : 'Choose a picture'}
+              <input type="file" accept="image/*" onChange={handlePick} className="hidden" />
+            </label>
+          </Field>
+
+          {preview && (
+            <div className="border border-[#141210]/20 bg-[#f7f1e5] p-2">
+              <img src={preview} alt="" className="w-full h-auto" />
+              {original && webFile && (
+                <p className="text-[11px] font-mono text-[#6b6258] mt-2">
+                  {size(original.size)} → <span className="text-[#1e3a2b] font-bold">{size(webFile.size)}</span> for the record
+                </p>
+              )}
+            </div>
+          )}
+
+          <Field label="What it shows">
+            <input value={caption} onChange={(e) => setCaption(e.target.value)} placeholder="Mangroves above · coral below" className={fieldClass} />
+          </Field>
+
+          <Field label="Credit * — who made it" hint="The source and the photographer, exactly as it should be printed.">
+            <input value={credit} onChange={(e) => setCredit(e.target.value)} placeholder="Ocean Image Bank · Photographer Alex Mustard" className={fieldClass} />
+          </Field>
+
+          {error && <p className="text-[12px] text-[#b3261e] leading-relaxed">{error}</p>}
+        </div>
       </div>
 
-      <div className="p-5 max-w-[500px] mx-auto space-y-4">
-        <div>
-          <label className={label}>The picture</label>
-          <label className="flex items-center justify-center gap-2 w-full px-4 py-4 min-h-[52px] bg-[#141210] text-[#efe7d6] text-[12px] font-black font-mono uppercase border-2 border-[#141210] cursor-pointer active:bg-[#e2602a] active:text-[#141210] transition-colors">
-            <ImagePlus className="w-4 h-4" />
-            Choose a picture
-            <input type="file" accept="image/*" onChange={handlePick} className="hidden" />
-          </label>
-        </div>
-
-        {preview && (
-          <div className="border border-[#141210]/20 bg-[#f7f1e5] p-2">
-            <img src={preview} alt="" className="w-full h-auto" />
-            {original && webFile && (
-              <p className="text-[10px] font-mono text-[#5a5246] mt-2">
-                {size(original.size)} → <span className="text-[#1e3a2b] font-black">{size(webFile.size)}</span> for the record
-              </p>
-            )}
-          </div>
-        )}
-
-        <div>
-          <label className={label}>What it shows</label>
-          <input value={caption} onChange={(e) => setCaption(e.target.value)} placeholder="Mangroves above · coral below" className={field} />
-        </div>
-
-        <div>
-          <label className={label}>Credit * — who made it</label>
-          <input value={credit} onChange={(e) => setCredit(e.target.value)} placeholder="Ocean Image Bank · Photographer Alex Mustard" className={field} />
-        </div>
-
-        {error && <p className="text-[11px] font-mono text-[#b3261e]">{error}</p>}
-
-        <button onClick={handleSave} disabled={busy} className="w-full flex items-center justify-center gap-2 px-4 py-4 min-h-[52px] bg-[#141210] text-[#efe7d6] text-[12px] font-black font-mono uppercase border-2 border-[#141210] active:bg-[#e2602a] active:text-[#141210] transition-colors disabled:opacity-50">
+      <div className="contribution-footer sticky bottom-0 z-10 -mx-0 mt-0 px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] bg-[#efe7d6]/97 backdrop-blur border-t border-[#141210]/20">
+        <button
+          type="button"
+          onClick={handleSave}
+          disabled={busy}
+          className="w-full flex items-center justify-center gap-2 px-4 py-3 min-h-[52px] bg-[#141210] text-[#efe7d6] text-[13px] font-bold border-2 border-[#141210] active:bg-[#e2602a] active:text-[#141210] transition-colors disabled:opacity-50"
+        >
           <Check className="w-4 h-4" />
           {busy ? 'Saving…' : 'Put it in the crawl'}
         </button>
       </div>
-    </div>
+    </RecordSheet>
   );
 }
