@@ -281,6 +281,14 @@ export default function ZappCreator({ onSubmit, onBreakItDown }) {
         </div>
       </motion.div>
 
+      {/* ── THE PLANET COMES FIRST ──────────────────────────────────────────────────
+          Brian, 5 December: "ZAPP still looks the same". It did, and the reason was order,
+          not content: the planet builds were sitting below ten game cards, which on a phone
+          is three full screens down. A child who opens ZAPP saw exactly what he saw last
+          week. The six that matter are above the games now — the games are what you do when
+          you have already seen them. */}
+      <ZappPlanetIdeas onSubmit={onSubmit} />
+
       {/* Quick idea grid */}
       <motion.div
         initial={{ opacity: 0, y: 16 }}
@@ -288,7 +296,7 @@ export default function ZappCreator({ onSubmit, onBreakItDown }) {
         transition={{ duration: 0.4, delay: 0.2 }}
         className="w-full max-w-2xl"
       >
-        <p className="text-white/20 text-xs font-black tracking-widest text-center mb-4 uppercase">or tap an idea to build instantly</p>
+        <p className="text-white/20 text-xs font-black tracking-widest text-center mb-4 uppercase">or just make a game</p>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
           {QUICK_IDEAS.map((item, i) => (
             <motion.button
@@ -334,9 +342,6 @@ export default function ZappCreator({ onSubmit, onBreakItDown }) {
           ))}
         </div>
       </motion.div>
-
-      {/* The six the planet actually needs, in the same instant-build shape as the games. */}
-      <ZappPlanetIdeas onSubmit={onSubmit} />
 
       <p className="text-white/20 text-xs mt-6 font-mono text-center pb-4">
         no account needed · ideas checked for safety · first name optional
