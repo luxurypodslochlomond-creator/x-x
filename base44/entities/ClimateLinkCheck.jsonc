@@ -1,7 +1,7 @@
 {
   "name": "ClimateLinkCheck",
   "type": "object",
-  "description": "One line per link on the record, and what the link answered the last time it was opened. Links rot: journals move, pages vanish, a government reorganises its website and the citation a reader was promised is a blank page. The record does not quietly swap in a link that looks right, because a plausible wrong link is the one failure a reader cannot detect and it would be worth less than no link at all. So this table does the smaller, harder thing: it goes and knocks on every address the record prints, writes down what came back, and says so in public, including the ones that are broken. A link that is blocked to a robot is not called dead, and a link that times out is not called dead either: only a page that has genuinely gone is marked dead, because calling a good source broken is its own kind of lie. Public to read, because the record's claim about its own links is only worth anything if a reader can see it. Written only by the record's own check, never from a browser.",
+  "description": "One line per link on the record, and what the link answered the last time it was opened. Links rot: journals move, pages vanish, a government reorganises its website and the citation a reader was promised is a blank page. The record does not quietly swap in a link that looks right, because a plausible wrong link is the one failure a reader cannot detect and it would be worth less than no link at all. So this table does the smaller, harder thing: it goes and knocks on every address the record prints, writes down what came back, and says so in public, including the ones that are broken. A link that is blocked to a robot is not called dead, and a link that times out is not called dead either: only a page that has genuinely gone is marked dead, because calling a good source broken is its own kind of lie. Where a page has gone, the record goes looking for its true address and keeps the candidate here, waiting for a person to press; it is never written onto an entry on a machine's word alone. Public to read, because the record's claim about its own links is only worth anything if a reader can see it, and the repair is only worth anything if it is visible too.",
   "properties": {
     "entry_type": {
       "type": "string",
@@ -35,7 +35,7 @@
         "purple"
       ],
       "default": "source",
-      "description": "source \u2014 the link to the origin itself, the one that makes the entry checkable. film \u2014 a film the story carries, which is a different promise and is checked the same way rather than left to rot quietly."
+      "description": "source \u2014 the link to the origin itself, the one that makes the entry chargeable. film \u2014 a film the story carries, which is a different promise and is checked the same way rather than left to rot quietly."
     },
     "url": {
       "type": "string",
@@ -51,11 +51,11 @@
       ],
       "enumColors": [
         "green",
-        "yellow",
+        "gray",
         "red",
-        "gray"
+        "yellow"
       ],
-      "description": "resolves \u2014 the page opened. blocked \u2014 the site answered but refuses a machine (a sign-in wall, a robot block, a rate limit); the source is very likely fine and a reader can still open it by hand, so it is never counted as gone. dead \u2014 the page is not there any more (404, 410). unreachable \u2014 it did not answer in time or the site itself is down, which may be temporary and is not the same as gone."
+      "description": "resolves \u2014 the page opened. blocked \u2014 the site answered but refuses a machine (a sign-in wall, a robot block, a rate limit); the source is very likely fine. dead \u2014 the page has genuinely gone. unreachable \u2014 the site answered with an error or did not answer at all, which may be temporary and is not the same as gone."
     },
     "http_status": {
       "type": "number",
@@ -64,11 +64,24 @@
     "checked_at": {
       "type": "string",
       "format": "date-time",
-      "description": "When the record last knocked on this address. Every line is only ever true on a day, and it says which day."
+      "description": "When the link was checked. Every line says which day it was true on."
     },
     "note": {
       "type": "string",
       "description": "What happened, in plain words, when the answer was not a plain yes: redirected somewhere else, refused a machine, timed out, no such page."
+    },
+    "candidate_url": {
+      "type": "string",
+      "description": "Where the same page lives now, or an archived copy of it, found by the record's own search when the printed address stopped opening. Kept here and printed to a keeper, never written onto an entry automatically: a machine's guess at an address is exactly the kind of plausible wrong link this record refuses to print. Empty means no true replacement has been found, and the entry is left honestly missing its origin until a person finds one."
+    },
+    "candidate_note": {
+      "type": "string",
+      "description": "One line on what the candidate is \u2014 the page moved, or an archived copy taken on a given day \u2014 so a keeper knows what they are being asked to accept rather than being handed a bare link."
+    },
+    "candidate_checked_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the replacement was looked for, so a stale candidate can be searched for again rather than offered forever."
     }
   },
   "required": [

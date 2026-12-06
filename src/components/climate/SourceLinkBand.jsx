@@ -29,6 +29,8 @@ export default function SourceLinkBand() {
   const [isKeeper, setIsKeeper] = useState(false);
   const [running, setRunning] = useState(false);
   const [note, setNote] = useState('');
+  const [fixing, setFixing] = useState({});
+  const [fixNote, setFixNote] = useState({});
 
   const load = async () => {
     const res = await base44.entities.ClimateLinkCheck.list('-checked_at', 2000);
@@ -69,6 +71,31 @@ export default function SourceLinkBand() {
       setNote(e.message);
     } finally {
       setRunning(false);
+    }
+  };
+
+  // ── THE REPAIR, NOT JUST THE CONFESSION ─────────────────────────────────────
+  // A list of broken links is a slow embarrassment. So when a page has gone, the record has
+  // already gone looking for where it went, and a keeper presses once: the entry carries the
+  // real address from then on and is knocked on again to prove it opens. The machine never
+  // writes an address onto the record on its own word.
+  const ENTITY = { solution: 'ClimateSolution', action: 'ClimateAction', news: 'ClimateNews' };
+
+  const confirmAddress = async (row) => {
+    const entity = ENTITY[row.entry_type];
+    if (!entity || !row.candidate_url) return;
+    setFixing((f) => ({ ...f, [row.entry_id]: true }));
+    setFixNote((n) => ({ ...n, [row.entry_id]: '' }));
+    try {
+      const field = row.kind === 'film' ? 'film_url' : 'source_url';
+      await base44.entities[entity].update(row.entry_id, { [field]: row.candidate_url });
+      await base44.functions.invoke('climateCheckLinks', {});
+      await load();
+      setFixNote((n) => ({ ...n, [row.entry_id]: 'Saved, and knocked on again to prove it opens.' }));
+    } catch (e) {
+      setFixNote((n) => ({ ...n, [row.entry_id]: e.message }));
+    } finally {
+      setFixing((f) => ({ ...f, [row.entry_id]: false }));
     }
   };
 
@@ -122,24 +149,54 @@ export default function SourceLinkBand() {
           {gone.length > 0 && (
             <div className="divide-y divide-[#141210]/15 border-t border-[#141210]/15">
               {gone.map((r) => (
-                <Link
-                  key={`${r.entry_id}-${r.kind}-${r.url}`}
-                  to={entryHref(r.entry_type, r.entry_id)}
-                  className="block px-3 py-2.5 border-l-4 border-[#b3261e] hover:bg-[#141210]/[0.045]"
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="text-[9px] font-black font-mono uppercase tracking-[0.16em] text-[#b3261e]">
-                        {r.kind === 'film' ? 'Film' : 'Source'} · {r.source_name || 'origin unnamed'}
-                      </p>
-                      <p className="text-[11.5px] font-mono font-bold text-[#141210] leading-snug mt-0.5">{r.entry_title}</p>
-                      <p className="text-[9px] font-mono text-[#8a8375] break-all mt-1">{r.url}</p>
+                <div key={`${r.entry_id}-${r.kind}-${r.url}`} className="px-3 py-2.5 border-l-4 border-[#b3261e]">
+                  <Link to={entryHref(r.entry_type, r.entry_id)} className="block hover:bg-[#141210]/[0.045]">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="text-[9px] font-black font-mono uppercase tracking-[0.16em] text-[#b3261e]">
+                          {r.kind === 'film' ? 'Film' : 'Source'} · {r.source_name || 'origin unnamed'}
+                        </p>
+                        <p className="text-[11.5px] font-mono font-bold text-[#141210] leading-snug mt-0.5">{r.entry_title}</p>
+                        <p className="text-[9px] font-mono text-[#8a8375] break-all mt-1">{r.url}</p>
+                      </div>
+                      <span className="text-[9px] font-black font-mono uppercase tracking-wide flex-shrink-0 text-[#b3261e]">
+                        {r.http_status ? `HTTP ${r.http_status}` : 'No answer'}
+                      </span>
                     </div>
-                    <span className="text-[9px] font-black font-mono uppercase tracking-wide flex-shrink-0 text-[#b3261e]">
-                      {r.http_status ? `HTTP ${r.http_status}` : 'No answer'}
-                    </span>
-                  </div>
-                </Link>
+                  </Link>
+
+                  {/* The repair. Only a keeper sees this, because only a keeper may put an
+                      address on the record — and only after reading it. */}
+                  {isKeeper && (
+                    <div className="mt-2 pt-2 border-t border-[#b3261e]/25">
+                      {r.candidate_url ? (
+                        <>
+                          <p className="text-[9.5px] font-mono text-[#1e3a2b] break-all">
+                            Where it went: {r.candidate_url}
+                          </p>
+                          {r.candidate_note && (
+                            <p className="text-[9px] font-mono text-[#5a5246] mt-0.5 leading-relaxed">{r.candidate_note}</p>
+                          )}
+                          <button
+                            onClick={() => confirmAddress(r)}
+                            disabled={!!fixing[r.entry_id]}
+                            className="mt-2 px-2.5 py-1.5 border-2 border-[#141210] text-[9px] font-black font-mono uppercase tracking-wide text-[#141210] hover:text-[#b3261e] hover:border-[#b3261e] transition-colors disabled:opacity-40"
+                          >
+                            {fixing[r.entry_id] ? 'Saving…' : 'Use this address'}
+                          </button>
+                        </>
+                      ) : (
+                        <p className="text-[9.5px] font-mono text-[#5a5246] leading-relaxed">
+                          No true replacement found yet. The entry keeps the address it has, honestly broken, until a
+                          person finds the real one — the record will not swap in a link that only looks right.
+                        </p>
+                      )}
+                      {fixNote[r.entry_id] && (
+                        <p className="text-[9px] font-mono text-[#1e3a2b] mt-1.5">{fixNote[r.entry_id]}</p>
+                      )}
+                    </div>
+                  )}
+                </div>
               ))}
             </div>
           )}

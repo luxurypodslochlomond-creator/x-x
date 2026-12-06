@@ -164,6 +164,63 @@ export default async function (req: Request): Promise<Response> {
       });
     }
 
+    // ── THE REPAIR, NOT JUST THE CONFESSION ───────────────────────────────────
+    // Printing a broken link is worth nothing on its own: a list of wounds is a slow
+    // embarrassment. So when a page has genuinely gone, the record goes and looks for where
+    // it went — the publisher's new address, or a copy kept by an archive — and puts that in
+    // front of a keeper.
+    //
+    // It is never written onto an entry here. A machine's guess at an address is precisely
+    // the plausible wrong link this record refuses to print, so the candidate waits in this
+    // table and a person presses. Bounded to a few per run so one bad night cannot empty the
+    // record's credits hunting for forty pages.
+    const MAX_REPAIR = 3;
+    const toRepair = results.filter((r) => r.state === 'dead' && !r.previous?.candidate_url);
+    for (const r of toRepair.slice(0, MAX_REPAIR)) {
+      try {
+        const found = await base44.asServiceRole.integrations.Core.InvokeLLM({
+          add_context_from_internet: true,
+          model: 'gemini_3_flash',
+          prompt: `A page cited on a public climate record no longer opens. Find WHERE THAT SAME PAGE IS NOW — not a different article about the same subject.
+
+WHAT COUNTS AS THE SAME PAGE, in order of preference:
+1. The same article, report or statement at its new address on the same publisher's site (sites reorganise; the page moved).
+2. A copy of that exact page kept by a web archive (for example web.archive.org), which shows what it said.
+3. A PDF of the same document on the same publisher's site.
+
+WHAT DOES NOT COUNT: a different article, a search-results page, a homepage, a related story, a social post, a reprint on another site with different words, or a link you have not actually seen. If the publisher has deleted the page and no archive holds it, say so — that is the correct answer, not a failure.
+
+Never invent, complete or guess a URL. A made-up link would sit on a record looking verified, which is worse than no link at all.
+
+THE CITATION:
+Origin named by the record: ${r.source_name || '(unnamed)'}
+The address that has stopped opening: ${r.url}
+The entry it supports: ${r.entry_title}`,
+          response_json_schema: {
+            type: 'object',
+            properties: {
+              found: { type: 'boolean' },
+              url: { type: 'string', description: 'The address of the same page, now or in an archive.' },
+              kind: { type: 'string', description: 'moved, archive, or none.' },
+              why: { type: 'string', description: 'One sentence on how you know this is the same page.' },
+            },
+            required: ['found', 'why'],
+          },
+        });
+        const good = found?.found && found?.url;
+        r.candidate_url = good ? found.url : '';
+        r.candidate_note = good
+          ? `${found.kind === 'archive' ? 'A copy kept by an archive' : 'The page, moved'} — ${found.why || 'found by the record\u2019s own search.'}`
+          : `Looked for the page on ${new Date().toISOString().slice(0, 10)} and could not find it. ${found?.why || ''}`.trim();
+        r.candidate_checked_at = new Date().toISOString();
+      } catch (e: any) {
+        console.error('climateCheckLinks repair search failed:', r.url, e.message);
+        r.candidate_url = '';
+        r.candidate_note = 'Could not be searched for automatically — look by hand.';
+        r.candidate_checked_at = new Date().toISOString();
+      }
+    }
+
     // 5. Written down. One line per address, updated rather than duplicated, so this table
     // stays a list of the record's links and not a history of every time we looked.
     let written = 0;
@@ -179,6 +236,11 @@ export default async function (req: Request): Promise<Response> {
         http_status: r.http_status,
         checked_at: r.checked_at,
         note: r.note,
+        // A candidate found tonight, or the one already waiting from a previous run. Kept
+        // until a person accepts it, so a repair found once is not lost by the next check.
+        candidate_url: r.candidate_url || r.previous?.candidate_url || '',
+        candidate_note: r.candidate_note || r.previous?.candidate_note || '',
+        candidate_checked_at: r.candidate_checked_at || r.previous?.candidate_checked_at || '',
       };
       try {
         if (r.previous?.id) await base44.entities.ClimateLinkCheck.update(r.previous.id, fields);
