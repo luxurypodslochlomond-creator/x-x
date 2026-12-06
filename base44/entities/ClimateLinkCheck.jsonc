@@ -1,0 +1,99 @@
+{
+  "name": "ClimateLinkCheck",
+  "type": "object",
+  "description": "One line per link on the record, and what the link answered the last time it was opened. Links rot: journals move, pages vanish, a government reorganises its website and the citation a reader was promised is a blank page. The record does not quietly swap in a link that looks right, because a plausible wrong link is the one failure a reader cannot detect and it would be worth less than no link at all. So this table does the smaller, harder thing: it goes and knocks on every address the record prints, writes down what came back, and says so in public, including the ones that are broken. A link that is blocked to a robot is not called dead, and a link that times out is not called dead either: only a page that has genuinely gone is marked dead, because calling a good source broken is its own kind of lie. Public to read, because the record's claim about its own links is only worth anything if a reader can see it. Written only by the record's own check, never from a browser.",
+  "properties": {
+    "entry_type": {
+      "type": "string",
+      "enum": [
+        "solution",
+        "action",
+        "news"
+      ],
+      "description": "Which kind of entry this link sits on."
+    },
+    "entry_id": {
+      "type": "string",
+      "description": "The entry on the record this link belongs to, so a broken link can be walked back to the words it was meant to support."
+    },
+    "entry_title": {
+      "type": "string",
+      "description": "The entry's title as it stood when the link was last checked, so this table can be read without opening anything."
+    },
+    "source_name": {
+      "type": "string",
+      "description": "Who the entry says the origin is \u2014 the body, journal, publisher or person. Printed beside a broken link so a reader can see whose page has gone."
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "source",
+        "film"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ],
+      "default": "source",
+      "description": "source \u2014 the link to the origin itself, the one that makes the entry checkable. film \u2014 a film the story carries, which is a different promise and is checked the same way rather than left to rot quietly."
+    },
+    "url": {
+      "type": "string",
+      "description": "The address exactly as the record prints it. Never tidied, never shortened, never replaced with something similar: the check is of this address or it is nothing."
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "resolves",
+        "blocked",
+        "dead",
+        "unreachable"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "red",
+        "gray"
+      ],
+      "description": "resolves \u2014 the page opened. blocked \u2014 the site answered but refuses a machine (a sign-in wall, a robot block, a rate limit); the source is very likely fine and a reader can still open it by hand, so it is never counted as gone. dead \u2014 the page is not there any more (404, 410). unreachable \u2014 it did not answer in time or the site itself is down, which may be temporary and is not the same as gone."
+    },
+    "http_status": {
+      "type": "number",
+      "description": "What the address answered, so a reader can see the difference between a 404 and a 403 rather than taking a word for it."
+    },
+    "checked_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the record last knocked on this address. Every line is only ever true on a day, and it says which day."
+    },
+    "note": {
+      "type": "string",
+      "description": "What happened, in plain words, when the answer was not a plain yes: redirected somewhere else, refused a machine, timed out, no such page."
+    }
+  },
+  "required": [
+    "entry_type",
+    "entry_id",
+    "url",
+    "state",
+    "checked_at"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

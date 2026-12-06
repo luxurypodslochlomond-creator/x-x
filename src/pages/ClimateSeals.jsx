@@ -4,6 +4,7 @@ import { createPageUrl } from '@/utils';
 import { base44 } from '@/api/base44Client';
 import ClimateRecordShell from '@/components/climate/ClimateRecordShell';
 import { sealOf, hashingAvailable } from '@/components/climate/sealHash';
+import SourceLinkBand from '@/components/climate/SourceLinkBand';
 
 // ── THE SEAL ──────────────────────────────────────────────────────────────────
 // The one page a sceptic can open instead of taking our word for anything.
@@ -262,6 +263,8 @@ export default function ClimateSeals() {
           </div>
         </>
       )}
+
+      <SourceLinkBand />
 
       <div className="mt-7 space-y-3 text-[11.5px] lg:text-[12.5px] font-mono leading-relaxed text-[#141210]">
         <p><strong>What a seal proves.</strong> That these were the words, on that day. A fingerprint covers the claim, the source it came from, how well it is known, any correction, and the name of whoever signed it. Move any of them after sealing and the fingerprint stops matching, whether the change was made by a person, a program, or something cleverer than both.</p>
