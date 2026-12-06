@@ -59,6 +59,18 @@ export default function RoomWaiting({ waiting = 0 }) {
             ? 'No plays counted. No cut taken. No one can buy a place beside you. Nothing here is ranked, and no piece is worth more than another for having been played more.'
             : 'No plays counted. No cut taken. No one can buy a place beside you. The first name on this wall is going to be somebody\u2019s — it may as well be the one who got here first.'}
         </p>
+
+        {/* ── WHY AN EMPTY ROOM IS NOT A BROKEN ROOM ────────────────────────────
+            Brian, 6 December, listening to Laurie Anderson talk about impermanence:
+            "what does she mean bro?" — that everything ends, and that the ending is the
+            reason to pay attention rather than the reason not to. A room that has to be
+            full to feel alive is a room selling something. This one can stand empty and
+            say so, because what goes on it was given and will pass like everything else.
+            One line, at the foot, so the room is waiting rather than missing. */}
+        <p className="mt-3 text-[11px] font-mono leading-relaxed text-[#efe7d6]/45">
+          Nothing here is kept forever. A master passes like everything else — which is the
+          whole reason to listen to it now, while it is here.
+        </p>
       </div>
     </section>
   );
