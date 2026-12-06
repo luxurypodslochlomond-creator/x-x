@@ -14,16 +14,19 @@ import { base44 } from '@/api/base44Client';
 // this zero-ego by construction rather than by good manners: you cannot sign as somebody
 // else, and the record cannot be given a name the person did not stand behind themselves.
 // If an entry was not yours, you leave it — it stays unsigned and says so, which is honest.
+// `key` is the record's own name for the kind, because the signature is written by the
+// record's own function rather than by this screen. One rule, in one place, so the desk and
+// the custodian's room can never disagree about who may sign what.
 const TYPES = [
   {
+    key: 'solution',
     entity: 'ClimateSolution',
     label: (r) => (r.entry_type === 'climate_crisis' ? 'Crisis' : 'Solution'),
     title: (r) => r.title,
     claim: (r) => r.summary,
-    more: (r) => r.details,
   },
-  { entity: 'ClimateAction', label: () => 'Action', title: (r) => r.title, claim: (r) => r.summary, more: (r) => r.details },
-  { entity: 'ClimateNews', label: () => 'Wire', title: (r) => r.headline, claim: (r) => r.what_changed, more: () => '' },
+  { key: 'action', entity: 'ClimateAction', label: () => 'Action', title: (r) => r.title, claim: (r) => r.summary },
+  { key: 'news', entity: 'ClimateNews', label: () => 'Wire', title: (r) => r.headline, claim: (r) => r.what_changed },
 ];
 
 export default function SignUnsignedEntries({ onSigned }) {
@@ -48,16 +51,22 @@ export default function SignUnsignedEntries({ onSigned }) {
 
   useEffect(() => {
     let alive = true;
-    base44.auth
-      .me()
-      .then((u) => { if (alive) setUser(u); })
-      .catch(() => { if (alive) setUser(null); });
+    // The record answers who this is, not the browser. A line on the record's own guest list
+    // is enough to sign here — which is what lets a custodian sign her own entries without
+    // being made an administrator of the whole building. An admin is accepted too, because
+    // whoever built the record has to be able to test it.
+    base44.functions
+      .invoke('climateKeeperRoom', { action: 'whoami' })
+      .then((res) => {
+        if (alive) setUser({ name: res?.data?.name || '', isKeeper: Boolean(res?.data?.isKeeper) });
+      })
+      .catch(() => { if (alive) setUser({ name: '', isKeeper: false }); });
     load();
     return () => { alive = false; };
   }, []);
 
-  // The name this person signs with. Not a field, not a choice: whoever is signed in.
-  const signer = (user?.full_name || '').trim() || (user?.email || '').trim();
+  // The name this person signs with. Not a field, not a choice: the record's own answer.
+  const signer = (user?.name || '').trim();
 
   const current = queue && queue.length ? queue[0] : null;
 
@@ -66,7 +75,14 @@ export default function SignUnsignedEntries({ onSigned }) {
     setBusy(true);
     try {
       if (write) {
-        await base44.entities[current.type.entity].update(current.rec.id, { editor: signer });
+        // Signed by the record, in the signer's own name — the same door the custodian's room
+        // uses, so the name written here is the name on their line, not one typed into a box.
+        await base44.functions.invoke('climateKeeperRoom', {
+          action: 'sign',
+          type: current.type.key,
+          id: current.rec.id,
+          isMine: true,
+        });
         setSigned((n) => n + 1);
       } else {
         setLeft((n) => n + 1);
@@ -141,8 +157,8 @@ export default function SignUnsignedEntries({ onSigned }) {
 
         <p className="mt-4 text-[10px] font-mono leading-relaxed text-[#5a5246]">
           {signer
-            ? `Signing as ${signer} — the name on your own account. It cannot be changed here, which is what makes it worth something.`
-            : 'Your account has no name on it, so nothing can be signed. Add your name to the account first.'}
+            ? `Signing as ${signer} — the name the record knows you by. It cannot be changed here, which is what makes it worth something.`
+            : 'You are not on this record’s list, so nothing can be signed in your name. Ask the custodian for a line, or add your name to your account first.'}
         </p>
 
         <div className="mt-3 flex flex-wrap gap-2">
