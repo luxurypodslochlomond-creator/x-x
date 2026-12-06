@@ -172,7 +172,7 @@ export default function ZappCreator({ onSubmit, onBreakItDown }) {
             weather on the record's ink. Plain bone, in the record's own weight, with one
             mono line above it — the same way every room on the record opens. */}
         <p className="font-mono text-[10px] font-black uppercase tracking-[0.26em] mb-3" style={{ color: '#e2602a' }}>
-          a room in the record · free · no account
+          a room in the Commons · free · no account
         </p>
         <h1 className="font-black leading-[0.95] tracking-tight mb-3" style={{
           fontSize: 'clamp(2.6rem, 7.5vw, 4.6rem)',

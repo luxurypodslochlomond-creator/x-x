@@ -175,7 +175,7 @@ export default function Zapp() {
         >
           <span className="font-mono font-black text-[15px] tracking-[0.34em] text-[#f4efe4]">ZAPP</span>
           {phase === 'home' && (
-            <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#f4efe4]/30 hidden sm:block">a room in the record</span>
+            <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#f4efe4]/30 hidden sm:block">a room in the Commons</span>
           )}
         </motion.button>
 
@@ -338,7 +338,7 @@ export default function Zapp() {
         <span className="text-[#f4efe4]/20">·</span>
         <Link to="/ZappPrivacy" className="text-[#f4efe4]/55 hover:text-[#e2602a] text-xs font-semibold transition-colors">Privacy</Link>
         <span className="text-[#f4efe4]/20 hidden sm:inline">·</span>
-        <span className="text-[#f4efe4]/35 text-xs">kid-safe · no account · a room in the record</span>
+        <span className="text-[#f4efe4]/35 text-xs">kid-safe · no account · a room in the Commons</span>
       </footer>
 
       {/* Remix Modal */}

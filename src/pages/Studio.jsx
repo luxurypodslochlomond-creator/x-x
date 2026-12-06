@@ -25,7 +25,7 @@ export default function Studio() {
   return (
     <div className="mx-auto max-w-[1000px] px-4 pb-14 pt-8 lg:px-10">
       <p className="font-mono text-[9px] font-black uppercase tracking-[0.22em] text-record-mark">
-        Studio · a room in the record
+        Studio · a room in the Commons
       </p>
       <h1
         className="mt-2.5 text-[#1a1612] leading-[0.95]"
