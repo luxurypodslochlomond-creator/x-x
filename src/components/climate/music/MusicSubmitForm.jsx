@@ -118,6 +118,58 @@ export default function MusicSubmitForm({ onSubmitted }) {
         </p>
       </div>
 
+      {/* ── THE FILE COMES FIRST ──────────────────────────────────────────────────
+          Brian, 6 December: the card has to be something a musician never forgets for the
+          right reasons. It was not, and the fault was the order. The form opened with a
+          question about what kind of thing this was, then asked for a name and a title, and
+          buried the one extraordinary moment — the record reading the master's own truth out
+          of the file on the artist's own device — in 10px green type halfway down a wall of
+          fields.
+
+          So the page now asks for the one thing that matters before it asks for anything
+          else, and answers back in the largest type on it: THIS IS WHAT THE RECORD READ FROM
+          YOUR MASTER. Nothing has been sent. Nobody has asked your name yet. A musician has
+          never met a page that answered their file before it asked them who they were, and
+          that is the whole of the difference. */}
+      <div>
+        <label className={LABEL} htmlFor="track-master">Your master, first</label>
+        <input
+          id="track-master"
+          type="file"
+          accept="audio/*,.wav,.aiff,.aif,.flac,.mp3,.m4a"
+          onChange={(e) => pickMaster(e.target.files?.[0] || null)}
+          className="w-full px-3 py-3 min-h-[44px] bg-[#f7f1e5] border-2 border-[#141210]/25 focus:border-[#141210] text-[11px] font-mono text-[#141210] outline-none file:mr-3 file:px-3 file:py-2 file:border-2 file:border-[#141210] file:bg-[#e2602a] file:text-[#141210] file:text-[10px] file:font-black file:font-mono file:uppercase"
+        />
+        {masterSpec ? (
+          <div className="mt-3 border-2 border-[#141210] bg-[#efe7d6] px-4 py-4">
+            <p className="font-mono text-[9px] font-black uppercase tracking-[0.2em] text-[#b3261e]">
+              Read from your file · nothing sent yet
+            </p>
+            <p className="mt-2 font-mono text-[17px] sm:text-xl font-black leading-tight text-[#141210] break-words">
+              {masterSpec}
+            </p>
+            {masterPrint && (
+              <p className="mt-2 font-mono text-[10px] text-[#5a5246] break-all">
+                its fingerprint, read on your device: {masterPrint.slice(0, 16)}…
+              </p>
+            )}
+            <p className="mt-2 text-[11px] leading-relaxed text-[#5a5246]">
+              That is your master&rsquo;s own truth, read out of its header on your own machine. It is
+              what will be kept and what will be served: nothing converted, nothing trimmed, nothing
+              normalised, no cut taken.
+            </p>
+          </div>
+        ) : (
+          <p className="text-[10px] font-mono text-[#5a5246] mt-2 leading-relaxed">
+            Give the file itself, in whatever format and resolution you work at. A FLAC plays in nearly
+            every browser as it stands; a WAV or an AIFF may not stream on every device, which is why the
+            file you give can also be offered to take and play anywhere — your choice, below. Stored
+            publicly — anyone with the link can open them. That is the whole point: anyone, anywhere, no
+            account, nothing to buy.
+          </p>
+        )}
+      </div>
+
       {/* What is being given. A set is named by the person who made it, because the arc of a
           set is theirs to name and nothing here hears the work. */}
       <div>
@@ -147,34 +199,6 @@ export default function MusicSubmitForm({ onSubmitted }) {
             splits the file, and never serves it in pieces. The arc is the work.
           </p>
         )}
-      </div>
-
-      <div>
-        <label className={LABEL} htmlFor="track-master">The master file</label>
-        <input
-          id="track-master"
-          type="file"
-          accept="audio/*,.wav,.aiff,.aif,.flac,.mp3,.m4a"
-          onChange={(e) => pickMaster(e.target.files?.[0] || null)}
-          className="w-full px-3 py-3 min-h-[44px] bg-[#f7f1e5] border-2 border-[#141210]/25 focus:border-[#141210] text-[11px] font-mono text-[#141210] outline-none file:mr-3 file:px-3 file:py-2 file:border-2 file:border-[#141210] file:bg-[#e2602a] file:text-[#141210] file:text-[10px] file:font-black file:font-mono file:uppercase"
-        />
-        {masterSpec && (
-          <p className="text-[10px] font-mono text-[#1e3a2b] mt-2 leading-relaxed">
-            The record read your master: <b className="font-black">{masterSpec}</b>
-          </p>
-        )}
-        {masterPrint && (
-          <p className="text-[10px] font-mono text-[#5a5246] mt-1.5 leading-relaxed">
-            Its own fingerprint, read on your device: <b className="font-black break-all">{masterPrint.slice(0, 16)}…</b> Kept with the track,
-            so what you gave can never quietly become something else — and anyone can check it rather than trust it.
-          </p>
-        )}
-        <p className="text-[9px] font-mono text-[#5a5246] mt-1.5 leading-relaxed">
-          Give the master itself, in whatever format and resolution you work at. Nothing is converted, ever — what you
-          hand over is what is kept and what is served. A FLAC plays in nearly every browser as it stands; a WAV or an
-          AIFF may not stream on every device, which is why the file you give can also be offered to take and play
-          anywhere — your choice, below. Stored publicly — anyone with the link can open them. That is the whole point: anyone, anywhere, no account, nothing to buy.
-        </p>
       </div>
 
       {/* The giver's choice, made once, at the door — and said plainly on the track after this,
