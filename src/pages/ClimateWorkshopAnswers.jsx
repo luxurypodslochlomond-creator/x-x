@@ -131,7 +131,7 @@ export default function ClimateWorkshopAnswers() {
           in the drawer’s own words on what it is for.
         </p>
         <p>
-          Nothing goes up unseen. A drawing waits for a keeper, which is why nothing on the wall is spam and why
+          Nothing goes up unseen. A drawing waits for a custodian, which is why nothing on the wall is spam and why
           nobody’s name ends up under somebody else’s work.
         </p>
       </Answer>

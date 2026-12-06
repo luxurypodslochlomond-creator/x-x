@@ -295,7 +295,7 @@ export default function ClimateGuide() {
           the order they do it, in words that assume nothing.
 
           Two rules held to throughout. Nothing is promised that the record does not do —
-          a checker still cannot publish, and a custodian still cannot put an entry up without
+          a witness still cannot publish, and a custodian still cannot put an entry up without
           their own name on it. And "not yet" is named as what it is, because the fastest
           way to lose a volunteer is to let them believe a hold means they were wrong. */}
       <GuideBand

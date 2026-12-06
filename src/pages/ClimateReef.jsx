@@ -25,7 +25,7 @@ const ASKS = [
 const STILL_OPEN = [
   ['Their own photographs', 'Asked for, not given. A freely licensed photograph, credited to the hand that made it, stands on the entry until they say yes to one of theirs.'],
   ['A second origin', 'The entry says “one origin” out loud until an independent source is actually named.'],
-  ['A name on it', 'A keeper signs the entry. A machine has no name to sign with, so it waits.'],
+  ['A name on it', 'A custodian signs the entry. A machine has no name to sign with, so it waits.'],
   ['Her two decisions', 'Whether this is the entry she wants, and whether cartoons should be lodged against a crisis like this one.'],
 ];
 
