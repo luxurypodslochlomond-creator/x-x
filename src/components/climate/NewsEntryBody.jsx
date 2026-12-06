@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import NewsEntryImage from '@/components/climate/NewsEntryImage';
+import NewsAccountText from '@/components/climate/wire/NewsAccountText';
 import SignedBy from '@/components/climate/SignedBy';
 import NewsRegister from '@/components/climate/NewsRegister';
 import { verificationOf, verificationNoteOf } from '@/components/climate/verification';
@@ -12,7 +13,7 @@ export default function NewsEntryBody({ entry }) {
           who says so, how it stands, and whether it has ever been corrected. */}
       <NewsRegister entry={entry} />
       <h1 className="news-account-heading">{entry.headline}</h1>
-      <p className="news-account-text">{entry.what_changed}</p>
+      <NewsAccountText text={entry.what_changed} />
       <NewsEntryImage entry={entry} />
       {entry.replicable && <section className="news-account-note"><h2>What others can use</h2><p>{entry.replicable}</p></section>}
       {entry.correction_note && <section id="corrections" className="news-account-note"><h2 className="text-record-red">Correction</h2><p>{entry.correction_note}</p><Link to="/ClimateMethod#corrections" className="news-text-action text-record-red">All corrections →</Link></section>}
