@@ -17,7 +17,9 @@ const HERO_THREE = [
     emoji: '📄',
     headline: 'Got a scary letter?',
     desc: 'Paste, type, snap a photo or upload a file — letters, contracts, legal docs, scam messages. Get plain English back instantly. What it means. What to do. Any language. You own your case vault.',
-    url: 'Family51',
+    // The tile pointed at the name the product had before it was renamed, so the most
+    // important link on the front page went through a redirect to arrive at itself.
+    url: 'Sorted',
     Icon: COOLASFUCKSorted,
   },
   {

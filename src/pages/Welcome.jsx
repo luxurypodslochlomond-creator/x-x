@@ -21,8 +21,19 @@ export default function WelcomePage() {
         <WelcomeHonest />
         <WelcomeSignal />
 
-        <div className="text-center">
+        {/* ── THE SIGNATURE ──────────────────────────────────────────────────────
+            The page ends on a line that has no company in it, because there isn't one.
+            A stranger who has read all the way down here has one question left, and it
+            is not "what else do you sell" — it is "who is behind this and what do they
+            want from me". So the foot answers it in the smallest type on the page: two
+            people, a hill, and every word above still free. It is also the plainest
+            statement of the promise the whole page rests on, printed last so it is the
+            sentence a reader carries away. */}
+        <div className="text-center space-y-2">
           <p className="font-mono text-xs text-[#6b6258]">Built with love ♾️❤️</p>
+          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#6b6258]/80 leading-relaxed">
+            No company behind it · nothing above costs anything · made in Scotland from photons
+          </p>
         </div>
       </div>
     </div>
