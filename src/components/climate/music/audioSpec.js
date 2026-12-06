@@ -65,12 +65,15 @@ export async function readMasterSpec(file) {
           parts.push(fmt.channels === 2 ? 'stereo' : fmt.channels === 1 ? 'mono' : `${fmt.channels} channels`);
         }
         parts.push(clock(seconds));
-        return { spec: parts.join(' · '), seconds };
+        // The rate is handed back as a number as well as in the sentence, because the page
+        // compares it with what the listener's own machine can actually play and says the
+        // difference out loud. Nobody has ever been told that difference before.
+        return { spec: parts.join(' · '), seconds, rate: fmt.sampleRate || null };
       }
     }
   } catch {
     // Falls through to the honest short answer below.
   }
 
-  return { spec: [ext, size].filter(Boolean).join(' · '), seconds: null };
+  return { spec: [ext, size].filter(Boolean).join(' · '), seconds: null, rate: null };
 }

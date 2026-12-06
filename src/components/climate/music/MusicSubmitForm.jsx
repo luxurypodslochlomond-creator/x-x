@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { base44 } from '@/api/base44Client';
 import { Music, Check, AlertTriangle } from 'lucide-react';
 import { readMasterSpec } from './audioSpec';
@@ -33,6 +33,14 @@ export default function MusicSubmitForm({ onSubmitted }) {
   const [masterSpec, setMasterSpec] = useState('');
   const [masterSeconds, setMasterSeconds] = useState(null);
   const [masterPrint, setMasterPrint] = useState('');
+  // ── HEARING IT BACK ───────────────────────────────────────────────────────────
+  // The readout wins the head. This is for the gut: the artist presses play and hears
+  // their own master come back inside the record, from their own machine, with nothing
+  // uploaded. And beside it the one fact nobody ever tells a musician — what their
+  // soundcard can actually do with the file they spent the money on.
+  const [previewUrl, setPreviewUrl] = useState('');
+  const [masterRate, setMasterRate] = useState(null);
+  const [deviceRate, setDeviceRate] = useState(null);
   const [cover, setCover] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -40,15 +48,34 @@ export default function MusicSubmitForm({ onSubmitted }) {
 
   const isSet = giving === 'set';
 
+  // What this machine can actually play, asked once and never guessed.
+  useEffect(() => {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) {
+        const ctx = new Ctx();
+        setDeviceRate(ctx.sampleRate);
+        ctx.close?.();
+      }
+    } catch {
+      // A browser that will not say is not a fault. The line simply is not printed.
+    }
+  }, []);
+
+  useEffect(() => () => { if (previewUrl) URL.revokeObjectURL(previewUrl); }, [previewUrl]);
+
   const pickMaster = async (file) => {
     setMaster(file || null);
     setMasterSpec('');
     setMasterSeconds(null);
     setMasterPrint('');
+    setMasterRate(null);
+    setPreviewUrl(file ? URL.createObjectURL(file) : '');
     if (file) {
-      const { spec, seconds } = await readMasterSpec(file);
+      const { spec, seconds, rate } = await readMasterSpec(file);
       setMasterSpec(spec);
       setMasterSeconds(seconds);
+      setMasterRate(rate || null);
       setMasterPrint(await fingerprintMaster(file));
     }
   };
@@ -152,6 +179,32 @@ export default function MusicSubmitForm({ onSubmitted }) {
               <p className="mt-2 font-mono text-[10px] text-[#5a5246] break-all">
                 its fingerprint, read on your device: {masterPrint.slice(0, 16)}…
               </p>
+            )}
+            {/* ── HEAR IT BACK ────────────────────────────────────────────────────
+                The readout wins the head; this is for the body. Press play and your own
+                master comes back inside the record, played from your own machine, with
+                nothing uploaded and nothing leaving the page. Then the one fact nobody in
+                this industry says out loud: what your soundcard can actually do with it. */}
+            {previewUrl && (
+              <div className="mt-3 border-t-2 border-[#141210]/20 pt-3">
+                <p className="font-mono text-[9px] font-black uppercase tracking-[0.2em] text-[#141210]">
+                  Hear it back
+                </p>
+                <audio controls src={previewUrl} className="mt-2 w-full" />
+                <p className="mt-2 text-[11px] leading-relaxed text-[#141210]">
+                  That is your own file, playing from your own machine. Nothing has been uploaded,
+                  and nothing has left this page.
+                </p>
+                {masterRate && deviceRate && (
+                  <p className="mt-2 text-[11px] leading-relaxed text-[#5a5246]">
+                    Your master runs at {masterRate.toLocaleString()} samples a second. This machine
+                    plays at {deviceRate.toLocaleString()}.{' '}
+                    {masterRate > deviceRate
+                      ? 'That ceiling is your soundcard’s, not the record’s — the file stays exactly as you gave it, and nothing is thrown away here the way every streaming service throws it away.'
+                      : 'So what you are hearing now is what the file is.'}
+                  </p>
+                )}
+              </div>
             )}
             <p className="mt-2 text-[11px] leading-relaxed text-[#5a5246]">
               That is your master&rsquo;s own truth, read out of its header on your own machine. It is
