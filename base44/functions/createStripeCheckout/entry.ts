@@ -1,5 +1,6 @@
 import Stripe from 'npm:stripe@17.5.0';
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.4';
+import { PAYMENTS_OPEN, paymentsShut } from '../../shared/payments.ts';
 
 /**
  * CREATE STRIPE CHECKOUT SESSION
@@ -8,6 +9,8 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.4';
  */
 
 Deno.serve(async (req) => {
+    // The app does not take money yet — see shared/payments.ts for the one switch.
+    if (!PAYMENTS_OPEN) return paymentsShut();
     try {
         const base44 = createClientFromRequest(req);
         const user = await base44.auth.me();

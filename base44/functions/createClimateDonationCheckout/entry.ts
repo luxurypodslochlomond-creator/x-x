@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
+import { PAYMENTS_OPEN, paymentsShut } from '../../shared/payments.ts';
 
 // Starts a Stripe Checkout for a gift to the climate record.
 // The gift buys nothing on the page: Stripe gets the amount and the giver's
@@ -20,6 +21,8 @@ function cleanDisplayName(raw) {
 }
 
 export default async function (req) {
+  // The record does not take money yet — see shared/payments.ts for the one switch.
+  if (!PAYMENTS_OPEN) return paymentsShut();
   try {
     const appUrl = (req.headers.get('X-Base44-App-Url') || '').replace(/\/$/, '');
     if (!appUrl) {
