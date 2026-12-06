@@ -40,7 +40,7 @@ const ROOMS = [
   {
     key: 'groups',
     label: 'Groups',
-    line: 'People working on the same thing, near you.',
+    line: 'People working on the same thing.',
     ground: 'bg-[#ffd447] text-[#141210]',
     rule: 'bg-[#b3261e]',
     Mark: RoomMarkGroups,

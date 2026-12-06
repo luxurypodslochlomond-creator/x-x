@@ -17,7 +17,10 @@ import { sealOf, hashingAvailable } from '@/components/climate/sealHash';
 // editing impossible to hide, which is a smaller promise and a much stronger one.
 
 const SOURCES = [
-  { type: 'solution', label: 'Solution', load: () => base44.entities.ClimateSolution.filter({ status: 'published' }, { limit: 300 }), titleOf: (r) => r.title },
+  // A crisis and a solution live in the same table, so this list printed a bleaching event
+  // under the word "Solution", in a solution's green. The word and the colour follow the
+  // entry now, not the table it happens to sit in.
+  { type: 'solution', label: 'Solution', labelOf: (r) => (r.entry_type === 'climate_crisis' ? 'Crisis' : 'Solution'), load: () => base44.entities.ClimateSolution.filter({ status: 'published' }, { limit: 300 }), titleOf: (r) => r.title },
   { type: 'action', label: 'Action', load: () => base44.entities.ClimateAction.filter({ status: 'published' }, { limit: 300 }), titleOf: (r) => r.title },
   { type: 'news', label: 'Wire', load: () => base44.entities.ClimateNews.filter({ status: 'published' }, { limit: 300 }), titleOf: (r) => r.headline },
   { type: 'track', label: 'Music', load: () => base44.entities.ClimateTrack.filter({ status: 'published' }, { limit: 300 }), titleOf: (r) => r.title },
@@ -225,6 +228,9 @@ export default function ClimateSeals() {
           <div className="border-2 border-[#141210] divide-y divide-[#141210]/15">
             {rows.map((row) => {
               const state = STATE_COPY[row.state];
+              const isCrisis = row.src.type === 'solution' && row.rec.entry_type === 'climate_crisis';
+              const kindTone = isCrisis ? 'text-[#b3261e]' : KIND_TONE[row.src.type] || 'text-[#8a8375]';
+              const kindLabel = row.src.labelOf ? row.src.labelOf(row.rec) : row.src.label;
               return (
                 <Link
                   key={`${row.src.type}-${row.rec.id}`}
@@ -234,7 +240,7 @@ export default function ClimateSeals() {
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p className="text-[9px] font-black font-mono uppercase tracking-[0.16em]">
-                        <span className={KIND_TONE[row.src.type] || 'text-[#8a8375]'}>{row.src.label}</span>
+                        <span className={kindTone}>{kindLabel}</span>
                         <span className="text-[#8a8375]">{row.seal ? ` · seal ${row.seal.version}` : ''}</span>
                       </p>
                       <p className="text-[11.5px] lg:text-[12.5px] font-mono font-bold text-[#141210] leading-snug mt-0.5 group-hover:text-[#b3261e]">
