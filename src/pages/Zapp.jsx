@@ -13,13 +13,15 @@ import { getBuddyId, setBuddyId as persistBuddy, rememberBuild, getBuildCount } 
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import GlobalErrorBoundary from '@/components/shared/GlobalErrorBoundary';
-// ── THE RECORD'S OWN HAND, NOT A LIGHTNING BOLT ────────────────────────────────
-// Brian, 6 December: ZAPP "needs to feel like us... not like old arcade". The first thing
-// a child met was a gradient bolt — the most borrowed shape in the world, on a record whose
-// every door carries a mark drawn for it and nothing else. The Studio's own mark stands at
-// the top of the room now, and the wall's mark opens what children have built, because
-// that is what it is: the wall, the same as the drawings.
-import { MarkStudio, MarkWall } from '@/components/climate/RecordFootMarks';
+// ── NO BOLT, AND NO BORROWED MARK ───────────────────────────────────────────────
+// Brian, 6 December, twice. First: "not like old arcade". Then the sharper question, about
+// the marks I had just put in: "our marks symbols bro looks weird to me cartoon like? Why?"
+// He is right, and the fault is mine. The record's marks are drawn to sit at fourteen pixels
+// beside a line of text at the foot of a page; blown up to thirty in a header they stop
+// being marks and become clip art, which is the one thing a room for children must never be.
+// So this room carries no symbol at all. It carries its name, set in the record's own mono
+// with the air let into it, and a hairline under it — the way the record says everything
+// else it means.
 
 export default function Zapp() {
   const [idea, setIdea] = useState('');
@@ -168,14 +170,12 @@ export default function Zapp() {
       <header className="relative z-20 flex items-center justify-between px-5 py-4" style={{ borderBottom: '1px solid rgba(244,239,228,0.12)' }}>
         <motion.button
           onClick={handleReset}
-          className="flex items-center gap-2.5"
-          whileHover={{ scale: 1.03 }}
+          className="flex items-baseline gap-2.5"
           whileTap={{ scale: 0.97 }}
         >
-          <MarkStudio size={30} className="text-[#e2602a]" />
-          <span className="font-mono font-black text-xl tracking-[0.22em] text-[#f4efe4]">ZAPP</span>
+          <span className="font-mono font-black text-[15px] tracking-[0.34em] text-[#f4efe4]">ZAPP</span>
           {phase === 'home' && (
-            <span className="text-[#f4efe4]/45 text-xs font-semibold hidden sm:block">build anything · AI · for kids</span>
+            <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#f4efe4]/30 hidden sm:block">a room in the record</span>
           )}
         </motion.button>
 
@@ -184,38 +184,29 @@ export default function Zapp() {
           <motion.button
             onClick={() => setPhase(phase === 'gallery' ? 'home' : 'gallery')}
             whileTap={{ scale: 0.95 }}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all"
+            className="px-3 py-1.5 font-mono text-[10px] font-black uppercase tracking-[0.18em] transition-colors"
             style={{
-              background: phase === 'gallery' ? 'rgba(226,96,42,0.16)' : 'rgba(244,239,228,0.05)',
-              border: phase === 'gallery' ? '1px solid rgba(226,96,42,0.5)' : '1px solid rgba(244,239,228,0.14)',
-              color: phase === 'gallery' ? '#e2602a' : 'rgba(244,239,228,0.45)',
+              borderRadius: 2,
+              background: phase === 'gallery' ? '#e2602a' : 'transparent',
+              border: phase === 'gallery' ? '1px solid #e2602a' : '1px solid rgba(244,239,228,0.18)',
+              color: phase === 'gallery' ? '#141210' : 'rgba(244,239,228,0.5)',
             }}
           >
-            {phase === 'gallery' ? (
-              <>
-                <MarkStudio size={16} className="text-[#e2602a]" />
-                <span className="hidden sm:inline">build yours</span>
-              </>
-            ) : (
-              <>
-                <MarkWall size={16} className="text-[#f4efe4]/50" />
-                <span className="hidden sm:inline">what others built</span>
-              </>
-            )}
+            {phase === 'gallery' ? 'build' : 'the wall'}
           </motion.button>
 
           {/* Builder mode toggle */}
           <button
             onClick={() => setBuilderMode(!builderMode)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all"
+            className="px-2.5 py-1.5 font-mono text-[10px] font-black uppercase tracking-[0.14em] transition-colors"
             style={{
-              background: builderMode ? 'rgba(244,239,228,0.12)' : 'rgba(244,239,228,0.05)',
-              border: builderMode ? '1px solid rgba(244,239,228,0.45)' : '1px solid rgba(244,239,228,0.14)',
-              color: builderMode ? '#f4efe4' : 'rgba(244,239,228,0.3)',
+              borderRadius: 2,
+              background: builderMode ? 'rgba(244,239,228,0.1)' : 'transparent',
+              border: builderMode ? '1px solid rgba(244,239,228,0.5)' : '1px solid rgba(244,239,228,0.18)',
+              color: builderMode ? '#f4efe4' : 'rgba(244,239,228,0.35)',
             }}
           >
-            <span className="font-mono text-[11px]">{builderMode ? '</>' : '<>'}</span>
-            <span className="hidden sm:inline">{builderMode ? 'builder mode' : 'magic mode'}</span>
+            {builderMode ? 'builder' : 'magic'}
           </button>
 
           {buddy && (
@@ -230,9 +221,9 @@ export default function Zapp() {
               <span className="hidden sm:inline text-xs font-bold" style={{ color: buddy.accent }}>{buddy.name}</span>
             </motion.button>
           )}
-          <div className="flex items-center gap-1.5 text-xs font-bold" style={{ color: 'rgba(226,96,42,0.9)' }}>
-            <span className="w-2 h-2 rounded-full bg-[#e2602a]" style={{ boxShadow: '0 0 8px rgba(226,96,42,0.7)' }} />
-            kid-safe · checked · free
+          <div className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.16em]" style={{ color: 'rgba(244,239,228,0.32)' }}>
+            <span className="w-1.5 h-1.5" style={{ background: '#b3261e' }} />
+            kid-safe
           </div>
         </div>
       </header>

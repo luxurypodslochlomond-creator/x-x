@@ -166,7 +166,7 @@ export default function ZappCreator({ onSubmit, onBreakItDown }) {
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45 }}
-        className="text-center mb-8 max-w-2xl"
+        className="mb-8 w-full max-w-2xl text-left"
       >
         {/* The headline wore a violet-pink-blue gradient, which is a different product's
             weather on the record's ink. Plain bone, in the record's own weight, with one
@@ -199,7 +199,8 @@ export default function ZappCreator({ onSubmit, onBreakItDown }) {
             // edge — the one move that makes a page read as this book rather than a console.
             background: '#efe7d6',
             border: isFocused ? '2px solid #e2602a' : '2px solid rgba(20,18,16,0.9)',
-            boxShadow: isFocused ? '0 0 0 4px rgba(226,96,42,0.18), 0 18px 50px rgba(0,0,0,0.4)' : '0 12px 40px rgba(0,0,0,0.35)',
+            // A sheet does not glow. The edge is the whole signal.
+            boxShadow: 'none',
           }}
         >
           <div className="px-5 pt-4 pb-0">
@@ -287,7 +288,7 @@ export default function ZappCreator({ onSubmit, onBreakItDown }) {
         transition={{ duration: 0.4, delay: 0.2 }}
         className="w-full max-w-2xl"
       >
-        <p className="text-[#f4efe4]/30 font-mono text-[10px] font-black tracking-[0.24em] text-center mb-4 uppercase">or just make a game</p>
+        <p className="text-[#f4efe4]/30 font-mono text-[10px] font-black tracking-[0.24em] mb-4 uppercase">or just make a game</p>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
           {QUICK_IDEAS.map((item, i) => (
             <motion.button
@@ -296,45 +297,40 @@ export default function ZappCreator({ onSubmit, onBreakItDown }) {
               initial={{ opacity: 0, scale: 0.85 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.2 + i * 0.04 }}
-              whileHover={{ scale: 1.06, y: -5 }}
-              whileTap={{ scale: 0.93 }}
-              className="relative flex flex-col items-end justify-between overflow-hidden"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.97 }}
+              className="relative flex flex-col items-start justify-between overflow-hidden"
               style={{
-                background: item.visual.bg,
-                border: `1.5px solid ${item.color}35`,
-                borderRadius: 20,
-                padding: '14px 14px 12px',
-                minHeight: 110,
-                boxShadow: `0 8px 32px ${item.color}20, inset 0 1px 0 rgba(255,255,255,0.05)`,
+                // Flat specimen tiles. The arcade was never the colours — it was the glow,
+                // the pill and the neon dot. A child's colour, held inside a hard edge, is
+                // the record's own way of showing something, and it reads the same on a
+                // phone in a kitchen as it does on a projector.
+                background: 'rgba(244,239,228,0.025)',
+                border: `2px solid ${item.color}59`,
+                borderRadius: 2,
+                padding: '14px 12px 11px',
+                minHeight: 104,
               }}
             >
               <IdeaShape shape={item.visual.shape} color={item.color} accent={item.accent} />
 
               <span
-                className="font-black leading-tight text-left w-full whitespace-pre-line"
+                className="font-mono font-black leading-tight text-left w-full whitespace-pre-line uppercase"
                 style={{
-                  fontSize: 11,
-                  letterSpacing: '0.04em',
+                  fontSize: 10,
+                  letterSpacing: '0.14em',
                   color: item.accent,
-                  textShadow: `0 0 20px ${item.color}80`,
                   marginTop: 'auto',
                 }}
               >
                 {item.label}
               </span>
-
-              <div style={{
-                position: 'absolute', top: 10, right: 10,
-                width: 6, height: 6, borderRadius: '50%',
-                background: item.color,
-                boxShadow: `0 0 8px ${item.color}`,
-              }} />
             </motion.button>
           ))}
         </div>
       </motion.div>
 
-      <p className="text-white/20 text-xs mt-6 font-mono text-center pb-4">
+      <p className="text-[#f4efe4]/25 text-[10px] mt-6 font-mono tracking-[0.12em] uppercase pb-4 w-full max-w-2xl">
         no account needed · ideas checked for safety · first name optional
       </p>
     </div>
