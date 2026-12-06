@@ -58,6 +58,10 @@
       "type": "string",
       "description": "The link to the origin itself. An entry with no link waits for a person to find one or leave it out."
     },
+    "film_url": {
+      "type": "string",
+      "description": "A film that carries this story, kept apart from the citation above so the link to the origin is never replaced by the link to the film. A YouTube link plays in the no-cookie player with suggestions off, and a file the record was given (mp4, webm, mov) plays in the record's own native player. Nothing loads until the reader taps. Left empty the story simply has no film \u2014 it is not a gap in the record, because most stories arrive as words and a picture."
+    },
     "source_author": {
       "type": "string",
       "description": "Who wrote the original, when the origin states it. Part of the citation, kept exactly as the origin gives it \u2014 never guessed."

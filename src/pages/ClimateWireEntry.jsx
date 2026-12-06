@@ -69,7 +69,12 @@ export default function ClimateWireEntry({ id: idProp }) {
               about_entry_type: data?.about_entry_type || '',
             }))}
           />
-          <TapToPlayFilm url={entry.source_url} title={entry.headline} credit={entry.image_credit ? `Film · ${entry.image_credit}` : entry.source_name ? `Film · ${entry.source_name}` : null} />
+          {/* ── THE FILM, KEPT APART FROM THE CITATION ────────────────────────────
+              A story can now carry its own film link, so the link to the origin is never
+              replaced by the link to the film. Stories written before that field existed
+              still play a film when the origin itself is a video, which is why source_url
+              is the fallback rather than nothing. */}
+          <TapToPlayFilm url={entry.film_url || entry.source_url} title={entry.headline} credit={entry.image_credit ? `Film · ${entry.image_credit}` : entry.source_name ? `Film · ${entry.source_name}` : null} />
           <NewsEntryReferences entry={entry} citation={citation} />
           <p className="news-detail-note">Something wrong? <Link to="/ClimateMethod#say">Report it</Link>. Corrections stay with the account, dated and visible.</p>
           <Link to="/ClimateWire" className="news-text-action">← The Wire</Link>
