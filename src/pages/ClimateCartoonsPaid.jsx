@@ -65,6 +65,14 @@ export default function ClimateCartoonsPaid() {
         <li><strong>Every payment is printed in public</strong> on the <Link to="/ClimateLedger#ledger-lines" className="underline text-record-red">open ledger</Link>: who paid, what it bought, the fee the processor took, and the hand it reached.</li>
         <li><strong>The record takes no commission.</strong>A gift that is not earmarked for one hand is held only long enough to pass it on — split equally between the artists who contributed in the previous twelve months, with each share printed on the ledger.</li>
         <li><strong>A share that cannot be paid stays marked owed</strong> until it can be. It is never quietly moved to somebody else.</li>
+        {/* ── WHERE A HAND IS ALREADY PAID, NOTHING IS ASKED FOR THEM ─────────────
+            Janine Selendy, in writing: if the organisation an artist works with pays
+            them, the record should not be seeking support for that work. It is the right
+            rule and it needed saying here, because a wall that asks for money on behalf
+            of a cartoonist who is already paid is asking for the wrong thing in their
+            name. No organisation is named, and no hand is marked either way, because
+            which hands are paid is the organisations' own word to give — never assumed. */}
+        <li><strong>Where a hand is already paid, nothing is asked for them.</strong>If the organisation an artist works with pays them for their work, this record does not ask anybody to support that work. The question is settled with that organisation first, and only the hands nobody is paying are ever offered for support — never the other way round.</li>
       </ul>
     </section>
 
