@@ -38,6 +38,16 @@ import '@/components/climate/music/living-room.css';
 // record is stood the same way, one piece at a time, and for now it is the only music here.
 const MUSIC_HOLD = false;
 
+// ── AND NO OLD CATALOGUE IN THE ROOM WHILE DILLON MAKES HIS ─────────────────────
+// Brian, 6 December: "the sound has tunes on it bro, no tunes until Dillon gives us his".
+// What he was meeting was not the shelf — the shelf is empty, because nothing is published
+// — it was the custodian's own panel, which lists every master on the record so a person
+// can hear one and let it through. Twenty old masters sitting in the room's own doorway.
+// They are not deleted and not changed: they stay drafts, whole, exactly where they were.
+// Only the panel comes off the room, so the room carries nothing at all until Dillon's
+// first piece arrives. Put this back to true the day there is something to stand.
+const CUSTODIAN_EAR = false;
+
 export default function ClimateMusic() {
   const [tracks, setTracks] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -265,7 +275,7 @@ export default function ClimateMusic() {
              promises before it has anything to play. */
           <>
             <RoomWaiting waiting={waiting} />
-            {isAdmin && held.length > 0 && <HeldPieces tracks={held} onStand={standHeld} />}
+            {CUSTODIAN_EAR && isAdmin && held.length > 0 && <HeldPieces tracks={held} onStand={standHeld} />}
           </>
         )
       ) : (
