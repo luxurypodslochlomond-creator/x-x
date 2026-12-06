@@ -233,6 +233,12 @@ const ClimateAddingPage = React.lazy(() => import('./pages/ClimateAdding'));
 // entries from the record, so it has no content of its own to go stale.
 const ClimateGamePage = React.lazy(() => import('./pages/ClimateGame'));
 const ClimateMusicPage = React.lazy(() => import('./pages/ClimateMusic'));
+// ── A CARD FOR ONE HAND ──
+// The door that takes a musician's master was built and then shut, so the room has had
+// nothing to play and nobody's name in it. A card is the way back in that names the person
+// it is for: one address, sent to one musician, with the zero-loss proof printed above the
+// door rather than promised below it.
+const SoundCardPage = React.lazy(() => import('./pages/SoundCard'));
 const ClimateCartoonsPage = React.lazy(() => import('./pages/ClimateCartoons'));
 const ClimateCartoonSheetPage = React.lazy(() => import('./pages/ClimateCartoonSheet'));
 // The short door to one drawing: /w/rain-check, a name a person can say out loud.
@@ -564,6 +570,8 @@ const AuthenticatedApp = () => {
       <Route path="/ClimateGame" element={<ClimateLayout currentPage="ClimateGame"><ClimateGamePage /></ClimateLayout>} />
       <Route path="/play" element={<ClimateLayout currentPage="ClimateGame"><ClimateGamePage /></ClimateLayout>} />
       <Route path="/ClimateMusic" element={<ClimateLayout currentPage="ClimateMusic"><ClimateMusicPage /></ClimateLayout>} />
+      {/* A card names one hand, so it is not in the nav and not linked from the room. */}
+      <Route path="/sound/:slug" element={<ClimateLayout currentPage="ClimateMusic"><SoundCardPage /></ClimateLayout>} />
       {/* ── THE ROOM OF CARTOONS ──
           Opened for Janine's 29 November workshop, prepared before the day rather than
           during it. Public to read, like every other room on the record: a wall nobody
