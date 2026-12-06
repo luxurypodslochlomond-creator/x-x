@@ -168,15 +168,19 @@ export default function ZappCreator({ onSubmit, onBreakItDown }) {
         transition={{ duration: 0.45 }}
         className="text-center mb-8 max-w-2xl"
       >
-        <h1 className="font-black leading-none tracking-tight mb-3" style={{
-          fontSize: 'clamp(2.8rem, 8vw, 5rem)',
-          background: 'linear-gradient(135deg, #a78bfa 0%, #f472b6 50%, #60a5fa 100%)',
-          WebkitBackgroundClip: 'text',
-          WebkitTextFillColor: 'transparent',
+        {/* The headline wore a violet-pink-blue gradient, which is a different product's
+            weather on the record's ink. Plain bone, in the record's own weight, with one
+            mono line above it — the same way every room on the record opens. */}
+        <p className="font-mono text-[10px] font-black uppercase tracking-[0.26em] mb-3" style={{ color: '#e2602a' }}>
+          a room in the record · free · no account
+        </p>
+        <h1 className="font-black leading-[0.95] tracking-tight mb-3" style={{
+          fontSize: 'clamp(2.6rem, 7.5vw, 4.6rem)',
+          color: '#f4efe4',
         }}>
           what do you<br />want to build?
         </h1>
-        <p className="text-white/40 font-semibold" style={{ fontSize: 'clamp(1rem, 3vw, 1.25rem)' }}>
+        <p className="font-semibold" style={{ fontSize: 'clamp(1rem, 3vw, 1.2rem)', color: 'rgba(244,239,228,0.45)' }}>
         type · say it · or tap one below · any language
         </p>
       </motion.div>
@@ -189,23 +193,17 @@ export default function ZappCreator({ onSubmit, onBreakItDown }) {
         className="w-full max-w-2xl mb-8"
       >
         <div
-          className="relative rounded-3xl overflow-hidden transition-all duration-300"
+          className="relative overflow-hidden transition-all duration-300"
           style={{
-            background: 'linear-gradient(135deg, rgba(124,58,237,0.08) 0%, rgba(219,39,119,0.06) 100%)',
-            border: isFocused
-              ? '1.5px solid rgba(167,139,250,0.6)'
-              : value.length > 0
-              ? '1.5px solid rgba(167,139,250,0.3)'
-              : '1.5px solid rgba(255,255,255,0.07)',
-            boxShadow: isFocused
-              ? '0 0 0 4px rgba(226,96,42,0.14), 0 20px 60px rgba(226,96,42,0.18)'
-              : value.length > 0
-              ? '0 8px 32px rgba(226,96,42,0.1)'
-              : 'none',
+            // A sheet of the record's paper laid on the ink board, square-cut with a hard
+            // edge — the one move that makes a page read as this book rather than a console.
+            background: '#efe7d6',
+            border: isFocused ? '2px solid #e2602a' : '2px solid rgba(20,18,16,0.9)',
+            boxShadow: isFocused ? '0 0 0 4px rgba(226,96,42,0.18), 0 18px 50px rgba(0,0,0,0.4)' : '0 12px 40px rgba(0,0,0,0.35)',
           }}
         >
           <div className="px-5 pt-4 pb-0">
-            <span className="text-white/20 text-xs font-black tracking-widest uppercase">
+            <span className="text-[#5a5246] text-[10px] font-black font-mono tracking-[0.22em] uppercase">
               type your idea here
             </span>
           </div>
@@ -219,12 +217,12 @@ export default function ZappCreator({ onSubmit, onBreakItDown }) {
             onKeyDown={handleKeyDown}
             placeholder="type your own idea…"
             rows={3}
-            className="w-full bg-transparent text-white px-5 pt-3 pb-4 resize-none outline-none leading-relaxed"
+            className="w-full bg-transparent px-5 pt-3 pb-4 resize-none outline-none leading-relaxed"
             style={{
               fontSize: 17,
               fontWeight: 500,
-              caretColor: '#e2602a',
-              color: 'rgba(255,255,255,0.9)',
+              caretColor: '#b3261e',
+              color: '#141210',
             }}
           />
 
@@ -234,9 +232,9 @@ export default function ZappCreator({ onSubmit, onBreakItDown }) {
 
           <div
             className="flex items-center justify-between px-4 pb-4 gap-3"
-            style={{ borderTop: '1px solid rgba(255,255,255,0.05)' }}
+            style={{ borderTop: '1px solid rgba(20,18,16,0.15)' }}
           >
-            <span className="text-white/15 text-xs font-mono">
+            <span className="text-[#5a5246] text-[11px] font-mono">
               {value === sampleRef.current ? 'tap to change · or just press ZAPP IT' : value.length > 0 ? `${value.length} chars` : 'type anything · no rules'}
             </span>
             <motion.button
@@ -246,18 +244,11 @@ export default function ZappCreator({ onSubmit, onBreakItDown }) {
               whileTap={{ scale: value.trim().length >= 3 ? 0.96 : 1 }}
               className="flex items-center gap-2 font-black text-sm tracking-wide transition-all"
               style={{
-                padding: '10px 22px',
-                borderRadius: 14,
-                background: value.trim().length >= 3
-                  ? 'linear-gradient(135deg, #b3261e 0%, #e2602a 100%)'
-                  : 'rgba(244,239,228,0.06)',
-                color: value.trim().length >= 3 ? '#f4efe4' : 'rgba(244,239,228,0.3)',
-                boxShadow: value.trim().length >= 3
-                  ? '0 0 22px rgba(226,96,42,0.45), 0 4px 16px rgba(179,38,30,0.3)'
-                  : 'none',
-                border: value.trim().length >= 3
-                  ? 'none'
-                  : '1px solid rgba(255,255,255,0.06)',
+                padding: '11px 24px',
+                borderRadius: 2,
+                background: value.trim().length >= 3 ? '#e2602a' : 'transparent',
+                color: value.trim().length >= 3 ? '#141210' : 'rgba(20,18,16,0.35)',
+                border: value.trim().length >= 3 ? '2px solid #141210' : '2px solid rgba(20,18,16,0.2)',
               }}
             >
               <svg width="16" height="16" viewBox="0 0 32 32" fill="none">
@@ -272,7 +263,7 @@ export default function ZappCreator({ onSubmit, onBreakItDown }) {
                 onClick={() => { const t = value.trim(); if (t.length >= 3) onBreakItDown(t); }}
                 disabled={value.trim().length < 3}
                 className="text-xs font-bold transition-opacity"
-                style={{ color: value.trim().length >= 3 ? '#a78bfa' : 'rgba(255,255,255,0.12)' }}
+                style={{ color: value.trim().length >= 3 ? '#b3261e' : 'rgba(20,18,16,0.3)' }}
               >
                 or break it down first ✎
               </button>
@@ -296,7 +287,7 @@ export default function ZappCreator({ onSubmit, onBreakItDown }) {
         transition={{ duration: 0.4, delay: 0.2 }}
         className="w-full max-w-2xl"
       >
-        <p className="text-white/20 text-xs font-black tracking-widest text-center mb-4 uppercase">or just make a game</p>
+        <p className="text-[#f4efe4]/30 font-mono text-[10px] font-black tracking-[0.24em] text-center mb-4 uppercase">or just make a game</p>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
           {QUICK_IDEAS.map((item, i) => (
             <motion.button

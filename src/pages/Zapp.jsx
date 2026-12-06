@@ -13,19 +13,13 @@ import { getBuddyId, setBuddyId as persistBuddy, rememberBuild, getBuildCount } 
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import GlobalErrorBoundary from '@/components/shared/GlobalErrorBoundary';
-
-const Bolt = ({ size = 28 }) => (
-  <svg width={size} height={size} viewBox="0 0 32 32" fill="none">
-    <defs>
-      <linearGradient id="bolt-g" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#e2602a" />
-        <stop offset="50%" stopColor="#b3261e" />
-        <stop offset="100%" stopColor="#f4efe4" />
-      </linearGradient>
-    </defs>
-    <polygon points="19,2 8,18 15,18 13,30 24,14 17,14" fill="url(#bolt-g)" />
-  </svg>
-);
+// ── THE RECORD'S OWN HAND, NOT A LIGHTNING BOLT ────────────────────────────────
+// Brian, 6 December: ZAPP "needs to feel like us... not like old arcade". The first thing
+// a child met was a gradient bolt — the most borrowed shape in the world, on a record whose
+// every door carries a mark drawn for it and nothing else. The Studio's own mark stands at
+// the top of the room now, and the wall's mark opens what children have built, because
+// that is what it is: the wall, the same as the drawings.
+import { MarkStudio, MarkWall } from '@/components/climate/RecordFootMarks';
 
 export default function Zapp() {
   const [idea, setIdea] = useState('');
@@ -178,16 +172,8 @@ export default function Zapp() {
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.97 }}
         >
-          <motion.div
-            animate={phase === 'home' ? { filter: ['drop-shadow(0 0 6px rgba(226,96,42,0.7))', 'drop-shadow(0 0 16px rgba(226,96,42,1))', 'drop-shadow(0 0 6px rgba(226,96,42,0.7))'] } : {}}
-            transition={{ duration: 2, repeat: Infinity }}
-          >
-            <Bolt size={32} />
-          </motion.div>
-          <span className="font-black text-2xl tracking-tight" style={{
-            background: 'linear-gradient(135deg, #f4efe4 0%, #e2602a 100%)',
-            WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
-          }}>ZAPP</span>
+          <MarkStudio size={30} className="text-[#e2602a]" />
+          <span className="font-mono font-black text-xl tracking-[0.22em] text-[#f4efe4]">ZAPP</span>
           {phase === 'home' && (
             <span className="text-[#f4efe4]/45 text-xs font-semibold hidden sm:block">build anything · AI · for kids</span>
           )}
@@ -207,13 +193,13 @@ export default function Zapp() {
           >
             {phase === 'gallery' ? (
               <>
-                <ZappGeometricIcon shape="zap" size={16} color="#e2602a" accent="#f2d3a0" />
+                <MarkStudio size={16} className="text-[#e2602a]" />
                 <span className="hidden sm:inline">build yours</span>
               </>
             ) : (
               <>
-                <ZappGeometricIcon shape="trophy" size={16} color="rgba(255,255,255,0.3)" accent="rgba(255,255,255,0.5)" />
-                <span className="hidden sm:inline">Hall of Fame</span>
+                <MarkWall size={16} className="text-[#f4efe4]/50" />
+                <span className="hidden sm:inline">what others built</span>
               </>
             )}
           </motion.button>
