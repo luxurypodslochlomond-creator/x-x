@@ -47,7 +47,7 @@ export default function ClimateCorrections() {
       </div>
 
       <p className="mb-9 border-l-4 border-record-red bg-record-signal/20 p-4 font-mono text-[12px] leading-relaxed text-record-ink lg:px-5 lg:text-[13px]">
-        Only a signer can write a correction, and every one of them is written where you are
+        Only a custodian can write a correction, and every one of them is written where you are
         reading it now. A correction that could be made quietly would not be a correction — it
         would be an edit.
       </p>

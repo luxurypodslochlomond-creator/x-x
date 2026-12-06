@@ -31,12 +31,12 @@ export default function WhoSigns() {
           record is anybody's but a person's, now or later.
         </p>
         <p>
-          The names that hold signing rights are the record's admins. The rule is written here
+          The names that hold signing rights are the record's custodians. The rule is written here
           rather than decided quietly, and it changes in the open or not at all — so a reader a
           hundred years from now can see who was entitled to sign what, and when that changed.
         </p>
         <p>
-          A signature belongs on the entry itself, beside its source, under the signer's own name.
+          A signature belongs on the entry itself, beside its source, under the name of the person who signed it.
           Where an entry carries none yet, this record says so rather than covering for it: an
           unsigned entry is a gap in this record, and a gap stated plainly is worth more than a
           masthead that implies more than it can show.

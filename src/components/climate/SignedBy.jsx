@@ -18,7 +18,7 @@ export default function SignedBy({ name, date, compact = false, className = '' }
       </span>
     ) : (
       <p className={`text-[10px] font-mono leading-relaxed text-[#b3261e]/80 ${className}`}>
-        No signer recorded on this entry yet. That is a gap in this record, not a feature of it.
+        No one has signed this entry yet. That is a gap in this record, not a feature of it.
       </p>
     );
   }
