@@ -11,23 +11,23 @@ export default function BusinessVault() {
   const [showSensitive, setShowSensitive] = useState(false);
   const [vault, setVault] = useState({});
 
-  // Logins, bank details and phone numbers live in the admin-only vault now.
-  useEffect(() => {
-    base44.entities.SecureVault.list('sort_order', 200)
-      .then(rows => setVault(Object.fromEntries((Array.isArray(rows) ? rows : rows?.items || []).map(r => [r.label, r.value]))))
-      .catch(() => setVault({}));
-  }, []);
-
+  // ── NOTHING IS ASKED FOR UNTIL THE DOOR HAS OPENED ──
+  // The vault's own rules already refuse a stranger, so nothing ever leaked from this page.
+  // But it used to ask the vault for its values BEFORE it had checked who was asking, which
+  // meant every visitor's browser made a request at that table. The table said no; the
+  // tidier thing is not to knock. So the request happens only once a person has been seen
+  // to be an admin — and a visitor who is not one never touches the vault at all.
   useEffect(() => {
     User.me()
-      .then(currentUser => {
+      .then((currentUser) => {
         setUser(currentUser);
-        setIsLoading(false);
+        if (currentUser?.role !== 'admin') return;
+        return base44.entities.SecureVault.list('sort_order', 200)
+          .then(rows => setVault(Object.fromEntries((Array.isArray(rows) ? rows : rows?.items || []).map(r => [r.label, r.value]))))
+          .catch(() => setVault({}));
       })
-      .catch(() => {
-        setUser(null);
-        setIsLoading(false);
-      });
+      .catch(() => setUser(null))
+      .finally(() => setIsLoading(false));
   }, []);
 
   if (isLoading) {
