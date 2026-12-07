@@ -244,9 +244,6 @@ export default function CB51StandaloneLayout({ children, currentPageName }) {
                 <span className="font-bold">Sign Out</span>
               </button>
 
-              <div className="mt-4 pt-4 border-t border-white/10 text-center">
-                <LiveClock />
-              </div>
             </div>
           </div>
         )}
@@ -280,9 +277,6 @@ export default function CB51StandaloneLayout({ children, currentPageName }) {
               </>
             )}
 
-            <div className="mt-8 pt-6 border-t border-white/10">
-              <LiveClock />
-            </div>
           </div>
         </aside>
 

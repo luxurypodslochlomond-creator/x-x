@@ -1016,8 +1016,10 @@ const LayoutInner = ({ children, currentPageName }) => {
             )}
 
             {/* MISSION & FOOTER */}
+            {/* One clock, and it lives on the page's own foot. The sidebar carried a second
+                copy, so a desktop screen showed the same time twice — once in the rail and
+                once below the page. */}
             <div className="mt-8 pt-6 border-t border-white/10">
-                              <LiveClock />
                               <p className="text-xs text-gray-600 text-center mt-2">Built on <a href="https://base44.com" target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-cyan-400">Base44</a></p>
                             </div>
                             </div>
