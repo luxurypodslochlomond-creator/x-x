@@ -84,10 +84,10 @@ export default function ClimateWorkshopAnswers() {
           the slot she granted — and it hands straight back to Francis.
         </p>
         <p>
-          One thing worth settling before Sunday: the festival’s printed programme lists her session as one hour at
-          3pm West Africa (2pm UK) on Sunday 29 November, and the invitation speaks of two. The record prints the
-          programme’s time and adds nothing to it. The length is the host’s to set, and whatever she sets, the page
-          says that instead.
+          One thing that was worth settling before Sunday has settled itself: the festival’s printed programme lists
+          her session as one hour at 3pm West Africa (2pm UK) on Sunday 29 November, and the invitation spoke of two.
+          Alina Sen has since written that she can join for the hour — the programme’s time, not the invitation’s. The
+          record prints the programme’s time and adds nothing to it.
         </p>
       </Answer>
 
