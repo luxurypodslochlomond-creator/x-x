@@ -26,7 +26,13 @@ export const CARTOON_EVENT = {
     notes: 'https://us06web.zoom.us/j/72371978193?pwd=iV7l8AaKHPdgalL65Dmeqo-UVONhBSh.1&mynotes=on',
     meetingId: '723 7197 8193',
     passcode: '8skwa5',
-    short: 'To join: us06web.zoom.us/j/72371978193 · passcode 8skwa5',
+    // ── THE ROOM CLOSED ON THE 29TH ──────────────────────────────────────────────
+    // This line used to send a stranger to a Zoom and a passcode. The hour was held on Sunday
+    // 29 November 2026, so the card no longer invites anybody into it: it says the hour was
+    // held and points at what it produced, which is still standing. The joining details above
+    // stay as the record of what Francis sent and asked to be passed on — they are simply no
+    // longer printed on anything a reader can tap today.
+    short: 'The drawings it produced are on the wall — every one credited, free to read.',
   },
   editors: 'Francis Umendu Odupute and Janine Selendy',
   // Janine, by WhatsApp on the evening of 18 November 2026: "By the way the art work of the
@@ -53,7 +59,7 @@ export const CARTOON_EVENT = {
   // an hour they did not know was online. The picture already says all of this; the message
   // has to say it too, because most people read the words before they open the picture.
   // Every fact here is one already held in this file — nothing new is claimed.
-  shareLine: 'CartoonAFRICA 2026 · Benin City · 28–30 November. Climate cartoons and the people who draw them. Janine Selendy hosts one hour online: Sunday 29 November, 2pm UK · 3pm West Africa · 9am EST. Free. To join: us06web.zoom.us/j/72371978193 · passcode 8skwa5. Every drawing credited.',
+  shareLine: 'CartoonAFRICA 2026 · Benin City · 28–30 November. Janine Selendy hosted one hour online on Sunday 29 November, on climate and collective action. The drawings it produced are on a public wall — every one credited, free to read, no account.',
 };
 
 // ── THE THREE DAYS, IN THE FESTIVAL'S OWN ORDER ────────────────────────────────

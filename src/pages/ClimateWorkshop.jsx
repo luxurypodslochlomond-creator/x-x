@@ -97,6 +97,17 @@ export default function ClimateWorkshop() {
 
       <JanineTopicTop />
 
+      {/* ── THE HOUR HAS BEEN HELD, SAID BEFORE ANYTHING ELSE ────────────────────
+          Brian, 7 December: the biennial closed on the 30th, and this page was still reading
+          as a room waiting to be walked into. Nothing is rewritten — the page is what was set
+          down before the fact, and section 04 has always said so. It simply says at the top
+          which day has passed, so a reader arriving late is not being invited to something
+          that is over, and is pointed at the part that is still open. */}
+      <p className="mt-3 border-l-2 border-record-red pl-3 font-mono text-[10.5px] uppercase leading-relaxed tracking-[0.16em] text-record-ink">
+        Held · Sunday 29 November 2026 · 3pm West Africa · the biennial closed on 30 November.
+        {' '}What the hour produced is on the wall — still open, still free.
+      </p>
+
       {/* Before the agenda, in the record's own red, because the agenda is what made her ask
           the question it answers — she could not tell, from the page as it stood, what was
           being asked of her. Her own sentence is not printed: it was written to one person,

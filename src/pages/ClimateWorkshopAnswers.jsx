@@ -163,7 +163,7 @@ export default function ClimateWorkshopAnswers() {
         </p>
         <p>
           CEEW is welcome to share anything on the wall. Your drawings are shown with permission and their credit
-          travels with the picture. The record will share the hour and the wall on its own channels on the day.
+          travels with the picture. The record shared the hour and the wall on its own channels on the day.
         </p>
       </Answer>
 

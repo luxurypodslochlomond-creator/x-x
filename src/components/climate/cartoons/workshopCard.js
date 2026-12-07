@@ -19,8 +19,12 @@ import { cardWords, cardTongueIsRightToLeft } from '@/components/climate/cardTon
 // whole with his name on it, because a picture posted by the biennial should be the
 // biennial's own cover and not somebody else's drawing borrowed for a poster.
 const HEAD = 'Climate change and the power of collective actions and creative interventions';
-const KICKER = 'A CLIMATE WORKSHOP · ONLINE · FREE';
-const HOUR = 'Sunday 29 November 2026 · 9am EST · 2pm UK · 3pm West Africa';
+// ── THE CARD STOPS SELLING A SEAT AND STARTS SHOWING THE WORK ─────────────────
+// A card that still says "online · free" reads, a week later, as a room still waiting to be
+// walked into. One word fixes it without changing the picture, the names or the credit: the
+// hour is marked as held, and the line underneath says where what it produced now lives.
+const KICKER = 'A CLIMATE WORKSHOP · HELD · FREE';
+const HOUR = 'Held · Sunday 29 November 2026 · 9am EST · 2pm UK · 3pm West Africa';
 // The host's own details now, not a note saying to ask for them: Francis sent them on
 // 28 November and asked for the invitation to be shared as widely as possible.
 const JOIN_NOTE = CARTOON_EVENT.joining.short;

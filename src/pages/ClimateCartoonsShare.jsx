@@ -17,7 +17,7 @@ export default function ClimateCartoonsShare() {
     return () => { live = false; };
   }, []);
   return <ClimateRecordShell painted wide mobileCompact className="invitation-page"
-    eyebrow="The Wall · pass it on" marker="The invitation · Sunday 29 November"
+    eyebrow="The Wall · pass it on" marker="The invitation, as it went out · Sunday 29 November"
     title="Pass it on."
     statement="One short invitation. The full artwork. Every credit kept."
     returnTo="/ClimateCartoons" returnLabel="Back to the wall"

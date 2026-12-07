@@ -20,10 +20,6 @@ import { recordAddress } from '@/components/climate/recordAddress';
 // added that the room could not already prove: the hour, the host, the place, the credit.
 export default function WallEventNotice() {
   const [looking, setLooking] = useState(false);
-  // The host's joining details, given by Francis on 28 November. They are printed on the wall
-  // below, and they are what the share card carries by default; the box stays so a different
-  // host's details can be pasted in later. Nothing here is stored.
-  const [join, setJoin] = useState(CARTOON_EVENT.joining.short);
 
   return <aside className="wall-event-notice" aria-label="The biennial and Janine’s climate hour">
     <div className="wall-event-plate">
@@ -38,22 +34,31 @@ export default function WallEventNotice() {
       <p className="wall-event-kicker">CartoonAFRICA · National Museum, Benin City · {CARTOON_EVENT.when}</p>
       <WallPosterTitle />
       <p className="wall-event-host">Online workshop led by Janine Selendy · Horizon International, Yale</p>
-      <p className="wall-event-when">Sunday 29 November · 2pm UK · 9am EST · 3pm West Africa · one hour · free · no account</p>
+      {/* ── THE HOUR HAS BEEN HELD, AND THE PLATE SAYS SO FIRST ──────────────────
+          Brian, 7 December: the event has passed, and a wall still inviting people into a room
+          that closed on the 29th reads as a page that has not noticed. So the plate leads with
+          the fact instead of burying it — the hour was held — and hands straight on to the part
+          that is still open, still free and still worth sending on: what it produced. */}
+      <p className="wall-event-when">Held · Sunday 29 November · 2pm UK · 9am EST · 3pm West Africa</p>
+      <p className="wall-event-note wall-event-held">The hour was held. What it produced is on this wall: every drawing with the name of the hand that made it, free to read, no account.</p>
 
       <div className="wall-event-actions">
-        <ShareCardButton iconOnly entry={{ ...WORKSHOP_CARD, join }} build={buildWorkshopCard} label="Share the workshop invitation" includeMessage windowTitle="Workshop invitation" link={recordAddress('/ClimateWorkshop')} description={CARTOON_EVENT.shareLine} alt={`The CartoonAFRICA workshop invitation. ${CARTOON_EVENT.coverArt}.`} />
+        <ShareCardButton iconOnly entry={WORKSHOP_CARD} build={buildWorkshopCard} label="Share the hour" includeMessage windowTitle="Workshop invitation" link={recordAddress('/ClimateWorkshop')} description={CARTOON_EVENT.shareLine} alt={`The CartoonAFRICA workshop invitation. ${CARTOON_EVENT.coverArt}.`} />
         <Link to="/ClimateCartoons/Share"><FileText size={13} aria-hidden="true" /> Invitation text</Link>
         <Link to="/ClimateCartoons/Paid"><PenLine size={13} aria-hidden="true" /> If you draw: what a drawing is worth</Link>
       </div>
 
+      {/* ── A DOOR THAT HAS CLOSED IS NOT A DOOR ────────────────────────────────
+          This block used to print the Zoom address, the meeting ID and the passcode, so a
+          stranger could walk in. That was right on the 28th and it is wrong now: the hour has
+          been held, and a passcode left standing on a public page is a loose end rather than a
+          welcome. Nothing is deleted from the record of what happened — the details simply stop
+          being printed at a door nobody can open. */}
       <details className="wall-event-join">
-        <summary>Workshop details</summary>
-        <p className="wall-event-note"><Link to="/ClimateWorkshop#workshop-agenda">Janine’s draft agenda</Link> · subject to change.</p>
-        <p className="wall-event-note"><strong>To join, on the day:</strong> <a href={CARTOON_EVENT.joining.link} target="_blank" rel="noopener noreferrer">open the Zoom room</a> · <a href={CARTOON_EVENT.joining.notes} target="_blank" rel="noopener noreferrer">join and take notes</a></p>
-        <p className="wall-event-note">Meeting ID {CARTOON_EVENT.joining.meetingId} · passcode {CARTOON_EVENT.joining.passcode} · sent by {CARTOON_EVENT.joining.sentBy}</p>
-        <label className="wall-event-note" htmlFor="wall-host-joining">What the invitation card carries</label>
-        <textarea id="wall-host-joining" value={join} onChange={(event) => setJoin(event.target.value)} rows={2} placeholder="Join here: https://… · passcode: …" aria-label="Joining link and passcode printed on the card" />
-        <p className="wall-event-note">Change these words to send a different card. Not saved to the record.</p>
+        <summary>The hour, as it was</summary>
+        <p className="wall-event-note"><Link to="/ClimateWorkshop#workshop-agenda">Janine’s agenda</Link> · as it was set down, printed before the fact.</p>
+        <p className="wall-event-note">The hour was held on Sunday 29 November 2026. Its joining details are no longer printed here: a door that has closed is not a door.</p>
+        <p className="wall-event-note">What outlived the hour is this wall, and the <Link to="/ClimateWorkshop">page that set the hour down</Link>.</p>
       </details>
     </div>
 
