@@ -10,6 +10,26 @@
 // one, change all four: src/index.css owns them.
 
 import { STONEYMOLLAN_MARK, MARK_CREDIT } from './mark';
+import { cardWords, cardTongueIsRightToLeft } from '@/components/climate/cardTongue';
+
+// ── THE CARD SPEAKS THE READER'S TONGUE ────────────────────────────────────────
+// The tongue door is already on the hill's masthead, so a reader who chose Wolof on the
+// page has already chosen it for the picture they send on. Every line the card draws is
+// now read in that tongue where the tongue has it, through the same cached dictionary the
+// record's other cards use — so a card made on this hill and a card made in the cartoon
+// room speak with one voice, and a card forwarded into a chat in Lagos or New Delhi is
+// legible there.
+//
+// Three things are never translated: the hill's own name, the hand that drew the mark, and
+// the address a reader can check. A place is not a word to be swapped, and a name on a
+// picture is the whole point of the picture.
+const WORDS = {
+  over: 'OVER LOCH LOMOND',
+  route: 'BALLOCH → CARDROSS · 6.75 KM · OVER THE MUIR',
+  ways: 'JOHN MUIR WAY, SECTION 1 · THREE LOCHS WAY',
+  lead: 'Mist, beeches, and the whole loch beneath you.',
+  body: 'A morning walk on the John Muir Way, straight off our own drive · hillside cabins at the top of it · the whole length of the loch to Ben Lomond',
+};
 
 const W = 1080;
 const H = 1350;
@@ -74,6 +94,7 @@ export async function buildStoneymollanCard(options = {}) {
   canvas.width = W;
   canvas.height = H;
   const ctx = canvas.getContext('2d');
+  if (cardTongueIsRightToLeft()) ctx.direction = 'rtl';
 
   try {
     await Promise.all([
@@ -82,10 +103,12 @@ export async function buildStoneymollanCard(options = {}) {
     ]);
   } catch { /* the system faces still read fine */ }
 
-  const [img, mark] = await Promise.all([
+  const [img, mark, words] = await Promise.all([
     loadImage(options.image_url),
     loadImage(STONEYMOLLAN_MARK),
+    cardWords(Object.values(WORDS)),
   ]);
+  const t = (line) => words[line] || line;
 
   // Paper, cold scanline grain.
   ctx.fillStyle = PAPER;
@@ -115,7 +138,7 @@ export async function buildStoneymollanCard(options = {}) {
 
   ctx.fillStyle = MUTED;
   ctx.font = `700 20px ${MONO}`;
-  ctx.fillText('O V E R   L O C H   L O M O N D', W / 2, 200);
+  ctx.fillText(t(WORDS.over), W / 2, 200);
 
   ctx.fillStyle = INK;
   ctx.font = `400 86px ${SERIF}`;
@@ -130,10 +153,10 @@ export async function buildStoneymollanCard(options = {}) {
 
   ctx.fillStyle = MUTED;
   ctx.font = `700 19px ${MONO}`;
-  ctx.fillText('BALLOCH \u2192 CARDROSS  \u00b7  6.75 KM  \u00b7  OVER THE MUIR', W / 2, 358);
+  ctx.fillText(t(WORDS.route), W / 2, 358);
   ctx.fillStyle = SIGNAL;
   ctx.font = `700 18px ${MONO}`;
-  ctx.fillText('JOHN MUIR WAY, SECTION 1  \u00b7  THREE LOCHS WAY', W / 2, 392);
+  ctx.fillText(t(WORDS.ways), W / 2, 392);
 
   // The picture, with the hand that made it kept inside the frame.
   if (img) {
@@ -153,7 +176,7 @@ export async function buildStoneymollanCard(options = {}) {
   // The lead, in the page's own words rather than a paraphrase of them.
   ctx.fillStyle = INK;
   ctx.font = `400 52px ${SERIF}`;
-  const lead = wrapLines(ctx, 'Mist, beeches, and the whole loch beneath you.', MAXW - 60, 2);
+  const lead = wrapLines(ctx, t(WORDS.lead), MAXW - 60, 2);
   lead.forEach((line, i) => ctx.fillText(line, W / 2, 966 + i * 60));
 
   // What is on it, in as much detail as the card has room for — and said in their own
@@ -162,7 +185,7 @@ export async function buildStoneymollanCard(options = {}) {
   ctx.font = `500 24px ${MONO}`;
   const body = wrapLines(
     ctx,
-    'A morning walk on the John Muir Way, straight off our own drive \u00b7 hillside cabins at the top of it \u00b7 the whole length of the loch to Ben Lomond',
+    t(WORDS.body),
     MAXW - 90,
     3,
   );
