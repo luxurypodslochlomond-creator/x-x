@@ -212,6 +212,9 @@ const ClimateMethodPage = React.lazy(() => import('./pages/ClimateMethod'));
 const ClimateForReviewPage = React.lazy(() => import('./pages/ClimateForReview'));
 // The card: the whole thing on one sheet, for a person who has never heard of any of it.
 const RecordCardPage = React.lazy(() => import('./pages/RecordCard'));
+// The film: the same thing cut to a clock, sized for a phone, so a screen recording of it
+// is the teaser the partners asked for.
+const RecordFilmPage = React.lazy(() => import('./pages/RecordFilm'));
 const ClimateSearchPage = React.lazy(() => import('./pages/ClimateSearch'));
 const ClimateWireEntryPage = React.lazy(() => import('./pages/ClimateWireEntry'));
 // One wire entry's own name as its address: /wire/antarctic-ozone-hole-closes
@@ -550,6 +553,13 @@ const AuthenticatedApp = () => {
           Not the check page: that one is for a reader deciding whether to believe us. This
           one says what it is, opens three doors, and lets them copy the address on. */}
       <Route path="/card" element={<RecordCardPage />} />
+      {/* ── THE FILM ──
+          Twenty-five seconds, 9:16, no controls, reading the record live. It opens outside
+          the record's shell on purpose: a screen recording of it is the finished teaser, and
+          a masthead with a way out in the corner is the one thing that makes it look like a
+          website instead of a film. /teaser is the word people will actually type. */}
+      <Route path="/film" element={<RecordFilmPage />} />
+      <Route path="/teaser" element={<Navigate to="/film" replace />} />
       <Route path="/ClimateSearch" element={<ClimateLayout currentPage="ClimateSearch"><ClimateSearchPage /></ClimateLayout>} />
       <Route path="/ClimateWireEntry/:id" element={<ClimateLayout currentPage="ClimateWire"><ClimateWireEntryPage /></ClimateLayout>} />
       {/* ── AN ENTRY'S OWN NAME, AS AN ADDRESS ──
