@@ -6,6 +6,7 @@ import { cartoonSlug } from '@/components/climate/cartoons/cartoonSlug';
 import entryHref from '@/components/climate/cartoons/entryHref';
 import ArtworkShareButton from '@/components/climate/ArtworkShareButton';
 import { recordOrigin } from '@/components/climate/recordAddress';
+import { MarkWall, MarkEqual } from '@/components/climate/RecordFootMarks';
 import '@/components/climate/cartoons/sheet/sheet.css';
 
 // ── THE DRAWING, ON ITS OWN SHEET ──────────────────────────────────────────────
@@ -95,6 +96,15 @@ export default function ClimateCartoonSheet({ id: idProp }) {
   const address = `${recordOrigin()}/w/${cartoonSlug(cartoon)}`;
   const printed = address.replace(/^https?:\/\//, '');
 
+  // ── A SHEET THAT SAYS WHICH DAY IT IS ────────────────────────────────────────
+  // Brian, 7 December: "shouldn't it be dated". It should. A printout outlives the screen it
+  // came off, and a poster in a hall with no date on it is a picture; a picture with a date on
+  // it is a record somebody can place. So the sheet carries the day it was made, and the day
+  // the drawing was given to the record — the two dates that are actually known.
+  const longDate = (value) => new Date(value).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  const madeOn = longDate(Date.now());
+  const givenOn = cartoon.created_date ? longDate(cartoon.created_date) : null;
+
   return (
     <div className="sheet-page">
       <div className="sheet-tools">
@@ -112,9 +122,12 @@ export default function ClimateCartoonSheet({ id: idProp }) {
       </div>
 
       <article className="sheet-paper">
+        {/* The room's own mark, the room's name, and the day the sheet was made: three things
+            a printer keeps even when everything else about the page is stripped away. */}
         <header className="sheet-masthead">
-          <span>Together We Can Change Climate</span>
+          <span className="sheet-mark"><MarkWall size={14} aria-hidden="true" /> Together We Can Change Climate</span>
           <span>The record · the cartoon room</span>
+          <span>Sheet dated {madeOn}</span>
         </header>
 
         <div className="sheet-art">
@@ -143,6 +156,7 @@ export default function ClimateCartoonSheet({ id: idProp }) {
             {cartoon.origin && (<><dt>Where it came from</dt><dd>{cartoon.origin}</dd></>)}
             {cartoon.country && (<><dt>Drawn in</dt><dd>{cartoon.country}</dd></>)}
             {cartoon.credit && (<><dt>Credit</dt><dd>{cartoon.credit}</dd></>)}
+            {givenOn && (<><dt>Given to the record</dt><dd>{givenOn}</dd></>)}
             {cartoon.source_url && (<><dt>First published</dt><dd>{cartoon.source_url}</dd></>)}
           </dl>
 
@@ -151,6 +165,7 @@ export default function ClimateCartoonSheet({ id: idProp }) {
             <p className="sheet-note">
               Type that address in to find this drawing again. It is the record’s own page and it does not expire.
             </p>
+            <span className="sheet-covenant" title="x = x"><MarkEqual size={15} aria-hidden="true" /></span>
           </footer>
         </div>
       </article>

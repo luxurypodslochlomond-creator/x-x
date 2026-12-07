@@ -67,6 +67,9 @@
   color: rgb(var(--record-muted));
 }
 
+.sheet-mark { display: inline-flex; align-items: center; gap: .4rem; }
+.sheet-covenant { display: inline-flex; align-items: center; color: rgb(var(--record-red)); }
+
 .sheet-art { display: flex; justify-content: center; padding: clamp(1rem, 2vw, 1.75rem) 0; }
 .sheet-art img {
   display: block;
@@ -196,8 +199,12 @@
   .sheet-tools { display: none !important; }
   .sheet-page { min-height: 0; padding: 0; background: #fff; }
   .sheet-paper { max-width: none; padding: 0; border: 0; }
+  /* The record's red bar, printed into the paper rather than sitting on it — the one mark that
+     survives a mono photocopier as a grey band and a colour one as the record's own signal. */
+  .sheet-paper::before { content: ''; display: block; height: 4mm; margin-bottom: 5mm; background: rgb(var(--record-red)); }
   .sheet-art { padding: 0 0 6mm; }
-  .sheet-art img { max-height: 200mm; }
+  /* The drawing takes the page. It was 200mm, which left a hand's width of A3 doing nothing. */
+  .sheet-art img { max-height: 208mm; }
   .sheet-address { font-size: 12pt; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
