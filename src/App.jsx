@@ -210,6 +210,8 @@ const ClimateWirePage = React.lazy(() => import('./pages/ClimateWire'));
 const ClimateMethodPage = React.lazy(() => import('./pages/ClimateMethod'));
 // One room for the reader whose job is to decide whether to believe the record.
 const ClimateForReviewPage = React.lazy(() => import('./pages/ClimateForReview'));
+// The card: the whole thing on one sheet, for a person who has never heard of any of it.
+const RecordCardPage = React.lazy(() => import('./pages/RecordCard'));
 const ClimateSearchPage = React.lazy(() => import('./pages/ClimateSearch'));
 const ClimateWireEntryPage = React.lazy(() => import('./pages/ClimateWireEntry'));
 // One wire entry's own name as its address: /wire/antarctic-ozone-hole-closes
@@ -543,6 +545,11 @@ const AuthenticatedApp = () => {
           itself has always been titled "For a reader who is checking us", so /check is the
           word a person actually says in a room. /review keeps working. */}
       <Route path="/check" element={<Navigate to="/ClimateForReview" replace />} />
+      {/* ── THE CARD ──
+          One sheet for somebody who has never heard of any of this and has thirty seconds.
+          Not the check page: that one is for a reader deciding whether to believe us. This
+          one says what it is, opens three doors, and lets them copy the address on. */}
+      <Route path="/card" element={<RecordCardPage />} />
       <Route path="/ClimateSearch" element={<ClimateLayout currentPage="ClimateSearch"><ClimateSearchPage /></ClimateLayout>} />
       <Route path="/ClimateWireEntry/:id" element={<ClimateLayout currentPage="ClimateWire"><ClimateWireEntryPage /></ClimateLayout>} />
       {/* ── AN ENTRY'S OWN NAME, AS AN ADDRESS ──
