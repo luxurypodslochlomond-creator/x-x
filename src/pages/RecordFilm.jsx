@@ -1,271 +1,158 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
-import { base44 } from '@/api/base44Client';
-import FilmMark from '@/components/climate/film/FilmMark';
+import FilmSpine from '@/components/climate/film/FilmSpine';
 
 // ── THE FILM ──────────────────────────────────────────────────────────────────
-// Brian, 7 December: "it's for the climate record bro, together we can change, and x = x, and
-// solutions and actions — not just numbers, fuck that, needs to be felt deep down inside bro."
+// Brian, 7 December, third time: "the film needs to be like nothing ever seen before…
+// why x = x is important for all past or future… no fucking about, no holding back…
+// the bastards need love as well."
 //
-// He is right, and the second cut was still wrong for the same reason the first one was: it
-// argued. A count is proof, but a count is not a feeling. Nobody has ever been moved by a
-// total. So the film now opens on the thing itself — one real crisis, in the record's own words,
-// with the figure the record actually prints and the body that says so. No slogan above it. The
-// count comes second, as scale rather than as a boast. Then the drawings, because a drawing is the
-// one thing on this record that cannot be argued with.
+// Three earlier cuts all failed the same way. The first was a brochure with a timer on it.
+// The second counted records. The third read the record out — a crisis, a count, drawings, a
+// headline, a seal. All three were about the platform. None of them was about the one thing
+// the record is named after, and none of them could make anybody feel anything, because a
+// film that argues for its own credibility has nothing to say to a person.
 //
-// It also now has a beginning instead of autoplaying: the mark on ink, and TAP. That is not a
-// button for its own sake — a browser will not play a sound without a person touching the screen
-// first, and a film about the climate with no sound in it is a slide show. Tapping starts the
-// record and the film together.
+// So this cut has no numbers in it, no drawings, no headlines, no source lines, no logo card
+// and no address until the last frame. It is one rule, said plainly, and it is said to
+// everybody — the ones you love and the ones you would happily never see again. That second
+// half is the whole point. A rule that only holds for people you like is not a rule; it is a
+// preference, and it protects nobody, including you.
 //
-// Dillon's record goes in TRACK_URL below. Left empty the film runs silent rather than pretending.
+// The mark is not shown. It is MADE, one stroke per beat, behind the words, so that by the
+// last line the thing the film is about has been built without ever being announced.
+//
+// Silent on purpose. There is no track pretending to be a score, and no "sound on" over a
+// film with no sound in it. Dillon's music goes in TRACK_URL when it is ready.
 
 const TRACK_URL = '';
 
-const reading = { fontFamily: 'var(--font-reading)' };
-const mono = { fontFamily: 'var(--font-mono, ui-monospace, monospace)' };
+const INK = '#0e0c0a';
+const PAPER = '#f4efe6';
+const DIM = '#7c7062';
+const SIGNAL = '#e2602a';
 
-const INK = '#141210';
-const PAPER = '#f4efe4';
-const RED = '#e2602a';
-const DIM = '#8a8375';
+const face = {
+  fontFamily: 'var(--font-reading)',
+  fontWeight: 500,
+  letterSpacing: '-0.022em',
+  color: '#f4efe6',
+};
 
-const SCENES = [
-  { key: 'cost', ms: 4400 },
-  { key: 'count', ms: 3200 },
-  { key: 'drawn', ms: 4800 },
-  { key: 'reported', ms: 3800 },
-  { key: 'proof', ms: 4000 },
-  { key: 'close', ms: 4600 },
+// Six beats, six strokes. Held long enough to be read and then sat with.
+const BEATS = [
+  { lines: ['One of one.'], ms: 4000 },
+  { lines: ['Not one worth more.', 'Not one worth less.'], ms: 4900 },
+  { lines: ['Easy to say', 'about the people you love.'], ms: 5000 },
+  { lines: ['It only costs something', 'when you say it about', 'the ones who do not deserve it.'], ms: 6200 },
+  { lines: ['Because the day one', 'life is disposable,', 'yours is too.'], ms: 5800 },
+  { lines: ['That is the whole rule.', 'There is no second one.'], ms: 5200 },
 ];
 
-const DARK = ['cost', 'count', 'reported', 'close'];
-const MAX_DOTS = 150;
+const INK = '#0b0a09';
+const PAPER = '#f4efe4';
+const SIGNAL = '#e2602a';
+const DIM = '#6f655c';
+
+const face = {
+  fontFamily: 'var(--font-reading), Georgia, serif',
+  color: '#f4efe4',
+  fontWeight: 600,
+  letterSpacing: '-0.02em',
+};
+
+const mono = { fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace' };
 
 export default function RecordFilm() {
-  const [started, setStarted] = useState(false);
   const [scene, setScene] = useState(0);
   const [run, setRun] = useState(0);
-  const [data, setData] = useState({ entries: null, wall: null, crisis: null, drawings: [], wire: null });
-  const audio = useRef(null);
+
+  const last = scene === BEATS.length;
 
   useEffect(() => {
-    let alive = true;
-
-    const load = async () => {
-      try {
-        const [entries, wall, crisesRes, drawingsRes, wireRes] = await Promise.all([
-          base44.entities.ClimateSolution.count({ status: 'published' }),
-          base44.entities.ClimateCartoon.count({ status: 'published' }),
-          base44.entities.ClimateSolution.filter({ entry_type: 'climate_crisis', status: 'published' }, { sort: '-created_date', limit: 8 }),
-          base44.entities.ClimateCartoon.filter({ status: 'published' }, { sort: '-created_date', limit: 12 }),
-          base44.entities.ClimateNews.filter({ status: 'published' }, { sort: '-created_date', limit: 1 }),
-        ]);
-        if (!alive) return;
-        const crises = Array.isArray(crisesRes) ? crisesRes : crisesRes?.items || [];
-        const list = Array.isArray(drawingsRes) ? drawingsRes : drawingsRes?.items || [];
-        const wire = (Array.isArray(wireRes) ? wireRes : wireRes?.items || [])[0] || null;
-        setData({
-          entries,
-          wall,
-          crisis: crises.find((c) => c.figure_value && c.headline) || crises.find((c) => c.headline) || null,
-          drawings: list.filter((d) => d.image_url).slice(0, 3),
-          wire,
-        });
-      } catch {
-        // The film plays without a figure rather than printing one it does not have.
-      }
-    };
-
-    load();
-    return () => { alive = false; };
-  }, []);
-
-  useEffect(() => {
-    if (!started) return;
-    const timer = setTimeout(() => {
-      setScene((s) => (s + 1 < SCENES.length ? s + 1 : s));
-    }, SCENES[scene].ms);
+    if (last) return;
+    const timer = setTimeout(() => setScene((s) => s + 1), BEATS[scene].ms);
     return () => clearTimeout(timer);
-  }, [scene, run, started]);
+  }, [scene, run, last]);
 
-  const begin = () => {
-    if (started) return;
-    setStarted(true);
-    if (audio.current && TRACK_URL) audio.current.play().catch(() => {});
-  };
-
-  const replay = () => {
-    setScene(0);
-    setRun((r) => r + 1);
-    if (audio.current && TRACK_URL) {
-      audio.current.currentTime = 0;
-      audio.current.play().catch(() => {});
+  const next = () => {
+    if (last) {
+      setScene(0);
+      setRun((r) => r + 1);
+      return;
     }
+    setScene((s) => s + 1);
   };
-
-  const current = SCENES[scene].key;
-  const dark = DARK.includes(current);
-  const dots = data.entries !== null ? Math.min(data.entries, MAX_DOTS) : 0;
 
   return (
     <div
-      onClick={!started ? begin : scene === SCENES.length - 1 ? replay : undefined}
-      className="relative min-h-[100dvh] w-full overflow-hidden"
-      style={{ background: dark || !started ? INK : PAPER, color: dark || !started ? PAPER : INK, transition: 'background 140ms linear' }}
+      onClick={next}
+      className="relative min-h-[100dvh] w-full overflow-hidden select-none"
+      style={{ background: '#0e0c0a' }}
     >
-      {TRACK_URL && <audio ref={audio} src={TRACK_URL} preload="auto" />}
+      {/* The rule, being made behind the words — one stroke for every beat. */}
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+        <FilmSpine revealed={last ? 6 : scene} signal={last} className="w-[165%] max-w-none" />
+      </div>
+
+      <div className="relative z-10 min-h-[100dvh] flex flex-col justify-center px-7 py-16">
+        {last ? (
+          <div key={`close-${run}`}>
+            <p style={{ ...mono, fontSize: '9px', letterSpacing: '0.4em', color: DIM }}>
+              THE RULE
+            </p>
+            <p
+              className="mt-6"
+              style={{ ...face, fontSize: 'clamp(30px, 9vw, 54px)', lineHeight: 1.06 }}
+            >
+              x = x
+            </p>
+            <p
+              className="mt-7"
+              style={{ ...face, fontWeight: 400, fontSize: 'clamp(15px, 4.4vw, 19px)', lineHeight: 1.6, color: '#b9ad9d' }}
+            >
+              No life is disposable. Not yours. Not theirs.
+            </p>
+            <p className="mt-12" style={{ ...mono, fontSize: '11px', letterSpacing: '0.16em', color: '#efe8f0' }}>
+              uf51.love/x
+            </p>
+            <p className="mt-2" style={{ ...mono, fontSize: '9px', letterSpacing: '0.3em', color: DIM }}>
+              TAP TO PLAY AGAIN
+            </p>
+          </div>
+        ) : (
+          <div key={`${run}-${scene}`} style={{ animation: 'beatCut 420ms ease-out both' }}>
+            {BEATS[scene].lines.map((line, i) => (
+              <p
+                key={line}
+                style={{
+                  ...face,
+                  fontSize: 'clamp(32px, 10.5vw, 62px)',
+                  lineHeight: 1.04,
+                  marginTop: i === 0 ? 0 : '0.06em',
+                }}
+              >
+                {line}
+              </p>
+            </p>)}
+          </div>
+        ) : null}
+      </div>
 
       <style>{`
-        @keyframes dotIn { from { opacity: 0; transform: scale(0.25); } to { opacity: 1; transform: scale(1); } }
-        @keyframes filmIn { from { opacity: 0; } to { opacity: 1; } }
-        @keyframes riseIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes cutA { 0%, 32% { opacity: 1; } 33%, 100% { opacity: 0; } }
-        @keyframes cutB { 0%, 33% { opacity: 0; } 34%, 65% { opacity: 1; } 66%, 100% { opacity: 0; } }
-        @keyframes cutC { 0%, 66% { opacity: 0; } 67%, 100% { opacity: 1; } }
-        .film-dot { animation: dotIn 220ms cubic-bezier(0.22, 0.61, 0.36, 1) both; }
-        .film-rise { animation: riseIn 800ms cubic-bezier(0.22, 0.61, 0.36, 1) both; }
-        .cut-a { animation: cutA 4800ms steps(1, end) both; }
-        .cut-b { animation: cutB 4800ms steps(1, end) both; }
-        .cut-c { animation: cutC 4800ms steps(1, end) both; }
+        @keyframes filmCut { from { opacity: 0; } to { opacity: 1; } }
       `}</style>
-
-      {!started ? (
-        <div className="absolute inset-0 flex flex-col items-center justify-center px-8">
-          <FilmMark color={RED} className="w-[64%] max-w-[240px]" />
-          <p className="mt-9" style={{ ...mono, fontSize: '10px', letterSpacing: '0.42em', color: DIM }}>
-            TAP · SOUND ON
-          </p>
-        </div>
-      ) : (
-        <div key={`${run}-${scene}`} className="absolute inset-0 flex flex-col items-center justify-center px-6">
-
-          {current === 'cost' && (
-            <div className="film-rise w-full">
-              {data.crisis ? (
-                <>
-                  <p style={{ ...mono, fontSize: '9.5px', letterSpacing: '0.34em', color: RED }}>HAPPENING NOW</p>
-                  <p
-                    className="mt-5"
-                    style={{ ...reading, fontSize: 'clamp(26px, 8vw, 40px)', lineHeight: 1.08, fontWeight: 700, letterSpacing: '-0.01em', color: PAPER }}
-                  >
-                    {data.crisis.headline}
-                  </p>
-                  {data.crisis.figure_value && (
-                    <div className="mt-7">
-                      <p style={{ ...reading, fontSize: '34px', lineHeight: 1, fontWeight: 700, color: PAPER }}>
-                        {data.crisis.figure_value}
-                      </p>
-                      {data.crisis.figure_label && (
-                        <p className="mt-2" style={{ ...mono, fontSize: '10px', lineHeight: 1.7, letterSpacing: '0.12em', color: DIM }}>
-                          {data.crisis.figure_label.toUpperCase()}
-                        </p>
-                      )}
-                    </div>
-                  )}
-                  {data.crisis.source_name && (
-                    <p className="mt-6" style={{ ...mono, fontSize: '9.5px', letterSpacing: '0.14em', color: DIM }}>
-                      {data.crisis.source_name.toUpperCase()}
-                    </p>
-                  )}
-                </>
-              ) : (
-                <p style={{ ...reading, fontSize: 'clamp(26px, 8vw, 40px)', lineHeight: 1.1, fontWeight: 700, color: PAPER }}>
-                  We know something is wrong. This is where we write it down.
-                </p>
-              )}
-            </div>
-          )}
-
-          {current === 'count' && (
-            <>
-              <div className="grid w-[82%] max-w-[320px]" style={{ gridTemplateColumns: 'repeat(10, 1fr)', gap: '7px' }}>
-                {Array.from({ length: dots }).map((_, i) => (
-                  <span
-                    key={i}
-                    className="film-dot block w-full"
-                    style={{ aspectRatio: '1 / 1', background: PAPER, animationDelay: `${i * 16}ms` }}
-                  />
-                ))}
-              </div>
-              <p className="mt-7" style={{ ...mono, fontSize: '10px', letterSpacing: '0.34em', color: DIM }}>
-                {data.entries !== null ? `${data.entries} ON THE RECORD` : 'ON THE RECORD'}
-              </p>
-              <p className="mt-2" style={{ ...reading, fontSize: '16px', color: PAPER }}>
-                Each one dated. Sourced. Signed.
-              </p>
-            </>
-          )}
-
-          {current === 'drawn' && (
-            <div className="absolute inset-0" style={{ background: PAPER }}>
-              {data.drawings.length > 0 ? (
-                data.drawings.map((d, i) => (
-                  <div key={d.id} className={`absolute inset-0 flex items-center justify-center px-4 ${['cut-a', 'cut-b', 'cut-c'][i]}`}>
-                    <img
-                      src={d.image_url}
-                      alt={d.title || d.artist_name || 'A drawing from the wall'}
-                      className="max-h-[76vh] max-w-full object-contain"
-                      style={{ border: `1px solid ${INK}` }}
-                    />
-                    <p className="absolute bottom-8 left-6 right-6" style={{ ...mono, fontSize: '10px', letterSpacing: '0.24em', color: INK }}>
-                      {(d.artist_name || 'A HAND ON THE WALL').toUpperCase()}
-                    </p>
-                  </div>
-                ))
-              ) : (
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <p style={{ ...mono, fontSize: '11px', letterSpacing: '0.3em', color: INK }}>
-                    {data.wall !== null ? `${data.wall} DRAWINGS` : 'THE WALL'}
-                  </p>
-                </div>
-              )}
-            </div>
-          )}
-
-          {current === 'reported' && (
-            <div className="film-rise w-full">
-              <p style={{ ...mono, fontSize: '9.5px', letterSpacing: '0.34em', color: RED }}>REPORTED</p>
-              <p
-                className="mt-5"
-                style={{ ...reading, fontSize: 'clamp(26px, 8.2vw, 40px)', lineHeight: 1.06, fontWeight: 700, color: PAPER, letterSpacing: '-0.01em' }}
-              >
-                {data.wire?.headline || 'What changed, who says so, and the link that proves it.'}
-              </p>
-              {data.wire?.source_name && (
-                <p className="mt-6" style={{ ...mono, fontSize: '9.5px', letterSpacing: '0.14em', color: DIM }}>
-                  {data.wire.source_name.toUpperCase()}
-                </p>
-              )}
-            </div>
-          )}
-
-          {current === 'proof' && (
-            <div className="film-rise w-full">
-              <p style={{ ...reading, fontSize: 'clamp(26px, 8.2vw, 40px)', lineHeight: 1.08, fontWeight: 700 }}>
-                Nobody can quietly change it.
-              </p>
-              <div className="mt-6" style={{ width: '44px', height: '3px', background: RED }} />
-              <p className="mt-6" style={{ ...reading, fontSize: '17px', lineHeight: 1.6, color: '#2b2622' }}>
-                Every entry is fingerprinted, and the check runs in your browser. Not ours.
-              </p>
-            </div>
-          )}
-
-          {current === 'close' && (
-            <div className="film-rise w-full">
-              <p style={{ ...reading, fontSize: 'clamp(27px, 8.4vw, 40px)', lineHeight: 1.1, fontWeight: 700, color: PAPER }}>
-                Together we change the climate.
-              </p>
-              <FilmMark color={RED} className="mt-9 w-[46%] max-w-[190px]" />
-              <p className="mt-8" style={{ ...mono, fontSize: '12.5px', letterSpacing: '0.1em', fontWeight: 700, color: PAPER }}>
-                uf51.love/card
-              </p>
-            </div>
-          )}
-        </div>
-      )}
     </div>
   );
 }
+
+const BEATS = [
+  { ms: 4200, lines: ['One', 'of one.'] },
+  { ms: 4800, lines: ['Not one worth more.', 'Not one worth less.'] },
+  { ms: 5000, lines: ['Easy to say', 'about the people you love.'] },
+  { ms: 6400, lines: ['It only costs something', 'when it is said about', 'the ones who do not deserve it.'] },
+  { ms: 5800, lines: ['Because the day', 'one life is disposable,', 'yours is too.'] },
+  { ms: 5400, lines: ['That is the whole rule.', 'There is no second one.'] },
+];
+
+const DIM = '#7a7167';
