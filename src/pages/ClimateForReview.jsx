@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import RecordInNumbers from '@/components/climate/RecordInNumbers';
+import RecordFaults from '@/components/climate/RecordFaults';
 
 // ── FOR A READER WHO IS CHECKING US ──────────────────────────────────────────
 // Written for the one reader the record has never had a page for: somebody whose job is to
@@ -118,6 +119,11 @@ export default function ClimateForReview() {
       </p>
 
       <RecordInNumbers />
+
+      {/* The count of what is there, and then the count of what is not. A reader deciding
+          whether to believe this needs both on the same screen: a record that only prints its
+          strengths is a brochure with a footnote. */}
+      <RecordFaults />
 
       <div className="space-y-8">
         {SECTIONS.map((section) => (
