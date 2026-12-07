@@ -18,6 +18,7 @@ import TheStrikeNote from '@/components/stoneymollan/TheStrikeNote';
 import TheBeechesNote from '@/components/stoneymollan/TheBeechesNote';
 import TheOldRoadNote from '@/components/stoneymollan/TheOldRoadNote';
 import StayBar from '@/components/stoneymollan/StayBar';
+import HeselrigDoor from '@/components/stoneymollan/HeselrigDoor';
 import EmberBed from '@/components/stoneymollan/EmberBed';
 import StoneymollanLogotype from '@/components/stoneymollan/StoneymollanLogotype';
 import { WEBSITE } from '@/components/stoneymollan/links';
@@ -311,6 +312,13 @@ export default function Stoneymollan() {
           What is actually up here, in short lines rather than a paragraph, and one way to
           book that pays nobody in the middle. */}
       <StayHere shareImage={MORNING[0].url} shareCredit="Gill" />
+
+      {/* ── UP THE ROAD ──
+          One neighbour, named for what it is: a festival at Lanark, on 10 July 2027, with two
+          of its hands having been up this road. The band quotes the festival's own description
+          of itself instead of describing it for them, and says plainly that nothing here is
+          ours to sell. A door, not an endorsement. */}
+      <HeselrigDoor />
 
       {/* ── THE FOOT ── */}
       <footer className="relative overflow-hidden border-t border-record-ink/25">
