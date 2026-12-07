@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 
 import { base44 } from '@/api/base44Client';
+import FilmMark from '@/components/climate/film/FilmMark';
 
 // ── THE FILM ──────────────────────────────────────────────────────────────────
 // Brian, 7 December, after the call: "they've asked us for a teaser video of the platform
@@ -99,9 +100,11 @@ export default function RecordFilm() {
       <div key={`${run}-${scene}`} className="absolute inset-0 flex flex-col items-center justify-center px-7 text-center">
 
         {current === 'open' && (
-          <div className="film-scene">
-            <p style={{ ...mono, fontSize: '11px', letterSpacing: '0.42em', color: MUTED }}>THE RECORD</p>
-            <div className="mt-5" style={{ width: '1px', height: '34px', background: RED, margin: '0 auto' }} />
+          <div className="film-scene w-full">
+            <FilmMark color={INK} className="mx-auto w-[72%] max-w-[280px]" />
+            <p className="mt-7" style={{ ...mono, fontSize: '10px', letterSpacing: '0.44em', color: MUTED }}>
+              THE RECORD
+            </p>
           </div>
         )}
 
@@ -183,11 +186,9 @@ export default function RecordFilm() {
         )}
 
         {current === 'mark' && (
-          <div className="film-scene">
-            <p style={{ ...display, fontSize: 'clamp(58px, 17vw, 92px)', lineHeight: 1, fontWeight: 700, color: RED, letterSpacing: '0.02em' }}>
-              x = x
-            </p>
-            <p className="mt-5" style={{ ...mono, fontSize: '10.5px', letterSpacing: '0.3em', color: MUTED }}>
+          <div className="film-scene w-full">
+            <FilmMark color={RED} className="mx-auto w-[78%] max-w-[300px]" />
+            <p className="mt-6" style={{ ...mono, fontSize: '10.5px', letterSpacing: '0.3em', color: MUTED }}>
               NOTHING ABOVE ITSELF
             </p>
           </div>
