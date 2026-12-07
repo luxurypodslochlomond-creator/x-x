@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Languages, X } from 'lucide-react';
 import { LANGS, useSiteLanguage } from '@/components/shared/SiteLanguage';
+import useBodyScrollLock from '@/hooks/useBodyScrollLock';
 
 // The one language control for the whole platform. Reads and writes the same choice the
 // record uses, so a tongue picked here is already picked when the reader opens the record.
@@ -12,6 +14,9 @@ export default function LanguageButton({ tone = 'dark' }) {
   const [other, setOther] = useState('');
   const [refusal, setRefusal] = useState('');
   const otherRef = useRef(null);
+
+  // The page behind a full-screen list stays exactly where the reader left it.
+  useBodyScrollLock(open);
 
   // A phone is never handed the keyboard before the field is on screen: the keys would
   // come up over the box being typed into. Desktop may go straight in.
@@ -46,7 +51,7 @@ export default function LanguageButton({ tone = 'dark' }) {
       <button
         onClick={() => setOpen(true)}
         aria-label="Language"
-        className={`flex items-center gap-2 px-2.5 py-2 text-[10px] font-black font-mono uppercase tracking-wide border-2 transition-colors ${
+        className={`flex items-center gap-2 px-2.5 py-2 min-h-[44px] touch-manipulation text-[10px] font-black font-mono uppercase tracking-wide border-2 transition-colors ${
           dark
             ? 'bg-[#141210] text-[#efe7d6]/70 border-[#141210] hover:text-[#efe7d6]'
             : 'bg-[#efe7d6] text-[#141210] border-[#141210]'
@@ -57,7 +62,14 @@ export default function LanguageButton({ tone = 'dark' }) {
         {translating && <span className="animate-pulse">·</span>}
       </button>
 
-      {open && (
+      {/* ── DRAWN ON THE BODY, NOT INSIDE THE MENU ──────────────────────────────────
+          Brian, 7 December: on a phone he had to tap twice to reach the tongues. This sheet
+          was rendered inside the menu it was opened from, and that menu is both scrollable
+          and animated with a translate — so the sheet was laid out against the menu rather
+          than the screen, sliding with it and clipped by it. The first tap landed on a door
+          that had moved. It is drawn on the body now, which is where a full-screen sheet
+          belongs, and the tap that opens it is the only tap it takes. */}
+      {open && createPortal(
         <div className="fixed inset-0 z-[130] bg-[#efe7d6] overflow-y-auto" style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace' }}>
           <div className="sticky top-0 z-10 flex items-center justify-between px-4 py-3 bg-[#141210] border-b-2 border-[#e2602a]">
             <h2 className="font-black uppercase text-[#efe7d6]" style={{ fontFamily: 'var(--font-display)', fontSize: '20px', letterSpacing: '-0.02em' }}>
@@ -126,7 +138,8 @@ export default function LanguageButton({ tone = 'dark' }) {
               </p>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

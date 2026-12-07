@@ -1,6 +1,5 @@
 import React from 'react';
 import { Check } from 'lucide-react';
-import { TongueMark, MarkGlobe } from './tongueMarks';
 import { englishBeside, TONGUE_EN } from './tongueNames';
 import { TONGUE_GROUPS } from './tongueGroups';
 import { isAncientScript } from './ancientScripts';
@@ -111,12 +110,13 @@ export default function TonguePickerList({ theme, query, found, places = [], lan
     return (
       <button key={language.code} type="button" role="option" aria-selected={on} onClick={() => onChoose(language.code)}
         className={`w-full flex items-start gap-2.5 px-3 py-2.5 min-h-[46px] text-left border-b ${divide} ${on ? rowOn : rowIdle}`}>
-        {/* Every tongue carries a cut mark here now — its own, where its script is its own
-            (Egyptian, Sumerian, Rongorongo), and otherwise the mark of the system it is
-            written in, cut in the same hand. Never a borrowed character and never a font the
-            device might not have. The slot is held open either way, so every name in the list
-            starts on the same line down the page rather than stepping in and out. */}
-        <span className="w-4 flex-shrink-0 mt-[3px]"><TongueMark code={language.code} size={15} /></span>
+        {/* ── NO MARKS IN THE LIST ─────────────────────────────────────────────────
+            Brian, 7 December: "a lot of symbols in language bro". He is right, and it was
+            the glyph beside every row: a hundred and twenty little cut marks down the page
+            turned a list you scan into a list you wade through, and the thing a reader is
+            actually looking for — the name — had to be found past them. The marks are still
+            the record's, and still on the doors; they are simply not repeated a hundred and
+            twenty times in a row. The name comes first now, and the list reads at a glance. */}
         <span className="flex-1 min-w-0">
           <span data-no-translate className="block text-[13px] leading-snug break-words">{language.label}</span>
           {english && (
@@ -147,7 +147,6 @@ export default function TonguePickerList({ theme, query, found, places = [], lan
       {!searching && (
         <button type="button" role="option" aria-selected={lang === 'auto'} onClick={() => onChoose('auto')}
           className={`w-full flex items-start gap-2.5 px-3 py-2.5 min-h-[46px] text-left border-b ${divide} ${lang === 'auto' ? rowOn : rowIdle}`}>
-          <span className="w-4 flex-shrink-0 mt-[3px]"><MarkGlobe size={15} /></span>
           <span className="flex-1 min-w-0">
             <span data-no-translate className="block text-[13px] leading-snug">Auto — {nameFor(detected)}</span>
             <span className={`block mt-0.5 text-[9px] font-mono uppercase tracking-[0.16em] leading-tight ${lang === 'auto' ? 'opacity-70' : dim}`}>

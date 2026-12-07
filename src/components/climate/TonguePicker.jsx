@@ -4,7 +4,6 @@ import MarkTongue from '@/components/climate/MarkTongue';
 import { LANGS } from './useClimateLanguage';
 import { tongueMatches, languageFromTyped } from './tongueNames';
 import { findPlaces } from './tonguePlaces';
-import { scriptFor } from './ancient/inscriptionWriter';
 import useBodyScrollLock from '@/hooks/useBodyScrollLock';
 
 import TonguePickerPanel from '@/components/climate/TonguePickerPanel';
@@ -140,16 +139,14 @@ export default function TonguePicker({ lang, detected, onChange, tone = 'paper',
     if (otherOpen && !mobile) manualRef.current?.focus({ preventScroll: true });
   }, [otherOpen, mobile]);
 
-  // ── AN OLD SCRIPT KEEPS THE DOOR OPEN ─────────────────────────────────────────
-  // Every other tongue shuts the list the moment it is chosen, because the page behind it
-  // has already changed and the reader wants to look at it. An old script is the one choice
-  // where the page behind cannot change — the record will not set English into cuneiform —
-  // so closing the list would hide the only thing there is to see. Choosing Babylonian,
-  // Egyptian or Phoenician leaves the list standing with the name-cutter open in it, and
-  // Escape or a tap anywhere else puts it away, exactly as before.
+  // ── ONE TAP IS THE WHOLE EXCHANGE ─────────────────────────────────────────────
+  // Brian, 7 December: "had to double click and then cross". The cross was this: choosing an
+  // ancient script left the list standing, so a reader who had already decided still had to
+  // find the X to put the panel away. Every tongue now closes the list, the ancient ones
+  // included — the page behind is where the record says what it does with a script no one
+  // speaks, and a panel that outlives the decision is friction dressed as care.
   const choose = (code) => {
     onChange(code);
-    if (scriptFor(code)) { setQuery(''); setOtherOpen(false); return; }
     close();
   };
   // Every tongue is taken, ancient scripts included. Nothing is refused at the door — but a
@@ -191,8 +188,8 @@ export default function TonguePicker({ lang, detected, onChange, tone = 'paper',
         aria-label="Choose the record's language"
         title={`The tongue it is read in: ${lang === 'auto' ? `Auto — ${nameFor(detected)}` : nameFor(lang)}`}
         className={inline
-          ? `rec-tongue-mark ${open ? 'rec-tongue-mark-on' : ''}`
-          : `rec-art-door w-full ${open ? 'rec-art-door-active' : ''}`}
+          ? `rec-tongue-mark touch-manipulation ${open ? 'rec-tongue-mark-on' : ''}`
+          : `rec-art-door w-full touch-manipulation ${open ? 'rec-art-door-active' : ''}`}
       >
         <span className={inline ? 'block shrink-0' : 'rec-art-drawing'} aria-hidden="true"><MarkTongue size={size} /></span>
         {/* One line, because the rail is now ten marks in two equal rows and a two-line

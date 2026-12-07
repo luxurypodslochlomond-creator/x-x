@@ -896,9 +896,11 @@ const LayoutInner = ({ children, currentPageName }) => {
                   )}
 
                   {/* MOBILE FOOTER */}
+                  {/* No clock here. The page's own foot already carries one, and two clocks
+                      on one screen is the platform showing off rather than telling the time.
+                      Brian, 7 December: "no double clocks either". */}
                   <div className="mt-4 pt-4 border-t border-white/10 text-center">
-                    <LiveClock />
-                    <p className="text-xs text-gray-600 mt-2 pb-4">Built on <a href="https://base44.com" target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-cyan-400">Base44</a></p>
+                    <p className="text-xs text-gray-600 pb-4">Built on <a href="https://base44.com" target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-cyan-400">Base44</a></p>
                   </div>
                   </div>
                   </div>
