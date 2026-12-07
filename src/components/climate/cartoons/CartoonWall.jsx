@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
+import ShareCardButton from '@/components/climate/ShareCardButton';
+import { buildWallCard } from '@/components/climate/cartoons/wallCard';
+import { recordAddress } from '@/components/climate/recordAddress';
 import CartoonPlate from '@/components/climate/cartoons/CartoonPlate';
 import CartoonCloseReading from '@/components/climate/cartoons/CartoonCloseReading';
 import CartoonsWaiting from '@/components/climate/cartoons/CartoonsWaiting';
@@ -26,6 +29,27 @@ export default function CartoonWall() {
         <h2 id="cartoon-wall-title" className="comic-section-title">The people’s pages.</h2>
         <p className="record-meta">Read the picture. Stay with the idea. Tap any drawing to look closer.</p>
         <p className="record-meta"><Link to="/ClimateCartoons/Thread">Read the drawings one after another ↗</Link></p>
+        {/* ── THE WALL, AS ONE PICTURE ─────────────────────────────────────────────
+            Brian, 7 December: a link to the wall arrived in a chat as a domain name and
+            nothing else. There was a card for one drawing and a card for the invitation,
+            and none that showed the room — so the one picture that answers "what is this?"
+            in a single glance did not exist. This draws it from the drawings already on
+            screen: nine of them, whole, each with its artist, and the count the wall can
+            prove. Read in the reader's own tongue, like every other card here. */}
+        <p className="record-meta">
+          <ShareCardButton
+            entry={{
+              title: 'CAIB 2026 · the human wall',
+              summary: `${wall.cartoons.length} climate cartoons, every one with the name of the hand that made it.`,
+              cartoons: wall.cartoons,
+            }}
+            build={buildWallCard}
+            link={recordAddress('/ClimateCartoons')}
+            label="Share the whole wall"
+            windowTitle="The human wall"
+            alt="The human wall — a grid of climate cartoons from CAIB 2026, each with the artist’s name."
+          />
+        </p>
       </header>
       {/* What this phone has actually got, counted rather than claimed. */}
       <OfflineKept offline={offline} />
