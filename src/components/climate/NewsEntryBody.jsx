@@ -13,6 +13,12 @@ export default function NewsEntryBody({ entry }) {
           who says so, how it stands, and whether it has ever been corrected. */}
       <NewsRegister entry={entry} />
       <h1 className="news-account-heading">{entry.headline}</h1>
+      {/* ── THE ONE NUMBER, SET LARGE ──
+          A story that turns on a number should hand it over before asking anybody to read.
+          Kept strictly to a keeper's word: nothing is pulled out of the text by a machine,
+          and the label carries whatever hedge the entry itself carries ("estimated"), so the
+          figure can never say more than the entry does. */}
+      {entry.figure_value && <div className="news-account-figure"><b>{entry.figure_value}</b><span>{entry.figure_label}</span></div>}
       <NewsAccountText text={entry.what_changed} />
       <NewsEntryImage entry={entry} />
       {entry.replicable && <section className="news-account-note"><h2>What others can use</h2><p>{entry.replicable}</p></section>}

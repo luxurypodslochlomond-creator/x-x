@@ -110,6 +110,14 @@
       ],
       "description": "Which door the entry behind this thread lives behind, read off the entry itself by the record's server when the thread was made \u2014 never chosen by a browser. Empty on a story that is about nothing but itself."
     },
+    "figure_value": {
+      "type": "string",
+      "description": "The one number this story turns on, printed as the entry would print it: '50,000', '35\u00d7', '1.9 million'. Left empty the entry opens with its headline and nothing else, which is right for most stories. Written by a keeper, never lifted out of the text by a machine, because a number set large is a claim the record is making in its own voice."
+    },
+    "figure_label": {
+      "type": "string",
+      "description": "What the figure counts, in the entry's own words, carrying whatever hedge the entry itself carries \u2014 'estimated heat deaths in European cities, summer 2026'. Never a figure without one: a number with no label is decoration, and this record does not print those."
+    },
     "image_url": {
       "type": "string",
       "description": "A copyright-free picture, stored publicly so the wire can show it to everyone."
