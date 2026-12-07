@@ -7,10 +7,10 @@ import { MarkEveryTongue } from '@/components/climate/tongueMarks';
 import AncientNameBand from '@/components/climate/ancient/AncientNameBand';
 import { scriptFor } from '@/components/climate/ancient/inscriptionWriter';
 
-export default function TonguePickerPanel({ theme, mobile, above = false, onClose, searchRef, query, setQuery, listProps, manualProps }) {
+export default function TonguePickerPanel({ theme, mobile, onClose, searchRef, query, setQuery, listProps, manualProps }) {
   const { panel, divide, dim, field } = theme;
   return (
-    <div className={`flex flex-col min-h-0 overflow-hidden border-2 ${mobile ? 'h-full' : above ? 'absolute right-0 bottom-full mb-1 z-[60] w-[min(92vw,560px)] max-h-[min(72vh,540px)] shadow-2xl shadow-black/50' : 'absolute right-0 top-full mt-1 z-[60] w-[min(92vw,560px)] max-h-[min(72vh,540px)] shadow-[0_18px_50px_-18px_rgba(20,18,16,.45)]'} ${panel}`}>
+    <div className={`flex flex-col min-h-0 overflow-hidden border-2 ${mobile ? 'h-full w-full' : 'w-[min(94vw,560px)] max-h-[min(82vh,640px)] shadow-2xl shadow-black/50'} ${panel}`}>
       <div className={`flex-shrink-0 flex items-center justify-between gap-2 px-3 py-2 border-b-2 ${divide}`}>
         {/* The label is set in the record's own bone rather than in the mark's red: the red is
             the rule and the ticks on this dark panel, and nine-pixel red on near-black is the
@@ -22,12 +22,10 @@ export default function TonguePickerPanel({ theme, mobile, above = false, onClos
           <span className="truncate">Every tongue on Earth</span>
         </span>
         <span className={`text-[9px] font-mono ${dim}`}><span>{LANGS.length + 1}</span>{' '}<span>on the list</span></span>
-        {mobile && (
-          <button type="button" autoFocus onClick={onClose} aria-label="Close language picker"
-            className="flex-shrink-0 flex items-center justify-center min-h-[44px] min-w-[44px] border border-current/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-record-signal">
-            <X aria-hidden="true" className="h-5 w-5" />
-          </button>
-        )}
+        <button type="button" autoFocus onClick={onClose} aria-label="Close language picker"
+          className="flex-shrink-0 flex items-center justify-center min-h-[44px] min-w-[44px] border border-current/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-record-signal">
+          <X aria-hidden="true" className="h-5 w-5" />
+        </button>
       </div>
       <div className={`flex-shrink-0 p-2 border-b ${divide}`}>
         <div className="relative">

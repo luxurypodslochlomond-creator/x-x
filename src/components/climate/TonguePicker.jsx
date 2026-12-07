@@ -5,8 +5,8 @@ import { LANGS } from './useClimateLanguage';
 import { tongueMatches, languageFromTyped } from './tongueNames';
 import { findPlaces } from './tonguePlaces';
 import { scriptFor } from './ancient/inscriptionWriter';
+import useBodyScrollLock from '@/hooks/useBodyScrollLock';
 
-import TonguePickerDialog from '@/components/climate/TonguePickerDialog';
 import TonguePickerPanel from '@/components/climate/TonguePickerPanel';
 
 // ── EVERY TONGUE — the record's own list ──
@@ -31,19 +31,34 @@ const nameFor = (code) => {
 // line, mark then the tongue's own word, because there it is not a destination at all.
 // Search, the manual entry, the honesty line and the promise are the same component, so
 // there is one list of the world's tongues on this record and no second copy to drift.
+//
+// ── ONE DOOR, ONE WAY IN ────────────────────────────────────────────────────────
+// Elisabeth Görnitz, 7 December, from Zurich: "The language picker doesn't always work
+// when I click on it." She was right, and the reason was that there were two pickers
+// wearing one name.
+//
+// On a phone it was a <dialog> pushed into the browser's top layer. Everywhere else it
+// was a floating panel measured from the button and drawn into the body — and that panel
+// was only drawn once a measurement had landed, so a click that arrived before the
+// measurement (or a masthead that moved while it was being taken) opened nothing at all.
+// Nothing was broken loudly enough to see; the door simply did not open, which is the
+// worst way for a door to fail, because the reader blames herself and tries again.
+//
+// It is one way in now, on every screen: the same overlay, the same panel, the same close,
+// opened by the same click. No measurement, no second code path, no top layer to disagree
+// with the page underneath. A list of every tongue on Earth that sometimes declines to
+// appear is not a list of every tongue on Earth.
 export default function TonguePicker({ lang, detected, onChange, tone = 'paper', size = 44, inline = false }) {
   const [open, setOpen] = useState(false);
-  const [above, setAbove] = useState(false);
   const [query, setQuery] = useState('');
   const [otherOpen, setOtherOpen] = useState(false);
   const [manual, setManual] = useState('');
   const [refusal, setRefusal] = useState('');
   const wrapRef = useRef(null);
-  const triggerRef = useRef(null);
-  const panelRef = useRef(null);
-  const [anchor, setAnchor] = useState(null);
   const searchRef = useRef(null);
   const manualRef = useRef(null);
+  // Only the panel's clothes differ on a phone — a full sheet rather than a card. The way
+  // it opens does not differ at all, which is the whole point of the rewrite.
   const [mobile, setMobile] = useState(() => window.matchMedia('(max-width: 639px)').matches);
 
   useEffect(() => {
@@ -52,6 +67,25 @@ export default function TonguePicker({ lang, detected, onChange, tone = 'paper',
     media.addEventListener('change', update);
     return () => media.removeEventListener('change', update);
   }, []);
+
+  // The page behind a full-screen list stays where the reader left it.
+  useBodyScrollLock(open);
+
+  const close = () => {
+    searchRef.current?.blur();
+    manualRef.current?.blur();
+    setOpen(false);
+    setQuery('');
+    setOtherOpen(false);
+  };
+
+  // Escape closes it. The overlay's own backdrop closes it too — the record never traps a reader.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => { if (e.key === 'Escape') close(); };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open]);
 
   const ink = tone === 'ink';
   // The panel's rule is the mark's red — x = x — rather than the signal orange. The orange
@@ -93,49 +127,6 @@ export default function TonguePicker({ lang, detected, onChange, tone = 'paper',
       .filter((entry) => entry.languages.length);
   }, [query]);
 
-  // The panel is drawn into the page rather than inside the strip it was opened from.
-  // It used to be absolutely positioned inside the record's masthead, and every masthead
-  // on the record is overflow-hidden so the cover cannot bleed out of it — which meant
-  // the list was there, and clipped to nothing. Measured from the button, drawn on the
-  // body, and it can never be cut off again.
-  useEffect(() => {
-    if (!open || mobile) return;
-    const place = () => {
-      const r = triggerRef.current?.getBoundingClientRect();
-      if (!r) return;
-      // The tongue now lives in the rail at the foot of the glass, so a panel that only ever
-      // opened downward would open off the bottom of the phone-shaped window. It opens upward
-      // when the door is in the lower half of the screen, and downward when it is high up.
-      const flip = r.top > window.innerHeight * 0.55;
-      setAbove(flip);
-      setAnchor({ top: flip ? r.top : r.bottom, right: Math.max(8, window.innerWidth - r.right) });
-    };
-    place();
-    window.addEventListener('resize', place);
-    window.addEventListener('scroll', place, true);
-    return () => {
-      window.removeEventListener('resize', place);
-      window.removeEventListener('scroll', place, true);
-    };
-  }, [open, mobile]);
-
-  // Escape closes it, and so does a tap anywhere else — the record never traps a reader.
-  useEffect(() => {
-    if (!open || mobile) return;
-    const onKey = (e) => { if (e.key === 'Escape') close(); };
-    const onDown = (e) => {
-      if (wrapRef.current?.contains(e.target)) return;
-      if (panelRef.current?.contains(e.target)) return;
-      close();
-    };
-    document.addEventListener('keydown', onKey);
-    document.addEventListener('pointerdown', onDown);
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.removeEventListener('pointerdown', onDown);
-    };
-  }, [open, mobile]);
-
   // A mouse can be sent straight to the search box. A finger cannot: on a phone
   // that throws the keyboard up over the panel before the reader has looked at it,
   // so on touch the field waits to be tapped instead.
@@ -149,13 +140,6 @@ export default function TonguePicker({ lang, detected, onChange, tone = 'paper',
     if (otherOpen && !mobile) manualRef.current?.focus({ preventScroll: true });
   }, [otherOpen, mobile]);
 
-  const close = () => {
-    searchRef.current?.blur();
-    manualRef.current?.blur();
-    setOpen(false);
-    setQuery('');
-    setOtherOpen(false);
-  };
   // ── AN OLD SCRIPT KEEPS THE DOOR OPEN ─────────────────────────────────────────
   // Every other tongue shuts the list the moment it is chosen, because the page behind it
   // has already changed and the reader wants to look at it. An old script is the one choice
@@ -196,21 +180,13 @@ export default function TonguePicker({ lang, detected, onChange, tone = 'paper',
   // visible from across a room rather than tinted at ten per cent.
   const rowOn = ink ? 'text-[#efe7d6] bg-[#cc2d2a]/25' : 'text-[#141210] bg-[#ffd447]';
   const dim = ink ? 'text-[#efe7d6]/55' : 'text-[#efe7d6]/60';
-  const content = open && (
-    <TonguePickerPanel theme={{ ink, accent, field, panel, divide, rowIdle, rowOn, dim }}
-      above={above}
-      mobile={mobile} onClose={close} searchRef={searchRef} query={query} setQuery={setQuery}
-      listProps={{ found, places, lang, detected, chosen, nameFor, onChoose: choose }}
-      manualProps={{ otherOpen, setOtherOpen, manual, setManual, refusal, setRefusal, manualRef, onCommit: commit }} />
-  );
 
   return (
     <div ref={wrapRef} className={inline ? 'relative min-w-0 shrink-0' : 'rec-art-door-wrap relative min-w-0 flex-1'}>
       <button
-        ref={triggerRef}
         type="button"
         onClick={() => (open ? close() : setOpen(true))}
-        aria-haspopup={mobile ? 'dialog' : 'listbox'}
+        aria-haspopup="dialog"
         aria-expanded={open}
         aria-label="Choose the record's language"
         title={`The tongue it is read in: ${lang === 'auto' ? `Auto — ${nameFor(detected)}` : nameFor(lang)}`}
@@ -229,10 +205,20 @@ export default function TonguePicker({ lang, detected, onChange, tone = 'paper',
         </span>
       </button>
 
-      {open && mobile && <TonguePickerDialog onClose={close}>{content}</TonguePickerDialog>}
-      {open && !mobile && anchor && createPortal(
-        <div ref={panelRef} style={{ position: 'fixed', top: anchor.top, right: anchor.right, zIndex: 80 }}>
-          {content}
+      {/* Drawn on the body, not inside the strip it was opened from. Every masthead on the
+          record is overflow-hidden so the cover cannot bleed out of it, and any of them may
+          carry a transform — either of which would clip a fixed overlay left where it was
+          born. The one thing that must never be clipped is the list of every tongue. */}
+      {open && createPortal(
+        <div
+          role="presentation"
+          onClick={(event) => { if (event.target === event.currentTarget) close(); }}
+          className="fixed inset-0 z-[130] flex items-stretch sm:items-center justify-center bg-[#141210]/70 backdrop-blur-sm sm:p-6"
+        >
+          <TonguePickerPanel theme={{ ink, accent, field, panel, divide, rowIdle, rowOn, dim }}
+            mobile={mobile} onClose={close} searchRef={searchRef} query={query} setQuery={setQuery}
+            listProps={{ found, places, lang, detected, chosen, nameFor, onChoose: choose }}
+            manualProps={{ otherOpen, setOtherOpen, manual, setManual, refusal, setRefusal, manualRef, onCommit: commit }} />
         </div>,
         document.body
       )}
