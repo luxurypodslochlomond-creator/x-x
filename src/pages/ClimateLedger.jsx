@@ -13,7 +13,7 @@ export default function ClimateLedger() {
     const artist = (params.get('artist') || '').slice(0, 200);
     return artist ? { subject: 'Paid support for an artist', artist, work: (params.get('work') || '').slice(0, 200) } : null;
   });
-  return <ClimateRecordShell painted wide className="stand-page" eyebrow="Stand with the work" marker="x = x · artists, people, planet"
+  return <ClimateRecordShell painted wide className="stand-page" eyebrow="Stand with the work" marker="Artists, people, planet"
     title="Stand behind the work."
     statement="Pay an artist. Give the work a place. Bring a skill. Nothing here buys control."
     returnTo="/ClimateCartoons" returnLabel="Back to the drawings"

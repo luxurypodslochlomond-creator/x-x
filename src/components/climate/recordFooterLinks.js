@@ -559,7 +559,7 @@ export const CONTENT_GROUPS = [
       FOOTER_NAV.find(({ to }) => to === '/ClimateMethod'),
       { label: 'Check this record', to: '/ClimateForReview', what: 'For anyone deciding whether to trust this record. No invitation needed.' },
       COVENANT_DOOR,
-      { label: 'What money did', to: '/ClimateLedger', what: 'Every payment that moved, in the open — and what a drawing is worth here.' },
+      { label: 'The money, in public', to: '/ClimateLedger', what: 'Every payment that moved, in the open — and what a drawing is worth here.' },
       ...TRUST_NAV,
       FOOTER_NAV.find(({ to }) => to === '/ClimateGuide'),
     ],
