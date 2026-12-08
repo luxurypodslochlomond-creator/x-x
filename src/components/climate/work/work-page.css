@@ -579,12 +579,14 @@
   .work-page .work-plates { gap: 1rem; }
   .work-page .work-figure b { font-size: clamp(2rem, 2.8vw, 2.6rem); }
   .work-page .work-chain { margin-top: 1.4rem; }
+  /* Seven rows with air between them read as seven paragraphs. On a desk the spine is
+     pulled tight and the thread runs unbroken through it, so it reads as one chain. */
   .work-page .work-chain li {
     grid-template-columns: 3.2rem minmax(0, 1fr);
-    column-gap: 1.3rem;
-    padding-bottom: 1.5rem;
+    column-gap: 1.2rem;
+    padding-bottom: 1.05rem;
   }
-  .work-page .work-chain-node { width: 3.2rem; height: 3.2rem; font-size: 1rem; }
+  .work-page .work-chain-node { width: 3.2rem; height: 3.2rem; font-size: .92rem; letter-spacing: .06em; }
   .work-page .work-chain li::before { left: 1.6rem; top: 3.2rem; }
   .work-page .work-chain-body b { font-size: 1.14rem; }
   .work-page .work-chain-body em { font-size: 1rem; max-width: 64ch; }

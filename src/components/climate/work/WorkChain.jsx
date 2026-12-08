@@ -69,6 +69,15 @@ const LINKS = [
   },
 ];
 
+// ── ONE COUNT ON THE SHEET, NOT TWO ──────────────────────────────────────────
+// The chapters are numbered 01 to 11, and the spine was numbered 01 to 07 in the same
+// numerals — so "04" meant the door band in one place and the sealed link in another, and a
+// reader flicking back to "04" landed somewhere else. Two counts running against each other
+// on one sheet is exactly what makes a document read like a swing instead of an argument.
+// The chapters keep the arabic count; the links are links, so they are numbered in small
+// roman — a chain of parts, not a second table of contents.
+const ROMAN = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x'];
+
 export default function WorkChain() {
   return (
     <section className="work-band work-band--chain">
@@ -80,9 +89,9 @@ export default function WorkChain() {
       </p>
 
       <ol className="work-chain">
-        {LINKS.map((link) => (
-          <li key={link.n}>
-            <div className="work-chain-node" aria-hidden="true">{link.n}</div>
+        {LINKS.map((link, i) => (
+          <li key={link.to}>
+            <div className="work-chain-node" aria-hidden="true">{ROMAN[i]}</div>
             <div className="work-chain-body">
               <p className="work-chain-mark">{link.mark}</p>
               <b>{link.head}</b>
