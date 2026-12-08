@@ -2,6 +2,7 @@ import React from 'react';
 import WorkOpening from '@/components/climate/work/WorkOpening';
 import WorkNumbers from '@/components/climate/work/WorkNumbers';
 import WorkRecord from '@/components/climate/work/WorkRecord';
+import WorkChain from '@/components/climate/work/WorkChain';
 import WorkDoors from '@/components/climate/work/WorkDoors';
 import WorkPlates from '@/components/climate/work/WorkPlates';
 import WorkScale from '@/components/climate/work/WorkScale';
@@ -38,6 +39,7 @@ export default function WorkBody() {
       </section>
 
       <WorkRecord />
+      <WorkChain />
       <WorkDoors />
       <WorkPlates />
       <WorkScale />

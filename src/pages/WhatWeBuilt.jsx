@@ -9,6 +9,7 @@ export default function WhatWeBuilt() {
   return (
     <ClimateRecordShell
       painted
+      wide
       className="work-page"
       eyebrow="The work"
       marker="For Janine · what the last two years were"

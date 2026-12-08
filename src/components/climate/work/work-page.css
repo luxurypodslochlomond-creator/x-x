@@ -451,6 +451,146 @@
   color: rgb(var(--record-ink));
 }
 
+/* ── THE SPINE ────────────────────────────────────────────────────────────────
+   A chain, not cards. Cards say "seven features"; the red line running through the nodes
+   says the true thing, which is that each link is only worth anything because the one above
+   it holds. The technical name of the field sits above each line in mono, so a reader who
+   wants the mechanism can see it without reading a paragraph of explanation. */
+.work-chain {
+  list-style: none;
+  margin: 1.2rem 0 0;
+  padding: 0;
+}
+.work-chain li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr);
+  column-gap: .85rem;
+  padding: 0 0 1.15rem;
+}
+.work-chain li::before {
+  content: '';
+  position: absolute;
+  left: 1.3rem;
+  top: 2.6rem;
+  bottom: 0;
+  width: 2px;
+  background: rgb(var(--record-red) / .4);
+}
+.work-chain li:last-child::before { display: none; }
+.work-chain-node {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  background: rgb(var(--record-ink));
+  color: rgb(var(--record-paper));
+  font-family: var(--font-display);
+  font-size: .84rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+.work-band .work-chain-mark {
+  margin: 0 0 .3rem;
+  max-width: none;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: .63rem;
+  letter-spacing: .06em;
+  line-height: 1.4;
+  color: rgb(var(--record-red));
+  overflow-wrap: anywhere;
+}
+.work-chain-body b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: rgb(var(--record-ink));
+}
+.work-chain-body em {
+  display: block;
+  margin-top: .32rem;
+  font-style: normal;
+  font-family: var(--font-reading);
+  font-size: .96rem;
+  line-height: 1.6;
+  color: rgb(var(--record-ink) / .84);
+}
+.work-chain-body a {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  margin-top: .5rem;
+  font-family: var(--font-record-ui);
+  font-size: .66rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgb(var(--record-red));
+  text-decoration: none;
+  border-bottom: 2px solid rgb(var(--record-red) / .3);
+}
+.work-chain-body a:hover { border-bottom-color: rgb(var(--record-red)); }
+.work-chain-body a:focus-visible { outline: 2px solid rgb(var(--record-red)); outline-offset: 2px; }
+
+/* ── THE SHEET, OPENED WIDE ────────────────────────────────────────────────────
+   On a desk this page was a 64-character column with white paper either side: correct, and
+   flat. The chapter numeral becomes a rail down the left that stays with you while you read
+   the chapter, and the count is set six plates across. Nothing is added to the page — the
+   same words simply have somewhere to stand. */
+@media (min-width: 900px) {
+  .work-page .work-band {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr);
+    column-gap: 2.6rem;
+    align-items: start;
+    padding: 2.4rem 0 2.2rem;
+  }
+  .work-page .work-band > * { grid-column: 2; }
+  .work-page .work-band > .work-band-head {
+    grid-column: 1;
+    grid-row: 1 / span 60;
+    align-self: start;
+    position: sticky;
+    top: 1.5rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .55rem;
+    font-size: .8rem;
+    letter-spacing: .14em;
+    line-height: 1.4;
+  }
+  .work-page .work-band-head span {
+    font-size: 1.7rem;
+    padding: .05rem .55rem;
+    letter-spacing: .02em;
+  }
+  .work-page .work-standfirst {
+    max-width: 30ch;
+    font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+  }
+  .work-page .work-numbers { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .work-page .work-number { padding: .85rem .8rem; }
+  .work-page .work-number b { font-size: 2.3rem; }
+  .work-page .work-plates { gap: 1rem; }
+  .work-page .work-figure b { font-size: clamp(2rem, 2.8vw, 2.6rem); }
+  .work-page .work-chain { margin-top: 1.4rem; }
+  .work-page .work-chain li {
+    grid-template-columns: 3.2rem minmax(0, 1fr);
+    column-gap: 1.3rem;
+    padding-bottom: 1.5rem;
+  }
+  .work-page .work-chain-node { width: 3.2rem; height: 3.2rem; font-size: 1rem; }
+  .work-page .work-chain li::before { left: 1.6rem; top: 3.2rem; }
+  .work-page .work-chain-body b { font-size: 1.14rem; }
+  .work-page .work-chain-body em { font-size: 1rem; max-width: 64ch; }
+  .work-page .work-mark { font-size: 3.4rem; }
+}
+
 @media (max-width: 639px) {
   /* More air between chapters, and the count set at poster size: on a phone the bands were
      sitting on top of each other at one size of everything, which is what read as flat. */
