@@ -29,7 +29,13 @@ export default function ClimateMapPage() {
   // This reads the same query the plate reads (one cache, no second round trip) and prints
   // the figure. It prints nothing at all when every published entry has not been seen, because
   // a number worked out from a page of entries would be a guess wearing a figure's clothes.
-  const { data: mapData } = useMapEntries();
+  // ── THE OPENING MUST NOT MOVE UNDER THE READER ───────────────────────────────
+  // Brian, 8 December: "map where it was opened jumpy". He is describing the first thing
+  // this page does: the headline and its paragraph paint, then the figures arrive a moment
+  // later and push the whole page down — so the reader's eye is still on line two while
+  // line two is moving. The figures are kept, they simply stand in space already held for
+  // them, so nothing below the fold is displaced when the numbers land.
+  const { data: mapData, isPending: mapLoading } = useMapEntries();
   const unplaced = useMemo(() => {
     const entries = mapData?.entries || [];
     const total = mapData?.publishedTotal || 0;
@@ -64,7 +70,9 @@ export default function ClimateMapPage() {
           {/* The argument, printed as figures rather than only described: how much of the
               record stands on the plate, how much of it honestly does not, and how much of
               the world has opened it. Read from the same queries the plate reads. */}
-          <MapOpeningFigures publishedTotal={mapData?.publishedTotal} unplaced={unplaced} stats={data} />
+          <div className={mapLoading ? 'min-h-[112px] sm:min-h-[84px]' : undefined}>
+            <MapOpeningFigures publishedTotal={mapData?.publishedTotal} unplaced={unplaced} stats={data} />
+          </div>
 
           <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-record-ui text-[11px] font-bold uppercase tracking-[0.16em]">
             <Link to="/ClimateFounder" className="inline-flex min-h-11 items-center border-b border-record-red/60 text-record-red transition-colors hover:text-record-ink">
