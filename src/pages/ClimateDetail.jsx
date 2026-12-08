@@ -374,6 +374,15 @@ export default function ClimateDetail({ type: typeProp, id: idProp }) {
         <p data-no-translate className="text-[15.5px] lg:text-[17px] text-[#141210] leading-[1.7] lg:leading-[1.75] mt-5" style={{ fontFamily: 'var(--font-reading)' }}>{tr.field('details') || tr.field('summary')}</p>
         <div className="mt-5 flex flex-wrap items-center gap-2 text-[10px] font-mono font-bold uppercase">
           <span className="px-2 py-1 border border-[#141210] text-[#141210]">Scale: {record.scale || '—'}</span>
+          {/* ── HER SECOND LEVEL, WHICH WAS STORED AND NEVER PRINTED ──────────────
+              Janine's spec names a subcategory under every category — "agriculture: water
+              supply, drought, resilient crops". The field has been on the entry since the
+              beginning and appeared on no screen, so the one person who asked for it could
+              never see that it had been done. Printed only when an entry has one: a second
+              empty dash beside Scale is noise, not honesty. */}
+          {record.subcategory && (
+            <span className="px-2 py-1 border border-[#141210] text-[#141210]">{record.subcategory}</span>
+          )}
                     <VerificationBadge entry={record} />
         </div>
         <p className="mt-2.5 text-[11px] font-mono text-[#5a5246] leading-relaxed">
