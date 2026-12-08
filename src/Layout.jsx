@@ -631,7 +631,7 @@ const LayoutInner = ({ children, currentPageName }) => {
     const adminNav = (user?.role === 'admin' || isInBuilder) ? [
       // The one deadline on this list that carries a penalty, a public note and a personal
       // responsibility on a named director. It goes first, and it says the date.
-      { title: "🚨 Companies House filing", url: "/AdminCompaniesHouseFiling", icon: FileText, highlight: true, description: "Confirmation statement · due 2 December" },
+      { title: "🚨 Companies House filing", url: "/AdminCompaniesHouseFiling", icon: FileText, highlight: true, description: "Confirmation statement · was due 2 December" },
       { title: "Analytics", url: createPageUrl("AdminAnalytics"), icon: Activity },
       { title: "Logo Upload", url: createPageUrl("AdminLogoUpload"), icon: Image, description: "Update UF51 branding" },
       { title: "Frequency Evidence", url: createPageUrl("AdminFrequencyAnalytics"), icon: Waves, description: "Device intel" },
