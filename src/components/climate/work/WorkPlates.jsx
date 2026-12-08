@@ -22,10 +22,10 @@ export default function WorkPlates() {
         // inset silently never draws.
         const page = await base44.entities.ClimateCartoon.filter(
           { status: 'published' },
-          { sort: '-created_date', limit: 12 }
+          { sort: '-created_date', limit: 18 }
         );
         const items = Array.isArray(page) ? page : page.items || [];
-        const withPictures = items.filter((d) => d.image_url && d.artist_name).slice(0, 3);
+        const withPictures = items.filter((d) => d.image_url && d.artist_name).slice(0, 6);
         if (live) setDrawings(withPictures);
       } catch { /* no drawings, no inset — never three empty frames */ }
     })();
@@ -36,7 +36,7 @@ export default function WorkPlates() {
 
   return (
     <section className="work-band work-band--plates">
-      <p className="work-band-head"><span>05</span>The wall, three drawings from it</p>
+      <p className="work-band-head"><span>05</span>The wall, six drawings from it</p>
       <ul className="work-plates">
         {drawings.map((d) => (
           <li key={d.id}>
