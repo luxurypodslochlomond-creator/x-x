@@ -5,6 +5,7 @@ import WelcomeSignal from '@/components/welcome/WelcomeSignal';
 import WelcomeTools from '@/components/welcome/WelcomeTools';
 import WelcomeHonest from '@/components/welcome/WelcomeHonest';
 import ZappLoveBanner from '@/components/welcome/ZappLoveBanner';
+import LanguageButton from '@/components/shared/LanguageButton';
 
 export default function WelcomePage() {
   return (
@@ -15,6 +16,18 @@ export default function WelcomePage() {
             the mark signed off in the smallest code there is. The signal was a box between
             the opening and the banner, interrupting all of that to show off. It ends the
             page now. */}
+        {/* ── THE TONGUE, ON THE FRONT DOOR ─────────────────────────────────────
+            The language door lived only inside the menu, which is not where a reader who
+            cannot read English goes looking. It stands at the top of the page now, saying
+            what it costs (nothing) before anything else on the page asks for attention.
+            The choice is the same one the record keeps, so it is never picked twice. */}
+        <div className="flex items-center justify-between gap-4 -mb-6">
+          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#6b6258]">
+            Every language on Earth · free
+          </p>
+          <LanguageButton tone="paper" />
+        </div>
+
         <WelcomeOpening />
         <ZappLoveBanner />
         <WelcomeTools />

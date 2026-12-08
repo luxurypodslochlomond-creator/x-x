@@ -19,6 +19,7 @@ import SortedPageTransition from '@/components/shared/SortedPageTransition';
 import RoutePrefetcher from '@/components/shared/RoutePrefetcher';
 import { isRecordPath } from '@/lib/recordRoutes';
 import AdminOnly from '@/components/shared/AdminOnly';
+import TongueShell from '@/components/shared/TongueShell';
 import KeeperKey from '@/components/climate/KeeperKey';
 import RecordSectionRedirect from '@/components/climate/RecordSectionRedirect';
 import { Toaster } from "@/components/ui/toaster"
@@ -374,7 +375,7 @@ const AuthenticatedApp = () => {
           <MainPage />
         </LayoutWrapper>
       } />
-      <Route path="/PetSounds51" element={<PetSounds51 />} />
+      <Route path="/PetSounds51" element={<TongueShell><PetSounds51 /></TongueShell>} />
       {/* ── CTRL51 — THE PRODUCT THE FRONT PAGE ALREADY OFFERS ──
           Every one of these screens was built and linked from Welcome, and none of them
           had a door: the one product on the front page that opened onto nothing. */}
@@ -463,7 +464,7 @@ const AuthenticatedApp = () => {
       <Route path="/Learn" element={<Magic51Page />} />
 
       {/* ── LEARN51 — own layout, no UF51 nav ── */}
-      <Route element={<Learn51Layout />}>
+      <Route element={<TongueShell><Learn51Layout /></TongueShell>}>
         <Route path="/AskMeAnything" element={<AskMeAnythingPage />} />
         <Route path="/Learn51About" element={<Learn51AboutPage />} />
         <Route path="/Literacy51" element={<Literacy51Page />} />
@@ -483,7 +484,7 @@ const AuthenticatedApp = () => {
       <Route path="/AdminNationalParklife" element={<LayoutWrapper currentPageName="AdminNationalParklife"><AdminNationalParklifePage /></LayoutWrapper>} />
       <Route path="/CB51Vote" element={<CB51VotePage />} />
       <Route path="/CB51Join" element={<CB51JoinPage />} />
-      <Route path="/CB51" element={<Suspense fallback={<div className="min-h-screen flex items-center justify-center" style={{ background: '#f7f5f0' }}><div className="w-8 h-8 rounded-full animate-spin" style={{ border: '2px solid rgba(8,145,178,0.2)', borderTopColor: '#0891b2' }} /></div>}><CB51MainPage /></Suspense>} />
+      <Route path="/CB51" element={<TongueShell><Suspense fallback={<div className="min-h-screen flex items-center justify-center" style={{ background: '#f7f5f0' }}><div className="w-8 h-8 rounded-full animate-spin" style={{ border: '2px solid rgba(8,145,178,0.2)', borderTopColor: '#0891b2' }} /></div>}><CB51MainPage /></Suspense></TongueShell>} />
       <Route path="/CB51How" element={<CB51HowPage />} />
       {/* The six doors found opening onto nothing on 28 November — each page already existed
           and was linked from a real screen. Plain routes: they wear their own frames. */}

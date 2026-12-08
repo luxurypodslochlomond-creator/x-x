@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, useLocation, Outlet, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, GraduationCap, Brain, BookOpen, Heart, Globe, Star, Sparkles, Info, ChevronRight, Rocket } from 'lucide-react';
+import LanguageButton from '@/components/shared/LanguageButton';
 
 const NAV_ITEMS = [
   {
@@ -170,8 +171,10 @@ export default function Learn51Layout() {
             ))}
           </div>
 
-          {/* Right: donate + menu — large tap targets */}
+          {/* Right: tongue + donate + menu — large tap targets. A child who reads Arabic,
+              Yoruba or Cherokee gets this in their own script before anything else. */}
           <div className="flex items-center gap-2">
+            <LanguageButton tone="dark" />
             <Link
               to="/SupportLearn51"
               className="hidden sm:flex items-center gap-1.5 font-black transition-all active:scale-95"

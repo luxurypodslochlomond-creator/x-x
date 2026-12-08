@@ -3,6 +3,7 @@ import { ChevronDown, ChevronUp, Play, Lock, Heart, Footprints, Zap, Sparkles } 
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import PetSounds51Icon8Bit from '@/components/shared/PetSounds51Icon8Bit';
+import LanguageButton from '@/components/shared/LanguageButton';
 import PS51Paywall from '@/components/petsounds/PS51Paywall';
 import PS51Icon, { PS51Icons } from '@/components/petsounds/PS51CustomIcons';
 import { verifyPS51Subscription } from '@/functions/verifyPS51Subscription';
@@ -236,6 +237,12 @@ export default function PetSounds51() {
       {/* HEADER */}
       <div className="max-w-4xl mx-auto mb-12 text-center">
         <div className="flex flex-col items-center mb-6">
+          {/* The tongue, on the front of the product: a worried owner reading this in their
+              own language should never have to hunt for the door. */}
+          <div className="w-full flex items-center justify-between gap-3 mb-4">
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#6b6258]">Every language · free</p>
+            <LanguageButton tone="paper" />
+          </div>
           <PetSounds51Icon8Bit size={120} animate={true} />
           <h1 className="text-5xl sm:text-6xl font-black mt-4 text-[#1a1612]" style={{ letterSpacing: '-0.02em' }}>PetSounds51</h1>
         </div>

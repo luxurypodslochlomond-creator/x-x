@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useSortedUsage } from '@/components/family51/useSortedUsage';
 import { SortedGlyph } from './SortedGlyph';
+import LanguageButton from '@/components/shared/LanguageButton';
 
 const GOLD = '#c6995c';
 const INK = '#1c1c1e';
@@ -35,6 +36,11 @@ export default function SortedHeader() {
       </Link>
 
       <div style={{ flex: 1 }} />
+
+      {/* The tongue sits on the header itself, in every SORTED page, free. */}
+      <div style={{ marginRight: 8 }}>
+        <LanguageButton tone="paper" />
+      </div>
 
       <Link
         to="/Sorted?cases=1"

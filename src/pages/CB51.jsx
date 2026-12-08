@@ -7,6 +7,7 @@ import { Plus, Radio, Bell } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import CB51ErrorBoundary from '@/components/scott/CB51ErrorBoundary';
 import CB51PINGuard from '@/components/cb51/CB51PINGuard';
+import LanguageButton from '@/components/shared/LanguageButton';
 import SilentBoundary from '@/components/cb51/SilentBoundary';
 import CB51Stream from '@/components/cb51/CB51Stream';
 import CB51Home from './CB51Home';
@@ -200,14 +201,17 @@ export default function CB51Page() {
                 <Radio className="w-5 h-5" style={{ color: '#0891b2' }} />
                 <span className="text-lg font-black tracking-widest font-mono" style={{ color: '#1c1917' }}>CB51</span>
               </div>
-              <button
-                onClick={() => setShowTestPush(v => !v)}
-                className="p-2 rounded-xl transition-colors"
-                style={{ color: '#78716c' }}
-                title="Test push notifications"
-              >
-                <Bell className="w-5 h-5" />
-              </button>
+              <div className="flex items-center gap-1">
+                <LanguageButton tone="paper" />
+                <button
+                  onClick={() => setShowTestPush(v => !v)}
+                  className="p-2 rounded-xl transition-colors"
+                  style={{ color: '#78716c' }}
+                  title="Test push notifications"
+                >
+                  <Bell className="w-5 h-5" />
+                </button>
+              </div>
             </div>
             {showTestPush && (
               <Suspense fallback={null}>
