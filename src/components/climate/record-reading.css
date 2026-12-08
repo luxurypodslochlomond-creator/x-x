@@ -28,6 +28,20 @@
      decides how a device draws letters. It sets them, and lets the glass do the rest. */
 }
 
+/* ── THE READER'S OWN SIZE ─────────────────────────────────────────────────────
+   Brian, 8 December: "Janine older bro, she needs fitting." She is the person this record
+   was built for, and the one thing she could not do on it was make the words bigger
+   without pinching the whole page — which breaks the masthead, the plates and the rail
+   along with the prose.
+   So the reading voice takes its size from one token, and the reader sets that token from
+   a control on the masthead: three steps, remembered on their own device, applied to the
+   record and to nothing else. Body copy only — a plate's note, a caption and a count stay
+   where they were set, because blowing up every small label is what made this page look
+   broken the last time sizes were changed by hand. */
+:root { --record-reading-size: clamp(1.0625rem, 1.015rem + .2vw, 1.1875rem); }
+html[data-record-reading-size="lg"] { --record-reading-size: clamp(1.1875rem, 1.1rem + .3vw, 1.375rem); }
+html[data-record-reading-size="xl"] { --record-reading-size: clamp(1.3125rem, 1.2rem + .35vw, 1.5rem); }
+
 /* The machine keeps its own voice, at its own size. This rule used to catch every
    paragraph, including the ones deliberately set small and monospaced — a plate's note,
    a caption, a count — and blow them up to seventeen-pixel serif, which is what made the
@@ -35,7 +49,7 @@
    of it at eight pixels. Monospaced passages are excluded now. */
 .record-pages :is(p, blockquote, li):not(.cartoon-room *):not(.uppercase):not(.font-black):not(.font-mono):not(.record-header-type):not(.record-meta):not(.break-all):not(.record-meta *):not(button *):not(dialog *):not([role="dialog"] *):not([data-record-technical] *):not([data-record-layout="compact"] *) {
   font-family: var(--font-reading) !important;
-  font-size: clamp(1.0625rem, 1.015rem + .2vw, 1.1875rem) !important;
+  font-size: var(--record-reading-size) !important;
   line-height: 1.62 !important;
   letter-spacing: -0.004em;
   font-kerning: normal;

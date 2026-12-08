@@ -15,6 +15,7 @@ import { SiteLanguageProvider } from '@/components/shared/SiteLanguage';
 import SiteTranslator from '@/components/shared/SiteTranslator';
 import RecordImprint from '@/components/climate/RecordImprint';
 import RecordTongueDoor from '@/components/climate/RecordTongueDoor';
+import RecordTextSize from '@/components/climate/RecordTextSize';
 import RecordRule from '@/components/climate/RecordRule';
 import RecordTimeBar from '@/components/climate/RecordTimeBar';
 import RecordFooter from '@/components/climate/RecordFooter';
@@ -310,7 +311,12 @@ export default function ClimateLayout({ children, currentPage }) {
                   </span>
                 </span>
               </Link>
-              <RecordTongueDoor size={18} inline />
+              {/* A worked room has no imprint, so the reader's own size stands beside the
+                  tongue here — the same two controls, in the same order, on every page. */}
+              <div className="flex items-center gap-1">
+                <RecordTextSize />
+                <RecordTongueDoor size={18} inline />
+              </div>
             </div>
           ) : null}
 
