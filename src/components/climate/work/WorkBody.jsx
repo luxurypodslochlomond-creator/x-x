@@ -14,10 +14,11 @@ import '@/components/climate/work/work-page.css';
 // She asked on 28 November what the last couple of years of work had been, and asked after
 // the bank as well. This is the answer, and it is set as a report rather than a pitch:
 //
-//   01 the question it comes from          05 what it could matter at her scale
-//   02 the record, counted live            06 the money, read off the register
-//   03 what it is, and what money cannot   07 what it refuses, in writing
-//   04 every door, and who opens it        08 what is not finished · 09 where she could help
+//   01 the question it comes from          06 what it could matter at her scale
+//   02 the record, counted live            07 the money, read off the register
+//   03 what it is, and what money cannot   08 what it refuses, in writing
+//   04 every door, and who opens it        09 what is not finished
+//   05 the wall, three drawings from it    10 where she could help · 11 sending it on
 //
 // Two rules held while writing it. Nothing is claimed that cannot be opened from this page.
 // And the company's own facts are the register's, not ours: SC870603, incorporated

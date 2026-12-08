@@ -26,7 +26,7 @@ export default function WorkMoney() {
   return (
     <>
       <section className="work-band">
-        <p className="work-band-head"><span>06</span>The money, in the open</p>
+        <p className="work-band-head"><span>07</span>The money, in the open</p>
         <p className="work-band-note">
           Read off the register and the company’s own papers. If a line here is wrong, it is wrong in public.
         </p>
@@ -47,7 +47,7 @@ export default function WorkMoney() {
       </section>
 
       <section className="work-band">
-        <p className="work-band-head"><span>07</span>What it refuses, in writing</p>
+        <p className="work-band-head"><span>08</span>What it refuses, in writing</p>
         <ul className="work-refusals">
           <li><b>Nothing is sold on the record.</b> No advertising, no sponsored entries, no paywall on a solution or a crisis.</li>
           <li><b>Nobody is ranked.</b> No likes, no followers, no score for a person, an artist or an organisation.</li>

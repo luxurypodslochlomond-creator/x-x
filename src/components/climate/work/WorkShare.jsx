@@ -26,7 +26,7 @@ export default function WorkShare() {
 
   return (
     <section className="work-band work-band--send">
-      <p className="work-band-head"><span>10</span>If it is easier to send it on</p>
+      <p className="work-band-head"><span>11</span>If it is easier to send it on</p>
       <p className="work-band-note">
         The page as one picture: the painting, the promise and the figures, with the address
         printed on it so it can be read and typed with no signal at all.

@@ -36,7 +36,7 @@ export default function WorkPlates() {
 
   return (
     <section className="work-band work-band--plates">
-      <p className="work-band-head">The wall, three drawings from it</p>
+      <p className="work-band-head"><span>05</span>The wall, three drawings from it</p>
       <ul className="work-plates">
         {drawings.map((d) => (
           <li key={d.id}>

@@ -9,7 +9,7 @@ export default function WorkClose() {
   return (
     <>
       <section className="work-band">
-        <p className="work-band-head"><span>08</span>What is not finished, said plainly</p>
+        <p className="work-band-head"><span>09</span>What is not finished, said plainly</p>
         <p>
           Two of the tools on this record are still being built and say so on their own doors.
           The wall of drawings is open and waiting for the room on the twenty-ninth. The music
@@ -25,7 +25,7 @@ export default function WorkClose() {
       </section>
 
       <section className="work-band work-band--close">
-        <p className="work-band-head"><span>09</span>Where you could help</p>
+        <p className="work-band-head"><span>10</span>Where you could help</p>
         <p className="work-band-note">Three things. None of them is money.</p>
         <ol className="work-ask">
           <li>

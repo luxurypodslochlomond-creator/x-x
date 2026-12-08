@@ -65,7 +65,7 @@ export default function WorkScale() {
   return (
     <>
       <section className="work-band">
-        <p className="work-band-head"><span>05</span>Three things that could matter at your scale</p>
+        <p className="work-band-head"><span>06</span>Three things that could matter at your scale</p>
         <p className="work-band-note">
           Each of these is an argument, not a claim, and the figures under each are already
           published on the record with their sources named. Read them the way you read anything
