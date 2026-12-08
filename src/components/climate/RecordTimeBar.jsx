@@ -47,7 +47,7 @@ export default function RecordTimeBar({ onOpenContents, contentsOpen }) {
             right, and this empty cell of exactly the same width on the left, which is what
             holds the sentence in the middle of the glass instead of a tongue's width left
             of it. */}
-        <span aria-hidden="true" className="w-11 shrink-0 lg:hidden" />
+        <span aria-hidden="true" className="hidden w-11 shrink-0 sm:block lg:hidden" />
 
         {/* ── THE SENTENCE IS SET, NOT JUST WRAPPED ────────────────────────────────
             Brian, 17 November: "centre the or justify whatever balance the sentence in
@@ -67,7 +67,17 @@ export default function RecordTimeBar({ onOpenContents, contentsOpen }) {
             reader-facing control up here, so it stays where a hand goes looking for it.
             On a phone it is the mark alone — the tongue's own name is what used to run
             under the sentence — and a desk keeps the name beside it, exactly as before. */}
-        <div className="flex w-11 shrink-0 items-center justify-center sm:w-auto lg:absolute lg:right-10 lg:top-1/2 lg:-translate-y-1/2">
+        {/* ── ON A PHONE THE TONGUE COMES DOWN OUT OF THE BAND ─────────────────────
+            Brian, 8 December, on a phone: "surely can do better than this with the tongue…
+            boring as fuck." He was looking at a drawn mouth seventeen pixels wide, squeezed
+            into a forty-four pixel cell with its own name switched off, so the one control
+            that changes the record's whole voice read as a smudge at the top of the glass.
+            A band this thin cannot hold a mark and its name. So on a phone the tongue leaves
+            the band and sits in the imprint under the doors, beside the reader's own size,
+            where it has room to say which tongue it is. The band keeps its sentence, alone
+            and centred, and a desk — which has the room — keeps the tongue exactly where it
+            was. */}
+        <div className="hidden w-11 shrink-0 items-center justify-center sm:flex sm:w-auto lg:absolute lg:right-10 lg:top-1/2 lg:-translate-y-1/2">
           <RecordTongueDoor size={17} inline />
         </div>
       </div>

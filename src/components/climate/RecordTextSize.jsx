@@ -51,6 +51,7 @@ export default function RecordTextSize({ tone = 'ink' }) {
   return (
     <button
       type="button"
+      data-no-translate
       onClick={() => choose(next.id)}
       title={`${current.title} — tap for ${next.title.toLowerCase()}`}
       aria-label={`Reading size: ${current.title}. Tap for ${next.title.toLowerCase()}.`}
