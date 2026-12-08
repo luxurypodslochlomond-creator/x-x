@@ -1,22 +1,23 @@
 import React, { useEffect, useState } from 'react';
 
-// ── THE READER SETS THE SIZE, WITHOUT BEING TOLD THEY NEED TO ──────────────────
-// Brian, 8 December: "Janine older bro… she needs fitting." Then, an hour later, looking
-// at it in the masthead: three A's in a row read like a browser's accessibility widget —
-// the record pointing at its reader's eyes and saying "you look like you need this".
-// He is right. Nothing was wrong with the choice; the clothes were wrong.
+// ── THE READER SETS THE SIZE, IN THE RECORD'S OWN VOICE ────────────────────────
+// Brian, 8 December: "Janine older bro… she needs fitting." Then, looking at the masthead:
+// three A's in a row read like a browser's accessibility widget — the record pointing at
+// its reader's eyes and saying "you look like you need this". He was right. Then the first
+// fix left one big A sitting alone under the doors, which was still a letter announcing
+// itself. His words: "still got one big a."
 //
-// So it is one mark now, and the mark is the thing it does: a single A, set at the size
-// the reader has chosen, that steps to the next size when tapped and remembers it. At rest
-// it reads as typography — a letter on a masthead — not as a diagnosis. Nobody is told they
-// need it; a reader who wants it finds it, and one who doesn't never sees a control at all.
+// So there is no letter at all now. It is a line of the record's own mono, saying what it
+// does: reading · plain. Tap it and it says larger, then largest, and remembers. It reads
+// as a caption in the imprint — the record talking about itself — not as a control telling
+// a reader they look old. Nobody is told they need it; a reader who wants it finds it.
 //
 // The three sizes, the storage key and the attribute are exactly as they were, so a reader
 // who already set a size keeps it, and the words are unchanged: this only changes the door.
 const STEPS = [
-  { id: 'base', px: 14, title: 'Standard size' },
-  { id: 'lg', px: 17, title: 'Larger' },
-  { id: 'xl', px: 20, title: 'Largest' },
+  { id: 'base', word: 'plain', title: 'Standard size' },
+  { id: 'lg', word: 'larger', title: 'Larger' },
+  { id: 'xl', word: 'largest', title: 'Largest' },
 ];
 
 const KEY = 'record-reading-size';
@@ -45,22 +46,18 @@ export default function RecordTextSize({ tone = 'ink' }) {
     try { localStorage.setItem(KEY, id); } catch { /* a private window keeps it for the visit only */ }
   };
 
+  const quiet = tone === 'paper' ? 'text-record-paper/55' : 'text-record-muted';
+
   return (
     <button
       type="button"
       onClick={() => choose(next.id)}
       title={`${current.title} — tap for ${next.title.toLowerCase()}`}
       aria-label={`Reading size: ${current.title}. Tap for ${next.title.toLowerCase()}.`}
-      className={`flex h-11 w-9 items-center justify-center font-display leading-none transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-record-mark ${
-        tone === 'paper' ? 'text-record-paper/75 hover:text-record-paper' : 'text-record-ink/70 hover:text-record-ink'
-      }`}
+      className={`inline-flex items-center gap-1.5 py-1.5 font-mono text-[9px] uppercase tracking-[0.22em] leading-none transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-record-mark ${quiet}`}
     >
-      <span
-        className={`transition-[font-size] duration-200 ${index > 0 ? 'text-record-mark' : ''}`}
-        style={{ fontSize: current.px }}
-      >
-        A
-      </span>
+      <span aria-hidden="true">reading</span>
+      <span aria-hidden="true" className={index > 0 ? 'text-record-mark' : ''}>{current.word}</span>
     </button>
   );
 }
