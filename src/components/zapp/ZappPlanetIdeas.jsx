@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Waves, TreePine, Leaf, Droplets, Sun, Recycle } from 'lucide-react';
+import ZappRealThings from '@/components/zapp/ZappRealThings';
 
 // ── THE PLANET NEEDS BUILDERS ───────────────────────────────────────────────────
 // Brian, 5 December: "ZAPP needs more about challenge our planet facing bro… for kids…
@@ -108,7 +109,8 @@ export default function ZappPlanetIdeas({ onSubmit }) {
       {/* The record's own three doors, said plainly, so a child leaves with the shape of
           the argument and not just a nice feeling about bees. */}
       <p className="text-white/45 text-xs mb-3 leading-relaxed">
-        Every one of these is a real thing happening now. Pick a door:
+        Three doors: a crisis is what is happening, an action is what a person does about it,
+        and a solution is a thing that works and can be copied.
       </p>
       <div className="flex flex-wrap gap-2 mb-4">
         {Object.entries(DOORS).map(([key, d]) => (
@@ -127,6 +129,18 @@ export default function ZappPlanetIdeas({ onSubmit }) {
           </span>
         ))}
       </div>
+
+      {/* ── THE CONNECTION, AND IT IS THE REAL ONE ─────────────────────────────────
+          Brian, 8 December: "needs to be connected bri, not feel not thought about."
+          So the first thing under the three words is not a topic somebody wrote for
+          children — it is what is actually on the record this minute, read live, with the
+          door to go and read it. If the record has nothing published, this does not appear
+          at all rather than showing a friendly stand-in. */}
+      <ZappRealThings onSubmit={onSubmit} />
+
+      <p className="text-white/45 text-xs mb-3 leading-relaxed">
+        Or start from one of these six, already thought through end to end:
+      </p>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
         {PLANET_IDEAS.map((item, i) => {

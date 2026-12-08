@@ -21,7 +21,11 @@ Deno.serve(async (req) => {
 
     let body = {};
     try { body = await req.json(); } catch { /* empty body = nothing to build */ }
-    const idea = String(body?.idea || '').slice(0, 500);
+    // 900 rather than 500: a build seeded from a real entry on the record carries that
+    // entry's own title, place and one true sentence with it, and 500 cut the instruction
+    // off mid-sentence — so the last thing the model read was the fact and not the rules
+    // that keep a child's build kind.
+    const idea = String(body?.idea || '').slice(0, 900);
     if (!idea || idea.trim().length < 3) {
       return Response.json(
         { blocked: true, reason: "Tell me what you'd like to build!" },
