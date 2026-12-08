@@ -29,6 +29,7 @@ import { verificationNoteOf } from '@/components/climate/verification';
 import VerificationControl from '@/components/admin/VerificationControl';
 import useRecordImage from '@/components/climate/useRecordImage';
 import RecordEntryHeroPlate from '@/components/climate/RecordEntryHeroPlate';
+import TapToPlayFilm from '@/components/climate/TapToPlayFilm';
 import recordKindOf from '@/components/climate/recordKinds';
 
 const CATEGORIES = [
@@ -372,6 +373,24 @@ export default function ClimateDetail({ type: typeProp, id: idProp }) {
         </div>
         <EntryLanguageStatus translation={tr} />
         <p data-no-translate className="text-[15.5px] lg:text-[17px] text-[#141210] leading-[1.7] lg:leading-[1.75] mt-5" style={{ fontFamily: 'var(--font-reading)' }}>{tr.field('details') || tr.field('summary')}</p>
+        {/* ── THE THING ITSELF, WHERE IT IS HAPPENING ────────────────────────────
+            Brian, 8 December: a crisis should be able to show the film of the place it is
+            about — the water coming in, the ice going, the planting that worked. A
+            photograph says what a place looks like; a film says what is being done to it,
+            and that is the part a reader cannot get from a paragraph.
+            Nothing loads until a tap: neither a third party's player nor the record's own
+            file, so a phone on expensive data spends nothing until its owner asks. Where
+            the entry has a photograph, that photograph is the still rather than a black
+            rectangle. An entry with no film simply does not have one, which is most. */}
+        {record.film_url && (
+          <TapToPlayFilm
+            url={record.film_url}
+            title={record.title}
+            poster={image?.src || undefined}
+            credit={`Film · ${record.image_credit || record.source_name || 'given to the record'}`}
+          />
+        )}
+
         <div className="mt-5 flex flex-wrap items-center gap-2 text-[10px] font-mono font-bold uppercase">
           <span className="px-2 py-1 border border-[#141210] text-[#141210]">Scale: {record.scale || '—'}</span>
           {/* ── HER SECOND LEVEL, WHICH WAS STORED AND NEVER PRINTED ──────────────

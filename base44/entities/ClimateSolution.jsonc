@@ -47,6 +47,10 @@
       "type": "string",
       "description": "Image source/credit"
     },
+    "film_url": {
+      "type": "string",
+      "description": "A film of the thing itself, where it is happening \u2014 the ice going, the water rising, the planting that worked. Kept apart from the source link above so the citation is never replaced by a film, and printed on the entry only when a person has actually watched it and put it there. A YouTube link plays in the no-cookie player with suggestions off; a file the record was given (mp4, webm, mov) plays in the record's own player, from us. Nothing loads until the reader taps. Empty on most entries, because most entries arrive as words and a photograph, and an empty film is not a gap in the record."
+    },
     "source_name": {
       "type": "string",
       "description": "Who says so \u2014 the body, journal, paper or person that published the original, e.g. 'Kleinman Center for Energy Policy'"

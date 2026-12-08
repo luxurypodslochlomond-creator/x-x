@@ -120,8 +120,10 @@ export default async function (req: Request): Promise<Response> {
             url: String(r.source_url).trim(),
           });
         }
-        // The film is a promise too, and it rots the same way. Only the wire carries one.
-        if (t.type === 'news' && r.film_url && String(r.film_url).trim()) {
+        // The film is a promise too, and it rots the same way. It used to be only the wire
+        // that carried one; a crisis or a solution can carry the film of the thing itself
+        // now, so every entry that prints a film has that address knocked on as well.
+        if (r.film_url && String(r.film_url).trim()) {
           targets.push({
             entry_type: t.type,
             entry_id: r.id,

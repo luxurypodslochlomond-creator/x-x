@@ -71,7 +71,7 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
     // defaults to agriculture, and a group quietly filed under a default would be a
     // connection nobody chose.
     group_category: initialCategory || '',
-    country: '', region_rough: '', image_url: '', source_name: '', source_url: '',
+    country: '', region_rough: '', image_url: '', film_url: '', source_name: '', source_url: '',
     source_author: '', source_date: '',
     submitter_name: '', submitter_email: '',
     // Action-specific fields
@@ -457,6 +457,17 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
                 {entryType !== 'action' && (
                   <Field label="Photo link" hint="Optional. Only a picture you have permission to publish. Its link will be public if the entry is published.">
                     <input value={form.image_url} onChange={e => set('image_url', e.target.value)} placeholder="https://…" className={fieldClass} />
+                  </Field>
+                )}
+
+                {/* ── AND THE FILM, WHERE THERE IS ONE ──────────────────────────────
+                    A crisis can be read about and still not be understood. If the sender
+                    has a film of the thing itself — a YouTube link, or a file the record
+                    can hold — it goes here, and a keeper sees it beside the entry before
+                    anything is published. It never plays by itself. */}
+                {entryType !== 'action' && (
+                  <Field label="Film link" hint="Optional. A YouTube link, or a direct video file. It plays on the entry only when a reader taps it.">
+                    <input value={form.film_url} onChange={e => set('film_url', e.target.value)} placeholder="https://…" className={fieldClass} />
                   </Field>
                 )}
                   </div>
