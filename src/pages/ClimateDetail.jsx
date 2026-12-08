@@ -31,6 +31,7 @@ import useRecordImage from '@/components/climate/useRecordImage';
 import RecordEntryHeroPlate from '@/components/climate/RecordEntryHeroPlate';
 import TapToPlayFilm from '@/components/climate/TapToPlayFilm';
 import recordKindOf from '@/components/climate/recordKinds';
+import EntryMarkdownButton from '@/components/climate/EntryMarkdownButton';
 
 const CATEGORIES = [
   { id: 'agriculture', icon: Sprout, label: 'Agriculture' },
@@ -290,6 +291,10 @@ export default function ClimateDetail({ type: typeProp, id: idProp }) {
             />
           </div>
 
+          <div className="mt-3">
+            <EntryMarkdownButton record={record} kindLabel={meta.label} />
+          </div>
+
           <RelatedTriangle
             category={record.category}
             items={allItems}
@@ -478,6 +483,10 @@ export default function ClimateDetail({ type: typeProp, id: idProp }) {
             includeMessage
             windowTitle="Share this entry"
           />
+        </div>
+
+        <div className="mt-3">
+          <EntryMarkdownButton record={record} kindLabel={isSolution ? 'Solution' : 'Climate crisis'} />
         </div>
 
         <RelatedTriangle
