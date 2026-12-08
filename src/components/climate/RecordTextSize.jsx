@@ -1,19 +1,22 @@
 import React, { useEffect, useState } from 'react';
 
-// ── THE READER SETS THE SIZE ────────────────────────────────────────────────────
-// Brian, 8 December: "Janine older bro… she needs fitting." The record's prose was set at
-// seventeen pixels and that is right for most people, but "right for most people" is a
-// guess about somebody else's eyes, and the person the record was built for is the one
-// who should not have to guess with it.
+// ── THE READER SETS THE SIZE, WITHOUT BEING TOLD THEY NEED TO ──────────────────
+// Brian, 8 December: "Janine older bro… she needs fitting." Then, an hour later, looking
+// at it in the masthead: three A's in a row read like a browser's accessibility widget —
+// the record pointing at its reader's eyes and saying "you look like you need this".
+// He is right. Nothing was wrong with the choice; the clothes were wrong.
 //
-// Three steps, on the masthead, beside the tongue — because the tongue already changes how
-// the record speaks, and this changes how loudly. It is remembered on the reader's own
-// device and nowhere else: no account, no cookie, no record of who needed it. Pinching the
-// page zooms the masthead and the plates along with the words; this changes the words.
+// So it is one mark now, and the mark is the thing it does: a single A, set at the size
+// the reader has chosen, that steps to the next size when tapped and remembers it. At rest
+// it reads as typography — a letter on a masthead — not as a diagnosis. Nobody is told they
+// need it; a reader who wants it finds it, and one who doesn't never sees a control at all.
+//
+// The three sizes, the storage key and the attribute are exactly as they were, so a reader
+// who already set a size keeps it, and the words are unchanged: this only changes the door.
 const STEPS = [
-  { id: 'base', label: 'A', px: 13, title: 'Standard size' },
-  { id: 'lg', label: 'A', px: 16, title: 'Larger' },
-  { id: 'xl', label: 'A', px: 19, title: 'Largest' },
+  { id: 'base', px: 14, title: 'Standard size' },
+  { id: 'lg', px: 17, title: 'Larger' },
+  { id: 'xl', px: 20, title: 'Largest' },
 ];
 
 const KEY = 'record-reading-size';
@@ -31,6 +34,10 @@ export default function RecordTextSize({ tone = 'ink' }) {
     }
   }, []);
 
+  const index = Math.max(0, STEPS.findIndex((step) => step.id === size));
+  const current = STEPS[index];
+  const next = STEPS[(index + 1) % STEPS.length];
+
   const choose = (id) => {
     setSize(id);
     if (id === 'base') document.documentElement.removeAttribute('data-record-reading-size');
@@ -39,32 +46,21 @@ export default function RecordTextSize({ tone = 'ink' }) {
   };
 
   return (
-    <div
-      role="group"
-      aria-label="Reading size"
-      className="flex items-center gap-0.5"
+    <button
+      type="button"
+      onClick={() => choose(next.id)}
+      title={`${current.title} — tap for ${next.title.toLowerCase()}`}
+      aria-label={`Reading size: ${current.title}. Tap for ${next.title.toLowerCase()}.`}
+      className={`flex h-11 w-9 items-center justify-center font-display leading-none transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-record-mark ${
+        tone === 'paper' ? 'text-record-paper/75 hover:text-record-paper' : 'text-record-ink/70 hover:text-record-ink'
+      }`}
     >
-      {STEPS.map((step) => {
-        const on = size === step.id;
-        return (
-          <button
-            key={step.id}
-            type="button"
-            onClick={() => choose(step.id)}
-            aria-pressed={on}
-            title={step.title}
-            aria-label={step.title}
-            className={`flex h-11 w-9 items-center justify-center font-display leading-none transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-record-mark ${
-              on
-                ? 'text-record-mark underline decoration-record-mark decoration-2 underline-offset-4'
-                : tone === 'paper' ? 'text-record-paper/70 hover:text-record-paper' : 'text-record-ink/60 hover:text-record-ink'
-            }`}
-            style={{ fontSize: step.px }}
-          >
-            {step.label}
-          </button>
-        );
-      })}
-    </div>
+      <span
+        className={`transition-[font-size] duration-200 ${index > 0 ? 'text-record-mark' : ''}`}
+        style={{ fontSize: current.px }}
+      >
+        A
+      </span>
+    </button>
   );
 }
