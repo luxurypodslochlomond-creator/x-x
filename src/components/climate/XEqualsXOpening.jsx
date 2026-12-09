@@ -23,7 +23,13 @@ export default function XEqualsXOpening() {
             the record's name and wondering which page they are on. x = x is the principle;
             the Commons is the record it is kept in; the sentence then says, in words a child
             can carry, what the record is for. */}
-        <p className="covenant-place-line">{COVENANT.place}</p>
+        <p className="covenant-place-line">
+          {COVENANT.place}{' '}
+          <a href="#the-maths">Why it is written as an equation ↓</a>
+        </p>
+        <p className="covenant-place-line">
+          <a href="#the-maths" className="covenant-maths-jump">Why the mark is an equation →</a>
+        </p>
         <div className="covenant-hero-context">
           <div className="covenant-hero-statement">
             <blockquote className="covenant-voice">“Together we can change the course of climate change.”</blockquote>

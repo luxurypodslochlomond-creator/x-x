@@ -4,17 +4,18 @@ const PASSES = [0, 1, 2, 5, 10, 20];
 const RATES = [0, 0.01, 0.3];
 const remaining = (rate, passes) => 100 * Math.pow(1 - rate, passes);
 const percent = (value) => `${Number(value.toFixed(2))}%`;
+const label = (rate) => (rate === 0 ? 'Nothing taken' : `${rate * 100}% taken each time`);
 
 export default function XEqualsXMathsRows() {
   return (
     <figure className="covenant-maths-comparison">
-      <figcaption>One gift of 100, carried twenty times. Nothing added back along the way.</figcaption>
+      <figcaption>The same 100, carried twenty times</figcaption>
       <ol className="covenant-maths-rows">
         {RATES.map((rate) => (
           <li key={rate} data-no-cut={rate === 0 ? '' : undefined}>
             <div className="covenant-maths-row-head">
-              <span className="covenant-maths-rate">{rate * 100}% taken each pass</span>
-              <strong className="covenant-maths-result">{percent(remaining(rate, 20))} <span>left after 20</span></strong>
+              <span className="covenant-maths-rate">{label(rate)}</span>
+              <strong className="covenant-maths-result">{percent(remaining(rate, 20))} <span>left after 20 hands</span></strong>
             </div>
             <div className="covenant-maths-bars" aria-hidden="true">
               {PASSES.map((pass) => (
@@ -27,12 +28,12 @@ export default function XEqualsXMathsRows() {
               ))}
             </div>
             <ul className="sr-only">
-              {PASSES.map((pass) => <li key={pass}>After {pass} passes: {percent(remaining(rate, pass))} remains.</li>)}
+              {PASSES.map((pass) => <li key={pass}>After {pass} hands: {percent(remaining(rate, pass))} remains.</li>)}
             </ul>
           </li>
         ))}
       </ol>
-      <p className="covenant-maths-axis">Passes beneath each bar · starting amount = 100%</p>
+      <p className="covenant-maths-axis">Number under each bar = hands it has passed through · start = 100%</p>
     </figure>
   );
 }

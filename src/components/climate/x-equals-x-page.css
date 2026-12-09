@@ -112,6 +112,16 @@ html .climate-record[data-record-page="XEqualsX"] #x-equals-x .covenant-hero {
   color: rgb(var(--record-paper) / .93);
   text-shadow: 0 1px 14px rgb(var(--record-ink) / .92);
 }
+/* One line under the opening, in the record's yellow, that goes straight to the working.
+   The maths is the first band after this, so a reader who wants the reason gets it in one
+   tap instead of a scroll. Not a door to another page — the same page, lower down. */
+#x-equals-x .covenant-place-line a {
+  color: rgb(var(--record-signal));
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .22em;
+}
 #x-equals-x .covenant-purpose-line {
   margin-top: .7rem;
   font-family: var(--font-record-ui);

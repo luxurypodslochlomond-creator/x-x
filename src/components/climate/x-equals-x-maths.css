@@ -1,25 +1,24 @@
-/* ── THE ESSAY BAND ──────────────────────────────────────────────────────────────
-   Brian, 9 December: "too in face talking about a cut… should be essay, should hit."
-   So this band reads at the size of an essay, on the record's paper, with the equation
-   as one quiet exhibit inside the prose rather than a billboard over it. The only loud
-   element left is the figure, because a figure earns being looked at. */
+/* ── THE ESSAY BAND, WITH ONE PLATE IN IT ────────────────────────────────────────
+   Brian, 9 December: "make it sound like us and bring it all together, and visually
+   come in to fuck."
+   So: our voice in the prose, paper under it, and one dark plate in the middle carrying
+   the equation at the size a claim deserves. The page changes gear exactly once, on the
+   line that matters — which is the difference between a document and a thing that hits. */
 
 #x-equals-x .covenant-maths {
   background: rgb(var(--record-paper));
   color: rgb(var(--record-ink));
   border-top: 3px solid rgb(var(--record-mark));
-  padding: 2rem 1.25rem 2.2rem;
+  padding: 2rem 1.25rem 0;
   scroll-margin-top: 11rem;
 }
 
-#x-equals-x .covenant-maths-inner { max-width: 40rem; margin-inline: auto; }
+#x-equals-x .covenant-maths-inner { max-width: 38rem; margin-inline: auto; }
+#x-equals-x .covenant-maths-inner > * { max-width: 38rem; margin-inline: auto; }
 
-#x-equals-x .covenant-maths-inner > * { max-width: 40rem; margin-inline: auto; }
-
-/* The essay's own standfirst: small, in the record's hand, not a headline. */
 #x-equals-x .covenant-maths-kicker {
   display: inline-block;
-  margin: 0 0 1.2rem;
+  margin: 0 0 1.1rem;
   padding: .3rem .55rem;
   background: rgb(var(--record-signal));
   color: rgb(var(--record-ink));
@@ -31,140 +30,232 @@
   text-transform: uppercase;
 }
 
-/* ── THE PROSE ── */
-#x-equals-x .covenant-maths-prose {
-  margin: 0 0 .95rem !important;
-  font-size: 1.06rem !important;
-  line-height: 1.68 !important;
+/* The headline does the hitting, in the record's display face and red. */
+#x-equals-x .covenant-maths h2 {
+  color: rgb(var(--record-red));
+  font-family: var(--font-display) !important;
+  font-size: clamp(2.1rem, 9.5vw, 3.4rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.02 !important;
+  letter-spacing: -.01em !important;
+  margin-bottom: 1.2rem !important;
+  text-wrap: balance;
+}
+
+/* ── THE VOICE ── */
+#x-equals-x .covenant-maths-lead {
+  margin: 0 0 1rem !important;
+  font-size: 1.18rem !important;
+  line-height: 1.5 !important;
   color: rgb(var(--record-ink));
 }
-#x-equals-x .covenant-maths-prose em { font-style: italic; }
+#x-equals-x .covenant-maths-prose {
+  margin: 0 0 .9rem !important;
+  font-size: 1.04rem !important;
+  line-height: 1.66 !important;
+  color: rgb(var(--record-ink) / .94);
+}
 
-/* ── THE EXHIBIT ──
-   One line, set apart on a hairline, at a size a phone can read in one glance without
-   being shouted at from across the room. */
+/* ── THE PLATE ──
+   Full-bleed ink inside the paper, edge to edge, with the equation in the record's own
+   yellow. This is the one place on the page the lights go down. */
+#x-equals-x .covenant-maths-plate {
+  max-width: none;
+  margin: 2rem -1.25rem;
+  padding: 1.8rem 1.25rem 1.5rem;
+  background: rgb(var(--record-ink));
+  color: rgb(var(--record-paper));
+  border-block: 3px solid rgb(var(--record-signal));
+}
+#x-equals-x .covenant-maths-plate > * { max-width: 38rem; margin-inline: auto; }
+
+/* The plate breaks the reading column and runs to both edges of the band. */
+#x-equals-x .covenant-maths-inner > .covenant-maths-plate {
+  max-width: none;
+  margin-inline: -1.25rem;
+  padding-inline: 1.25rem;
+}
+
+#x-equals-x .covenant-maths-plate-label {
+  margin: 0 0 .6rem !important;
+  font-family: var(--font-record-ui);
+  font-size: .68rem !important;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: rgb(var(--record-signal));
+}
+
 #x-equals-x .covenant-maths-equation {
   display: flex;
   align-items: baseline;
-  gap: .18em;
-  margin: 1.6rem 0 0;
-  padding-top: 1.2rem;
-  border-top: 1px solid rgb(var(--record-ink) / .28);
-  color: rgb(var(--record-ink));
+  gap: .16em;
+  margin: 0;
+  color: rgb(var(--record-signal));
   font-family: var(--font-record-ui);
-  font-size: clamp(1.9rem, 9vw, 2.9rem);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -.03em;
+  font-size: clamp(2.3rem, 13.5vw, 4rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -.045em;
   white-space: nowrap;
 }
 #x-equals-x .covenant-maths-equation em { font-style: italic; }
 #x-equals-x .covenant-maths-equation sup {
   position: relative;
-  top: -.6em;
-  font-size: .48em;
+  top: -.62em;
+  font-size: .46em;
   line-height: 0;
   letter-spacing: 0;
 }
-#x-equals-x .covenant-maths-equation > span:last-child { color: rgb(var(--record-red)); }
+#x-equals-x .covenant-maths-equation > span:last-child {
+  color: rgb(var(--record-paper));
+}
 
 #x-equals-x .covenant-maths-condition {
-  margin: .5rem 0 1.3rem;
-  color: rgb(var(--record-muted));
+  margin: .55rem 0 0 !important;
+  color: rgb(var(--record-paper) / .6);
   font-family: var(--font-record-ui);
-  font-size: .82rem !important;
+  font-size: .8rem !important;
   font-variant-numeric: tabular-nums;
 }
 
-/* ── THE FIGURE ── */
-#x-equals-x .covenant-maths-comparison { margin: 1.5rem 0 1.6rem; }
+/* ── THE PROSE ── */
+#x-equals-x .covenant-maths-lead {
+  margin: 0 0 1rem !important;
+  font-size: 1.2rem !important;
+  line-height: 1.55 !important;
+  color: rgb(var(--record-ink));
+}
+#x-equals-x .covenant-maths-prose {
+  margin: 0 0 .95rem !important;
+  font-size: 1.04rem !important;
+  line-height: 1.68 !important;
+  color: rgb(var(--record-ink));
+}
+
+/* ── THE FIGURE, ON ITS OWN SHEET AT THE FOOT ── */
+#x-equals-x .covenant-maths-figure {
+  margin-top: 2rem;
+  background: rgb(var(--record-bone));
+  border-top: 3px solid rgb(var(--record-mark));
+  padding: 1.6rem 1.25rem 2.2rem;
+}
+#x-equals-x .covenant-maths-figure > * { max-width: 38rem; margin-inline: auto; }
+
+#x-equals-x .covenant-maths-comparison { margin: 0; }
 #x-equals-x .covenant-maths-comparison figcaption {
-  margin-bottom: .75rem;
-  color: rgb(var(--record-muted));
-  font-size: .82rem;
-  line-height: 1.5;
+  margin-bottom: .9rem;
+  font-family: var(--font-record-ui);
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgb(var(--record-red));
 }
 #x-equals-x .covenant-maths-rows { list-style: none; margin: 0; padding: 0; }
 #x-equals-x .covenant-maths-rows > li {
-  padding: .85rem 0;
-  border-top: 1px solid rgb(var(--record-ink) / .2);
+  padding: .9rem 0;
+  border-top: 1px solid rgb(var(--record-ink) / .22);
 }
-#x-equals-x .covenant-maths-rows > li:last-child { border-bottom: 1px solid rgb(var(--record-ink) / .2); }
+#x-equals-x .covenant-maths-rows > li:last-child { border-bottom: 1px solid rgb(var(--record-ink) / .22); }
 
 #x-equals-x .covenant-maths-row-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: .6rem;
-  margin-bottom: .65rem;
+  margin-bottom: .6rem;
 }
-#x-equals-x .covenant-maths-rate {
-  font-size: .84rem;
-  font-weight: 700;
-  color: rgb(var(--record-ink));
-}
+#x-equals-x .covenant-maths-rate { font-size: .84rem; font-weight: 700; color: rgb(var(--record-ink)); }
 #x-equals-x .covenant-maths-result {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   color: rgb(var(--record-red));
   font-family: var(--font-record-ui);
-  font-size: 1.15rem;
+  font-size: 1.2rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+#x-equals-x .covenant-maths-result span {
+  color: rgb(var(--record-muted));
+  font-size: .64rem;
+  font-weight: 400;
+  letter-spacing: .04em;
+}
+
+#x-equals-x .covenant-maths-bars {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: .4rem;
+}
+#x-equals-x .covenant-maths-checkpoint { min-width: 0; }
+#x-equals-x .covenant-maths-bar-space {
+  display: flex;
+  align-items: flex-end;
+  height: 3rem;
+  background: rgb(var(--record-bone));
+  border-bottom: 1px solid rgb(var(--record-ink) / .3);
+}
+#x-equals-x .covenant-maths-bar { display: block; width: 100%; background: rgb(var(--record-red)); }
+#x-equals-x [data-no-cut] .covenant-maths-bar { background: rgb(var(--record-ink)); }
+#x-equals-x [data-no-cut] .covenant-maths-result { color: rgb(var(--record-ink)); }
+#x-equals-x .covenant-maths-result {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  color: rgb(var(--record-red));
+  font-family: var(--font-record-ui);
+  font-size: 1.2rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   line-height: 1.15;
 }
 #x-equals-x .covenant-maths-result span {
   color: rgb(var(--record-muted));
-  font-size: .68rem;
+  font-size: .66rem;
   font-weight: 400;
   letter-spacing: 0;
 }
-
-#x-equals-x .covenant-maths-bars {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: .45rem;
-}
-#x-equals-x .covenant-maths-checkpoint { min-width: 0; }
-#x-equals-x .covenant-maths-bar-space {
-  display: flex;
-  align-items: flex-end;
-  height: 2.6rem;
-  background: rgb(var(--record-bone));
-  border-bottom: 1px solid rgb(var(--record-ink) / .28);
-}
-#x-equals-x .covenant-maths-bar { display: block; width: 100%; background: rgb(var(--record-red)); }
-#x-equals-x [data-no-cut] .covenant-maths-bar { background: rgb(var(--record-ink)); }
-#x-equals-x [data-no-cut] .covenant-maths-result { color: rgb(var(--record-ink)); }
 #x-equals-x .covenant-maths-pass {
   display: block;
-  margin-top: .25rem;
+  margin-top: .22rem;
   text-align: center;
   color: rgb(var(--record-muted));
   font-size: .72rem;
   font-variant-numeric: tabular-nums;
 }
 #x-equals-x .covenant-maths-axis {
-  margin-top: .4rem !important;
+  margin-top: .5rem !important;
   color: rgb(var(--record-muted));
-  font-size: .74rem !important;
+  font-size: .72rem !important;
 }
 
-/* ── THE LIMIT, SAID IN THE ESSAY'S OWN VOICE ── */
+/* ── THE LIMIT, SAID IN OUR VOICE TOO ── */
 #x-equals-x .covenant-maths-scope {
   margin: 1.5rem 0 0 !important;
-  padding-left: .9rem;
-  border-left: 3px solid rgb(var(--record-mark));
+  padding: .9rem 0 0;
+  border-top: 2px solid rgb(var(--record-ink));
   color: rgb(var(--record-muted));
-  font-size: .88rem !important;
+  font-size: .86rem !important;
   line-height: 1.62 !important;
 }
 
+#x-equals-x .covenant-maths-figure {
+  max-width: 38rem;
+  margin: 1.6rem auto 0;
+  padding: 0 0 2rem;
+}
+
 @media (min-width: 1024px) {
-  #x-equals-x .covenant-maths { padding: 3rem 2.5rem; }
-  #x-equals-x .covenant-maths-bar-space { height: 3.4rem; }
-  #x-equals-x .covenant-maths-result { font-size: 1.3rem; }
+  #x-equals-x .covenant-maths { padding: 3rem 2.5rem 0; }
+  #x-equals-x .covenant-maths-figure { padding-bottom: 3rem; }
+  #x-equals-x .covenant-maths-bar-space { height: 3.8rem; }
+  #x-equals-x .covenant-maths-inner > .covenant-maths-plate {
+    margin-inline: -2.5rem;
+    padding: 2rem 2.5rem;
+  }
 }
 
 @media print {
