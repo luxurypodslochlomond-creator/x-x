@@ -21,26 +21,54 @@ import '@/components/climate/wire/wire-page.css';
 // green for a solution, blue for an action — because colour is how a reader knows, before
 // reading a word, which of these is a warning and which is something that works.
 const KEYS = [
-  { word: 'Crisis', tone: 'crisis', note: 'something getting worse' },
-  { word: 'Solution', tone: 'solution', note: 'something that works' },
-  { word: 'Action', tone: 'action', note: 'something to join' },
+  { id: 'emergency', word: 'Crisis', tone: 'crisis', note: 'something getting worse' },
+  { id: 'milestone', word: 'Solution', tone: 'solution', note: 'something that works' },
+  { id: 'initiative', word: 'Action', tone: 'action', note: 'something to join' },
 ];
 
-export default function WireOpening({ onAdd }) {
+export default function WireOpening({ onAdd, kind = 'all', onKindChange }) {
+  // ── THE THREE KINDS ARE THE FILTER ───────────────────────────────────────────
+  // Brian, 9 December: "the wire could be more clickable bro in places for right reasons".
+  // The three blocks at the top already say what a crisis, a solution and an action are,
+  // and did nothing when a thumb pressed them — on the one page where the printed thing IS
+  // the question a reader arrives with. Press one and the Wire shows only those; press the
+  // same one again and it shows everything. The list is brought up under the thumb as well,
+  // because a press that changes something four screens below the fold feels like nothing
+  // happened at all.
+  const showKind = (id) => {
+    if (!onKindChange) return;
+    onKindChange(kind === id ? 'all' : id);
+    const list = document.querySelector('.news-index');
+    if (list) list.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   return (
     <RecordPaintedBand continuous className="wire-hero">
       <div className="wire-hero-inner">
-        <p className="wire-kicker"><Link to="/TogetherChangeClimate">The Commons</Link> · dated, sourced, checkable</p>
+        {/* ── WHERE THIS ROOM SITS, IN THE FIRST LINE ─────────────────────────────
+            Brian, 9 December: "on the wire says commons at top it's moving me up bro …
+            what difference between on the record the commons and the wire bro". The kicker
+            named The Commons as though it were a peer of the page under it, so tapping it
+            was a surprise rather than a step. It says what it is now: the whole place, of
+            which this is the dated room. */}
+        <p className="wire-kicker"><Link to="/TogetherChangeClimate">The Commons</Link> · the record's dated room</p>
         <h1 id="the-wire" className="wire-title">The Wire</h1>
         <p className="wire-standfirst">
           Dated updates, filed as a crisis, a solution or an action — each one carrying the day it
           happened, the source it came from, and who checked it.
         </p>
-        <ul className="wire-keys" aria-label="What an update can be filed as">
-          {KEYS.map(({ word, tone, note }) => (
-            <li key={word} className="wire-key">
-              <strong className={`wire-key-mark wire-key-${tone}`}>{word}</strong>
-              <span>{note}</span>
+        <ul className="wire-keys" aria-label="What an update can be filed as — press one to see only those">
+          {KEYS.map(({ id, word, tone, note }) => (
+            <li key={word}>
+              <button
+                type="button"
+                className="wire-key"
+                aria-pressed={kind === id}
+                onClick={() => showKind(id)}
+              >
+                <strong className={`wire-key-mark wire-key-${tone}`}>{word}</strong>
+                <span>{note}</span>
+              </button>
             </li>
           ))}
         </ul>

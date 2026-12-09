@@ -118,6 +118,24 @@ html .climate-record[data-record-page="ClimateWire"] .record-book {
   text-transform: uppercase;
   color: rgb(var(--record-paper));
 }
+#record-wire button.wire-key {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+}
+#record-wire button.wire-key:hover .wire-key-mark,
+#record-wire button.wire-key:focus-visible .wire-key-mark {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#record-wire button.wire-key[aria-pressed='true'] .wire-key-mark {
+  outline: 2px solid rgb(var(--record-paper));
+  outline-offset: 2px;
+}
+#record-wire button.wire-key[aria-pressed='true'] span { color: rgb(var(--record-paper)); }
 #record-wire .wire-key-crisis { background: rgb(var(--record-red)); }
 #record-wire .wire-key-solution { background: rgb(var(--record-botanical)); }
 #record-wire .wire-key-action { background: rgb(var(--record-action)); }

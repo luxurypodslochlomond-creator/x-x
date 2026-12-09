@@ -17,7 +17,7 @@ export default function ClimateWire() {
   const [q, setQ] = useState(() => new URLSearchParams(window.location.search).get('q') || '');
   const signals = useSignalPage({ query: q, kind, verification: filter, subject });
   return <div id="record-wire" className="news-page text-record-ink" data-record-kind={recordKindOf(kind)}>
-    <WireOpening onAdd={() => setFormOpen(true)} />
+    <WireOpening onAdd={() => setFormOpen(true)} kind={kind} onKindChange={setKind} />
     <NewsIndex entries={signals.entries} keptDay={signals.keptDay} loading={signals.isPending || signals.searching} query={q} onQueryChange={setQ} kind={kind} onKindChange={setKind} verification={filter} onVerificationChange={setFilter} subject={subject} onSubjectChange={setSubject} hasMore={signals.hasNextPage} loadingMore={signals.isFetchingNextPage} onMore={() => signals.fetchNextPage()} />
     {formOpen && <NewsSubmitForm initialKind={kind} onClose={() => setFormOpen(false)} onSent={() => signals.refetch()} />}
   </div>;
