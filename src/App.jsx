@@ -280,6 +280,11 @@ const ClimateCartoonsAnsweredPage = React.lazy(() => import('./pages/ClimateCart
 // needed". The research, written where he can use it: their own words, her own programme,
 // the line the series lives on, and one ask she can refuse in pieces.
 const ClimateCEEWPage = React.lazy(() => import('./pages/ClimateCEEW'));
+// ── HER ROOM, FROM WHERE SHE IS ──
+// The wall in one hand, behind a code, reached by the square on a printed card. Not wrapped
+// in the record's shell on purpose: it is a workbench, and a bench with a masthead on it is a
+// brochure. Its own address, so a card can be reprinted in a year and still land.
+const CeewRoomPage = React.lazy(() => import('./pages/CeewRoom'));
 // The machine's own hand: one more hand in the same room, hung beside the wall of real ones.
 const ClimateCartoonsBaseOnePage = React.lazy(() => import('./pages/ClimateCartoonsBaseOne'));
 const ClimateCartoonPrintPage = React.lazy(() => import('./pages/ClimateCartoonPrint'));
@@ -650,6 +655,7 @@ const AuthenticatedApp = () => {
           it is the address Brian types by hand. */}
       <Route path="/ClimateCEEW" element={<ClimateLayout currentPage="ClimateCEEW"><KeeperKey><ClimateCEEWPage /></KeeperKey></ClimateLayout>} />
       <Route path="/ceew" element={<Navigate to="/ClimateCEEW" replace />} />
+      <Route path="/ceew/room" element={<CeewRoomPage />} />
 
       {/* ── THE PRINT ROOM, AND THE SHOW IT MAKES ────────────────────────────────────
           Two addresses, and only one of them is a room. /ClimateCartoons/Print is a room of

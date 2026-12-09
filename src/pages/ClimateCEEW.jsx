@@ -293,6 +293,12 @@ export default function ClimateCEEW() {
         <div className="mt-1">
           <CeewWallPreview />
         </div>
+        <p className="text-[11px] font-mono leading-relaxed text-[#5a5246] border-l-4 border-l-[#141210]/25 pl-3">
+          The room she manages it from is at{' '}
+          <a href="/ceew/room" className="text-[#1e3a2b] underline decoration-dotted">/ceew/room</a> — the
+          wall in her hand, behind one code, with the card and the square inside it. Not in the nav, not
+          linked from the wall: a bench is not a brochure.
+        </p>
         <p>
           So the question on the table is not whether a wall of climate cartoons works. It is whether What On
           Earth! should stand beside these — which is a smaller question, and a fairer one to be asked.
