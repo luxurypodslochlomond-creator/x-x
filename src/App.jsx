@@ -686,7 +686,6 @@ const AuthenticatedApp = () => {
       {/* CEEW's six questions, answered in writing and in her order, so the call that follows
           is about the things a page cannot settle. */}
       <Route path="/ClimateWorkshopAnswers" element={<ClimateLayout currentPage="ClimateWorkshop"><ClimateWorkshopAnswersPage /></ClimateLayout>} />
-      <Route path="/ClimateWorkshopAnswers" element={<ClimateLayout currentPage="ClimateWorkshop"><ClimateWorkshopAnswersPage /></ClimateLayout>} />
       {/* ── THE SCRIPT THAT IS NOT NEEDED ────────────────────────────────────────────
           This address held eight minutes of speech and a nineteen-minute drawing exercise,
           written on 16 November before anybody had seen Janine's agenda. Her agenda, sent on
