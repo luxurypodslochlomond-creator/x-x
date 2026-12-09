@@ -31,7 +31,7 @@ import { Link } from 'react-router-dom';
 const PARTS = [
   {
     head: 'What it did.',
-    body: 'It typed. It drafted sentences I then cut, argued with or threw away. It read sources back to me, screened incoming entries for spam and harm, and carried the record into languages I cannot read myself. That is a long list of work, and not one item on it is authorship.',
+    body: 'It drafted sentences, helped organise the record, assisted with source checks, and built parts of the platform. It also assists screening, search and translation. That is real work and it is credited as machine assistance. It is not independent evidence or a human editorial signature.',
   },
   {
     head: 'What it did not do.',
@@ -58,17 +58,12 @@ export default function XEqualsXTheAIPoint() {
         <p className="covenant-kicker">Asked, and answered</p>
         <h2 id="ai-question-heading">You built this with BASE 1. So why believe any of it?</h2>
 
-        {/* ── ONE WORD, AT THE SIZE IT DESERVES ────────────────────────────────────
-            The answer to the question the page is named for is not a paragraph. It is yes,
-            said once and plainly, with the receipt underneath — and then the five parts,
-            where a reader can count them. The word is hidden from a screen reader because
-            the sentence below it already opens with it; nothing is said twice aloud. */}
         <div className="covenant-ai-answer">
-          <p className="covenant-ai-yes" aria-hidden="true">Yes.</p>
+          <p className="covenant-ai-yes" aria-hidden="true">Check.</p>
           <p className="covenant-ai-line">
-            It is the first question in the room and the last one in the email, and it deserves a straight answer
-            instead of a paragraph about tools. This record was built with BASE 1, and it is used to search, screen
-            and translate. Saying otherwise would be the first dishonest sentence on the page.
+            Neither a person’s confidence nor a machine’s fluency is evidence. This record was built with BASE 1;
+            it assists search, screening and translation. Judge the claims by their sources, the decisions by
+            who made them, and the rules by what they actually do.
           </p>
         </div>
 

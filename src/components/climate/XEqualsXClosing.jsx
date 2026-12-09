@@ -32,6 +32,7 @@ export default function XEqualsXClosing() {
           </div>
         </details>
         <p>A seal checks a saved version, not whether a claim is true. This is not a confidential whistleblowing service.</p>
+        <p>Long-term stewardship still needs people and clear agreements. Open licences allow reuse under their terms; they cannot guarantee that a service stays online or prevent every misuse.</p>
         <XEqualsXDoors
           label="Accountability and origins"
           doors={[

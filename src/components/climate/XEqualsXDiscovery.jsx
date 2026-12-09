@@ -25,7 +25,7 @@ import React from 'react';
 // through the evidence and needs one breath of plain speech before the tools arrive.
 const LINES = [
   'It is not true because a crown says so, or a party, or a border, or a man who would like to own it.',
-  'It is true when somebody with nothing to gain can repeat it. That is the whole test, and it has never needed an owner.',
+  'A finding has to withstand scrutiny of its evidence and methods. Where a test can be repeated, others must be able to try it. Repetition alone does not make a claim true.',
   'Intelligence is not a private asset either: not the machine’s, not the institute’s, and not the kind that lives in a forest, a whale or a child who has not been asked yet.',
 ];
 
@@ -34,8 +34,8 @@ export default function XEqualsXDiscovery() {
     <section id="discovery" className="covenant-discovery" aria-labelledby="discovery-heading">
       <div className="covenant-discovery-inner">
         <p className="covenant-kicker">In defence of life, intelligence and the planet</p>
-        <h2 id="discovery-heading">A discovery is not property.</h2>
-        <p className="covenant-discovery-lead">It belongs to whoever can check it, and to nobody who can only buy it.</p>
+        <h2 id="discovery-heading">Truth cannot be bought.</h2>
+        <p className="covenant-discovery-lead">Buying a platform does not buy the right to decide what is true. Evidence still has to stand up. The work that carries it keeps its rights and credits.</p>
         <ol className="covenant-discovery-lines">
           {LINES.map((line, index) => (
             <li key={line}>
