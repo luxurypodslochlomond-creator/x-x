@@ -13,7 +13,12 @@ import LivingRoomMark from '@/components/climate/music/LivingRoomMark';
 // and it is not a player: the moment a master stands, the deck takes the head of the
 // page and this steps aside.
 
-export default function RoomAlive({ line = 'The room is quiet. No music is playing.' }) {
+// ── THE LINE UNDER THE ARTWORK IS A FACT, NOT AN APOLOGY ────────────────────────
+// It used to read "The room is quiet. No music is playing." — two sentences, both saying
+// nothing is here, printed on the one surface of the page that is actually alive. The room
+// passes in the count instead when it has one, because "twenty masters are here, waiting
+// to be heard" is the most interesting true thing about a room with no music in it yet.
+export default function RoomAlive({ line = 'Nothing is playing yet.' }) {
   const wrapRef = useRef(null);
   const canvasRef = useRef(null);
 
@@ -172,7 +177,10 @@ export default function RoomAlive({ line = 'The room is quiet. No music is playi
     <section ref={wrapRef} className="music-room-idle" aria-label="The sound, waiting for music">
       <canvas ref={canvasRef} aria-hidden="true" />
       <div className="music-room-idle-copy">
-        <p className="music-room-kicker"><LivingRoomMark size={16} animate={false} /> The room is open</p>
+        {/* The plate below opens with "The room is open" too, and two of them stacked is the
+            same echo this page was just cleared of. This surface is the room's own body —
+            the light and the dust — so it says that, and leaves the welcome to the plate. */}
+        <p className="music-room-kicker"><LivingRoomMark size={16} animate={false} /> The room itself</p>
         <div>
           <p className="music-room-idle-title"><span>Sound.</span><span>Image.</span><span>Word.</span></p>
           <p className="music-room-idle-note">{line}</p>

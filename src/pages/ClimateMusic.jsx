@@ -209,10 +209,22 @@ export default function ClimateMusic() {
           in the light, drifting, and it stirs when a hand passes through it. It is not a
           player and never pretends to be music — the moment a master stands, the deck takes
           the head of the page and this steps aside. */}
-      {!loading && tracks.length === 0 && !word.trim() && !kind && <RoomAlive />}
+      {!loading && tracks.length === 0 && !word.trim() && !kind && (
+        <RoomAlive
+          line={waiting > 0 ? `${waiting} masters are here, waiting to be heard.` : undefined}
+        />
+      )}
 
-      {/* The record's own signal, above the field — pressed to play, never played at anyone. */}
-      {!active && <ThemeSignal track={themeTrack} />}
+      {/* ── THE RECORD'S OWN SIGNAL, WHEN THERE IS ONE ──────────────────────────────
+          Brian, 9 December: "why the sound not feel or look coolasfuck to me bri". He was
+          standing in a room with no music in it, and the page was apologising three times
+          before it said anything: the artwork, then a bordered box explaining that the
+          record's theme did not exist yet, then a black plate explaining the room was
+          empty. Three absences stacked read as a broken page, not a quiet room.
+          So the theme box only stands when a theme actually stands. Nothing is lost —
+          ThemeSignal still prints its plain "not yet" line the moment a theme is set and
+          still being checked — and the room stops announcing what it has not got. */}
+      {!active && themeTrack && <ThemeSignal track={themeTrack} />}
 
       {/* The sphere stands first, before anything asks for a word: you should be able to
           see and hear a piece, and feel whether it resonates, before you go looking. */}
@@ -241,11 +253,14 @@ export default function ClimateMusic() {
           here, and the test is cultural — no war symbols, no unkind reference of any kind,
           only what is positive. Until a piece has passed that, it is held: nothing given is
           deleted, and only the record's own theme stands while the check is being made. */}
-      {/* The room's promise, said once, in the record's own voice — the same three things
-          the page's marker says at the top, because this is the whole of what it claims. */}
-      <p className="mb-4 border-l-4 border-l-[#141210]/25 pl-3 text-[11px] font-mono leading-relaxed text-[#5a5246]">
-        Free to hear · the master whole · the artist&rsquo;s name kept on it. Nothing is sold here and no play is counted.
-      </p>
+      {/* ── AND THE PROMISE IS NOT PRINTED A THIRD TIME ─────────────────────────────
+          This line repeated the page's own marker word for word ("Given to the record ·
+          never sold · no plays counted, no cut taken"), directly under a black plate that
+          carried the same three promises, above a terms section that sets out all four
+          again. On a phone that is the same sentence three times in one thumb-scroll,
+          which is what a leaflet does, not a room.
+          The promise is still on the page twice — the plate above and the terms below —
+          and the marker still opens it. Nothing has been dropped but the echo. */}
 
       {loading ? (
         <div className="border-2 border-[#141210]/15 bg-[#efe7d6] px-4 py-10 text-center">
