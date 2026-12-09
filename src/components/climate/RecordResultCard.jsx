@@ -96,7 +96,7 @@ export default function RecordResultCard({ kind, item }) {
         to="/ClimateRoll"
         className="record-search-result block border-b border-record-ink/20 bg-transparent py-5 transition-colors hover:border-record-mark"
       >
-        <Tag>{item.role === 'keeper' ? 'Custodian' : 'Witness'}</Tag>
+        <Tag>{item.role === 'keeper' ? 'Custodian' : 'Checker'}</Tag>
         <h3 className="font-heading text-base font-bold text-record-ink leading-tight mt-2">{item.name}</h3>
         {item.line && <p className="text-[12px] font-mono text-record-ink leading-relaxed mt-1.5">{item.line}</p>}
         <p className="mt-2.5 pt-2.5 border-t border-record-ink/15 text-[10px] font-black font-mono uppercase tracking-wide text-record-muted">

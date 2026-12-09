@@ -34,8 +34,8 @@ export default function ClimateFellows() {
     <ClimateRecordShell
       painted
       eyebrow="An hour, and then you owe us nothing"
-      marker="Witness · check a source · sign a note"
-      title="Become a witness"
+      marker="Checker · check a source · sign a note"
+      title="Become a checker"
       statement={STATEMENT}
       returnTo="/TogetherChangeClimate"
       returnLabel="Back to the record"
@@ -51,7 +51,7 @@ export default function ClimateFellows() {
             spoken, and refuses to guess — which is the same promise the checking itself makes. */}
         <AskTheRecord
           suggestions={[
-            'What does a witness actually do?',
+            'What does a checker actually do?',
             'How much time does this really take?',
             'Will my name be on what I write?',
           ]}
@@ -68,10 +68,11 @@ export default function ClimateFellows() {
             worth the afternoon.
           </p>
           <p className="witness-honest-roles">
-            Two roles, not three. A <strong>witness</strong> opens a source and signs a note
-            about what it says; they are not claiming to have seen the event. A{' '}
-            <strong>custodian</strong> decides what is published and handles corrections.
-            “Checker” is an older word for a witness — there is nothing else to join.
+            Three words, and you only ever meet two of them here. A <strong>checker</strong>{' '}
+            opens a source and signs a note about what it says; they are not claiming to have
+            seen the event. A <strong>custodian</strong> signs entries onto the record and
+            handles corrections. A <strong>host</strong> is the institution that pays to keep
+            it online, and has no say in what stands on it. There is nothing else to join.
           </p>
         </section>
 
@@ -107,9 +108,9 @@ export default function ClimateFellows() {
 // record keeps, because a page that travels as a screenshot arrives with its link cut
 // off and nothing to open.
 const FELLOWS_CARD = {
-  badge: 'BECOME A WITNESS',
-  marker: 'Witness · check a source · sign a note',
-  title: 'Become a witness',
+  badge: 'BECOME A CHECKER',
+  marker: 'Checker · check a source · sign a note',
+  title: 'Become a checker',
   body: STATEMENT,
   inside: [
     'Check three entries already waiting',

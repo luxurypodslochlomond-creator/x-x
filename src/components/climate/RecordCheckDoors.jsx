@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 const DOORS = [
   { to: '/check', label: 'Check this record', line: 'Anyone can look. No invitation.' },
-  { to: '/witness', label: 'Help check sources', line: 'Volunteer as a witness.' },
+  { to: '/witness', label: 'Help check sources', line: 'Volunteer as a checker.' },
 ];
 
 export default function RecordCheckDoors({ onNavigate }) {

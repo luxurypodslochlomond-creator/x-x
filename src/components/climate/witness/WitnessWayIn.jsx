@@ -41,7 +41,7 @@ export default function WitnessWayIn() {
         </li>
       </ol>
       <Link to="/CustodianRoom?tab=check" className="witness-door">
-        Already invited? Open the witnesses’ room
+        Already invited? Open the checkers’ room
       </Link>
       <p className="witness-way-note">
         If nobody has invited you yet, the one line above is the whole of the application.

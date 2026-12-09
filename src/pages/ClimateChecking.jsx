@@ -362,7 +362,7 @@ export default function ClimateChecking({ plain = false, onChange }) {
             belongs under the entry, where a volunteer has just met the thing she wants to
             ask about — and it answers from the record's own manual, typed or spoken. */}
         <div className="mt-4">
-          <AskTheRecord suggestions={['What does a witness actually do?', 'Who decides after my note?', 'Can I publish anything myself?']} />
+          <AskTheRecord suggestions={['What does a checker actually do?', 'Who decides after my note?', 'Can I publish anything myself?']} />
         </div>
 
         {/* A checker's other job is her own work — an initiative of her own to put in. There

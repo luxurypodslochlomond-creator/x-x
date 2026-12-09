@@ -8,8 +8,8 @@ import React from 'react';
 // that quietly stops being used the first time somebody else is handed the keys.
 const ROWS = [
   ['waiting', 'Entries held for a person. Nothing goes on the record until someone has read it and decided. When this is not zero, this is where you start.'],
-  ['unopened', 'On the record, but nobody has opened its source yet. When this grows, add a witness — they read the source, you read their note, and you decide.'],
-  ['checks / 7d', 'Notes written by witnesses in the last seven days. Zero means the pair of eyes has stopped, not that the record is clean.'],
+  ['unopened', 'On the record, but nobody has opened its source yet. When this grows, add a checker — they read the source, you read their note, and you decide.'],
+  ['checks / 7d', 'Notes written by checkers in the last seven days. Zero means the pair of eyes has stopped, not that the record is clean.'],
 ];
 
 export default function DeskOrientation() {

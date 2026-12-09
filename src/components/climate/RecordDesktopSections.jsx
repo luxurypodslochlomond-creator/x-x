@@ -62,7 +62,7 @@ export default function RecordDesktopSections({ onNavigate, layout = 'desk' }) {
     .map(({ title, doors }) => ({ title, doors: doors.filter((door) => door && !onMasthead.has(door.to)) }))
     .filter(({ doors }) => doors.length > 0);
   const groups = isKeeper || isChecker
-    ? [...rest, { title: 'Yours', doors: [{ label: isKeeper ? 'Custodians’ room' : 'Witnesses’ room', to: '/ClimateKeeperRoom' }] }]
+    ? [...rest, { title: 'Yours', doors: [{ label: isKeeper ? 'Custodians’ room' : 'Checkers’ room', to: '/ClimateKeeperRoom' }] }]
     : rest;
 
   // ── ONE BUTTON, AND THE LIST BECOMES A PICTURE ────────────────────────────────

@@ -24,7 +24,7 @@ export default function RoomOverview({ who, headline, total, counted, failed, on
           className="room-identity text-[10.5px] uppercase leading-none tracking-[0.16em] text-record-muted"
           style={{ fontFamily: 'var(--font-mono)' }}
         >
-          {who.isKeeper ? 'Custodian' : 'Witness'}
+          {who.isKeeper ? 'Custodian' : 'Checker'}
           {who.name ? ` · ${who.name}` : ''}
         </p>
         <button

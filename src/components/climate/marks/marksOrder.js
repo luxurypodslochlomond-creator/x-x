@@ -56,7 +56,7 @@ export const MARKS_IN_ORDER = [
   { name: 'Method', Mark: MarkMethod, to: '/ClimateMethod', door: 'How it is kept', means: 'Opens the method: how an entry is checked, and what has been put right.' },
   { name: 'Corrections', Mark: MarkCorrection, to: '/ClimateMethod#corrections', door: 'What was put right', means: 'Opens the corrections listed on the method page.' },
   { name: 'Seals', Mark: MarkSeal, to: '/ClimateSeals', door: 'Check the words', means: 'Opens the seals: the fingerprint taken of each entry, checked in your own browser.' },
-  { name: 'Help check sources', Mark: MarkCheckers, to: '/ClimateFellows', door: 'Become a witness', means: 'Opens the witness introduction: how to volunteer to read sources and sign notes about what you found.' },
+  { name: 'Help check sources', Mark: MarkCheckers, to: '/ClimateFellows', door: 'Become a checker', means: 'Opens the checker introduction: how to volunteer to read sources and sign notes about what you found.' },
   { name: 'The roll', Mark: MarkRoll, to: '/ClimateRoll', door: 'The roll', means: 'Opens the roll: the people who check the record, in their own words.' },
   { name: 'Handover', Mark: MarkHandover, to: '/ClimateHost', door: 'Hosting the record', means: 'Opens the page on what carrying the record involves.' },
   { name: 'Music', Mark: MarkMusic, to: '/ClimateMusic', door: 'The sound', means: 'Opens the sound: the record’s theme, pressed to play.' },

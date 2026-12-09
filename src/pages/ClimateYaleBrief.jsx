@@ -49,7 +49,7 @@ const notYetItems = (f) => [
   { t: `${show(f?.groupsNoContact)} of ${show(f?.groups)} groups have no contact line, so nobody can actually join one yet.`, to: 'TogetherChangeClimate' },
   { t: `${show(f?.unsigned)} of ${show(f?.entries)} entries are unsigned. Nothing is attributed to a person who did not write it, and each entry says plainly that it is unsigned.`, to: 'ClimateMethod' },
   { t: 'The code is not public, so it cannot yet be audited or carried away.', to: 'ExtractionProofCovenant' },
-  { t: 'No witness has yet been invited, so the checking office has had nobody in it.', to: 'ClimateFellows' },
+  { t: 'No checker has yet been invited, so the checking office has had nobody in it.', to: 'ClimateFellows' },
 ];
 
 const NEEDS = [
@@ -61,7 +61,7 @@ const NEEDS = [
   {
     n: '02',
     title: 'People who check',
-    body: 'A witness reads an entry, follows its source, and signs their name to what they found. There are none. This is the only item on this page that cannot be built, bought, or automated — it is the reason for writing to anyone at all.',
+    body: 'A checker reads an entry, follows its source, and signs their name to what they found. There are none. This is the only item on this page that cannot be built, bought, or automated — it is the reason for writing to anyone at all.',
   },
   {
     n: '03',
@@ -72,7 +72,7 @@ const NEEDS = [
 
 const missingItems = (f) => [
   ['Put a real name on every entry', 'Custodians sign their own when they are ready. Until then the record says each entry is unsigned rather than borrowing a name.'],
-  ['Invite the first witnesses', 'Two or three named volunteers, and the checking office stops being empty.'],
+  ['Invite the first checkers', 'Two or three named volunteers, and the checking office stops being empty.'],
   [`State the standing on all ${show(f?.entries)}`, `${show(f?.entries == null || f?.noVerification == null ? null : f.entries - f.noVerification)} do. ${show(f?.noVerification)} do not. An afternoon.`],
   ['Publish the code', 'Days rather than months. Until then nothing here can honestly be called auditable.'],
 ];
@@ -107,7 +107,7 @@ WHAT IT NEEDS
 3. Somebody to carry it — the technology, its upkeep, and a fair living for the two people who build it. Hosting is £1,000 a year at this size, £10,000 for ten years.
 
 WHAT STILL HAS TO HAPPEN BEFORE IT COULD BE CALLED FINISHED
-Put a real name on every entry, as custodians are ready to sign their own. Invite the first witnesses. State the standing on all ${show(f?.entries)}. Publish the code.
+Put a real name on every entry, as custodians are ready to sign their own. Invite the first checkers. State the standing on all ${show(f?.entries)}. Publish the code.
 
 ONE CORRECTION, MADE IN THE OPEN
 39 entries previously carried the founder's name. She did not write them. All 39 were set back to unsigned on 6 November 2026, and this line is the record of it.
