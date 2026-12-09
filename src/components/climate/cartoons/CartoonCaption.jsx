@@ -7,6 +7,22 @@ import { cartoonSlug } from '@/components/climate/cartoons/cartoonSlug';
 import entryHref from '@/components/climate/cartoons/entryHref';
 import DrawingConnections from '@/components/climate/cartoons/DrawingConnections';
 
+// ── A DRAWING THAT ANSWERS AN ENTRY SAYS WHICH ROOM THE ENTRY IS IN ─────────────
+// Brian, 9 December, on a phone: "when click on crisis etc in the wall goes to commons bro?
+// I'm confused bro." He was not confused about the record. The wall said only "Drawn about:
+// <title>", so tapping it moved him off the wall and into the Commons with nothing on the
+// wall having said that is where he was going — a door that does not say where it goes is a
+// riddle, which is the same rule the rail is built on.
+// So the line names both things: what the entry is, and the room it lives in. A crisis or a
+// solution is on the Commons; a story is on the Wire, and saying so is what stops a reader
+// thinking the wire is part of the wall.
+const ENTRY_ROOM = {
+  climate_crisis: 'Crisis on the Commons',
+  solution: 'Solution on the Commons',
+  action: 'Action on the Commons',
+  news: 'Story on the Wire',
+};
+
 export default function CartoonCaption({ cartoon, instant = false, onNavigate }) {
   const { title, artist_name, origin, for_line, who_line, credit, source_url, crisis_id, crisis_title, goal } = cartoon;
   // A placeholder is not a name, so it is never a door: a drawing whose hand is not yet known
@@ -38,7 +54,7 @@ export default function CartoonCaption({ cartoon, instant = false, onNavigate })
           says nothing rather than writing a biography nobody gave it. */}
       {who_line && <p className="cartoon-who-line record-meta" dir="auto">{who_line}</p>}
       {for_line && <p className="cartoon-own-words record-meta" dir="auto">{for_line}</p>}
-      {entryHref(cartoon) && <Link className="cartoon-source" to={entryHref(cartoon)} onClick={onNavigate}>Drawn about: {crisis_title || 'an entry on the record'}</Link>}
+      {entryHref(cartoon) && <Link className="cartoon-source" to={entryHref(cartoon)} onClick={onNavigate}>{ENTRY_ROOM[cartoon.crisis_type] || ENTRY_ROOM.climate_crisis}: {crisis_title || 'an entry on the record'}</Link>}
       <DrawingConnections cartoon={cartoon} onNavigate={onNavigate} />
       <div className="cartoon-provenance">
         {credit && <p className="record-meta">{credit}</p>}

@@ -12,16 +12,21 @@ const SHORT_LABELS = {
 
 export default function RecordPhoneDoors({ onOpenContents, contentsOpen }) {
   const { pathname } = useLocation();
-  // ── SIX CELLS, WHICH IS WHAT THIS RAIL WAS DRAWN FOR ──────────────────────────
-  // Brian, 8 December, on a phone: "nav looks out bro." Seven cells in 393 pixels gives
-  // each one fifty-two, and the longer door names broke over two lines, so the rail came
-  // out ragged under a band that is ruled to the pixel everywhere else. The rail was
-  // designed as five doors and Explore — one row, six doors, which is the number a thumb
-  // can hold and the number that keeps every name on one line. The map was added to it
-  // later and is the one door here that is also reached from the entries themselves, so it
-  // steps off the phone's row and keeps its place in Explore, on a desk, and on the record's
-  // own foot. Nothing is deleted: the door is where it was, one tap further in.
-  const doors = PHONE_NAV_ROWS.flat().filter((door) => door.to !== '/ClimateMap');
+  // ── SEVEN CELLS, AND THE MIDDLE ONE IS x = x ──────────────────────────────────
+  // Brian, 9 December, on a phone: "mao [map] disappeared from too nav on mobile… x = x not
+  // in middle of screen."
+  //
+  // He is right on both counts and they are the same fault. The Map door was taken off this
+  // row on 8 December to make six cells fit, and six cells have no middle — so the one line
+  // the whole record rests on, which had been standing on the centre of the glass, drifted
+  // a cell to the left of it. Taking a door away did not buy room; it took the middle.
+  //
+  // Seven cells have a true middle, and the order the doors are written in puts the Map
+  // third, which puts x = x fourth of seven: exactly the centre. Nothing had to be added and
+  // nothing reordered — the door that was removed is the door that puts the mark back where
+  // he asked for it on 19 November. Every name here is already the short one, so seven cells
+  // in 393 pixels still hold one line each.
+  const doors = PHONE_NAV_ROWS.flat();
   return (
     <nav aria-label="The record's doors" className="rec-mast-doors rec-phone-nav w-full lg:hidden">
       <div className="rec-phone-rail grid items-stretch gap-x-1" style={{ gridTemplateColumns: `repeat(${doors.length + 1}, minmax(44px, 1fr))` }}>
