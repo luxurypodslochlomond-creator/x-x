@@ -1,29 +1,25 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 export default function XEqualsXCollective() {
   return (
-    <section id="collective" className="principle-section principle-broken" aria-labelledby="collective-heading">
-      <div className="principle-inner">
-        <p className="principle-eyebrow">01 / What is broken</p>
-        <h2 id="collective-heading" className="principle-heading">The gain is private.<br /><span>The cost is shared.</span></h2>
-        <p className="principle-intro">A system can make money for its owner while leaving other people to carry the damage.</p>
-        <div className="principle-mechanisms">
-          <article>
-            <p className="principle-label">In the attention business</p>
-            <div className="principle-flow" aria-label="Personal data feeds targeted advertising"><span>Personal data</span><ArrowRight aria-hidden="true" /><span>Ad income</span></div>
-            <p>The FTC found business incentives for mass data collection in tension with people’s privacy. More profitable did not mean better protected.</p>
-            <a href="#source-data">Read the finding <span aria-hidden="true">↘</span></a>
-          </article>
-          <article>
-            <p className="principle-label">In the physical world</p>
-            <div className="principle-flow" aria-label="Burning fossil fuels produces emissions"><span>Burned fuel</span><ArrowRight aria-hidden="true" /><span>Emissions</span></div>
-            <p>The IPCC finds that people who contributed least to climate change are disproportionately harmed. Responsibility and consequences are not fairly shared.</p>
-            <a href="#source-climate">Read the assessment <span aria-hidden="true">↘</span></a>
-          </article>
+    <section id="collective" className="covenant-collective" aria-labelledby="collective-heading">
+      <div className="covenant-collective-inner">
+        <div className="covenant-collective-position">
+          <p className="covenant-kicker">Technology in defence of life</p>
+          <h2 id="collective-heading">The planet<br />is not content.</h2>
         </div>
-        <p className="principle-underlined">Different mechanisms. The same question:<br /><strong>Who gains, who decides, who carries the cost?</strong></p>
-        <p className="principle-fineprint">Social media is not the cause of all climate damage. These sources do not make that claim, and neither do we.</p>
+        <div className="covenant-collective-argument">
+          <p>A burning forest is not an engagement opportunity. A community is not an audience to be sold. Evidence should not have to win an attention auction to be found.</p>
+          <p>That is the position. Here is the design: no advertising, no paid placement, no ranking by what keeps you scrolling. Crises, solutions and actions, filed by subject. Sources to follow. Credits that stay with the work. Corrections to read.</p>
+          <p>A cartoon can confront power in a single image. Technology can confront it in its rules: who gets heard, who can inspect the evidence, who can take the work away. Public code and an exportable record make that position open to examination, not immune from it.</p>
+          <p className="covenant-collective-call"><strong>Not a louder feed. A stronger public record.</strong> For communities, researchers, artists and organisers across the planet to find one another’s work and put it to use. The power is in what people do together, not how long they stay here.</p>
+          <div className="covenant-inline-links">
+            <Link to="/TogetherChangeClimate#record-room-groups">Find people doing the work →</Link>
+            <Link to="/ClimateMethod">Inspect the method →</Link>
+            <Link to="/TogetherChangeClimate?submit=1&type=group">Start a group →</Link>
+          </div>
+        </div>
       </div>
     </section>
   );
