@@ -5,6 +5,7 @@ import XEqualsXOpening from '@/components/climate/XEqualsXOpening';
 import XEqualsXSignalBand from '@/components/climate/XEqualsXSignalBand';
 import XEqualsXWhyTheName from '@/components/climate/XEqualsXWhyTheName';
 import XEqualsXJanineStory from '@/components/climate/XEqualsXJanineStory';
+import XEqualsXTheMaths from '@/components/climate/XEqualsXTheMaths';
 import XEqualsXCollective from '@/components/climate/XEqualsXCollective';
 import XEqualsXArrangement from '@/components/climate/XEqualsXArrangement';
 import XEqualsXTheAIPoint from '@/components/climate/XEqualsXTheAIPoint';
@@ -69,6 +70,19 @@ export default function XEqualsX() {
           woman whose life's work the principle was borrowed from, then the working.
           Not a word of hers has been touched. Only the order she is met in. */}
       <XEqualsXJanineStory />
+      {/* ── THE PROOF, BEFORE THE WORKING ──────────────────────────────────────────
+          Brian, 9 December: "surely x=x coolasfuck statement but mathematically so everyone
+          grasps it as well bro, and physics if needed, but simple."
+          He found the hole. The page said it was against extraction in five bands and in
+          five sets of words, and not one of them showed why that is true rather than
+          merely decent. A stand resting on sentiment is a preference; the same stand
+          resting on one line of arithmetic is a proof, and a proof does not ask to be
+          believed — it asks to be followed, which is the only authority this record claims
+          anywhere. So the arithmetic stands in the open, above the drawer: any cut,
+          repeated, ends in nothing, therefore the only rate that keeps the whole is zero,
+          therefore x = x is the one map that loses nothing. Nothing added to the argument
+          and nothing taken from it — only the working shown where the stand is made. */}
+      <XEqualsXTheMaths />
       {/* ── THE WORKING, ONE TAP DEEP ───────────────────────────────────────────────
           Brian, 9 December, after the wall: "you sure x=x page coolasfuck".
           I was sure of the words and not of the shape. Fourteen bands is a page explaining

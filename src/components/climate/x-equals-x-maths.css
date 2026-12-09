@@ -1,0 +1,260 @@
+/* ── THE ARITHMETIC, SET AS A SLAB ────────────────────────────────────────────────
+   One dark band on a light page. It is the only place the covenant stops arguing and
+   shows its working, so it is given the weight of an interruption rather than another
+   section of the same paper: the reader should feel the page change gear here.
+   Everything below is mobile-first, because this band is read on a phone at a kitchen
+   table far more often than it is read on a desktop. */
+
+.covenant-maths {
+  background: #141210;
+  color: #efe7d6;
+  padding: 3.1rem 1.15rem 3.3rem;
+}
+
+.covenant-maths-inner {
+  max-width: 46rem;
+  margin: 0 auto;
+}
+
+.covenant-maths-kicker {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #e2602a;
+  margin: 0 0 0.9rem;
+}
+
+.covenant-maths h2 {
+  font-family: var(--font-display, "Literata", Georgia, serif);
+  font-size: clamp(29px, 8.6vw, 54px);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  margin: 0;
+  color: #efe7d6;
+}
+
+.covenant-maths-lead {
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(239, 231, 214, 0.72);
+  margin: 0.9rem 0 0;
+  max-width: 34rem;
+}
+
+/* ── THE LINE ITSELF ── */
+.covenant-maths-equation {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 0.35em;
+  margin: 1.9rem 0 0;
+  font-family: var(--font-display, "Literata", Georgia, serif);
+  font-size: clamp(38px, 13vw, 92px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: #efe7d6;
+}
+
+.covenant-maths-eq-side em {
+  font-style: italic;
+  color: #e2602a;
+}
+
+.covenant-maths-eq-side sup {
+  font-size: 0.42em;
+  top: -0.85em;
+  position: relative;
+  letter-spacing: 0;
+  color: #e2602a;
+}
+
+.covenant-maths-eq-arrow {
+  color: #b3261e;
+  font-size: 0.8em;
+}
+
+.covenant-maths-eq-zero {
+  color: #b3261e;
+}
+
+.covenant-maths-gloss {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  line-height: 1.75;
+  color: rgba(239, 231, 214, 0.62);
+  margin: 1.1rem 0 0;
+  max-width: 34rem;
+}
+
+.covenant-maths-gloss em {
+  font-style: italic;
+  color: #efe7d6;
+}
+
+/* ── THE THREE RATES, DRAWN ── */
+.covenant-maths-rows {
+  list-style: none;
+  margin: 2.2rem 0 0;
+  padding: 0;
+}
+
+.covenant-maths-rows > li {
+  padding: 1.05rem 0 1.15rem;
+  border-top: 1px solid rgba(239, 231, 214, 0.16);
+}
+
+.covenant-maths-row-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.6rem;
+}
+
+.covenant-maths-rate {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #efe7d6;
+}
+
+.covenant-maths-who {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(239, 231, 214, 0.5);
+  text-align: right;
+}
+
+.covenant-maths-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 54px;
+}
+
+.covenant-maths-bar {
+  flex: 1 1 0;
+  min-height: 3px;
+  background: rgba(239, 231, 214, 0.62);
+}
+
+.covenant-maths-bar-kept {
+  background: #b3261e;
+}
+
+.covenant-maths-note {
+  font-size: 12px;
+  line-height: 1.62;
+  color: rgba(239, 231, 214, 0.7);
+  margin: 0.65rem 0 0;
+  max-width: 34rem;
+}
+
+/* ── THE CONCLUSION, SAID ONCE ── */
+.covenant-maths-verdict {
+  margin: 2.1rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 2px solid rgba(239, 231, 214, 0.22);
+}
+
+.covenant-maths-verdict > p:first-child {
+  font-family: var(--font-display, "Literata", Georgia, serif);
+  font-size: clamp(20px, 5.6vw, 30px);
+  font-weight: 900;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: #efe7d6;
+  margin: 0;
+}
+
+.covenant-maths-mark {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 1.35rem 0 0;
+}
+
+.covenant-maths-mark > span:first-child {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: clamp(26px, 8vw, 42px);
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  color: #b3261e;
+  line-height: 1;
+}
+
+.covenant-maths-mark-say {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: rgba(239, 231, 214, 0.85);
+  max-width: 32rem;
+}
+
+.covenant-maths-physics,
+.covenant-maths-model {
+  font-size: 12px;
+  line-height: 1.72;
+  color: rgba(239, 231, 214, 0.6);
+  margin: 1.4rem 0 0;
+  max-width: 34rem;
+}
+
+.covenant-maths-model {
+  color: rgba(239, 231, 214, 0.78);
+}
+
+.covenant-maths-door {
+  margin: 1.9rem 0 0;
+}
+
+.covenant-maths-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.6rem 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #efe7d6;
+  text-decoration: none;
+  border-bottom: 2px solid #b3261e;
+}
+
+.covenant-maths-link:hover,
+.covenant-maths-link:focus-visible {
+  color: #e2602a;
+  border-bottom-color: #e2602a;
+}
+
+@media (min-width: 900px) {
+  .covenant-maths {
+    padding: 5.2rem 2.5rem 5.4rem;
+  }
+
+  .covenant-maths-bars {
+    height: 74px;
+    gap: 5px;
+  }
+
+  .covenant-maths-rows > li {
+    padding: 1.4rem 0 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .covenant-maths-link {
+    transition: none;
+  }
+}
