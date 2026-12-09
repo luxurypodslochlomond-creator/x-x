@@ -360,6 +360,39 @@ html .climate-record[data-record-page="XEqualsX"] #x-equals-x .covenant-hero {
 #x-equals-x .covenant-future-strong { padding-top: .9rem; border-top: 2px solid rgb(var(--record-ink)); }
 #x-equals-x .covenant-future-origin { color: rgb(var(--record-ink) / .8); font-size: .9rem !important; }
 #x-equals-x .covenant-future-origin a { font-weight: 700; text-decoration: underline; text-decoration-color: rgb(var(--record-mark)); text-decoration-thickness: 2px; }
+/* ── THE DOORS, AS MARKS ──────────────────────────────────────────────────────
+   Two to a row under a thumb, three with read the hand. Each one is a drawing with a name
+   under it — the same grammar as the rooms band and the record's own foot — because a list
+   of underlined words is a leaflet and this page is the record's own statement. The whole
+   cell is the tap, so nothing here is smaller than a thumb, and the mark is drawn in the
+   band's own ink so it works on paper and on the bone sheet without a second rule. */
+#x-equals-x .covenant-mark-doors { margin-top: 1.15rem; }
+#x-equals-x .covenant-mark-doors-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid rgb(var(--record-ink) / .22);
+  border-left: 1px solid rgb(var(--record-ink) / .22);
+}
+#x-equals-x .covenant-mark-door {
+  display: flex; flex-direction: column; align-items: flex-start; gap: .45rem;
+  min-height: 6.4rem; padding: .9rem .85rem 1rem;
+  border-right: 1px solid rgb(var(--record-ink) / .22);
+  border-bottom: 1px solid rgb(var(--record-ink) / .22);
+  text-decoration: none; color: inherit;
+  transition: background-color 170ms ease, color 180ms ease;
+}
+#x-equals-x .covenant-mark-door-art { width: 2.05rem; height: 2.1rem; flex: none; color: inherit; }
+#x-equals-x .covenant-mark-door strong {
+  font-family: var(--font-record-ui); font-size: .8rem; font-weight: 700;
+  line-height: 1.2; letter-spacing: .03em;
+}
+#x-equals-x .covenant-mark-door span { font-size: .71rem; line-height: 1.45; color: rgb(var(--record-muted)); }
+#x-equals-x .covenant-mark-door:active,
+#x-equals-x .covenant-mark-door:hover { background: rgb(var(--record-ink)); color: rgb(var(--record-paper)); }
+#x-equals-x .covenant-mark-door:active span,
+#x-equals-x .covenant-mark-door:hover span { color: rgb(var(--record-paper) / .82); }
+@media (min-width: 30rem) {
+  #x-equals-x .covenant-mark-doors-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 #x-equals-x .covenant-inline-links { display: flex; flex-wrap: wrap; gap: 0 1.3rem; margin-top: .7rem; }
 #x-equals-x .covenant-inline-links a { display: inline-flex; align-items: center; min-height: 2.7rem; font-size: .84rem; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
 #x-equals-x .covenant-small-print { padding: 1.3rem 1.25rem; background: rgb(var(--record-paper) / .97); border-top: 1px solid rgb(var(--record-ink) / .18); }
@@ -455,9 +488,18 @@ html .climate-record[data-record-page="XEqualsX"] #x-equals-x .covenant-hero {
   html .climate-record[data-record-page="XEqualsX"] { background-color: rgb(var(--record-ink)); }
   body:has(.x-eq-phonebar) footer { padding-bottom: calc(5.25rem + env(safe-area-inset-bottom)); }
 }
+/* ── UNDER THE THUMB: THE DOORS ARE THE THUMB'S SIZE ─────────────────────────── */
+@media (max-width: 1023px) {
+  #x-equals-x .covenant-mark-door { min-height: 6.8rem; }
+  #x-equals-x .covenant-mark-door strong { font-size: .84rem; }
+  #x-equals-x .covenant-mark-door span { font-size: .75rem; }
+  /* The small print is still small print, but it is not a legal footnote on a ticket:
+     at .76rem on a phone it was the one part of the page a person had to pinch. */
+  #x-equals-x .covenant-small-print p { font-size: .8rem !important; line-height: 1.66 !important; }
+}
 @media (prefers-reduced-motion: reduce) {
   .x-eq-phonebar, .x-eq-layer,
-  #x-equals-x :is(.covenant-door, .covenant-door > svg) { transition: none; }
+  #x-equals-x :is(.covenant-door, .covenant-door > svg, .covenant-mark-door) { transition: none; }
 }
 html[data-tongue="th"] #x-equals-x :is(p, li) { line-height: 1.95 !important; overflow-wrap: normal; }
 @media print {
