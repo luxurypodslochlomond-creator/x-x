@@ -65,6 +65,19 @@ export default function XEqualsXTheMaths() {
 
         <XEqualsXMathsRows />
 
+        {/* ── THE HANDS THAT ARE NOT HERE YET ─────────────────────────────────────
+            Brian, 9 December: "not forgetting coming people bro either fuck how could we
+            forget that bro fuck but can't say that know what I mean." He is right that it
+            cannot be said as a dedication at the foot of a page — "for the people who come
+            after us" is the line every brochure ends on, and it costs nothing there.
+            But the bars above are counted in hands, and some of those hands are not born.
+            So it is not a sentiment bolted on at the end; it is the last term in the
+            arithmetic, which is where it is unanswerable. */}
+        <p className="covenant-maths-prose">
+          Not all of those hands are here yet. The last ones belong to people who haven’t
+          been born.
+        </p>
+
         <p className="covenant-maths-turn">
           So there is exactly one setting that keeps a thing whole: take nothing.
         </p>
