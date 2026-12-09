@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import XEqualsXOpening from '@/components/climate/XEqualsXOpening';
@@ -24,6 +24,24 @@ import '@/components/climate/x-equals-x-page.css';
 import '@/components/climate/x-equals-x-connections.css';
 
 export default function XEqualsX() {
+  const working = useRef(null);
+
+  // ── A LINK THAT ALREADY POINTS INTO THE WORKING STILL LANDS ───────────────────
+  // Folding the nine sections away would have quietly broken two links that are already
+  // out in the world: the machine's own note is reached from the AI answer above it, and
+  // the Base One room sends a reader to the AI question on this page by name. A link that
+  // opens a page and then stops at a closed drawer is worse than no link, so if the address
+  // arrives carrying an id that lives inside the working, the working opens itself and the
+  // reader is put where the link promised they would be.
+  useEffect(() => {
+    const id = window.location.hash.replace('#', '');
+    if (!id || !working.current) return;
+    const target = document.getElementById(id);
+    if (!target || !working.current.contains(target)) return;
+    working.current.open = true;
+    requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+  }, []);
+
   return (
     <div id="x-equals-x" className="covenant-page" data-record-technical>
       <XEqualsXOpening />
@@ -39,21 +57,58 @@ export default function XEqualsX() {
           arrived as an aside in the middle of the machinery.
           Nothing is rewritten and nothing is cut. The principle now stands where the mark is
           first shown: the position (the planet is not content), then the principle it rests
-          on (no life is disposable), then the evidence, then the tools. One move, and the
-          page stops explaining itself backwards. */}
+          on (no life is disposable), then — since 9 December — the person whose work it
+          follows, and then the working. One move, and the page stops explaining itself
+          backwards. */}
       <XEqualsXWhyTheName />
-      <XEqualsXStand />
-      {/* One breath of plain speech between the evidence and the tools: what the record
-          thinks a discovery is, in the record's own logic. Asked for by name on 3 December. */}
-      <XEqualsXDiscovery />
-      <XEqualsXArrangement />
-      <XEqualsXTheAIPoint />
-      <XEqualsXMachine />
+      {/* ── THE PERSON WHOSE WORK THIS FOLLOWS, BEFORE THE MACHINERY ───────────────
+          She was tenth, after the evidence, the discovery test, the tools, the AI answer and
+          the machine's note — so the one human reason the record exists arrived after six
+          bands of argument, as though the work were the conclusion of the reasoning rather
+          than the reason for it. She comes fourth now: the position, the principle, then the
+          woman whose life's work the principle was borrowed from, then the working.
+          Not a word of hers has been touched. Only the order she is met in. */}
       <XEqualsXJanineStory />
-      <XEqualsXOnRecord />
-      <XEqualsXPromises />
-      <XEqualsXSignalBand />
-      <XEqualsXCheck />
+      {/* ── THE WORKING, ONE TAP DEEP ───────────────────────────────────────────────
+          Brian, 9 December, after the wall: "you sure x=x page coolasfuck".
+          I was sure of the words and not of the shape. Fourteen bands is a page explaining
+          itself, and a page that explains itself for fourteen bands does not land however
+          good the sentences are — the evidence, the discovery test, the tools, the AI answer,
+          the machine's note, the counts, the promises, the signal band and the check were all
+          set at the same weight as the things that carry it, so nothing was louder than
+          anything else and the whole page read as a document rather than as a stand.
+          So the five that carry it stay in the open — the mark, the position, the principle,
+          the person, the purpose — and the nine that show the working sit under one honest
+          label, in their own order, kept whole. Nothing is deleted, nothing is reworded,
+          nothing is hidden: it is one tap, and the label says exactly what is behind it. */}
+      <section className="covenant-hold" aria-labelledby="the-working">
+        <div className="covenant-hold-inner">
+          <p className="covenant-kicker">The working · nine sections, kept whole</p>
+          <h2 id="the-working">Everything this page has to show for itself.</h2>
+          <p className="covenant-hold-lead">
+            The case and its sources. What this record counts as a discovery. How the tools are used, and the fair
+            question about the machine that helped type it. What is on the record now. What we promise, and how to
+            check every part of it. Nine sections, unchanged and in the order they were written.
+          </p>
+          <details className="covenant-hold-details" ref={working}>
+            <summary>Open the working</summary>
+            <div className="covenant-hold-body">
+              <XEqualsXStand />
+              {/* One breath of plain speech between the evidence and the tools: what the
+                  record thinks a discovery is, in the record's own logic. Asked for by name
+                  on 3 December. */}
+              <XEqualsXDiscovery />
+              <XEqualsXArrangement />
+              <XEqualsXTheAIPoint />
+              <XEqualsXMachine />
+              <XEqualsXOnRecord />
+              <XEqualsXPromises />
+              <XEqualsXSignalBand />
+              <XEqualsXCheck />
+            </div>
+          </details>
+        </div>
+      </section>
       <XEqualsXClosing />
       <div className="covenant-close">
         <Link to="/TogetherChangeClimate" className="covenant-btn">Open the record <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>

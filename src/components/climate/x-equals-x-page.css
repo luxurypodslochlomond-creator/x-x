@@ -667,3 +667,43 @@ html[data-tongue="th"] #x-equals-x :is(p, li) { line-height: 1.95 !important; ov
   #x-equals-x .covenant-tool-mark { grid-row: auto; padding-top: 0; }
   #x-equals-x .covenant-tool-body { margin-top: 0; }
 }
+
+/* ── THE WORKING, ONE TAP DEEP ──────────────────────────────────────────────────
+   The head of the working is a sheet like every other band, because it is a page of the
+   book and not a control: the same paper, the same red rule at its head, the same yellow
+   chip. What sits under it is the record's own drawer — the same <details> the provenance
+   notes use — so a reader can see that there is more and decide when to have it. The nine
+   bands inside bring their own paper and their own rules, which is why the body adds no
+   background of its own: it is a shelf, not a panel. */
+#x-equals-x .covenant-hold-inner {
+  background: rgb(var(--record-paper) / .97);
+  border-top: 3px solid rgb(var(--record-mark));
+  padding: 2.2rem 1.25rem;
+}
+#x-equals-x .covenant-hold-inner > * { max-width: 46rem; margin-inline: auto; }
+#x-equals-x .covenant-hold-inner h2 { color: rgb(var(--record-red)); margin-bottom: 1.1rem; }
+#x-equals-x .covenant-hold-inner .covenant-kicker {
+  display: inline-block; margin-bottom: .9rem; padding: .3rem .6rem;
+  background: rgb(var(--record-signal)); color: rgb(var(--record-ink));
+}
+#x-equals-x .covenant-hold-inner .covenant-kicker::before { display: none; }
+#x-equals-x .covenant-hold-lead { color: rgb(var(--record-ink) / .86); }
+#x-equals-x .covenant-hold-details { margin-top: 1.5rem; }
+#x-equals-x .covenant-hold-details > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 1rem .2rem;
+  border-top: 2px solid rgb(var(--record-ink));
+  border-bottom: 1px solid rgb(var(--record-ink) / .3);
+  font-family: var(--font-display); font-size: 1.15rem; letter-spacing: .04em;
+  cursor: pointer; list-style: none;
+}
+#x-equals-x .covenant-hold-details > summary::-webkit-details-marker { display: none; }
+#x-equals-x .covenant-hold-details > summary::after {
+  content: '+'; color: rgb(var(--record-mark)); font-size: 1.5rem; line-height: 1;
+}
+#x-equals-x .covenant-hold-details[open] > summary::after { content: '−'; }
+#x-equals-x .covenant-hold-details > summary:hover { color: rgb(var(--record-mark)); }
+#x-equals-x .covenant-hold-details > summary:focus-visible {
+  outline: 2px solid rgb(var(--record-signal)); outline-offset: 4px;
+}
+#x-equals-x .covenant-hold-body { margin-top: 1.6rem; }
