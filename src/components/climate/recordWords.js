@@ -1,63 +1,64 @@
-// ── TWO WORDS ABOUT PEOPLE, WRITTEN ONCE ───────────────────────────────────────
-// Brian, 17 November 2026: "should we change keepers word everywhere to custodians …
-// better word than checkers, that would resonate slightly bit for right reasons."
+// ── THREE WORDS ABOUT PEOPLE, AND THREE JOBS ───────────────────────────────────
+// Brian, 9 December 2026: "custodian and witness and host and checker? Need to simplify
+// this make sure simple clear." He is right, and the fault was ours: the record had grown
+// four nouns for three jobs, and the founder could not tell a reader which was which.
 //
-// KEEPER → CUSTODIAN. A keeper sounds like a person who holds something still, and the
-// record's role is not to hold the record still but to answer for it. CUSTODIAN is the word
-// museums and archives use: somebody who looks after a thing that is not theirs, on behalf
-// of people they will never meet. That sentence is the whole of this record's ethic.
+// The test for each word is not whether it sounds good. It is whether a host — Yale, the
+// Salata Institute, Columbia, CEEW — can read it once and know who they would have to
+// appoint. A host does not staff a "witness". It staffs a checker, because that is the
+// word its own people already use for reading a source and saying whether it holds.
 //
-// CHECKER → SIGNATORY → WITNESS. "Checker" sounded like a job at a barrier and invited the
-// one misreading this record must never allow: that these are the people who decide what is
-// true. "Signatory" was honest and legal but cold. Brian, 17 November: "witness is less
-// harsh than attestor and has truth associated and people will love it." He is right, and
-// the word only holds if the record says what was witnessed — the source, never the event.
-// A witness to a link that opened is telling the truth; a witness to a flood they never saw
-// would be telling a lie. So the role is WITNESS, the room is the witnesses’ room, and the
-// line on an entry still says who put it there and when it was checked.
+// ── THREE WORDS, THREE JOBS ────────────────────────────────────────────────────
+// HOST      the institution that carries the record: the cost, the workspace, the people.
+//           Janine's word, and the only one of the four that is not a person at a desk.
+//           A host carries the record; it never gets a say in what stands on it.
 //
-// ── RE-CHECKED, 26 NOVEMBER, AGAINST THE WORRY THAT THEY SOUND LIKE POWER ────────
-// Brian: "is keepers making us feel greedy or power bro … is it custodians and witnesses or
-// witnesses too strong." The worry is the right one and the answer is that these two words
-// are the two that carry no power at all.
+// CUSTODIAN the named person who signs an entry onto the record and answers for it.
+//           The archive word: somebody who looks after a thing that is not theirs, for
+//           people they will never meet. In law, duties and no title. Kept, because it is
+//           the one word here that cannot be read as ownership.
 //
-// A KEEPER holds something: a gatekeeper, a shopkeeper, a zoo's keeper. That is possession,
-// and it was the word to lose. A CUSTODIAN holds a thing that is not theirs, for people they
-// will never meet — in law they have duties and no title, and in Britain the custodian is
-// also the person who cleans the building. Neither reading is powerful. Greed has no route
-// in through it, because a custodian cannot own what they look after.
+// CHECKER   the person who reads the source, says what they saw, and puts their name under
+//           it. This replaces WITNESS. "Witness" was chosen on 17 November because it
+//           sounded less harsh, and it was defended again on 26 November as the humblest
+//           word on the page. The reasoning was sound and the word still failed the only
+//           test that matters now: it is not the word the host uses, so every conversation
+//           with a host began with a definition.
 //
-// WITNESS is not too strong, provided the record keeps its own rule: a witness says what was
-// witnessed — the source, never the event. On that rule the word is the humblest on the page,
-// because a witness decides nothing. They have no vote, no veto and no say in what is true;
-// they say what they saw and put their name under it. "Verifier" or "attestor" would claim
-// authority. Witness claims only eyes.
-//
-// The check found the vocabulary consistent in every label a reader sees, and two leaks of
-// the retired word, both now fixed: the Wire's authorship panel ("The keeper who signed it")
-// and the letter offered to a host ("a checker corps", "who keep it").
+// WHAT IS NOT LOST. The rule that made "witness" safe is kept and now stated with the word:
+// a checker checks the link, never the event. A checker who says "this page opened, on this
+// date, and here is what it said" is telling the truth. A checker who says "this flood
+// happened" would be telling a lie, and the record never asks them to. No vote, no veto, no
+// say in what is true. The humility lived in the definition, not in the noun.
 //
 // WHAT THESE CONSTANTS ARE NOT. They are not the data. The code still says keeper and
 // checker in field names, routes and function names (ClimateChecker.is_keeper,
 // /ClimateKeeperRoom, checkerQueue …), because renaming stored fields is a migration and a
 // migration is a day of risk for a word a reader never sees. This module is the one place
 // the *reader's* words live, so the next change of mind is one file and not eighty.
+
+export const HOST = 'host';
+export const HOSTS = 'hosts';
+
 export const CUSTODIAN = 'custodian';
 export const CUSTODIANS = 'custodians';
 export const CUSTODIANS_ROOM = 'Custodians’ room';
-
-// "Signed by" is what an entry carries; "witness" is what the person is called in a
-// sentence; "Witnesses" heads the list on the guest list.
-export const SIGNED_BY = 'Signed by';
-export const WITNESS = 'witness';
-export const WITNESSES = 'witnesses';
-export const WITNESSES_ROOM = 'Witnesses’ room';
-
-// Kept so older imports never break: the same role, the word it used to wear.
-export const SIGNATORY = WITNESS;
-export const SIGNATORIES = WITNESSES;
-
-// Capitalised where a list heading or a label needs it.
 export const CUSTODIANS_TITLE = 'Custodians';
-export const WITNESSES_TITLE = 'Witnesses';
-export const SIGNATORIES_TITLE = WITNESSES_TITLE;
+
+// "Signed by" is what an entry carries; "checker" is what the person is called in a
+// sentence; "Checkers" heads the list on the guest list.
+export const SIGNED_BY = 'Signed by';
+export const CHECKER = 'checker';
+export const CHECKERS = 'checkers';
+export const CHECKERS_ROOM = 'Checkers’ room';
+export const CHECKERS_TITLE = 'Checkers';
+
+// Kept so older imports never break: the same role, wearing the words it used to wear.
+// The retired nouns are aliases now — one job, one name in front of a reader.
+export const WITNESS = CHECKER;
+export const WITNESSES = CHECKERS;
+export const WITNESSES_ROOM = CHECKERS_ROOM;
+export const WITNESSES_TITLE = CHECKERS_TITLE;
+export const SIGNATORY = CHECKER;
+export const SIGNATORIES = CHECKERS;
+export const SIGNATORIES_TITLE = CHECKERS_TITLE;

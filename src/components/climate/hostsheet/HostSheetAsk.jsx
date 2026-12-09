@@ -30,10 +30,25 @@ export default function HostSheetAsk() {
         <li>Every payment that moves is printed on the ledger, with the fee taken on the way.</li>
         <li>We are asking one host rather than thousands of readers, because that is the honest shape of the cost.</li>
       </ul>
+      {/* ── THREE WORDS, SO NOBODY HAS TO ASK WHAT THEY MEAN ─────────────────────
+          The founder could not tell these apart, and he built the thing. A host reading the
+          same page will not work it out either, and will not ask — it will simply decide the
+          record is vague. So the three words are set down once, here, each with the one job
+          it does. Nothing else on the page needs to explain them. */}
+      <dl className="hostsheet-ask-note">
+        <dt><strong>Host</strong> — the institution that carries the record.</dt>
+        <dd>The cost, the workspace, the people. That is what we are asking for.</dd>
+        <dt><strong>Custodian</strong> — the person who signs an entry onto it.</dt>
+        <dd>Named on every entry, and answerable for it. They hold the record; they do not own it.</dd>
+        <dt><strong>Checker</strong> — the person who reads the source and says what they saw.</dt>
+        <dd>
+          A checker checks the link, never the event. No vote, no veto, no say in what is true.
+          The students a host brings in would do this work, and nothing else.
+        </dd>
+      </dl>
       <p className="hostsheet-ask-note">
-        What the money does not buy: any say over what stands on the record. Entries are checked by
-        the record&rsquo;s own custodians. A host carries the cost of the record being kept, and that
-        is the whole of the arrangement.
+        What the money does not buy: any say over what stands on the record. A host carries the cost
+        of the record being kept, and that is the whole of the arrangement.
       </p>
       <p className="hostsheet-doors">
         <Link to="/ClimateSupport">What it costs, in full</Link>

@@ -24,6 +24,11 @@
 .hostsheet-ask .hostsheet-kicker { color: rgb(var(--record-signal)); }
 .hostsheet-ask p { color: rgb(var(--record-paper) / .9); }
 .hostsheet-ask-note { margin-top: 1.2rem !important; padding-top: 1rem; border-top: 1px solid rgb(var(--record-paper) / .25); font-size: .86rem !important; line-height: 1.6 !important; color: rgb(var(--record-paper) / .72) !important; }
+/* The three words. A definition list, because that is what it is — and with the browser's
+   default indent taken off, so on a phone it reads as three lines and not as a staircase. */
+.hostsheet-ask-note dt { margin: 0 0 .15rem; font-size: .88rem; color: rgb(var(--record-paper)); }
+.hostsheet-ask-note dd { margin: 0 0 .8rem; padding: 0; }
+.hostsheet-ask-note dd:last-of-type { margin-bottom: 0; }
 
 .hostsheet-list { display: grid; gap: .7rem; margin: 1.1rem 0; padding: 0; list-style: none; }
 .hostsheet-list li { position: relative; padding-left: 1.15rem; font: 500 .92rem/1.55 var(--font-record-ui); color: rgb(var(--record-ink)); }
