@@ -11,7 +11,12 @@ export const COVENANT = {
   // So the small line now says what this page actually is (the principle), and one plain
   // sentence underneath says where the principle lives. No jargon, nothing to look up: a
   // child asking "what's this?" gets both answers in the first screen of a phone.
-  kicker: 'The principle behind the record',
+  // Brian, 9 December, late: "you sure principle right word bri?" He was right to stop on it.
+  // The word is right — x=x is a standard, not a place, and that is the whole distinction —
+  // but it was standing there as a label, "the principle behind the record", which is a
+  // contents-page word. It is a sentence now, and it answers the line under it: the record
+  // is kept BY this, and it is kept IN the Commons. Kept by, kept in. Nothing cut.
+  kicker: 'The principle the record is kept by.',
   title: 'THE COMMONS.',
   // The title stays whole for sharing; the opening gives its last word the signal colour.
   titleLead: 'THE',
