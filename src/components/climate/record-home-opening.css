@@ -21,6 +21,19 @@ html .climate-record.record-home-field .record-book {
   color: rgb(var(--record-paper));
   text-wrap: pretty;
 }
+/* ── THE DOOR TO THE PRINCIPLE, IN THE SAME BREATH AS THE EXPLANATION ─────────
+   It sits inside the sentence that says what the record is, not in a band of its own,
+   because a band here would be a second thing to read before the four rooms. The record's
+   signal yellow and a dotted rule underneath: the same hand the page uses for every other
+   way onward. */
+.record-home-page .record-home-principle {
+  display: block; margin-top: .55rem;
+  color: rgb(var(--cartoon-sun)); font-weight: 700;
+  text-decoration: underline; text-decoration-style: dotted; text-underline-offset: .28em;
+}
+.record-home-page .record-home-principle:focus-visible {
+  outline: 2px solid rgb(var(--cartoon-sun)); outline-offset: 4px;
+}
 .record-home-page .record-home-pass {
   display: flex;
   flex-wrap: wrap;

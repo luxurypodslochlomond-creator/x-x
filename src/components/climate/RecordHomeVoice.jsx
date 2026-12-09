@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import PeaceBell from '@/components/climate/PeaceBell';
 import ShareCardButton from '@/components/climate/ShareCardButton';
 import { buildRecordShareCard } from '@/components/climate/shareCardImage';
@@ -45,6 +46,16 @@ export default function RecordHomeVoice({ copy }) {
             burying the page. The sentence is enough. The page behind it is the proof. */}
         <p className="record-header-type mx-auto mt-3 max-w-[54ch] text-sm leading-relaxed text-record-bone/85 lg:text-base">
           {copy.sub}
+          {/* ── THE ONE LINE THAT JOINS THIS PAGE TO THE MARK ───────────────────────
+              Brian, 9 December: "feels disconnected to the commons the site record im getting
+              mixed up which is which." The two pages had no door between them on the way in —
+              x = x was reachable only from the foot of the record, which is not where a
+              newcomer looks, and nothing on this page named the principle behind it.
+              So the answer to "what is this?" now carries the answer to "why is it like
+              this?" in the same breath, and the second half is the door to it. */}
+          <Link to="/XEqualsX" className="record-home-principle">
+            The principle behind it is <span translate="no">x = x</span> →
+          </Link>
         </p>
         {/* ── ONE DOOR, AND EVERY ROOM BEHIND IT ────────────────────────────────────
             There were two yellow plates here, and the second one — "Post to LinkedIn" —

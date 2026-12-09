@@ -18,6 +18,12 @@ export default function XEqualsXOpening() {
           {COVENANT.titleLead} <span className="covenant-front-line-mark">{COVENANT.titleMark}</span>
         </p>
         <p className="covenant-purpose-line">{COVENANT.distinction}</p>
+        {/* ── WHERE THE PRINCIPLE LIVES ─────────────────────────────────────────────
+            One sentence, in the first screen of a phone, so a reader is never left holding
+            the record's name and wondering which page they are on. x = x is the principle;
+            the Commons is the record it is kept in; the sentence then says, in words a child
+            can carry, what the record is for. */}
+        <p className="covenant-place-line">{COVENANT.place}</p>
         <div className="covenant-hero-context">
           <div className="covenant-hero-statement">
             <blockquote className="covenant-voice">“Together we can change the course of climate change.”</blockquote>

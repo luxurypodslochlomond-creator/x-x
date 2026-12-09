@@ -99,6 +99,19 @@ html .climate-record[data-record-page="XEqualsX"] #x-equals-x .covenant-hero {
 }
 /* One word in the record's yellow, the way the record's own name carries one. */
 #x-equals-x .covenant-front-line-mark { color: rgb(var(--record-signal)); }
+/* ── WHERE THE PRINCIPLE LIVES, IN ONE SENTENCE ────────────────────────────────
+   Sentence case on the painting rather than the tracked capitals above it, because this
+   is not a headline — it is the answer to a question a reader is actually holding, and an
+   answer set in capitals reads as a slogan being shouted at them. Two lines on a handset,
+   one on a desk, and it is the last thing before the quotation. */
+#x-equals-x .covenant-place-line {
+  margin-top: .9rem; max-width: 46ch;
+  font-family: var(--font-body);
+  font-size: clamp(.92rem, 3.1vw, 1.05rem) !important;
+  line-height: 1.55 !important;
+  color: rgb(var(--record-paper) / .93);
+  text-shadow: 0 1px 14px rgb(var(--record-ink) / .92);
+}
 #x-equals-x .covenant-purpose-line {
   margin-top: .7rem;
   font-family: var(--font-record-ui);
