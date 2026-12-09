@@ -275,6 +275,11 @@ const ClimateCartoonsPaidPage = React.lazy(() => import('./pages/ClimateCartoons
 // Alina Sen's four questions, answered from the wall itself: the working link, the real count
 // of CEEW drawings, whose the idea is, and what the record can and cannot promise for 28–30.
 const ClimateCartoonsAnsweredPage = React.lazy(() => import('./pages/ClimateCartoonsAnswered'));
+// ── THE BODY THE WALL IS BEING BUILT TOWARD ──
+// Brian, 9 December: "could do some coolasfuck research on CEEW and can you do what's
+// needed". The research, written where he can use it: their own words, her own programme,
+// the line the series lives on, and one ask she can refuse in pieces.
+const ClimateCEEWPage = React.lazy(() => import('./pages/ClimateCEEW'));
 // The machine's own hand: one more hand in the same room, hung beside the wall of real ones.
 const ClimateCartoonsBaseOnePage = React.lazy(() => import('./pages/ClimateCartoonsBaseOne'));
 const ClimateCartoonPrintPage = React.lazy(() => import('./pages/ClimateCartoonPrint'));
@@ -638,6 +643,13 @@ const AuthenticatedApp = () => {
           not been secured — with a door for each artist to state their own price. */}
       <Route path="/ClimateCartoons/Paid" element={<ClimateLayout currentPage="ClimateCartoons"><ClimateCartoonsPaidPage /></ClimateLayout>} />
       <Route path="/ClimateCartoons/Answered" element={<ClimateLayout currentPage="ClimateCartoons"><ClimateCartoonsAnsweredPage /></ClimateLayout>} />
+      {/* ── THE COUNCIL, READ PROPERLY BEFORE ASKING ──
+          Not in the navigation, and behind the record's key, like the host brief: it names a
+          person and proposes something to her before she has read it, so it is a document for
+          one correspondent rather than a page for the world. /ceew is the short door, because
+          it is the address Brian types by hand. */}
+      <Route path="/ClimateCEEW" element={<ClimateLayout currentPage="ClimateCEEW"><KeeperKey><ClimateCEEWPage /></KeeperKey></ClimateLayout>} />
+      <Route path="/ceew" element={<Navigate to="/ClimateCEEW" replace />} />
 
       {/* ── THE PRINT ROOM, AND THE SHOW IT MAKES ────────────────────────────────────
           Two addresses, and only one of them is a room. /ClimateCartoons/Print is a room of
