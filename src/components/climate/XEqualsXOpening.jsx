@@ -17,7 +17,6 @@ export default function XEqualsXOpening() {
         <p className="covenant-front-line">
           {COVENANT.titleLead} <span className="covenant-front-line-mark">{COVENANT.titleMark}</span>
         </p>
-        <p className="covenant-purpose-line">{COVENANT.distinction}</p>
         {/* ── WHERE THE PRINCIPLE LIVES ─────────────────────────────────────────────
             One sentence, in the first screen of a phone, so a reader is never left holding
             the record's name and wondering which page they are on. x = x is the principle;
@@ -25,10 +24,7 @@ export default function XEqualsXOpening() {
             can carry, what the record is for. */}
         <p className="covenant-place-line">
           {COVENANT.place}{' '}
-          <a href="#the-maths">Why it is written as an equation ↓</a>
-        </p>
-        <p className="covenant-place-line">
-          <a href="#the-maths" className="covenant-maths-jump">Why the mark is an equation →</a>
+          <a href="#the-maths" className="covenant-maths-jump">Why it is an equation ↓</a>
         </p>
         <div className="covenant-hero-context">
           <div className="covenant-hero-statement">

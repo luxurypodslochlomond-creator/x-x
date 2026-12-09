@@ -30,12 +30,8 @@ export default function XEqualsXTheMaths() {
           nothing, because they want it used.
         </p>
         <p className="covenant-maths-prose">
-          It reaches one person. That person passes it on, and something in the middle takes a
-          small share to carry it. Fair enough — it did the carrying. Nobody argues with that.
-        </p>
-        <p className="covenant-maths-prose">
-          But the next person passes on what’s left, and the share comes off that. Then off what’s
-          left of that. Ten hands later there is almost nothing to pass on, and not one person in
+          It passes hand to hand, and each hand takes a small share to carry it. Fair enough.
+          But the share comes off what’s left, and then off what’s left of that — and nobody in
           the chain stole a thing.
         </p>
 
@@ -63,24 +59,18 @@ export default function XEqualsXTheMaths() {
         </div>
 
         <p className="covenant-maths-prose">
-          This is school arithmetic. It isn’t clever and it isn’t new, and that’s the whole reason
-          to trust it. It’s the sum almost every platform on earth is quietly hoping you never do.
+          This is school arithmetic. It isn’t clever and it isn’t new, and that is the whole
+          reason to trust it.
         </p>
 
         <XEqualsXMathsRows />
 
         <p className="covenant-maths-turn">
-          So there is exactly one setting that keeps a thing whole: take nothing. Not a small
-          amount. Not a fair amount. Nothing.
+          So there is exactly one setting that keeps a thing whole: take nothing.
         </p>
         <p className="covenant-maths-prose">
-          That is all <span translate="no">x=x</span> is. Not that this record is good. That it
-          takes no term from what people give each other. No ads. No paid placement. No ranking
+          That is all <span translate="no">x=x</span> is. No ads. No paid placement. No ranking
           for money. Sources named, artists credited, corrections in the open.
-        </p>
-        <p className="covenant-maths-prose">
-          A commons doesn’t need to be noble. It needs to be the one room where the arithmetic
-          isn’t quietly running against the person standing in it.
         </p>
 
         <p className="covenant-maths-scope">
@@ -90,10 +80,7 @@ export default function XEqualsXTheMaths() {
           cost money, and this record has to account for that rather than wish it away.
         </p>
       </div>
-
-      <div className="covenant-maths-figure">
-        <XEqualsXMathsRows />
-      </div>
     </section>
+
   );
 }

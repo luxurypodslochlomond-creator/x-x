@@ -22,7 +22,7 @@ export const COVENANT = {
   titleLead: 'THE',
   titleMark: 'COMMONS.',
   distinction: 'Not a feed. A commons.',
-  place: 'The Commons is the record it is kept in: what is happening to the world, what is working, and who is doing something about it.',
+  place: 'The record it is kept in: what is happening, what is working, what we do about it.',
   meaning: 'Name the harm. Share the evidence. Organise the response.',
   limit: 'No ads. No paid placement. No ranking for money. Sources stay named.',
   dedication: 'For the planet. For the people who come after us.',
