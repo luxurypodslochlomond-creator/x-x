@@ -34,7 +34,10 @@ const SECTIONS = [
     body: [
       'UF51 CIC, a community interest company in Scotland. The record is kept by named custodians rather than by an algorithm: people whose names stand on the roll, who check what is sent in, and who say yes or not yet to every entry that goes up.',
       'Every decision to hold something back is written down with the reason, so the next custodian finds a decision rather than a gap. The reason a person gave is kept even when it is later overturned.',
+      'Three words are used, and only three. A custodian signs an entry onto the record and is named on it, so a reader always has a person to hold to the claim. A checker reads the source behind an entry and signs a note saying what it actually says — the link, not the event. A host is the institution that carries the cost of keeping the record online, and has no say in what stands on it.',
+      'Checking and signing are deliberately kept apart: the person who vouches for an entry is never the only person who has read its source. A checker holds no veto and casts no vote. Their note is published beside the entry, and it is the note that makes the entry arguable.',
     ],
+    link: { to: '/ClimateFellows', label: 'What a checker does, and how one is invited' },
   },
   {
     number: '03',
@@ -113,8 +116,8 @@ export default function ClimateForReview() {
       </h1>
 
       <p className="mb-8" style={{ ...reading, fontSize: '17px', lineHeight: 1.7, color: '#2b2622' }}>
-        Six questions are asked of this record by everybody whose job is to decide whether to believe it.
-        They are answered here in one place, in that order, and every answer opens the room where the
+        The same questions are asked of this record by everybody whose job is to decide whether to believe it.
+        They are answered here in one place, in order, and every answer opens the room where the
         evidence for it lives.
       </p>
 
