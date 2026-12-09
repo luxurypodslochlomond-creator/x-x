@@ -16,7 +16,7 @@ export function clock(seconds) {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 }
 
-function sizeLabel(bytes) {
+export function bytesLabel(bytes) {
   if (!bytes) return '';
   const mb = bytes / 1048576;
   return `${mb >= 100 ? Math.round(mb) : mb.toFixed(1)} MB`;
@@ -27,7 +27,7 @@ function sizeLabel(bytes) {
 export async function readMasterSpec(file) {
   const name = (file?.name || '').toLowerCase();
   const ext = (name.split('.').pop() || '').toUpperCase();
-  const size = sizeLabel(file?.size);
+  const size = bytesLabel(file?.size);
 
   try {
     const head = new Uint8Array(await file.slice(0, 65536).arrayBuffer());
@@ -68,12 +68,14 @@ export async function readMasterSpec(file) {
         // The rate is handed back as a number as well as in the sentence, because the page
         // compares it with what the listener's own machine can actually play and says the
         // difference out loud. Nobody has ever been told that difference before.
-        return { spec: parts.join(' · '), seconds, rate: fmt.sampleRate || null };
+        // The byte count comes back with the rest of the truth, so the page can print what
+        // the artist's own machine weighed and set it beside what the record's copy weighs.
+        return { spec: parts.join(' · '), seconds, rate: fmt.sampleRate || null, bytes: file?.size || null };
       }
     }
   } catch {
     // Falls through to the honest short answer below.
   }
 
-  return { spec: [ext, size].filter(Boolean).join(' · '), seconds: null, rate: null };
+  return { spec: [ext, size].filter(Boolean).join(' · '), seconds: null, rate: null, bytes: file?.size || null };
 }

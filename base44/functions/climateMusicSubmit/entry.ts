@@ -140,6 +140,22 @@ The works inside it, as the selector listed them (a set only): ${String(data.tra
 
     const record = await base44.asServiceRole.entities.ClimateTrack.create(recordData);
 
+    // ── WHAT ARRIVED, WEIGHED ────────────────────────────────────────────────────
+    // The record tells the artist that the file they gave is the file it serves. A promise
+    // nobody can check is worth nothing, so the copy is asked how big it is and that count
+    // goes back to the artist's own page, where their machine's count is already known.
+    // Only the count is read: the master is never downloaded here, never opened, never
+    // touched. If the question cannot be answered the answer is nothing at all, because a
+    // number guessed would be worse than no number.
+    let storedBytes: number | null = null;
+    try {
+      const weighed = await fetch(audioUrl, { method: 'HEAD' });
+      const length = weighed.headers.get('content-length');
+      if (weighed.ok && length && /^\d+$/.test(length)) storedBytes = Number(length);
+    } catch (weighError) {
+      console.error('climateMusicSubmit: could not weigh the master:', weighError.message);
+    }
+
     // 3. A keeper is told only when a person is actually needed, so "held" never means "forgotten".
     //    The way back is built from the app's own public address as the server sets it — never a
     //    temporary platform host, which must not stand in front of a review panel.
@@ -171,7 +187,7 @@ The works inside it, as the selector listed them (a set only): ${String(data.tra
       }
     }
 
-    return Response.json({ success: true, id: record.id, status, flagged, kind, ai_assessment: aiAssessment });
+    return Response.json({ success: true, id: record.id, status, flagged, kind, ai_assessment: aiAssessment, stored_bytes: storedBytes });
   } catch (error) {
     return Response.json({ error: error.message }, { status: 500 });
   }
