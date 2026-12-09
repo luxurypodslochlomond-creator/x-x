@@ -69,7 +69,7 @@ const ROOM_DESCRIPTIONS = {
   ClimateRoll: 'The people who check this record, in their own words.',
   ClimateFounder: 'Why this record exists, in the founder’s own words — and in whose honour it is kept.',
   ClimateSupport: 'How the record is paid for, said in the open. Money never buys a place on it.',
-  XEqualsX: 'x=x. The Commons. Crisis, solutions and actions. A public climate commons with sources, credits and corrections.',
+  XEqualsX: 'x=x. No life is disposable. The principle behind The Commons: equal dignity, sources you can follow, and the same scrutiny applied to us.',
 };
 
 // Public navigation stays the same for every reader. Reviewer access belongs in the footer.

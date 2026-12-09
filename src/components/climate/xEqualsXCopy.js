@@ -26,7 +26,7 @@ export const COVENANT = {
 export const COVENANT_ENTRY = { id: 'x-equals-x', title: `x=x — ${COVENANT.title}` };
 
 export const COVENANT_SHARE =
-  `x=x — ${COVENANT.title} Not a feed, a commons. Climate evidence and the work being done about it, guided by Janine Selendy’s work: crises, solutions and actions, with sources to follow, artists credited and corrections visible. No advertising, no paid placement, no ranking for money. Built by a person and a machine called BASE 1. Automatic screening is not independent verification. Free to read, no account needed.`;
+  'x=x. No life is disposable. Equal dignity is the principle; evidence is how claims are tested. The Commons puts climate sources, art and practical responses within reach. No advertising or paid placement. Artists keep their credit. Corrections stay visible. Built with BASE 1 (AI), with people responsible. No claim of zero impact or independent verification by a machine. Following Janine Selendy’s work. Free to read, no account needed.';
 
 export const COVENANT_TERMS = [
   { number: '01', title: 'Keep the source.', plain: 'Name the work and link to where it came from.' },

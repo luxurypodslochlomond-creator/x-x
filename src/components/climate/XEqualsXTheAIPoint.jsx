@@ -31,19 +31,19 @@ import { Link } from 'react-router-dom';
 const PARTS = [
   {
     head: 'What it did.',
-    body: 'It typed. It drafted sentences I then cut, argued with or threw away. It read sources back to me, screened incoming entries for spam and harm, and carried the record into languages I cannot read myself. That is a long list of work, and not one item on it is authorship.',
+    body: 'BASE 1 helped build the platform, drafted text, summarised sources, screened submissions, and assisted translation. Those contributions are disclosed. A generated sentence is not evidence; people remain responsible for the words they publish.',
   },
   {
     head: 'What it did not do.',
-    body: 'It did not decide what goes on the record. A drawing sent to the wall is always written as a draft and waits for a keeper. An entry of any other kind is screened by BASE 1 and, if nothing in it is flagged, stands on the record without a person reading it first — that limit is printed on the method page rather than hidden here. Automatic clearance is not a signature. It cannot sign, it holds no stake, and it is not a source — and where its words are kept, they are kept apart from a person’s and labelled as its own.',
+    body: 'A machine cannot give a human sign-off. Drawings wait for a custodian. Other entries may pass automatic screening and appear before a person reads them; the method discloses that limit. Automatic clearance is not verification or a signature. Machine readings of drawings are kept apart from the artist’s own words and labelled.',
   },
   {
-    head: 'Why that is not a contradiction.',
-    body: 'This record is against extraction: of people’s work, of their data, of the planet. It is not against tools. A pen did not write the letter and a word processor did not write the book. What turns a tool into an extractor is who holds the authority at the end of it, and whether anybody can be argued with. Here somebody can: a person answers for this page and the intelligence that helped is named on it, the code is public, and every entry is meant to carry its sources — the ones that do not are marked as gaps rather than quietly kept.',
+    head: 'What naming a tool does not settle.',
+    body: 'Using a tool does not put us outside the problems this page names. AI has material costs and contested data and labour practices; this page cannot certify the whole supply chain. Naming the tool and keeping a person accountable are obligations, not proof of innocence.',
   },
   {
     head: 'The cost we are not hiding.',
-    body: 'Running a model uses electricity, and a record about the climate does not get to pretend its tools are weightless. We have no measured figure for what building this used, and we will not invent one. What we can say is that a tool with a cost should be spent on work worth the cost, and named every time it is used.',
+    body: 'Running models and hosting this record use electricity. We have no measured energy, water or emissions footprint for building or operating it, so we cannot claim a saving or call it impact-free. Its purpose does not cancel that cost.',
   },
   {
     head: 'The test I would offer.',
@@ -64,7 +64,7 @@ export default function XEqualsXTheAIPoint() {
             where a reader can count them. The word is hidden from a screen reader because
             the sentence below it already opens with it; nothing is said twice aloud. */}
         <div className="covenant-ai-answer">
-          <p className="covenant-ai-yes" aria-hidden="true">Yes.</p>
+          <p className="covenant-ai-yes" aria-hidden="true">Check.</p>
           <p className="covenant-ai-line">
             It is the first question in the room and the last one in the email, and it deserves a straight answer
             instead of a paragraph about tools. This record was built with BASE 1, and it is used to search, screen

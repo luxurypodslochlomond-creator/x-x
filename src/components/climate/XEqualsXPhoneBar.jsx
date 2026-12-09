@@ -28,7 +28,7 @@ export default function XEqualsXPhoneBar() {
   const [shown, setShown] = useState(false);
 
   useEffect(() => {
-    const hero = document.querySelector('#x-equals-x .covenant-hero');
+    const hero = document.querySelector('#x-equals-x .principle-opening');
     if (!hero) return;
     const observer = new IntersectionObserver(([entry]) => {
       setShown(!entry.isIntersecting && entry.boundingClientRect.bottom <= 0);
