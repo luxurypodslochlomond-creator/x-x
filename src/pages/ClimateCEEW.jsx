@@ -1,6 +1,7 @@
 import React from 'react';
 import ClimateRecordShell from '@/components/climate/ClimateRecordShell';
 import CopyLine from '@/components/climate/CopyLine';
+import CeewWallPreview from '@/components/climate/ceew/CeewWallPreview';
 import { RECORD_HOME } from '@/components/climate/recordAddress';
 
 // ── THE BODY THE WALL IS BEING BUILT TOWARD ──────────────────────────────────
@@ -78,7 +79,7 @@ const ASK = [
   {
     n: '03',
     title: 'If a line exists for it, the cartoonists paid',
-    body: 'Outreach is 3.60% of their focus-area spend. A cartoon series already lives inside that line. The record prints every payment in the open, with the fee taken on the way, so CEEW would see exactly where the money went and to whose hand. This is the only part of the ask that is about money, and it is about theirs reaching an artist, not ours reaching us.',
+    body: 'If a line exists for it, CEEW pays its own cartoonists from it — not us. The record never sends money into India: it prints the payment in the open, with the fee and the date, exactly as it prints its own. That single decision keeps the room out of a foreign contribution, out of a cross-border transfer, and out of anybody’s compliance file, and it is why the money part of this ask is the easiest one to say yes to.',
   },
 ];
 
@@ -87,6 +88,45 @@ const NOT_CLAIMED = [
   'That CEEW is a collective of the record. The cartoonists are a collective. An institution is an institution, and calling it something warmer is the kind of flattery that gets a first letter filed.',
   'That CEEW funds the record, or has been asked to. They have not.',
   'That Alina has agreed to anything. She has answered four questions and been generous with her time. That is all, and it is enough to write to her.',
+];
+
+// ── WHAT THE ARTIST KEEPS ────────────────────────────────────────────────────
+// Brian, 9 December: "artists looked after bro in terms of best on earth for them to get
+// noticed for right reasons". So this is written as a promise a cartoonist could hold the
+// record to, not as a warm sentence about valuing artists. Every line is a rule the wall
+// already keeps, and the one that is law is named as law.
+const ARTIST = [
+  'Your drawing stays yours. Nothing is assigned, nothing is signed over, and there is no form that takes it from you.',
+  'Your name is printed on it, spelled the way you spell it, and never after anybody else’s. If the name is wrong, it is wrong in public and gets fixed in public.',
+  'What the drawing is for is printed in your own words, quoted, and the record never writes that line for you.',
+  'Nothing is re-drawn, restyled, recoloured or cropped into a different meaning. What hangs on the wall is the file you sent.',
+  'No machine’s reading of your drawing is ever printed as your words. If the record’s machine has a reading, it is labelled as the machine’s and kept apart from yours.',
+  'You can ask for it to come down, and it comes down the same day, and the record says it came down instead of going quiet about it.',
+  'Nobody pays to be on the wall, nothing on the wall is ever sold, and no drawing is ever put behind a sign-in or an account.',
+];
+
+// ── THE FOUR QUESTIONS INDIA PUTS IN FRONT OF THIS ──────────────────────────
+// Alina raised it and she is right to: there is legislation over there, and a UK community
+// interest company turning up with a good idea and a cheque is exactly how a good idea becomes
+// somebody else's compliance problem. Named plainly, with what the record does about each —
+// and with the one decision that takes three of the four off the table entirely.
+const INDIA = [
+  {
+    title: 'The Foreign Contribution (Regulation) Act',
+    body: 'Foreign money reaching an Indian hand is regulated, and since 2020 more tightly: contributions confined to one designated account, sub-granting to other organisations prohibited, administrative costs capped. CEEW is FCRA-registered, which means it can receive foreign money, and also means its finance office carries the compliance on every rupee of it. The whole question turns on one distinction that is theirs to draw and not ours: whether money from us is a gift, which is a contribution, or an invoice, which is payment for work. It has to be answered by their advisers, in writing, before anything is sent.',
+  },
+  {
+    title: 'The Digital Personal Data Protection Act, 2023',
+    body: 'It reaches a foreign platform that handles the personal data of people in India, which is exactly what a submission form does the moment it takes a cartoonist’s email address. So the address is asked for with its purpose written on the form, it is used for nothing but reaching that person about that drawing, only a keeper can read it back, and it is deleted on request. Nothing else about a contributor is collected: no phone, no address, no account, and no tracking of any kind.',
+  },
+  {
+    title: 'India’s Copyright Act, 1957, section 57',
+    body: 'The author’s special rights — to be named, and to stop the work being distorted — survive assignment. An Indian cartoonist keeps their name and the integrity of their drawing even after the copyright has been signed away. So the wall’s rule about names and about never altering a drawing is not generosity on our part: it is their own law, printed.',
+  },
+  {
+    title: 'What On Earth!® is a registered mark',
+    body: 'It belongs to CEEW. It is never used as the wall’s own name, never turned into a section heading, never put on anything the record makes, and never reproduced without the ® kept and their credit beside it. The wall names the series only where it is describing the series.',
+  },
 ];
 
 const NOTE = `A note to Alina Sen, CEEW
@@ -99,13 +139,17 @@ One thing I did not say clearly, and want to say plainly now.
 
 What On Earth! is the closest thing I have seen to what this record is for. A cartoon series about sustainability, made to be understood by anyone, with a name on every drawing. The wall does the same thing with two additions and one removal. Each drawing gets a permanent address, so it can still be cited in ten years. Each drawing prints the entry it answers, so a reader can follow it to the source. And nothing comes down when a campaign ends.
 
+It is not an empty room either. The wall already carries 32 drawings from Nigeria, the DRC, Egypt and Tanzania, every one with the artist's name on it and a link to where it was first published. What On Earth! would be standing beside them rather than filling a gap.
+
+One more thing, and it is the part that matters most to me. I am not going to send money into India. If there is a line for paying cartoonists, it should be yours, paid by you, and the record will print the payment in the open so anyone can see where it went. What crosses the border is a link, not a transfer. I would rather the room open with nothing in it than open with a compliance question attached to your name.
+
 The ask is small, and you can refuse any part of it.
 
 1. A room on the wall for the series, with CEEW credited on every drawing and a link to where each was first published. Nothing of yours is carried without your word, and any drawing comes down the same day you ask.
 
 2. One person's name beside the room, yours or whoever you name, so a reader can hold a person to it rather than a logo.
 
-3. If a line exists for it, the cartoonists paid. The record prints every payment in the open, with the fee taken on the way, so you would see exactly where it went and to whose hand.
+3. If a line exists for it, the cartoonists paid, by CEEW, from your own outreach budget. I will not send money across a border and put your finance office in the middle of it. The record prints the payment in the open, with the fee and the date, so you would see exactly where it went and to whose hand.
 
 I am not asking CEEW to endorse the record, to fund it, or to be called a partner. Nothing is signed, so I will not use a word that suggests something is. The record prints what it has not got, in public, on the same page as what it has. That is the only reason it is worth an institution's time.
 
@@ -138,7 +182,7 @@ export default function ClimateCEEW() {
       eyebrow="For Alina Sen · Communications Fellow, CEEW"
       marker="Read from their own pages, 9 December 2026 · nothing here is claimed on their behalf"
       title="CEEW"
-      statement="The Council on Energy, Environment and Water, in its own published words: what it says it is, what Alina Sen already runs there, the line the series lives on, and the one ask — small enough that she can say no to any part of it and still say yes to the rest."
+      statement="The Council on Energy, Environment and Water, in its own published words: what it says it is, what Alina Sen already runs there, the room she would be joining, what the artist keeps, the four questions India's own law puts in front of it, and the one ask — small enough that she can say no to any part of it and still say yes to the rest."
       returnTo="/ClimateCartoons"
       returnLabel="Back to the wall"
       footer="Written for one correspondent, and kept behind the record's key for that reason. If she says yes, the room goes on the wall and her name goes on it. If she says no, this page stays here as the record of having read them properly before asking."
@@ -239,7 +283,75 @@ export default function ClimateCEEW() {
         </p>
       </Section>
 
-      <Section n="04" title="The one ask, in three parts">
+      <Section n="04" title="The room she would be joining">
+        <p>
+          Not an empty room asking India for content. The wall already carries thirty-two drawings, sent in by
+          Francis Umendu Odupute from the CartoonAFRICA and CAIB SDG campaigns: Nigeria, the DRC, Egypt, Tanzania,
+          every one with the artist’s own name on it, the campaign it came from, the country it was drawn in, and a
+          link to where it was first published.
+        </p>
+        <div className="mt-1">
+          <CeewWallPreview />
+        </div>
+        <p>
+          So the question on the table is not whether a wall of climate cartoons works. It is whether What On
+          Earth! should stand beside these — which is a smaller question, and a fairer one to be asked.
+        </p>
+      </Section>
+
+      <Section n="05" title="What the artist keeps">
+        <p>
+          Written as promises a cartoonist could hold the record to, not as a sentence about valuing artists. Every
+          one of them is a rule the wall already keeps.
+        </p>
+        <ul className="border-2 border-[#141210] divide-y divide-[#141210]/12 mt-1">
+          {ARTIST.map((line) => (
+            <li key={line} className="px-3 py-2.5 text-[11.5px] lg:text-[12.5px] font-mono leading-relaxed text-[#141210]">
+              {line}
+            </li>
+          ))}
+        </ul>
+        <p>
+          And getting noticed, which is the part an artist is actually owed: every drawing has its own address, so
+          it can be printed for a classroom, hung in a hall, or cited by a paper — and cited again in ten years,
+          which a post cannot be.
+        </p>
+      </Section>
+
+      <Section n="06" title="Before a single rupee moves">
+        <p>
+          Alina raised it and she is right to. Four things sit between a good intention and a paid cartoonist in
+          India, and not one of them is ours to decide.
+        </p>
+        <div className="border-2 border-[#141210] divide-y divide-[#141210]/15 mt-1">
+          {INDIA.map((law) => (
+            <div key={law.title} className="px-3 lg:px-4 py-3">
+              <h3 className="text-[11.5px] lg:text-[12.5px] font-black font-mono uppercase tracking-wide text-[#141210]">{law.title}</h3>
+              <p className="text-[11.5px] lg:text-[12.5px] font-mono leading-relaxed text-[#3a342c] mt-1.5">{law.body}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-1">
+          All four collapse into one decision, and it is the decision this page makes:{' '}
+          <strong>the record never sends money into India.</strong> CEEW pays its own cartoonists from the outreach
+          line it already holds, and the record prints the payment as a fact CEEW confirms, with the fee and the
+          date, exactly as it prints its own. No foreign contribution, no cross-border transfer, no sub-grant, no
+          reverse-charge question, nothing for anybody’s finance office to be nervous about. What crosses the border
+          is a link.
+        </p>
+        <p>
+          And if CEEW would rather not pay at all: the room still stands, the drawings go up unpaid, and the wall
+          says so in plain words rather than pretending otherwise. A wall that only works when money is behind it is
+          a campaign, and this is not one.
+        </p>
+        <p className="text-[11px] font-mono leading-relaxed text-[#5a5246] border-l-4 border-l-[#141210]/25 pl-3">
+          None of this is legal advice and none of it is our call. CEEW's own finance and legal people answer it,
+          and their answer goes on this page in their words, so that nobody has to remember it correctly in a
+          meeting six weeks later.
+        </p>
+      </Section>
+
+      <Section n="07" title="The one ask, in three parts">
         <p>Each part can be refused on its own. None of them requires her to sign anything.</p>
         <div className="border-2 border-[#141210] divide-y divide-[#141210]/15 mt-1">
           {ASK.map((a) => (
@@ -254,10 +366,10 @@ export default function ClimateCEEW() {
         </div>
       </Section>
 
-      <Section n="05" title="What this page does not claim">
+      <Section n="08" title="What this page does not claim">
         <p>
-          Printed before the ask rather than after it, because an institution reads for the overstatement first
-          and stops at the first one it finds.
+          Printed beside the ask rather than buried under it, because an institution reads for the overstatement
+          first and stops at the first one it finds.
         </p>
         <ul className="space-y-2">
           {NOT_CLAIMED.map((line) => (
@@ -275,7 +387,7 @@ export default function ClimateCEEW() {
         </p>
       </Section>
 
-      <Section n="06" title="The note, ready to send">
+      <Section n="09" title="The note, ready to send">
         <p>
           Short, courteous, one ask repeated in three small pieces, and no account of what any of this has cost.
           That last part is not modesty. She has thirty years in communications and will read a hard-luck letter
