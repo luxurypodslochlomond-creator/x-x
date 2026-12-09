@@ -26,6 +26,7 @@ import RecordSectionHeading from '@/components/climate/RecordSectionHeading';
 import RecordStandfirst from '@/components/climate/RecordStandfirst';
 import RecordAddBand from '@/components/climate/RecordAddBand';
 import RecordRoomAdd from '@/components/climate/RecordRoomAdd';
+import RecordTheRuleBand from '@/components/climate/RecordTakeNothingBand';
 import { RoomMarkSolution, RoomMarkCrisis, RoomMarkGroups } from '@/components/climate/RoomMarks';
 import '@/components/climate/record-mobile-index.css';
 import '@/components/climate/record-home-canvas.css';
@@ -583,6 +584,19 @@ export default function TogetherChangeClimate() {
           {items.length + actions.length} {t.entries_now} — {doorCounts.solution} solutions · {doorCounts.climate_crisis} crises · {doorCounts.actions} actions · {doorCounts.groups} groups
         </span>
       </div>
+
+      {/* ── THE RULE, ON THE RECORD'S OWN FRONT PAGE ────────────────────────────────
+          Brian, 9 December: "you sure commons page and the wires and x=x all connected and
+          proper flow... it missing something bro... needs to be easy action for activists
+          grassroots and entities... not stats."
+          He was feeling two real faults. The Wire had no door anywhere on this page, and
+          x = x was only reachable from the masthead rail — three rooms a reader is handed
+          with no street between them. And the one thing the whole record is built on was
+          not said here in the record's own words.
+          So it stands once, in ink, in the record's hand, between the tally and the
+          pictures: the rule, who it is for, and the three doors onward. Type and marks, no
+          figures — a rule is not a statistic. ── */}
+      <RecordTheRuleBand onAdd={() => openContribution(null)} />
 
       {/* ── THE PICTURES — what people are doing and what is at risk, held up now that the
              reader knows what the record is made of. The space is held while it loads, so

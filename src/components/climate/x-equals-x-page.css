@@ -418,6 +418,17 @@ html .climate-record[data-record-page="XEqualsX"] #x-equals-x .covenant-hero {
 @media (min-width: 30rem) {
   #x-equals-x .covenant-mark-doors-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+/* ── FOUR DOORS ARE A ROW OF FOUR, NOT THREE AND A WIDOW ──────────────────────
+   The collective band carries four doors since the wire was given one of its own, and
+   three columns would have left the fourth alone on a second row with a border hanging
+   off it. Two and two on a handset, four across on a desk: the shape the count actually
+   has, at the size the words need. Nothing changes for the bands that still have three. */
+@media (min-width: 30rem) {
+  #x-equals-x .covenant-mark-doors-grid:has(> :nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 64rem) {
+  #x-equals-x .covenant-mark-doors-grid:has(> :nth-child(4)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 #x-equals-x .covenant-inline-links { display: flex; flex-wrap: wrap; gap: 0 1.3rem; margin-top: .7rem; }
 #x-equals-x .covenant-inline-links a { display: inline-flex; align-items: center; min-height: 2.7rem; font-size: .84rem; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
 #x-equals-x .covenant-small-print { padding: 1.3rem 1.25rem; background: rgb(var(--record-paper) / .97); border-top: 1px solid rgb(var(--record-ink) / .18); }
