@@ -191,6 +191,26 @@ export default function ClimateSeals() {
         </p>
       )}
 
+      {/* ── WHAT A SEAL IS, SAID BEFORE THE EVIDENCE ─────────────────────────────
+          Brian, 9 December: "seals fingerprint etc coolasfuck easy as fuck". The plain
+          explanation of what a fingerprint proves, and what it does not, sat at the foot of
+          the page under three hundred rows — so a reader met the evidence before the meaning,
+          and the one thing that must never be misread (a seal is not a verdict on whether the
+          claim is true) was the last thing they could find. It is said here now, in two
+          lines; the long version stays where it was. */}
+      <div className="border-2 border-[#141210] bg-[#f7f1e5] px-3 py-3 mb-5">
+        <p className="text-[11px] lg:text-[12px] font-mono leading-relaxed text-[#141210]">
+          <strong>A fingerprint is a copy of the words, not a verdict on them.</strong> One is taken
+          when an entry is sealed, and taken again here, in your browser, from the entry as it stands
+          now. If the two match, nobody has quietly changed the words since. If they do not, this page
+          says so about its own record, below.
+        </p>
+        <p className="mt-2 text-[11px] lg:text-[12px] font-mono leading-relaxed text-[#5a5246]">
+          It does not say the claim is true. Only the source can do that, and only a person can be
+          held to it. A seal is a lock on a page, not an argument for what the page says.
+        </p>
+      </div>
+
       {rows === null && !error && (
         <p className="text-[11px] font-mono text-[#5a5246] mb-6">Reading every entry and recomputing each fingerprint…</p>
       )}

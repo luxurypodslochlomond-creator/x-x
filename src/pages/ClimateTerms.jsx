@@ -158,7 +158,7 @@ export default function ClimateTerms() {
           </h2>
           <div className="bg-[#f7f1e5] border border-[#141210] p-4">
             <p className="text-[12px] font-mono leading-relaxed text-[#141210]">
-              These terms are governed by the laws of the country in which the organisation that permanently runs this record is based. That organisation will be named here before the record moves to its own home. Until then, if something goes wrong, talk to us first — this clause exists only for the rare case a dispute needs a court.
+              These terms are governed by the law of Scotland, where the record is kept by UF51 CIC, a community interest company. If the record ever moves to another body, that body is named here and this clause is restated with it — before the move, not after. Until then, if something goes wrong, talk to us first: this clause exists only for the rare case a dispute needs a court.
             </p>
           </div>
         </section>
