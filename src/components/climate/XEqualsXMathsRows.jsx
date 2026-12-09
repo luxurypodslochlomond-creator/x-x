@@ -8,7 +8,7 @@ const percent = (value) => `${Number(value.toFixed(2))}%`;
 export default function XEqualsXMathsRows() {
   return (
     <figure className="covenant-maths-comparison">
-      <figcaption>The same starting amount. Nothing added back.</figcaption>
+      <figcaption>One gift of 100, carried twenty times. Nothing added back along the way.</figcaption>
       <ol className="covenant-maths-rows">
         {RATES.map((rate) => (
           <li key={rate} data-no-cut={rate === 0 ? '' : undefined}>
