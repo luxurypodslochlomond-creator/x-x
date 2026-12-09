@@ -34,6 +34,28 @@ import ContributionReceipt from '@/components/climate/submit/ContributionReceipt
 // Four screens, named in the room's own words — see submit/formSteps.js for why a group
 // was being asked "What happened".
 
+// ── THE RECORD REMEMBERS THE HAND, SO THE HAND DOES NOT TYPE ITS NAME AGAIN ─────
+// Brian, 9 December: "you sure easy as coolasfuck on mobile to report them bro… what we
+// are easier than Facebook Instagram all that shite but for coolasfuck reasons."
+// He was pointing at the last screen, and he was right about it. A person who adds a
+// crisis on Saturday and a solution on Sunday was asked for their name and their email
+// both times, on a phone, standing up — and no version of that is easier than the app they
+// already have. The two answers are kept on this device alone, in this browser, and are
+// used for one thing: to fill in this form the next time the same hand comes back.
+// Nothing is sent anywhere by keeping them, nothing leaves the phone until a person presses
+// send, and clearing them is one line in the browser's own settings.
+const GIVER_KEY = 'climate_giver';
+
+function rememberedGiver() {
+  try {
+    const held = JSON.parse(localStorage.getItem(GIVER_KEY) || 'null');
+    if (held && typeof held.name === 'string' && typeof held.email === 'string') return held;
+  } catch {
+    // A browser with storage switched off simply asks again. Nothing is lost either way.
+  }
+  return { name: '', email: '' };
+}
+
 // initialCategory comes from the index: a reader who taps an empty subject arrives on this
 // form with the subject already chosen, so they never have to find it again in a dropdown.
 // initialTitle lets a door that already knows what this is about — a smallest gesture, a
@@ -65,6 +87,9 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
   // The record behind the sheet must not drift while somebody is writing on it, and the
   // line they were reading must be the line they come back to when it closes.
   useBodyScrollLock(true);
+  // Read once, when the sheet opens — never again, so a person changing the boxes does not
+  // have them quietly overwritten on the next render.
+  const [giver] = useState(rememberedGiver);
   const [form, setForm] = useState({
     title: initialTitle || '', summary: '', details: '', description: '', category: initialCategory || 'agriculture',
     // A group's subject is its own field and starts empty: the entry category above
@@ -73,7 +98,7 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
     group_category: initialCategory || '',
     country: '', region_rough: '', image_url: '', film_url: '', source_name: '', source_url: '',
     source_author: '', source_date: '',
-    submitter_name: '', submitter_email: '',
+    submitter_name: giver.name, submitter_email: giver.email,
     // Action-specific fields
     action_type: 'cleanup', date: '', contact_link: '',
     // Group fields — a gathering is an introduction, not a claim about the world.
@@ -206,6 +231,16 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
             })
           : { ...written(form), entry_type: entryType }
       });
+      // Kept only once the record has actually taken it, so a person whose send failed is
+      // never remembered as somebody who gave something they did not.
+      try {
+        localStorage.setItem(GIVER_KEY, JSON.stringify({
+          name: form.submitter_name.trim(),
+          email: form.submitter_email.trim(),
+        }));
+      } catch {
+        // Storage refused. They type it again next time; nothing else changes.
+      }
       setPublished(res?.data?.status === 'published');
       setSubmitted(true);
     } catch (err) {
@@ -487,7 +522,16 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
         {step === 3 && (
           <div className="space-y-3">
             <SendInPlainWords />
-            <div className="grid grid-cols-2 gap-2">
+            {/* ── TWO BOXES, ONE TO A LINE, ON A PHONE ─────────────────────────────
+                Side by side on a 393px screen gives each of these about a hundred and
+                seventy pixels, which is where an email address turns into a keyhole. They
+                are stacked on a phone and paired only where there is room. */}
+            {giver.name && giver.email && (
+              <p className="text-[13px] font-bold text-[#1e3a2b] leading-snug">
+                Already known on this device — change it below if you are somebody else.
+              </p>
+            )}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <Field label="Your name *">
                 <input value={form.submitter_name} onChange={e => set('submitter_name', e.target.value)} placeholder="Your name" className={fieldClass} />
               </Field>
