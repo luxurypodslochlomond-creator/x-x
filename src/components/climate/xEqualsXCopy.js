@@ -79,7 +79,7 @@ export const COVENANT = {
   titleLead: 'No one above',
   titleMark: 'anyone.',
   distinction: 'Not a feed. A commons.',
-  place: 'The record this law is kept in is the Commons: what is happening, what is working, what we do about it.',
+  place: 'The Commons is the record. This is the law it is kept by.',
   meaning: 'Name the harm. Share the evidence. Organise the response.',
   limit: 'No ads. No paid placement. No ranking for money. Sources stay named.',
   dedication: 'For the planet. For the people who come after us.',

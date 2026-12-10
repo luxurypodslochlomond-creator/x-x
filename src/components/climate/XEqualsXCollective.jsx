@@ -12,9 +12,8 @@ export default function XEqualsXCollective() {
           <h2 id="collective-heading">The planet<br />is not content.</h2>
         </div>
         <div className="covenant-collective-argument">
-          <p>A burning forest is not an engagement opportunity. A community is not an audience to be sold. Evidence should not have to win an attention auction to be found.</p>
-          <p>So no advertising, no paid placement, no ranking by what keeps you scrolling. Crises, solutions and actions, filed by subject. Sources to follow. Credits that stay with the work. Corrections to read.</p>
-          <p className="covenant-collective-call"><strong>Not a louder feed. A stronger public record.</strong> For communities, researchers, artists and organisers to find one another’s work and put it to use.</p>
+          <p>No advertising, no paid placement, no ranking by what keeps you scrolling. Sources, credits and corrections stay with the work.</p>
+          <p className="covenant-collective-call"><strong>A public record, not an attention auction.</strong> Find the evidence. Find the people doing the work. Put it to use.</p>
           <XEqualsXDoors
             label="Doors out of this page"
             doors={[

@@ -46,7 +46,7 @@ export default function XEqualsXMorseLine() {
       </button>
 
       <p className="covenant-morse-note">
-        No tongue, no font, no power beyond a switch. Pressed once, never on a loop.
+        Three characters. A signal you can hear.
       </p>
     </div>
   );

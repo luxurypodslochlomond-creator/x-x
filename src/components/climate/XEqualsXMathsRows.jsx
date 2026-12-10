@@ -1,47 +1,29 @@
-import React from 'react';
-
-const PASSES = [0, 1, 2, 5, 10, 20];
-const RATES = [0, 0.01, 0.3];
-const remaining = (rate, passes) => 100 * Math.pow(1 - rate, passes);
-const percent = (value) => `${Number(value.toFixed(2))}%`;
-// ── A TOLL, NAMED AS A TOLL ───────────────────────────────────────────────────
-// Brian, 10 December: "% each time feels wrong to me bro". It was wrong, because it was
-// worded as though the thing itself were shrinking. What shrinks is what is left after a
-// toll, and a toll is a decision somebody made — not a fact of the object. The words say
-// so now, and "nothing taken" is the only row that keeps its own name.
-const label = (rate) => (rate === 0 ? 'Nothing taken' : `${rate * 100}% toll each hand`);
+import React, { useState } from 'react';
+import XEqualsXTollPlot from '@/components/climate/XEqualsXTollPlot';
+import { tollRemaining, tollPercent } from '@/components/climate/xEqualsXToll';
 
 export default function XEqualsXMathsRows() {
+  const [rate, setRate] = useState(1);
+  const [passes, setPasses] = useState(20);
+  const result = tollRemaining(rate, passes);
   return (
     <figure className="covenant-maths-comparison">
-      <figcaption>A toll on the same pot, carried twenty times</figcaption>
-      <ol className="covenant-maths-rows">
-        {RATES.map((rate) => (
-          <li key={rate} data-no-cut={rate === 0 ? '' : undefined}>
-            <div className="covenant-maths-row-head">
-              <span className="covenant-maths-rate">{label(rate)}</span>
-              <strong className="covenant-maths-result">{percent(remaining(rate, 20))} <span>left after 20 hands</span></strong>
-            </div>
-            <div className="covenant-maths-bars" aria-hidden="true">
-              {PASSES.map((pass) => (
-                <div className="covenant-maths-checkpoint" key={pass}>
-                  <div className="covenant-maths-bar-space">
-                    <span className="covenant-maths-bar" style={{ height: `${remaining(rate, pass)}%` }} />
-                  </div>
-                  <span className="covenant-maths-pass">{pass}</span>
-                </div>
-              ))}
-            </div>
-            <ul className="sr-only">
-              {PASSES.map((pass) => <li key={pass}>After {pass} hands: {percent(remaining(rate, pass))} remains.</li>)}
-            </ul>
-          </li>
-        ))}
-      </ol>
-      <p className="covenant-maths-axis">
-        Number under each bar = hands it has passed through · start = 100% · a toll is a
-        decision somebody made, not a fact about the thing being carried
-      </p>
+      <div className="covenant-toll-controls">
+        <div className="covenant-toll-control">
+          <label htmlFor="toll-rate">Toll per pass <output htmlFor="toll-rate" translate="no">{rate}%</output></label>
+          <input id="toll-rate" type="range" min="0" max="30" step="1" value={rate} onChange={(event) => setRate(Number(event.target.value))} aria-valuetext={`${rate} percent per pass`} />
+        </div>
+        <div className="covenant-toll-control">
+          <label htmlFor="toll-passes">Number of passes <output htmlFor="toll-passes" translate="no">{passes}</output></label>
+          <input id="toll-passes" type="range" min="0" max="100" step="1" value={passes} onChange={(event) => setPasses(Number(event.target.value))} aria-valuetext={`${passes} passes`} />
+        </div>
+      </div>
+      <div className="covenant-toll-result">
+        <output htmlFor="toll-rate toll-passes" aria-live="polite"><strong translate="no">{tollPercent(result)}</strong><span>left after {passes} {passes === 1 ? 'pass' : 'passes'}</span></output>
+        <div className="covenant-toll-baseline"><b>Nothing taken: 100%</b><span>The dashed line stays whole.</span></div>
+      </div>
+      <XEqualsXTollPlot rate={rate} passes={passes} />
+      <figcaption>Passes along the bottom. The red point is the setting above; the curve shows all 100 passes.</figcaption>
     </figure>
   );
 }

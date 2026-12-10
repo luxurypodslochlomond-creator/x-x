@@ -1,209 +1,52 @@
-/* ── EDGED IN LIGHT ─────────────────────────────────────────────────────────────
-   The band about light should not be edged in the same flat yellow as every other
-   dark band, or it reads as one more slab of the page. Its top edge is the visible
-   spectrum itself, the same gradient as the plate below it — so the section that
-   argues identity is readable announces itself in the thing it is about. */
-#x-equals-x .covenant-light {
-  position: relative;
-  background: rgb(var(--record-ink));
-  color: rgb(var(--record-paper));
-  border-top: 0;
-  padding: 2.2rem 1.25rem;
-}
-#x-equals-x .covenant-light::before {
-  content: '';
-  position: absolute; top: 0; left: 0; right: 0; height: 3px;
-  background: linear-gradient(90deg,
-    #4b0082 0%,
-    #0000ff 13.5%,
-    #00b0ff 24.3%,
-    #00e08a 32.4%,
-    #4cff00 40.5%,
-    #ffff00 51.4%,
-    #ffb300 56.8%,
-    #ff6a00 64.9%,
-    #ff0000 75.7%,
-    #8b0000 100%);
-}
-#x-equals-x .covenant-light-inner { max-width: 46rem; margin-inline: auto; }
-
-/* No chip. A line of tracked caps in the record's yellow is enough on ink.
-   Two classes deep on purpose: the page's own kicker rule is loaded after this file
-   and would otherwise repaint this line in the record's red, which is the one colour
-   that cannot be read on ink. */
-#x-equals-x .covenant-light .covenant-light-kicker {
-  display: block;
-  margin: 0 0 1rem;
-  color: rgb(var(--record-signal));
-  font-family: var(--font-record-ui);
-  font-size: .68rem !important;
-  line-height: 1.4 !important;
-  font-weight: 700;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-}
-#x-equals-x .covenant-light .covenant-light-kicker::before { display: none; }
-
-#x-equals-x .covenant-light h2 {
-  color: rgb(var(--record-paper));
-  font-family: var(--font-display) !important;
-  font-size: clamp(2rem, 8.6vw, 3.2rem) !important;
-  font-weight: 400 !important;
-  line-height: 1.03 !important;
-  letter-spacing: -.01em !important;
-  margin: 0 0 1.2rem !important;
-  text-wrap: balance;
-}
-/* The second line carries the colour, so the headline has one accent and not two. */
-#x-equals-x .covenant-light-head-mark { color: rgb(var(--record-signal)); }
-
-#x-equals-x .covenant-light-lead {
-  margin: 0 0 1rem !important;
-  font-size: 1.16rem !important;
-  line-height: 1.52 !important;
-  color: rgb(var(--record-paper));
-}
-#x-equals-x .covenant-light-prose {
-  margin: 0 0 .9rem !important;
-  font-size: 1.02rem !important;
-  line-height: 1.66 !important;
-  color: rgb(var(--record-paper) / .9);
-}
-#x-equals-x .covenant-light-inner > p + p { margin-top: 0 !important; }
-
-/* ── THE SPECTRUM ──────────────────────────────────────────────────────────────
-   The visible range, 380 to 750 nanometres, with the real absorption lines cut
-   into it. This is the whole argument in one object: a thing tells you what it
-   is, and you can read it from a distance you will never cross. */
-#x-equals-x .covenant-spectrum {
-  margin: 1.6rem 0 1.4rem;
-  padding: 1.1rem 0 0;
-  border-top: 1px solid rgb(var(--record-paper) / .25);
-}
-#x-equals-x .covenant-spectrum-bar {
-  position: relative;
-  height: 4.6rem;
-  background: linear-gradient(90deg,
-    #4b0082 0%,
-    #0000ff 13.5%,
-    #00b0ff 24.3%,
-    #00e08a 32.4%,
-    #4cff00 40.5%,
-    #ffff00 51.4%,
-    #ffb300 56.8%,
-    #ff6a00 64.9%,
-    #ff0000 75.7%,
-    #8b0000 100%);
-  border: 1px solid rgb(var(--record-paper) / .3);
-}
-#x-equals-x .covenant-spectrum-line {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 3px;
-  margin-left: -1.5px;
-  background: rgb(var(--record-ink));
-  box-shadow: 0 0 0 1px rgb(var(--record-paper) / .35);
-}
-/* Sodium's pair is the one the eye knows from a streetlamp, so it gets the full
-   height. The hydrogen lines are cut to two thirds so the doublet reads as a pair. */
-#x-equals-x .covenant-spectrum-line[data-element="hydrogen"] { top: 16%; bottom: 16%; }
-#x-equals-x .covenant-spectrum-line[data-element="sodium"] { width: 5px; margin-left: -2.5px; }
-
-#x-equals-x .covenant-spectrum-scale {
-  display: flex;
-  justify-content: space-between;
-  margin-top: .35rem;
-  color: rgb(var(--record-paper) / .5);
-  font-family: var(--font-record-ui);
-  font-size: .64rem;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: .04em;
-}
-
-#x-equals-x .covenant-spectrum-caption {
-  margin: .9rem 0 0 !important;
-  font-size: .9rem !important;
-  line-height: 1.6 !important;
-  color: rgb(var(--record-paper) / .86);
-}
-#x-equals-x .covenant-spectrum-caption strong { color: rgb(var(--record-signal)); }
-
-#x-equals-x .covenant-spectrum-key {
-  list-style: none;
-  margin: .8rem 0 0;
-  padding: .7rem 0 0;
-  border-top: 1px solid rgb(var(--record-paper) / .18);
-  color: rgb(var(--record-paper) / .72);
-  font-family: var(--font-record-ui);
-  font-size: .72rem;
-  line-height: 1.7;
-  font-variant-numeric: tabular-nums;
-}
-#x-equals-x .covenant-spectrum-key li { display: flex; align-items: center; gap: .5rem; }
-#x-equals-x .covenant-spectrum-dot { width: .55rem; height: .55rem; flex: none; border: 1px solid rgb(var(--record-paper) / .5); }
-#x-equals-x .covenant-spectrum-dot[data-element="sodium"] { background: #ffb300; }
-#x-equals-x .covenant-spectrum-dot[data-element="hydrogen"] { background: #ff0000; }
-
-/* ── MAXWELL'S LINE ────────────────────────────────────────────────────────────
-   One equation, at the size a claim deserves, on its own plate. The point is not
-   the algebra: it is that a man in Edinburgh wrote down what light is, and every
-   telescope since has been using his sentence. */
-#x-equals-x .covenant-light-plate {
-  margin: 1.6rem -1.25rem;
-  padding: 1.5rem 1.25rem 1.4rem;
-  background: rgb(var(--record-paper) / .06);
-  border-block: 1px solid rgb(var(--record-paper) / .28);
-}
-#x-equals-x .covenant-light-plate-label {
-  margin: 0 0 .7rem !important;
-  color: rgb(var(--record-signal));
-  font-family: var(--font-record-ui);
-  font-size: .66rem !important;
-  font-weight: 700;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-}
-#x-equals-x .covenant-light-equation {
-  margin: 0 !important;
-  color: rgb(var(--record-paper));
-  font-family: var(--font-record-ui);
-  font-size: clamp(1.5rem, 6.4vw, 2.2rem) !important;
-  font-weight: 700;
-  line-height: 1.2 !important;
-  letter-spacing: -.01em;
-  white-space: nowrap;
-}
-#x-equals-x .covenant-light-plate-note {
-  margin: .8rem 0 0 !important;
-  font-size: .9rem !important;
-  line-height: 1.62 !important;
-  color: rgb(var(--record-paper) / .82);
-}
-
-/* ── THE LIMIT, SAID BEFORE ANYBODY ELSE SAYS IT ───────────────────────────────
-   The band has just shown that identity is readable. It has not shown that people
-   are equal, and the page must not let the one borrow the authority of the other.
-   So the refusal is printed here, in the band, in the record's own hand. */
-#x-equals-x .covenant-light-limit {
-  margin: 1.5rem 0 0 !important;
-  padding: .95rem 0 0;
-  border-top: 2px solid rgb(var(--record-signal));
-  font-size: .92rem !important;
-  line-height: 1.64 !important;
-  color: rgb(var(--record-paper) / .92);
-}
-
+/* The spectrum is an interactive reference illustration, not a background effect. */
+#x-equals-x .covenant-light { padding: 2.2rem 1.25rem; color: rgb(var(--record-ink)); background: rgb(var(--record-paper)); border-top: 1px solid rgb(var(--record-ink) / .22); scroll-margin-top: 11rem; }
+#x-equals-x .covenant-light-inner { display: grid; gap: 1.6rem; max-width: 76rem; margin: auto; }
+#x-equals-x .covenant-light h2 { margin-bottom: 1rem; color: rgb(var(--record-ink)); letter-spacing: -.035em !important; font-weight: 650 !important; }
+#x-equals-x .covenant-light .covenant-kicker { padding: 0; background: none; }
+#x-equals-x .covenant-light .covenant-kicker::before { display: none; }
+#x-equals-x .covenant-light-lead { max-width: 35ch; }
+#x-equals-x .covenant-light-limit { padding-top: 1rem; border-top: 1px solid rgb(var(--record-ink) / .22); font-size: var(--record-reading-size, 1.0625rem); }
+#x-equals-x .covenant-spectroscope { min-width: 0; margin: 0; }
+#x-equals-x .covenant-light-controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 1.4rem; margin-bottom: 1rem; }
+#x-equals-x .covenant-light-controls fieldset { display: flex; flex-wrap: wrap; gap: .3rem 1rem; min-width: 0; border: 0; padding: 0; margin: 0; }
+#x-equals-x .covenant-light-controls legend { padding: 0; color: rgb(var(--record-muted)); font-size: .76rem; }
+#x-equals-x .covenant-light-controls label { position: relative; display: flex; align-items: center; min-height: 2.75rem; cursor: pointer; }
+#x-equals-x .covenant-light-controls input { position: absolute; opacity: 0; }
+#x-equals-x .covenant-light-controls label span { padding-block: .5rem; border-bottom: 2px solid transparent; font-size: .92rem; }
+#x-equals-x .covenant-light-controls input:checked + span { color: rgb(var(--record-red)); border-color: currentColor; font-weight: 700; }
+#x-equals-x .covenant-light-controls input:focus-visible + span { outline: 2px solid rgb(var(--record-red)); outline-offset: 4px; }
+#x-equals-x .covenant-spectrum-strip { position: relative; height: 9rem; overflow: hidden; background: rgb(var(--record-ink)); border: 1px solid rgb(var(--record-ink) / .4); }
+#x-equals-x .covenant-spectrum-strip[data-mode="absorption"] { background: var(--spectrum-gradient); }
+#x-equals-x .covenant-spectrum-strip:focus-within { outline: 2px solid rgb(var(--record-red)); outline-offset: 4px; }
+#x-equals-x .covenant-spectral-line { position: absolute; inset-block: 0; width: 2px; transform: translateX(-50%); background: var(--spectral-colour); }
+#x-equals-x [data-mode="absorption"] .covenant-spectral-line { background: rgb(var(--record-ink)); }
+#x-equals-x .covenant-spectrum-cursor { position: absolute; inset-block: 0; border-left: 1px solid rgb(var(--record-paper)); box-shadow: 1px 0 0 rgb(var(--record-ink)), -1px 0 0 rgb(var(--record-ink)); pointer-events: none; }
+#x-equals-x .covenant-spectrum-scrubber { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+#x-equals-x .covenant-spectrum-scale { position: relative; height: 1.8rem; margin-top: .25rem; color: rgb(var(--record-muted)); font-size: .72rem; font-variant-numeric: tabular-nums; }
+#x-equals-x .covenant-spectrum-scale span { position: absolute; transform: translateX(-50%); }
+#x-equals-x .covenant-spectrum-scale span:first-child { transform: none; }
+#x-equals-x .covenant-spectrum-scale span:last-child { transform: translateX(-100%); }
+#x-equals-x .covenant-spectrum-reading { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; padding: .8rem 0 1rem; border-bottom: 1px solid rgb(var(--record-ink) / .22); font-variant-numeric: tabular-nums; }
+#x-equals-x .covenant-spectrum-reading strong { display: block; font-size: clamp(1.2rem, 2.7vw, 2.2rem); line-height: 1.1; letter-spacing: -.045em; }
+#x-equals-x .covenant-spectrum-reading small { margin-left: .2rem; font-size: .72rem; font-weight: 400; letter-spacing: 0; }
+#x-equals-x .covenant-spectrum-reading > span { margin-top: 0; }
+#x-equals-x .covenant-spectrum-reading span { display: block; margin-top: .4rem; color: rgb(var(--record-muted)); font-size: .72rem; }
+#x-equals-x .covenant-spectral-presets { display: flex; flex-wrap: wrap; gap: .15rem .9rem; align-items: center; margin-top: .65rem; }
+#x-equals-x .covenant-spectral-presets > span { color: rgb(var(--record-muted)); font-size: .76rem; }
+#x-equals-x .covenant-spectral-presets button { min-height: 2.75rem; padding: .2rem 0; background: transparent; border: 0; border-bottom: 2px solid transparent; font-size: .84rem; font-variant-numeric: tabular-nums; cursor: pointer; }
+#x-equals-x .covenant-spectral-presets button[aria-pressed="true"] { border-color: rgb(var(--record-red)); color: rgb(var(--record-red)); font-weight: 700; }
+#x-equals-x .covenant-spectroscope figcaption { margin-top: .75rem; font-size: .8rem; color: rgb(var(--record-muted)); line-height: 1.6; }
+#x-equals-x .covenant-spectroscope figcaption a { text-decoration: underline; }
+#x-equals-x .covenant-light-notes { grid-column: 1 / -1; border-top: 1px solid rgb(var(--record-ink) / .22); }
+#x-equals-x .covenant-light-notes summary { display: list-item; padding: 1rem 0; cursor: pointer; font-size: .9rem; font-weight: 650; }
+#x-equals-x .covenant-light-notes summary::marker { color: rgb(var(--record-red)); }
+#x-equals-x .covenant-light-notes > div { max-width: 65ch; padding-bottom: .75rem; }
+#x-equals-x .covenant-light-notes p { font-size: var(--record-reading-size, 1.0625rem); }
+#x-equals-x .covenant-light-notes a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: underline; }
 @media (min-width: 1024px) {
-  #x-equals-x .covenant-light { margin: 1.1rem 2.5rem; padding: 2.4rem; }
-  #x-equals-x .covenant-light-plate { margin-inline: -2.4rem; padding: 1.7rem 2.4rem; }
-  #x-equals-x .covenant-spectrum-bar { height: 6rem; }
+  #x-equals-x .covenant-light { margin: 0; padding: 3rem 4rem 1.5rem; }
+  #x-equals-x .covenant-light-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 1.5rem 3.5rem; }
+  #x-equals-x .covenant-light-limit { grid-column: 1 / -1; margin: 0; }
+  #x-equals-x .covenant-spectrum-strip { height: 10rem; }
 }
-
-@media print {
-  #x-equals-x .covenant-light { background: none; color: rgb(var(--record-ink)); border-top-color: rgb(var(--record-ink)); }
-  #x-equals-x .covenant-light::before { display: none; }
-  #x-equals-x .covenant-light :is(h2, .covenant-light-lead, .covenant-light-prose, .covenant-light-limit) { color: rgb(var(--record-ink)); }
-  #x-equals-x .covenant-light-plate { background: none; border-color: rgb(var(--record-ink) / .4); }
-  #x-equals-x .covenant-light-equation { color: rgb(var(--record-ink)); }
-}
+@media print { #x-equals-x .covenant-spectrum-scrubber { display: none; } }

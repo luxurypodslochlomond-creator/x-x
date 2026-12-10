@@ -7,8 +7,8 @@ export default function XEqualsXJanineStory() {
       <div className="covenant-origin-inner">
         <p className="covenant-kicker">Janine Selendy · Horizon International</p>
         <h2 id="janines-work">The work this builds on.</h2>
-        <p>In Janine Selendy’s own account, a dive in Beirut harbour became her first awareness of damage to Earth. Her work through Horizon International brought health, the environment and practical responses together. This record follows that approach: document the damage, examine the response, keep the source.</p>
-        <p>The Wall carries cartoonists’ work as commentary and witness, not as evidence. The artist’s name, context and rights stay with the drawing.</p>
+        <p>Janine Selendy’s work through Horizon International connects health, the environment and practical responses. This record follows that approach: document the damage, examine the response, keep the source.</p>
+        <p>The Wall carries artists’ commentary and witness, not scientific evidence. Their names and rights stay with the drawings.</p>
         <div className="covenant-inline-links">
           <Link to="/ClimateFounder">Janine’s account and work →</Link>
           <Link to="/ClimateCartoons">Meet the hands on the Wall →</Link>
