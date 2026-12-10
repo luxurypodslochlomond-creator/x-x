@@ -47,7 +47,7 @@ export default function WelcomeOpening() {
         x = x
       </div>
 
-      <p className="mt-6 text-2xl sm:text-3xl font-black leading-[1.15] text-[#1a1612]">
+      <p className="welcome-say mt-6 text-2xl sm:text-3xl font-black leading-[1.15] text-[#1a1612]">
         Free tools for real problems.
         <br />
         <span className="text-[#b3261e]">And a public record of what is happening to the planet</span>{' '}

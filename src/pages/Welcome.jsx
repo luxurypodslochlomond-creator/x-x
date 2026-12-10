@@ -6,10 +6,12 @@ import WelcomeTools from '@/components/welcome/WelcomeTools';
 import WelcomeHonest from '@/components/welcome/WelcomeHonest';
 import ZappLoveBanner from '@/components/welcome/ZappLoveBanner';
 import LanguageButton from '@/components/shared/LanguageButton';
+// One scale for the whole front door — see the file for why. Eleven sizes became four.
+import '@/components/welcome/welcome-door.css';
 
 export default function WelcomePage() {
   return (
-    <div className="min-h-screen bg-[#f4efe4] text-[#1a1612] twcc-scanlines relative">
+    <div className="welcome-door min-h-screen bg-[#f4efe4] text-[#1a1612] twcc-scanlines relative">
       <div className="max-w-6xl mx-auto px-6 py-14 space-y-14 relative z-10">
         {/* The order is the argument, and it does not stop to admire anything:
             what this is, the thing made for children, the tools, the honest bit, and then

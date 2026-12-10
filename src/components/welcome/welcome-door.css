@@ -1,0 +1,72 @@
+/* ── THE FRONT DOOR'S ONE SCALE ──────────────────────────────────────────────────
+   Brian, 10 December: "walkways in laces with different size… unify everything."
+
+   He was describing the arithmetic of this page, and it was worse here than anywhere
+   else in the building. Counted on a 393-pixel phone, the front door was setting type
+   at seven, nine, ten, eleven, twelve, fourteen, eighteen, twenty, twenty-four, thirty
+   and sixty pixels. Eleven sizes, and no two of them in any relationship to each other.
+   That is what "not unified" looks like: not a bad typeface, but a page with no scale.
+
+   Seven and nine pixels are not a design decision, they are an oversight. They sit below
+   the floor the record itself has held since November, and a person reading this page on
+   a phone cannot resolve them at all. A reviewer at Columbia or Harvard does not read a
+   seven-pixel caption as restraint. They read it as a page nobody checked.
+
+   So the front door has four steps and no fifth:
+
+     1 · the mark        UF51, and it is the only thing at display size
+     2 · the sentence    what this is, in one breath
+     3 · the body        the promises, the tool descriptions, the buttons
+     4 · the label       every small line, at one size and one tracking
+
+   Nothing is deleted and not a word changes. The sizes stop arguing, and the page starts
+   looking like it was set rather than assembled. */
+
+.welcome-door {
+  /* Step 4 — the floor, and it is one floor. */
+  --welcome-label: 0.75rem;
+  --welcome-label-tracking: 0.16em;
+  /* Step 3 — the body. */
+  --welcome-body: 0.9375rem;
+}
+
+/* Every size under the floor is brought up to it in one move. This catches the seven-
+   pixel pilot's voice, the nine-pixel kicker, the nine-pixel FREE badges, the ten-pixel
+   footnotes and the eleven-pixel signal lines together, because they were all the same
+   decision made five times by accident. */
+.welcome-door :is(
+  [class*="text-[7"],
+  [class*="text-[8"],
+  [class*="text-[9"],
+  [class*="text-[10"],
+  [class*="text-[11"]
+) {
+  font-size: var(--welcome-label) !important;
+  letter-spacing: var(--welcome-label-tracking) !important;
+  line-height: 1.5 !important;
+}
+
+/* ── THE MARK LEADS, AND NOTHING IS CLOSE TO IT ────────────────────────────────
+   UF51 is the one thing on this page allowed to be large. Everything under it steps
+   down hard, so the eye is told where to start — which is the whole of what "hierarchy"
+   means, and the thing a page cannot fake with a second typeface. */
+.welcome-door h1 {
+  font-size: clamp(3.25rem, 15vw, 4.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+
+/* The sentence that says what the place is sits at the second step, on every phone,
+   and it is never allowed to grow into the mark's territory. */
+.welcome-door .welcome-say {
+  font-size: clamp(1.375rem, 6vw, 1.625rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+/* Body copy gets one size and one leading, so a description reads at the same weight
+   whether it is a promise or a tool. */
+.welcome-door :is(p, li)[class*="text-sm"] {
+  font-size: var(--welcome-body);
+  line-height: 1.6;
+}
