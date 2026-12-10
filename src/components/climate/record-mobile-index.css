@@ -4,8 +4,18 @@
   #root .record-home-page .record-home-flow { display: contents; }
   #root .record-home-page .record-home-voice-band { order: 0; }
   #root .record-home-page .record-home-doors { order: 1; }
-  #root .record-home-page .record-home-subjects { order: 2; }
-  #root .record-home-page .record-home-entry-toolbar { order: 3; }
+  /* ── THE ASK COMES BEFORE THE FILTER ────────────────────────────────────────
+     Brian, 10 December: "looks like add crisis etc gone bro, so can't see it."
+     They were not gone. On a phone the subject rail was ordered ABOVE the four ways
+     in, so "Add to the record" sat underneath a long row of subjects, two screens
+     below the four rooms — and a door nobody scrolls to is a door that is not there.
+     In the markup the ask has always come straight after the rooms; only the phone
+     moved it. Janine asked on 30 November for the ask to be prominent, and a rail of
+     filters is not more prominent than the ask.
+     The order is now the order of the question: what the record is made of, how to
+     add to it, and then the subjects you would use to browse it. */
+  #root .record-home-page .record-home-entry-toolbar { order: 2; }
+  #root .record-home-page .record-home-subjects { order: 3; }
   #root .record-home-page .record-home-photographs { order: 4; }
   #root .record-home-page .record-home-reach { order: 5; }
   #root .record-home-page .record-home-tally { order: 6; }
