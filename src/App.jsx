@@ -312,7 +312,6 @@ const ClimateRollPage = React.lazy(() => import('./pages/ClimateRoll'));
 const ClimateYaleBriefPage = React.lazy(() => import('./pages/ClimateYaleBrief'));
 const ClimateSealsPage = React.lazy(() => import('./pages/ClimateSeals'));
 const ClimateKeeperRoomPage = React.lazy(() => import('./pages/ClimateKeeperRoom'));
-const ClimateLetterToJaninePage = React.lazy(() => import('./pages/ClimateLetterToJanine'));
 // THE STUDIO — its own room, with its own masthead, so ZAPP and the logo room open
 // inside a place that still has context around them instead of dropping a child onto a
 // page that looks like nothing they were just doing.
@@ -742,9 +741,13 @@ const AuthenticatedApp = () => {
           on the room's set list as a door out, and on the record's own foot. */}
       <Route path="/ClimateLedger" element={<ClimateLayout currentPage="ClimateLedger"><ClimateLedgerPage /></ClimateLayout>} />
       <Route path="/WhatWeBuilt" element={<ClimateLayout currentPage="WhatWeBuilt"><WhatWeBuiltPage /></ClimateLayout>} />
-      {/* A letter is one person writing to another, so it is not printed on the brief and
-          not linked from the record. It opens only to a keeper's key. */}
-      <Route path="/ClimateLetterToJanine" element={<ClimateLayout currentPage="ClimateLetterToJanine"><ClimateLetterToJaninePage /></ClimateLayout>} />
+      {/* ── NO LETTERS ──────────────────────────────────────────────────────────────
+          A letter to one named person came off the record on 10 December, and the address
+          stays alive so a link already sent cannot open a dead page. It was the one thing
+          on here written to persuade a single reader, and a record that keeps a private
+          note to a funder behind its own door is not the same record it says it is. What
+          is left is the page anyone can read, and the corrections, in daylight. */}
+      <Route path="/ClimateLetterToJanine" element={<Navigate to="/CustodianRoom" replace />} />
       {/* ── THE STUDIO — the record's own workshop ──
           These three addresses are one room, and the room is inside the record: the record's
           masthead, nav and foot stay above and below it, so a child who taps Studio from the
