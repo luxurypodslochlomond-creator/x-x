@@ -60,26 +60,7 @@ html .climate-record.record-home-field .record-book {
   text-transform: uppercase;
 }
 .record-home-page .record-home-pass .record-share-inline:active { background: rgb(var(--cartoon-sun)); }
-/* ── THE TITLE IS A TITLE, NOT A BILLBOARD ──────────────────────────────────────
-   Brian, 10 December: "looks like brochure on desktop."
-   The record's name was set at clamp(24px, 6.6vw, 74px) and centred in a column, which at
-   nineteen hundred pixels is seventy-four pixels of centred capitals — a poster, and a
-   poster is what a brochure is made of. A record's front sheet sets its name down the left
-   at the size a name is set, on a measure a person can hold in one look, and lets the
-   dateline above it and the margin beside it carry the rest. Nothing is smaller for the
-   sake of being smaller: the words are unchanged, and the painting behind them is louder
-   when they stop shouting over it. */
-@media screen and (min-width: 1024px) {
-  .record-pages .record-home-page .record-opening-title {
-    max-width: 22ch;
-    font-size: clamp(2rem, 3vw, 3.1rem);
-    line-height: 1.12;
-    letter-spacing: .02em;
-  }
-  /* The ask and its plate stand under the name on the left, where the eye already is,
-     rather than floating centred in the middle of the sheet. */
-  .record-pages .record-home-page .record-home-pass { justify-content: flex-start; }
-}
+
 /* ── THE SAME SHEET IN A HAND ───────────────────────────────────────────────────
    The handset used to lay this band out as named grid areas, with the quotation in a
    two-column block beside a forty-four-pixel bell. The band is one sheet with a dateline at

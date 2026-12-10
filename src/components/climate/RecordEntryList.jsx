@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import SolutionCard from './SolutionCard';
-import RecordLedger from './RecordLedger';
+import RecordEntryRow from '@/components/climate/RecordEntryRow';
 import RecordPhoneEntry from '@/components/climate/RecordPhoneEntry';
 
-// Render only the current layout. Phones request thumbnail-sized pictures, a desk reads the
-// ledger, and the tablet keeps the card it has always had.
+// Render only the current layout. Restore the desktop picture-led entries;
+// phone and tablet presentations stay unchanged.
 export default function RecordEntryList({ items = [] }) {
   const [size, setSize] = useState(() => window.innerWidth >= 1024 ? 'desk' : window.innerWidth < 640 ? 'phone' : 'tablet');
   useEffect(() => {
@@ -18,10 +18,15 @@ export default function RecordEntryList({ items = [] }) {
 
   if (size === 'phone') return <div className="record-phone-entries">{items.map(item => <RecordPhoneEntry key={item.id} item={item} />)}</div>;
 
-  // A desk reads the record as a ledger — one entry to a line, ruled across the sheet, and
-  // each line's weight coming from the evidence the entry actually carries. See RecordLedger
-  // for why the grid of cards was the thing making the record read like a magazine.
-  if (size === 'desk') return <RecordLedger items={items} />;
+  if (size === 'desk') {
+    return (
+      <div className="record-desktop-entry-grid">
+        {items.map((item, i) => (
+          <RecordEntryRow key={item.id} item={item} index={i} lead={i === 0} />
+        ))}
+      </div>
+    );
+  }
 
   return (
     <div className="record-card-grid grid grid-cols-1 gap-3">
