@@ -132,6 +132,12 @@
   line-height: 1.68 !important;
   color: rgb(var(--record-ink));
 }
+/* ── ONE GAP BETWEEN PARAGRAPHS, NOT TWO ───────────────────────────────────────
+   The prose carries its own bottom margin, and the page's generic "p + p" rule was
+   adding a second gap on top of it — so every other paragraph in the essay sat further
+   from the one above it than the one before did. On a phone, where a paragraph is five
+   lines, that stutter is what a reader feels as the page being badly set. */
+#x-equals-x .covenant-maths-inner > p + p { margin-top: 0 !important; }
 
 /* ── THE FIGURE, ON ITS OWN SHEET AT THE FOOT ── */
 #x-equals-x .covenant-maths-figure {
@@ -249,7 +255,9 @@
 }
 
 @media (min-width: 1024px) {
-  #x-equals-x .covenant-maths { padding: 3rem 2.5rem 0; }
+  /* Inset like every other sheet on the page, so the painting keeps its gutter here too
+     and the essay stops being the one band that covered it. */
+  #x-equals-x .covenant-maths { margin: 1.1rem 2.5rem; padding: 2.6rem 2.5rem 0; }
   #x-equals-x .covenant-maths-figure { padding-bottom: 3rem; }
   #x-equals-x .covenant-maths-bar-space { height: 3.8rem; }
   #x-equals-x .covenant-maths-inner > .covenant-maths-plate {

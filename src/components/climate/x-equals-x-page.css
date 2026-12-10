@@ -29,7 +29,14 @@ html .climate-record[data-record-page="XEqualsX"] .record-book {
   line-height: 1.6;
   overflow-x: hidden;
 }
-#x-equals-x p { margin: 0; font-size: 1rem !important; line-height: 1.62 !important; }
+/* ── THE BASE SIZE, AND WHY IT NO LONGER SHOUTS OVER THE BANDS ─────────────────
+   This line carried !important, and an id rule with !important beats every band's own
+   size — so the essay's lead, its prose and the page's plain reading all came out at
+   exactly 1rem. A page where every paragraph is the same size has no hierarchy, and the
+   eye reads that as flat, then as tiring: one grey column from the head to the foot.
+   The base size still holds every plain paragraph (an id rule beats a class); the bands
+   are simply allowed to say when a line is bigger or smaller than the reading size. */
+#x-equals-x p { margin: 0; font-size: 1rem; line-height: 1.62; }
 #x-equals-x p + p { margin-top: .8rem; }
 #x-equals-x :is(h1, h2, h3) {
   margin: 0; font-family: var(--font-display) !important;
@@ -518,6 +525,14 @@ html .climate-record[data-record-page="XEqualsX"] #x-equals-x .covenant-hero {
   #x-equals-x .covenant-collective-inner,
   #x-equals-x .covenant-ninth-inner { padding-inline: 2.5rem; }
   #x-equals-x .covenant-onrecord { padding-block: 2.8rem; }
+  /* ── THE TWO SHEETS THAT RAN TO THE EDGE ON A DESK ──────────────────────────
+     Every other sheet on this page comes in from the edge on a wide screen, so the
+     painting shows down both gutters and between one band and the next — which is the
+     whole reason the painting is there. The essay and the working were the only two
+     running edge to edge, so on a desk the painting vanished behind them and came back
+     afterwards, and the page's own margin broke twice for no reason a reader can see.
+     They come in with the rest now: one margin, all the way down. */
+  #x-equals-x .covenant-hold-inner { margin: 1.1rem 2.5rem; padding: 2.4rem; }
   #x-equals-x .covenant-rooms-inner { max-width: 60rem; }
   #x-equals-x .covenant-onrecord-figures { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   #x-equals-x .covenant-onrecord-figures dd { font-size: 4rem; }
@@ -533,6 +548,28 @@ html .climate-record[data-record-page="XEqualsX"] #x-equals-x .covenant-hero {
      laid in a dark room rather than paper on nothing. */
   html .climate-record[data-record-page="XEqualsX"] { background-color: rgb(var(--record-ink)); }
   body:has(.x-eq-phonebar) footer { padding-bottom: calc(5.25rem + env(safe-area-inset-bottom)); }
+  /* ── THE BAR WAS SITTING ON THE PAGE'S OWN LAST TWO DOORS ────────────────────
+     The bar is fixed to the foot of the glass, and the closing band is the last thing
+     in the page — so on a phone the "Open the record" button at the end of the essay
+     was half underneath the bar that exists to save you scrolling back up to it. Two
+     doors on top of each other is the one kind of collision a reader cannot explain.
+     Clearance under the closing band, so both are whole. */
+  #x-equals-x .covenant-close { padding-bottom: calc(5.4rem + env(safe-area-inset-bottom)); }
+}
+
+/* ── ONE RHYTHM DOWN THE PHONE ──────────────────────────────────────────────────
+   Each sheet was setting its own top padding — 2rem on the essay, 2.2 on most, 2.6 on
+   the collective — so the page's heartbeat changed at every seam. Nothing was wrong
+   with any single band; the fault was that there was no single value, and the eye reads
+   a drifting rhythm as jitter rather than as pacing. One value for the paper sheets and
+   one for the dark ones, and the page keeps a beat from the head to the foot. */
+@media (max-width: 1023px) {
+  #x-equals-x :is(.covenant-maths, .covenant-identity, .covenant-origin, .covenant-world,
+    .covenant-arrangement, .covenant-rules, .covenant-signal, .covenant-use,
+    .covenant-future, .covenant-collective, .covenant-ai, .covenant-machine,
+    .covenant-discovery, .covenant-hold-inner, .covenant-onrecord) {
+    padding-block: 2.2rem;
+  }
 }
 /* ── UNDER THE THUMB: THE DOORS ARE THE THUMB'S SIZE ─────────────────────────── */
 @media (max-width: 1023px) {

@@ -19,7 +19,10 @@
 #x-equals-x .covenant-collective p { color: rgb(var(--record-ink) / .9); }
 #x-equals-x .covenant-collective .covenant-collective-inner { max-width: 64rem; }
 #x-equals-x .covenant-collective h2 {
-  font-size: clamp(2.5rem, 4.5vw, 4.5rem) !important; line-height: 1.03 !important;
+  /* Under a thumb the line was set at 40px in capitals at 800 weight, which on a 393px
+     screen is three words to a line and a page raising its voice at somebody who came
+     here to read. It still leads the band; it just no longer fills the glass. */
+  font-size: clamp(2.15rem, 4.5vw, 4.5rem) !important; line-height: 1.03 !important;
   font-weight: 800 !important; text-transform: uppercase; letter-spacing: -.035em !important;
 }
 #x-equals-x .covenant-collective-call { padding-top: 1rem; border-top: 2px solid rgb(var(--record-red)); }
