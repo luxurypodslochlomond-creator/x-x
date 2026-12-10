@@ -105,7 +105,7 @@
     top: var(--record-masthead, 6.5rem);
     z-index: 30;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0;
     margin: 0 -1rem .9rem;
     padding: 0;
@@ -135,12 +135,8 @@
   #root .climate-record .news-kinds button[aria-pressed="true"][data-record-kind="solution"] { box-shadow: inset 0 -3px 0 rgb(var(--record-botanical)); }
   #root .climate-record .news-kinds button[aria-pressed="true"][data-record-kind="action"] { box-shadow: inset 0 -3px 0 rgb(var(--record-action)); }
   #root .climate-record .news-filter-current { margin: .35rem 0 1rem; font-size: .74rem; }
-  /* Below a hand's width the four cells cannot hold a mark beside a word without one of them
-     being cut, so the words stand alone rather than the band breaking. */
-  @media (max-width: 359px) {
-    #root .climate-record .news-kinds button { gap: 0; }
-    #root .climate-record .news-kinds button > svg { display: none; }
-  }
+  /* Three cells, so the mark and the word fit side by side even on the narrowest hand — the
+     rule that used to hide the drawings below 360px is not needed and is gone. */
   #root .climate-record .news-searching { margin: -.4rem 0 1rem; font-size: .78rem; color: rgb(var(--record-muted)); }
 
   /* ── A NARROW GLASS IS STILL A READER'S GLASS ────────────────────────────── */

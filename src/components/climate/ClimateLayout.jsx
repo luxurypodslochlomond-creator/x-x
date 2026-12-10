@@ -370,7 +370,7 @@ export default function ClimateLayout({ children, currentPage }) {
             draws the three rooms as part of its own argument, with the sentence each room
             needs under it, and a nav band above its own band would be the same three words
             twice in the one place the record makes its case in order. */}
-        {!isRoom && !['TogetherChangeClimate', 'XEqualsX'].includes(currentPage) && location.pathname !== '/ClimateWire' && <RecordRoomsBand />}
+        {!isRoom && currentPage !== 'TogetherChangeClimate' && location.pathname !== '/ClimateWire' && <RecordRoomsBand />}
         <RecordDesktopMenu open={contentsOpen} onClose={closeContents} />
       </header>
       {!isRoom && <div className="record-phone-language-note sm:hidden"><LanguageStatus /></div>}

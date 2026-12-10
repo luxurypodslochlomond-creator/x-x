@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { MarkXEqualsX } from '@/components/climate/RecordFootMarks';
 import ShareCardButton from '@/components/climate/ShareCardButton';
-import XEqualsXRooms from '@/components/climate/XEqualsXRooms';
 import { buildCovenantCard } from '@/components/climate/xEqualsXCard';
 import { recordAddress } from '@/components/climate/recordAddress';
 import { COVENANT, COVENANT_ENTRY, COVENANT_SHARE } from '@/components/climate/xEqualsXCopy';
@@ -42,7 +41,13 @@ export default function XEqualsXOpening() {
         </div>
         <p className="covenant-cover-credit">Painting made for the record with BASE 1.</p>
       </div>
-      <XEqualsXRooms />
+      {/* ── THE ROOMS ARE THE BAND ABOVE, AND THE BAND WORKS ──────────────────────
+          Brian, 10 December: "x=x could be doing it the same as the big boxes don't work."
+          They did not, and he was right to feel it: each one pointed at an anchor and no
+          room, so it scrolled the record down and left it open on "all" — the door named a
+          room it had not opened. The record's own band now stands above this page and opens
+          the room it names, so these three boxes were a second, broken copy of the same
+          three rooms on the same screen. They are gone; the band does it. */}
     </section>
   );
 }
