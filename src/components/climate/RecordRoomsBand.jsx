@@ -81,11 +81,14 @@ export default function RecordRoomsBand() {
         const to = `/TogetherChangeClimate#record-room-${key}`;
         return (
           <Link key={key} to={to} {...door(to)} className="record-rooms-room" data-record-kind={kind}>
-            <span className="record-rooms-mark" aria-hidden="true"><Mark size={20} /></span>
-            <span className="record-rooms-tag">
-              <span className="record-rooms-name">{label}</span>
-              {typeof counts[key] === 'number' && <span className="record-rooms-count">{counts[key]}</span>}
-            </span>
+            <span className="record-rooms-mark" aria-hidden="true"><Mark size={17} /></span>
+            <span className="record-rooms-name">{label}</span>
+            {typeof counts[key] === 'number' && (
+              <>
+                <span className="record-rooms-leader" aria-hidden="true" />
+                <span className="record-rooms-count">{counts[key]}</span>
+              </>
+            )}
           </Link>
         );
       })}
