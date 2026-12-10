@@ -17,11 +17,22 @@ export default function TonguePickerPanel({ theme, mobile, onClose, searchRef, q
             one place the mark goes quiet. The colour stays where it reads. */}
         {/* The mark for the whole list: one stroke in eight hands, one of them lit. It sits
             before the words because it is what the words mean. */}
-        <span className={`flex items-center gap-1.5 min-w-0 text-[9px] font-black font-mono uppercase tracking-[0.2em] ${dim}`}>
+        {/* ── NOT "EVERY TONGUE ON EARTH" ──────────────────────────────────────────
+            That is what this line said, and it was the one claim on the whole record a
+            reader could check and find false in a second — because the count printed
+            beside it said 190. There are something like seven thousand living tongues;
+            this list is the ones the record can actually set. A page whose entire
+            argument is "name the source, show the number" cannot open its own language
+            door with a boast that does not survive one look at the figure next to it.
+            What is true is better than what is grand: this is every tongue we can set,
+            and a tongue that is not here can be typed in at the foot of the sheet. So
+            the line says both, and points at that door rather than leaving a reader to
+            scroll 190 rows to discover it exists. */}
+        <span className={`flex items-center gap-1.5 min-w-0 text-[10px] sm:text-[9px] font-black font-mono uppercase tracking-[0.2em] ${dim}`}>
           <span className="shrink-0" aria-hidden="true"><MarkEveryTongue size={13} /></span>
-          <span className="truncate">Every tongue on Earth</span>
+          <span className="truncate">The tongues we can set</span>
         </span>
-        <span className={`text-[9px] font-mono ${dim}`}><span>{LANGS.length + 1}</span>{' '}<span>on the list</span></span>
+        <span className={`whitespace-nowrap text-[10px] sm:text-[9px] font-mono ${dim}`}><span>{LANGS.length + 1}</span>{' '}<span>· add yours</span></span>
         <button type="button" autoFocus onClick={onClose} aria-label="Close language picker"
           className="flex-shrink-0 flex items-center justify-center min-h-[44px] min-w-[44px] border border-current/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-record-signal">
           <X aria-hidden="true" className="h-5 w-5" />

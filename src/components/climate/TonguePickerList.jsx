@@ -118,9 +118,9 @@ export default function TonguePickerList({ theme, query, found, places = [], lan
             the record's, and still on the doors; they are simply not repeated a hundred and
             twenty times in a row. The name comes first now, and the list reads at a glance. */}
         <span className="flex-1 min-w-0">
-          <span data-no-translate className="block text-[13px] leading-snug break-words">{language.label}</span>
+          <span data-no-translate className="block text-[14px] sm:text-[13px] leading-snug break-words">{language.label}</span>
           {english && (
-            <span data-no-translate className={`block mt-0.5 text-[9px] font-mono uppercase tracking-[0.16em] leading-tight ${on ? 'opacity-70' : dim}`}>{english}</span>
+            <span data-no-translate className={`block mt-0.5 text-[10px] sm:text-[9px] font-mono uppercase tracking-[0.16em] leading-tight ${on ? 'opacity-70' : dim}`}>{english}</span>
           )}
           {/* ── SAID BEFORE THE CHOICE, NOT AFTER IT ──────────────────────────────
               Brian, 3 December: "we have no Babylonian symbols or words because everything
@@ -132,7 +132,7 @@ export default function TonguePickerList({ theme, query, found, places = [], lan
               The mark beside the name is the record's own cut, so a script with no living
               speaker still has its own hand on the page. */}
           {isAncientScript(language.code) && (
-            <span className={`block mt-0.5 text-[9px] font-mono uppercase tracking-[0.16em] leading-tight ${on ? 'opacity-70' : dim}`}>
+            <span className={`block mt-0.5 text-[10px] sm:text-[9px] font-mono uppercase tracking-[0.16em] leading-tight ${on ? 'opacity-70' : dim}`}>
               no living speaker · English stands
             </span>
           )}
@@ -148,8 +148,8 @@ export default function TonguePickerList({ theme, query, found, places = [], lan
         <button type="button" role="option" aria-selected={lang === 'auto'} onClick={() => onChoose('auto')}
           className={`w-full flex items-start gap-2.5 px-3 py-2.5 min-h-[46px] text-left border-b ${divide} ${lang === 'auto' ? rowOn : rowIdle}`}>
           <span className="flex-1 min-w-0">
-            <span data-no-translate className="block text-[13px] leading-snug">Auto — {nameFor(detected)}</span>
-            <span className={`block mt-0.5 text-[9px] font-mono uppercase tracking-[0.16em] leading-tight ${lang === 'auto' ? 'opacity-70' : dim}`}>
+            <span data-no-translate className="block text-[14px] sm:text-[13px] leading-snug">Auto — {nameFor(detected)}</span>
+            <span className={`block mt-0.5 text-[10px] sm:text-[9px] font-mono uppercase tracking-[0.16em] leading-tight ${lang === 'auto' ? 'opacity-70' : dim}`}>
               <span>device</span>
             </span>
           </span>
