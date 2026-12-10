@@ -82,7 +82,13 @@ export default function RecordRoomsBand({ phone = false }) {
         const to = `/TogetherChangeClimate${phone ? `?room=${key}` : ''}#record-room-${key}`;
         return (
           <Link key={key} to={to} {...door(to)} className="record-rooms-room" data-record-kind={kind}>
-            {!phone && <span className="record-rooms-mark" aria-hidden="true"><Mark size={17} /></span>}
+            {/* ── THE ROOM'S OWN MASS, ON A PHONE TOO ──────────────────────────────
+                It was desk-only, on the reasoning that a phone had no room for a mark beside
+                a word. It has fourteen pixels, and without them the three rooms were three
+                coloured words — which is what Brian meant by "too nah". The mass is the
+                record's whole vocabulary in one shape: the ground broken, the ground mended,
+                the ground stepped up. It belongs on the tab, not only on the desk. */}
+            <span className="record-rooms-mark" aria-hidden="true"><Mark size={phone ? 14 : 17} /></span>
             <span className="record-rooms-name">{label}</span>
             {phone && <span className="record-phone-room-line">{line}</span>}
             {!phone && typeof counts[key] === 'number' && (

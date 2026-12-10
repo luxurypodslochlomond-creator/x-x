@@ -5,6 +5,7 @@ import RecordTongueDoor from '@/components/climate/RecordTongueDoor';
 import RecordTextSize from '@/components/climate/RecordTextSize';
 import RecordRoomsBand from '@/components/climate/RecordRoomsBand';
 import RecordTimeBar from '@/components/climate/RecordTimeBar';
+import RecordPhoneIndex from '@/components/climate/RecordPhoneIndex';
 import '@/components/climate/record-phone-masthead.css';
 
 const QUERY = '(max-width: 639px)';
@@ -15,53 +16,57 @@ function subscribe(listener) {
   return () => media.removeEventListener('change', listener);
 }
 
-// ── THREE STRIPS, AND ONLY ONE OF THEM IS LOUD ────────────────────────────────
-// The first cut of this put four bands above the painting: the sentence, a row of tools
-// with a red x = x stuck in the middle of it, the three rooms, and then a fourth strip of
-// four more doors. Every band had its own rule, its own type size and its own voice, so the
-// top of the record read as a control panel bolted over a painting — which is what Brian
-// meant by "weird but better… why not beautiful".
+// ── THE PHONE'S MASTHEAD: FOUR REGISTERS, AND EVERY ONE OF THEM DRAWN ─────────
+// Brian, 10 December, from bed: "lost all coolasfuck top nav bro… don't feel old as fuck…
+// crisis etc need to be coolasfuck… needs it back but better."
 //
-// The fault was never any single row. It was that four rows had been given the weight of
-// one. A masthead is a sentence and a rule, and everything else is quieter than the thing
-// it introduces.
+// He was right on both counts. The version before this cut the four-door row out to buy
+// the painting forty pixels, and it did read as tidier — but it also took away the thing
+// that made the top of the record feel like a record and not like a page: the marks.
 //
-// So there are three strips now, and each has exactly one job:
+// So nothing is cut now. Every band is drawn in the record's own hand, which is the only
+// thing that was ever actually missing:
 //
-//   1. the yellow sentence — what this is, said once
-//   2. one quiet line — home, the tongue, x = x, reading size, Explore. All the same size,
-//      the same ink, spread evenly. x = x is the pivot, in the record's red, and it is a
-//      word here rather than a stacked mark, because a mark with a caption under it in the
-//      middle of a toolbar is a sticker, not a centre.
-//   3. the three rooms — Crises, Solutions, Actions. This is the record's argument, so this
-//      is the only line set large. What is at risk, what works, what you can do.
+//   1. the yellow strip — the sentence, set once
+//   2. the pivot line — home, the tongue, x = x held between two rules, the reader's size,
+//      Explore. One size, one ink; the covenant earns the middle by being the one red word
+//      in a line of ink, and by the hairlines running out of it like a printer's centre
+//   3. the three rooms — index tabs: a rule in the room's own ink, then the room's printed
+//      mass beside its name, then the line that says what the room holds
+//   4. the four doors — a sheet of plates: Wire, Map, Wall, BASE 1, a hairline between each
+//      pair, the printed mass above its word
 //
-// The four doors that made the fourth strip — Wire, Map, Wall, BASE 1 — are not gone. They
-// are in Explore, on the shelf written for them ("Ways in"), and on the record's foot. A
-// door one tap inside the index is not a lost door; a fourth band of chrome on every page
-// of the record was costing more than it gave.
+// Colour is in three places only: the yellow strip, the three room tabs, and the one red
+// part of each printed mark. Nothing is tinted, boxed or counted — a control panel shows
+// its state, a masthead shows what it is made of.
 export default function RecordPhoneMasthead({ children, isRoom, onOpenContents, contentsOpen }) {
   const phone = useSyncExternalStore(subscribe, snapshot, () => false);
   if (!phone || isRoom) return children;
   return (
     <div className="record-phone-masthead">
       <RecordTimeBar onOpenContents={onOpenContents} contentsOpen={contentsOpen} />
+
       <div className="record-phone-tools">
         <Link to="/TogetherChangeClimate?room=all" className="record-phone-home"
           aria-label="The Commons front page, with every room open">
-          <Home size={17} aria-hidden="true" />
+          <Home size={16} aria-hidden="true" />
         </Link>
         <RecordTongueDoor size={13} inline />
-        <Link to="/XEqualsX" className="record-phone-mark" aria-label="x = x — the principle behind the Commons">
-          x = x
-        </Link>
+        <span className="record-phone-pivot">
+          <Link to="/XEqualsX" className="record-phone-mark"
+            aria-label="x = x — the principle behind the record">
+            x = x
+          </Link>
+        </span>
         <RecordTextSize compact />
         <button type="button" onClick={onOpenContents} aria-expanded={contentsOpen}
           aria-controls="record-contents" className="record-phone-explore">
           Explore
         </button>
       </div>
+
       <RecordRoomsBand phone />
+      <RecordPhoneIndex />
     </div>
   );
 }
