@@ -38,7 +38,7 @@ function readCounts() {
   return countsRequest;
 }
 
-export default function RecordRoomsBand({ phone = false }) {
+export default function RecordRoomsBand() {
   const [counts, setCounts] = useState({});
   const navigate = useNavigate();
   // ── THE ROOM OPENS WHEN THE FINGER LIFTS, NOT WHEN THE BROWSER AGREES ─────────
@@ -74,17 +74,23 @@ export default function RecordRoomsBand({ phone = false }) {
     },
   });
 
+  // The figures are read on every width now. They were desk-only, which made the phone a
+  // band of three words while the Commons showed three rooms with their counts — the same
+  // small difference that made one record look like two.
   useEffect(() => {
-    if (phone) return undefined;
     let live = true;
     readCounts().then((value) => { if (live) setCounts(value); });
     return () => { live = false; };
-  }, [phone]);
+  }, []);
 
   return (
     <nav aria-label="The three rooms of the record" className="record-rooms-band">
       {ROOMS.map(({ key, kind, label, Mark }) => {
-        const to = `/TogetherChangeClimate${phone ? `?room=${key}` : ''}#record-room-${key}`;
+        // The room is selected by the query the Commons already reads, then the page is
+        // walked to the room itself. Without the query the door only scrolled: the room was
+        // never chosen, so the record opened on "all" and the door named a room it had not
+        // opened.
+        const to = `/TogetherChangeClimate?room=${key}#record-room-${key}`;
         return (
           <Link key={key} to={to} {...door(to)} className="record-rooms-room" data-record-kind={kind}>
             {/* ── THE ROOM'S OWN MASS, ON A PHONE TOO ──────────────────────────────
@@ -93,14 +99,9 @@ export default function RecordRoomsBand({ phone = false }) {
                 coloured words — which is what Brian meant by "too nah". The mass is the
                 record's whole vocabulary in one shape: the ground broken, the ground mended,
                 the ground stepped up. It belongs on the tab, not only on the desk. */}
-            <span className="record-rooms-mark" aria-hidden="true"><Mark size={phone ? 20 : 17} /></span>
+            <span className="record-rooms-mark" aria-hidden="true"><Mark size={18} /></span>
             <span className="record-rooms-name">{label}</span>
-            {!phone && typeof counts[key] === 'number' && (
-              <>
-                <span className="record-rooms-leader" aria-hidden="true" />
-                <span className="record-rooms-count">{counts[key]}</span>
-              </>
-            )}
+            <span className="record-rooms-count">{counts[key] ?? 0}</span>
           </Link>
         );
       })}

@@ -24,6 +24,7 @@ import RecordCover from '@/components/climate/RecordCover';
 import RecordSky from '@/components/climate/RecordSky';
 import RecordPagesPanel from '@/components/climate/RecordPagesPanel';
 import RecordMastheadTail from '@/components/climate/RecordMastheadTail';
+import RecordRoomsBand from '@/components/climate/RecordRoomsBand';
 import RecordDesktopMenu from '@/components/climate/RecordDesktopMenu';
 import RecordPhoneMasthead from '@/components/climate/RecordPhoneMasthead';
 import LanguageStatus from '@/components/climate/LanguageStatus';
@@ -350,8 +351,26 @@ export default function ClimateLayout({ children, currentPage }) {
         {/* On a phone the three rooms follow the primary doors immediately. The tongue,
             reading size and translation notices stay together below them, never between
             the two navigation rows. Desktop keeps its existing order and full width. */}
-        {!isRoom && <RecordMastheadTail showRooms={currentPage !== 'TogetherChangeClimate'} />}
+        {!isRoom && <RecordMastheadTail />}
         </RecordPhoneMasthead>
+        {/* ── THE THREE ROOMS, ON EVERY GLASS ─────────────────────────────────────
+            They were handed to the reading-controls tail and ordered around it, and on a
+            phone that tail is never drawn at all: the phone masthead paints the yellow line
+            and the doors and drops its children. So the record's own backbone — the three
+            rooms Brian asked to see on every page "as this what we're all about" — was the
+            one thing a handset never got, on any page but the Commons, which draws its own.
+            That is why it looked like another site one tap from the front page.
+            It is drawn here now, outside that trap and inside the pinned header, in the
+            Commons' own hand: the same ground, the same mark, the same name and figure, the
+            same 42-pixel line. One band, one hand, wherever a reader stands.
+            The Wire is the one page that does not take it, because the Wire already carries
+            this same band as its own filter — the three kinds it prints on every entry — and
+            two rows of the same three words was the duplicate he could see. x = x does not
+            take it either, for the reason it was given on 9 December: that page already
+            draws the three rooms as part of its own argument, with the sentence each room
+            needs under it, and a nav band above its own band would be the same three words
+            twice in the one place the record makes its case in order. */}
+        {!isRoom && !['TogetherChangeClimate', 'XEqualsX'].includes(currentPage) && location.pathname !== '/ClimateWire' && <RecordRoomsBand />}
         <RecordDesktopMenu open={contentsOpen} onClose={closeContents} />
       </header>
       {!isRoom && <div className="record-phone-language-note sm:hidden"><LanguageStatus /></div>}

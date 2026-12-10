@@ -5,12 +5,15 @@ import '@/components/climate/cartoons/cartoon-room-jump.css';
 const SECTIONS = [
   { id: 'drawings', href: '#press-wall', label: 'The drawings' },
   { id: 'send', href: '#cartoon-your-turn', label: 'Send a drawing' },
-  // Janine, 30 November: "remove the UN17… it is important that the focus be throughout on
-  // climate change. Instead of taking viewers to UN17, take them to the crises and
-  // solutions we have posted." So this door leaves the wall and opens the record's own two
-  // rooms. The wall's reading against the goals is still on the wall, reached from the
-  // drawings and the long read; it is simply no longer a front door out to the UN.
-  { id: 'record', href: '/TogetherChangeClimate', label: 'Crises & solutions', route: true },
+  // ── CRISES AND SOLUTIONS ARE NOT A CHAPTER OF THE WALL ────────────────────────
+  // Janine, 30 November: "instead of taking viewers to UN17, take them to the crises and
+  // solutions we have posted." This row answered that with one door of its own — and by
+  // 10 December the record's own band stood directly above it carrying all three rooms, so
+  // the wall printed "Crises" twice on one screen and the second time in a different hand.
+  // Brian: "duplicates of crisis etc." The door is gone from here because the band above
+  // does exactly what it did, for all three rooms and not two, and this row is now only what
+  // it should always have been: the chapters of the wall itself. The wall's reading against
+  // the goals is still on the wall, reached from the drawings and the long read.
   { id: 'about', href: '#wall-about', label: 'People & sources' },
 ];
 
