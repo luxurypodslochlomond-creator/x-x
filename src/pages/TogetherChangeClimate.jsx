@@ -20,7 +20,6 @@ import SubjectMark from '@/components/climate/SubjectMark';
 import SignalBeacon from '@/components/climate/SignalBeacon';
 import RecordHomeVoice from '@/components/climate/RecordHomeVoice';
 import SmallGesturesBand from '@/components/climate/SmallGesturesBand';
-import RecordWallBand from '@/components/climate/cartoons/RecordWallBand';
 import DefinitionsBand from '@/components/climate/DefinitionsBand';
 import RecordSectionHeading from '@/components/climate/RecordSectionHeading';
 import RecordStandfirst from '@/components/climate/RecordStandfirst';
@@ -882,15 +881,16 @@ export default function TogetherChangeClimate() {
           </section>
         )}
 
-        {/* ── THE WALL — the drawings, on the front page at last ──
-               Brian, 3 December, before publishing: "cartoons not mapped coolasfuck bro in
-               places." Every other room had a band on this page and the wall had none, so a
-               reader could walk the whole front of the record and never learn that anybody
-               had drawn anything for it. Its own band, under its own heading, like groups. */}
-        <div className="record-defer">
-          <RecordWallBand />
-        </div>
-
+        {/* ── THE WALL CAME OFF THIS PAGE, 10 DECEMBER ────────────────────────────
+               It was put here on 3 December so a reader could learn that anybody had
+               drawn anything for the record. Brian, 10 December: "the commons late
+               further down mentions the wall, we have the wall in top level nav."
+               He is right, and it is the rule the record already keeps everywhere else:
+               one door, one place. The wall is a door in the rail above every page, and a
+               second mention buried halfway down the front sheet is a thing to scroll
+               past, not a thing to find. The room itself is untouched — every drawing is
+               still at /ClimateCartoons, and the band component is still there for
+               wherever it is next wanted. */}
         {/* ── SMALLEST GESTURES — Janine's list: what any of us can copy this afternoon ── */}
         <div className="record-defer">
           <SmallGesturesBand onAdd={(label) => openContribution('solution', label)} />

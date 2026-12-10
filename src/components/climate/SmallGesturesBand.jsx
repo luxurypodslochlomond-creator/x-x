@@ -1,5 +1,4 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import RecordSectionHeading from '@/components/climate/RecordSectionHeading';
 import useGestureDoors from '@/components/climate/useGestureDoors';
 import SmallGestureStep from '@/components/climate/SmallGestureStep';
@@ -30,9 +29,21 @@ export default function SmallGesturesBand({ onAdd }) {
     <section id="small-gestures" className="record-small-gestures px-4 pb-7 pt-9 lg:px-10 lg:pt-12">
       <RecordSectionHeading title="The smallest gestures" />
       <GestureRail />
+      {/* ── NOT THE WHOLE OF IT ────────────────────────────────────────────────────
+          Brian, 10 December: "the small gestures feel too twee to me bro, since like don't
+          have any jumpers, know what I mean — feels like we're holding back and not
+          coolasfuck activist for the right reasons."
+          He is right, and the twee was in one sentence. The band opened by claiming these
+          seven were "the whole of it", which is the opposite of true and is exactly the
+          holding-back he felt: nobody stopped a coal mine by mending a jumper, and a record
+          that implies otherwise is flattering the reader instead of telling them anything.
+          The gestures stay, unchanged. What changed is that the band now says out loud what
+          they are: the floor. The work is above — what is breaking, what works, what you can
+          turn up to. */}
       <p className="mb-5 max-w-[46ch] text-base leading-relaxed text-record-muted">
-        Seven things small enough to do today. Nothing to buy, nothing to sign, nothing ranked, and
-        every one of them is the whole of it.
+        Seven things you could do before lunch, and not one of them is the answer. Mending a
+        jumper has never stopped a coal mine. This is the floor of the record, not the ceiling:
+        what is breaking, what already works, and what you can turn up to is above.
       </p>
       {/* ── ONE FILAMENT, SEVEN THINGS GROWING OFF IT ──────────────────────────────
           Brian, 3 December, third time of asking: "connected like mycelium bro?" The
@@ -47,11 +58,6 @@ export default function SmallGesturesBand({ onAdd }) {
         fridge, a bus. The sixth is already in your pocket; the seventh is the record’s own and
         works anywhere there is somebody to tell. The gesture where you live is the one we want
         next: add it and it stands beside hers.
-      </p>
-      <p className="mt-3">
-        <Link to="/play" className="font-mono text-[11px] uppercase tracking-[0.16em] text-record-mark underline-offset-4 hover:underline">
-          Play the three doors →
-        </Link>
       </p>
       <GestureRationale />
     </section>

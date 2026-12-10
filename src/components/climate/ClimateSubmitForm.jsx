@@ -229,8 +229,10 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
         return;
       }
     } else if (isAction) {
-      if (!form.title.trim() || !form.description?.trim() || !form.contact_link.trim() || !form.submitter_name.trim() || !form.submitter_email.trim()) {
-        setError("Title, what's happening, a contact link, your name, and your email are all needed.");
+      // The name is no longer demanded here either — it comes from their first sentence.
+      const named = form.title.trim() || nameFromWords(form.description);
+      if (!named || !form.description?.trim() || !form.contact_link.trim() || !form.submitter_name.trim() || !form.submitter_email.trim()) {
+        setError("What's happening, a contact link, your name, and your email are all needed.");
         return;
       }
     } else {
@@ -273,8 +275,13 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
       // The name is the record's filing, not the person's job. Their first sentence
       // already says what it is, so it is taken from there and can be changed by anyone
       // who wants to change it.
-      const finalForm = compact && !form.title.trim() && form.summary.trim()
-        ? { ...form, title: nameFromWords(form.summary) }
+      // A crisis and a solution are named from their summary; an action from its
+      // description, because that is the box it has. A group is never named by the
+      // machine: a group's name is what it calls itself, and a name cut out of a
+      // paragraph would be the record speaking for somebody's organisation.
+      const spokenWords = form.summary?.trim() || form.description?.trim() || '';
+      const finalForm = !isGroup && !form.title.trim() && spokenWords
+        ? { ...form, title: nameFromWords(spokenWords) }
         : form;
 
       // The entry as it is about to be sent, held so the receipt can make a card from the
@@ -456,12 +463,19 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
                   <input value={form.topic} onChange={e => set('topic', e.target.value)} placeholder="e.g. Saving seagrasses" className={fieldClass} />
                 </Field>
 
-                <Field label="Which subject on the record?" hint="Optional. Choose one and the record puts your group beside the solutions and crises in that subject, and them beside you. Leave it empty and the group stands on its own.">
-                  <select value={form.group_category || ''} onChange={e => set('group_category', e.target.value)} className={selectClass}>
-                    <option value="">Not linked to a subject</option>
-                    {categories.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
-                  </select>
-                </Field>
+                {/* The one optional line on the group sheet, so it folds: a group that
+                    never opens this is a group standing on its own, which is most of them. */}
+                <details className="contribution-optional">
+                  <summary>Link it to a subject on the record</summary>
+                  <div className="pt-1">
+                    <Field label="Which subject?" hint="Choose one and the record puts your group beside the solutions and crises in that subject, and them beside you. Leave it empty and the group stands on its own.">
+                      <select value={form.group_category || ''} onChange={e => set('group_category', e.target.value)} className={selectClass}>
+                        <option value="">Not linked to a subject</option>
+                        {categories.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
+                      </select>
+                    </Field>
+                  </div>
+                </details>
 
                 <Field label="Region (rough) *" hint="Rough only — a coastline, a country, a city. Never a street or an exact place.">
                   <input value={form.region} onChange={e => set('region', e.target.value)} placeholder="e.g. West coast, Scotland" className={fieldClass} />
@@ -473,33 +487,41 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
               </>
             ) : entryType === 'action' ? (
               <>
-                <Ask ask="Name it in a line">
-                  <input value={form.title} onChange={e => set('title', e.target.value)} placeholder="e.g. Mangrove planting day, Cardigan Bay" className={fieldClass} />
+                {/* ── THE SAME RULE AS THE CRISIS SHEET ──────────────────────────────
+                    Fold what the record can work out for itself; keep out here only what
+                    nobody but the person knows. For an action that is two things: what is
+                    happening, and when. A name is taken from their own first sentence and
+                    a kind has a default — both are filing, so both fold away. */}
+                <Ask ask="What's happening" hint="What it is, why, and how to join. We'll name it from your first sentence.">
+                  <textarea value={form.description || ''} onChange={e => set('description', e.target.value)} placeholder="A planting day on the bay, a meeting about the incinerator, a submission to the council" rows={5} className={`${fieldClass} resize-none leading-relaxed`} />
                 </Ask>
 
-                <div className="grid grid-cols-2 gap-3">
-                  <Ask ask="What kind">
-                    <select value={form.action_type} onChange={e => set('action_type', e.target.value)} className={selectClass}>
-                      <option value="cleanup">Cleanup</option>
-                      <option value="planting">Planting</option>
-                      <option value="meeting">Meeting</option>
-                      <option value="policy_submission">Policy submission</option>
-                      <option value="workshop">Workshop</option>
-                      <option value="monitoring">Monitoring</option>
-                      <option value="other">Other</option>
-                    </select>
-                  </Ask>
-                  {/* No asterisk: nothing on this sheet ever checked it, and an action
-                      with no single date — a policy submission, an ongoing campaign — is
-                      still an action. It is asked for, not demanded. */}
-                  <Ask ask="When">
-                    <input type="datetime-local" value={form.date} onChange={e => set('date', e.target.value)} className={fieldClass} />
-                  </Ask>
-                </div>
-
-                <Ask ask="What's happening">
-                  <textarea value={form.description || ''} onChange={e => set('description', e.target.value)} placeholder="What, why, and how to join — plain language" rows={5} className={`${fieldClass} resize-none leading-relaxed`} />
+                {/* No asterisk: nothing on this sheet ever checked it, and an action
+                    with no single date — a policy submission, an ongoing campaign — is
+                    still an action. It is asked for, not demanded. */}
+                <Ask ask="When">
+                  <input type="datetime-local" value={form.date} onChange={e => set('date', e.target.value)} className={fieldClass} />
                 </Ask>
+
+                <details className="contribution-optional">
+                  <summary>Everything else — a name, and what kind of action</summary>
+                  <div className="space-y-4 pt-1">
+                    <Ask ask="Name it in a line" hint="Leave it empty and we take the name from your first sentence.">
+                      <input value={form.title} onChange={e => set('title', e.target.value)} placeholder="e.g. Mangrove planting day, Cardigan Bay" className={fieldClass} />
+                    </Ask>
+                    <Ask ask="What kind">
+                      <select value={form.action_type} onChange={e => set('action_type', e.target.value)} className={selectClass}>
+                        <option value="cleanup">Cleanup</option>
+                        <option value="planting">Planting</option>
+                        <option value="meeting">Meeting</option>
+                        <option value="policy_submission">Policy submission</option>
+                        <option value="workshop">Workshop</option>
+                        <option value="monitoring">Monitoring</option>
+                        <option value="other">Other</option>
+                      </select>
+                    </Ask>
+                  </div>
+                </details>
               </>
             ) : (
               <>
