@@ -116,7 +116,7 @@
 .news-lead-actions,.news-row-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }.news-read { display: inline-flex; justify-content: center; align-items: center; gap: .4rem; min-height: 44px; padding: .55rem .85rem; border-radius: 12px; background: rgb(var(--record-ink)); color: rgb(var(--record-paper)); font-size: 13px; font-weight: 700; text-decoration: none; }.news-row-actions .news-read { margin-right: auto; background: transparent; color: rgb(var(--record-ink)); padding-inline: 0; }
 .news-context { margin: 1rem 0 1.5rem; }.news-key { border-bottom: 1px solid rgb(var(--record-ink)/.12); }.news-key > summary { display: flex; align-items: center; gap: .6rem; min-height: 48px; list-style: none; cursor: pointer; font-size: 12px; color: rgb(var(--record-muted)); }.news-key > summary::-webkit-details-marker { display: none; }.news-key-title { flex: 1; }.news-key[open] .news-key-chevron { transform: rotate(180deg); }.news-key-marks { display: inline-flex; gap: 3px; }.news-key-marks i { display: block; width: 5px; height: 12px; border-radius: 2px; background: rgb(var(--record-ink)/.15); }.news-key-marks i.news-key-on { background: rgb(var(--record-mark)); }.news-key ul { list-style: none; padding-bottom: .8rem; }.news-key li { display: grid; grid-template-columns: 2rem 6rem minmax(0,1fr); gap: .5rem; padding-block: .4rem; }.news-key-label { font-size: 12px; }.news-key-body { font-size: 13px; color: rgb(var(--record-muted)); line-height: 1.5; }
 .news-authorship { padding: 1rem 0 0; }.news-authorship h2 { display: flex; align-items: center; gap: .5rem; font-size: 14px; font-weight: 700; letter-spacing: -.01em; color: rgb(var(--record-red)); }.news-authorship-people { display: grid; gap: .4rem; margin-top: .65rem; }.news-authorship details { padding: .5rem .8rem; border: 1px solid rgb(var(--record-ink)/.1); border-radius: 12px; }.news-authorship summary { display: flex; align-items: center; justify-content: space-between; gap: .65rem; min-height: 38px; cursor: pointer; list-style: none; }.news-authorship summary::-webkit-details-marker { display: none; }.news-authorship summary strong { display: block; font-size: 12px; }.news-authorship small { display: block; margin-top: .2rem; color: rgb(var(--record-muted)); font-size: 11px; }.news-authorship details p { margin-block: .7rem; font-size: 13px; line-height: 1.6; color: rgb(var(--record-muted)); }.news-authorship details a { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; font-size: 12px; color: rgb(var(--record-red)); }.news-authorship details[open] summary > svg { transform: rotate(180deg); }
-.news-rows { display: grid; grid-template-columns: minmax(0,1fr); gap: .8rem; }.news-row { display: flex; flex-direction: column; min-width: 0; padding: 1.1rem; border: 1px solid rgb(var(--record-ink)/.13); border-radius: 18px; background: rgb(var(--record-bone)/.25); }.news-row-thumb { display: block; overflow: hidden; margin-bottom: .9rem; border-radius: 12px; }.news-row-thumb img { width: 100%; max-height: 260px; object-fit: contain; }.news-row-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; color: rgb(var(--record-muted)); }.news-row-meta > svg { color: rgb(var(--record-mark)); flex-shrink: 0; }
+.news-rows { display: grid; grid-template-columns: minmax(0,1fr); gap: .8rem; }.news-row { display: flex; flex-direction: column; min-width: 0; padding: 1.1rem; border: 1px solid rgb(var(--record-ink)/.13); border-radius: 18px; background: rgb(var(--record-bone)/.25); cursor: pointer; }.news-row-thumb { display: block; overflow: hidden; margin-bottom: .9rem; border-radius: 12px; }.news-row-thumb img { width: 100%; max-height: 260px; object-fit: contain; }.news-row-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; color: rgb(var(--record-muted)); }.news-row-meta > svg { color: rgb(var(--record-mark)); flex-shrink: 0; }
 /* The subject's own mark, standing in the entry's line where no picture was supplied. */
 /* ── THE ROW'S MARK IS A STAMP ON THE DOCUMENT, NOT A THUMBNAIL ─────────────────
    Brian, 3 December: "why wire still have empty images". A picture-less row used to hold a
@@ -170,6 +170,18 @@
 .news-references-content a { color: rgb(var(--record-ink)); text-decoration: underline; text-underline-offset: 3px; }
 
 @media print { .news-tools,.news-about,.news-key,.news-lead-actions,.news-row-actions,.news-index-foot,.news-load-more,.news-send { display: none; }.news-row { break-inside: avoid; } }
+
+/* ── A PICTURE FILLS ITS FRAME; A DRAWING IS NEVER CROPPED ───────────────────────
+   Brian, 10 December: "why not want to keep looking at images bro". Every thumbnail was
+   fitted inside its frame, so a wide photograph in a square plate came out as a thin strip
+   floating in a bone box — the shape of an image that failed to load. A photograph is
+   cropped to the frame now, because a thumbnail is a thumbnail and the whole picture is one
+   tap away on the entry. A drawing is still printed whole, on the record's bone, because
+   somebody's work is not a thumbnail. */
+.news-row-thumb.news-source-plate img,
+.news-lead-plate.news-source-plate img { aspect-ratio: 4 / 3; height: auto; object-fit: cover; }
+.news-row-thumb.news-plate-drawing img,
+.news-lead-plate.news-plate-drawing img { object-fit: contain; }
 
 /* ── NO FRAME WHERE THERE IS NO PICTURE ──────────────────────────────────────────
    A plate used to stand here for entries with no photograph — first a pale empty box, then

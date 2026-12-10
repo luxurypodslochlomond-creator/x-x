@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import NewsKindStamp from '@/components/climate/NewsKindStamp';
 import NewsEntryStanding from '@/components/climate/NewsEntryStanding';
@@ -18,6 +18,17 @@ const subjectHref = (entry) => entry.category
   : null;
 export default function NewsRow({ entry }) {
   const to = `/ClimateWireEntry/${entry.id}`;
+  const navigate = useNavigate();
+  // ── THE WHOLE ROW IS THE DOOR ────────────────────────────────────────────────
+  // Brian, 10 December: "who when click not feel forget to me is click wrong bro?" Only the
+  // headline, the plate and a small Read link were live, and the excerpt — most of the row —
+  // was dead. A page that ignores a tap teaches a reader they pressed the wrong thing, and
+  // after two of those they stop tapping. The row opens the entry now. A real door inside it
+  // still wins, because that is where the reader actually meant to go.
+  const openRow = (e) => {
+    if (e.target.closest('a, button, summary, details')) return;
+    navigate(to);
+  };
   const photo = useWireImage(entry);
   // The keeper's exact links take precedence over explicitly labelled editorial pairings.
   const drawings = useWireDrawings(entry.id);
@@ -30,7 +41,7 @@ export default function NewsRow({ entry }) {
   // not to look like something is missing. So the frame is gone where there is nothing to
   // put in it, and the subject's own mark stands small in the entry's own line instead.
   const hasPicture = !!(photo?.src || drawings.length);
-  return <article className="news-row" data-kind={entry.kind} data-record-kind={recordKindOf(entry.kind)} data-has-image={hasPicture} data-record-layout="compact">
+  return <article className="news-row" onClick={openRow} data-kind={entry.kind} data-record-kind={recordKindOf(entry.kind)} data-has-image={hasPicture} data-record-layout="compact">
     {hasPicture && <NewsPlate entry={entry} to={to} photo={photo} drawings={drawings} />}
     <div className="news-row-copy">
       <div className="news-row-meta">{!hasPicture && <span className="news-row-mark"><SubjectMark subject={subject || 'other'} size={20} /></span>}<NewsKindStamp kind={entry.kind} withMark /><span className="news-row-when">{entry.when_label || entry.when_date || 'Undated'}</span></div>

@@ -46,6 +46,9 @@
   .climate-record .news-row > figure { min-width: 0; margin: 0; }
   .climate-record .news-row-thumb { margin: 0; border-radius: 0; }
   .climate-record .news-row-thumb img { display: block; width: 100%; height: auto; max-height: 14rem; object-fit: contain; }
+  /* The same rule as the phone: a photograph fills its frame, a drawing keeps its whole self. */
+  .climate-record .news-row-thumb.news-source-plate img { aspect-ratio: 4 / 3; height: auto; object-fit: cover; }
+  .climate-record .news-row-thumb.news-plate-drawing img { object-fit: contain; }
   .climate-record .news-row-heading { margin-top: .65rem; max-width: 40ch; font-size: 1.55rem; line-height: 1.18; }
   .climate-record .news-row-excerpt { font-size: .92rem; -webkit-line-clamp: 3; }
   .climate-record .news-row-source { font-size: .76rem; }
