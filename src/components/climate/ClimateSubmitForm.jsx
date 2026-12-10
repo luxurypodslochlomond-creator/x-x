@@ -16,6 +16,7 @@ import ContributionReceipt from '@/components/climate/submit/ContributionReceipt
 import RecordCapture from '@/components/climate/submit/RecordCapture';
 import SourceAndPlace from '@/components/climate/submit/SourceAndPlace';
 import Ask from '@/components/climate/submit/Ask';
+import SpeakIt from '@/components/climate/submit/SpeakIt';
 
 /* ── THE FORM IS FOUR SMALL QUESTIONS, NOT ONE LONG ONE ────────────────────────────
    Brian, 18 November: the forms are "old and off putting and black" and "too loose",
@@ -483,6 +484,7 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
 
                 <Field label="What you are doing together *">
                   <textarea value={form.description || ''} onChange={e => set('description', e.target.value)} placeholder="Plain language — what you are working on, and what someone joining in would do" rows={5} className={`${fieldClass} resize-none leading-relaxed`} />
+                  <SpeakIt value={form.description} onChange={(said) => set('description', said)} what="what you are doing together" />
                 </Field>
               </>
             ) : entryType === 'action' ? (
@@ -505,6 +507,7 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
                     are you doing about it. No exclamation, no slogan, no holding back. */}
                 <Ask ask="What are you doing about it" hint="In your own words. What it is, and what somebody turning up would actually do. We'll name it from your first sentence.">
                   <textarea value={form.description || ''} onChange={e => set('description', e.target.value)} placeholder="A planting day on the bay, a meeting about the incinerator, a submission to the council" rows={5} className={`${fieldClass} resize-none leading-relaxed`} />
+                  <SpeakIt value={form.description} onChange={(said) => set('description', said)} what="what you are doing" />
                 </Ask>
 
                 {/* No asterisk: nothing on this sheet ever checked it, and an action
@@ -557,6 +560,7 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
                     what, where, and why it matters. */}
                 <Ask ask="Tell it as you saw it" hint="Your own words. A sentence or two is plenty — we'll name it for you.">
                   <textarea value={form.summary} onChange={e => set('summary', e.target.value)} placeholder="What you saw, where, and why it matters" rows={5} className={`${fieldClass} resize-none leading-relaxed`} />
+                  <SpeakIt value={form.summary} onChange={(said) => set('summary', said)} what="what you saw" />
                 </Ask>
 
                 <details className="contribution-optional">
