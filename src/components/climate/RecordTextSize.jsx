@@ -58,7 +58,7 @@ export default function RecordTextSize({ tone = 'ink', compact = false }) {
       className={`inline-flex items-center gap-1.5 py-1.5 leading-none transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-record-mark ${compact ? 'font-record-ui text-[11px] font-medium' : 'font-mono text-[9px] uppercase tracking-[0.22em]'} ${quiet}`}
     >
       <span aria-hidden="true">{compact ? 'Reading' : 'reading'}</span>
-      <span aria-hidden="true" className={compact ? 'sr-only' : index > 0 ? 'text-record-mark' : ''}>{current.word}</span>
+      <span aria-hidden="true" className={compact ? '' : index > 0 ? 'text-record-mark' : ''}>{current.word}</span>
     </button>
   );
 }
