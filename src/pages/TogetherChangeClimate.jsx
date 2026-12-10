@@ -443,6 +443,17 @@ export default function TogetherChangeClimate() {
   // A subject with nothing under it is a door, not a dead end — but only when the reader has
   // not typed something of their own, because then the honest answer is "no match".
   const subjectGap = !!(activeSubject && activeSubject.count === 0 && !query.trim());
+  // ── THREE ROOMS, AND NOTHING IN FRONT OF THEM ─────────────────────────────────
+  // Brian, 10 December: "crisis solution actions important… that's what Janine's old is to
+  // focus on." He is naming the whole point of her spec — what is at risk, what works, what
+  // is being done — and he is right that the page was not behaving as though those three were
+  // the important thing. A reader who tapped Crises was carried down past the voice, the cover,
+  // the tally and the rule, and every one of those bands was still standing between the door and
+  // the room it opened.
+  // So once a room or a subject is chosen, the bands that introduce the record step aside and
+  // the room's own entries come up under its own door. Nothing is taken off the record: one tap
+  // on "All rooms" puts every band back exactly where it was.
+  const focused = Boolean(openDoor || activeSubject);
 
   // Every gathering on the record shows now, whether or not an organiser has given
   // an address. One with an address carries its contact line; one without carries
@@ -518,9 +529,11 @@ export default function TogetherChangeClimate() {
           itself and the sentence that names the record comes straight under her. */}
       {/* No rule of its own at the head: the masthead's red hairline is already there, and a
           second red line three pixels under it read as a double bar rather than a page. */}
-      <div className="record-home-voice-band">
-        <RecordHomeVoice copy={t} />
-      </div>
+      {!focused && (
+        <div className="record-home-voice-band">
+          <RecordHomeVoice copy={t} />
+        </div>
+      )}
 
       {/* ── THE FOUR ROOMS, UNDER THE PAINTING AND THE NAME ────────────────────────
           They sat above it on a desk until 20 November and below it on a phone. Now they
@@ -544,18 +557,20 @@ export default function TogetherChangeClimate() {
       {/* The way in, straight under the four rooms rather than below the entries — Janine
           asked for it to be prominent on 30 November, and a record that asks the world for
           its crises and solutions should ask before it shows anything else. */}
-      <RecordAddBand onPick={openContribution} onWire={() => setShowWireForm(true)} />
+      {!focused && <RecordAddBand onPick={openContribution} onWire={() => setShowWireForm(true)} />}
 
       {/* On a phone, browsing and contributing come before the photographs.
           Desktop keeps its existing order through record-home-canvas.css. */}
-      <div className="record-home-photographs">
-        <RecordCoverPlate />
-      </div>
+      {!focused && (
+        <div className="record-home-photographs">
+          <RecordCoverPlate />
+        </div>
+      )}
 
       {/* The full-width crawl stood here and cost a screen for three pictures. The
           photographs are plates under the cover now (CoverPhotoPlates), where a reader
           meets the world before being asked to choose a room. */}
-      <ClimateImpactBar />
+      {!focused && <ClimateImpactBar />}
 
       {/* ── THE SEQUENCE, SAID ONCE ──────────────────────────────────────────────────
           Brian, 19 November: "how do we make climate page speak for itself… coolasfuck flow
@@ -608,7 +623,7 @@ export default function TogetherChangeClimate() {
           So it stands once, in ink, in the record's hand, between the tally and the
           pictures: the rule, who it is for, and the three doors onward. Type and marks, no
           figures — a rule is not a statistic. ── */}
-      <RecordTheRuleBand onAdd={() => openContribution(null)} />
+      {!focused && <RecordTheRuleBand onAdd={() => openContribution(null)} />}
 
       {/* ── THE PICTURES — what people are doing and what is at risk, held up now that the
              reader knows what the record is made of. The space is held while it loads, so
