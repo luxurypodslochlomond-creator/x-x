@@ -78,15 +78,39 @@
   #root .climate-record .news-row:active { background: rgb(var(--record-bone) / .5); }
   #root .climate-record .news-row-actions .news-read:active { background: rgb(var(--record-ink)); color: rgb(var(--record-paper)); border-color: rgb(var(--record-ink)); }
 
-  /* ── THE FILTERS, SO A THUMB CAN SEE THERE IS MORE OF THEM ───────────────── */
-  #root .climate-record .news-tools { margin-bottom: 1.15rem; }
+  /* ── THE FOUR KINDS TRAVEL WITH THE READER ───────────────────────────────────
+     Brian, 10 December: the three rooms should not be lost on the other pages "where
+     relevant". The Wire has carried its own row of the same three kinds since it was built
+     — All, Crises, Solutions, Actions, each answering in its own colour — but on a handset
+     it was a strip you could only reach by scrolling back up to it, and had to swipe
+     sideways to see the fourth. This is the same move the Commons band got, and it repeats
+     nothing: the row the page already has, made to fit the glass and made to travel.
+
+     The tools box stops being a box at this width, so the row's containing block is the
+     list itself. A strip inside a short wrapper can only pin for the height of that
+     wrapper, which is why nothing here ever pinned before. */
+  #root .climate-record .news-tools { display: contents; }
+  #root .climate-record .news-search-row { margin-bottom: .6rem; }
   #root .climate-record .news-kinds {
-    margin: 0 -1rem; padding: 0 1rem; scroll-snap-type: x proximity; scroll-padding-inline: 1rem;
-    -webkit-mask-image: linear-gradient(90deg, #000 90%, transparent 100%);
-    mask-image: linear-gradient(90deg, #000 90%, transparent 100%);
+    position: sticky;
+    top: var(--record-masthead, 6.5rem);
+    z-index: 30;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    margin: 0 -1rem .9rem;
+    padding: 0;
+    overflow: visible;
+    background: rgb(var(--record-paper));
+    border-block: 1px solid rgb(var(--record-ink) / .18);
+    box-shadow: 0 14px 22px -20px rgb(var(--record-ink) / .9);
   }
-  #root .climate-record .news-kinds button { scroll-snap-align: start; }
-  #root .climate-record .news-filter-current { margin-top: .35rem; font-size: .74rem; }
+  #root .climate-record .news-kinds button {
+    width: 100%; min-width: 0; justify-content: center; gap: .28rem;
+    min-height: 42px; padding: .4rem .15rem; font-size: 12px; letter-spacing: 0; white-space: nowrap;
+  }
+  #root .climate-record .news-kinds button > svg { width: .95rem; height: .95rem; }
+  #root .climate-record .news-filter-current { margin: .35rem 0 1rem; font-size: .74rem; }
   #root .climate-record .news-searching { margin: -.4rem 0 1rem; font-size: .78rem; color: rgb(var(--record-muted)); }
 
   /* ── A NARROW GLASS IS STILL A READER'S GLASS ────────────────────────────── */

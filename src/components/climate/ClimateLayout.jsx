@@ -123,6 +123,22 @@ export default function ClimateLayout({ children, currentPage }) {
   const isRoom = ROOM_PAGES.includes(currentPage);
   const isCartoonRoom = currentPage === 'ClimateCartoons';
   useRecordScroll(readingRef);
+  // ── THE MASTHEAD'S OWN HEIGHT, FOR ANYTHING THAT PINS UNDER IT ───────────────
+  // A band that travels has to start where the header ends, and that height is not a
+  // number anybody can write down: the title wraps on a narrow glass, and the rail is a
+  // different height from the desk. Measured once and kept live on the record's root, so
+  // every travelling band on every page sits exactly under it rather than a guess under it.
+  const headerRef = useRef(null);
+  useEffect(() => {
+    const header = headerRef.current;
+    const root = header?.closest('.climate-record');
+    if (!header || !root) return;
+    const sync = () => root.style.setProperty('--record-masthead', `${header.getBoundingClientRect().height}px`);
+    sync();
+    const observer = new ResizeObserver(sync);
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, []);
   // Load only the chosen destination. Importing other rooms here also evaluates
   // their dependencies and installs their styles while this page is being read.
 
@@ -250,7 +266,7 @@ export default function ClimateLayout({ children, currentPage }) {
           off the top is a way through you have to go looking for, and deep in a long page
           there is nothing at all above you saying which record you are standing in. It pins
           the same everywhere, and every jump down to the record allows for its height. */}
-      <header className="record-masthead sticky top-0 z-50 bg-record-paper text-record-ink">
+      <header ref={headerRef} className="record-masthead sticky top-0 z-50 bg-record-paper text-record-ink">
         {/* ── THE YELLOW SITS ON THE RED, EDGE TO EDGE ─────────────────────────────
             The band was drawn inside the book's column, eight pixels below the red hairline,
             so at desk width there was a strip of paper above it and the painting showing
