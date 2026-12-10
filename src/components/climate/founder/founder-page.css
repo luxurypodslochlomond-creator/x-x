@@ -60,6 +60,12 @@ html .climate-record[data-record-page="ClimateFounder"] .record-book { backgroun
 #record-founder .record-founder-evidence-row p { margin: 0; font-size: .94rem !important; line-height: 1.55 !important; }
 #record-founder .record-founder-evidence-row .record-founder-evidence-scope { margin-top: .6rem; padding-left: .75rem; border-left: 2px solid rgb(var(--record-ink) / .23); color: rgb(var(--record-muted)); font-size: .78rem !important; }
 #record-founder .record-founder-evidence-source { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: .25rem; color: rgb(var(--record-red)); font-size: .76rem; line-height: 1.5; font-weight: 700; text-decoration: underline; }
+/* What the record found when it opened the address itself. Small, in the machine's voice,
+   because it is a fact about a link and not a sentence of the argument. */
+#record-founder .record-founder-evidence-check { display: block; margin-top: .1rem; font-family: var(--font-record-ui); font-size: .66rem; line-height: 1.5; letter-spacing: .02em; color: rgb(var(--record-muted)); }
+#record-founder .record-founder-evidence-check[data-state="dead"] { color: rgb(var(--record-red)); font-weight: 700; }
+#record-founder .record-founder-ledger-ink .record-founder-evidence-check { color: rgb(var(--record-paper) / .72); }
+#record-founder .record-founder-ledger-ink .record-founder-evidence-check[data-state="dead"] { color: rgb(var(--record-signal)); }
 #record-founder .record-founder-humanitarian-head { padding: 2rem 0 1rem; }
 #record-founder .record-founder-humanitarian-head h3 { margin: 0 0 .75rem; color: rgb(var(--record-red)); font-size: clamp(1.4rem, 2.6vw, 2.1rem); text-transform: uppercase !important; }
 #record-founder .record-founder-humanitarian-head > p:last-child { max-width: 65ch; margin: 0; }

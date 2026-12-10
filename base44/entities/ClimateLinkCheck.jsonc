@@ -1,20 +1,27 @@
 {
   "name": "ClimateLinkCheck",
   "type": "object",
-  "description": "One line per link on the record, and what the link answered the last time it was opened. Links rot: journals move, pages vanish, a government reorganises its website and the citation a reader was promised is a blank page. The record does not quietly swap in a link that looks right, because a plausible wrong link is the one failure a reader cannot detect and it would be worth less than no link at all. So this table does the smaller, harder thing: it goes and knocks on every address the record prints, writes down what came back, and says so in public, including the ones that are broken. A link that is blocked to a robot is not called dead, and a link that times out is not called dead either: only a page that has genuinely gone is marked dead, because calling a good source broken is its own kind of lie. Where a page has gone, the record goes looking for its true address and keeps the candidate here, waiting for a person to press; it is never written onto an entry on a machine's word alone. Public to read, because the record's claim about its own links is only worth anything if a reader can see it, and the repair is only worth anything if it is visible too.",
+  "description": "One line per link on the record, and what the link answered the last time it was opened. Links rot: journals move, pages vanish, a government reorganises its website and the citation a reader was promised is a blank page. The record does not quietly swap in a link that looks right, because a plausible wrong link is the one failure a reader cannot detect and it would be worth less than no link at all. So this table does the smaller, harder thing: it goes and knocks on every address the record prints, writes down what came back, and says so in public, including the ones that are broken. A link that is blocked to a robot is not called dead, and a link that times out is not called dead either: only a page that has genuinely gone is marked dead, because calling a good source broken is its own kind of lie. Where a page has gone, the record goes looking for its true address and keeps the candidate here, waiting for a person to press; it is never written onto an entry on a machine's word alone. Public to read, because the record's claim about its own links is only worth anything if a reader can see it, and the repair is only worth anything if it is visible too. The founder page's figures are not entries, so they carry their own kind here rather than being left out of the check.",
   "properties": {
     "entry_type": {
       "type": "string",
       "enum": [
         "solution",
         "action",
-        "news"
+        "news",
+        "founder"
       ],
-      "description": "Which kind of entry this link sits on."
+      "enumColors": [
+        "green",
+        "blue",
+        "purple",
+        "yellow"
+      ],
+      "description": "Which kind of thing this link sits on: a solution, an action, a story on the wire, or one of the figures on the founder page."
     },
     "entry_id": {
       "type": "string",
-      "description": "The entry on the record this link belongs to, so a broken link can be walked back to the words it was meant to support."
+      "description": "The entry on the record this link belongs to, so a broken link can be walked back to the words it was meant to support. On a founder figure this is the figure's own id."
     },
     "entry_title": {
       "type": "string",

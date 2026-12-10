@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
+import { FOUNDER_SOURCES } from '../../shared/founderSources.ts';
 
 // ── KNOCKING ON EVERY DOOR THE RECORD PRINTS ──────────────────────────────────
 // Janine, 3 December: "Remember always that everything we share has to be accurate."
@@ -134,6 +135,22 @@ export default async function (req: Request): Promise<Response> {
           });
         }
       }
+    }
+
+    // ── AND THE ONE PAGE THAT WAS NEVER WALKED ──────────────────────────────────
+    // The founder page's figures are not entries, so the loop above could not see them: the
+    // page carrying the largest claims on the record was the only one whose twenty-five
+    // sources nobody opened. They are walked here like everything else, under their own type
+    // so a broken one can still be walked back to the sentence it was meant to support.
+    for (const src of FOUNDER_SOURCES) {
+      targets.push({
+        entry_type: 'founder',
+        entry_id: src.id,
+        entry_title: src.title,
+        source_name: src.source,
+        kind: 'source',
+        url: src.url,
+      });
     }
 
     // 3. What was found last time, so the stalest addresses are the ones knocked on next and

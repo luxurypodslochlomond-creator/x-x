@@ -8,7 +8,10 @@ export default function FounderNumbers() {
     <section className="record-founder-numbers" aria-labelledby="founder-harm">
       <div className="record-founder-numbers-inner">
         <header className="record-founder-evidence-head">
-          <p className="record-founder-kicker record-founder-kicker-light">The harm · evidence checked 28 November 2026</p>
+          {/* The figures were read on the 28th. The links were not opened by anybody, and the
+              header said "checked" as though they had been. It now says which of the two is
+              which, and the state of each address is printed beside it. */}
+          <p className="record-founder-kicker record-founder-kicker-light">The harm · figures read 28 November 2026 · sources opened by the record</p>
           <h2 id="founder-harm" className="record-founder-h2">This is not a future crisis.</h2>
           <p>Hunger. Unsafe water. Poverty. A heating planet. The connected concerns her life’s work confronts, at the scale the primary reports record.</p>
           <p className="record-founder-order"><strong>The order is the argument.</strong> The world’s totals. Then the two largest countries, because they are always named first and are usually left out. Then the wars. Then poverty. Then the women and girls, who are counted last everywhere. Then what the money bought instead.</p>
