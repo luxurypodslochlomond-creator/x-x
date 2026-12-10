@@ -4,12 +4,12 @@ export default function XEqualsXWhyTheName() {
   return (
     <section id="why-the-name" className="covenant-identity" aria-labelledby="why-name-heading">
       <div className="covenant-section-head">
-        <h2 id="why-name-heading">No life is disposable.</h2>
+        <h2 id="why-name-heading">Us included.</h2>
       </div>
       <div className="covenant-section-body">
-        <p>In mathematics, <span translate="no">x=x</span> means a value equals itself. Here, we use that mark for the law: no one above anyone. That human meaning is not a theorem or a discovery in physics.</p>
-        <p>Your worth is not your wealth, passport, title or following. The same scrutiny applies to us.</p>
-        <p className="covenant-identity-strong"><strong>Equal dignity. Not equal truth for every claim.</strong> Evidence is how a claim is tested.</p>
+        <p>No one above anyone. Not the founder. Not a funder. Not the machine.</p>
+        <p>Your worth is not your wealth, passport, title or following. No life is disposable. That is what the mark means here, not something an equation can prove.</p>
+        <p className="covenant-identity-strong"><strong>A name is not proof. Ours either.</strong> Equal dignity does not make every claim equally true. Follow the evidence. Question the record.</p>
       </div>
     </section>
   );

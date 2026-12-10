@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import XEqualsXOpening from '@/components/climate/XEqualsXOpening';
 import XEqualsXMorseLine from '@/components/climate/XEqualsXMorseLine';
-import XEqualsXTheMaths from '@/components/climate/XEqualsXTheMaths';
 import XEqualsXWhyTheName from '@/components/climate/XEqualsXWhyTheName';
 import XEqualsXCollective from '@/components/climate/XEqualsXCollective';
 import XEqualsXJanineStory from '@/components/climate/XEqualsXJanineStory';
@@ -24,19 +23,6 @@ export default function XEqualsX() {
       <XEqualsXOpening />
       {/* The same mark as a sound, played only on request. */}
       <XEqualsXMorseLine />
-      {/* ── THE LIGHT CAME OFF THE LAW'S PAGE ────────────────────────────────────────
-          Brian, 10 December: "is read the light weird bro what we trying to say… no context
-          in places bro not understandable".
-          He was reading it correctly. The page said no one above anyone, then handed him
-          hydrogen and sodium, then said nobody stole anything — and never once said why a
-          star's spectrum was standing between two statements about people. The line that
-          was meant to join them ("we borrow the habit, not the authority") was a disclaimer
-          at the bottom, which is the one place a reader has already given up.
-          Light can say what a star is made of. It cannot say who is worth more, and no
-          amount of explaining makes that a step in an argument about people. So it is off
-          the page rather than defended on it. The files are kept, whole, so the spectrum
-          can have its own address later if it is ever wanted for its own sake. */}
-      <XEqualsXTheMaths />
       <XEqualsXWhyTheName />
       <XEqualsXCollective />
       <XEqualsXJanineStory />

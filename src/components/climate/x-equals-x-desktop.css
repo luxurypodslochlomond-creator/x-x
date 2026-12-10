@@ -9,7 +9,7 @@
   }
   #x-equals-x .covenant-hero-inner > :is(.covenant-kicker, .covenant-title, .covenant-front-line, .covenant-place-line, .covenant-cover-credit) { grid-column: 1; margin-inline: 0; text-align: left; }
   #x-equals-x .covenant-hero-inner .covenant-kicker { justify-self: start; }
-  #x-equals-x .covenant-hero-inner .covenant-title { font-size: 6.5rem !important; line-height: .95 !important; letter-spacing: -.06em !important; }
+  #x-equals-x .covenant-hero-inner .covenant-title > svg { margin-inline: 0; }
   #x-equals-x .covenant-hero-inner .covenant-front-line { max-width: 15ch; margin-top: .5rem; font-size: clamp(2.6rem, 3.25vw, 3.8rem) !important; letter-spacing: -.04em; }
   #x-equals-x .covenant-hero-inner .covenant-place-line { max-width: 42ch; }
   #x-equals-x .covenant-hero-context { grid-column: 2; grid-row: 1 / 7; align-self: center; display: grid; grid-template-columns: 1fr; gap: 1.6rem; margin: 0; padding-left: 2rem; border-left: 1px solid rgb(var(--record-paper) / .4); }

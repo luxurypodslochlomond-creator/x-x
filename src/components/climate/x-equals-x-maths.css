@@ -11,17 +11,14 @@
    record's display face and not in its red. It reads as the page's voice now, because it is. */
 #x-equals-x .covenant-maths h2 { margin-bottom: 1rem; color: rgb(var(--record-red)); }
 #x-equals-x .covenant-maths-lead { max-width: 44ch; }
-/* ── THE SHAPE, DRAWN RATHER THAN DESCRIBED ──────────────────────────────────────
-   Four passes at a tenth, to scale, in the record's red. Each bar is drawn against the
-   full width of its own row, so the eye reads the falling without an axis, a grid or a
-   label. The number sits outside the bar in the display face: the picture says what
-   happened, the number lets a reader check it against the formula below. */
-#x-equals-x .covenant-maths-passes { margin: 1.4rem 0 0; }
-#x-equals-x .covenant-maths-passes ol { display: grid; gap: .42rem; margin: 0; padding: 0; list-style: none; }
-#x-equals-x .covenant-maths-passes li { display: grid; grid-template-columns: minmax(0, 1fr) 2.6rem; align-items: center; gap: .9rem; }
-#x-equals-x .covenant-maths-pass-bar { display: block; height: .9rem; background: rgb(var(--record-red)); }
-#x-equals-x .covenant-maths-pass-num { font-family: var(--font-display); font-size: .92rem; line-height: 1; color: rgb(var(--record-muted)); font-variant-numeric: tabular-nums; text-align: right; }
-#x-equals-x .covenant-maths-passes figcaption { margin-top: .85rem; max-width: 42ch; font-size: .8rem !important; line-height: 1.55 !important; color: rgb(var(--record-muted)); }
+/* Exact working, with the initial amount followed by four deductions. No graph. */
+#x-equals-x .covenant-maths-count { margin: 0; color: rgb(var(--record-red)); font-family: var(--font-record-ui); font-size: clamp(1rem, 2.5vw, 1.8rem) !important; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.5 !important; }
+#x-equals-x .covenant-maths-inner > p { max-width: 58ch; }
+#x-equals-x .covenant-maths-limit > p { max-width: 64ch; }
+#x-equals-x .covenant-hold-body > .covenant-maths { margin-inline: 0; }
+@media (min-width: 1024px) {
+  #x-equals-x .covenant-hold-body > .covenant-maths { padding-inline: 0; background: transparent; }
+}
 #x-equals-x .covenant-maths-equation { margin-top: .2rem; color: rgb(var(--record-red)); font-family: var(--font-display); font-size: clamp(1.7rem, 3vw, 2.5rem); letter-spacing: .01em; font-variant-numeric: tabular-nums; line-height: 1.25; }
 #x-equals-x .covenant-maths-equation sup { font-size: .55em; vertical-align: super; }
 /* The letters are named before the working now, not after it. */

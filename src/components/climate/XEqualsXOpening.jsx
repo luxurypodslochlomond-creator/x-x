@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
+import { MarkXEqualsX } from '@/components/climate/RecordFootMarks';
 import ShareCardButton from '@/components/climate/ShareCardButton';
 import XEqualsXRooms from '@/components/climate/XEqualsXRooms';
 import { buildCovenantCard } from '@/components/climate/xEqualsXCard';
@@ -13,20 +14,14 @@ export default function XEqualsXOpening() {
     <section className="covenant-hero" aria-labelledby="why-this-record">
       <div className="covenant-hero-inner">
         <p className="covenant-kicker">{COVENANT.kicker}</p>
-        <h1 id="why-this-record" className="covenant-title" translate="no" aria-label="x equals x">x=x</h1>
+        <h1 id="why-this-record" className="covenant-title" translate="no" aria-label="x equals x"><MarkXEqualsX size={100} /></h1>
         <p className="covenant-front-line">
           {COVENANT.titleLead} <span className="covenant-front-line-mark">{COVENANT.titleMark}</span>
         </p>
-        {/* ── WHERE THE PRINCIPLE LIVES ─────────────────────────────────────────────
-            One sentence, in the first screen of a phone, so a reader is never left holding
-            the record's name and wondering which page they are on. x = x is the law;
-            the Commons is the record it is kept in; the sentence then says, in words a child
-            can carry, what the record is for. A law, not a principle, and not a slogan:
-            A is A is older than Plato and older than carbon, and it is not ours to keep or
-            drop — which is exactly why it is printed rather than promised. */}
+        {/* The mark's human meaning comes before the optional arithmetic. */}
         <p className="covenant-place-line">
           {COVENANT.place}{' '}
-          <a href="#the-maths" className="covenant-maths-jump">See the arithmetic ↓</a>
+          <a href="#why-the-name" className="covenant-maths-jump">What the mark means ↓</a>
         </p>
         <div className="covenant-hero-context">
           <div className="covenant-hero-statement">

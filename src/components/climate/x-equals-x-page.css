@@ -97,16 +97,11 @@ html .climate-record[data-record-page="XEqualsX"] #x-equals-x .covenant-hero {
 }
 #x-equals-x .covenant-hero-inner .covenant-kicker::before { display: none; }
 #x-equals-x .covenant-title {
-  /* The mark stays OUR red, as it is everywhere else — the brighter of the two reds, because
-     it is standing on a painting rather than on paper. The shadow is what makes it read at
-     full strength without washing the red out, and the faint red bloom is the mark's own
-     light coming off the page rather than a second colour. */
-  color: rgb(var(--record-mark));
-  font-size: clamp(3rem, 11vw, 5.4rem) !important;
-  font-weight: 400 !important; line-height: 1 !important;
-  letter-spacing: .02em !important; white-space: nowrap;
-  margin: 0 0 .5rem;
-  text-shadow: 0 3px 20px rgb(var(--record-ink) / .95), 0 0 44px rgb(var(--record-mark) / .4);
+  margin: 0 0 .8rem;
+  line-height: 1 !important;
+}
+#x-equals-x .covenant-title > svg {
+  display: block; width: clamp(10rem, 18vw, 16rem); height: auto; margin-inline: auto;
 }
 #x-equals-x .covenant-front-line {
   font-family: var(--font-display); font-size: clamp(1.9rem, 3.6vw, 3.5rem) !important;

@@ -9,6 +9,7 @@ import XEqualsXMachine from '@/components/climate/XEqualsXMachine';
 import XEqualsXDiscovery from '@/components/climate/XEqualsXDiscovery';
 import XEqualsXSignalBand from '@/components/climate/XEqualsXSignalBand';
 import XEqualsXCheck from '@/components/climate/XEqualsXCheck';
+import XEqualsXTheMaths from '@/components/climate/XEqualsXTheMaths';
 
 export default function XEqualsXWorking() {
   const working = useRef(null);
@@ -33,6 +34,7 @@ export default function XEqualsXWorking() {
           <div className="covenant-hold-body">
             <XEqualsXOnRecord />
             <XEqualsXStand />
+            <XEqualsXTheMaths />
             <XEqualsXPromises />
             {/* ── THE THREE COMMITMENTS WERE PRINTED NOWHERE ──────────────────────────
                 Brian, 10 December: "you sure unified coolasfuck nothing missed bro".
