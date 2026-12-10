@@ -28,7 +28,7 @@ export default function RecordPhoneIndex() {
   return (
     <nav aria-label="The rest of the record" className="record-phone-index">
       {DOORS.map(({ to, label }) => (
-        <RecordNavDoor key={to} to={to} label={label} size={15} className="record-phone-index-door" />
+        <RecordNavDoor key={to} to={to} label={label} size={24} className="record-phone-index-door" />
       ))}
     </nav>
   );

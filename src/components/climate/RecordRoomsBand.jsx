@@ -88,7 +88,7 @@ export default function RecordRoomsBand({ phone = false }) {
                 coloured words — which is what Brian meant by "too nah". The mass is the
                 record's whole vocabulary in one shape: the ground broken, the ground mended,
                 the ground stepped up. It belongs on the tab, not only on the desk. */}
-            <span className="record-rooms-mark" aria-hidden="true"><Mark size={phone ? 14 : 17} /></span>
+            <span className="record-rooms-mark" aria-hidden="true"><Mark size={phone ? 16 : 17} /></span>
             <span className="record-rooms-name">{label}</span>
             {phone && <span className="record-phone-room-line">{line}</span>}
             {!phone && typeof counts[key] === 'number' && (
