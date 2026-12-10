@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import RecordHomeDesktopVoice from '@/components/climate/RecordHomeDesktopVoice';
+import RecordHomeMobileVoice from '@/components/climate/RecordHomeMobileVoice';
 import { Link } from 'react-router-dom';
 import PeaceBell from '@/components/climate/PeaceBell';
 import ShareCardButton from '@/components/climate/ShareCardButton';
@@ -30,14 +31,20 @@ import '@/components/climate/record-home-opening.css';
 // Nothing has been taken off the page: the voice, the sentence, the principle, the bell and
 // the way to pass the record on are all still here, and every word of them is unchanged.
 export default function RecordHomeVoice({ copy }) {
-  const [desktop, setDesktop] = useState(() => window.matchMedia('(min-width: 1024px)').matches);
+  const [layout, setLayout] = useState(() => window.innerWidth < 640 ? 'mobile' : window.innerWidth >= 1024 ? 'desktop' : 'tablet');
   useEffect(() => {
-    const media = window.matchMedia('(min-width: 1024px)');
-    const sync = () => setDesktop(media.matches);
-    media.addEventListener('change', sync);
-    return () => media.removeEventListener('change', sync);
+    const phone = window.matchMedia('(max-width: 639px)');
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const sync = () => setLayout(desktop.matches ? 'desktop' : phone.matches ? 'mobile' : 'tablet');
+    phone.addEventListener('change', sync);
+    desktop.addEventListener('change', sync);
+    return () => {
+      phone.removeEventListener('change', sync);
+      desktop.removeEventListener('change', sync);
+    };
   }, []);
-  if (desktop) return <RecordHomeDesktopVoice copy={copy} />;
+  if (layout === 'desktop') return <RecordHomeDesktopVoice copy={copy} />;
+  if (layout === 'mobile') return <RecordHomeMobileVoice copy={copy} />;
 
   const today = new Date().toLocaleDateString('en-GB', {
     weekday: 'long',
