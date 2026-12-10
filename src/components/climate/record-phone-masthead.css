@@ -31,9 +31,9 @@
     display: flex;
     align-items: center;
     flex-wrap: nowrap;
-    gap: .5rem;
-    min-height: 38px;
-    padding: .1rem .7rem 0;
+    gap: .45rem;
+    min-height: 34px;
+    padding: .05rem .7rem 0;
   }
   /* Nothing on this line may wrap. A control that breaks in two reads as broken, and the
      line has the room: the pivot's rules give back whatever it does not need. */
@@ -43,8 +43,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 26px;
-    min-height: 38px;
+    min-width: 24px;
+    min-height: 34px;
     color: rgb(var(--record-ink));
     text-decoration: none;
     touch-action: manipulation;
@@ -55,7 +55,7 @@
     display: inline-flex;
     align-items: center;
     gap: .26rem;
-    min-height: 38px;
+    min-height: 34px;
     padding: 0;
     color: rgb(var(--record-ink));
   }
@@ -97,23 +97,33 @@
     padding: .1rem 0;
   }
 
+  /* ── ONE PHRASE, NEVER THREE STACKED WORDS ───────────────────────────────────
+     It was a flex button holding two spans, and in the live row it broke in two —
+     "Reading" over "plain" — with Explore pushed under it, so the whole right-hand end of
+     the masthead read as a control panel that had come apart. A phrase belongs in one run
+     of type: inline-block, its two words inline, and nowrap on the lot, so the only thing
+     it can ever do when the line is tight is refuse to shrink. */
   .record-phone-tools button[aria-label^="Reading size"] {
-    display: inline-flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    align-items: baseline;
-    gap: .24rem;
-    min-height: 38px;
+    display: inline-block;
+    align-self: center;
+    min-height: 34px;
     padding: 0;
     font-family: var(--font-record-ui);
     font-size: 10.5px;
     font-weight: 500;
+    line-height: 34px;
     letter-spacing: .01em;
     text-transform: none;
     white-space: nowrap;
     color: rgb(var(--record-ink));
   }
-  .record-phone-tools button[aria-label^="Reading size"] > span { white-space: nowrap; }
+  .record-phone-tools button[aria-label^="Reading size"] > span {
+    display: inline;
+    white-space: nowrap;
+  }
+  .record-phone-tools button[aria-label^="Reading size"] span + span::before {
+    content: ' ';
+  }
   /* The step it is set to is said out loud, so a tap has an answer a reader can see. */
   .record-phone-tools button[aria-label^="Reading size"] span + span { color: rgb(var(--record-mark)); }
 
@@ -121,7 +131,8 @@
     display: inline-flex;
     align-items: center;
     gap: .16rem;
-    min-height: 38px;
+    min-height: 34px;
+    white-space: nowrap;
     padding: 0;
     border: 0;
     background: transparent;
