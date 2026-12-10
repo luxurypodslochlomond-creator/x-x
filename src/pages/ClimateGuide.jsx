@@ -2,7 +2,7 @@ import React from 'react';
 import { createPageUrl } from '@/utils';
 import ClimateRecordShell from '@/components/climate/ClimateRecordShell';
 import GuideBand from '@/components/climate/GuideBand';
-import { PRIMARY_NAV, FOOTER_NAV } from '@/components/climate/recordFooterLinks';
+import { PRIMARY_NAV } from '@/components/climate/recordFooterLinks';
 import RecordPageIndex from '@/components/climate/RecordPageIndex';
 import ShareCardButton from '@/components/climate/ShareCardButton';
 import AskTheRecord from '@/components/climate/AskTheRecord';
@@ -30,16 +30,14 @@ const BUTTONS_CARD = {
   marker: 'Every control, written out · and where it leads',
   body: 'Every button on the record, in the order you will meet it, and the one thing each one does. Tap a line and it takes you there.',
   inside: [
-    '01 · The drawn navigation on every page',
+    '01 · The controls on every page',
     '02 · Sending something in',
     '03 · Reading one entry',
     '04 · Every tongue a reader can name',
-    '05 · The first five minutes',
-    '06 · The foot of every page',
-    '07 · When you are the custodian',
-    'Every open door, printed',
+    '05 · The four rooms behind the custodian’s door',
+    '06 · A checker, and a custodian, end to end',
   ],
-  closing: 'The same drawn marks lead to the same places on every page, with a short name beneath each one.',
+  closing: 'Every open door is printed at the foot of the page, and the same drawn marks lead to the same places on every page.',
   url_path: '/ClimateGuide',
 };
 
@@ -104,38 +102,6 @@ const TONGUE = [
   },
 ];
 
-const FIRST = [
-  {
-    label: '1. Open the Record',
-    to: createPageUrl('TogetherChangeClimate'),
-    what: 'The front page, and the featured picture across the top.',
-  },
-  {
-    label: '2. Open one entry',
-    to: createPageUrl('TogetherChangeClimate'),
-    what: 'Read it, then follow its source. If no source is recorded, treat that gap as unresolved, not as proof.',
-  },
-  {
-    label: '3. Open The Wire',
-    to: createPageUrl('ClimateWire'),
-    what: 'Dated, sourced updates. Press Add to the Wire, then choose Crisis, Solution or Action. For a correction or a rights concern, contact the custodians instead.',
-  },
-  {
-    label: '4. Press Search',
-    to: createPageUrl('ClimateSearch'),
-    what: 'Look up a country or a subject you already know about, and see what the record holds.',
-  },
-  {
-    label: '5. Open the Map',
-    to: '/ClimateMap',
-    what: 'Entries and readership together: one world map, the reach figures, and the places readers have named.',
-  },
-  {
-    label: '6. Change the language',
-    what: 'The bar under the masthead. Every page of the record changes with it.',
-  },
-];
-
 // ── THE FOUR ROOMS, WHICH IS WHAT IS ACTUALLY THERE ──────────────────────────────
 // This list used to name seven buttons "in the order you will use them" — and the room
 // has four. The extra three were pages a custodian reaches from inside the Record room, so
@@ -169,14 +135,6 @@ const KEEPER_DOORS = [
     door: true,
     what: 'What the record holds and where a claim came from: how much is waiting, how much nobody has opened, and how many checks were made this week. Every number is a way in to the page where it is dealt with.',
   },
-];
-
-// The footer stays short; the directory above carries every other public destination.
-const FOOT = [
-  ...FOOTER_NAV,
-  { label: 'Terms', to: '/ClimateTerms', what: 'The terms under which the record is used.' },
-  { label: 'Privacy', to: '/ClimatePrivacy', what: 'What the record keeps, and what it never does.' },
-  { label: 'The custodians’ room', to: '/ClimateKeeperRoom', what: 'Where invited custodians decide and checkers write their notes — one door, two kinds of key.' },
 ];
 
 // The way in, as a card Janine can forward. Five lines, in the order a custodian does them,
@@ -242,7 +200,7 @@ export default function ClimateGuide() {
       <GuideBand
         number="01"
         heading="The drawn navigation on every page"
-        note="The same drawings at the top and foot of the screen open Record, The Wire, PLATFORM, Map and The Wall. The foot also opens Why this record, How we check entries, Corrections and this guide. An invited custodian also sees the custodian’s door there."
+        note="The same drawings at the top and foot of the screen open The Commons, The Wire, BASE 1, Map and The Wall. The foot also opens Why this record, Method & corrections and this guide, with Terms, Privacy and the custodian’s door below them. To walk a visitor through without explaining anything, go in this order: The Commons, one entry, The Wire, Search, the Map, then the tongue."
         items={BAR}
       />
 
@@ -269,21 +227,7 @@ export default function ClimateGuide() {
 
       <GuideBand
         number="05"
-        heading="The first five minutes"
-        note="The way to walk a visitor through the record, in order, without explaining anything."
-        items={FIRST}
-      />
-
-      <GuideBand
-        number="06"
-        heading="The foot of every page"
-        note="How we check entries, Corrections and this guide. Terms, Privacy and custodian access sit below. The Doors mark in the masthead opens every open door on one screen, without leaving the page."
-        items={FOOT}
-      />
-
-      <GuideBand
-        number="07"
-        heading="When you are the custodian"
+        heading="The four rooms behind the custodian’s door"
         note="Four rooms sit behind the custodian’s door, in the order a custodian meets them. A checker is given the second one only. Custodians review held entries, record decisions and manage access. Automatically screened entries are not described as human-reviewed."
         items={KEEPER_DOORS}
       />
@@ -299,7 +243,7 @@ export default function ClimateGuide() {
           their own name on it. And "not yet" is named as what it is, because the fastest
           way to lose a volunteer is to let them believe a hold means they were wrong. */}
       <GuideBand
-        number="08"
+        number="06"
         heading="If you are a checker, end to end"
         note="A checker is a pair of eyes. You read what is waiting, you say what you found, and you sign it with your own name. You cannot publish, change or delete anything — that is not a limit on your standing, it is what makes your note worth reading."
         items={[
@@ -309,12 +253,12 @@ export default function ClimateGuide() {
           },
           {
             label: '2 · Sign in with that address',
-            to: '/ClimateChecking',
+            to: '/CustodianRoom?tab=check',
             what: 'The invitation opens the checkers\u2019 room. Use the address the custodian typed — that is the one the record knows you by. If you have not set a password yet, the sign-in screen sends you one.',
           },
           {
             label: '3 · Open the first entry waiting',
-            to: '/ClimateChecking',
+            to: '/CustodianRoom?tab=check',
             what: 'The queue is the work: entries a custodian wants a second opinion on. One at a time, newest first. Nothing is timed and nothing is counted against you.',
           },
           {
@@ -323,7 +267,7 @@ export default function ClimateGuide() {
           },
           {
             label: '5 · Say what you found, in your own words',
-            to: '/ClimateChecking',
+            to: '/CustodianRoom?tab=check',
             what: 'Three answers: it holds up, it does not, or you could not tell. All three are useful and none is a failure — "I could not tell" is often the most honest line on a page. Your name goes on it.',
           },
           {
@@ -339,7 +283,7 @@ export default function ClimateGuide() {
       />
 
       <GuideBand
-        number="09"
+        number="07"
         heading="If you are the custodian, end to end"
         note="The custodian is the person the record answers to. Everything below is one sitting\u2019s work, in the order it is done; none of it needs anybody else\u2019s permission except the second key, which is the point of the second key."
         items={[
