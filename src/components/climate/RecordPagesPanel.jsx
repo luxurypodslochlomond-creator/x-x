@@ -7,7 +7,7 @@ import { MarkClose, MarkContents, MarkExplore } from '@/components/climate/Recor
 import MarksPlate from '@/components/climate/marks/MarksPlate';
 import RecordCheckDoors from '@/components/climate/RecordCheckDoors';
 import RecordTextSize from '@/components/climate/RecordTextSize';
-import RecordPhoneDirectory from '@/components/climate/RecordPhoneDirectory';
+import RecordPhoneExplore from '@/components/climate/RecordPhoneExplore';
 import useRecordPhone from '@/components/climate/useRecordPhone';
 
 // ── THE INDEX, ON ONE SCREEN ───────────────────────────────────────────────────
@@ -78,10 +78,11 @@ export default function RecordPagesPanel({ open, onClose }) {
       return undefined;
     }
     if (!mounted) return undefined;
+    if (isPhone) { setMounted(false); return undefined; }
     setLeaving(true);
     const timer = setTimeout(() => { setMounted(false); setLeaving(false); }, 170);
     return () => clearTimeout(timer);
-  }, [open, mounted]);
+  }, [open, mounted, isPhone]);
 
   // ── THE PAGE BEHIND IS HELD STILL BY THE RECORD'S OWN LOCK ────────────────────
   // It used to set overflow:hidden on the body, and on a phone that is not a lock at all:
@@ -102,7 +103,7 @@ export default function RecordPagesPanel({ open, onClose }) {
       try { dialog.showModal(); } catch { /* already open — nothing to do */ }
     }
     return () => { if (dialog.open) dialog.close(); };
-  }, [mounted, isDesk]);
+  }, [mounted, isDesk, isPhone]);
 
   // The sheet closes when the paper is tapped outside the plate — the gesture a phone has
   // used for every sheet it has ever shown. Only on a wide screen, where there is paper
@@ -112,6 +113,7 @@ export default function RecordPagesPanel({ open, onClose }) {
   };
 
   if (!mounted || isDesk) return null;
+  if (isPhone) return createPortal(<RecordPhoneExplore dialogRef={dialogRef} onClose={onClose} />, document.body);
   return createPortal(
     <dialog
       ref={dialogRef}
@@ -184,11 +186,9 @@ export default function RecordPagesPanel({ open, onClose }) {
 
           {!isPhone && !showNames && <RecordCheckDoors onNavigate={onClose} />}
           <div className={`rec-doors-body min-h-0 flex-1 overscroll-contain ${isPhone || showNames ? 'overflow-y-auto' : 'rec-doors-body--marks'}`}>
-            {isPhone
-              ? <RecordPhoneDirectory onNavigate={onClose} />
-              : showNames
-                ? <RecordDesktopSections layout="phone" onNavigate={onClose} />
-                : <MarksPlate fitted onNavigate={onClose} />}
+            {showNames
+              ? <RecordDesktopSections layout="phone" onNavigate={onClose} />
+              : <MarksPlate fitted onNavigate={onClose} />}
           </div>
 
           {/* ── THE TONGUE CAME OFF THIS SHEET, AND THAT IS THE FIX ────────────────────

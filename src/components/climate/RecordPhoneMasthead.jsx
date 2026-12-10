@@ -6,8 +6,8 @@ import useRecordPhone from '@/components/climate/useRecordPhone';
 import '@/components/climate/record-phone-masthead.css';
 
 
-// One identity line and one index. The three rooms are doors in that index,
-// not a differently coloured, differently sized strip underneath it.
+// One identity line and one five-place index. Commons opens its three sections;
+// they do not compete with destinations or spend a permanent extra row.
 export default function RecordPhoneMasthead({ children, onOpenContents, contentsOpen }) {
   const phone = useRecordPhone();
   // ── ON EVERY PAGE, INCLUDING THE ROOMS ────────────────────────────────────
