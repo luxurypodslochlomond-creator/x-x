@@ -29,6 +29,18 @@ export default function RecordPhoneCommonsMenu() {
     };
   }, []);
   const close = () => { if (menuRef.current) menuRef.current.open = false; };
+  // ── AWAY FROM THE COMMONS, THE WORD TAKES YOU THERE ──────────────────────────
+  // Brian, 10 December: "can't click commons in nav it doesn't go… see it when land but
+  // navigate away can't get to commons again?" He is right, and the trap was made of a good
+  // idea. This door opens the four rooms as a list, which is exactly what a reader wants while
+  // standing on the Commons — and exactly what they do not want while standing on the Wire, the
+  // map or the wall, where tapping "Commons" unfolded four more room names and took them
+  // nowhere. The one word that should always bring a reader home was the one word that did not.
+  // Away from the Commons it is a plain door now, and it goes home. On the Commons it keeps
+  // the list, because that is the only place the list means anything.
+  if (!home) {
+    return <RecordNavDoor to="/TogetherChangeClimate?room=all" label="Commons" size={24} className="record-phone-commons-trigger" />;
+  }
   return (
     <details ref={menuRef} className="record-phone-commons-menu">
       <summary aria-label={`The Commons${home && room !== 'all' ? `, ${selected.label}` : ''}. Choose all entries, crises, solutions or actions.`}
