@@ -16,7 +16,9 @@ const STEPS_BY_TYPE = {
 
 const NEXT_LINE = {
   group: 'Three more screens: what you are doing together, where you are, and how to reach you.',
-  default: 'Three more screens after this one: what happened, where it is, and how to reach you.',
+  action: 'Three more screens after this one: what is happening, where it is, and how to reach you.',
+  // A crisis and a solution are two screens: show it and say what it is, then who you are.
+  compact: 'Two more screens after this one: what it is, and how to reach you.',
 };
 
 export function stepsFor(type) {
@@ -24,5 +26,7 @@ export function stepsFor(type) {
 }
 
 export function nextLineFor(type) {
-  return type === 'group' ? NEXT_LINE.group : NEXT_LINE.default;
+  if (type === 'group') return NEXT_LINE.group;
+  if (type === 'action') return NEXT_LINE.action;
+  return NEXT_LINE.compact;
 }

@@ -13,7 +13,8 @@ import { stepsFor, nextLineFor } from '@/components/climate/submit/formSteps';
 import recordKindOf from '@/components/climate/recordKinds';
 import ContributionHeader from '@/components/climate/submit/ContributionHeader';
 import ContributionReceipt from '@/components/climate/submit/ContributionReceipt';
-import RecordShutter from '@/components/climate/submit/RecordShutter';
+import RecordCapture from '@/components/climate/submit/RecordCapture';
+import SourceAndPlace from '@/components/climate/submit/SourceAndPlace';
 
 /* ── THE FORM IS FOUR SMALL QUESTIONS, NOT ONE LONG ONE ────────────────────────────
    Brian, 18 November: the forms are "old and off putting and black" and "too loose",
@@ -83,8 +84,18 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
   // had started without them and one screen was already behind them. The first question
   // is counted only while the form is the one asking it; step back to it and it returns.
   const STEPS = stepsFor(entryType);
-  const stepOffset = initialType && step > 0 ? 1 : 0;
-  const visibleSteps = STEPS.slice(stepOffset);
+  // ── TWO SCREENS FOR A CRISIS OR A SOLUTION ────────────────────────────────────
+  // Brian, 10 December: adding a crisis on a phone "feels stuck and old… more complex
+  // than it needs to be". It was three screens for one thought. The place and the source
+  // now stand on the same screen as the photograph, so a person standing in front of a
+  // crisis answers two questions, not three. An action and a group keep their own screen
+  // for how to join or how to reach them, because those ask something different.
+  const compact = entryType === 'climate_crisis' || entryType === 'solution';
+  const ORDER = compact ? [1, 3] : [1, 2, 3];
+  const totalSteps = initialType ? ORDER.length : ORDER.length + 1;
+  const stepNumber = initialType
+    ? ORDER.indexOf(step) + 1
+    : (step === 0 ? 1 : ORDER.indexOf(step) + 2);
   // The record behind the sheet must not drift while somebody is writing on it, and the
   // line they were reading must be the line they come back to when it closes.
   useBodyScrollLock(true);
@@ -160,10 +171,23 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
     const refusal = refuseHere();
     if (refusal) { setError(refusal); return; }
     setError('');
-    setStep(s => Math.min(s + 1, STEPS.length - 1));
+    setStep(s => {
+      if (s === 0) return ORDER[0];
+      const at = ORDER.indexOf(s);
+      return ORDER[Math.min(at + 1, ORDER.length - 1)];
+    });
   };
 
-  const back = () => { setError(''); setStep(s => Math.max(s - 1, 0)); };
+  const back = () => {
+    setError('');
+    setStep(s => {
+      const at = ORDER.indexOf(s);
+      // Back from the first question always reaches the four doors, so a person who
+      // tapped the wrong room changes it in one press rather than starting again.
+      if (at <= 0) return 0;
+      return ORDER[at - 1];
+    });
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -298,7 +322,7 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
           is the one thing worth knowing at a glance: which of four questions this is. */}
       {/* The step announces itself in the record's own voice instead of a nine-pixel mono
           line: you are not on "screen 2 of 4", you are on the screen called What happened. */}
-      <ContributionHeader kind={recordKindOf(entryType)} title={STEPS[step]} step={step + 1 - stepOffset} total={visibleSteps.length} onClose={onClose} />
+      <ContributionHeader kind={recordKindOf(entryType)} title={STEPS[step]} step={stepNumber} total={totalSteps} onClose={onClose} />
 
       <form onSubmit={handleSubmit} className="record-kind-form px-4 pt-6 pb-4 max-w-[500px] md:max-w-[720px] mx-auto">
         {/* Honeypot — hidden from humans, bots auto-fill it */}
@@ -344,7 +368,21 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
         {/* ── 2 · WHAT HAPPENED ─────────────────────────────────────────────────── */}
         {step === 1 && (
           <div className="space-y-3">
-            <p className="contribution-intro">{isGroup ? 'Tell people what you are working on together and roughly where.' : entryType === 'action' ? 'Tell people what is happening and how they can take part.' : entryType === 'climate_crisis' ? 'Tell us what is at risk, in your own words. A link helps; you do not need a photo.' : 'Tell us what works and what someone else could learn from it. A link helps; you do not need a photo.'}</p>
+            {/* ── THE CAMERA COMES FIRST ─────────────────────────────────────────────
+                Brian, 10 December: "isn't a way to photograph video crisis etc". There
+                is now, and it is the first thing on the sheet rather than the last: a
+                person standing in front of the thing points the phone at it, and then
+                says what it is — which is the order it actually happens in. */}
+            {compact && (
+              <RecordCapture
+                form={form}
+                onPhotoTaken={(taken) => { set('image_url', taken); setPhotoByHand(true); }}
+                onPhotoCleared={() => { set('image_url', ''); setPhotoByHand(false); }}
+                onFilmTaken={(taken) => set('film_url', taken)}
+                onFilmCleared={() => set('film_url', '')}
+              />
+            )}
+            <p className="contribution-intro">{isGroup ? 'Tell people what you are working on together and roughly where.' : entryType === 'action' ? 'Tell people what is happening and how they can take part.' : entryType === 'climate_crisis' ? 'Now say what is at risk, in your own words.' : 'Now say what works and what someone else could learn from it.'}</p>
             {/* Sent an email? The machine reads it and fills the form in. Not on the group
                 door: a gathering has no article to paste. */}
             {!isGroup && (
@@ -448,6 +486,9 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
                 </details>
               </>
             )}
+            {compact && (
+              <SourceAndPlace form={form} set={set} categories={categories} entryType={entryType} />
+            )}
           </div>
         )}
 
@@ -463,93 +504,21 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
               </Field>
             ) : (
               <>
-                {entryType === 'action' && (
-                  <Field label="One contact link *" hint="Email, WhatsApp, Signal or a signup URL. The platform never sees the messages — people contact you directly.">
-                    <input value={form.contact_link} onChange={e => set('contact_link', e.target.value)} placeholder="Email, WhatsApp, Signal, or signup URL" className={fieldClass} />
-                  </Field>
-                )}
-
-                <Field label="Category *">
-                  <select value={form.category} onChange={e => set('category', e.target.value)} className={selectClass}>
-                    {categories.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
-                  </select>
-                </Field>
-
-                <div className="grid grid-cols-2 gap-2">
-                  <Field label="Country">
-                    <input value={form.country} onChange={e => set('country', e.target.value)} placeholder="e.g. Uruguay" className={fieldClass} />
-                  </Field>
-                  <Field label="Region (rough)">
-                    <input value={form.region_rough} onChange={e => set('region_rough', e.target.value)} placeholder="e.g. West coast" className={fieldClass} />
-                  </Field>
-                </div>
-
-                {/* ── THE PICTURE, TAKEN WHERE THE THING IS ────────────────────────────
-                    Brian, 10 December: "if someone is going to record a crisis from a mobile
-                    device, how best on the planet should they do that?" Until now they could
-                    not: the sheet asked for a link, so a person standing in front of it could
-                    only paste somebody else's photograph — which the record's own terms
-                    forbid, because a borrowed picture standing in for an entry is the one
-                    failure a reader cannot see. So the shutter is here, on the screen that
-                    asks where it is, and it needs nothing typed. */}
-                <Field
-                  label="A photograph of it"
-                  hint="Optional, and you do not need one. Take it here and it goes with the entry, credited to you. Only a photograph you took or have permission to publish."
-                >
-                  <RecordShutter
-                    url={form.image_url}
-                    onTaken={(taken) => { set('image_url', taken); setPhotoByHand(true); }}
-                    onCleared={() => { set('image_url', ''); setPhotoByHand(false); }}
-                  />
-                </Field>
-
-                <Field
-                  label="Source link"
-                  hint="Every entry on the record carries a link to its origin. Without one it waits for a person to find it — or it is left out."
-                >
-                  <input value={form.source_url} onChange={e => set('source_url', e.target.value)} placeholder="https://…" className={fieldClass} />
-                </Field>
-
-                <details className="contribution-optional">
-                  <summary>Source details or a photo link · optional</summary>
-                  <div className="space-y-3">
-                  <Field label="Who says so" hint="The organisation, publication or person behind it.">
-                    <input value={form.source_name} onChange={e => set('source_name', e.target.value)} className={fieldClass} />
-                  </Field>
-                <div className="grid grid-cols-2 gap-2">
-                  <Field label="Source author">
-                    <input value={form.source_author} onChange={e => set('source_author', e.target.value)} placeholder="e.g. Jack Leitzell" className={fieldClass} />
-                  </Field>
-                  <Field label="Source date">
-                    <input value={form.source_date} onChange={e => set('source_date', e.target.value)} placeholder="e.g. 21 April 2025" className={fieldClass} />
-                  </Field>
-                </div>
-
-                {entryType !== 'action' && (
-                  <Field label="Photo link" hint="Optional. Only a picture you have permission to publish. Its link will be public if the entry is published.">
-                    <input value={form.image_url} onChange={e => set('image_url', e.target.value)} placeholder="https://…" className={fieldClass} />
-                  </Field>
-                )}
-
-                {/* ── AND THE FILM, WHERE THERE IS ONE ──────────────────────────────
-                    A crisis can be read about and still not be understood. If the sender
-                    has a film of the thing itself — a YouTube link, or a file the record
-                    can hold — it goes here, and a keeper sees it beside the entry before
-                    anything is published. It never plays by itself. */}
-                {entryType !== 'action' && (
-                  <Field label="Film link" hint="Optional. A YouTube link, or a direct video file. It plays on the entry only when a reader taps it.">
-                    <input value={form.film_url} onChange={e => set('film_url', e.target.value)} placeholder="https://…" className={fieldClass} />
-                  </Field>
-                )}
-                  </div>
-                </details>
+                <RecordCapture
+                  form={form}
+                  onPhotoTaken={(taken) => { set('image_url', taken); setPhotoByHand(true); }}
+                  onPhotoCleared={() => { set('image_url', ''); setPhotoByHand(false); }}
+                  onFilmTaken={(taken) => set('film_url', taken)}
+                  onFilmCleared={() => set('film_url', '')}
+                />
+                <SourceAndPlace form={form} set={set} categories={categories} entryType={entryType} showContact={entryType === 'action'} />
               </>
             )}
 
             <p className={hintClass}>
               {isGroup
                 ? 'The public contact line is optional. Your private email is asked for next, and is never printed.'
-                : entryType === 'action' ? 'A contact link is needed so people can join. A photo is not needed.' : 'No source link to hand? You can still send this. It waits for a person to check before it can be published.'}
+                : 'A contact link is needed so people can join. A photo is not needed.'}
             </p>
           </div>
         )}

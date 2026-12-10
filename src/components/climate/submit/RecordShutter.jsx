@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { base44 } from '@/api/base44Client';
-import { Camera, ImagePlus, X } from 'lucide-react';
+import { Camera, Video, ImagePlus, X } from 'lucide-react';
 import { shrinkForWeb } from '@/components/climate/submit/shrinkPhoto';
 
 /* ── THE SHUTTER ──────────────────────────────────────────────────────────────────
@@ -11,22 +11,29 @@ import { shrinkForWeb } from '@/components/climate/submit/shrinkPhoto';
    one failure the record's own terms forbid.
 
    So this is one button. It opens the camera, takes the picture, shrinks it in the browser
-   and puts it on the entry with the words the person is already writing. It works for a
-   crisis, a solution and an action, because the act is the same in all three rooms: I saw
-   this, here it is.
+   and puts it on the entry with the words the person is already writing.
 
-   Nothing is stored until the person presses send: the picture is uploaded when it is
-   taken, and the entry carries its address. The credit is not asked for and not guessed —
-   the form writes "Photograph by" the name the sender gave, because the hand that took it
-   is the hand that sent it. A picture from somewhere else still has a way in, further down
-   the sheet, where it asks who made it. */
-export default function RecordShutter({ url, onTaken, onCleared }) {
+   ── AND A FILM, BECAUSE SOME THINGS ARE NOT A PHOTOGRAPH ────────────────────────
+   Brian, 10 December, the same night: "isn't a way to photograph video crisis etc". Some
+   things — water going over a wall, a fire still burning, a street under a metre of mud —
+   are only true when they move. So the same plate records a short film from the phone and
+   puts it on the entry, in the record's own player. One thought, two ways to show it.
+
+   Nothing is stored until the person presses send: the picture or the film is uploaded when
+   it is taken, and the entry carries its address. The credit is not asked for and not
+   guessed — the form writes "Photograph by" the name the sender gave, because the hand that
+   took it is the hand that sent it. A picture from somewhere else still has a way in,
+   further down the sheet, where it asks who made it. */
+const MAX_FILM = 90 * 1024 * 1024;
+
+export default function RecordShutter({ url, filmUrl, onTaken, onFilm, onCleared, onFilmCleared }) {
   const camera = useRef(null);
+  const film = useRef(null);
   const library = useRef(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
-  const pick = async (event) => {
+  const takePhoto = async (event) => {
     const file = event.target.files?.[0];
     event.target.value = '';
     if (!file) return;
@@ -43,42 +50,87 @@ export default function RecordShutter({ url, onTaken, onCleared }) {
     }
   };
 
-  if (url) {
+  const takeFilm = async (event) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    if (file.size > MAX_FILM) {
+      setError('That film is too big. About a minute is plenty.');
+      return;
+    }
+    setBusy(true);
+    setError('');
+    try {
+      const { file_url } = await base44.integrations.Core.UploadPublicFile({ file });
+      onFilm(file_url);
+    } catch {
+      setError('That film did not send. Try once more.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const inputs = (
+    <>
+      <input ref={camera} type="file" accept="image/*" capture="environment" className="hidden" aria-label="Take a photograph" onChange={takePhoto} />
+      <input ref={film} type="file" accept="video/*" capture="environment" className="hidden" aria-label="Film it" onChange={takeFilm} />
+      <input ref={library} type="file" accept="image/*,video/*" className="hidden" aria-label="Choose a photograph or film already on this phone" onChange={(event) => {
+        const file = event.target.files?.[0];
+        if (!file) return;
+        if (file.type.startsWith('video/')) takeFilm(event);
+        else takePhoto(event);
+      }} />
+    </>
+  );
+
+  if (url || filmUrl) {
     return (
       <div className="border border-[#141210]/20 bg-[#f7f1e5] p-2">
-        <img src={url} alt="" className="w-full h-auto max-h-[260px] object-cover" />
+        {url ? (
+          <img src={url} alt="" className="w-full h-auto max-h-[260px] object-cover" />
+        ) : (
+          <video src={filmUrl} controls playsInline preload="metadata" className="w-full h-auto max-h-[260px] bg-black" />
+        )}
         <div className="flex gap-2 mt-2">
-          <button type="button" onClick={() => camera.current.click()} disabled={busy}
+          <button type="button" onClick={() => (url ? camera : film).current.click()} disabled={busy}
             className="flex-1 flex items-center justify-center gap-1.5 border border-[#141210]/25 px-3 min-h-[44px] text-[11px] font-bold uppercase tracking-[0.08em] text-[#141210] active:bg-[#141210]/5 disabled:opacity-50">
-            <Camera className="w-4 h-4" />
-            {busy ? 'Sending…' : 'Take another'}
+            {url ? <Camera className="w-4 h-4" /> : <Video className="w-4 h-4" />}
+            {busy ? 'Sending…' : url ? 'Take another' : 'Film again'}
           </button>
-          <button type="button" onClick={onCleared} disabled={busy}
+          <button type="button" onClick={url ? onCleared : onFilmCleared} disabled={busy}
             className="flex items-center justify-center gap-1.5 border border-[#141210]/25 px-3 min-h-[44px] text-[11px] font-bold uppercase tracking-[0.08em] text-[#6b6258] active:bg-[#141210]/5 disabled:opacity-50">
             <X className="w-4 h-4" />
             Remove
           </button>
         </div>
-        <input ref={camera} type="file" accept="image/*" capture="environment" className="hidden" aria-label="Take a photograph" onChange={pick} />
+        {error && <p role="alert" className="text-[12px] font-bold text-[#b3261e] mt-2 leading-snug">{error}</p>}
+        {inputs}
       </div>
     );
   }
 
   return (
     <div>
-      <button type="button" onClick={() => camera.current.click()} disabled={busy}
-        className="w-full flex items-center justify-center gap-2 px-4 min-h-[56px] bg-[#141210] text-[#efe7d6] text-[12px] font-bold uppercase tracking-[0.08em] border-2 border-[#141210] active:bg-[#e2602a] active:text-[#141210] transition-colors disabled:opacity-50">
-        <Camera className="w-4 h-4" />
-        {busy ? 'Sending the photograph…' : 'Take the photo'}
-      </button>
+      <div className="grid grid-cols-2 gap-2">
+        <button type="button" onClick={() => camera.current.click()} disabled={busy}
+          className="flex items-center justify-center gap-2 px-3 min-h-[56px] bg-[#141210] text-[#efe7d6] text-[12px] font-bold uppercase tracking-[0.06em] border-2 border-[#141210] active:bg-[#e2602a] active:text-[#141210] transition-colors disabled:opacity-50">
+          <Camera className="w-4 h-4" />
+          Photo
+        </button>
+        <button type="button" onClick={() => film.current.click()} disabled={busy}
+          className="flex items-center justify-center gap-2 px-3 min-h-[56px] bg-transparent text-[#141210] text-[12px] font-bold uppercase tracking-[0.06em] border-2 border-[#141210] active:bg-[#141210] active:text-[#efe7d6] transition-colors disabled:opacity-50">
+          <Video className="w-4 h-4" />
+          Film
+        </button>
+      </div>
       <button type="button" onClick={() => library.current.click()} disabled={busy}
         className="w-full flex items-center justify-center gap-1.5 mt-2 px-3 min-h-[44px] text-[11px] font-bold uppercase tracking-[0.08em] text-[#6b6258] active:text-[#141210] disabled:opacity-50">
         <ImagePlus className="w-4 h-4" />
-        Or choose one already on this phone
+        Or one already on this phone
       </button>
+      {busy && <p className="text-[12px] text-[#6b6258] mt-1">Sending it…</p>}
       {error && <p role="alert" className="text-[12px] font-bold text-[#b3261e] mt-2 leading-snug">{error}</p>}
-      <input ref={camera} type="file" accept="image/*" capture="environment" className="hidden" aria-label="Take a photograph" onChange={pick} />
-      <input ref={library} type="file" accept="image/*" className="hidden" aria-label="Choose a photograph already on this phone" onChange={pick} />
+      {inputs}
     </div>
   );
 }
