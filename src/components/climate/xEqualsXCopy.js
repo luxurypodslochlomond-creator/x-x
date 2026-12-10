@@ -57,17 +57,27 @@ export const COVENANT = {
   //      rule in the middle of the record (RecordTakeNothingBand). Printing it again here,
   //      as a headline, was the record's rule wearing the law's clothes.
   //
-  // So the front line is the law said in letters instead of symbols: A is A — Aristotle's
-  // own name for it, the same statement as x = x, and not a slogan either of us made up.
-  // (Not "What is, is." — that reads as resignation, and this record is the opposite of
-  // resignation.)
+  // "A is A haha bro come on" — 01:42, and he is right again. A is A is correct and it is
+  // a textbook. It answers a mathematician and tells a person nothing. Being right is not
+  // the same as being worth printing, and a line nobody feels is a line that did no work.
+  //
+  // What he asked for: cool as fuck, Lord Kelvin cool — the law said as if it mattered —
+  // and ZERO EGO. That last word is the one that decided it. x = x with no ego means the
+  // line cannot be about the law. It has to be about who is standing where, and it has to
+  // include us in the answer.
+  //
+  // So: NO ONE ABOVE ANYONE. Not a demand on the reader (that was TAKE NOTHING's fault),
+  // not a textbook (that was A is A's), and not a slogan either of us can drop — it is
+  // what x = x says the moment there is more than one person in the room. Zero ego is the
+  // whole clause: no one above anyone means us too, which is why the record signs its
+  // entries with a person's name and puts its own failures on the page.
   //
   // And no, the Commons cannot go here. The Commons is the record. Putting the record's
   // name back on the law's page is the exact mix-up he asked me to fix twice in one night.
-  title: 'A is A.',
+  title: 'No one above anyone.',
   // The line stays whole for sharing; the opening gives its last word the signal colour.
-  titleLead: 'A is',
-  titleMark: 'A.',
+  titleLead: 'No one above',
+  titleMark: 'anyone.',
   distinction: 'Not a feed. A commons.',
   place: 'The record this law is kept in is the Commons: what is happening, what is working, what we do about it.',
   meaning: 'Name the harm. Share the evidence. Organise the response.',
