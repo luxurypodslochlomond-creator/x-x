@@ -1,54 +1,83 @@
-/* The record's backbone: three rooms, one line, at the head of every other page.
-   Each room wears its own ink — crises red, solutions green, actions ocean — exactly as
-   the front page's band does, so the same three rooms read the same on every page. */
+/* ── THE RECORD'S BACKBONE, AND THE KEY TO EVERY PAGE ────────────────────────────
+   Crises, solutions, actions: the three rooms every entry on this record belongs to.
+   They stood on the front page only, so a reader who arrived on the wire, the wall or
+   the map never met them. They stand at the head of every page now — right under the
+   masthead, before the page's own work — in the room's own ink: crises red, solutions
+   green, actions ocean. That is not decoration. It is the same three colours every
+   entry below wears, so the band teaches a stranger how to read the page they are on.
+
+   Brian, 10 December: "crisis actions solutions should be on every page right under the
+   top nav… and should be coolasfuck themselves so people can get to crisis actions
+   solutions… Janine wants all devices to see it."
+
+   So it is not a hairline of small type any more. Three solid fields, the mark and the
+   name at a size a thumb and an eye can both find, one line deep, on every device. A
+   reader who lands on any page of this record is never more than one tap from the three
+   rooms it is made of. */
 .record-rooms-band {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  background: rgb(var(--record-bone));
-  border-bottom: 1px solid rgb(var(--record-ink) / .18);
+  gap: 1px;
+  background: rgb(var(--record-ink));
+  border-bottom: 1px solid rgb(var(--record-ink) / .2);
 }
 .record-rooms-room {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto;
   align-items: center;
-  justify-content: center;
-  gap: .4rem;
+  column-gap: .5rem;
   min-width: 0;
-  min-height: 44px;
-  padding: .4rem .5rem;
-  border-top: 2px solid rgb(var(--record-kind-ink, var(--record-ink)) / .85);
-  color: rgb(var(--record-ink));
+  min-height: 58px;
+  padding: .5rem .75rem;
+  background: rgb(var(--record-kind-ink, var(--record-ink)));
+  color: rgb(var(--record-paper));
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
+  transition: filter .15s ease;
 }
-.record-rooms-room + .record-rooms-room { border-inline-start: 1px solid rgb(var(--record-ink) / .14); }
-.record-rooms-room:is(:hover, :active) { background: rgb(var(--record-kind-ink, var(--record-mark)) / .07); }
-.record-rooms-room:focus-visible { outline: 2px solid rgb(var(--record-kind-ink, var(--record-mark))); outline-offset: -2px; }
-.record-rooms-mark { display: flex; flex: none; align-items: center; }
+.record-rooms-room:is(:hover, :active) { filter: brightness(1.12); }
+.record-rooms-room:focus-visible { outline: 3px solid rgb(var(--record-paper)); outline-offset: -4px; }
+.record-rooms-mark { display: flex; flex: none; align-items: center; grid-row: 1 / span 2; color: rgb(var(--record-paper)); }
 .record-rooms-name {
+  grid-column: 2;
+  grid-row: 1;
   min-width: 0;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
   font-family: var(--font-record-ui);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: .04em;
+  letter-spacing: .05em;
   text-transform: uppercase;
-  color: rgb(var(--record-kind-ink, var(--record-ink)));
+  color: rgb(var(--record-paper));
 }
 .record-rooms-count {
-  flex: none;
+  grid-column: 2;
+  grid-row: 2;
   font-family: var(--font-record-ui);
-  font-size: 10px;
+  font-size: 11px;
   font-variant-numeric: tabular-nums;
-  color: rgb(var(--record-muted));
+  letter-spacing: .06em;
+  color: rgb(var(--record-paper) / .72);
 }
-@media (min-width: 640px) {
-  .record-rooms-band { max-width: 1100px; margin-inline: auto; border-block: 1px solid rgb(var(--record-ink) / .14); }
-  .record-rooms-name { font-size: 12px; letter-spacing: .1em; }
-  .record-rooms-room { min-height: 40px; }
-}
+
+/* ── ON A PHONE THE MARK STANDS ABOVE THE NAME ───────────────────────────────────
+   Three cells in 393 pixels is about 130 each. Mark beside name leaves under a hundred
+   for the word, and "Solutions" is the longest one on the record. Stacked, every name
+   gets the whole cell, the drawing reads as a drawing rather than an icon, and the door
+   is still fifty-eight pixels tall under a thumb. */
 @media (max-width: 639px) {
-  .record-rooms-band { border-bottom: 1px solid rgb(var(--record-ink) / .14); }
-  .record-rooms-mark svg { width: 18px; height: 18px; }
+  .record-rooms-room {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    justify-items: center;
+    row-gap: .2rem;
+    min-height: 62px;
+    padding: .55rem .35rem;
+  }
+  .record-rooms-mark { grid-row: 1; }
+  .record-rooms-name { grid-column: 1; grid-row: 2; font-size: 12px; letter-spacing: .03em; }
+  .record-rooms-count { grid-column: 1; grid-row: 3; }
 }

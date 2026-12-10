@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect, useRef, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { RoomMarkCrisis, RoomMarkSolution, RoomMarkAction } from '@/components/climate/RoomMarks';
 import { base44 } from '@/api/base44Client';
 import '@/components/climate/record-rooms-band.css';
@@ -35,6 +35,40 @@ function readCounts() {
 
 export default function RecordRoomsBand() {
   const [counts, setCounts] = useState({});
+  const navigate = useNavigate();
+  // ── THE ROOM OPENS WHEN THE FINGER LIFTS, NOT WHEN THE BROWSER AGREES ─────────
+  // Brian, 10 December: "doesn't change page too late." He was feeling the same fault the
+  // masthead doors were fixed for: on a handset the browser drops the click whenever the
+  // gesture looked even slightly like something else — a thumb that travelled a few pixels,
+  // a finger that landed while the band was still settling. The reader sees a door that did
+  // not open, so they tap again. This band stands on every page and is the record's main way
+  // into its three rooms, so it answers the same way the masthead does: navigate the moment
+  // the finger lifts, if it lifted on the same door it went down on. The click that follows
+  // is swallowed, so a page never opens twice. A finger that DRAGS is scrolling, and a mouse
+  // is untouched.
+  const downAt = useRef(null);
+  const opened = useRef(false);
+
+  const door = (to) => ({
+    onPointerDown: (event) => {
+      if (event.pointerType === 'mouse') return;
+      downAt.current = { x: event.clientX, y: event.clientY, to };
+      opened.current = false;
+    },
+    onPointerUp: (event) => {
+      const from = downAt.current;
+      downAt.current = null;
+      if (!from || from.to !== to || event.pointerType === 'mouse') return;
+      if (Math.abs(event.clientX - from.x) > 12 || Math.abs(event.clientY - from.y) > 12) return;
+      opened.current = true;
+      window.setTimeout(() => { opened.current = false; }, 900);
+      navigate(to);
+    },
+    onClick: (event) => {
+      if (opened.current) { opened.current = false; event.preventDefault(); }
+    },
+  });
+
   useEffect(() => {
     let live = true;
     readCounts().then((value) => { if (live) setCounts(value); });
@@ -43,13 +77,16 @@ export default function RecordRoomsBand() {
 
   return (
     <nav aria-label="The three rooms of the record" className="record-rooms-band">
-      {ROOMS.map(({ key, kind, label, Mark }) => (
-        <Link key={key} to={`/TogetherChangeClimate#record-room-${key}`} className="record-rooms-room" data-record-kind={kind}>
-          <span className="record-rooms-mark" aria-hidden="true"><Mark size={22} /></span>
-          <span className="record-rooms-name">{label}</span>
-          {typeof counts[key] === 'number' && <span className="record-rooms-count">{counts[key]}</span>}
-        </Link>
-      ))}
+      {ROOMS.map(({ key, kind, label, Mark }) => {
+        const to = `/TogetherChangeClimate#record-room-${key}`;
+        return (
+          <Link key={key} to={to} {...door(to)} className="record-rooms-room" data-record-kind={kind}>
+            <span className="record-rooms-mark" aria-hidden="true"><Mark size={26} /></span>
+            <span className="record-rooms-name">{label}</span>
+            {typeof counts[key] === 'number' && <span className="record-rooms-count">{counts[key]}</span>}
+          </Link>
+        );
+      })}
     </nav>
   );
 }
