@@ -18,7 +18,7 @@ export default function FounderGestures() {
       aria-labelledby="founder-gestures"
       className="border-2 border-t-0 border-[#141210] bg-[#f7f1e5] px-4 py-4 lg:px-6"
     >
-      <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#b3261e]">The smallest gestures</p>
+      <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#b3261e]">Where everyone starts</p>
       <h2 id="founder-gestures" className="mt-2 text-[18px] font-bold leading-tight text-[#141210] lg:text-[21px]">
         The numbers are the reason. This is the size a person can start.
       </h2>

@@ -40,3 +40,36 @@
     pointer-events: none;
   }
 }
+
+/* ── AND THE PHONE GETS THE THREAD TOO ────────────────────────────────────────
+   Brian, 10 December, looking at the record on his phone: the gestures "must be
+   connected coolasfuck visually as well". He was right, and the fault was mine: the
+   rule above only draws from 768px, so on the one screen he actually uses, seven
+   gestures sat in a column of separate cells with nothing joining them at all. The
+   mycelium existed only on a monitor.
+   A phone has no gap to reach across sideways, so the thread turns instead. Each
+   item's line continues down the left edge through the gap to the item below, and
+   the column becomes one filament with everything growing off it — the same ink, the
+   same weight, the same idea, no item changed. */
+@media (max-width: 767px) {
+  .band-thread > * {
+    position: relative;
+  }
+
+  .band-thread > *::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 1px;
+    /* The row gap these two bands use (gap-y-7). */
+    height: 1.75rem;
+    background: rgb(var(--record-ink) / .3);
+    pointer-events: none;
+  }
+
+  /* Nothing hangs below the last one. */
+  .band-thread > *:last-child::after {
+    content: none;
+  }
+}

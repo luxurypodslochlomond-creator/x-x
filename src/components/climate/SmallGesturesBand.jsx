@@ -27,7 +27,14 @@ export default function SmallGesturesBand({ onAdd }) {
   const doors = useGestureDoors();
   return (
     <section id="small-gestures" className="record-small-gestures px-4 pb-7 pt-9 lg:px-10 lg:pt-12">
-      <RecordSectionHeading title="The smallest gestures" />
+      {/* ── THE NAME WAS THE LAST TWEE THING IN THE BAND ──────────────────────────
+          Brian, 10 December: "small gestures must be better name". He is right, and the
+          old name was doing the damage the body copy had just been fixed to undo: "The
+          smallest gestures" announces smallness as the point, which reads as a pat on the
+          head — the exact flattery he called twee. The band's own sentence already says
+          what these are: the floor, not the ceiling. So the name says it in the record's
+          voice instead of the leaflet's. Where everyone starts. Not small. First. */}
+      <RecordSectionHeading title="Where everyone starts" />
       <GestureRail />
       {/* ── NOT THE WHOLE OF IT ────────────────────────────────────────────────────
           Brian, 10 December: "the small gestures feel too twee to me bro, since like don't

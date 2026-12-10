@@ -4,9 +4,11 @@ export default function GestureRationale() {
   return (
     <div className="mt-7 grid gap-5 text-sm leading-relaxed text-record-ink/85 lg:grid-cols-2 lg:gap-10">
       <details>
-        <summary className="min-h-11 cursor-pointer py-2 font-heading font-bold text-record-ink">Why the smallest gesture matters</summary>
+        {/* The band is called "Where everyone starts" now, so the question it opens with
+            asks about the start rather than about smallness — same argument underneath. */}
+        <summary className="min-h-11 cursor-pointer py-2 font-heading font-bold text-record-ink">Why the first move matters</summary>
         <p className="mt-2 max-w-[62ch]">
-          The smallest gesture is the only size most people can start today, and the only one that
+          The first move is the only one most people can make today, and the only one that
           survives a bad week. It is also the only thing that can grow without anybody being charged
           for it: a copy of an example costs nothing to make, so the second one and the billionth one
           are free — while anything that has to be sold must stay scarce to be worth paying for. That

@@ -492,7 +492,18 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
                     nobody but the person knows. For an action that is two things: what is
                     happening, and when. A name is taken from their own first sentence and
                     a kind has a default — both are filing, so both fold away. */}
-                <Ask ask="What's happening" hint="What it is, why, and how to join. We'll name it from your first sentence.">
+                {/* ── NOT A STATUS BOX ───────────────────────────────────────────────
+                    Brian, 10 December: "when adding crisis etc does it feel like twitter
+                    to you, 'what's happening'... needs to be more coolasfuck bro, fuck the
+                    world planet all of us needs help, no holding back."
+                    He caught the one phrase on this sheet that belongs to a different
+                    product. "What's happening" is the inside of a status box: it asks what
+                    you are doing as a mood, and it expects a mood back. An action on this
+                    record is not a mood. It is a thing with a date that another person can
+                    turn up to, and the question should sound like the record thinks that
+                    matters. So it asks the thing an activist is actually being asked: what
+                    are you doing about it. No exclamation, no slogan, no holding back. */}
+                <Ask ask="What are you doing about it" hint="In your own words. What it is, and what somebody turning up would actually do. We'll name it from your first sentence.">
                   <textarea value={form.description || ''} onChange={e => set('description', e.target.value)} placeholder="A planting day on the bay, a meeting about the incinerator, a submission to the council" rows={5} className={`${fieldClass} resize-none leading-relaxed`} />
                 </Ask>
 
@@ -536,8 +547,16 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
                     So the sheet asks the one question and folds the filing away. Leave the
                     name empty and it is taken from their own first sentence; leave the
                     rest empty and the entry simply waits for a person to look at it. */}
-                <Ask ask="Say what happened" hint="Your own words. A sentence or two is plenty — we'll name it for you.">
-                  <textarea value={form.summary} onChange={e => set('summary', e.target.value)} placeholder="What happened, and why it matters" rows={5} className={`${fieldClass} resize-none leading-relaxed`} />
+                {/* ── THE MOST IMPORTANT QUESTION ON THE RECORD ──────────────────────
+                    It said "Say what happened", which is the voice of a form at a police
+                    counter: past tense, third person, already over. A crisis on this record
+                    is not a report of an incident — it is somebody who was standing there
+                    telling the rest of us what is happening to the place they live. The
+                    record has a whole page about witness, and this is where it is used.
+                    The placeholder carries the three things nobody but the witness has:
+                    what, where, and why it matters. */}
+                <Ask ask="Tell it as you saw it" hint="Your own words. A sentence or two is plenty — we'll name it for you.">
+                  <textarea value={form.summary} onChange={e => set('summary', e.target.value)} placeholder="What you saw, where, and why it matters" rows={5} className={`${fieldClass} resize-none leading-relaxed`} />
                 </Ask>
 
                 <details className="contribution-optional">
