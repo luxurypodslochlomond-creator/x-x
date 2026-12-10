@@ -61,29 +61,8 @@ html .climate-record.record-home-field .record-book {
 }
 .record-home-page .record-home-pass .record-share-inline:active { background: rgb(var(--cartoon-sun)); }
 
-/* ── THE SAME SHEET IN A HAND ───────────────────────────────────────────────────
-   The handset used to lay this band out as named grid areas, with the quotation in a
-   two-column block beside a forty-four-pixel bell. The band is one sheet with a dateline at
-   every width now, so the areas are retired on the hand too: the dateline, the record's
-   name, the sentence, the ask, and then Jane — in the order a person reads them, which is
-   the order the markup is in. Nothing is lost and nothing is reordered against the desk. */
-@media (max-width: 639px) {
-  .record-pages .record-home-page .record-home-voice { display: block; }
-  .record-pages .record-home-page .record-home-title-block { display: block; }
-  .record-pages .record-home-page .record-home-quotation {
-    display: flex;
-    width: auto;
-    margin-top: 1.1rem;
-    padding-top: .7rem;
-    border-top: 1px solid rgb(var(--record-paper) / .25);
-  }
-  .record-pages .record-home-page .record-home-quotation > * {
-    grid-column: auto;
-    grid-row: auto;
-    width: auto !important;
-    height: auto !important;
-  }
-}
+/* The handset opening is owned by record-mobile-index.css. Named grid areas from
+   the previous, flat markup must not be applied to the nested opening. */
 /* Handset reading surfaces stay unchanged. Desktop surfaces have one owner in
    record-home-canvas.css: transparent layout, solid paper only beneath actual text. */
 @media (max-width: 1023px) {
@@ -104,71 +83,7 @@ html .climate-record.record-home-field .record-book {
 }
 @media (max-width: 639px) {
   .climate-record.record-home-field .record-book { margin-inline: 0; }
-  /* Use the existing x=x reading order: the purpose, a voice, then the way in.
-     Natural height replaces the screen-height spacer; the painting and lettering stay. */
-  .record-home-page .record-home-voice {
-    display: grid;
-    grid-template-areas: 'title' 'summary' 'quotation' 'pass';
-    min-height: 0;
-    /* ── THE THREE ROOMS HAVE TO BE ON THE FIRST SCREEN ─────────────────────────
-       Brian, 3 December: "if we can move crisis solutions actions up slightly means can
-       see when land in mobile bro… these are very important for us." Nothing moved out of
-       the opening and nothing was cut: the same voice, the same sentence, the same share
-       plate, set a little closer together, so the record's backbone is in the hand the
-       moment the page opens rather than one scroll under it. */
-    gap: .8rem;
-    padding: 1.1rem 1.25rem .9rem;
-  }
-  .record-home-page .record-home-title-block { display: contents; }
-  .record-pages .record-home-page .record-opening-title {
-    grid-area: title;
-    text-align: center;
-    font-size: clamp(1.75rem, 7.4vw, 2.1rem);
-    line-height: 1.14;
-    letter-spacing: .06em;
-    text-wrap: balance;
-  }
-  .climate-record .record-pages .record-home-page .record-home-title-block > p {
-    grid-area: summary;
-    margin: 0 auto;
-    font-size: 1rem;
-    line-height: 1.5;
-    text-transform: none;
-    letter-spacing: .01em !important;
-    color: rgb(var(--record-paper));
-    text-shadow: 0 1px 10px rgb(var(--record-ink) / .8);
-  }
-  .record-home-page .record-home-quotation {
-    grid-area: quotation;
-    display: grid;
-    grid-template-columns: 44px minmax(0, 1fr);
-    gap: .55rem;
-    width: 100%;
-    padding-top: .5rem;
-    border-top: 1px solid rgb(var(--record-paper) / .25);
-  }
-  .record-home-page .record-home-quotation > p { grid-column: 2; grid-row: 1; margin: 0; text-align: start; }
-  .record-home-page .record-home-quotation > a {
-    grid-column: 1;
-    grid-row: 1;
-    display: grid;
-    place-items: center;
-    width: 44px !important;
-    height: 44px !important;
-  }
-  .record-home-page .record-home-quotation > blockquote { grid-column: 1 / -1; margin: 0; font-size: .9375rem; line-height: 1.5; }
-  .record-home-page .record-home-quotation > div {
-    grid-column: 1 / -1;
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: .2rem .6rem;
-    padding: .4rem .6rem;
-  }
-  .climate-record .record-pages .record-home-quotation > div .record-header-type { font-size: .6875rem; letter-spacing: .05em !important; }
-  .record-home-page .record-home-pass { grid-area: pass; margin-top: 0; gap: .4rem; }
-  .record-home-page .record-home-pass > span { width: 100%; }
+  /* Opening geometry lives only in record-mobile-index.css. */
   .record-home-page :is(.record-home-photographs, .record-home-subjects) { margin-inline: .75rem; }
   .record-home-page .record-home-photographs { margin-block: 1rem; }
   .record-pages .record-home-page .record-image-section,

@@ -55,13 +55,13 @@ export default function RecordHomeVoice({ copy }) {
           A newspaper puts one at the head of the front page and it does the same work here:
           it tells the reader where they are standing and on what day. The third clause is the
           record's whole claim, said once, before anything is asked of anybody. */}
-      <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 border-b border-record-bone/25 pb-2 text-[10px] text-record-bone/70">
+      <div className="record-home-dateline flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 border-b border-record-bone/25 pb-2 text-[10px] text-record-bone/70">
         <span>The record of the time</span>
         <span className="hidden sm:inline">Every entry carries its source</span>
         <span>{today}</span>
       </div>
 
-      <div className="mt-6 grid gap-7 lg:mt-8 lg:grid-cols-[minmax(0,60ch)_minmax(0,23rem)] lg:items-start lg:justify-between">
+      <div className="record-home-voice-copy mt-6 grid gap-7 lg:mt-8 lg:grid-cols-[minmax(0,60ch)_minmax(0,23rem)] lg:items-start lg:justify-between">
         <div className="record-home-title-block min-w-0">
           <h1 id="record-home-title" className="record-home-title record-opening-title">
             {copy.title_a}{' '}

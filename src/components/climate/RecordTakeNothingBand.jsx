@@ -20,7 +20,7 @@ export default function RecordTheRuleBand({ onAdd }) {
   return (
     <section
       aria-labelledby="take-nothing-heading"
-      className="border-t-4 border-record-red bg-record-ink px-4 py-9 text-record-paper lg:px-10 lg:py-14"
+      className="record-home-rule border-t-4 border-record-red bg-record-ink px-4 py-9 text-record-paper lg:px-10 lg:py-14"
     >
       <p className="font-mono text-[10px] font-black uppercase tracking-[0.2em] text-record-signal">
         The rule under the record
