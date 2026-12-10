@@ -33,6 +33,9 @@
 #x-equals-x .covenant-maths-scope { padding-top: 1rem; border-top: 1px solid rgb(var(--record-ink) / .22); font-size: .9rem !important; }
 @media (min-width: 1024px) {
   #x-equals-x .covenant-maths { margin: 0; padding: 3rem 4rem; }
-  #x-equals-x .covenant-maths-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 1.5rem 3.5rem; }
-  #x-equals-x .covenant-maths-scope { grid-column: 1 / -1; }
+  /* One column now the sliders are gone. The band was a two-column spread because a graph
+     needed the wide side; with only the words and the formula left, a split would have
+     printed the section in a narrow strip beside nothing. */
+  #x-equals-x .covenant-maths-inner { gap: 1.25rem; }
+  #x-equals-x .covenant-maths-lead { max-width: 56ch; }
 }

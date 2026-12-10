@@ -26,7 +26,7 @@ export default function XEqualsXOpening() {
             drop — which is exactly why it is printed rather than promised. */}
         <p className="covenant-place-line">
           {COVENANT.place}{' '}
-          <a href="#the-maths" className="covenant-maths-jump">Try the arithmetic ↓</a>
+          <a href="#the-maths" className="covenant-maths-jump">See the arithmetic ↓</a>
         </p>
         <div className="covenant-hero-context">
           <div className="covenant-hero-statement">
