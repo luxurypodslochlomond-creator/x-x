@@ -8,7 +8,7 @@ import { useRecordCapacity } from '@/components/climate/useKeeper';
 // Reuse the public doors and wording, ordered for a phone rather than by old shelves.
 const byPath = new Map(CONTENT_GROUPS.flatMap(({ doors }) => doors).filter(Boolean).map((door) => [door.to, door]));
 const contents = [
-  { title: 'The record', paths: ['/ClimateFounder', '/WhatWeBuilt', '/ClimateBrief', '/ClimateMethod', '/ClimateForReview', '/ClimateSeals', '/ExtractionProofCovenant', '/ClimateLedger'] },
+  { title: 'The record', paths: ['/ClimateFounder', '/WhatWeBuilt', '/ClimateBrief', '/ClimateMethod', '/ClimateForReview', '/ClimateSeals', '/ExtractionProofCovenant'] },
   { title: 'Take part', paths: ['/ClimateAdding', '/ClimateFellows', '/ClimateRoll', '/ClimateHost'] },
   { title: 'More', paths: ['/ClimateGame', '/ClimateMusic', '/ClimateTerms', '/ClimatePrivacy'] },
 ].map(({ title, paths }) => ({ title, doors: paths.map((path) => byPath.get(path)).filter(Boolean) }));

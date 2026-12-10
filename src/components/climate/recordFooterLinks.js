@@ -512,7 +512,11 @@ export const CONTENT_GROUPS = [
     line: 'What has been built, and whose name is on it.',
     doors: [
       PRIMARY_NAV.find(({ to }) => to === '/TogetherChangeClimate'),
-      FOOTER_NAV.find(({ to }) => to === '/XEqualsX'),
+      // ── x = x IS ON THE MASTHEAD, SO IT IS NOT ON THE SHEET ──────────────────
+      // Brian, 10 December, opening Explore on a phone: "it says x=x and something about
+      // the money, not right." He is right about the mark for the record's own reason: the
+      // covenant already stands on the rail in its red, and a door that appears twice
+      // teaches the reader that neither appearance is the real one. One door, one place.
       // ── THE WORK IS A DOOR OF THE RECORD, NOT A LETTER BESIDE IT ──
       // Brian, 28 November: "should include the record too level nav? might be useful if she
       // can imagine an ecosystem tuning into the record". It was reachable only from the
@@ -553,13 +557,20 @@ export const CONTENT_GROUPS = [
     // the question they all answer: is any of this checkable. How an entry is checked, how
     // to check us, the terms it is shared under, where the money went, and the whole thing
     // written out in order. The line above them says so now instead of saying half of it.
+    // ── THE MONEY COMES OFF THE CONTENTS, AND IT IS NOT A HIDING ────────────────
+    // Brian, 10 December: "it says something about the money, not right, not talking about
+    // money here, defeats who we are." The ledger was put on this shelf so a cartoonist
+    // asking what a drawing is worth could find it. But a contents sheet is the record's
+    // account of itself, and money is not one of the things a reader arrives to read. It
+    // is answered where it is actually asked — on the wall, and in the room where a host
+    // takes the project on. The page stays, whole and public, at its own address; it simply
+    // stops being offered as a door of the record.
     title: 'Kept honest',
-    line: 'How an entry is checked, what was put right, and what the money did.',
+    line: 'How an entry is checked, what was put right, and the terms it is shared under.',
     doors: [
       FOOTER_NAV.find(({ to }) => to === '/ClimateMethod'),
       { label: 'Check this record', to: '/ClimateForReview', what: 'For anyone deciding whether to trust this record. No invitation needed.' },
       COVENANT_DOOR,
-      { label: 'The money, in public', to: '/ClimateLedger', what: 'Every payment that moved, in the open — and what a drawing is worth here.' },
       ...TRUST_NAV,
       FOOTER_NAV.find(({ to }) => to === '/ClimateGuide'),
     ],
