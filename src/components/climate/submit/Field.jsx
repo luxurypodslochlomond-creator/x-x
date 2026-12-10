@@ -25,8 +25,11 @@ export const fieldClass =
    for why the operating system's white box came off the sheet. */
 export const selectClass = `${fieldClass} record-select cursor-pointer`;
 
+/* A question, not a column name: sentence case, at a size a person can read, in the same
+   ink as the words they are about to write. It was ten-pixel uppercase grey, which is the
+   typography of a customs form — see submit/Ask.jsx for why that mattered. */
 export const labelClass =
-  'text-[10px] font-bold uppercase tracking-[0.13em] text-[#6b6258] block mb-1';
+  'text-[15px] font-bold tracking-[-0.01em] leading-snug text-[#141210] block mb-0.5';
 
 export const hintClass = 'text-[11px] text-[#6b6258] mt-1.5 leading-relaxed';
 

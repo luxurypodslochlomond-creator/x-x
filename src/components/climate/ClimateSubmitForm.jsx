@@ -15,7 +15,7 @@ import ContributionHeader from '@/components/climate/submit/ContributionHeader';
 import ContributionReceipt from '@/components/climate/submit/ContributionReceipt';
 import RecordCapture from '@/components/climate/submit/RecordCapture';
 import SourceAndPlace from '@/components/climate/submit/SourceAndPlace';
-import MarkedQuestion from '@/components/climate/submit/QuestionMark';
+import Ask from '@/components/climate/submit/Ask';
 
 /* ── THE FORM IS FOUR SMALL QUESTIONS, NOT ONE LONG ONE ────────────────────────────
    Brian, 18 November: the forms are "old and off putting and black" and "too loose",
@@ -64,6 +64,19 @@ function rememberedGiver() {
 // initialTitle lets a door that already knows what this is about — a smallest gesture, a
 // room's own prompt — open the form with the title written, so a child adding "swapping
 // sweaters" does not have to name it a second time in their own words before they start.
+
+/* ── THE MACHINE NAMES IT, SO NOBODY HAS TO ──────────────────────────────────────
+   Brian, 10 December: "lots of fields bro… take away all headaches, heavy lifting, zero
+   friction if possible." Naming an entry is filing, and filing is not the person's job.
+   Their first sentence already says what it is, so it is taken from there: the first
+   twelve words, up to the first full stop, with a capital where a name has one. Short
+   enough to be a name, and it is their own words rather than a machine's paraphrase. */
+function nameFromWords(summary = '') {
+  const first = String(summary).trim().split(/[.!?\n]/)[0].trim();
+  const words = first.split(/\s+/).slice(0, 12).join(' ').replace(/[,;:]+$/, '');
+  return words ? words.charAt(0).toUpperCase() + words.slice(1) : '';
+}
+
 export default function ClimateSubmitForm({ onClose, initialCategory, initialType, initialTitle }) {
   const { categories } = useClimateCategories();
   // initialType lets the "Start a group" button open this same form with the group door
@@ -159,8 +172,8 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
         }
       } else if (entryType === 'action') {
         if (!form.title.trim() || !form.description?.trim()) return "A title and what's happening.";
-      } else if (!form.title.trim() || !form.summary.trim()) {
-        return 'A title and a one-line summary.';
+      } else if (!form.summary.trim()) {
+        return 'A few words on what happened — that is all we need to start.';
       }
     }
     if (step === 2 && entryType === 'action' && !form.contact_link.trim()) return 'Add a contact link so people can join.';
@@ -221,8 +234,12 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
         return;
       }
     } else {
-      if (!form.title.trim() || !form.summary.trim() || !form.submitter_name.trim() || !form.submitter_email.trim()) {
-        setError('Title, summary, your name, and your email are all needed.');
+      // The name is not demanded of the person any more: if they left it empty it is taken
+      // from their own first sentence, so the only things that can stop this are the words
+      // they came to give and a way to reach them.
+      const named = form.title.trim() || nameFromWords(form.summary);
+      if (!named || !form.summary.trim() || !form.submitter_name.trim() || !form.submitter_email.trim()) {
+        setError('A few words on what happened, your name, and your email are all needed.');
         return;
       }
     }
@@ -252,6 +269,14 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
       // A group carries its own fields and no entry_type at all: a gathering is not a
       // solution, a crisis or an action, and filing it as one would be the small lie that
       // makes the rest of the record harder to believe.
+      // ── IF THEY DID NOT NAME IT, THE MACHINE NAMES IT ──────────────────────────
+      // The name is the record's filing, not the person's job. Their first sentence
+      // already says what it is, so it is taken from there and can be changed by anyone
+      // who wants to change it.
+      const finalForm = compact && !form.title.trim() && form.summary.trim()
+        ? { ...form, title: nameFromWords(form.summary) }
+        : form;
+
       // The entry as it is about to be sent, held so the receipt can make a card from the
       // thing itself rather than from a second guess at it.
       const sentData = isGroup
@@ -262,7 +287,7 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
             submitter_name: form.submitter_name, submitter_email: form.submitter_email,
           })
         : {
-            ...written(form),
+            ...written(finalForm),
             entry_type: entryType,
             // ── A PICTURE CARRIES THE HAND THAT TOOK IT ─────────────────────────────
             // The credit is never asked for and never guessed: if the photograph came
@@ -448,12 +473,12 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
               </>
             ) : entryType === 'action' ? (
               <>
-                <MarkedQuestion mark="name" ask="Name it in a line">
+                <Ask ask="Name it in a line">
                   <input value={form.title} onChange={e => set('title', e.target.value)} placeholder="e.g. Mangrove planting day, Cardigan Bay" className={fieldClass} />
-                </MarkedQuestion>
+                </Ask>
 
                 <div className="grid grid-cols-2 gap-3">
-                  <MarkedQuestion mark="subject" ask="What kind">
+                  <Ask ask="What kind">
                     <select value={form.action_type} onChange={e => set('action_type', e.target.value)} className={selectClass}>
                       <option value="cleanup">Cleanup</option>
                       <option value="planting">Planting</option>
@@ -463,47 +488,53 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
                       <option value="monitoring">Monitoring</option>
                       <option value="other">Other</option>
                     </select>
-                  </MarkedQuestion>
+                  </Ask>
                   {/* No asterisk: nothing on this sheet ever checked it, and an action
                       with no single date — a policy submission, an ongoing campaign — is
                       still an action. It is asked for, not demanded. */}
-                  <MarkedQuestion mark="place" ask="When">
+                  <Ask ask="When">
                     <input type="datetime-local" value={form.date} onChange={e => set('date', e.target.value)} className={fieldClass} />
-                  </MarkedQuestion>
+                  </Ask>
                 </div>
 
-                <MarkedQuestion mark="say" ask="What's happening">
+                <Ask ask="What's happening">
                   <textarea value={form.description || ''} onChange={e => set('description', e.target.value)} placeholder="What, why, and how to join — plain language" rows={5} className={`${fieldClass} resize-none leading-relaxed`} />
-                </MarkedQuestion>
+                </Ask>
               </>
             ) : (
               <>
-                {/* ── ASKED AS A QUESTION, NOT AS A FIELD ────────────────────────────
-                    "Title *" and "Summary *" are the names of columns in a table, and an
-                    asterisk is a demand. Brian, 10 December: "why does it feel not us and
-                    old tech." A form that addresses a person in the record's own voice asks
-                    them something; it does not label them a field. */}
-                <MarkedQuestion mark="name" ask="Name it in a line">
-                  <input value={form.title} onChange={e => set('title', e.target.value)} placeholder="e.g. Mangrove restoration, Cardigan Bay" className={fieldClass} />
-                </MarkedQuestion>
-
-                {/* The hint that stood here repeated the grey words in the box word for
-                    word, so the screen said one sentence twice. A hint that only repeats
-                    the placeholder is noise pretending to be help. */}
-                <MarkedQuestion mark="say" ask="Say what happened">
-                  <textarea value={form.summary} onChange={e => set('summary', e.target.value)} placeholder="One or two sentences — what happened, and why it matters" rows={3} className={`${fieldClass} resize-none leading-relaxed`} />
-                </MarkedQuestion>
+                {/* ── ONE BOX, AND THE MACHINE DOES THE REST ──────────────────────────
+                    Brian, 10 December: "point at a thing and also lots of fields bro…
+                    surely with your coolasfuck intelligence you can make it easier, take
+                    away all headaches, zero friction." He is right about the order of
+                    operations. A person standing in front of a crisis has one thing to
+                    give: what they saw, in their own words. A name, a subject, a place,
+                    who says so — that is the record's filing, and filing is the machine's
+                    job, not theirs.
+                    So the sheet asks the one question and folds the filing away. Leave the
+                    name empty and it is taken from their own first sentence; leave the
+                    rest empty and the entry simply waits for a person to look at it. */}
+                <Ask ask="Say what happened" hint="Your own words. A sentence or two is plenty — we'll name it for you.">
+                  <textarea value={form.summary} onChange={e => set('summary', e.target.value)} placeholder="What happened, and why it matters" rows={5} className={`${fieldClass} resize-none leading-relaxed`} />
+                </Ask>
 
                 <details className="contribution-optional">
-                  <summary>Say more, if you want to</summary>
-                  <div><Field label="More details">
-                    <textarea value={form.details} onChange={e => set('details', e.target.value)} placeholder="How it works, evidence, who's involved" rows={4} className={`${fieldClass} resize-none leading-relaxed`} />
-                  </Field></div>
+                  <summary>Everything else — a name, more detail, where it is, who says so</summary>
+                  <div className="space-y-4 pt-1">
+                    <Ask ask="Name it in a line" hint="Leave it empty and we take the name from your first sentence.">
+                      <input value={form.title} onChange={e => set('title', e.target.value)} placeholder="e.g. Mangrove restoration, Cardigan Bay" className={fieldClass} />
+                    </Ask>
+
+                    <Ask ask="Say more, if you want to">
+                      <textarea value={form.details} onChange={e => set('details', e.target.value)} placeholder="How it works, evidence, who's involved" rows={4} className={`${fieldClass} resize-none leading-relaxed`} />
+                    </Ask>
+
+                    {compact && (
+                      <SourceAndPlace form={form} set={set} categories={categories} entryType={entryType} />
+                    )}
+                  </div>
                 </details>
               </>
-            )}
-            {compact && (
-              <SourceAndPlace form={form} set={set} categories={categories} entryType={entryType} />
             )}
           </div>
         )}
