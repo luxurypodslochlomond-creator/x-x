@@ -11,7 +11,7 @@
   .record-phone-tools .rec-tongue-name { max-width: min(16vw, 5.5rem); font-family: var(--font-record-ui); font-size: 11px; letter-spacing: 0; }
   .record-phone-tools .rec-art-door { padding: .25rem 0; gap: .1rem; color: rgb(var(--record-mark)); }
   .record-phone-tools .rec-art-drawing svg { width: 47px; height: 16px; }
-  .record-phone-tools .rec-art-caption { font-family: var(--font-record-ui); font-size: 8px; line-height: 1.15; letter-spacing: .08em; }
+  .record-phone-tools .rec-art-caption { font-family: var(--font-record-ui); font-size: 9px; font-weight: 700; line-height: 1.15; letter-spacing: .06em; }
   .record-phone-tools .record-phone-home { color: rgb(var(--record-ink)); }
   .record-phone-home .rec-art-caption, .record-phone-explore .rec-art-drawing { display: none; }
   .record-phone-tools .record-phone-home .rec-art-drawing svg { width: 20px; height: 20px; }
@@ -31,6 +31,11 @@
   .record-phone-secondary .rec-art-drawing svg { width: 18px; height: 18px; }
   .record-phone-secondary .rec-art-door-active::after { content: ''; position: absolute; inset-inline: 20%; bottom: 0; height: 2px; background: rgb(var(--record-mark)); }
   .record-phone-secondary .rec-art-door-active .rec-art-caption { color: rgb(var(--record-mark)); }
+  /* The three rooms stand in the masthead on a handset. The home page's own band would be
+     the same three doors a second time, so it steps aside and the page keeps its paper. */
   #root .record-home-page .record-home-doors { display: none; }
   .record-phone-language-note { padding-inline: 1rem; background: rgb(var(--record-paper)); }
+  /* The phone masthead owns the whole header below 640px; the desk's content is not drawn
+     there at all, so nothing is laid out twice and then hidden. */
+  .climate-record .record-phone-masthead .rec-time-bar { border-bottom: 0; }
 }

@@ -250,7 +250,6 @@ export default function ClimateLayout({ children, currentPage }) {
           off the top is a way through you have to go looking for, and deep in a long page
           there is nothing at all above you saying which record you are standing in. It pins
           the same everywhere, and every jump down to the record allows for its height. */}
-      {!isRoom && <div className="sm:hidden"><RecordTimeBar /></div>}
       <header className="record-masthead sticky top-0 z-50 bg-record-paper text-record-ink">
         {/* ── THE YELLOW SITS ON THE RED, EDGE TO EDGE ─────────────────────────────
             The band was drawn inside the book's column, eight pixels below the red hairline,
