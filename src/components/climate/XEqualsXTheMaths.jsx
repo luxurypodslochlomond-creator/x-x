@@ -80,9 +80,20 @@ export default function XEqualsXTheMaths() {
           </p>
         </div>
 
+        {/* ── THE BAND THAT PRETENDED TO BE PHYSICS ──────────────────────────────
+            Brian, 10 December: "the maths don't make sense bro, no physics" and "% each
+            time feels wrong to me bro". He was right on both counts, and the fault was
+            one word: the page let a toll pass itself off as a law of nature. Light does
+            not lose a percentage. A leaf does not charge a fee. The percentage is what a
+            toll does to a shared pot, which is a real thing that happens to real money and
+            real attention — but it is arithmetic about a toll, and it has to say so, or
+            the page is doing the thing it is against.
+            The physics stands above this band, where a reader can look it up. */}
         <p className="covenant-maths-prose">
-          This is school arithmetic. It isn’t clever and it isn’t new, and that is the whole
-          reason to trust it.
+          This is school arithmetic, and it is arithmetic about a toll. Not about light, not
+          about physics — the physics is the band above. A toll takes a share of what is left,
+          then a share of what is left of that. You already know it. That is why it can be
+          trusted, and it is also why it cannot be dressed up as a law of nature.
         </p>
 
         <XEqualsXMathsRows />
@@ -114,9 +125,10 @@ export default function XEqualsXTheMaths() {
             Take nothing is a setting for attention too: no ranking, no feed tuned to what
             holds you. */}
         <p className="covenant-maths-prose">
-          Attention goes the same way, and faster. What drops out first is the part that made
-          it worth having: who said it, and what they weren’t sure about. What gets passed on
-          is the certainty.
+          Attention is tolled the same way, and the toll is bigger. What drops out first is the
+          part that made it worth having: who said it, and what they weren’t sure about. What
+          gets passed on is the certainty — which cost nobody anything to repeat, and is
+          therefore the cheapest thing in the room.
         </p>
 
         <p className="covenant-maths-turn">

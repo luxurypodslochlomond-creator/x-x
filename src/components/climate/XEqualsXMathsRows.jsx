@@ -4,12 +4,17 @@ const PASSES = [0, 1, 2, 5, 10, 20];
 const RATES = [0, 0.01, 0.3];
 const remaining = (rate, passes) => 100 * Math.pow(1 - rate, passes);
 const percent = (value) => `${Number(value.toFixed(2))}%`;
-const label = (rate) => (rate === 0 ? 'Nothing taken' : `${rate * 100}% taken each time`);
+// ── A TOLL, NAMED AS A TOLL ───────────────────────────────────────────────────
+// Brian, 10 December: "% each time feels wrong to me bro". It was wrong, because it was
+// worded as though the thing itself were shrinking. What shrinks is what is left after a
+// toll, and a toll is a decision somebody made — not a fact of the object. The words say
+// so now, and "nothing taken" is the only row that keeps its own name.
+const label = (rate) => (rate === 0 ? 'Nothing taken' : `${rate * 100}% toll each hand`);
 
 export default function XEqualsXMathsRows() {
   return (
     <figure className="covenant-maths-comparison">
-      <figcaption>The same 100, carried twenty times</figcaption>
+      <figcaption>A toll on the same pot, carried twenty times</figcaption>
       <ol className="covenant-maths-rows">
         {RATES.map((rate) => (
           <li key={rate} data-no-cut={rate === 0 ? '' : undefined}>
@@ -33,7 +38,10 @@ export default function XEqualsXMathsRows() {
           </li>
         ))}
       </ol>
-      <p className="covenant-maths-axis">Number under each bar = hands it has passed through · start = 100%</p>
+      <p className="covenant-maths-axis">
+        Number under each bar = hands it has passed through · start = 100% · a toll is a
+        decision somebody made, not a fact about the thing being carried
+      </p>
     </figure>
   );
 }

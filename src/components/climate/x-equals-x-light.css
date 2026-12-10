@@ -1,0 +1,209 @@
+/* ── EDGED IN LIGHT ─────────────────────────────────────────────────────────────
+   The band about light should not be edged in the same flat yellow as every other
+   dark band, or it reads as one more slab of the page. Its top edge is the visible
+   spectrum itself, the same gradient as the plate below it — so the section that
+   argues identity is readable announces itself in the thing it is about. */
+#x-equals-x .covenant-light {
+  position: relative;
+  background: rgb(var(--record-ink));
+  color: rgb(var(--record-paper));
+  border-top: 0;
+  padding: 2.2rem 1.25rem;
+}
+#x-equals-x .covenant-light::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg,
+    #4b0082 0%,
+    #0000ff 13.5%,
+    #00b0ff 24.3%,
+    #00e08a 32.4%,
+    #4cff00 40.5%,
+    #ffff00 51.4%,
+    #ffb300 56.8%,
+    #ff6a00 64.9%,
+    #ff0000 75.7%,
+    #8b0000 100%);
+}
+#x-equals-x .covenant-light-inner { max-width: 46rem; margin-inline: auto; }
+
+/* No chip. A line of tracked caps in the record's yellow is enough on ink.
+   Two classes deep on purpose: the page's own kicker rule is loaded after this file
+   and would otherwise repaint this line in the record's red, which is the one colour
+   that cannot be read on ink. */
+#x-equals-x .covenant-light .covenant-light-kicker {
+  display: block;
+  margin: 0 0 1rem;
+  color: rgb(var(--record-signal));
+  font-family: var(--font-record-ui);
+  font-size: .68rem !important;
+  line-height: 1.4 !important;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+#x-equals-x .covenant-light .covenant-light-kicker::before { display: none; }
+
+#x-equals-x .covenant-light h2 {
+  color: rgb(var(--record-paper));
+  font-family: var(--font-display) !important;
+  font-size: clamp(2rem, 8.6vw, 3.2rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.03 !important;
+  letter-spacing: -.01em !important;
+  margin: 0 0 1.2rem !important;
+  text-wrap: balance;
+}
+/* The second line carries the colour, so the headline has one accent and not two. */
+#x-equals-x .covenant-light-head-mark { color: rgb(var(--record-signal)); }
+
+#x-equals-x .covenant-light-lead {
+  margin: 0 0 1rem !important;
+  font-size: 1.16rem !important;
+  line-height: 1.52 !important;
+  color: rgb(var(--record-paper));
+}
+#x-equals-x .covenant-light-prose {
+  margin: 0 0 .9rem !important;
+  font-size: 1.02rem !important;
+  line-height: 1.66 !important;
+  color: rgb(var(--record-paper) / .9);
+}
+#x-equals-x .covenant-light-inner > p + p { margin-top: 0 !important; }
+
+/* ── THE SPECTRUM ──────────────────────────────────────────────────────────────
+   The visible range, 380 to 750 nanometres, with the real absorption lines cut
+   into it. This is the whole argument in one object: a thing tells you what it
+   is, and you can read it from a distance you will never cross. */
+#x-equals-x .covenant-spectrum {
+  margin: 1.6rem 0 1.4rem;
+  padding: 1.1rem 0 0;
+  border-top: 1px solid rgb(var(--record-paper) / .25);
+}
+#x-equals-x .covenant-spectrum-bar {
+  position: relative;
+  height: 4.6rem;
+  background: linear-gradient(90deg,
+    #4b0082 0%,
+    #0000ff 13.5%,
+    #00b0ff 24.3%,
+    #00e08a 32.4%,
+    #4cff00 40.5%,
+    #ffff00 51.4%,
+    #ffb300 56.8%,
+    #ff6a00 64.9%,
+    #ff0000 75.7%,
+    #8b0000 100%);
+  border: 1px solid rgb(var(--record-paper) / .3);
+}
+#x-equals-x .covenant-spectrum-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  margin-left: -1.5px;
+  background: rgb(var(--record-ink));
+  box-shadow: 0 0 0 1px rgb(var(--record-paper) / .35);
+}
+/* Sodium's pair is the one the eye knows from a streetlamp, so it gets the full
+   height. The hydrogen lines are cut to two thirds so the doublet reads as a pair. */
+#x-equals-x .covenant-spectrum-line[data-element="hydrogen"] { top: 16%; bottom: 16%; }
+#x-equals-x .covenant-spectrum-line[data-element="sodium"] { width: 5px; margin-left: -2.5px; }
+
+#x-equals-x .covenant-spectrum-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: .35rem;
+  color: rgb(var(--record-paper) / .5);
+  font-family: var(--font-record-ui);
+  font-size: .64rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .04em;
+}
+
+#x-equals-x .covenant-spectrum-caption {
+  margin: .9rem 0 0 !important;
+  font-size: .9rem !important;
+  line-height: 1.6 !important;
+  color: rgb(var(--record-paper) / .86);
+}
+#x-equals-x .covenant-spectrum-caption strong { color: rgb(var(--record-signal)); }
+
+#x-equals-x .covenant-spectrum-key {
+  list-style: none;
+  margin: .8rem 0 0;
+  padding: .7rem 0 0;
+  border-top: 1px solid rgb(var(--record-paper) / .18);
+  color: rgb(var(--record-paper) / .72);
+  font-family: var(--font-record-ui);
+  font-size: .72rem;
+  line-height: 1.7;
+  font-variant-numeric: tabular-nums;
+}
+#x-equals-x .covenant-spectrum-key li { display: flex; align-items: center; gap: .5rem; }
+#x-equals-x .covenant-spectrum-dot { width: .55rem; height: .55rem; flex: none; border: 1px solid rgb(var(--record-paper) / .5); }
+#x-equals-x .covenant-spectrum-dot[data-element="sodium"] { background: #ffb300; }
+#x-equals-x .covenant-spectrum-dot[data-element="hydrogen"] { background: #ff0000; }
+
+/* ── MAXWELL'S LINE ────────────────────────────────────────────────────────────
+   One equation, at the size a claim deserves, on its own plate. The point is not
+   the algebra: it is that a man in Edinburgh wrote down what light is, and every
+   telescope since has been using his sentence. */
+#x-equals-x .covenant-light-plate {
+  margin: 1.6rem -1.25rem;
+  padding: 1.5rem 1.25rem 1.4rem;
+  background: rgb(var(--record-paper) / .06);
+  border-block: 1px solid rgb(var(--record-paper) / .28);
+}
+#x-equals-x .covenant-light-plate-label {
+  margin: 0 0 .7rem !important;
+  color: rgb(var(--record-signal));
+  font-family: var(--font-record-ui);
+  font-size: .66rem !important;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+#x-equals-x .covenant-light-equation {
+  margin: 0 !important;
+  color: rgb(var(--record-paper));
+  font-family: var(--font-record-ui);
+  font-size: clamp(1.5rem, 6.4vw, 2.2rem) !important;
+  font-weight: 700;
+  line-height: 1.2 !important;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+#x-equals-x .covenant-light-plate-note {
+  margin: .8rem 0 0 !important;
+  font-size: .9rem !important;
+  line-height: 1.62 !important;
+  color: rgb(var(--record-paper) / .82);
+}
+
+/* ── THE LIMIT, SAID BEFORE ANYBODY ELSE SAYS IT ───────────────────────────────
+   The band has just shown that identity is readable. It has not shown that people
+   are equal, and the page must not let the one borrow the authority of the other.
+   So the refusal is printed here, in the band, in the record's own hand. */
+#x-equals-x .covenant-light-limit {
+  margin: 1.5rem 0 0 !important;
+  padding: .95rem 0 0;
+  border-top: 2px solid rgb(var(--record-signal));
+  font-size: .92rem !important;
+  line-height: 1.64 !important;
+  color: rgb(var(--record-paper) / .92);
+}
+
+@media (min-width: 1024px) {
+  #x-equals-x .covenant-light { margin: 1.1rem 2.5rem; padding: 2.4rem; }
+  #x-equals-x .covenant-light-plate { margin-inline: -2.4rem; padding: 1.7rem 2.4rem; }
+  #x-equals-x .covenant-spectrum-bar { height: 6rem; }
+}
+
+@media print {
+  #x-equals-x .covenant-light { background: none; color: rgb(var(--record-ink)); border-top-color: rgb(var(--record-ink)); }
+  #x-equals-x .covenant-light::before { display: none; }
+  #x-equals-x .covenant-light :is(h2, .covenant-light-lead, .covenant-light-prose, .covenant-light-limit) { color: rgb(var(--record-ink)); }
+  #x-equals-x .covenant-light-plate { background: none; border-color: rgb(var(--record-ink) / .4); }
+  #x-equals-x .covenant-light-equation { color: rgb(var(--record-ink)); }
+}

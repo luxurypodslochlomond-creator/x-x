@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import XEqualsXOpening from '@/components/climate/XEqualsXOpening';
 import XEqualsXMorseLine from '@/components/climate/XEqualsXMorseLine';
+import XEqualsXLightBand from '@/components/climate/XEqualsXLightBand';
 import XEqualsXTheMaths from '@/components/climate/XEqualsXTheMaths';
 import XEqualsXWhyTheName from '@/components/climate/XEqualsXWhyTheName';
 import XEqualsXCollective from '@/components/climate/XEqualsXCollective';
@@ -29,6 +30,14 @@ export default function XEqualsX() {
           It stands directly under the law, because that is what it is — the same three
           characters in a code that needs no tongue, no font and no power beyond a switch. */}
       <XEqualsXMorseLine />
+      {/* ── THE WORLD BEFORE THE ARITHMETIC ─────────────────────────────────────
+          Brian, 10 December: "the maths don't make sense bro, no physics". The order
+          was the fault. The page argued from a percentage and only reached the physical
+          world at the very bottom, inside a closed drawer — so a reader met the claim
+          before ever meeting the thing the claim was about. The light comes first now,
+          because it is the only part of the argument that can be checked in a physics
+          book, and the arithmetic follows as what a toll does to it. */}
+      <XEqualsXLightBand />
       <XEqualsXTheMaths />
       <XEqualsXWhyTheName />
       <XEqualsXCollective />

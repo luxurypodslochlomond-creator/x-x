@@ -115,11 +115,17 @@
   color: rgb(var(--record-paper));
 }
 
+/* ── THE LINE A READER COULD NOT READ ───────────────────────────────────────────
+   Brian, 10 December: "cant see cone text bro". This was it: the condition under the
+   equation sat at 60% paper on ink, at .8rem — the one line on the page that explains
+   what the symbols mean, set as though it were a footnote nobody needed. It is not a
+   footnote. It is the sentence that makes the plate honest, so it is legible now. */
 #x-equals-x .covenant-maths-condition {
-  margin: .55rem 0 0 !important;
-  color: rgb(var(--record-paper) / .6);
+  margin: .6rem 0 0 !important;
+  color: rgb(var(--record-paper) / .88);
   font-family: var(--font-record-ui);
-  font-size: .8rem !important;
+  font-size: .86rem !important;
+  line-height: 1.5 !important;
   font-variant-numeric: tabular-nums;
 }
 
