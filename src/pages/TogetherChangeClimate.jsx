@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import GroupSubjectLinks from '@/components/climate/GroupSubjectLinks';
 import { createPageUrl } from '@/utils';
 import { base44 } from '@/api/base44Client';
@@ -250,6 +250,18 @@ export default function TogetherChangeClimate() {
   // Set when the box moved the kind, rather than a filter button. The page must not jump.
   const typedKind = useRef(false);
   const { categories } = useClimateCategories();
+  const location = useLocation();
+
+  // A masthead room must also clear an earlier filter that could hide its destination.
+  // The shared hash navigator handles the jump after this selection has rendered.
+  useEffect(() => {
+    const room = new URLSearchParams(location.search).get('room');
+    if (!['all', 'climate_crisis', 'solution', 'actions'].includes(room)) return;
+    if (selectedType !== room) typedKind.current = true;
+    setSelectedCategory('all');
+    setQuery('');
+    setSelectedType(room);
+  }, [location.key, location.search]);
 
   useEffect(() => {
     // One worker per scope, and this app already installs its own across the whole origin.

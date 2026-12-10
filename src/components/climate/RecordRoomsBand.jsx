@@ -13,9 +13,9 @@ import '@/components/climate/record-rooms-band.css';
 // same hand and the same words, one line deep, at the head of every other page — and each
 // one opens the room it names on the front page.
 const ROOMS = [
-  { key: 'climate_crisis', kind: 'crisis', label: 'Crises', Mark: RoomMarkCrisis },
-  { key: 'solution', kind: 'solution', label: 'Solutions', Mark: RoomMarkSolution },
-  { key: 'actions', kind: 'action', label: 'Actions', Mark: RoomMarkAction },
+  { key: 'climate_crisis', kind: 'crisis', label: 'Crises', line: 'What is at risk', Mark: RoomMarkCrisis },
+  { key: 'solution', kind: 'solution', label: 'Solutions', line: 'What works', Mark: RoomMarkSolution },
+  { key: 'actions', kind: 'action', label: 'Actions', line: 'What you can do', Mark: RoomMarkAction },
 ];
 
 // One read per visit, shared by every page: the counts are the record's own, taken the way
@@ -33,7 +33,7 @@ function readCounts() {
   return countsRequest;
 }
 
-export default function RecordRoomsBand() {
+export default function RecordRoomsBand({ phone = false }) {
   const [counts, setCounts] = useState({});
   const navigate = useNavigate();
   // ── THE ROOM OPENS WHEN THE FINGER LIFTS, NOT WHEN THE BROWSER AGREES ─────────
@@ -70,20 +70,22 @@ export default function RecordRoomsBand() {
   });
 
   useEffect(() => {
+    if (phone) return undefined;
     let live = true;
     readCounts().then((value) => { if (live) setCounts(value); });
     return () => { live = false; };
-  }, []);
+  }, [phone]);
 
   return (
     <nav aria-label="The three rooms of the record" className="record-rooms-band">
-      {ROOMS.map(({ key, kind, label, Mark }) => {
-        const to = `/TogetherChangeClimate#record-room-${key}`;
+      {ROOMS.map(({ key, kind, label, line, Mark }) => {
+        const to = `/TogetherChangeClimate${phone ? `?room=${key}` : ''}#record-room-${key}`;
         return (
           <Link key={key} to={to} {...door(to)} className="record-rooms-room" data-record-kind={kind}>
-            <span className="record-rooms-mark" aria-hidden="true"><Mark size={17} /></span>
+            {!phone && <span className="record-rooms-mark" aria-hidden="true"><Mark size={17} /></span>}
             <span className="record-rooms-name">{label}</span>
-            {typeof counts[key] === 'number' && (
+            {phone && <span className="record-phone-room-line">{line}</span>}
+            {!phone && typeof counts[key] === 'number' && (
               <>
                 <span className="record-rooms-leader" aria-hidden="true" />
                 <span className="record-rooms-count">{counts[key]}</span>

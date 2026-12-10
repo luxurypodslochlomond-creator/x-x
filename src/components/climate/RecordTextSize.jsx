@@ -22,7 +22,7 @@ const STEPS = [
 
 const KEY = 'record-reading-size';
 
-export default function RecordTextSize({ tone = 'ink' }) {
+export default function RecordTextSize({ tone = 'ink', compact = false }) {
   const [size, setSize] = useState('base');
 
   // The choice is applied before the first paint of the words it affects, so a reader who
@@ -55,10 +55,10 @@ export default function RecordTextSize({ tone = 'ink' }) {
       onClick={() => choose(next.id)}
       title={`${current.title} — tap for ${next.title.toLowerCase()}`}
       aria-label={`Reading size: ${current.title}. Tap for ${next.title.toLowerCase()}.`}
-      className={`inline-flex items-center gap-1.5 py-1.5 font-mono text-[9px] uppercase tracking-[0.22em] leading-none transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-record-mark ${quiet}`}
+      className={`inline-flex items-center gap-1.5 py-1.5 leading-none transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-record-mark ${compact ? 'font-record-ui text-[11px] font-medium' : 'font-mono text-[9px] uppercase tracking-[0.22em]'} ${quiet}`}
     >
-      <span aria-hidden="true">reading</span>
-      <span aria-hidden="true" className={index > 0 ? 'text-record-mark' : ''}>{current.word}</span>
+      <span aria-hidden="true">{compact ? 'Reading' : 'reading'}</span>
+      <span aria-hidden="true" className={compact ? 'sr-only' : index > 0 ? 'text-record-mark' : ''}>{current.word}</span>
     </button>
   );
 }

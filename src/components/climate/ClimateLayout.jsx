@@ -25,6 +25,8 @@ import RecordSky from '@/components/climate/RecordSky';
 import RecordPagesPanel from '@/components/climate/RecordPagesPanel';
 import RecordMastheadTail from '@/components/climate/RecordMastheadTail';
 import RecordDesktopMenu from '@/components/climate/RecordDesktopMenu';
+import RecordPhoneMasthead from '@/components/climate/RecordPhoneMasthead';
+import LanguageStatus from '@/components/climate/LanguageStatus';
 
 import { recordAddress, recordOrigin } from '@/components/climate/recordAddress';
 import { CARTOON_COVER } from '@/components/climate/cartoons/cartoonEvent';
@@ -248,6 +250,7 @@ export default function ClimateLayout({ children, currentPage }) {
           off the top is a way through you have to go looking for, and deep in a long page
           there is nothing at all above you saying which record you are standing in. It pins
           the same everywhere, and every jump down to the record allows for its height. */}
+      {!isRoom && <div className="sm:hidden"><RecordTimeBar /></div>}
       <header className="record-masthead sticky top-0 z-50 bg-record-paper text-record-ink">
         {/* ── THE YELLOW SITS ON THE RED, EDGE TO EDGE ─────────────────────────────
             The band was drawn inside the book's column, eight pixels below the red hairline,
@@ -259,6 +262,7 @@ export default function ClimateLayout({ children, currentPage }) {
             uninterrupted signal from the top edge down, on every screen, and the header
             itself holds paper so nothing shows through behind it. */}
         <div aria-hidden="true" className="h-[3px] w-full bg-record-mark" />
+        <RecordPhoneMasthead isRoom={isRoom} onOpenContents={openContents} contentsOpen={contentsOpen}>
         {!isRoom && <RecordTimeBar onOpenContents={openContents} contentsOpen={contentsOpen} />}
         {/* The masthead was held to the reading column's 1100px, so on a desk it floated in
             the middle of the glass with a hand's width of nothing either side of it while the
@@ -332,8 +336,10 @@ export default function ClimateLayout({ children, currentPage }) {
             reading size and translation notices stay together below them, never between
             the two navigation rows. Desktop keeps its existing order and full width. */}
         {!isRoom && <RecordMastheadTail showRooms={currentPage !== 'TogetherChangeClimate'} />}
+        </RecordPhoneMasthead>
         <RecordDesktopMenu open={contentsOpen} onClose={closeContents} />
       </header>
+      {!isRoom && <div className="record-phone-language-note sm:hidden"><LanguageStatus /></div>}
 
       {/* Only the page waits for its content. The shared masthead remains mounted;
           its mobile width is owned by the shared frame, not by individual pages. */}

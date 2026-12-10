@@ -49,7 +49,14 @@ export default function useRecordScroll(rootRef) {
       // Keep old bookmarks on their section while the live evidence above it arrives.
       // The first reader interaction disconnects this observer through stop().
       const jump = () => {
-        if (active) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ block: 'start', behavior: 'instant' });
+        if (!active) return;
+        const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (!target) return;
+        if (window.matchMedia('(max-width: 639px)').matches) {
+          const header = root.closest('.climate-record')?.querySelector('.record-masthead');
+          const top = window.scrollY + target.getBoundingClientRect().top - (header?.getBoundingClientRect().height || 0) - 8;
+          window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
+        } else target.scrollIntoView({ block: 'start', behavior: 'instant' });
       };
       observer = new ResizeObserver(() => { cancelAnimationFrame(frame); frame = requestAnimationFrame(jump); });
       observer.observe(root);
