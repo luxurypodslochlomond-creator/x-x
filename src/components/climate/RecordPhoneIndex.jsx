@@ -1,22 +1,20 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import RecordNavDoor from '@/components/climate/RecordNavDoor';
 
-// ── THE OTHER FOUR DOORS, AS A STRIP OF PRINTED PLATES ────────────────────────
-// Brian, 10 December: "lost all coolasfuck top nav bro… needs it back but better."
+// ── THE RECORD'S TOP-LEVEL NAV, WITH x = x HELD IN THE MIDDLE OF IT ───────────
+// Brian, 10 December, 5am, needing to publish and sleep: "bring back top level coolasfuck
+// nav bro with x=x in middle."
 //
-// He had it right. This row was cut because four small icons under three big room names
-// looked like a toolbar bolted under a title — but the fault was the drawing, not the row.
-// The record already owns a vocabulary for a door: a printed mass, rectangles and blocks,
-// one part in the record's red, cut to survive nineteen pixels. Four of those on a strip of
-// bone, each with its name beneath in the printer's upper case, is not a toolbar. It is a
-// sheet of plates, and it is the same hand as every mark on the record.
+// Two things were wrong. The row was missing from the room pages altogether, so a reader
+// on the wall had no way through the record at all — and the mark itself was sitting in the
+// control line above, among the tongue and the reading size, where it read as one more
+// setting rather than as the thing the record is built on.
 //
-// So the row is back, and what changed is that it is now drawn instead of assembled:
-// four equal cells, a hairline between each pair like the rule between plates on a sheet,
-// the mark above its word. Nothing is tinted, nothing is boxed, nothing is a button shape.
-//
-// The names are the words a reader already uses out loud — the Wire, the Map, the Wall,
-// BASE 1 — because a door is worth nothing if the reader has to learn its label first.
+// So the doors are the top-level nav, and x = x is the centre of it: two doors, the mark,
+// two doors. Not a caption, not a sticker — the pivot the four doors hang from, printed in
+// the record's own red the way a rule is set down the middle of a sheet. The doors either
+// side are the record's printed masses; the covenant between them is the reason they exist.
 const DOORS = [
   { to: '/ClimateWire', label: 'Wire' },
   { to: '/ClimateMap', label: 'Map' },
@@ -24,12 +22,19 @@ const DOORS = [
   { to: '/ClimateSearch', label: 'BASE 1' },
 ];
 
+const door = ({ to, label }) => (
+  <RecordNavDoor key={to} to={to} label={label} size={24} className="record-phone-index-door" />
+);
+
 export default function RecordPhoneIndex() {
   return (
-    <nav aria-label="The rest of the record" className="record-phone-index">
-      {DOORS.map(({ to, label }) => (
-        <RecordNavDoor key={to} to={to} label={label} size={24} className="record-phone-index-door" />
-      ))}
+    <nav aria-label="The record's doors" className="record-phone-index">
+      {DOORS.slice(0, 2).map(door)}
+      <Link to="/XEqualsX" className="record-phone-index-mark"
+        aria-label="x = x — the principle behind the record">
+        x = x
+      </Link>
+      {DOORS.slice(2).map(door)}
     </nav>
   );
 }

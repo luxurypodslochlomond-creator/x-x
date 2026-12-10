@@ -41,7 +41,12 @@ function subscribe(listener) {
 // its state, a masthead shows what it is made of.
 export default function RecordPhoneMasthead({ children, isRoom, onOpenContents, contentsOpen }) {
   const phone = useSyncExternalStore(subscribe, snapshot, () => false);
-  if (!phone || isRoom) return children;
+  // ── ON EVERY PAGE, INCLUDING THE ROOMS ────────────────────────────────────
+  // This used to hand back `children` on a room page, which meant the wall, the wire and
+  // the map opened on a phone with no nav at all: a reader could arrive from a shared link
+  // and have no way through the record. The room's own furniture still leads the page —
+  // the nav simply sits above it, the way a masthead sits above a chapter.
+  if (!phone) return children;
   return (
     <div className="record-phone-masthead">
       <RecordTimeBar onOpenContents={onOpenContents} contentsOpen={contentsOpen} />
@@ -52,12 +57,7 @@ export default function RecordPhoneMasthead({ children, isRoom, onOpenContents, 
           <Home size={16} aria-hidden="true" />
         </Link>
         <RecordTongueDoor size={13} inline />
-        <span className="record-phone-pivot">
-          <Link to="/XEqualsX" className="record-phone-mark"
-            aria-label="x = x — the principle behind the record">
-            x = x
-          </Link>
-        </span>
+        <span className="record-phone-pivot" aria-hidden="true" />
         <RecordTextSize compact />
         <button type="button" onClick={onOpenContents} aria-expanded={contentsOpen}
           aria-controls="record-contents" className="record-phone-explore">
@@ -65,8 +65,10 @@ export default function RecordPhoneMasthead({ children, isRoom, onOpenContents, 
         </button>
       </div>
 
-      <RecordRoomsBand phone />
+      {/* The doors first, with x = x held between them: the nav a reader needs before the
+          rooms they are standing in. */}
       <RecordPhoneIndex />
+      <RecordRoomsBand phone />
     </div>
   );
 }

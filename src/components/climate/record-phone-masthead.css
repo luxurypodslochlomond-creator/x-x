@@ -74,15 +74,7 @@
   /* The pivot, and the two rules that hold it in the centre of the glass. */
   .record-phone-pivot {
     flex: 1 1 auto;
-    display: flex;
-    align-items: center;
-    gap: .5rem;
-    min-width: 0;
-  }
-  .record-phone-pivot::before,
-  .record-phone-pivot::after {
-    content: '';
-    flex: 1 1 auto;
+    min-width: 12px;
     height: 1px;
     background: rgb(var(--record-ink) / .2);
   }
@@ -223,6 +215,29 @@
     background: rgb(var(--record-bone));
     border-bottom: 1px solid rgb(var(--record-ink) / .14);
   }
+  /* ── x = x, HELD BETWEEN THE DOORS ──────────────────────────────────────────
+     The mark is the pivot of the nav, not a fifth door: it is set in the record's red,
+     narrower than a plate, ruled off on both sides so the four doors hang from it. */
+  .record-phone-index-mark {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 .34rem;
+    font-family: var(--font-record-ui);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    line-height: 1;
+    color: rgb(var(--record-mark));
+    text-decoration: none;
+    white-space: nowrap;
+    border-left: 1px solid rgb(var(--record-ink) / .14);
+    border-right: 1px solid rgb(var(--record-ink) / .14);
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .record-phone-index-mark:active { opacity: .5; }
   .record-phone-index .record-phone-index-door {
     flex: 1 1 0;
     min-width: 0;
