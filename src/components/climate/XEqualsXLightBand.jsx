@@ -10,10 +10,10 @@ export default function XEqualsXLightBand() {
         <div className="covenant-light-intro">
           <p className="covenant-kicker">The physics</p>
           <h2 id="light-heading">Read the light.</h2>
-          <p className="covenant-light-lead">Hydrogen and sodium leave different patterns in light. Switch between them. Drag to inspect a wavelength.</p>
+          <p className="covenant-light-lead">This is the one part of the page anybody can check without trusting us. Hydrogen and sodium each leave their own lines in light — the way a star’s make-up is read from a distance nobody will ever cross. Switch between them. Drag the light.</p>
         </div>
         <XEqualsXSpectrum />
-        <p className="covenant-light-limit">Light can tell you what a star is made of. It cannot tell you who is worth more. No spectrum has ever ranked one of us above another — and the habit it teaches is the one this record keeps: show what can be checked, and let anyone check it.</p>
+        <p className="covenant-light-limit">We are not borrowing light’s authority for the law below. Light can say what a star is made of; it cannot say who is worth more. What we borrow is the habit — show the working, and let anyone check it.</p>
         <XEqualsXLightNotes />
       </div>
     </section>

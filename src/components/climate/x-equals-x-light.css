@@ -21,16 +21,16 @@
 #x-equals-x .covenant-spectral-line { position: absolute; inset-block: 0; width: 2px; transform: translateX(-50%); background: var(--spectral-colour); }
 #x-equals-x [data-mode="absorption"] .covenant-spectral-line { background: rgb(var(--record-ink)); }
 #x-equals-x .covenant-spectrum-cursor { position: absolute; inset-block: 0; border-left: 1px solid rgb(var(--record-paper)); box-shadow: 1px 0 0 rgb(var(--record-ink)), -1px 0 0 rgb(var(--record-ink)); pointer-events: none; }
-#x-equals-x .covenant-spectrum-scrubber { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+#x-equals-x .covenant-spectrum-scrubber { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; -webkit-appearance: none; appearance: none; background: transparent; touch-action: pan-y; }
 #x-equals-x .covenant-spectrum-scale { position: relative; height: 1.8rem; margin-top: .25rem; color: rgb(var(--record-muted)); font-size: .72rem; font-variant-numeric: tabular-nums; }
 #x-equals-x .covenant-spectrum-scale span { position: absolute; transform: translateX(-50%); }
 #x-equals-x .covenant-spectrum-scale span:first-child { transform: none; }
 #x-equals-x .covenant-spectrum-scale span:last-child { transform: translateX(-100%); }
-#x-equals-x .covenant-spectrum-reading { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; padding: .8rem 0 1rem; border-bottom: 1px solid rgb(var(--record-ink) / .22); font-variant-numeric: tabular-nums; }
-#x-equals-x .covenant-spectrum-reading strong { display: block; font-size: clamp(1.2rem, 2.7vw, 2.2rem); line-height: 1.1; letter-spacing: -.045em; }
-#x-equals-x .covenant-spectrum-reading small { margin-left: .2rem; font-size: .72rem; font-weight: 400; letter-spacing: 0; }
-#x-equals-x .covenant-spectrum-reading > span { margin-top: 0; }
-#x-equals-x .covenant-spectrum-reading span { display: block; margin-top: .4rem; color: rgb(var(--record-muted)); font-size: .72rem; }
+#x-equals-x .covenant-spectrum-reading { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem .7rem; padding: .8rem 0 1rem; border-bottom: 1px solid rgb(var(--record-ink) / .22); font-variant-numeric: tabular-nums; }
+#x-equals-x .covenant-spectrum-reading > span { display: block; margin: 0; color: rgb(var(--record-ink)); font-size: inherit; }
+#x-equals-x .covenant-spectrum-reading strong { display: block; color: rgb(var(--record-ink)); font-size: clamp(1.05rem, 4.4vw, 2.2rem); line-height: 1.1; letter-spacing: -.045em; white-space: nowrap; }
+#x-equals-x .covenant-spectrum-reading small { margin-left: .16rem; color: rgb(var(--record-muted)); font-size: .66rem; font-weight: 400; letter-spacing: 0; }
+#x-equals-x .covenant-spectrum-reading > span > span { display: block; margin-top: .35rem; color: rgb(var(--record-muted)); font-size: .7rem; line-height: 1.3; }
 #x-equals-x .covenant-spectral-presets { display: flex; flex-wrap: wrap; gap: .15rem .9rem; align-items: center; margin-top: .65rem; }
 #x-equals-x .covenant-spectral-presets > span { color: rgb(var(--record-muted)); font-size: .76rem; }
 #x-equals-x .covenant-spectral-presets button { min-height: 2.75rem; padding: .2rem 0; background: transparent; border: 0; border-bottom: 2px solid transparent; font-size: .84rem; font-variant-numeric: tabular-nums; cursor: pointer; }
