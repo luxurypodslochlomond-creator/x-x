@@ -94,10 +94,13 @@ export default function XEqualsXTheMaths() {
 
         {/* ── AND IT IS NOT ONLY THINGS ───────────────────────────────────────────
             Brian, 10 December: "attention fucked bri but mind could be misfiring too you'll
-            know bro". It isn't misfiring. The arithmetic does not care what is being carried:
-            a share of what's left, then a share of what's left of that. Attention goes the
-            same way it goes for money, and it goes faster, because nobody can hold what they
-            were handed and pass it on unaltered.
+            know bro". It isn't misfiring. But attention does not lose a percentage, and it
+            was written that way first — "a share of what's left" — which is money's grammar
+            and not attention's. Nothing is deducted from attention. What falls off when a
+            thing is carried is the caveat: the source, the doubt, the bit that said we don't
+            know yet. The certainty is what survives, and the certainty is what the next person
+            gets. That is the same loss as the money version and it is worse, because what goes
+            missing is the part that made it worth having.
             It belongs here and not in a complaint about phones, because it is the reason the
             line underneath can say take nothing without it sounding like a rule about money.
             Take nothing is a setting for attention too: no ranking, no feed tuned to what
