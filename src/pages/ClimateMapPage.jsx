@@ -63,9 +63,8 @@ export default function ClimateMapPage() {
             className="mt-4 max-w-[62ch] text-[15px] leading-[1.65] text-record-ink/80 lg:text-[16px]"
             style={{ fontFamily: 'var(--font-reading)' }}
           >
-            Entries where their sources place them. Readership where readers’ devices or their own
-            words state a place. Two separate observations, not proof that a particular story was
-            read there. Approximate locations only.
+            Entries stand where their sources say they happened. Lights are where the record was
+            opened — not proof that a particular story was read in that place. Rough places only.
           </p>
           {/* The argument, printed as figures rather than only described: how much of the
               record stands on the plate, how much of it honestly does not, and how much of

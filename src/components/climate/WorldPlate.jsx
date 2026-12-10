@@ -128,8 +128,17 @@ export default function WorldPlate({ marks = [], lights = [], selectedId, onSele
                 half the paper now, so the land mass stands up pale and unmistakable and
                 the brushwork still moves underneath it. The sea is barely veiled at all,
                 because the sea is the painting's. */}
-            <rect width={PLATE_W} height={PLATE_H} fill="rgb(var(--record-ink))" fillOpacity=".06" />
-            <rect width={PLATE_W} height={PLATE_H} fill="rgb(var(--record-paper))" fillOpacity=".52" mask={`url(#${landId})`} />
+            {/* ── THE LAND HAD GONE BACK TO DOTS ────────────────────────────────────
+                Brian, 10 December: "why plate not feel right… why not coolafuck visuals
+                in places bro". Seen on the page he was looking at, the continents were a
+                field of grey dots on near-black: at 96% ink under a half-strength paper
+                wash, the land sat at the same value as the stipple drawn along its own
+                coast, so the mass and the line were one texture and the world stopped
+                being a world. The wash is three-quarters paper now, so the land stands
+                pale and unmistakable and the coast is a line on top of it, which is what
+                an engraving is. The sea keeps the painting, barely veiled. */}
+            <rect width={PLATE_W} height={PLATE_H} fill="rgb(var(--record-ink))" fillOpacity=".04" />
+            <rect width={PLATE_W} height={PLATE_H} fill="rgb(var(--record-paper))" fillOpacity=".76" mask={`url(#${landId})`} />
           </g>
         )}
         {/* The atlas holds still. The symbols, not a moving wash, carry the signal. */}

@@ -177,7 +177,13 @@ export default function RecordWorldMap({ lights = [], alive = false, tone = 'pap
 
 
   return (
-    <div className={`record-map-instrument ${tone === 'ink' ? 'border border-[#b3261e]/60 bg-transparent' : 'border-2 border-[#141210] bg-[#f7f1e5]'}`}>
+    // ── ONE FRAME, NOT TWO ──────────────────────────────────────────────────────
+    // The page already draws a hairline frame around this instrument (.record-map-frame).
+    // On the ink ground the instrument drew a second red border inside it, so the plate
+    // arrived in a frame inside a frame with a gap of paper between them — the one detail
+    // that made a plate of the whole world look like a diagram somebody had mounted. The
+    // dark plate needs no box of its own: its own edge is the edge.
+    <div className={`record-map-instrument ${tone === 'ink' ? 'bg-transparent' : 'border-2 border-[#141210] bg-[#f7f1e5]'}`}>
       {/* The count and the key, on the same paper as the plate — a plate is captioned
           above its engraving, not over it. */}
       <MapKey

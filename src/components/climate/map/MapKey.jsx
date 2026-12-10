@@ -9,6 +9,24 @@ const KINDS = [
   ['cartoon', 'Cartoons'],
 ];
 
+/* ── TWO BUTTONS WERE WEARING THE SAME RED DOT ───────────────────────────────────
+   Brian, 10 December: "why maps hard to uderstand in places bro". Here is a place, and it
+   is not a small one. The key had a "Crises" filter drawn as a solid red dot, and eight
+   buttons later a "Where the harm is counted" filter drawn with the very same mark — so
+   the legend taught a reader that this dot means a crisis and then used it to mean a
+   number somebody else counted. The record's own rule is that a mark never means two
+   things at once, and the key was breaking it in the row where a reader learns the marks.
+   A counted figure now wears a ring with nothing solid in the middle: a figure is a
+   measurement, not a thing that happened. */
+function CountMark() {
+  return (
+    <svg aria-hidden="true" data-kind="crisis" viewBox="0 0 20 20" className="record-map-symbol" focusable="false">
+      <circle cx="10" cy="10" r="7.2" fill="none" stroke="var(--map-signal, rgb(var(--record-map-crisis)))" strokeWidth="2" />
+      <circle cx="10" cy="10" r="1.6" fill="var(--map-signal, rgb(var(--record-map-crisis)))" />
+    </svg>
+  );
+}
+
 /* A lit place is not a sixth kind of entry, so it does not take a sixth categorical
    colour: it takes the lamp — a warm core inside the record's amber halo — the same
    light the plate already draws on every place the record has been read. */
@@ -109,7 +127,7 @@ export default function MapKey({ mode, onMode, only, onOnly, counts, placed, tot
           onClick={() => { onMode(mode === 'harm' ? 'entries' : 'harm'); onOnly(null); }}
           className="record-map-key-kind record-map-key-reader"
         >
-          <MapSignalMark kind="crisis" className="record-map-key-symbol" />
+          <CountMark />
           Where the harm is counted
         </button>
       </div>

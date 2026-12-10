@@ -25,7 +25,7 @@
 .record-unified-map .record-map-key {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
   gap: .35rem 1rem; padding: .6rem .8rem;
-  background: rgb(var(--record-ink)); border-bottom: 3px solid rgb(var(--record-red));
+  background: rgb(var(--record-ink)); border-bottom: 1px solid rgb(var(--record-paper) / .3);
 }
 /* ── THE LINE ABOVE THE PLATE IS A SENTENCE, NOT A READOUT ───────────────────────
    It was twelve-pixel uppercase with a tenth of an em of tracking: the lettering of a
