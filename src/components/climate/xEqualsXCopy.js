@@ -45,10 +45,29 @@ export const COVENANT = {
   // earth. "The law — not the record" cannot be misread the way "the principle — not the
   // record" could, because a principle has no record and a law always does.
   kicker: 'The law — not the record.',
-  title: 'TAKE NOTHING.',
+  // ── BRIAN, 10 DECEMBER, 01:40: "you sure take nothing is right... commons better bro
+  // but maybe you're thinking about coolasfuck?" ─────────────────────────────────────
+  // He caught it, and he caught the reason. TAKE NOTHING. was chosen because it sounded
+  // cool, and cool is not a reason. Two things were wrong with it:
+  //
+  //   1. It is a DEMAND, and a demand is ours — we choose it, we can drop it. A law is not
+  //      ours to drop. Sitting it directly under x=x made the page's two biggest lines
+  //      fight, and the one a stranger carried away was the one we invented.
+  //   2. It is already in its right place. TAKE NOTHING is the rule, and it stands as the
+  //      rule in the middle of the record (RecordTakeNothingBand). Printing it again here,
+  //      as a headline, was the record's rule wearing the law's clothes.
+  //
+  // So the front line is the law said in letters instead of symbols: A is A — Aristotle's
+  // own name for it, the same statement as x = x, and not a slogan either of us made up.
+  // (Not "What is, is." — that reads as resignation, and this record is the opposite of
+  // resignation.)
+  //
+  // And no, the Commons cannot go here. The Commons is the record. Putting the record's
+  // name back on the law's page is the exact mix-up he asked me to fix twice in one night.
+  title: 'A is A.',
   // The line stays whole for sharing; the opening gives its last word the signal colour.
-  titleLead: 'TAKE',
-  titleMark: 'NOTHING.',
+  titleLead: 'A is',
+  titleMark: 'A.',
   distinction: 'Not a feed. A commons.',
   place: 'The record this law is kept in is the Commons: what is happening, what is working, what we do about it.',
   meaning: 'Name the harm. Share the evidence. Organise the response.',

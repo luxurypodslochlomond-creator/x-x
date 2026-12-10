@@ -10,7 +10,7 @@ import { COVENANT_ENTRY, COVENANT_SHARE } from '@/components/climate/xEqualsXCop
 // Brian, 26 November, on a phone: "why does it feel like old website on device and not
 // coolasfuck ... why can't be next level bro of PWA layout on mobile screen". He is right,
 // and this is the honest half of the answer: on a phone the page's two doors — read the
-// record, pass the principle on — were at the top of a very long scroll, so a reader who
+// record, pass the law on — were at the top of a very long scroll, so a reader who
 // had gone all the way down had to climb back up to leave. Every app anybody actually uses
 // keeps its way out where the hand already is.
 //
