@@ -7,9 +7,13 @@ export default function XEqualsXTheMaths() {
     <section id="the-maths" className="covenant-maths" aria-labelledby="maths-heading">
       <div className="covenant-maths-inner">
         <header className="covenant-maths-intro">
-          <p className="covenant-maths-kicker">Arithmetic, not physics</p>
+          {/* The kicker said "Arithmetic, not physics", which only made sense while the light
+              band stood above it. With the light off the page, a reader arrives here cold —
+              so the line now says what the section actually is, and the lead says why it is
+              on a page about who is above whom. */}
+          <p className="covenant-maths-kicker">A toll, repeated</p>
           <h2 id="maths-heading">Nobody stole anything.</h2>
-          <p className="covenant-maths-lead">A fixed pot starts at 100. Each pass takes a share of what remains. Nothing is added back. Change the toll. See what is left.</p>
+          <p className="covenant-maths-lead">A fixed pot starts at 100. Each pass takes a share of what remains. Nothing is added back. Change the toll. See what is left. This is what extraction looks like when it arrives in instalments: no single cut is theft, and the pot still ends up empty.</p>
           <div className="covenant-maths-equation" role="math" aria-label="Remaining amount equals 100 times one minus f to the power n" translate="no">R = 100(1 − f)<sup>n</sup></div>
           <p className="covenant-maths-definition"><em>f</em> is the fraction taken each time; <em>n</em> is the number of passes.</p>
           <details className="covenant-maths-limit">
