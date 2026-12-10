@@ -15,6 +15,7 @@ import ContributionHeader from '@/components/climate/submit/ContributionHeader';
 import ContributionReceipt from '@/components/climate/submit/ContributionReceipt';
 import RecordCapture from '@/components/climate/submit/RecordCapture';
 import SourceAndPlace from '@/components/climate/submit/SourceAndPlace';
+import MarkedQuestion from '@/components/climate/submit/QuestionMark';
 
 /* ── THE FORM IS FOUR SMALL QUESTIONS, NOT ONE LONG ONE ────────────────────────────
    Brian, 18 November: the forms are "old and off putting and black" and "too loose",
@@ -386,7 +387,13 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
                 onFilmCleared={() => set('film_url', '')}
               />
             )}
-            <p className="contribution-intro">{isGroup ? 'Tell people what you are working on together and roughly where.' : entryType === 'action' ? 'Tell people what is happening and how they can take part.' : entryType === 'climate_crisis' ? 'Now say what is at risk, in your own words.' : 'Now say what works and what someone else could learn from it.'}</p>
+            {/* The sentence that used to stand here — "Now say what is at risk, in your own
+                words" — was doing the job the marked questions below now do, and on a phone
+                it was one more paragraph between a person and the line they came to write.
+                Only the group door still needs it: its questions are still labelled. */}
+            {isGroup && (
+              <p className="contribution-intro">Tell people what you are working on together and roughly where.</p>
+            )}
             {/* Sent an email? The machine reads it and fills the form in. Not on the group
                 door: a gathering has no article to paste. */}
             {!isGroup && (
@@ -441,12 +448,12 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
               </>
             ) : entryType === 'action' ? (
               <>
-                <Field label="Title *">
+                <MarkedQuestion mark="name" ask="Name it in a line">
                   <input value={form.title} onChange={e => set('title', e.target.value)} placeholder="e.g. Mangrove planting day, Cardigan Bay" className={fieldClass} />
-                </Field>
+                </MarkedQuestion>
 
-                <div className="grid grid-cols-2 gap-2">
-                  <Field label="Action type *">
+                <div className="grid grid-cols-2 gap-3">
+                  <MarkedQuestion mark="subject" ask="What kind">
                     <select value={form.action_type} onChange={e => set('action_type', e.target.value)} className={selectClass}>
                       <option value="cleanup">Cleanup</option>
                       <option value="planting">Planting</option>
@@ -456,18 +463,18 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
                       <option value="monitoring">Monitoring</option>
                       <option value="other">Other</option>
                     </select>
-                  </Field>
+                  </MarkedQuestion>
                   {/* No asterisk: nothing on this sheet ever checked it, and an action
                       with no single date — a policy submission, an ongoing campaign — is
                       still an action. It is asked for, not demanded. */}
-                  <Field label="When">
+                  <MarkedQuestion mark="place" ask="When">
                     <input type="datetime-local" value={form.date} onChange={e => set('date', e.target.value)} className={fieldClass} />
-                  </Field>
+                  </MarkedQuestion>
                 </div>
 
-                <Field label="What's happening *">
+                <MarkedQuestion mark="say" ask="What's happening">
                   <textarea value={form.description || ''} onChange={e => set('description', e.target.value)} placeholder="What, why, and how to join — plain language" rows={5} className={`${fieldClass} resize-none leading-relaxed`} />
-                </Field>
+                </MarkedQuestion>
               </>
             ) : (
               <>
@@ -476,16 +483,16 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
                     asterisk is a demand. Brian, 10 December: "why does it feel not us and
                     old tech." A form that addresses a person in the record's own voice asks
                     them something; it does not label them a field. */}
-                <Field label="Name it in a line">
+                <MarkedQuestion mark="name" ask="Name it in a line">
                   <input value={form.title} onChange={e => set('title', e.target.value)} placeholder="e.g. Mangrove restoration, Cardigan Bay" className={fieldClass} />
-                </Field>
+                </MarkedQuestion>
 
-                {/* The hint used to repeat the placeholder word for word, so the screen said
-                    the same sentence twice under one box. A hint that only repeats the grey
-                    words above it is noise pretending to be help. */}
-                <Field label="Say what happened" hint="This is the line most readers will see.">
-                  <textarea value={form.summary} onChange={e => set('summary', e.target.value)} placeholder="One or two sentences — what and why" rows={2} className={`${fieldClass} resize-none leading-relaxed`} />
-                </Field>
+                {/* The hint that stood here repeated the grey words in the box word for
+                    word, so the screen said one sentence twice. A hint that only repeats
+                    the placeholder is noise pretending to be help. */}
+                <MarkedQuestion mark="say" ask="Say what happened">
+                  <textarea value={form.summary} onChange={e => set('summary', e.target.value)} placeholder="One or two sentences — what happened, and why it matters" rows={3} className={`${fieldClass} resize-none leading-relaxed`} />
+                </MarkedQuestion>
 
                 <details className="contribution-optional">
                   <summary>Say more, if you want to</summary>
