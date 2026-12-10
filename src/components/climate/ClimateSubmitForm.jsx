@@ -13,6 +13,7 @@ import { stepsFor, nextLineFor } from '@/components/climate/submit/formSteps';
 import recordKindOf from '@/components/climate/recordKinds';
 import ContributionHeader from '@/components/climate/submit/ContributionHeader';
 import ContributionReceipt from '@/components/climate/submit/ContributionReceipt';
+import RecordShutter from '@/components/climate/submit/RecordShutter';
 
 /* ── THE FORM IS FOUR SMALL QUESTIONS, NOT ONE LONG ONE ────────────────────────────
    Brian, 18 November: the forms are "old and off putting and black" and "too loose",
@@ -109,6 +110,9 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
   const [published, setPublished] = useState(false);
   const [error, setError] = useState('');
   const [honeypot, setHoneypot] = useState(''); // hidden bot trap — humans never see this
+  // True when the picture came from this phone's own shutter. It is not decoration: the
+  // record credits a photograph to the hand that took it, and this is how it knows whose.
+  const [photoByHand, setPhotoByHand] = useState(false);
 
   const set = (k, v) => setForm(f => ({ ...f, [k]: v }));
 
@@ -229,7 +233,17 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
               category: form.group_category || null,
               submitter_name: form.submitter_name, submitter_email: form.submitter_email,
             })
-          : { ...written(form), entry_type: entryType }
+          : {
+              ...written(form),
+              entry_type: entryType,
+              // ── A PICTURE CARRIES THE HAND THAT TOOK IT ─────────────────────────────
+              // The credit is never asked for and never guessed: if the photograph came
+              // from this phone's shutter, the record prints the name the sender gave, so
+              // the picture and the person cannot come apart on the page.
+              ...(photoByHand && form.image_url && form.submitter_name.trim()
+                ? { image_credit: `Photograph by ${form.submitter_name.trim()}` }
+                : {}),
+            }
       });
       // Kept only once the record has actually taken it, so a person whose send failed is
       // never remembered as somebody who gave something they did not.
@@ -466,6 +480,25 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
                     <input value={form.region_rough} onChange={e => set('region_rough', e.target.value)} placeholder="e.g. West coast" className={fieldClass} />
                   </Field>
                 </div>
+
+                {/* ── THE PICTURE, TAKEN WHERE THE THING IS ────────────────────────────
+                    Brian, 10 December: "if someone is going to record a crisis from a mobile
+                    device, how best on the planet should they do that?" Until now they could
+                    not: the sheet asked for a link, so a person standing in front of it could
+                    only paste somebody else's photograph — which the record's own terms
+                    forbid, because a borrowed picture standing in for an entry is the one
+                    failure a reader cannot see. So the shutter is here, on the screen that
+                    asks where it is, and it needs nothing typed. */}
+                <Field
+                  label="A photograph of it"
+                  hint="Optional, and you do not need one. Take it here and it goes with the entry, credited to you. Only a photograph you took or have permission to publish."
+                >
+                  <RecordShutter
+                    url={form.image_url}
+                    onTaken={(taken) => { set('image_url', taken); setPhotoByHand(true); }}
+                    onCleared={() => { set('image_url', ''); setPhotoByHand(false); }}
+                  />
+                </Field>
 
                 <Field
                   label="Source link"

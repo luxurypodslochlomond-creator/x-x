@@ -33,6 +33,15 @@ export default function ActionCard({ action }) {
       to={`/ClimateDetail/action/${action.id}`}
       className="record-action-entry relative flex min-h-[140px] w-full flex-col border border-record-ink/30 border-t-[3px] border-t-record-action bg-record-paper text-left transition-transform duration-100 active:scale-95"
     >
+      {/* ── THE PICTURE THE HAND TOOK, IF THERE IS ONE ────────────────────────────
+          The shutter on the form takes a photograph of the thing itself. An action card
+          that stored it and never showed it would be the record asking for evidence and
+          then filing it in a drawer, so it stands at the head of the card. Nothing here
+          plays or loads twice: one picture, one address, and no credit separated from it. */}
+      {action.image_url && (
+        <img src={action.image_url} alt={action.image_credit ? `Photograph — ${action.image_credit}` : ''}
+          loading="lazy" className="h-[150px] w-full border-b border-record-ink/20 object-cover" />
+      )}
       <div className="flex-1 p-4">
         <div className="flex items-center gap-2 mb-1.5">
           {/* The same stamp a solution and a crisis wear, so the three kinds are one

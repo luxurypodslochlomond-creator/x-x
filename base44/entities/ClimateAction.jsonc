@@ -37,6 +37,14 @@
       "type": "string",
       "description": "Country / region"
     },
+    "image_url": {
+      "type": "string",
+      "description": "A photograph of the thing itself, taken where it is happening and sent from the phone that saw it. Stored publicly so the card can show it to everyone without a sign-in. Left empty most of the time, and an empty picture is not a gap: an action is a thing you can turn up to, and a missing photograph says nothing about whether it is real."
+    },
+    "image_credit": {
+      "type": "string",
+      "description": "Who made the picture, printed with it and never separated from it. When the sender took it with the record's own shutter, the form writes 'Photograph by' the name they gave, so the picture and the hand cannot come apart on the page. Never guessed and never left to a machine."
+    },
     "description": {
       "type": "string",
       "description": "What, why, and how to join \u2014 plain language"
