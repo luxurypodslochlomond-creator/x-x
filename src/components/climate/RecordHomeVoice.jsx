@@ -6,82 +6,126 @@ import { buildRecordShareCard } from '@/components/climate/shareCardImage';
 import { RECORD_LINK, RECORD_SHARE_TITLE, RECORD_SHARE_LINE } from '@/components/climate/shareRecordCard';
 import '@/components/climate/record-home-opening.css';
 
-// One painting, Jane's words, the record's own sentence, and one way to pass it on.
+// ── THE FRONT SHEET OF A RECORD, NOT A POSTER ──────────────────────────────────
+// Brian, 10 December: "looks like brochure on desktop. how do we make it coolasfuck?"
+//
+// He was describing the shape, not the colours. Everything on this band was centred in a
+// column: a yellow quotation in a box, the record's name under it in letters the width of a
+// billboard, then a button. Centred, boxed, stacked, and one big picture behind it — that is
+// a poster, and a poster is what a brochure is made of. A record does not address a crowd.
+// It is a sheet with a date on it, a name down the left, and the facts ruled across.
+//
+// So the band is a front sheet now, and the register comes from the arrangement rather than
+// from a bigger typeface:
+//
+//   · a dateline ruled across the top — what this is, the day it is being read, and the one
+//     promise that makes the rest of it worth anything
+//   · the record's own name down the left, set as a title rather than a billboard, with the
+//     one line that says what it is, and the door to x = x in the same breath
+//   · Jane in the margin on the right, in the record's serif — one quoted line from a person
+//     who has spent a life in it, at the size a quotation is set, not at the size of an
+//     advertisement
+//
+// Nothing has been taken off the page: the voice, the sentence, the principle, the bell and
+// the way to pass the record on are all still here, and every word of them is unchanged.
 export default function RecordHomeVoice({ copy }) {
+  const today = new Date().toLocaleDateString('en-GB', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
+
   return (
     <section
       aria-labelledby="record-home-title"
-      className="record-home-voice relative z-10 px-5 py-6 text-center record-header-type text-record-bone lg:px-10 lg:py-10"
+      className="record-home-voice relative z-10 px-5 py-6 record-header-type text-record-bone lg:px-10 lg:py-9"
     >
-      <div className="record-home-quotation mx-auto flex max-w-[760px] flex-col items-center gap-3">
-        <p className="record-header-type text-xs uppercase text-record-bone/75">A voice on the record</p>
-        <PeaceBell size={36} color="rgb(var(--cartoon-sun))" href="https://webtv.un.org/en/asset/k13/k13z7vjtvs" />
-        <blockquote className="record-header-type uppercase not-italic text-cartoon-sun">
-          “Every single day, we hold the power to shape the world around us.”
-        </blockquote>
-        <div className="flex flex-col items-center gap-1 bg-cartoon-sun px-4 py-2.5 record-header-type text-xs font-bold uppercase tracking-[0.08em] text-record-red">
-          <p className="record-header-type text-xs font-bold uppercase">Dr. Jane Goodall</p>
-          <a href="https://janegoodall.org/" target="_blank" rel="noopener noreferrer" className="record-header-type font-bold underline decoration-dotted underline-offset-4">
-            the Jane Goodall Institute
-          </a>
-        </div>
+      {/* ── THE DATELINE ──────────────────────────────────────────────────────────
+          A newspaper puts one at the head of the front page and it does the same work here:
+          it tells the reader where they are standing and on what day. The third clause is the
+          record's whole claim, said once, before anything is asked of anybody. */}
+      <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 border-b border-record-bone/25 pb-2 text-[10px] text-record-bone/70">
+        <span>The record of the time</span>
+        <span className="hidden sm:inline">Every entry carries its source</span>
+        <span>{today}</span>
       </div>
 
-      <div className="record-home-title-block mx-auto mt-6 max-w-[900px] lg:mt-8">
-        <h1 id="record-home-title" className="record-home-title record-opening-title">
-          {copy.title_a}{' '}
-          <span className="text-cartoon-sun">{copy.title_b}</span>{' '}
-          {copy.title_c}
-        </h1>
+      <div className="mt-6 grid gap-7 lg:mt-8 lg:grid-cols-[minmax(0,60ch)_minmax(0,23rem)] lg:items-start lg:justify-between">
+        <div className="record-home-title-block min-w-0">
+          <h1 id="record-home-title" className="record-home-title record-opening-title">
+            {copy.title_a}{' '}
+            <span className="text-cartoon-sun">{copy.title_b}</span>{' '}
+            {copy.title_c}
+          </h1>
 
-        {/* ── THE ONE LINE THAT SAYS WHAT THIS IS ────────────────────────────────────
-            Brian, 30 November: "nothing really explains". He was right, and the fault was
-            smaller than it looked: the explanation was already written — copy.sub, in every
-            language this page carries — and had never been rendered anywhere. One line, under
-            the title, and it is the whole answer: what is happening, what is working, and who
-            is doing something about it.
+          {/* ── THE ONE LINE THAT SAYS WHAT THIS IS ────────────────────────────────
+              Brian, 30 November: "nothing really explains". He was right, and the fault was
+              smaller than it looked: the explanation was already written — copy.sub, in every
+              language this page carries — and had never been rendered anywhere. One line, under
+              the title, and it is the whole answer: what is happening, what is working, and who
+              is doing something about it. */}
+          <p className="mt-3 max-w-[54ch] text-[13px] leading-relaxed text-record-bone/85 lg:text-sm">
+            {copy.sub}
+            {/* ── THE ONE LINE THAT JOINS THIS PAGE TO THE MARK ───────────────────
+                Brian, 9 December: "feels disconnected to the commons the site record im getting
+                mixed up which is which." The two pages had no door between them on the way in —
+                x = x was reachable only from the foot of the record, which is not where a
+                newcomer looks, and nothing on this page named the principle behind it. */}
+            <Link to="/XEqualsX" className="record-home-principle">
+              The principle behind it is <span translate="no">x = x</span> →
+            </Link>
+          </p>
 
-            A band was tried here first and taken out again the same hour: four paragraphs on
-            a beige slab between the painting and the four rooms, explaining the place and
-            burying the page. The sentence is enough. The page behind it is the proof. */}
-        <p className="record-header-type mx-auto mt-3 max-w-[54ch] text-sm leading-relaxed text-record-bone/85 lg:text-base">
-          {copy.sub}
-          {/* ── THE ONE LINE THAT JOINS THIS PAGE TO THE MARK ───────────────────────
-              Brian, 9 December: "feels disconnected to the commons the site record im getting
-              mixed up which is which." The two pages had no door between them on the way in —
-              x = x was reachable only from the foot of the record, which is not where a
-              newcomer looks, and nothing on this page named the principle behind it.
-              So the answer to "what is this?" now carries the answer to "why is it like
-              this?" in the same breath, and the second half is the door to it. */}
-          <Link to="/XEqualsX" className="record-home-principle">
-            The principle behind it is <span translate="no">x = x</span> →
-          </Link>
-        </p>
-        {/* ── ONE DOOR, AND EVERY ROOM BEHIND IT ────────────────────────────────────
-            There were two yellow plates here, and the second one — "Post to LinkedIn" —
-            was a garish patch over a fault that belonged to the share itself: on live, the
-            share handed the phone's sheet a picture and the window (with the code, the words
-            and every named door, LinkedIn among them) never opened at all. Brian: "shouldn't
-            have LinkedIn big garish button like that… sharing needs to work when published."
-
-            He is right, so the patch is gone and the fault is mended where it lived. One
-            plate, and the window behind it carries LinkedIn, the code and the rest of the
-            world on every device. */}
-        <div className="record-home-pass mt-3">
-          <span className="record-header-type text-xs uppercase tracking-[0.12em] text-record-bone">{copy.service}</span>
-          <ShareCardButton
-            entry={{ id: 'record-of-the-time', title: RECORD_SHARE_TITLE }}
-            build={buildRecordShareCard}
-            link={RECORD_LINK}
-            description={RECORD_SHARE_LINE}
-            label="Share the record"
-            instant
-            includeMessage
-            inline
-            windowTitle="Share the record"
-            alt="The record’s painting: the living Earth beneath a star-filled sky"
-          />
+          {/* ── ONE DOOR, AND EVERY ROOM BEHIND IT ────────────────────────────────
+              There were two yellow plates here, and the second one — "Post to LinkedIn" —
+              was a garish patch over a fault that belonged to the share itself. The patch is
+              gone and the fault is mended where it lived. One plate, and the window behind it
+              carries LinkedIn, the code and the rest of the world on every device. */}
+          <div className="record-home-pass mt-4">
+            <span className="text-[10px] text-record-bone">{copy.service}</span>
+            <ShareCardButton
+              entry={{ id: 'record-of-the-time', title: RECORD_SHARE_TITLE }}
+              build={buildRecordShareCard}
+              link={RECORD_LINK}
+              description={RECORD_SHARE_LINE}
+              label="Share the record"
+              instant
+              includeMessage
+              inline
+              windowTitle="Share the record"
+              alt="The record’s painting: the living Earth beneath a star-filled sky"
+            />
+          </div>
         </div>
+
+        {/* ── A VOICE ON THE RECORD, IN THE MARGIN ──────────────────────────────────
+            Brian, 20 November: "move dr Jane section up so sits on red line just under the top
+            level nav." She keeps the top of the page and the red line; what she loses is the
+            yellow box and the capitals, because a person's sentence set like a headline is the
+            loudest thing a brochure does. The record sets a quotation in its own serif — see
+            record-reading.css, where that is the one place the serif speaks — so her line is
+            simply read, at the size a sentence is read at, with her name under it. */}
+        <aside className="record-home-quotation flex flex-col items-start gap-2.5 border-record-bone/25 lg:border-l lg:pl-7">
+          <span className="flex items-center gap-2.5 text-[9.5px] text-record-bone/65">
+            A voice on the record
+            <PeaceBell size={22} color="rgb(var(--cartoon-sun))" href="https://webtv.un.org/en/asset/k13/k13z7vjtvs" />
+          </span>
+          <blockquote className="normal-case tracking-normal text-cartoon-sun">
+            “Every single day, we hold the power to shape the world around us.”
+          </blockquote>
+          <p className="record-header-type text-[10px] leading-relaxed text-record-bone/85">
+            Dr. Jane Goodall ·{' '}
+            <a
+              href="https://janegoodall.org/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline decoration-dotted underline-offset-4 hover:text-cartoon-sun"
+            >
+              the Jane Goodall Institute
+            </a>
+          </p>
+        </aside>
       </div>
     </section>
   );
