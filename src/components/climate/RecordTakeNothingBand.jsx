@@ -16,6 +16,24 @@ import { MarkSignal, MarkXEqualsX, MarkDoors } from '@/components/climate/Record
 // So the rule stands once, here, in the record's hand: not as a promise to be trusted but as
 // the arithmetic it is, with the three doors onward beside it. It is set in ink and type and
 // three marks — no counts, no figures, no tally. A rule is not a statistic.
+//
+// ── "TAKE NOTHING" WAS ADDRESSED TO THE WRONG PERSON ────────────────────────────
+// Brian, 10 December, twice in one night: "why take nothing not right to me bro… feels
+// like wrong message in places bro is it a message?" He is right, and the fault is
+// grammatical rather than editorial, which is why it was hard to see.
+//
+// TAKE NOTHING, set as a headline to a stranger, is an instruction. The reader's ear
+// supplies the missing subject: *you* take nothing. So the largest words on the band were
+// telling the visitor not to steal, while the paragraph directly under them was about what
+// WE do not do — no ads, no paid placement, nothing for sale. The band changed subject
+// halfway down, and that is the "wrong message in places" he could feel but not name.
+//
+// It is also the same fault that took this phrase off the law's page: a demand is ours to
+// make and ours to drop, and a demand on the reader is the one thing a record built on
+// nobody being above anybody cannot print. So the subject is named now, once, in the
+// headline and in the body, and the sentence is no longer an instruction to anyone.
+// Nothing has been weakened — "we take nothing" is the stronger claim, because it is about
+// us and it can be checked.
 export default function RecordTheRuleBand({ onAdd }) {
   return (
     <section
@@ -30,13 +48,13 @@ export default function RecordTheRuleBand({ onAdd }) {
         id="take-nothing-heading"
         className="mt-2 font-display text-[40px] font-bold uppercase leading-[0.92] tracking-tight text-record-paper lg:text-[64px]"
       >
-        Take nothing.
+        We take nothing.
       </h2>
 
       <p className="mt-4 max-w-[620px] font-body text-[14px] leading-[1.7] text-record-paper/85">
         No ads. No paid placement. No ranking for money. Nothing here is for sale and nobody
-        can buy their way onto it. Nothing is taken from the reader on the way in, and nothing
-        is taken from the person who made the work on the way out.
+        can buy their way onto it. We take nothing from the reader on the way in, and nothing
+        from the person who made the work on the way out.
       </p>
 
       <p className="mt-3 max-w-[620px] font-mono text-[10px] uppercase leading-relaxed tracking-[0.16em] text-record-paper/55">
