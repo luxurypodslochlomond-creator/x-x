@@ -47,7 +47,7 @@
   /* Drawings lead; every caption, including the chosen tongue, shares a baseline. */
   .record-phone-index {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     align-items: stretch;
     background: rgb(var(--record-paper));
     border-bottom: 1px solid rgb(var(--record-ink) / .14);
@@ -70,16 +70,16 @@
     text-decoration: none;
     touch-action: manipulation;
   }
-  .record-phone-index .rec-art-drawing { display: grid; place-items: center; width: 30px; height: 30px; line-height: 0; }
-  .record-phone-index .rec-art-drawing svg { display: block; width: 30px; height: 30px; }
+  .record-phone-index .rec-art-drawing { display: grid; place-items: center; width: 26px; height: 26px; line-height: 0; }
+  .record-phone-index .rec-art-drawing svg { display: block; width: 26px; height: 26px; }
   .record-phone-index .rec-art-caption {
     max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
     font-family: var(--font-record-ui);
-    font-size: 9px;
+    font-size: 8.5px;
     font-weight: 700;
-    letter-spacing: .08em;
+    letter-spacing: .04em;
     line-height: 1.15;
     text-transform: uppercase;
     white-space: nowrap;
