@@ -134,9 +134,20 @@ export default function RecordShutter({ url, filmUrl, onTaken, onFilm, onCleared
               is an instruction on a fence. What a person is doing here is putting the
               thing itself on the record, in their own hand, so it cannot be argued
               with later — which is the whole reason this record exists. The words say
-              that now, in the record's own phrase. */}
+              that now, in the record's own phrase.
+
+              ── AND THEN HE SAID THE PHRASE WAS WRONG TOO ────────────────────────
+              Brian, 10 December, a minute later: "why say show the thing itself bri,
+              it's weird to me bro." He is right again, and for a sharper reason: "the
+              thing itself" is the record's internal rule — the sentence a keeper writes
+              in a schema about why a borrowed photograph is not allowed. It is not a
+              sentence a person standing in a street would ever say. A plate a stranger
+              reads should use the words a stranger has.
+              So it says what is happening, because that is the whole reason the camera
+              is on the sheet: something is happening in front of them and they want it
+              on the record before it is gone. */}
           <span className="block font-heading text-[17px] font-bold leading-[1.1] tracking-[-0.02em] text-[#141210]">
-            {busy ? 'Sending it…' : 'Show the thing itself'}
+            {busy ? 'Sending it…' : "Show what's happening"}
           </span>
           <span className="mt-1 block text-[12px] leading-[1.35] text-[#6b6258]">
             A photograph, taken here, credited to you.
