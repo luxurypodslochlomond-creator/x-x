@@ -453,7 +453,18 @@ export default function TogetherChangeClimate() {
   // So once a room or a subject is chosen, the bands that introduce the record step aside and
   // the room's own entries come up under its own door. Nothing is taken off the record: one tap
   // on "All rooms" puts every band back exactly where it was.
-  const focused = Boolean(openDoor || activeSubject);
+  // ── PUT BACK, THE SAME DAY ────────────────────────────────────────────────────
+  // That reasoning was half right and the change was wrong. Tapping a room did stop the reader
+  // scrolling past the preamble — because it took the preamble off the page. The band it removed
+  // is RecordCoverPlate, and RecordCoverPlate is where the record draws its own name and the four
+  // doors: so choosing a room hid the doors, the photographs, the tally's neighbours and the rule,
+  // and Brian opened the Commons and found the record gone. "Bro our commons page / record
+  // disappeared?" He had not broken anything. I had.
+  //
+  // The page is whole at every moment now. What was actually wanted was already here and is kept:
+  // the door still carries the reader down to its own section (see bringIntoView below), so nothing
+  // is scrolled past by hand. Nothing is hidden to achieve it.
+  const focused = false;
 
   // Every gathering on the record shows now, whether or not an organiser has given
   // an address. One with an address carries its contact line; one without carries
