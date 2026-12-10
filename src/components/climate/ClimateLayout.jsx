@@ -37,11 +37,11 @@ import { CARTOON_COVER } from '@/components/climate/cartoons/cartoonEvent';
 // No shop chrome beside it. Nothing of UF51's in the room.
 // x = x.
 
-const TITLE = 'Together we can change the course of climate change — The Commons';
+const TITLE = 'Together we can change the course of climate change — The Record';
 // One description for the whole record, and it is the record's own promise — the same sentence
 // the share sends and the preview tags carry, so a link opened from a chat lands on a page that
 // says exactly what the chat said. See shareRecordCard.js for why it asks nothing of anybody.
-const DESCRIPTION = 'The Commons — climate solutions, crises and actions, each one dated, sourced and signed. Nothing sold, nothing ranked.';
+const DESCRIPTION = 'The Record — climate solutions, crises and actions, each one dated, sourced and signed. Nothing sold, nothing ranked. The Commons is all of us.';
 
 // ── THE CARTOON ROOM IS AN EVENT, AND IT TRAVELS AS ONE ───────────────────────
 // Every page of the record was sharing the record's own mark, so a link to the cartoon room
@@ -72,7 +72,7 @@ const ROOM_DESCRIPTIONS = {
   ClimateRoll: 'The people who check this record, in their own words.',
   ClimateFounder: 'Why this record exists, in the founder’s own words — and in whose honour it is kept.',
   ClimateSupport: 'How the record is paid for, said in the open. Money never buys a place on it.',
-  XEqualsX: 'x=x. The Commons. Crisis, solutions and actions. A public climate commons with sources, credits and corrections.',
+  XEqualsX: 'x=x. The Record. Crisis, solutions and actions. A public climate record with sources, credits and corrections, kept by the Commons — all of us.',
 };
 
 // Public navigation stays the same for every reader. Reviewer access belongs in the footer.
@@ -151,7 +151,7 @@ export default function ClimateLayout({ children, currentPage }) {
       if (sheet.textContent.includes('/* HARDWARE ACCELERATION EVERYTHING */')) sheet.remove();
     });
     const isCartoonRoom = currentPage === 'ClimateCartoons';
-    const pageTitle = isCartoonRoom ? CARTOON_TITLE : currentPage === 'XEqualsX' ? 'x=x — The Commons.' : TITLE;
+    const pageTitle = isCartoonRoom ? CARTOON_TITLE : currentPage === 'XEqualsX' ? 'x=x — The Record.' : TITLE;
     const pageDescription = isCartoonRoom ? CARTOON_DESCRIPTION : (ROOM_DESCRIPTIONS[currentPage] || DESCRIPTION);
     document.title = pageTitle;
 
@@ -313,21 +313,34 @@ export default function ClimateLayout({ children, currentPage }) {
               <Link
                 to={createPageUrl('TogetherChangeClimate')}
                 className="group flex min-w-0 items-baseline gap-2"
-                aria-label="The Commons — x = x, the front page"
+                aria-label="The Record — x = x, the front page"
               >
                 {/* ── THE MARK ABOVE THE NAME ─────────────────────────────────────
                     Janine, 30 November: "Record" did not cover sharing, alerting and
                     inspiring. The place is The Commons now — the ground that belongs to
                     everyone and nobody, which is the opposite of the enclosure model a
                     reader is sick of. x = x stays above it, because an equals sign is the
-                    one thing on the platform that already reads the same in every tongue. */}
+                    one thing on the record that already reads the same in every tongue.
+
+                    ── AND THEN BRIAN GAVE THE TWO WORDS THEIR OWN JOBS, 10 DECEMBER ──
+                    "I can't help think the commons is for all of us and the name of us as
+                    well as x = x... can put things on the record... on the record feels
+                    right bri." He is right, and both of them are right: the Commons is the
+                    people, so it cannot also be the sign over the thing the people write
+                    on. Janine's objection was to losing the sharing and the alerting, not
+                    to the word Record — and nothing is shared, alerted or ranked off this
+                    page that the record does not already do.
+                    So the masthead carries the object's name, the way a book carries its
+                    title, and the Commons keeps the meaning it deserves: us. The three
+                    words and their three jobs are set out plainly on /x=x, which is the
+                    one page built to answer exactly this question. */}
                 <span className="flex flex-col leading-none">
                   <span className="mb-1 font-mono text-[8px] font-black tracking-[0.3em] text-record-mark">x = x</span>
                   <span
                     className="text-[21px] leading-[1.05] text-record-ink transition-colors group-hover:text-record-red sm:text-[26px]"
                     style={{ fontFamily: 'var(--font-display)' }}
                   >
-                    The Commons
+                    The Record
                   </span>
                 </span>
               </Link>

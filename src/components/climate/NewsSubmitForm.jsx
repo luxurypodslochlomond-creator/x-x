@@ -139,7 +139,7 @@ export default function NewsSubmitForm({ onClose, onSent, initialKind, returnLab
         {step === 0 && (
           <div className="space-y-3">
             <p className="contribution-intro">
-              The Wire is the dated-news part of The Commons. Tell us what changed and when, in your own words. A source helps; a photo is optional.
+              The Wire is the dated-news part of the record. Tell us what changed and when, in your own words. A source helps; a photo is optional.
             </p>
 
             <SmartPaste

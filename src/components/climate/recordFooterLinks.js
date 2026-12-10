@@ -57,7 +57,7 @@ export const PRIMARY_NAV = [
   // The Commons now, and a door carries the name of the room behind it, so the first door
   // says it. The line underneath still says what is behind the door, because that is what
   // the line is for.
-  { label: 'The Commons', to: '/TogetherChangeClimate', page: 'TogetherChangeClimate', what: 'What is on the record: solutions, crises, actions and groups.' },
+  { label: 'The Record', to: '/TogetherChangeClimate', page: 'TogetherChangeClimate', what: 'What is on the record: solutions, crises, actions and groups.' },
   // ── THE DOOR IS CALLED SIGNALS, AND THE WORD IS NOT A NEW NAME FOR THE BOOK ───
   // Brian, 19 November: "you sure signals covers wire and news bro… and is it signals from
   // the record, what is our record platform, what signals out there — like crises is that a

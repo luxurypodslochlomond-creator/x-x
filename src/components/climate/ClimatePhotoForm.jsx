@@ -66,7 +66,7 @@ export default function ClimatePhotoForm({ onSaved, onClose }) {
     <RecordSheet onClose={onClose} resetKey={preview}>
       <header className="contribution-header">
         <div className="contribution-location">
-          <span><b className="text-record-mark">x = x</b> · The Commons / The crawl</span>
+          <span><b className="text-record-mark">x = x</b> · The Record / The crawl</span>
           <button type="button" onClick={onClose} className="contribution-return">
             Back to the crawl <span aria-hidden="true">×</span>
           </button>

@@ -51,7 +51,7 @@ export default function WireOpening({ onAdd, kind = 'all', onKindChange }) {
             named The Commons as though it were a peer of the page under it, so tapping it
             was a surprise rather than a step. It says what it is now: the whole place, of
             which this is the dated room. */}
-        <p className="wire-kicker"><Link to="/TogetherChangeClimate">The Commons</Link> · the record's dated room</p>
+        <p className="wire-kicker"><Link to="/TogetherChangeClimate">The Record</Link> · the dated room</p>
         <h1 id="the-wire" className="wire-title">The Wire</h1>
         <p className="wire-standfirst">
           Dated updates, filed as a crisis, a solution or an action — each one carrying the day it

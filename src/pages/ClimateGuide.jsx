@@ -200,7 +200,7 @@ export default function ClimateGuide() {
       <GuideBand
         number="01"
         heading="The drawn navigation on every page"
-        note="The same drawings at the top and foot of the screen open The Commons, The Wire, BASE 1, Map and The Wall. The foot also opens Why this record, Method & corrections and this guide, with Terms, Privacy and the custodian’s door below them. To walk a visitor through without explaining anything, go in this order: The Commons, one entry, The Wire, Search, the Map, then the tongue."
+        note="The same drawings at the top and foot of the screen open The Record, The Wire, BASE 1, Map and The Wall. The foot also opens Why this record, Method & corrections and this guide, with Terms, Privacy and the custodian’s door below them. To walk a visitor through without explaining anything, go in this order: The Commons, one entry, The Wire, Search, the Map, then the tongue."
         items={BAR}
       />
 

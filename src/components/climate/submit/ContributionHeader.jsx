@@ -14,7 +14,7 @@ export default function ContributionHeader({ kind, wire = false, title, step, to
   return (
     <header className="contribution-header">
       <div className="contribution-location">
-        <span>The Commons / {wire ? 'The Wire' : room.name}</span>
+        <span>The Record / {wire ? 'The Wire' : room.name}</span>
         <button type="button" onClick={onClose} className="contribution-return">{returnLabel || (wire ? 'Back to the Wire' : 'Back to the record')} <span aria-hidden="true">×</span></button>
       </div>
       <div className="contribution-heading">

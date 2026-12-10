@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import XEqualsXOpening from '@/components/climate/XEqualsXOpening';
+import XEqualsXNaming from '@/components/climate/XEqualsXNaming';
 import XEqualsXMorseLine from '@/components/climate/XEqualsXMorseLine';
 import XEqualsXWhyTheName from '@/components/climate/XEqualsXWhyTheName';
 import XEqualsXCollective from '@/components/climate/XEqualsXCollective';
@@ -21,6 +22,8 @@ export default function XEqualsX() {
   return (
     <div id="x-equals-x" className="covenant-page" data-record-technical>
       <XEqualsXOpening />
+      {/* Which word means what, before the page says what the mark means. */}
+      <XEqualsXNaming />
       {/* The same mark as a sound, played only on request. */}
       <XEqualsXMorseLine />
       <XEqualsXWhyTheName />

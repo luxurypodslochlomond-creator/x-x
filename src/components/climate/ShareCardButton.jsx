@@ -33,7 +33,7 @@ export default function ShareCardButton({ entry, compact = false, build = buildW
   const link = givenLink || (build === buildWireShareCard && entry.id ? recordAddress(wireAddress(entry)) : recordAddress());
   // A drawing is known by the hand that made it, so a card carrying one is introduced by the
   // artist's name rather than by the record's own title.
-  const title = entry.headline || entry.title || entry.artist_name || 'The Commons';
+  const title = entry.headline || entry.title || entry.artist_name || 'The Record';
   const description = givenDescription || entry.summary || entry.description || entry.what_changed || '';
   // The credit travels with the words, whichever field it is kept in: a photograph's credit
   // lives in image_credit, a drawing's in credit, and a drawing sent out with its holder's
