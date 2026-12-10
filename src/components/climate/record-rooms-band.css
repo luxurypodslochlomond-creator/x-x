@@ -1,64 +1,93 @@
-/* ── THE RECORD'S THREE ROOMS, ON EVERY PAGE ────────────────────────────────────
-   Crises, solutions, actions: the three rooms every entry on this record belongs to.
-   They stood on the front page only, so a reader who arrived on the wire, the wall or
-   the map never met them. They stand at the head of every page now — right under the
-   masthead, before the page's own work — so a reader who lands on any page of this
-   record is never more than one tap from the three rooms it is made of.
-   Brian, 10 December: "crisis actions solutions should be on every page right under the
-   top nav."
+/* ── THE RECORD'S THREE ROOMS: THE LAST LINE OF THE NAV ────────────────────────
+   Crises, solutions, actions. They stood on the front page only, so a reader who
+   arrived on the wire, the wall or the map never met the record's backbone. They are
+   the last line of the pinned masthead now, so they stay on the glass for as long as a
+   reader is on the page.
 
-   ── AND IT WENT TOO FAR, AND CAME BACK ────────────────────────────────────────
-   The next pass turned it into three solid blocks of colour, on the theory that a bigger
-   door is a better door. It was too much: three loud fields of paint standing over every
-   page of a record that is supposed to be calm, and the entries below them lost their
-   weight by comparison. Brian, the same night: "too mental… big bold not right… better
-   before." So it is back to what it was — a quiet rule of three, a drawing and a name,
-   the room's own ink on the drawing and nothing shouting. What was worth keeping from
-   that pass was never the size. It was that the band is on every page, that it opens on
-   the lift of a finger, and that it wears the same three inks the entries wear. */
+   ── WHY THEY WERE MOSTLY EMPTY ────────────────────────────────────────────────
+   Each room took an equal third of the width and the mark, the word and the count all
+   sat bunched against the left edge of it — so two thirds of every cell was bare paper,
+   and the band read as three gaps with a little type at the start of each. Brian, the
+   same night: "why dead space bro?"
+
+   Nothing about that needed a bigger band. It needed the room to fill its own cell, and
+   to say something with the space. So the mark and the word sit together in the middle
+   of a wash of the room's own ink — crises red, solutions green, actions ocean, all at
+   nine per cent, so it is a tint of paper rather than a block of paint — and the count
+   runs to the far edge, which is where a number belongs. On a desk the cell is wide, so
+   the word and the count stand at opposite ends of it and the tint runs between them.
+   Colour here is not decoration: it is the same three inks every entry below wears, so
+   the band is the key to the page a reader is standing on. */
 .record-rooms-band {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0;
+  flex-wrap: nowrap;
   margin: 0;
   padding: 0;
+  border-top: 1px solid rgb(var(--record-ink) / .15);
   border-bottom: 1px solid rgb(var(--record-ink) / .15);
 }
 .record-rooms-room {
-  display: inline-flex;
+  display: flex;
   flex: 1 1 0;
+  flex-direction: column;
   align-items: center;
-  gap: .45rem;
+  justify-content: center;
+  gap: .1rem;
   min-width: 0;
-  min-height: 44px;
-  padding: .35rem .6rem;
+  min-height: 48px;
+  padding: .3rem .45rem;
   border-right: 1px solid rgb(var(--record-ink) / .15);
+  background: rgb(var(--record-kind-ink) / .09);
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
+  transition: background .15s ease;
 }
 .record-rooms-room:last-child { border-right: 0; }
-.record-rooms-room:is(:hover, :active) { background: rgb(var(--record-kind-ink) / .07); }
+.record-rooms-room:is(:hover, :active) { background: rgb(var(--record-kind-ink) / .18); }
+.record-rooms-room:focus-visible { outline: 2px solid rgb(var(--record-kind-ink)); outline-offset: -3px; }
 .record-rooms-mark { display: flex; flex: none; align-items: center; color: rgb(var(--record-kind-ink)); }
+.record-rooms-tag {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: .3rem;
+  min-width: 0;
+  max-width: 100%;
+}
 .record-rooms-name {
   min-width: 0;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
   font-family: var(--font-record-ui);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: .08em;
+  letter-spacing: .07em;
   text-transform: uppercase;
-  color: rgb(var(--record-ink));
+  color: rgb(var(--record-kind-ink));
 }
 .record-rooms-count {
   flex: none;
   font-family: var(--font-record-ui);
-  font-size: 11px;
+  font-size: 12px;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: rgb(var(--record-muted));
+  letter-spacing: .02em;
+  color: rgb(var(--record-kind-ink));
 }
-/* Edge to edge, under a masthead that is edge to edge. It used to be held to the reading
-   column with a hairline down either side, which read as a small ruled box floating in the
-   middle of the glass; as the last line of the pinned nav it is the width of the nav. */
-.record-rooms-band { border-top: 1px solid rgb(var(--record-ink) / .15); }
+
+/* ── A DESK HAS THE WIDTH TO LAY THE THREE SIDE BY SIDE ──────────────────────
+   Same band, same inks, same order. The mark leads, the word and the count stand at
+   opposite ends of the cell so the tint runs the whole way across it, and the eye reads
+   three rooms rather than three labels huddled on the left. */
+@media (min-width: 640px) {
+  .record-rooms-room {
+    flex-direction: row;
+    align-items: center;
+    gap: .55rem;
+    min-height: 44px;
+    padding-inline: .75rem;
+  }
+  .record-rooms-tag { flex: 1 1 auto; justify-content: space-between; }
+  .record-rooms-name { font-size: 11px; letter-spacing: .08em; }
+}
