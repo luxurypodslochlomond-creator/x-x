@@ -8,7 +8,6 @@ export default function XEqualsXCollective() {
     <section id="collective" className="covenant-collective" aria-labelledby="collective-heading">
       <div className="covenant-collective-inner">
         <div className="covenant-collective-position">
-          <p className="covenant-kicker">Technology in defence of life</p>
           <h2 id="collective-heading">The planet<br />is not content.</h2>
         </div>
         <div className="covenant-collective-argument">

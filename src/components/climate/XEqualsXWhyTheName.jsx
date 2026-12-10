@@ -4,7 +4,6 @@ export default function XEqualsXWhyTheName() {
   return (
     <section id="why-the-name" className="covenant-identity" aria-labelledby="why-name-heading">
       <div className="covenant-section-head">
-        <p className="covenant-kicker">The mark</p>
         <h2 id="why-name-heading">No life is disposable.</h2>
       </div>
       <div className="covenant-section-body">

@@ -8,7 +8,6 @@ export default function XEqualsXClosing() {
   return (
     <section className="covenant-future" aria-labelledby="who-comes-after">
       <div className="covenant-future-inner">
-        <p className="covenant-kicker">Purpose</p>
         <h2 id="who-comes-after">For the work beyond this page.</h2>
         <p>The evidence, the drawings, the responses that worked: take them into the world.</p>
         <p className="covenant-future-strong"><strong>A public record is a tool, not an outcome.</strong> More entries do not, by themselves, prove environmental change.</p>

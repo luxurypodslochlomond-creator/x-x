@@ -26,7 +26,6 @@ export default function XEqualsXWorking() {
   return (
     <section className="covenant-hold" aria-labelledby="the-working">
       <div className="covenant-hold-inner">
-        <p className="covenant-kicker">Sources and accountability</p>
         <h2 id="the-working">Check the working.</h2>
         <p className="covenant-hold-lead">A published entry is not always personally checked. Automatic clearance is not independent verification. A seal checks saved content, not whether a claim is true.</p>
         <details className="covenant-hold-details" ref={working}>
