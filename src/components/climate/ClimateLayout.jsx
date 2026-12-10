@@ -23,7 +23,7 @@ import RecordReachDeferred from '@/components/climate/RecordReachDeferred';
 import RecordCover from '@/components/climate/RecordCover';
 import RecordSky from '@/components/climate/RecordSky';
 import RecordPagesPanel from '@/components/climate/RecordPagesPanel';
-import RecordRoomsBand from '@/components/climate/RecordRoomsBand';
+import RecordMastheadTail from '@/components/climate/RecordMastheadTail';
 import RecordDesktopMenu from '@/components/climate/RecordDesktopMenu';
 
 import { recordAddress, recordOrigin } from '@/components/climate/recordAddress';
@@ -328,19 +328,10 @@ export default function ClimateLayout({ children, currentPage }) {
 
           {!isRoom && <RecordImprint onOpenContents={openContents} contentsOpen={contentsOpen} />}
         </div>
-        {/* ── CRISES, SOLUTIONS, ACTIONS: THE LAST LINE OF THE NAV, ALWAYS ────────
-            They were put at the head of the page below the masthead, which was still the
-            wrong place: the masthead pins and the band did not, so the three rooms scrolled
-            away the moment a reader began to read, and deep in a long page the record's
-            backbone was off the top of the glass. Brian, 10 December: "crisis solutions and
-            actions needs to be directly under top level nav… so can be coolasfuck."
-
-            They are the last line of the masthead now, so they pin with it. Directly under
-            the doors on every page, on every glass, for as long as a reader is on the page —
-            which is what makes them a way through rather than a note at the top of an
-            article. They sit outside the reading column, edge to edge, so the three rooms
-            are as wide as the nav above them. */}
-        {!isRoom && currentPage !== 'TogetherChangeClimate' && <RecordRoomsBand />}
+        {/* On a phone the three rooms follow the primary doors immediately. The tongue,
+            reading size and translation notices stay together below them, never between
+            the two navigation rows. Desktop keeps its existing order and full width. */}
+        {!isRoom && <RecordMastheadTail showRooms={currentPage !== 'TogetherChangeClimate'} />}
         <RecordDesktopMenu open={contentsOpen} onClose={closeContents} />
       </header>
 
@@ -350,8 +341,9 @@ export default function ClimateLayout({ children, currentPage }) {
         {/* ── WHAT THE RECORD IS MADE OF, SAID ON EVERY ROOM ──────────────────────
             Crises, solutions and actions stood only on the front page, so a reader who
             arrived on the wire, the wall or the map never met the record's backbone. They
-            are on every other page now, in the masthead above, so they pin with the nav.
-            The front page keeps its full band, because there the three rooms are the page. */}
+            are on every other page now, directly after the primary doors on a phone, so
+            they pin with the nav. The front page keeps its full band, because there the
+            three rooms are the page. */}
         {/* ── A ROOM THAT IS COMING, NOT A PAGE THAT HAS GONE ──────────────────────
             This used to print "LOADING · x = x" in the middle of the glass, at the size of
             a headline, every time a door was pressed — so the record told a reader it had
