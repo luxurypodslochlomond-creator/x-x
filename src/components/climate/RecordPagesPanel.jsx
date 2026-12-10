@@ -6,6 +6,7 @@ import useBodyScrollLock from '@/hooks/useBodyScrollLock';
 import { MarkClose, MarkContents, MarkExplore } from '@/components/climate/RecordFootMarks';
 import MarksPlate from '@/components/climate/marks/MarksPlate';
 import RecordCheckDoors from '@/components/climate/RecordCheckDoors';
+import RecordTextSize from '@/components/climate/RecordTextSize';
 
 // ── THE INDEX, ON ONE SCREEN ───────────────────────────────────────────────────
 // This sheet was a page of drawn doors that ran past the top and bottom of a phone: a
@@ -200,6 +201,15 @@ export default function RecordPagesPanel({ open, onClose }) {
               the index goes back to being only an index.
 
               That removes the nested overlay entirely, which was the real "weird". */}
+          {/* ── THE READER'S SIZE LIVES HERE NOW ─────────────────────────────────
+              "Reading largest" stood on the pivot line beside the tongue and Explore,
+              which made the top of the record look like a settings bar. It is a reading
+              setting, so it sits in the sheet a reader opens to decide how to read — same
+              control, same three steps, same memory, one tap from the drawing that opens
+              this sheet. Nothing about how it works has changed. */}
+          <div className="flex shrink-0 items-center justify-end pb-1">
+            <RecordTextSize compact />
+          </div>
           <div className="shrink-0 pt-1.5">
             {/* ── ONE FOOT, AND IT IS THE DESK'S FOOT ─────────────────────────────
                 The guide sits on the same yellow band the desk gives it, so the bottom

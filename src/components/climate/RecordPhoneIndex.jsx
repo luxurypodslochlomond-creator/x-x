@@ -1,20 +1,18 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import RecordNavDoor from '@/components/climate/RecordNavDoor';
 
-// ── THE RECORD'S TOP-LEVEL NAV, WITH x = x HELD IN THE MIDDLE OF IT ───────────
-// Brian, 10 December, 5am, needing to publish and sleep: "bring back top level coolasfuck
-// nav bro with x=x in middle."
+// ── THE FOUR DOORS, AND NOTHING ELSE IN THE ROW ────────────────────────────────
+// Brian, 10 December: "hints all over place… looks broken."
 //
-// Two things were wrong. The row was missing from the room pages altogether, so a reader
-// on the wall had no way through the record at all — and the mark itself was sitting in the
-// control line above, among the tongue and the reading size, where it read as one more
-// setting rather than as the thing the record is built on.
+// x = x used to stand in the middle of this row, which made five cells where the mark took
+// width from the two doors either side of it: at 393 pixels each door had about sixty, and
+// the record's printed masses — which are made of blocks and need room to be blocks —
+// collapsed into four dark smudges with a word under each. That is the "looks broken".
 //
-// So the doors are the top-level nav, and x = x is the centre of it: two doors, the mark,
-// two doors. Not a caption, not a sticker — the pivot the four doors hang from, printed in
-// the record's own red the way a rule is set down the middle of a sheet. The doors either
-// side are the record's printed masses; the covenant between them is the reason they exist.
+// The covenant has moved up to the pivot line, where it belongs and where it has air
+// around it, and the row is four equal doors again. Four cells on a phone is about ninety
+// pixels each: the drawing leads at twenty-six, the word sits under it like a plate
+// caption, and the mark reads as the mark.
 const DOORS = [
   { to: '/ClimateWire', label: 'Wire' },
   { to: '/ClimateMap', label: 'Map' },
@@ -22,19 +20,12 @@ const DOORS = [
   { to: '/ClimateSearch', label: 'BASE 1' },
 ];
 
-const door = ({ to, label }) => (
-  <RecordNavDoor key={to} to={to} label={label} size={24} className="record-phone-index-door" />
-);
-
 export default function RecordPhoneIndex() {
   return (
     <nav aria-label="The record's doors" className="record-phone-index">
-      {DOORS.slice(0, 2).map(door)}
-      <Link to="/XEqualsX" className="record-phone-index-mark"
-        aria-label="x = x — the principle behind the record">
-        x = x
-      </Link>
-      {DOORS.slice(2).map(door)}
+      {DOORS.map(({ to, label }) => (
+        <RecordNavDoor key={to} to={to} label={label} size={26} className="record-phone-index-door" />
+      ))}
     </nav>
   );
 }

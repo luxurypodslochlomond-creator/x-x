@@ -12,10 +12,15 @@ import '@/components/climate/record-rooms-band.css';
 // the map never learned what the record is made of. This is the same three rooms, in the
 // same hand and the same words, one line deep, at the head of every other page — and each
 // one opens the room it names on the front page.
+// ── NO SENTENCE UNDER EACH ROOM ANY MORE ───────────────────────────────────────
+// "What is at risk", "What works", "What you can do" ran under the three names on a phone,
+// which turned the record's backbone into three website tabs with subtitles — the "hints all
+// over place" of 10 December. The mark says what the room holds; the ink says which room it
+// is. A reader who wants the sentence gets it on the room itself, where there is room for it.
 const ROOMS = [
-  { key: 'climate_crisis', kind: 'crisis', label: 'Crises', line: 'What is at risk', Mark: RoomMarkCrisis },
-  { key: 'solution', kind: 'solution', label: 'Solutions', line: 'What works', Mark: RoomMarkSolution },
-  { key: 'actions', kind: 'action', label: 'Actions', line: 'What you can do', Mark: RoomMarkAction },
+  { key: 'climate_crisis', kind: 'crisis', label: 'Crises', Mark: RoomMarkCrisis },
+  { key: 'solution', kind: 'solution', label: 'Solutions', Mark: RoomMarkSolution },
+  { key: 'actions', kind: 'action', label: 'Actions', Mark: RoomMarkAction },
 ];
 
 // One read per visit, shared by every page: the counts are the record's own, taken the way
@@ -78,7 +83,7 @@ export default function RecordRoomsBand({ phone = false }) {
 
   return (
     <nav aria-label="The three rooms of the record" className="record-rooms-band">
-      {ROOMS.map(({ key, kind, label, line, Mark }) => {
+      {ROOMS.map(({ key, kind, label, Mark }) => {
         const to = `/TogetherChangeClimate${phone ? `?room=${key}` : ''}#record-room-${key}`;
         return (
           <Link key={key} to={to} {...door(to)} className="record-rooms-room" data-record-kind={kind}>
@@ -88,9 +93,8 @@ export default function RecordRoomsBand({ phone = false }) {
                 coloured words — which is what Brian meant by "too nah". The mass is the
                 record's whole vocabulary in one shape: the ground broken, the ground mended,
                 the ground stepped up. It belongs on the tab, not only on the desk. */}
-            <span className="record-rooms-mark" aria-hidden="true"><Mark size={phone ? 16 : 17} /></span>
+            <span className="record-rooms-mark" aria-hidden="true"><Mark size={phone ? 20 : 17} /></span>
             <span className="record-rooms-name">{label}</span>
-            {phone && <span className="record-phone-room-line">{line}</span>}
             {!phone && typeof counts[key] === 'number' && (
               <>
                 <span className="record-rooms-leader" aria-hidden="true" />

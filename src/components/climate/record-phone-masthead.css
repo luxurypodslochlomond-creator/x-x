@@ -1,22 +1,15 @@
-/* ── THE PHONE'S MASTHEAD: FOUR REGISTERS, EACH ONE DRAWN ─────────────────────
-   First cut of this was four strips that each looked like a different program's toolbar:
-   hairline glyphs, three type sizes fighting in one line, and a red x = x with a caption
-   under it sitting in the middle of a row of controls like a sticker. Brian, 10 December:
-   "don't feel old as fuck… crisis etc need to be coolasfuck."
+/* ── THE PHONE'S MASTHEAD: THREE BANDS, EACH ONE A DRAWING ────────────────────
+   Brian, 10 December: "too big on mobile, loses Explore coolasfuck symbol… hints all over
+   place… crisis etc feel old, not coolasfuck."
 
-   The registers were never the problem — a record has a masthead, and a masthead has
-   bands. What was missing was that every band should be drawn in the record's own hand:
+   The fault was never the size of one row. It was that four registers of CONTROLS sat
+   above the painting — a house icon, a word for the tongue, "Reading largest", the word
+   "Explore", five door cells with the covenant wedged between them, then three coloured
+   tabs with a sentence under each. Seven destinations and five labels before the picture.
 
-     1. the yellow signal strip — the sentence, set once
-     2. the pivot line — home, the tongue, x = x between two rules, the reader's size,
-        Explore. One size, one ink, and the covenant held in the middle by hairlines
-        running out to its neighbours the way a printer rules a centre
-     3. the three rooms — index tabs: a 2px rule in the room's own ink, then the room's
-        printed mass, its name, and the line under it
-     4. the four doors — a sheet of plates, a hairline between each pair
-
-   Nothing is tinted, boxed or counted. Colour appears in exactly three places: the yellow
-   strip, the room tabs, and the one red part of each printed mark. */
+   Now: the sentence, the pivot line (register · tongue · rule · x = x · rule · Explore's
+   drawing), the four doors, the three rooms. Every mark is the record's own; the only
+   words on the pivot line are the tongue's name and the covenant. */
 
 @media screen and (max-width: 639px) {
   .climate-record .record-phone-masthead {
@@ -25,41 +18,40 @@
   }
 
   /* ── 2. THE PIVOT LINE ─────────────────────────────────────────────────────
-     Five things, one size, one ink. x = x is not a sticker in the middle of a toolbar:
-     it is the pivot, and the two hairlines running out of it are what make it one. */
+     Five marks, one size, one ink. x = x is the pivot, and the two hairlines running out
+     of it are what make it one: the register on the left, the index on the right. */
   .record-phone-tools {
     display: flex;
     align-items: center;
     flex-wrap: nowrap;
-    gap: .45rem;
-    min-height: 34px;
-    padding: .05rem .7rem 0;
+    gap: .3rem;
+    min-height: 38px;
+    padding: 0 .6rem;
   }
-  /* Nothing on this line may wrap. A control that breaks in two reads as broken, and the
-     line has the room: the pivot's rules give back whatever it does not need. */
+  /* Nothing on this line may wrap: a control that breaks in two reads as broken. */
   .record-phone-tools > * { flex: none; white-space: nowrap; }
 
   .record-phone-home {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 24px;
-    min-height: 34px;
+    width: 28px;
+    height: 38px;
     color: rgb(var(--record-ink));
     text-decoration: none;
     touch-action: manipulation;
   }
-  .record-phone-home svg { width: 16px; height: 16px; stroke-width: 1.6; }
+  .record-phone-home svg { width: 20px; height: 20px; display: block; }
 
   .record-phone-tools .rec-tongue-mark {
     display: inline-flex;
     align-items: center;
-    gap: .26rem;
-    min-height: 34px;
+    gap: .24rem;
+    height: 38px;
     padding: 0;
     color: rgb(var(--record-ink));
   }
-  .record-phone-tools .rec-tongue-mark svg { width: 14px; height: 14px; }
+  .record-phone-tools .rec-tongue-mark svg { width: 15px; height: 15px; }
   .record-phone-tools .rec-tongue-name {
     max-width: 4.6rem;
     overflow: hidden;
@@ -71,71 +63,42 @@
     text-transform: none;
   }
 
-  /* The pivot, and the two rules that hold it in the centre of the glass. */
+  /* The two rules that hold the covenant in the centre of the glass. */
   .record-phone-pivot {
     flex: 1 1 auto;
-    min-width: 12px;
+    min-width: 10px;
     height: 1px;
-    background: rgb(var(--record-ink) / .2);
+    background: rgb(var(--record-ink) / .18);
   }
   .record-phone-mark {
     font-family: var(--font-record-ui);
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 700;
-    letter-spacing: .06em;
+    letter-spacing: .05em;
+    line-height: 1;
     color: rgb(var(--record-mark));
     text-decoration: none;
-    white-space: nowrap;
-    padding: .1rem 0;
   }
 
-  /* ── ONE PHRASE, NEVER THREE STACKED WORDS ───────────────────────────────────
-     It was a flex button holding two spans, and in the live row it broke in two —
-     "Reading" over "plain" — with Explore pushed under it, so the whole right-hand end of
-     the masthead read as a control panel that had come apart. A phrase belongs in one run
-     of type: inline-block, its two words inline, and nowrap on the lot, so the only thing
-     it can ever do when the line is tight is refuse to shrink. */
-  .record-phone-tools button[aria-label^="Reading size"] {
-    display: inline-block;
-    align-self: center;
-    min-height: 34px;
-    padding: 0;
-    font-family: var(--font-record-ui);
-    font-size: 10.5px;
-    font-weight: 500;
-    line-height: 34px;
-    letter-spacing: .01em;
-    text-transform: none;
-    white-space: nowrap;
-    color: rgb(var(--record-ink));
-  }
-  .record-phone-tools button[aria-label^="Reading size"] > span {
-    display: inline;
-    white-space: nowrap;
-  }
-  .record-phone-tools button[aria-label^="Reading size"] span + span::before {
-    content: ' ';
-  }
-  /* The step it is set to is said out loud, so a tap has an answer a reader can see. */
-  .record-phone-tools button[aria-label^="Reading size"] span + span { color: rgb(var(--record-mark)); }
-
+  /* ── EXPLORE IS THE DRAWING, NOT THE WORD ───────────────────────────────────
+     It was set as the word with an arrow after it, sitting at the end of a line of
+     settings, which made the record's whole index look like a "more" link. The four
+     squares are the drawing it has always had on the desk. */
   .record-phone-explore {
     display: inline-flex;
     align-items: center;
-    gap: .16rem;
-    min-height: 34px;
-    white-space: nowrap;
+    justify-content: center;
+    width: 32px;
+    height: 38px;
     padding: 0;
     border: 0;
     background: transparent;
-    font-family: var(--font-record-ui);
-    font-size: 10.5px;
-    font-weight: 650;
-    letter-spacing: .01em;
     color: rgb(var(--record-ink));
     -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
   }
-  .record-phone-explore::after { content: '›'; color: rgb(var(--record-muted)); font-size: 12px; line-height: 1; }
+  .record-phone-explore svg { width: 20px; height: 20px; display: block; }
+  .record-phone-explore[aria-expanded="true"] { color: rgb(var(--record-mark)); }
 
   .record-phone-tools :is(a, button):focus-visible {
     outline: 2px solid rgb(var(--record-mark));
@@ -143,101 +106,16 @@
   }
   .record-phone-tools :is(a, button):active { opacity: .5; transition: none; }
 
-  /* ── 3. THE THREE ROOMS, AS INDEX TABS ─────────────────────────────────────
-     A 2px rule in the room's own ink is the top edge of a filed card. Beneath it the
-     room's printed mass stands beside its name, and the line under both says what the
-     room holds. Three columns, each one thought, each in one colour. */
-  .climate-record .record-phone-masthead .record-rooms-band {
-    justify-content: space-between;
-    align-items: stretch;
-    gap: .5rem;
-    padding: .45rem .7rem .55rem;
-    border: 0;
-    border-bottom: 1px solid rgb(var(--record-ink) / .14);
-  }
-  .climate-record .record-phone-masthead .record-rooms-room {
-    flex: 1 1 0;
-    min-width: 0;
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: center;
-    column-gap: .3rem;
-    row-gap: .1rem;
-    padding: .42rem 0 .1rem;
-    border: 0;
-    border-top: 2px solid rgb(var(--record-kind-ink));
-    background: transparent;
-  }
-  .climate-record .record-phone-masthead .record-rooms-mark {
-    display: block;
-    grid-column: 1;
-    grid-row: 1;
-    color: rgb(var(--record-ink));
-    line-height: 0;
-  }
-  .climate-record .record-phone-masthead .record-rooms-mark svg { width: 16px; height: 16px; display: block; }
-  .climate-record .record-phone-masthead .record-rooms-name {
-    grid-column: 2;
-    grid-row: 1;
-    font-family: var(--font-record-ui);
-    font-size: clamp(17px, 4.6vw, 20px);
-    font-weight: 760;
-    line-height: 1.06;
-    letter-spacing: -.035em;
-    text-transform: none;
-    white-space: normal;
-    color: rgb(var(--record-kind-ink));
-  }
-  .record-phone-room-line {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    font-family: var(--font-record-ui);
-    font-size: 10px;
-    font-weight: 500;
-    line-height: 1.28;
-    letter-spacing: .005em;
-    color: rgb(var(--record-kind-ink) / .75);
-  }
-  /* A press is answered by the room's own ink stepping back — nothing moves, nothing
-     resizes, so a thumb never loses the door it was on. */
-  .climate-record .record-phone-masthead .record-rooms-room:active .record-rooms-name { opacity: .55; transition: none; }
-  .climate-record .record-phone-masthead .record-rooms-room:focus-visible {
-    outline: 2px solid rgb(var(--record-kind-ink));
-    outline-offset: 2px;
-  }
-
-  /* ── 4. THE FOUR DOORS, AS A SHEET OF PLATES ───────────────────────────────
+  /* ── 3. THE FOUR DOORS, AS A SHEET OF PLATES ───────────────────────────────
      Four equal cells on bone, a hairline between each pair, the printed mass above its
-     word. This is the row Brian asked back, drawn rather than assembled. */
+     word. No covenant in the middle of them: the mark was taking the width the doors
+     needed to be legible, which is what made the row read as smudges. */
   .record-phone-index {
     display: flex;
     align-items: stretch;
     background: rgb(var(--record-bone));
     border-bottom: 1px solid rgb(var(--record-ink) / .14);
   }
-  /* ── x = x, HELD BETWEEN THE DOORS ──────────────────────────────────────────
-     The mark is the pivot of the nav, not a fifth door: it is set in the record's red,
-     narrower than a plate, ruled off on both sides so the four doors hang from it. */
-  .record-phone-index-mark {
-    flex: 0 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0 .34rem;
-    font-family: var(--font-record-ui);
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: .04em;
-    line-height: 1;
-    color: rgb(var(--record-mark));
-    text-decoration: none;
-    white-space: nowrap;
-    border-left: 1px solid rgb(var(--record-ink) / .14);
-    border-right: 1px solid rgb(var(--record-ink) / .14);
-    -webkit-tap-highlight-color: transparent;
-    touch-action: manipulation;
-  }
-  .record-phone-index-mark:active { opacity: .5; }
   .record-phone-index .record-phone-index-door {
     flex: 1 1 0;
     min-width: 0;
@@ -245,26 +123,20 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: .3rem;
-    padding: .46rem .1rem .4rem;
+    gap: .28rem;
+    padding: .42rem .08rem .36rem;
     border: 0;
     border-radius: 0;
     background: transparent;
     text-decoration: none;
     -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
   }
   .record-phone-index .record-phone-index-door + .record-phone-index-door {
     border-left: 1px solid rgb(var(--record-ink) / .13);
   }
-  /* ── THE MARK IS THE DOOR; THE WORD IS ITS LABEL ────────────────────────────
-     Brian, 10 December: "symbols disappeared bri they're coolasfuck better than text."
-     At fifteen pixels the record's printed masses — which are cut to survive nineteen and
-     are made of blocks, not lines — collapsed into four dark smudges, so the row read as
-     four words with dirt above them. At twenty-four they read as what they are: the
-     record's own hand, one part of each in its red. The word is set smaller and wider
-     beneath, the way a plate is captioned on a sheet, so the drawing leads. */
   .record-phone-index .record-phone-index-door .rec-art-drawing { line-height: 0; color: rgb(var(--record-ink)); }
-  .record-phone-index .record-phone-index-door .rec-art-drawing svg { width: 24px; height: 24px; display: block; }
+  .record-phone-index .record-phone-index-door .rec-art-drawing svg { width: 26px; height: 26px; display: block; }
   .record-phone-index .record-phone-index-door .rec-art-caption {
     font-family: var(--font-record-ui);
     font-size: 8px;
@@ -277,6 +149,46 @@
   }
   .record-phone-index-door:active { background: rgb(var(--record-ink) / .05); transition: none; }
   .record-phone-index-door:focus-visible { outline: 2px solid rgb(var(--record-mark)); outline-offset: -2px; }
+
+  /* ── 4. THE THREE ROOMS, AS THE RECORD'S OWN BACKBONE ──────────────────────
+     They were coloured tabs with a 2px rule over each and a sentence under each — three
+     boxes of website, which is what "feels old" meant. A tab is a control; the three
+     rooms are what the record is made of. So: the room's printed mass at twenty, its name
+     beside it in the room's own ink, and nothing else. One line, no rules over the top,
+     no captions. The ink still says which room is which, and the mark says what it holds. */
+  .climate-record .record-phone-masthead .record-rooms-band {
+    border-top: 0;
+    border-bottom: 1px solid rgb(var(--record-ink) / .14);
+    background: rgb(var(--record-paper));
+  }
+  .climate-record .record-phone-masthead .record-rooms-room {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 40px;
+    gap: .34rem;
+    padding: .2rem .45rem;
+    border-right: 1px solid rgb(var(--record-ink) / .12);
+    background: transparent;
+  }
+  .climate-record .record-phone-masthead .record-rooms-room:last-child { border-right: 0; }
+  .climate-record .record-phone-masthead .record-rooms-room:is(:hover, :active) { background: rgb(var(--record-kind-ink) / .07); }
+  .climate-record .record-phone-masthead .record-rooms-mark { color: rgb(var(--record-kind-ink)); }
+  .climate-record .record-phone-masthead .record-rooms-mark svg { width: 20px; height: 20px; display: block; }
+  .climate-record .record-phone-masthead .record-rooms-name {
+    font-family: var(--font-record-ui);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: rgb(var(--record-kind-ink));
+  }
+  .climate-record .record-phone-masthead .record-rooms-room:active .record-rooms-name { opacity: .55; transition: none; }
+  .climate-record .record-phone-masthead .record-rooms-room:focus-visible {
+    outline: 2px solid rgb(var(--record-kind-ink));
+    outline-offset: -2px;
+  }
 
   /* The home page's own band would be the same three doors a second time. */
   #root .record-home-page .record-home-doors { display: none; }
