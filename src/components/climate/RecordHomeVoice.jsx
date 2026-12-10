@@ -53,12 +53,18 @@ export default function RecordHomeVoice({ copy }) {
     >
       {/* ── THE DATELINE ──────────────────────────────────────────────────────────
           A newspaper puts one at the head of the front page and it does the same work here:
-          it tells the reader where they are standing and on what day. The third clause is the
-          record's whole claim, said once, before anything is asked of anybody. */}
-      <div className="record-home-dateline flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 border-b border-record-bone/25 pb-2 text-[10px] text-record-bone/70">
-        <span>The record of the time</span>
+          it tells the reader on what day this sheet was read, and that every entry on it
+          carries its source.
+          ── AND IT NO LONGER SAYS "THE RECORD OF THE TIME" ────────────────────────
+          Brian, 10 December: "you sure we need date and records of time bro… doesn't look
+          right." It did not: the yellow band at the very top of the page already says "this
+          is the record of the time", and the same four words were printed again three lines
+          below it, with the date pushed to the far edge to make room for them. One phrase,
+          said twice, one above the other, is what made the head of the page read wrong.
+          The phrase belongs to the band. The date belongs here, and it stands alone. */}
+      <div className="record-home-dateline flex items-baseline justify-between gap-x-6 border-b border-record-bone/25 pb-2 text-[10px] text-record-bone/70">
+        <span className="whitespace-nowrap">{today}</span>
         <span className="hidden sm:inline">Every entry carries its source</span>
-        <span>{today}</span>
       </div>
 
       <div className="record-home-voice-copy mt-6 grid gap-7 lg:mt-8 lg:grid-cols-[minmax(0,60ch)_minmax(0,23rem)] lg:items-start lg:justify-between">
