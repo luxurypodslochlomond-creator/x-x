@@ -191,6 +191,32 @@
 @media screen and (max-width: 1023px) {
   .record-unified-map .record-map-reading { border-top: 2px solid rgb(var(--record-signal)); }
   .record-unified-map .record-map-help { padding: 1rem; }
+
+  /* ── THE LINE COMES UP WHERE THE FINGER IS ────────────────────────────────────
+     A phone cannot put the planet and its line side by side, so the line used to stand
+     under the plate and the page scrolled itself down to it: the mark you pressed slid
+     off the top of the screen while you read about it, and the press and its answer were
+     never in the same view. That is the whole of the "not tight" feeling on this page.
+     So on a phone the line is a sheet at the foot of the screen, over the planet, and it
+     opens only when there is something to read. The world behind it never moves, and the
+     mark you touched stays exactly where it was. */
+  .record-unified-map .record-map-reading[data-open="true"] {
+    position: fixed; inset-inline: 0; bottom: 0; z-index: 45;
+    max-height: 48vh; overflow-y: auto; overscroll-behavior: contain;
+    border-top: 2px solid rgb(var(--record-signal));
+    box-shadow: 0 -16px 36px rgb(var(--record-ink) / .24);
+    animation: map-sheet-rise .18s ease-out;
+  }
+  .record-unified-map .record-map-reading[data-open="true"] .record-map-detail { border-top: 0; }
+
+  @keyframes map-sheet-rise {
+    from { transform: translateY(16px); opacity: .35; }
+    to { transform: none; opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .record-unified-map .record-map-reading[data-open="true"] { animation: none; }
+  }
 }
 
 @media print { .record-map-artwork-door, .record-map-artwork { display: none !important; } }

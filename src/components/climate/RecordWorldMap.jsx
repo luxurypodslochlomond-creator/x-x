@@ -153,10 +153,14 @@ export default function RecordWorldMap({ lights = [], alive = false, tone = 'pap
   const pick = (mark) => { setPicked(marks.find((entry) => entry.id === mark.id) || mark); setReadingPlace(null); };
   const closeDetail = () => { setPicked(null); setReadingPlace(null); setHarmPicked(null); };
 
-  // Pressing a mark opens its line under the planet — but on a wide screen the planet is
-  // taller than the window, so the line could open entirely out of sight and the press
-  // would look like nothing happened. If it is out of view, it is brought into view; if
-  // it is already there, nothing moves.
+  // ── THE LINE OPENS WHERE THE MARK IS, AND THE WORLD STAYS PUT ───────────────────
+  // This used to scroll the page down to the line it had just opened, because on a phone
+  // the planet is taller than the window and the line sat below the fold. So the press
+  // worked and the result was still wrong: the mark you touched left the top of the screen
+  // while you read about it, and the two things that belong together were never in the
+  // same view. The line now comes up at the foot of the screen instead (see
+  // map-workspace.css), so nothing has to move and nothing is scrolled out from under you.
+  // On a wide screen the line already stands beside the planet; either way, nothing moves.
   const detailRef = useRef(null);
   const selectionReady = useRef(false);
   useEffect(() => {
@@ -164,12 +168,6 @@ export default function RecordWorldMap({ lights = [], alive = false, tone = 'pap
     const el = detailRef.current;
     if ((!picked && !readingPlace) || !el) return;
     el.scrollTop = 0;
-    if (window.matchMedia('(min-width: 1024px)').matches) return;
-    const box = el.getBoundingClientRect();
-    const headerBottom = el.closest('.climate-record')?.querySelector('.record-book > header')?.getBoundingClientRect().bottom || 0;
-    if (box.top > window.innerHeight - 100 || box.top < headerBottom) {
-      window.scrollBy({ top: box.top - headerBottom - 8, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-    }
   }, [picked, readingPlace]);
 
   // Everything standing in the same place as what was pressed. A place with three entries
@@ -215,7 +213,7 @@ export default function RecordWorldMap({ lights = [], alive = false, tone = 'pap
         }
         tone={tone}
       />
-      <aside ref={detailRef} className="record-map-reading" aria-label="Selected place" data-record-layout="compact">
+      <aside ref={detailRef} className="record-map-reading" data-open={picked || readingPlace || harmPicked ? 'true' : 'false'} aria-label="Selected place" data-record-layout="compact">
         <div className="record-map-detail" aria-live="polite">
           {isError && !readingMode ? <div className="record-map-picked" role="alert"><p>The entries could not be loaded. The map is not empty.</p><button type="button" onClick={() => refetch()} className="record-map-open">Try again</button></div>
             : harmPicked ? <FounderFigureReading place={founderOn.find((p) => p.place === harmPicked)} onClose={closeDetail} />
