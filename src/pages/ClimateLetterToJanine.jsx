@@ -5,6 +5,7 @@ import ClimateRecordShell from '@/components/climate/ClimateRecordShell';
 import KeeperKey from '@/components/climate/KeeperKey';
 import CopyLine from '@/components/climate/CopyLine';
 import { LETTER_TEXT } from '@/components/climate/letter/letterToJanine';
+import { NOTE_TEXT } from '@/components/climate/letter/noteToJanine';
 
 // ── HER LETTER, BEHIND HER OWN KEY ────────────────────────────────────────────
 // The brief said everything except the one thing that is not a brief: what this is
@@ -35,6 +36,31 @@ export default function ClimateLetterToJanine() {
             >
               Her five questions
             </Link>
+          </div>
+        </div>
+
+        {/* ── THE NOTE THAT GOES FIRST ──
+            An apology is not a letter and should not be stapled to one, so it stands on its
+            own above it, with its own copy button: she gets the note, and the letter stays
+            where it was. Everything it promises is already being done, because an apology
+            that ends in a request is not an apology. */}
+        <div className="mb-5 bg-[#f7f1e5] border border-[#141210]/20 border-l-4 border-l-[#1a1612] px-4 lg:px-7 py-5 lg:py-8">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2 border-b border-[#141210]/15">
+            <span className="text-[10px] font-black font-mono uppercase tracking-[0.18em] text-[#6b6258]">
+              The note that goes first · the apology
+            </span>
+            <CopyLine text={NOTE_TEXT} label="Copy the note" />
+          </div>
+          <div className="space-y-3.5">
+            {NOTE_TEXT.split('\n\n').map((para, i) => (
+              <p
+                key={i}
+                className="text-[14.5px] lg:text-[16px] leading-[1.75] text-[#1a1612] whitespace-pre-line"
+                style={{ fontFamily: 'var(--font-reading)', textWrap: 'pretty' }}
+              >
+                {para}
+              </p>
+            ))}
           </div>
         </div>
 
