@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import RecordHomeDesktopVoice from '@/components/climate/RecordHomeDesktopVoice';
 import RecordHomeMobileVoice from '@/components/climate/RecordHomeMobileVoice';
-import { Link } from 'react-router-dom';
 import PeaceBell from '@/components/climate/PeaceBell';
 import ShareCardButton from '@/components/climate/ShareCardButton';
 import { buildRecordShareCard } from '@/components/climate/shareCardImage';
@@ -90,14 +89,6 @@ export default function RecordHomeVoice({ copy }) {
               is doing something about it. */}
           <p className="mt-3 max-w-[54ch] text-[13px] leading-relaxed text-record-bone/85 lg:text-sm">
             {copy.sub}
-            {/* ── THE ONE LINE THAT JOINS THIS PAGE TO THE MARK ───────────────────
-                Brian, 9 December: "feels disconnected to the commons the site record im getting
-                mixed up which is which." The two pages had no door between them on the way in —
-                x = x was reachable only from the foot of the record, which is not where a
-                newcomer looks, and nothing on this page named the principle behind it. */}
-            <Link to="/XEqualsX" className="record-home-principle">
-              The principle behind it is <span translate="no">x = x</span> →
-            </Link>
           </p>
 
           {/* ── ONE DOOR, AND EVERY ROOM BEHIND IT ────────────────────────────────

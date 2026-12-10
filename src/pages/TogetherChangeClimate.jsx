@@ -25,7 +25,6 @@ import DefinitionsBand from '@/components/climate/DefinitionsBand';
 import RecordSectionHeading from '@/components/climate/RecordSectionHeading';
 import RecordStandfirst from '@/components/climate/RecordStandfirst';
 import RecordAddBand from '@/components/climate/RecordAddBand';
-import RecordRoomAdd from '@/components/climate/RecordRoomAdd';
 import RecordTheRuleBand from '@/components/climate/RecordTakeNothingBand';
 import { RoomMarkSolution, RoomMarkCrisis, RoomMarkGroups } from '@/components/climate/RoomMarks';
 import '@/components/climate/record-mobile-index.css';
@@ -619,22 +618,10 @@ export default function TogetherChangeClimate() {
       <div className="record-home-tally bg-record-ink px-4 py-2.5 lg:px-10 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-record-paper/70">The record holds</span>
         <span className="text-[11px] font-mono tracking-[0.04em] text-record-paper">
-          {items.length + actions.length} {t.entries_now} — {doorCounts.solution} solutions · {doorCounts.climate_crisis} crises · {doorCounts.actions} actions · {doorCounts.groups} groups
+          {items.length + actions.length} {t.entries_now}
         </span>
       </div>
 
-      {/* ── THE RULE, ON THE RECORD'S OWN FRONT PAGE ────────────────────────────────
-          Brian, 9 December: "you sure commons page and the wires and x=x all connected and
-          proper flow... it missing something bro... needs to be easy action for activists
-          grassroots and entities... not stats."
-          He was feeling two real faults. The Wire had no door anywhere on this page, and
-          x = x was only reachable from the masthead rail — three rooms a reader is handed
-          with no street between them. And the one thing the whole record is built on was
-          not said here in the record's own words.
-          So it stands once, in ink, in the record's hand, between the tally and the
-          pictures: the rule, who it is for, and the three doors onward. Type and marks, no
-          figures — a rule is not a statistic. ── */}
-      {!focused && <RecordTheRuleBand onAdd={() => openContribution(null)} />}
 
       {/* ── THE PICTURES — what people are doing and what is at risk, held up now that the
              reader knows what the record is made of. The space is held while it loads, so
@@ -758,24 +745,12 @@ export default function TogetherChangeClimate() {
             {showEntries && crises.length > 0 && (
               <section id="record-room-climate_crisis" data-record-kind="crisis" className="record-image-section px-4 lg:px-10 pt-9 pb-7 lg:pt-12 lg:pb-11">
                 <RecordSectionHeading title={t.crises} count={crises.length} tone="text-record-red" mark={RoomMarkCrisis} />
-                <RecordRoomAdd
-                  kind="climate_crisis"
-                  label="Add a crisis"
-                  ink="text-record-red"
-                  onAdd={openContribution}
-                />
                 <RecordEntryList items={crises} />
               </section>
             )}
             {showEntries && solutions.length > 0 && (
               <section id="record-room-solution" data-record-kind="solution" className="record-image-section px-4 lg:px-10 pt-9 pb-7 lg:pt-12 lg:pb-11">
                 <RecordSectionHeading title={t.solutions} count={solutions.length} tone="text-record-botanical" mark={RoomMarkSolution} />
-                <RecordRoomAdd
-                  kind="solution"
-                  label="Add a solution"
-                  ink="text-record-botanical"
-                  onAdd={openContribution}
-                />
                 <RecordEntryList items={solutions} />
               </section>
             )}
@@ -830,7 +805,6 @@ export default function TogetherChangeClimate() {
               actions={filteredActions}
               totalCount={actions.length}
               copy={t}
-              onAdd={openContribution}
             />
           </div>
         )}
@@ -847,7 +821,6 @@ export default function TogetherChangeClimate() {
                 source, so the record says carried, not checked — the same honesty every entry
                 here is held to, in the one line a reader actually needs. */}
             <p className="text-[11px] font-mono text-[#5a5246] leading-relaxed mb-3">Groups describe their own work. Contact the organiser to find out more.</p>
-            <RecordRoomAdd kind="group" label="Start a group" onAdd={openContribution} />
             <p className="text-[12px] text-[#5a5246] leading-[1.65] mt-2 mb-3">{t.groups_note}</p>
             {filteredGroups.length > 0 ? (
               <div className="space-y-2 md:grid md:grid-cols-2 md:gap-2.5 md:space-y-0">
@@ -962,6 +935,9 @@ export default function TogetherChangeClimate() {
         </div>
 
       </div>
+
+      {/* The entries come first. The rule closes the page without a second menu. */}
+      {!focused && <RecordTheRuleBand />}
 
       {showWireForm && (
         <NewsSubmitForm returnLabel="Back to the record" onClose={() => setShowWireForm(false)} />

@@ -1,5 +1,4 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import PeaceBell from '@/components/climate/PeaceBell';
 import ShareCardButton from '@/components/climate/ShareCardButton';
 import { buildRecordShareCard } from '@/components/climate/shareCardImage';
@@ -26,7 +25,6 @@ export default function RecordHomeDesktopVoice({ copy }) {
         </h1>
         <p className="record-header-type mx-auto mt-3 max-w-[54ch] text-sm leading-relaxed text-record-bone/85 lg:text-base">
           {copy.sub}
-          <Link to="/XEqualsX" className="record-home-principle">The principle behind it is <span translate="no">x = x</span> →</Link>
         </p>
         <div className="record-home-pass mt-3">
           <span className="record-header-type text-xs uppercase tracking-[0.12em] text-record-bone">{copy.service}</span>

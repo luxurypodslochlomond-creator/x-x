@@ -9,14 +9,13 @@
   #root .record-home-page .record-home-photographs { order: 4; }
   #root .record-home-page .record-home-reach { order: 5; }
   #root .record-home-page .record-home-tally { order: 6; }
-  /* Keep the rule after the tally, as authored, rather than letting its default
-     flex order insert a whole explanation between the opening and the room doors. */
-  #root .record-home-page .record-home-rule { order: 6; }
+  /* Rules close the page; they never interrupt the way from the doors to the entries. */
+  #root .record-home-page .record-home-rule { order: 8; }
   #root .record-home-page .record-entry-sections { order: 7; }
   #root .record-home-page .record-home-sections { order: 8; }
 
-  /* The phone has its own reading sequence: introduction, principle, quotation,
-     then a quiet utility row. No dateline or full-width sharing plate interrupts it. */
+  /* The phone opens with the introduction, quotation and a quiet utility row.
+     The principle already has its own door in the pinned masthead. */
   #root .record-home-page .record-home-voice { display: block; min-height: 0; padding: 1.25rem; }
   #root .record-home-page .record-home-voice-copy { display: flex; flex-direction: column; gap: 1rem; width: 100%; min-width: 0; margin: 0; }
   #root .record-home-page .record-home-title-block { display: block; width: 100%; min-width: 0; }
