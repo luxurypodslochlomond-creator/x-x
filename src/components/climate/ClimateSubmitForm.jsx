@@ -353,7 +353,7 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
                 kind={entryType === 'action' ? 'action' : entryType}
                 categories={categories.map(c => ({ id: c.id, label: c.label }))}
                 accept={['title', 'summary', 'details', 'source_name', 'source_url', 'source_author', 'source_date', 'category', 'country', 'region_rough']}
-                note="Paste a few sentences and their source link. We read the pasted words, not the linked page, and fill the answers below for you to check. You can also just write the answers yourself."
+                note="Paste the link and the words you have. We read only what you paste, never the page behind the link, and fill the lines below in for you to check."
                 onParsed={(f) => setForm(prev => entryType === 'action'
                   ? { ...prev, title: f.title || prev.title, description: f.details || f.summary || prev.description, country: f.country || prev.country }
                   : {
@@ -433,7 +433,10 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
                   <input value={form.title} onChange={e => set('title', e.target.value)} placeholder="e.g. Mangrove restoration, Cardigan Bay" className={fieldClass} />
                 </Field>
 
-                <Field label="Summary *" hint="One or two sentences — what and why. This is what most readers will see.">
+                {/* The hint used to repeat the placeholder word for word, so the screen said
+                    the same sentence twice under one box. A hint that only repeats the grey
+                    words above it is noise pretending to be help. */}
+                <Field label="Summary *" hint="This is what most readers will see.">
                   <textarea value={form.summary} onChange={e => set('summary', e.target.value)} placeholder="One or two sentences — what and why" rows={2} className={`${fieldClass} resize-none leading-relaxed`} />
                 </Field>
 
