@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { base44 } from '@/api/base44Client';
-import { Camera, Video, ImagePlus, X } from 'lucide-react';
+import { Camera, Video, X } from 'lucide-react';
 import { shrinkForWeb } from '@/components/climate/submit/shrinkPhoto';
 
 /* ── THE SHUTTER ──────────────────────────────────────────────────────────────────
@@ -93,12 +93,12 @@ export default function RecordShutter({ url, filmUrl, onTaken, onFilm, onCleared
         )}
         <div className="flex gap-2 mt-2">
           <button type="button" onClick={() => (url ? camera : film).current.click()} disabled={busy}
-            className="flex-1 flex items-center justify-center gap-1.5 border border-[#141210]/25 px-3 min-h-[44px] text-[11px] font-bold uppercase tracking-[0.08em] text-[#141210] active:bg-[#141210]/5 disabled:opacity-50">
+            className="flex-1 flex items-center justify-center gap-1.5 border border-[#141210]/25 px-3 min-h-[44px] text-[12px] font-bold text-[#141210] active:bg-[#141210]/5 disabled:opacity-50">
             {url ? <Camera className="w-4 h-4" /> : <Video className="w-4 h-4" />}
             {busy ? 'Sending…' : url ? 'Take another' : 'Film again'}
           </button>
           <button type="button" onClick={url ? onCleared : onFilmCleared} disabled={busy}
-            className="flex items-center justify-center gap-1.5 border border-[#141210]/25 px-3 min-h-[44px] text-[11px] font-bold uppercase tracking-[0.08em] text-[#6b6258] active:bg-[#141210]/5 disabled:opacity-50">
+            className="flex items-center justify-center gap-1.5 border border-[#141210]/25 px-3 min-h-[44px] text-[12px] font-bold text-[#6b6258] active:bg-[#141210]/5 disabled:opacity-50">
             <X className="w-4 h-4" />
             Remove
           </button>
@@ -111,24 +111,37 @@ export default function RecordShutter({ url, filmUrl, onTaken, onFilm, onCleared
 
   return (
     <div>
-      <div className="grid grid-cols-2 gap-2">
-        <button type="button" onClick={() => camera.current.click()} disabled={busy}
-          className="flex items-center justify-center gap-2 px-3 min-h-[56px] bg-[#141210] text-[#efe7d6] text-[12px] font-bold uppercase tracking-[0.06em] border-2 border-[#141210] active:bg-[#e2602a] active:text-[#141210] transition-colors disabled:opacity-50">
-          <Camera className="w-4 h-4" />
-          Photo
-        </button>
+      {/* ── ONE PLATE, NOT A ROW OF BUTTONS ────────────────────────────────────────
+          It was three boxes shouting in capitals — PHOTO · FILM · OR ONE ALREADY ON
+          THIS PHONE — stacked at the top of the sheet, which is the shape of a settings
+          panel, not a door. Brian, 10 December: "why does it feel not us and old tech."
+          That row was most of the answer.
+          So the thing a person actually came to do is one plate with the mark on it and a
+          sentence in the record's own voice, and the two quieter ways in sit under it as
+          words rather than as a second and third box. */}
+      <button type="button" onClick={() => camera.current.click()} disabled={busy}
+        className="w-full flex items-center gap-3.5 border-2 border-[#141210] bg-transparent px-4 py-4 text-left active:bg-[#141210]/5 transition-colors disabled:opacity-50">
+        <Camera className="w-7 h-7 shrink-0 text-[#b3261e]" strokeWidth={1.6} />
+        <span className="min-w-0">
+          <span className="block font-heading text-[17px] font-bold leading-[1.1] tracking-[-0.02em] text-[#141210]">
+            {busy ? 'Sending it…' : 'Point it at the thing'}
+          </span>
+          <span className="mt-1 block text-[12px] leading-[1.35] text-[#6b6258]">
+            A photograph, taken here, credited to you.
+          </span>
+        </span>
+      </button>
+      <div className="flex items-center justify-center gap-3 mt-0.5">
         <button type="button" onClick={() => film.current.click()} disabled={busy}
-          className="flex items-center justify-center gap-2 px-3 min-h-[56px] bg-transparent text-[#141210] text-[12px] font-bold uppercase tracking-[0.06em] border-2 border-[#141210] active:bg-[#141210] active:text-[#efe7d6] transition-colors disabled:opacity-50">
-          <Video className="w-4 h-4" />
-          Film
+          className="min-h-[44px] px-1 text-[12px] font-bold text-[#6b6258] underline decoration-[#141210]/25 underline-offset-4 active:text-[#141210] disabled:opacity-50">
+          Film it instead
+        </button>
+        <span aria-hidden="true" className="text-[#141210]/20">·</span>
+        <button type="button" onClick={() => library.current.click()} disabled={busy}
+          className="min-h-[44px] px-1 text-[12px] font-bold text-[#6b6258] underline decoration-[#141210]/25 underline-offset-4 active:text-[#141210] disabled:opacity-50">
+          One already on this phone
         </button>
       </div>
-      <button type="button" onClick={() => library.current.click()} disabled={busy}
-        className="w-full flex items-center justify-center gap-1.5 mt-2 px-3 min-h-[44px] text-[11px] font-bold uppercase tracking-[0.08em] text-[#6b6258] active:text-[#141210] disabled:opacity-50">
-        <ImagePlus className="w-4 h-4" />
-        Or one already on this phone
-      </button>
-      {busy && <p className="text-[12px] text-[#6b6258] mt-1">Sending it…</p>}
       {error && <p role="alert" className="text-[12px] font-bold text-[#b3261e] mt-2 leading-snug">{error}</p>}
       {inputs}
     </div>

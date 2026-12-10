@@ -467,19 +467,24 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
               </>
             ) : (
               <>
-                <Field label="Title *">
+                {/* ── ASKED AS A QUESTION, NOT AS A FIELD ────────────────────────────
+                    "Title *" and "Summary *" are the names of columns in a table, and an
+                    asterisk is a demand. Brian, 10 December: "why does it feel not us and
+                    old tech." A form that addresses a person in the record's own voice asks
+                    them something; it does not label them a field. */}
+                <Field label="Name it in a line">
                   <input value={form.title} onChange={e => set('title', e.target.value)} placeholder="e.g. Mangrove restoration, Cardigan Bay" className={fieldClass} />
                 </Field>
 
                 {/* The hint used to repeat the placeholder word for word, so the screen said
                     the same sentence twice under one box. A hint that only repeats the grey
                     words above it is noise pretending to be help. */}
-                <Field label="Summary *" hint="This is what most readers will see.">
+                <Field label="Say what happened" hint="This is the line most readers will see.">
                   <textarea value={form.summary} onChange={e => set('summary', e.target.value)} placeholder="One or two sentences — what and why" rows={2} className={`${fieldClass} resize-none leading-relaxed`} />
                 </Field>
 
                 <details className="contribution-optional">
-                  <summary>More detail, if you want</summary>
+                  <summary>Say more, if you want to</summary>
                   <div><Field label="More details">
                     <textarea value={form.details} onChange={e => set('details', e.target.value)} placeholder="How it works, evidence, who's involved" rows={4} className={`${fieldClass} resize-none leading-relaxed`} />
                   </Field></div>
@@ -537,10 +542,10 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
               </p>
             )}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <Field label="Your name *">
+              <Field label="Your name">
                 <input value={form.submitter_name} onChange={e => set('submitter_name', e.target.value)} placeholder="Your name" className={fieldClass} />
               </Field>
-              <Field label="Your email *">
+              <Field label="Your email">
                 <input type="email" value={form.submitter_email} onChange={e => set('submitter_email', e.target.value)} placeholder="you@example.org" className={fieldClass} />
               </Field>
             </div>

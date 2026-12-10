@@ -1,7 +1,18 @@
 /* Both contribution doors share one sheet, with the originating room always named. */
 .record-contribution { --font-heading: var(--font-record-ui); position: fixed; inset: 0; z-index: 100; display: flex; align-items: flex-end; font-family: var(--font-record-ui); color: rgb(var(--record-ink)); }
 .record-contribution .record-veil { position: absolute; inset: 0; background: rgb(var(--record-ink) / .36); }
-.record-contribution .record-sheet { position: relative; width: 100%; max-height: calc(100vh - 3.5rem); max-height: calc(100dvh - 3.5rem); overflow-y: auto; overscroll-behavior: contain; background: rgb(var(--record-paper)); border-top: 3px solid rgb(var(--record-kind-ink, var(--record-mark))); scrollbar-gutter: stable; }
+.record-contribution .record-sheet { position: relative; width: 100%; max-height: calc(100vh - 3.5rem); max-height: calc(100dvh - 3.5rem); overflow-y: auto; overscroll-behavior: contain; background: rgb(var(--record-paper)); border-top: 3px solid rgb(var(--record-kind-ink, var(--record-mark))); scrollbar-gutter: stable; animation: record-sheet-rise .18s cubic-bezier(.2, .9, .25, 1); }
+
+/* ── THE SHEET ARRIVES, IT DOES NOT JUST APPEAR ──────────────────────────────────
+   Brian, 10 December: "I clicked it and it was stuck a bit… then this came." Part of that
+   was the bundle being fetched at the tap (fixed at the door), and part was this: the
+   sheet was simply there on the next frame, so the eye read the gap as a hang. A hundred
+   and eighty milliseconds of rise says the thing was opened rather than that the page
+   stalled. Short enough that nobody waits for it. */
+@keyframes record-sheet-rise { from { transform: translateY(18px); opacity: .35; } to { transform: translateY(0); opacity: 1; } }
+@keyframes record-veil-in { from { opacity: 0; } to { opacity: 1; } }
+.record-contribution .record-veil { animation: record-veil-in .18s ease-out; }
+@media (prefers-reduced-motion: reduce) { .record-contribution .record-sheet, .record-contribution .record-veil { animation: none; } }
 .contribution-header { position: sticky; top: 0; z-index: 20; background: rgb(var(--record-paper)); padding: .35rem 1.25rem 0; border-bottom: 1px solid rgb(var(--record-ink) / .14); }
 .contribution-location { display: flex; align-items: center; justify-content: space-between; gap: .75rem; font-size: .6875rem; color: rgb(var(--record-muted)); }
 .contribution-location > span { max-width: 55%; line-height: 1.5; }

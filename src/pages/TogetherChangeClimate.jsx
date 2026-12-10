@@ -5,7 +5,7 @@ import { createPageUrl } from '@/utils';
 import { base44 } from '@/api/base44Client';
 import { Globe, Droplets, Leaf, Sun, Waves, TreePine, Recycle, Zap, MapPin, Bird, Fish, Sprout, CloudRain, Wind, ArrowRight, X, Plus, Users } from 'lucide-react';
 import RecordActionsSection from '@/components/climate/RecordActionsSection';
-import ClimateSubmitForm from '@/components/climate/ClimateSubmitDoor';
+import ClimateSubmitForm, { prefetchSubmitForm } from '@/components/climate/ClimateSubmitDoor';
 import NewsSubmitForm from '@/components/climate/NewsSubmitDoor';
 import { useClimateCategories } from '@/hooks/useClimateCategories';
 import ClimateImpactBar from '@/components/climate/ClimateImpactBar';
@@ -209,6 +209,9 @@ export default function TogetherChangeClimate() {
     setSubmitType(type);
     setShowSubmit(true);
   };
+  // The editor is fetched while the page is being read, so the tap opens on the question
+  // rather than on a pause. See prefetchSubmitForm for why.
+  useEffect(() => { prefetchSubmitForm(); }, []);
   const [isOffline, setIsOffline] = useState(typeof navigator !== 'undefined' && !navigator.onLine);
   const contentRef = useRef(null);
 
