@@ -18,7 +18,7 @@ export default function XEqualsXTheMaths() {
           </details>
         </header>
         <XEqualsXMathsRows />
-        <p className="covenant-maths-scope">This models repeated deductions from a fixed amount. Songs, attention and human dignity do not shrink by this formula. Real operating costs still need accounting for.</p>
+        <p className="covenant-maths-scope">This models repeated deductions from a fixed amount. Songs, attention and people are not a fixed amount, and nothing here can measure a person. Real operating costs still need accounting for.</p>
       </div>
     </section>
   );

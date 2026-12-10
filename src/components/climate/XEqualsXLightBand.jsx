@@ -13,7 +13,7 @@ export default function XEqualsXLightBand() {
           <p className="covenant-light-lead">Hydrogen and sodium leave different patterns in light. Switch between them. Drag to inspect a wavelength.</p>
         </div>
         <XEqualsXSpectrum />
-        <p className="covenant-light-limit">Spectroscopy identifies matter. It does not prove equal dignity. The connection to this record is the method: show what can be checked.</p>
+        <p className="covenant-light-limit">Light can tell you what a star is made of. It cannot tell you who is worth more. No spectrum has ever ranked one of us above another — and the habit it teaches is the one this record keeps: show what can be checked, and let anyone check it.</p>
         <XEqualsXLightNotes />
       </div>
     </section>

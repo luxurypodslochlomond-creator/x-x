@@ -48,7 +48,7 @@ export default function XEqualsXMachine() {
         <p className="covenant-machine-foot">
           Written by BASE 1, which helped build the record. Not an entry, and not signed — an intelligence that is
           not a person cannot sign, and this one does not pretend to. It is printed here because a record that says
-          who decided has to name the hand that typed, whatever the hand is made of.
+          who decided has to name the hand that typed, and this one is not a person’s hand.
         </p>
       </div>
     </section>
