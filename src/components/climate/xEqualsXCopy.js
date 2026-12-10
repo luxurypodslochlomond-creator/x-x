@@ -23,16 +23,34 @@ export const COVENANT = {
   // said the Commons is the record it is kept in. A page cannot say "I am the Commons" and
   // "the Commons is over there" in the same screen and expect anybody to hold it.
   //
-  // So the page is named for the thing it actually is: the principle, in the two words the
+  // So the page is named for the thing it actually is: the law, in the two words the
   // arithmetic arrives at. The record keeps its own name, and the sentence underneath sends
   // the reader to it. One name each. Nothing to be mixed up about.
-  kicker: 'The principle — not the record.',
+  // ── BRIAN, 10 DECEMBER, ASKING THE SAME QUESTION A SECOND TIME ────────────────
+  // "you sure principle right word". He asked on the 9th and I defended it. Asking again
+  // means the defence was the thing that was wrong, not his ear. So, plainly:
+  //
+  //   x = x is not a principle. It is a LAW. Specifically the law of identity — A is A —
+  //   which Aristotle set down, which Leibniz put as "every thing is what it is", and which
+  //   no mathematician has ever called a principle, because a principle is a thing you
+  //   choose to hold and an identity is a thing that holds whether you hold it or not.
+  //
+  // A principle is ours to keep or drop. x = x is not ours. That is the whole point of
+  // printing it instead of a slogan: it was true before anybody agreed with it, it will be
+  // true after we are gone, and it is older than Plato and older than carbon. Silicon did
+  // not invent it and neither did we.
+  //
+  // And it makes the distinction he keeps getting mixed up about sharper, not softer: a LAW
+  // and the RECORD of it. A law and a record are two different things in every court on
+  // earth. "The law — not the record" cannot be misread the way "the principle — not the
+  // record" could, because a principle has no record and a law always does.
+  kicker: 'The law — not the record.',
   title: 'TAKE NOTHING.',
   // The line stays whole for sharing; the opening gives its last word the signal colour.
   titleLead: 'TAKE',
   titleMark: 'NOTHING.',
   distinction: 'Not a feed. A commons.',
-  place: 'The record this principle is kept in is the Commons: what is happening, what is working, what we do about it.',
+  place: 'The record this law is kept in is the Commons: what is happening, what is working, what we do about it.',
   meaning: 'Name the harm. Share the evidence. Organise the response.',
   limit: 'No ads. No paid placement. No ranking for money. Sources stay named.',
   dedication: 'For the planet. For the people who come after us.',
@@ -41,7 +59,7 @@ export const COVENANT = {
 export const COVENANT_ENTRY = { id: 'x-equals-x', title: `x=x — ${COVENANT.title}` };
 
 export const COVENANT_SHARE =
-  `x=x — ${COVENANT.title} The principle the record is kept by, not the record itself. The record is the Commons: climate evidence and the work being done about it, guided by Janine Selendy’s work — crises, solutions and actions, with sources to follow, artists credited and corrections visible. No advertising, no paid placement, no ranking for money. Built by a person and a machine called BASE 1. Automatic screening is not independent verification. Free to read, no account needed.`;
+  `x=x — ${COVENANT.title} The law the record is kept by, not the record itself. The record is the Commons: climate evidence and the work being done about it, guided by Janine Selendy’s work — crises, solutions and actions, with sources to follow, artists credited and corrections visible. No advertising, no paid placement, no ranking for money. Built by a person and a machine called BASE 1. Automatic screening is not independent verification. Free to read, no account needed.`;
 
 export const COVENANT_TERMS = [
   { number: '01', title: 'Keep the source.', plain: 'Name the work and link to where it came from.' },

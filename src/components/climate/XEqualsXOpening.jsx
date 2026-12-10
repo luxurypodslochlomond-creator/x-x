@@ -19,9 +19,11 @@ export default function XEqualsXOpening() {
         </p>
         {/* ── WHERE THE PRINCIPLE LIVES ─────────────────────────────────────────────
             One sentence, in the first screen of a phone, so a reader is never left holding
-            the record's name and wondering which page they are on. x = x is the principle;
+            the record's name and wondering which page they are on. x = x is the law;
             the Commons is the record it is kept in; the sentence then says, in words a child
-            can carry, what the record is for. */}
+            can carry, what the record is for. A law, not a principle, and not a slogan:
+            A is A is older than Plato and older than carbon, and it is not ours to keep or
+            drop — which is exactly why it is printed rather than promised. */}
         <p className="covenant-place-line">
           {COVENANT.place}{' '}
           <a href="#the-maths" className="covenant-maths-jump">Why it is an equation ↓</a>
