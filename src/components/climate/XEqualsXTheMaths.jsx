@@ -103,8 +103,10 @@ export default function XEqualsXTheMaths() {
             Take nothing is a setting for attention too: no ranking, no feed tuned to what
             holds you. */}
         <p className="covenant-maths-prose">
-          And it isn’t only things that get carried this way. Attention does. Each hand takes a
-          little of what’s left and passes on the rest, and the rest is what the next one gets.
+          And it isn’t only things that get carried this way. Attention does, and faster. What
+          drops out first is the part that made it worth having: who said it, and what they
+          weren’t sure about. What gets passed on is the certainty — and the certainty is what
+          the next one gets.
         </p>
 
         <p className="covenant-maths-turn">
