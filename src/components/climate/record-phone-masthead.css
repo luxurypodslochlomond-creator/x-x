@@ -1,15 +1,5 @@
-/* ── THE PHONE'S MASTHEAD: THREE BANDS, EACH ONE A DRAWING ────────────────────
-   Brian, 10 December: "too big on mobile, loses Explore coolasfuck symbol… hints all over
-   place… crisis etc feel old, not coolasfuck."
-
-   The fault was never the size of one row. It was that four registers of CONTROLS sat
-   above the painting — a house icon, a word for the tongue, "Reading largest", the word
-   "Explore", five door cells with the covenant wedged between them, then three coloured
-   tabs with a sentence under each. Seven destinations and five labels before the picture.
-
-   Now: the sentence, the pivot line (register · tongue · rule · x = x · rule · Explore's
-   drawing), the four doors, the three rooms. Every mark is the record's own; the only
-   words on the pivot line are the tongue's name and the covenant. */
+/* Phone only: a genuinely centred drawn mark, then one continuous row of doors.
+   The language door uses the same solid ink, red gesture and scale as its neighbours. */
 
 @media screen and (max-width: 639px) {
   .climate-record .record-phone-masthead {
@@ -17,138 +7,87 @@
     font-family: var(--font-record-ui);
   }
 
-  /* ── 2. THE PIVOT LINE ─────────────────────────────────────────────────────
-     Five marks, one size, one ink. x = x is the pivot, and the two hairlines running out
-     of it are what make it one: the register on the left, the index on the right. */
+  /* Equal wings cannot move x=x when a label or language changes. */
   .record-phone-tools {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
-    flex-wrap: nowrap;
-    gap: .3rem;
-    min-height: 38px;
-    padding: 0 .6rem;
+    min-height: 44px;
+    padding-inline: .6rem;
+    border-bottom: 1px solid rgb(var(--record-ink) / .14);
   }
-  /* Nothing on this line may wrap: a control that breaks in two reads as broken. */
-  .record-phone-tools > * { flex: none; white-space: nowrap; }
-
-  .record-phone-home {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 38px;
-    color: rgb(var(--record-ink));
-    text-decoration: none;
-    touch-action: manipulation;
-  }
-  .record-phone-home svg { width: 20px; height: 20px; display: block; }
-
-  .record-phone-tools .rec-tongue-mark {
-    display: inline-flex;
-    align-items: center;
-    gap: .24rem;
-    height: 38px;
-    padding: 0;
-    color: rgb(var(--record-ink));
-  }
-  .record-phone-tools .rec-tongue-mark svg { width: 15px; height: 15px; }
-  .record-phone-tools .rec-tongue-name {
-    max-width: 4.6rem;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-family: var(--font-record-ui);
-    font-size: 10.5px;
-    font-weight: 500;
-    letter-spacing: .01em;
-    text-transform: none;
-  }
-
-  /* The two rules that hold the covenant in the centre of the glass. */
-  .record-phone-pivot {
-    flex: 1 1 auto;
-    min-width: 10px;
-    height: 1px;
-    background: rgb(var(--record-ink) / .18);
-  }
-  .record-phone-mark {
-    font-family: var(--font-record-ui);
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: .05em;
-    line-height: 1;
-    color: rgb(var(--record-mark));
-    text-decoration: none;
-  }
-
-  /* ── EXPLORE IS THE DRAWING, NOT THE WORD ───────────────────────────────────
-     It was set as the word with an arrow after it, sitting at the end of a line of
-     settings, which made the record's whole index look like a "more" link. The four
-     squares are the drawing it has always had on the desk. */
+  .record-phone-home,
+  .record-phone-mark,
   .record-phone-explore {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 32px;
-    height: 38px;
+    min-height: 44px;
     padding: 0;
     border: 0;
     background: transparent;
     color: rgb(var(--record-ink));
-    -webkit-tap-highlight-color: transparent;
+    text-decoration: none;
     touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
-  .record-phone-explore svg { width: 20px; height: 20px; display: block; }
+  .record-phone-home { justify-self: start; width: 44px; }
+  .record-phone-mark { justify-self: center; min-width: 80px; color: rgb(var(--record-mark)); }
+  .record-phone-explore { justify-self: end; width: 44px; }
+  .record-phone-home svg,
+  .record-phone-explore svg { display: block; width: 26px; height: 26px; }
+  .record-phone-mark svg { display: block; width: 64.6px; height: 21.42px; }
   .record-phone-explore[aria-expanded="true"] { color: rgb(var(--record-mark)); }
-
   .record-phone-tools :is(a, button):focus-visible {
     outline: 2px solid rgb(var(--record-mark));
     outline-offset: -2px;
   }
   .record-phone-tools :is(a, button):active { opacity: .5; transition: none; }
 
-  /* ── 3. THE FOUR DOORS, AS A SHEET OF PLATES ───────────────────────────────
-     Four equal cells on bone, a hairline between each pair, the printed mass above its
-     word. No covenant in the middle of them: the mark was taking the width the doors
-     needed to be legible, which is what made the row read as smudges. */
+  /* Drawings lead; every caption, including the chosen tongue, shares a baseline. */
   .record-phone-index {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     align-items: stretch;
-    background: rgb(var(--record-bone));
+    background: rgb(var(--record-paper));
     border-bottom: 1px solid rgb(var(--record-ink) / .14);
   }
-  .record-phone-index .record-phone-index-door {
-    flex: 1 1 0;
-    min-width: 0;
+  .record-phone-index > .rec-art-door-wrap { display: flex; min-width: 0; }
+  .record-phone-index .rec-art-door {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: .28rem;
-    padding: .42rem .08rem .36rem;
+    gap: .2rem;
+    width: 100%;
+    min-width: 0;
+    min-height: 56px;
+    padding: .2rem .08rem .3rem;
     border: 0;
     border-radius: 0;
     background: transparent;
+    color: rgb(var(--record-ink));
     text-decoration: none;
-    -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
   }
-  .record-phone-index .record-phone-index-door + .record-phone-index-door {
-    border-left: 1px solid rgb(var(--record-ink) / .13);
-  }
-  .record-phone-index .record-phone-index-door .rec-art-drawing { line-height: 0; color: rgb(var(--record-ink)); }
-  .record-phone-index .record-phone-index-door .rec-art-drawing svg { width: 26px; height: 26px; display: block; }
-  .record-phone-index .record-phone-index-door .rec-art-caption {
+  .record-phone-index .rec-art-drawing { display: grid; place-items: center; width: 30px; height: 30px; line-height: 0; }
+  .record-phone-index .rec-art-drawing svg { display: block; width: 30px; height: 30px; }
+  .record-phone-index .rec-art-caption {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
     font-family: var(--font-record-ui);
-    font-size: 8px;
+    font-size: 9px;
     font-weight: 700;
-    letter-spacing: .13em;
-    line-height: 1;
+    letter-spacing: .08em;
+    line-height: 1.15;
     text-transform: uppercase;
-    color: rgb(var(--record-ink));
     white-space: nowrap;
+    color: rgb(var(--record-ink));
   }
-  .record-phone-index-door:active { background: rgb(var(--record-ink) / .05); transition: none; }
-  .record-phone-index-door:focus-visible { outline: 2px solid rgb(var(--record-mark)); outline-offset: -2px; }
+  .record-phone-index .rec-art-door:active { background: rgb(var(--record-ink) / .05); transition: none; }
+  .record-phone-index .rec-art-door:focus-visible { outline: 2px solid rgb(var(--record-mark)); outline-offset: -2px; }
+  .record-phone-index .rec-art-door-active .rec-art-caption { color: rgb(var(--record-mark)); }
 
   /* ── 4. THE THREE ROOMS, AS THE RECORD'S OWN BACKBONE ──────────────────────
      They were coloured tabs with a 2px rule over each and a sentence under each — three

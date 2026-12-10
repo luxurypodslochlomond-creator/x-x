@@ -47,7 +47,7 @@ const nameFor = (code) => {
 // opened by the same click. No measurement, no second code path, no top layer to disagree
 // with the page underneath. A list of every tongue on Earth that sometimes declines to
 // appear is not a list of every tongue on Earth.
-export default function TonguePicker({ lang, detected, onChange, tone = 'paper', size = 44, inline = false }) {
+export default function TonguePicker({ lang, detected, onChange, tone = 'paper', size = 44, inline = false, solidMark = false }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [otherOpen, setOtherOpen] = useState(false);
@@ -191,7 +191,7 @@ export default function TonguePicker({ lang, detected, onChange, tone = 'paper',
           ? `rec-tongue-mark touch-manipulation ${open ? 'rec-tongue-mark-on' : ''}`
           : `rec-art-door w-full touch-manipulation ${open ? 'rec-art-door-active' : ''}`}
       >
-        <span className={inline ? 'block shrink-0' : 'rec-art-drawing'} aria-hidden="true"><MarkTongue size={size} /></span>
+        <span className={inline ? 'block shrink-0' : 'rec-art-drawing'} aria-hidden="true"><MarkTongue size={size} solid={solidMark} /></span>
         {/* One line, because the rail is now ten marks in two equal rows and a two-line
             caption in one cell would make the second row taller than the first. The name
             of the tongue is the one thing worth the space; that it was chosen for you is

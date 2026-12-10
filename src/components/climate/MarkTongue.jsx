@@ -23,7 +23,13 @@ const BASE = {
   strokeLinejoin: 'round',
 };
 
-export default function MarkTongue({ size = 26, className = '' }) {
+export default function MarkTongue({ size = 26, className = '', solid = false }) {
+  if (solid) return (
+    <svg viewBox="0 0 40 40" width={size} height={size} className={className} aria-hidden="true">
+      <path d="M3 13Q20 3 37 13L33 23Q20 35 7 23Z" fill="currentColor" />
+      <path d="M15 20H25V29A5 5 0 0 1 15 29Z" fill="currentColor" className="text-record-mark" />
+    </svg>
+  );
   return (
     <svg {...BASE} width={size} height={size} className={className} aria-hidden="true">
       {/* the upper lip */}
