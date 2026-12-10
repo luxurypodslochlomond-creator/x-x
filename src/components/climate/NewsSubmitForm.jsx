@@ -10,6 +10,7 @@ import RecordSheet from '@/components/climate/submit/RecordSheet';
 import KindMarks from '@/components/climate/submit/KindMarks';
 import { useBodyScrollLock } from '@/hooks/useBodyScrollLock';
 import ContributionHeader from '@/components/climate/submit/ContributionHeader';
+import RecordShutter from '@/components/climate/submit/RecordShutter';
 import ContributionReceipt from '@/components/climate/submit/ContributionReceipt';
 
 // Sending an entry to the wire. The source is not an optional extra here — it is the
@@ -36,7 +37,7 @@ export default function NewsSubmitForm({ onClose, onSent, initialKind, returnLab
   const [form, setForm] = useState({
     headline: '', what_changed: '', kind: ['emergency', 'milestone', 'initiative'].includes(initialKind) ? initialKind : 'initiative', when_label: '', where_label: '', country: '',
     publisher_type: 'news_media', source_name: '', source_url: '', source_author: '', corroborating_source: '',
-    replicable: '', image_url: '', image_credit: '', submitter_name: '', submitter_email: '',
+    replicable: '', image_url: '', film_url: '', image_credit: '', submitter_name: '', submitter_email: '',
   });
   const [step, setStep] = useState(0);
   const [honeypot, setHoneypot] = useState('');
@@ -44,6 +45,12 @@ export default function NewsSubmitForm({ onClose, onSent, initialKind, returnLab
   const [sent, setSent] = useState(false);
   const [published, setPublished] = useState(false);
   const [error, setError] = useState('');
+
+  // True when the picture or film came from this phone's own shutter. It is how the record
+  // knows whose hand to credit, and it is never asked for and never guessed.
+  const [photoByHand, setPhotoByHand] = useState(false);
+  // The story as it was sent, kept so the receipt can hand back a card made from it.
+  const [sentEntry, setSentEntry] = useState(null);
 
   const set = (k, v) => setForm(f => ({ ...f, [k]: v }));
 
@@ -91,8 +98,17 @@ export default function NewsSubmitForm({ onClose, onSent, initialKind, returnLab
 
     setSubmitting(true);
     try {
-      const res = await base44.functions.invoke('climateSubmitReview', { type: 'news', data: form });
+      // The credit is never asked for and never guessed: a picture taken here belongs to the
+      // hand that took it, exactly as it does on the record's own doors.
+      const data = {
+        ...form,
+        ...(photoByHand && form.image_url && form.submitter_name.trim()
+          ? { image_credit: `Photograph by ${form.submitter_name.trim()}` }
+          : {}),
+      };
+      const res = await base44.functions.invoke('climateSubmitReview', { type: 'news', data });
       setPublished(res?.data?.status === 'published');
+      setSentEntry({ ...data, id: res?.data?.id });
       setSent(true);
     } catch (err) {
       // The record's own words, not ours — the same repair the record's own door had. The
@@ -106,7 +122,7 @@ export default function NewsSubmitForm({ onClose, onSent, initialKind, returnLab
   };
 
   if (sent) {
-    return <ContributionReceipt kind={recordKindOf(form.kind)} wire published={published} returnLabel={returnLabel} onClose={() => { onSent?.(); onClose?.(); }} />;
+    return <ContributionReceipt kind={recordKindOf(form.kind)} wire published={published} entry={sentEntry} returnLabel={returnLabel} onClose={() => { onSent?.(); onClose?.(); }} />;
   }
 
   return (
@@ -182,11 +198,31 @@ export default function NewsSubmitForm({ onClose, onSent, initialKind, returnLab
               <textarea value={form.replicable} onChange={e => set('replicable', e.target.value)} placeholder="e.g. The seed-bag method and the two permits they needed" rows={4} className={`${fieldClass} resize-none leading-relaxed`} />
             </Field>
 
+            {/* ── THE SAME PLATE AS THE THREE DOORS ────────────────────────────────
+                Brian, 10 December: "this work everywhere else needed bro?" It did not.
+                The Wire is the surface that travels furthest, and it was still asking a
+                person standing in front of the thing for a photo LINK — so the only
+                picture they could give was somebody else's, which is the one thing this
+                record's own terms forbid. Same plate, same rule, same credit. */}
+            <Field label="Show it" hint="Optional. A photograph or a short film taken here — it goes on the story credited to you.">
+              <RecordShutter
+                url={form.image_url}
+                filmUrl={form.film_url}
+                onTaken={(taken) => { set('image_url', taken); setPhotoByHand(true); }}
+                onCleared={() => { set('image_url', ''); setPhotoByHand(false); }}
+                onFilm={(taken) => set('film_url', taken)}
+                onFilmCleared={() => set('film_url', '')}
+              />
+            </Field>
+
             <details className="contribution-optional">
-              <summary>A photo link · optional</summary>
+              <summary>A picture or film from somewhere else · if you have one</summary>
               <div className="space-y-3">
-                <Field label="Photo link" hint="You do not need a photo to send an update. Only share a picture you have permission to publish. Its link will be public if published.">
+                <Field label="A picture from somewhere else" hint="Only a picture you have permission to publish. Its link will be public if published.">
                   <input type="url" value={form.image_url} onChange={e => set('image_url', e.target.value)} placeholder="https://…" className={fieldClass} />
+                </Field>
+                <Field label="A film from somewhere else" hint="Optional. A YouTube link, or a direct video file. It plays only when a reader taps it.">
+                  <input value={form.film_url} onChange={e => set('film_url', e.target.value)} placeholder="https://…" className={fieldClass} />
                 </Field>
                 <Field label="Picture credit" hint="Who made the picture, and where it came from. The credit stays with it.">
                   <input value={form.image_credit} onChange={e => set('image_credit', e.target.value)} placeholder="Source · photographer" className={fieldClass} />

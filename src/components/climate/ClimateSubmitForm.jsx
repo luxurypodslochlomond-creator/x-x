@@ -119,6 +119,9 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [published, setPublished] = useState(false);
+  // The entry as it was sent, kept so the receipt can hand back a card made from the thing
+  // itself rather than from a guess at it.
+  const [sent, setSent] = useState(null);
   const [error, setError] = useState('');
   const [honeypot, setHoneypot] = useState(''); // hidden bot trap — humans never see this
   // True when the picture came from this phone's own shutter. It is not decoration: the
@@ -248,27 +251,27 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
       // A group carries its own fields and no entry_type at all: a gathering is not a
       // solution, a crisis or an action, and filing it as one would be the small lie that
       // makes the rest of the record harder to believe.
-      const res = await base44.functions.invoke('climateSubmitReview', {
-        type: entryType,
-        data: isGroup
-          ? written({
-              name: form.name, topic: form.topic, region: form.region,
-              description: form.description, contact_email: form.contact_email,
-              category: form.group_category || null,
-              submitter_name: form.submitter_name, submitter_email: form.submitter_email,
-            })
-          : {
-              ...written(form),
-              entry_type: entryType,
-              // ── A PICTURE CARRIES THE HAND THAT TOOK IT ─────────────────────────────
-              // The credit is never asked for and never guessed: if the photograph came
-              // from this phone's shutter, the record prints the name the sender gave, so
-              // the picture and the person cannot come apart on the page.
-              ...(photoByHand && form.image_url && form.submitter_name.trim()
-                ? { image_credit: `Photograph by ${form.submitter_name.trim()}` }
-                : {}),
-            }
-      });
+      // The entry as it is about to be sent, held so the receipt can make a card from the
+      // thing itself rather than from a second guess at it.
+      const sentData = isGroup
+        ? written({
+            name: form.name, topic: form.topic, region: form.region,
+            description: form.description, contact_email: form.contact_email,
+            category: form.group_category || null,
+            submitter_name: form.submitter_name, submitter_email: form.submitter_email,
+          })
+        : {
+            ...written(form),
+            entry_type: entryType,
+            // ── A PICTURE CARRIES THE HAND THAT TOOK IT ─────────────────────────────
+            // The credit is never asked for and never guessed: if the photograph came
+            // from this phone's shutter, the record prints the name the sender gave, so
+            // the picture and the person cannot come apart on the page.
+            ...(photoByHand && form.image_url && form.submitter_name.trim()
+              ? { image_credit: `Photograph by ${form.submitter_name.trim()}` }
+              : {}),
+          };
+      const res = await base44.functions.invoke('climateSubmitReview', { type: entryType, data: sentData });
       // Kept only once the record has actually taken it, so a person whose send failed is
       // never remembered as somebody who gave something they did not.
       try {
@@ -280,6 +283,7 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
         // Storage refused. They type it again next time; nothing else changes.
       }
       setPublished(res?.data?.status === 'published');
+      setSent(isGroup ? null : { ...sentData, id: res?.data?.id });
       setSubmitted(true);
     } catch (err) {
       // The record's own refusal, in the record's own words. The door has a turnstile and
@@ -294,7 +298,7 @@ export default function ClimateSubmitForm({ onClose, initialCategory, initialTyp
   };
 
   if (submitted) {
-    return <ContributionReceipt kind={recordKindOf(entryType)} onClose={onClose} published={published} />;
+    return <ContributionReceipt kind={recordKindOf(entryType)} onClose={onClose} published={published} entry={sent} />;
   }
 
   // ── THE FOUR FORKS WEAR THE SAME HAND AS THE DOORS ──────────────────────────────
