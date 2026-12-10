@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { base44 } from '@/api/base44Client';
-import { Camera, Video, X } from 'lucide-react';
+import { MarkPhoto, MarkFilm, MarkClear } from '@/components/climate/marks/CaptureMarks';
 import { shrinkForWeb } from '@/components/climate/submit/shrinkPhoto';
 
 /* ── THE SHUTTER ──────────────────────────────────────────────────────────────────
@@ -94,12 +94,12 @@ export default function RecordShutter({ url, filmUrl, onTaken, onFilm, onCleared
         <div className="flex gap-2 mt-2">
           <button type="button" onClick={() => (url ? camera : film).current.click()} disabled={busy}
             className="flex-1 flex items-center justify-center gap-1.5 border border-[#141210]/25 px-3 min-h-[44px] text-[12px] font-bold text-[#141210] active:bg-[#141210]/5 disabled:opacity-50">
-            {url ? <Camera className="w-4 h-4" /> : <Video className="w-4 h-4" />}
+            {url ? <MarkPhoto size={15} /> : <MarkFilm size={15} />}
             {busy ? 'Sending…' : url ? 'Take another' : 'Film again'}
           </button>
           <button type="button" onClick={url ? onCleared : onFilmCleared} disabled={busy}
             className="flex items-center justify-center gap-1.5 border border-[#141210]/25 px-3 min-h-[44px] text-[12px] font-bold text-[#6b6258] active:bg-[#141210]/5 disabled:opacity-50">
-            <X className="w-4 h-4" />
+            <MarkClear size={15} />
             Remove
           </button>
         </div>
@@ -121,10 +121,22 @@ export default function RecordShutter({ url, filmUrl, onTaken, onFilm, onCleared
           words rather than as a second and third box. */}
       <button type="button" onClick={() => camera.current.click()} disabled={busy}
         className="w-full flex items-center gap-3.5 border-2 border-[#141210] bg-transparent px-4 py-4 text-left active:bg-[#141210]/5 transition-colors disabled:opacity-50">
-        <Camera className="w-7 h-7 shrink-0 text-[#b3261e]" strokeWidth={1.6} />
+        {/* ── OUR OWN MARK, NOT A BORROWED GLYPH ──────────────────────────────────
+            Brian, 10 December: "you stole the camera icon coolasfuck." It was a stock
+            outline from a library, drawn by a different hand to every other mark on
+            this record. This one is a solid mass with one part in the red, cut the way
+            the four rooms are cut. */}
+        <MarkPhoto size={30} className="shrink-0 text-[#141210]" />
         <span className="min-w-0">
+          {/* ── AND NOT "POINT IT AT THE THING" ─────────────────────────────────────
+              Brian, 10 December: "why say point at a thing bro, sounds like we're not
+              interested and not know what this is all about." He is right. "Point it"
+              is an instruction on a fence. What a person is doing here is putting the
+              thing itself on the record, in their own hand, so it cannot be argued
+              with later — which is the whole reason this record exists. The words say
+              that now, in the record's own phrase. */}
           <span className="block font-heading text-[17px] font-bold leading-[1.1] tracking-[-0.02em] text-[#141210]">
-            {busy ? 'Sending it…' : 'Point it at the thing'}
+            {busy ? 'Sending it…' : 'Show the thing itself'}
           </span>
           <span className="mt-1 block text-[12px] leading-[1.35] text-[#6b6258]">
             A photograph, taken here, credited to you.
