@@ -11,8 +11,10 @@ import '@/components/climate/x-equals-x-maths.css';
 // It is not how we talk, and a page arguing against being spoken at cannot afford to
 // sound like the thing it is arguing against.
 //
-// So: short lines. Plain words. Somebody makes a thing and gives it away, and nobody in
-// the story is a villain — that is the point, and it is said like that. The arithmetic
+// So: short lines. Plain words. Somebody makes a thing and gives it away, and nobody stole
+// it — that is the point, and it is said like that. (It used to be said as "nobody in this
+// story is a villain", which asked for a story and a cast before showing a fact; the words
+// came off on 10 December.) The arithmetic
 // then gets one dark plate of its own, because a page that never changes gear is a page
 // nobody remembers, and this is the one moment the record stops talking and shows you
 // the working.
@@ -23,17 +25,23 @@ export default function XEqualsXTheMaths() {
     <section id="the-maths" className="covenant-maths" aria-labelledby="maths-heading">
       <div className="covenant-maths-inner">
         <p className="covenant-maths-kicker">The arithmetic · why the mark is an equation</p>
-        <h2 id="maths-heading">Nobody in this story is a villain.</h2>
+        {/* ── NO STORY, NO CAST ───────────────────────────────────────────────────
+            Brian, 10 December: "dont like word story or villain not coolasfuck bro".
+            He is right, and it is worse than a word. "Nobody in this story is a villain"
+            asks the reader to accept a story and a cast before they have been shown a single
+            fact, and a page that has to tell you there is no villain is a page arguing with
+            somebody who isn't in the room. The fact underneath is harder and needs no cast:
+            nobody stole anything. It also cannot be disagreed with, which was his test. */}
+        <h2 id="maths-heading">Nobody stole anything.</h2>
 
         <p className="covenant-maths-lead">
           Somebody makes a thing. A song, a drawing, a cure, a warning. They put it out for
           nothing, because they want it used.
         </p>
         <p className="covenant-maths-prose">
-          It passes hand to hand, and each hand takes a small share to carry it. Fair enough.
-          But the share comes off what’s left, and then off what’s left of that — and nobody in
-          the chain stole a thing. That is the whole trick: there is nobody to point at, and
-          nobody to stop.
+          It passes hand to hand. Each hand takes a small share to carry it, which is fair. But
+          the share comes off what’s left, then off what’s left of that — and nobody stole a
+          thing. There is nobody to point at, and nobody to stop.
         </p>
 
         <div className="covenant-maths-plate">
@@ -50,10 +58,9 @@ export default function XEqualsXTheMaths() {
           <p className="covenant-maths-condition">
             For <span translate="no">0 &lt; f &lt; 1</span>, as <span translate="no">n → ∞</span>.
           </p>
-          <p className="covenant-maths-plate-say">
-            <em>f</em> is the share taken each time it’s carried. <em>n</em> is how many times it’s
-            carried. Same share of what’s left, again and again, and the thing goes to nothing.
-          </p>
+          {/* One paragraph under the formula, not two. The say and the foot were the same
+              sentence twice — f and n defined, then the same thing again in plainer words —
+              which is a plate trying to make sure you got it. One line does both jobs. */}
           {/* ── THE LINE THAT ASKED YOU TO KNOW FINANCE FIRST ──────────────────────
               Brian, 10 December: "compound interest sounds like wanky bro how do all of us
               understand bri and we all know it's fucked right bro". He is right, and the
@@ -67,8 +74,9 @@ export default function XEqualsXTheMaths() {
               left, again and again, and what's left runs out. Nobody needs a term for it.
               They already know it. That was his point. */}
           <p className="covenant-maths-plate-foot">
-            You don’t need the formula to feel it. Take a share of what’s left, again and again,
-            and what’s left runs out.
+            You don’t need the formula to feel it. <em>f</em> is the share taken each time
+            it’s carried, <em>n</em> is how many times it’s carried. Take a share of what’s
+            left, again and again, and what’s left runs out.
           </p>
         </div>
 
@@ -106,10 +114,9 @@ export default function XEqualsXTheMaths() {
             Take nothing is a setting for attention too: no ranking, no feed tuned to what
             holds you. */}
         <p className="covenant-maths-prose">
-          And it isn’t only things that get carried this way. Attention does, and faster. What
-          drops out first is the part that made it worth having: who said it, and what they
-          weren’t sure about. What gets passed on is the certainty — and the certainty is what
-          the next one gets.
+          Attention goes the same way, and faster. What drops out first is the part that made
+          it worth having: who said it, and what they weren’t sure about. What gets passed on
+          is the certainty.
         </p>
 
         <p className="covenant-maths-turn">
@@ -122,9 +129,9 @@ export default function XEqualsXTheMaths() {
 
         <p className="covenant-maths-scope">
           The arithmetic follows one fixed amount through repeated deductions with nothing added
-          back. It doesn’t prove equal dignity, or climate impact, or that any service will behave
-          well — those need their own evidence. Hosting, payment processing and people’s work still
-          cost money, and this record has to account for that rather than wish it away.
+          back. It doesn’t prove equal dignity, or climate impact, or that any service behaves
+          well — those need their own evidence. Hosting, payment and people’s work still cost
+          money, and this has to account for that.
         </p>
       </div>
     </section>

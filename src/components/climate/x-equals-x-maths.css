@@ -8,7 +8,7 @@
 #x-equals-x .covenant-maths {
   background: rgb(var(--record-paper));
   color: rgb(var(--record-ink));
-  border-top: 3px solid rgb(var(--record-mark));
+  border-top: 1px solid rgb(var(--record-ink) / .28);
   padding: 2rem 1.25rem 2.4rem;
   scroll-margin-top: 11rem;
 }
@@ -16,17 +16,21 @@
 #x-equals-x .covenant-maths-inner { max-width: 38rem; margin-inline: auto; }
 #x-equals-x .covenant-maths-inner > * { max-width: 38rem; margin-inline: auto; }
 
+/* ── NO CHIP OVER THE HEADLINE ──────────────────────────────────────────────────
+   Brian, 10 December: "design not coolasfuck heavy duty". This label was a filled yellow
+   chip with padding sitting on top of the headline — the exact device every brochure uses
+   to make a section look important. A line of type over a headline needs no box to be
+   read; the box was the section telling you it mattered instead of the sentence doing it.
+   Same words, same place, nothing behind them. */
 #x-equals-x .covenant-maths-kicker {
-  display: inline-block;
-  margin: 0 0 1.1rem;
-  padding: .3rem .55rem;
-  background: rgb(var(--record-signal));
-  color: rgb(var(--record-ink));
+  display: block;
+  margin: 0 0 1rem;
+  color: rgb(var(--record-red));
   font-family: var(--font-record-ui);
   font-size: .68rem !important;
   line-height: 1.4 !important;
-  font-weight: 700;
-  letter-spacing: .12em;
+  font-weight: 600;
+  letter-spacing: .1em;
   text-transform: uppercase;
 }
 
@@ -65,7 +69,7 @@
   padding: 1.8rem 1.25rem 1.5rem;
   background: rgb(var(--record-ink));
   color: rgb(var(--record-paper));
-  border-block: 3px solid rgb(var(--record-signal));
+  border-block: 1px solid rgb(var(--record-paper) / .22);
 }
 #x-equals-x .covenant-maths-plate > * { max-width: 38rem; margin-inline: auto; }
 
@@ -119,19 +123,9 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* ── THE PROSE ── */
-#x-equals-x .covenant-maths-lead {
-  margin: 0 0 1rem !important;
-  font-size: 1.2rem !important;
-  line-height: 1.55 !important;
-  color: rgb(var(--record-ink));
-}
-#x-equals-x .covenant-maths-prose {
-  margin: 0 0 .95rem !important;
-  font-size: 1.04rem !important;
-  line-height: 1.68 !important;
-  color: rgb(var(--record-ink));
-}
+/* The lead and prose are set once, above, under "THE VOICE". They were declared a second
+   time here with slightly different margins and line-heights, so which one won depended on
+   the order of the file rather than on a decision. One source, one measure. */
 /* ── ONE GAP BETWEEN PARAGRAPHS, NOT TWO ───────────────────────────────────────
    The prose carries its own bottom margin, and the page's generic "p + p" rule was
    adding a second gap on top of it — so every other paragraph in the essay sat further
@@ -143,7 +137,7 @@
 #x-equals-x .covenant-maths-figure {
   margin-top: 2rem;
   background: rgb(var(--record-bone));
-  border-top: 3px solid rgb(var(--record-mark));
+  border-top: 1px solid rgb(var(--record-ink) / .28);
   padding: 1.6rem 1.25rem 2.2rem;
 }
 #x-equals-x .covenant-maths-figure > * { max-width: 38rem; margin-inline: auto; }
