@@ -7,6 +7,8 @@ import { MarkClose, MarkContents, MarkExplore } from '@/components/climate/Recor
 import MarksPlate from '@/components/climate/marks/MarksPlate';
 import RecordCheckDoors from '@/components/climate/RecordCheckDoors';
 import RecordTextSize from '@/components/climate/RecordTextSize';
+import RecordPhoneDirectory from '@/components/climate/RecordPhoneDirectory';
+import useRecordPhone from '@/components/climate/useRecordPhone';
 
 // ── THE INDEX, ON ONE SCREEN ───────────────────────────────────────────────────
 // This sheet was a page of drawn doors that ran past the top and bottom of a phone: a
@@ -40,6 +42,7 @@ import RecordTextSize from '@/components/climate/RecordTextSize';
 //    A phone still gets the whole glass, because on a phone an index that does not fill the
 //    screen is a dialog to be dismissed rather than a page to be read.
 export default function RecordPagesPanel({ open, onClose }) {
+  const isPhone = useRecordPhone();
   const dialogRef = useRef(null);
   // Mounted stays true through the leaving beat, so the sheet can be drawn out of the way
   // rather than torn out of the frame.
@@ -155,7 +158,7 @@ export default function RecordPagesPanel({ open, onClose }) {
                 have room to be read instead of fitted. */}
             <p id="record-contents-title" className="record-header-type text-[19px] leading-none text-record-mark sm:text-lg">Explore the record</p>
             <div className="flex shrink-0 items-center">
-              <button
+              {!isPhone && <button
                 type="button"
                 onClick={() => setShowNames((show) => !show)}
                 aria-label={showNames ? 'Show every mark' : 'Read the written index'}
@@ -164,25 +167,28 @@ export default function RecordPagesPanel({ open, onClose }) {
                 className="flex h-11 w-11 items-center justify-center text-record-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-record-mark"
               >
                 {showNames ? <MarkExplore size={24} /> : <MarkContents size={24} />}
-              </button>
+              </button>}
               <button
                 type="button"
                 autoFocus
                 onClick={onClose}
-                aria-label="Put the sheet down"
-                title="Put the sheet down"
-                className="flex h-11 w-11 items-center justify-center text-record-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-record-mark"
+                aria-label="Close Explore"
+                title="Close Explore"
+                className="flex h-11 w-auto items-center justify-center gap-2 px-1 text-record-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-record-mark sm:w-11 sm:px-0"
               >
+                <span className="font-record-ui text-xs font-semibold sm:hidden">Close</span>
                 <MarkClose size={24} />
               </button>
             </div>
           </div>
 
-          {!showNames && <RecordCheckDoors onNavigate={onClose} />}
-          <div className={`rec-doors-body min-h-0 flex-1 overscroll-contain ${showNames ? 'overflow-y-auto' : 'rec-doors-body--marks'}`}>
-            {showNames
-              ? <RecordDesktopSections layout="phone" onNavigate={onClose} />
-              : <MarksPlate fitted onNavigate={onClose} />}
+          {!isPhone && !showNames && <RecordCheckDoors onNavigate={onClose} />}
+          <div className={`rec-doors-body min-h-0 flex-1 overscroll-contain ${isPhone || showNames ? 'overflow-y-auto' : 'rec-doors-body--marks'}`}>
+            {isPhone
+              ? <RecordPhoneDirectory onNavigate={onClose} />
+              : showNames
+                ? <RecordDesktopSections layout="phone" onNavigate={onClose} />
+                : <MarksPlate fitted onNavigate={onClose} />}
           </div>
 
           {/* ── THE TONGUE CAME OFF THIS SHEET, AND THAT IS THE FIX ────────────────────
