@@ -56,21 +56,41 @@
   #root .record-home-page .record-home-pass .record-share-inline { width: auto; min-width: 0; min-height: 44px; padding: .5rem 0; background: transparent; color: rgb(var(--record-signal)); border-radius: 0; font-size: .75rem; letter-spacing: .03em; }
   #root .record-home-page .record-home-pass .record-share-inline:active { background: transparent; color: rgb(var(--record-paper)); }
 
-  /* One compact, thumb-sized rail. The measured masthead offset remains authoritative. */
-  /* ── ONE PINNED BAND, NOT TWO ────────────────────────────────────────────────
-     The masthead pins again on a handset (see record-mobile.css), so the four rooms go
-     back to scrolling with the page. Two bars frozen at the top of a phone — a header and
-     a band under it — is the "squashed" screen this record already ruled out once, and the
-     masthead's own rail carries the same way through. */
-  #root .record-home-page .record-home-doors { position: static; margin: 0; background: rgb(var(--record-signal)); }
+  /* ── THE THREE ROOMS TRAVEL WITH THE READER ──────────────────────────────────
+     Brian, 10 December: "shame lost crisis solution etc bro as that's what we need to get
+     to." He is right, and the loss was mine: the rail carries the seven doors out of the
+     record, and the rooms went out with the sub-menu that came off it.
+
+     But the rooms were never a door. On a desk they have been a band that pins under the
+     masthead since 24 November, which is what he asked for then — "crises solutions groups
+     should be visible like top nav always when scrolling so we can get to the important
+     stuff easy." The phone was the one glass that left the band to scroll away, on the
+     argument that a header plus a band under it was the squashed screen this record had
+     already ruled out. That argument was made against a two-row block of sixty-four-pixel
+     cells, and it was right about that block.
+
+     So the band travels on a handset too, and it repeats nothing: it is the band already on
+     the page, drawn as one ruled line of three words instead of a block. Forty pixels under
+     the rail, the same three rooms in the same order as the desk, and the room you are
+     standing in stays marked in its own colour underneath you all the way down the record —
+     which is the thing a reader three entries deep actually needs to know. The offset is
+     measured from the masthead by the page itself, so a wrapped title can never hide it. */
+  #root .record-home-page .record-home-doors {
+    position: sticky;
+    top: var(--record-masthead, 6.5rem);
+    z-index: 30;
+    margin: 0;
+    background: rgb(var(--record-signal));
+    box-shadow: 0 14px 22px -20px rgb(var(--record-ink) / .9);
+  }
   #root .record-home-page .record-room-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); background: rgb(var(--record-signal)); }
   #root .record-home-page .record-room-cell { min-width: 0; border: 0; }
   #root .record-home-page .record-room-cell + .record-room-cell { border-inline-start: 1px solid rgb(var(--record-ink) / .18); }
-  #root .record-home-page .record-room-link { width: 100%; min-height: 64px; height: 100%; align-items: center; justify-content: center; gap: .25rem; padding: .45rem .3rem; border: 0; }
-  #root .record-home-page .record-room-drawing { margin: 0; block-size: 1.65rem; }
-  #root .record-home-page .record-room-drawing svg { inline-size: 1.65rem; block-size: 1.65rem; }
-  #root .record-home-page .record-room-label { justify-content: center; flex-wrap: wrap; gap: .3rem; font-size: .875rem; letter-spacing: 0; text-transform: none; color: rgb(var(--record-ink)); }
-  #root .record-home-page .record-room-count { font-size: .75rem; letter-spacing: 0; color: rgb(var(--record-ink) / .7); }
+  #root .record-home-page .record-room-link { width: 100%; min-height: 42px; height: 100%; flex-direction: row; align-items: center; justify-content: center; gap: .3rem; padding: .3rem .3rem; border: 0; }
+  #root .record-home-page .record-room-drawing { margin: 0; block-size: 1.1rem; }
+  #root .record-home-page .record-room-drawing svg { inline-size: 1.1rem; block-size: 1.1rem; }
+  #root .record-home-page .record-room-label { justify-content: center; flex-wrap: nowrap; gap: .25rem; font-size: .8125rem; letter-spacing: 0; text-transform: none; color: rgb(var(--record-ink)); }
+  #root .record-home-page .record-room-count { font-size: .6875rem; letter-spacing: 0; color: rgb(var(--record-ink) / .7); }
   #root .record-home-page .record-room-link .record-description { display: none; }
   #root .record-home-page .record-room-link[aria-pressed="true"] { background: rgb(var(--record-ink) / .07); box-shadow: inset 0 -3px 0 rgb(var(--record-kind-ink, var(--record-mark))); }
 
