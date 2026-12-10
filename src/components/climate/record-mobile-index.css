@@ -20,20 +20,39 @@
   #root .record-home-page .record-home-voice { display: block; min-height: 0; padding: 1.25rem; }
   #root .record-home-page .record-home-voice-copy { display: flex; flex-direction: column; gap: 1rem; width: 100%; min-width: 0; margin: 0; }
   #root .record-home-page .record-home-title-block { display: block; width: 100%; min-width: 0; }
-  #root .record-home-page .record-opening-title { margin: 0; font-family: var(--font-record-ui); font-size: clamp(1.75rem, 7.6vw, 2rem); font-weight: 700; line-height: 1.12; letter-spacing: -.025em; text-align: start; text-wrap: balance; }
-  #root .record-home-page .record-home-title-block > p { margin: .8rem 0 0; max-width: none; text-transform: none; letter-spacing: .01em !important; color: rgb(var(--record-paper)); text-shadow: 0 1px 10px rgb(var(--record-ink) / .8); }
+  /* ── ONE SCALE, THREE STEPS, NO FOURTH ────────────────────────────────────────
+     Brian, 10 December: the opening read as "walkways in laces with different size".
+     He was describing a real fault and it was arithmetic: the headline was set at
+     twenty-eight to thirty-two pixels and Jane's quotation at twenty-two to thirty —
+     near enough to each other that neither led, while the labels around them sat at
+     twelve. Three sizes fighting at the top of the page is what "not unified" looks
+     like. So the phone opening has exactly three steps now, and they cannot drift:
+       · the name of the record — dominant, and nothing else is close to it
+       · the sentence that says what it is — plain reading size
+       · the quotation and every label — one small step, one tracking value
+     The typefaces do not change. The hierarchy does, and it comes from scale. */
+  #root .record-home-page .record-opening-title { margin: 0; font-family: var(--font-record-ui); font-size: clamp(2.125rem, 8.8vw, 2.5rem); font-weight: 700; line-height: 1.06; letter-spacing: -.03em; text-align: start; text-wrap: balance; }
+  #root .record-home-page .record-home-title-block > p { margin: .85rem 0 0; max-width: none; font-size: 1rem !important; line-height: 1.5 !important; text-transform: none; letter-spacing: 0 !important; color: rgb(var(--record-paper)); text-shadow: 0 1px 10px rgb(var(--record-ink) / .8); }
   /* Filtering changes the entries, never the contrast of the painted opening. */
   #root .climate-record .record-home-page[data-record-kind] .record-home-title-block { padding: 0; border: 0; background: transparent; }
   #root .climate-record .record-home-page[data-record-kind] .record-opening-title { color: rgb(var(--record-paper)); text-shadow: 0 2px 12px rgb(var(--record-ink) / .85); }
   #root .climate-record .record-home-page[data-record-kind] .record-opening-title span { color: rgb(var(--record-signal)); }
   #root .record-home-page .record-home-quotation { display: flex; flex-direction: column; align-items: flex-start; grid-area: auto; gap: .4rem; width: 100%; min-width: 0; margin: 0; padding: 0; border: 0; }
   #root .record-home-page .record-home-quotation > * { grid-area: auto; }
-  #root .record-home-page .record-home-quotation > blockquote { margin: 0; letter-spacing: .015em !important; text-transform: none; }
-  #root .record-home-page .record-home-quotation > p { margin: 0; align-self: flex-start; letter-spacing: .06em !important; }
+  /* The quotation is the second voice, and on a phone it must read as one: clearly
+     smaller than the name of the record, still the serif that marks somebody else's
+     words. It was within four pixels of the headline, which is why the top of the page
+     had no shape. */
+  #root .record-home-page .record-home-quotation > blockquote { margin: 0; font-size: clamp(1.125rem, 4.6vw, 1.3125rem) !important; line-height: 1.5 !important; letter-spacing: 0 !important; text-transform: none; }
+  #root .record-home-page .record-home-quotation > p { margin: 0; align-self: flex-start; }
+  /* Every label in the opening — "a voice on the record", the attribution, the service
+     line — is one size at one tracking, so the small type reads as a single voice rather
+     than as four different pieces of furniture. */
+  #root .record-home-page .record-home-voice :is(.record-header-type, .record-home-quotation > p) { font-size: .8125rem !important; letter-spacing: .1em !important; line-height: 1.5 !important; }
   /* A sibling link cannot run into the paragraph's last line. Its full line is tappable. */
   #root .climate-record .record-home-page .record-home-principle { display: flex; align-items: center; align-self: flex-start; flex-wrap: wrap; gap: 0 .3em; min-height: 44px; margin: -.5rem 0 0; font-family: var(--font-record-ui); font-size: .875rem; line-height: 1.45; text-transform: none; }
   #root .record-home-page .record-home-pass { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem; margin: 0; padding-top: .65rem; border-top: 1px solid rgb(var(--record-paper) / .25); }
-  #root .climate-record .record-home-page .record-home-pass > span { width: auto; font-size: .75rem; line-height: 1.5; letter-spacing: .06em !important; color: rgb(var(--record-bone)); }
+  #root .climate-record .record-home-page .record-home-pass > span { width: auto; font-size: .8125rem; line-height: 1.5; letter-spacing: .1em !important; color: rgb(var(--record-bone)); }
   #root .record-home-page .record-home-pass .record-share-inline { width: auto; min-width: 0; min-height: 44px; padding: .5rem 0; background: transparent; color: rgb(var(--record-signal)); border-radius: 0; font-size: .75rem; letter-spacing: .03em; }
   #root .record-home-page .record-home-pass .record-share-inline:active { background: transparent; color: rgb(var(--record-paper)); }
 
@@ -85,12 +104,17 @@
   #root .record-home-page .record-add-band .record-add-door { min-height: 62px; gap: .4rem; padding: .7rem .75rem; justify-content: flex-start; border: 0; border-bottom: 3px solid currentColor; background: rgb(var(--record-paper)); text-align: start; }
   #root .record-home-page .record-add-band .record-add-door > span:last-child { font-size: .8125rem; line-height: 1.25; }
 
-  /* A reserved photograph frame cannot suddenly insert a section above the reader. */
-  #root .record-home-page .record-home-photographs { padding: .25rem 1.25rem 1rem; }
+  /* ── THE PICTURES TAKE THE WHOLE GLASS ─────────────────────────────────────────
+     Brian, 10 December: "why not making most of images in mobile". He is right, and
+     the fault was a margin: the photographs were inset by the same reading margin as
+     the prose, so on a phone the one thing worth looking at was the smallest thing on
+     the screen. A picture on a handset runs edge to edge; the words keep their margin,
+     because words need a measure and pictures need the room they were painted for. */
+  #root .record-home-page .record-home-photographs { padding: 0 0 1rem; }
   #root .record-home-page .record-cover-plate { border: 0; background: transparent; box-shadow: none; padding: 0; }
   #root .record-home-page .record-cover-plate > div { padding: 0; }
   #root .record-home-page .record-cover-plate section { margin: 0; }
-  #root .record-home-page .record-cover-photographs, #root .record-home-page .record-photo-reserved { min-height: calc((100vw - 2.5rem) * .74 * .6667 + 6.5rem); }
+  #root .record-home-page .record-cover-photographs, #root .record-home-page .record-photo-reserved { min-height: calc(100vw * .74 * .6667 + 6.5rem); }
   #root .record-home-page .record-photo-reserved { background: rgb(var(--record-bone)); }
   #root .record-home-page .record-cover-photographs figure { display: flex; flex-direction: column; }
   #root .record-home-page .climate-photo-rail button { border: 0; background: rgb(var(--record-bone)); }

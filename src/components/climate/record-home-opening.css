@@ -84,8 +84,10 @@ html .climate-record.record-home-field .record-book {
 @media (max-width: 639px) {
   .climate-record.record-home-field .record-book { margin-inline: 0; }
   /* Opening geometry lives only in record-mobile-index.css. */
-  .record-home-page :is(.record-home-photographs, .record-home-subjects) { margin-inline: .75rem; }
-  .record-home-page .record-home-photographs { margin-block: 1rem; }
+  /* The pictures go edge to edge on a handset; the subjects keep their inset, because
+     that row is words and marks rather than a photograph. */
+  .record-home-page .record-home-subjects { margin-inline: .75rem; }
+  .record-home-page .record-home-photographs { margin: 1rem 0; }
   .record-pages .record-home-page .record-image-section,
   .record-pages .record-home-page .record-home-sections > section {
     margin-inline: 0;
