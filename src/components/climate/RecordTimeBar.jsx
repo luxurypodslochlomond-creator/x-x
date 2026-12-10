@@ -28,12 +28,11 @@ import RecordTongueDoor from '@/components/climate/RecordTongueDoor';
 // cause: too many marks in too little glass, and a control drawn on top of a sentence
 // instead of beside it.
 //
-// So the band carries the two controls a phone actually reaches for, one at each edge and
-// both exactly the same width, which is what keeps the sentence centred on the glass
-// between them: the index of everything on the left, the tongue on the right. The five
-// ways in stay in the row below, where five is the number a thumb can hold and BASE 1 sits
-// in the middle. A desk is untouched: it has the room, so it keeps its own index door and
-// the tongue stays pinned to the right edge as it always was.
+// So the band carries the tongue at its right edge, with an empty cell of exactly the same
+// width at its left, and the sentence is centred on the glass between them rather than on
+// whatever the tongue left over. Every way through the record is in the one row below the
+// band — six doors and Explore, x = x fourth of seven — so the band has nothing to do but
+// say the sentence and hold the one control that changes the record's voice.
 export default function RecordTimeBar({ onOpenContents, contentsOpen }) {
   return (
     <div className="rec-time-bar relative bg-cartoon-sun text-record-ink">
@@ -47,7 +46,7 @@ export default function RecordTimeBar({ onOpenContents, contentsOpen }) {
             right, and this empty cell of exactly the same width on the left, which is what
             holds the sentence in the middle of the glass instead of a tongue's width left
             of it. */}
-        <span aria-hidden="true" className="hidden w-11 shrink-0 sm:block lg:hidden" />
+        <span aria-hidden="true" className="rec-time-bar-flank hidden w-11 shrink-0 sm:block lg:hidden" />
 
         {/* ── THE SENTENCE IS SET, NOT JUST WRAPPED ────────────────────────────────
             Brian, 17 November: "centre the or justify whatever balance the sentence in
@@ -65,19 +64,14 @@ export default function RecordTimeBar({ onOpenContents, contentsOpen }) {
         {/* The tongue, held at the right edge of the band so it costs the sentence
             nothing. It is the way through the record that changes its voice, and the only
             reader-facing control up here, so it stays where a hand goes looking for it.
-            On a phone it is the mark alone — the tongue's own name is what used to run
-            under the sentence — and a desk keeps the name beside it, exactly as before. */}
-        {/* ── ON A PHONE THE TONGUE COMES DOWN OUT OF THE BAND ─────────────────────
-            Brian, 8 December, on a phone: "surely can do better than this with the tongue…
-            boring as fuck." He was looking at a drawn mouth seventeen pixels wide, squeezed
-            into a forty-four pixel cell with its own name switched off, so the one control
-            that changes the record's whole voice read as a smudge at the top of the glass.
-            A band this thin cannot hold a mark and its name. So on a phone the tongue leaves
-            the band and sits in the imprint under the doors, beside the reader's own size,
-            where it has room to say which tongue it is. The band keeps its sentence, alone
-            and centred, and a desk — which has the room — keeps the tongue exactly where it
-            was. */}
-        <div className="hidden w-11 shrink-0 items-center justify-center sm:flex sm:w-auto lg:absolute lg:right-10 lg:top-1/2 lg:-translate-y-1/2">
+            ── AND ON A PHONE IT IS BACK IN THE BAND, BECAUSE THE ROW BELOW IS NOW ONE ──
+            Brian, 10 December: the whole way through the record on one line, x = x in the
+            middle. The tongue's own row went with that decision, so the tongue comes back
+            up here — where it started — but not as the seventeen-pixel smudge he called
+            boring on 8 December. It keeps its name now, at the size the doors' own captions
+            are set, and the cell opposite it is exactly the same width, so the sentence
+            stays in the middle of the glass rather than a tongue's width left of it. */}
+        <div className="rec-time-bar-tongue flex shrink-0 items-center justify-center lg:absolute lg:right-10 lg:top-1/2 lg:-translate-y-1/2">
           <RecordTongueDoor size={17} inline />
         </div>
       </div>

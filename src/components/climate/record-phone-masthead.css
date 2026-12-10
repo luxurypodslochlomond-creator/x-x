@@ -1,4 +1,4 @@
-/* Phone only: one row of destinations. Commons holds its three sections on demand. */
+/* Phone only: one line of doors, x = x in the middle, the tongue in the band above. */
 @media screen and (max-width: 639px) {
   .climate-record .record-phone-masthead {
     background: rgb(var(--record-paper));
@@ -6,113 +6,46 @@
     font-family: var(--font-record-ui);
   }
 
-  .climate-record .record-phone-tools {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    align-items: center;
-    min-height: 44px;
-    padding-inline: .75rem;
-  }
-  .record-phone-language { justify-self: start; min-width: 0; max-width: 100%; }
-  .record-phone-language .rec-tongue-mark { min-height: 44px; min-width: 44px; max-width: 100%; gap: .35rem; }
-  .record-phone-language .rec-tongue-name {
-    min-width: 0;
-    font-family: var(--font-record-ui);
-    font-size: 11px;
-    font-weight: 700;
-    line-height: 1.2;
-  }
-  .climate-record .record-phone-mark,
-  .climate-record .record-phone-explore {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    min-width: 44px;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    text-decoration: none;
-    touch-action: manipulation;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .climate-record .record-phone-mark { justify-self: center; width: 76px; color: rgb(var(--record-mark)); }
-  .climate-record .record-phone-mark svg { display: block; width: 57px; height: 19px; }
-  .climate-record .record-phone-explore { justify-self: end; flex-direction: row; gap: .35rem; color: rgb(var(--record-ink)); }
-  .record-phone-explore .rec-art-drawing,
-  .record-phone-explore .rec-art-drawing svg { display: block; width: 22px; height: 22px; }
-  .record-phone-explore .rec-art-caption {
-    font-family: var(--font-record-ui);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: .02em;
-    line-height: 1.2;
-  }
-  .record-phone-explore[aria-expanded="true"] { color: rgb(var(--record-mark)); }
-  .record-phone-tools :is(a, button):focus-visible { outline: 2px solid rgb(var(--record-mark)); outline-offset: -2px; }
-  .record-phone-tools :is(a, button):active { opacity: .5; transition: none; }
-
-  /* One global row: Commons, then Wire, Map, Wall and the answering tool. */
-  .climate-record .record-phone-index {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr));
-    align-items: stretch;
-    padding: .125rem .5rem .25rem;
+  /* ── THE ONE LINE ────────────────────────────────────────────────────────────
+     Six doors and Explore, edge to edge, with a hairline under them. The row is the
+     desk's own rail (RecordPhoneDoors), so the phone and the desk now say the same
+     seven things in the same order — Commons, Wire, Map, x = x, Wall, BASE 1, Explore —
+     and the covenant is the fourth of seven, which is the middle of the glass. */
+  .climate-record .record-phone-masthead .rec-phone-nav {
+    padding-inline: .35rem;
     border-bottom: 1px solid rgb(var(--record-ink) / .18);
   }
-  .climate-record .record-phone-index .rec-art-door {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: .125rem;
-    width: 100%;
+  .climate-record .record-phone-masthead .rec-phone-rail { padding-block: .1rem .2rem; }
+  /* Seven cells in 393 pixels is fifty-four each, and "PLATFORM" — the word under the
+     covenant — is the longest of the seven. Half a pixel of type comes off the caption so
+     no name has to be cut or wrapped to fit its cell. */
+  #root .climate-record .record-phone-masthead .rec-phone-nav .rec-art-caption {
+    font-size: 9.5px;
+    letter-spacing: .01em;
+  }
+
+  /* ── EQUAL FLANKS, WHICH IS THE WHOLE TRICK ─────────────────────────────────
+     The tongue sits at the right edge of the band and an empty cell of exactly the same
+     width sits at the left, so the sentence between them is centred on the glass and not
+     on what the tongue left over. The tongue keeps its own name here — at nine pixels, the
+     size the doors' captions are set — because a drawn mouth with nothing written beside it
+     is the smudge this record has already been told off for once. */
+  .rec-time-bar .rec-time-bar-flank { display: block; width: 4.5rem; }
+  .rec-time-bar .rec-time-bar-tongue { width: 4.5rem; }
+  .rec-time-bar .rec-tongue-mark { min-width: 0; min-height: 40px; gap: .3rem; }
+  .rec-time-bar .rec-tongue-mark .rec-tongue-name {
+    display: block;
     min-width: 0;
-    min-height: 44px;
-    padding: .125rem .1rem;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    color: rgb(var(--record-ink));
-    text-decoration: none;
-    touch-action: manipulation;
-  }
-  .record-phone-index .rec-art-drawing { display: grid; place-items: center; width: 24px; height: 24px; }
-  .record-phone-index .rec-art-drawing svg { display: block; width: 24px; height: 24px; }
-  .record-phone-index .record-phone-room-door .rec-art-drawing svg { width: 28px; height: 28px; transform: translateY(-3px); }
-  .climate-record .record-phone-index .rec-art-caption {
-    max-width: 100%;
+    max-width: 2.85rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
     font-family: var(--font-record-ui);
-    font-size: 11px;
+    font-size: 9px;
     font-weight: 700;
+    line-height: 1.15;
     letter-spacing: .02em;
-    line-height: 1.2;
     text-transform: uppercase;
-    overflow-wrap: anywhere;
-    color: rgb(var(--record-ink));
   }
-  .record-phone-index .rec-art-door-active .rec-art-caption {
-    color: rgb(var(--record-mark));
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: .25em;
-  }
-  .climate-record .record-phone-index .rec-art-door:active { background: rgb(var(--record-ink) / .05); transition: none; }
-  .record-phone-index .rec-art-door:focus-visible { outline: 2px solid rgb(var(--record-mark)); outline-offset: -2px; }
 
-  /* The three sections open from Commons without spending another permanent row. */
-  .record-phone-commons-menu { min-width: 0; }
-  .record-phone-commons-trigger { list-style: none; cursor: pointer; }
-  .record-phone-commons-trigger::-webkit-details-marker { display: none; }
-  .record-phone-commons-trigger::marker { content: ''; }
-  .record-phone-commons-trigger .rec-art-caption { display: inline-flex; align-items: center; gap: .3rem; }
-  .record-phone-commons-caret { width: 5px; height: 5px; border-inline-end: 1px solid currentColor; border-block-end: 1px solid currentColor; transform: translateY(-1px) rotate(45deg); }
-  .record-phone-commons-menu[open] .record-phone-commons-caret { transform: translateY(1px) rotate(225deg); }
-  .record-phone-room-options { position: absolute; inset-inline: 0; top: 100%; z-index: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: .25rem .5rem; border-bottom: 1px solid rgb(var(--record-ink) / .25); background: rgb(var(--record-paper)); }
-  .record-phone-commons-trigger:focus-visible { outline: 2px solid rgb(var(--record-mark)); outline-offset: -2px; }
-
-  /* The home page's own band would be the same three doors a second time. */
-  #root .record-home-page .record-home-doors { display: none; }
   .record-phone-language-note { padding-inline: 1rem; background: rgb(var(--record-paper)); }
 }
