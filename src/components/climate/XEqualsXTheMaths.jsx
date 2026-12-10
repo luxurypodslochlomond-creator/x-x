@@ -54,8 +54,21 @@ export default function XEqualsXTheMaths() {
             <em>f</em> is the share taken each time it’s carried. <em>n</em> is how many times it’s
             carried. Same share of what’s left, again and again, and the thing goes to nothing.
           </p>
+          {/* ── THE LINE THAT ASKED YOU TO KNOW FINANCE FIRST ──────────────────────
+              Brian, 10 December: "compound interest sounds like wanky bro how do all of us
+              understand bri and we all know it's fucked right bro". He is right, and the
+              fault is worse than the word. "Same curve as compound interest with the sign
+              turned round" is a flourish that pays itself a compliment: it makes the reader
+              feel they need to know about interest before they are allowed to see the thing,
+              and the thing is the plainest fact on the page.
+              It was also the wrong comparison. Compound interest sounds like something that
+              works in your favour, in a bank's leaflet, and nothing about this does. So the
+              jargon is gone and the plain version is in its place: take a share of what's
+              left, again and again, and what's left runs out. Nobody needs a term for it.
+              They already know it. That was his point. */}
           <p className="covenant-maths-plate-foot">
-            Same curve as a half-life. Same curve as compound interest with the sign turned round.
+            You don’t need the formula to feel it. Take a share of what’s left, again and again,
+            and what’s left runs out.
           </p>
         </div>
 
@@ -77,6 +90,21 @@ export default function XEqualsXTheMaths() {
         <p className="covenant-maths-prose">
           Not all of those hands are here yet. The last ones belong to people who haven’t
           been born.
+        </p>
+
+        {/* ── AND IT IS NOT ONLY THINGS ───────────────────────────────────────────
+            Brian, 10 December: "attention fucked bri but mind could be misfiring too you'll
+            know bro". It isn't misfiring. The arithmetic does not care what is being carried:
+            a share of what's left, then a share of what's left of that. Attention goes the
+            same way it goes for money, and it goes faster, because nobody can hold what they
+            were handed and pass it on unaltered.
+            It belongs here and not in a complaint about phones, because it is the reason the
+            line underneath can say take nothing without it sounding like a rule about money.
+            Take nothing is a setting for attention too: no ranking, no feed tuned to what
+            holds you. */}
+        <p className="covenant-maths-prose">
+          And it isn’t only things that get carried this way. Attention does. Each hand takes a
+          little of what’s left and passes on the rest, and the rest is what the next one gets.
         </p>
 
         <p className="covenant-maths-turn">
