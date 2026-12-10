@@ -1,23 +1,41 @@
 import React from 'react';
 import '@/components/climate/x-equals-x-maths.css';
 
-// ── THE ARITHMETIC, IN THE ORDER A THOUGHT ACTUALLY HAPPENS ──────────────────────
-// Brian, 10 December: "what is pot, why we talking about pots". He was right, and it was
-// the worst kind of borrowed word: a pot is money on a table, and this page is not about
-// money. Worse, the band said "a fixed pot starts at 100" and then handed a reader a
-// formula in letters it had not yet named — R was never defined at all, so the one thing a
-// reader could check was the one thing left unexplained.
+// ── WHAT IS ACTUALLY BEING SHARED, AND WHAT IT LOOKS LIKE ────────────────────────
+// Brian, 10 December: "share of what bro". He was right twice over. "Pot" was a money
+// word, and the fix I put in its place — "what is there" — was worse, because it named
+// nothing at all. A reader cannot picture "what is there".
 //
-// So it runs in the order the thought happens, and every letter is named before it is used:
-// the statement, what happens to the amount in plain words, what the letters stand for,
-// the working, the limit, and then what the working cannot reach.
+// So the band opens on three things a person can see: a river, a field, a person's hours.
+// Then it shows the shape rather than describing it: four passes at a tenth, drawn to
+// scale, so a reader can check the formula against the picture and watch a small cut
+// become a quarter of the whole without anybody having stolen anything.
+//
+// The marks are a picture, not a control. No sliders, no cursor, nothing to drag: the
+// numbers are worked out once and printed, and the reader does the arithmetic with their
+// own eyes. A thing you can play with is a toy; a thing you can check is evidence.
+const PASSES = [100, 90, 81, 73];
+
 export default function XEqualsXTheMaths() {
   return (
     <section id="the-maths" className="covenant-maths" aria-labelledby="maths-heading">
       <div className="covenant-maths-inner">
         <header className="covenant-maths-intro">
           <h2 id="maths-heading">Nobody stole anything.</h2>
-          <p className="covenant-maths-lead">Take a share of what is there. Take it again from what is left. Nothing goes back in. No single cut is theft. Take enough of them and there is nothing left.</p>
+          <p className="covenant-maths-lead">One river. One field. One person's hours. Take a share of what is there, then a share of what is left. Nothing goes back in. No single cut is theft, and enough of them leave nothing.</p>
+
+          <figure className="covenant-maths-passes">
+            <ol>
+              {PASSES.map((value) => (
+                <li key={value}>
+                  <span className="covenant-maths-pass-bar" style={{ width: `${value}%` }} />
+                  <span className="covenant-maths-pass-num" translate="no">{value}</span>
+                </li>
+              ))}
+            </ol>
+            <figcaption>A tenth, taken four times. Every cut is small and nothing is stolen. More than a quarter of it is gone.</figcaption>
+          </figure>
+
           <p className="covenant-maths-definition">Start with all of it, at 100. <span translate="no">R</span> is what is left. <span translate="no">f</span> is the share taken each time. <span translate="no">n</span> is how many times it is taken.</p>
           <div className="covenant-maths-equation" role="math" aria-label="R equals 100 times, one minus f, to the power n" translate="no">R = 100(1 − f)<sup>n</sup></div>
           <details className="covenant-maths-limit">
