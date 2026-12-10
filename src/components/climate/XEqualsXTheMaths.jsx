@@ -32,7 +32,8 @@ export default function XEqualsXTheMaths() {
         <p className="covenant-maths-prose">
           It passes hand to hand, and each hand takes a small share to carry it. Fair enough.
           But the share comes off what’s left, and then off what’s left of that — and nobody in
-          the chain stole a thing.
+          the chain stole a thing. That is the whole trick: there is nobody to point at, and
+          nobody to stop.
         </p>
 
         <div className="covenant-maths-plate">

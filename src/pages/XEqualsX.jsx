@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import XEqualsXOpening from '@/components/climate/XEqualsXOpening';
+import XEqualsXMorseLine from '@/components/climate/XEqualsXMorseLine';
 import XEqualsXTheMaths from '@/components/climate/XEqualsXTheMaths';
 import XEqualsXWhyTheName from '@/components/climate/XEqualsXWhyTheName';
 import XEqualsXCollective from '@/components/climate/XEqualsXCollective';
@@ -20,6 +21,14 @@ export default function XEqualsX() {
   return (
     <div id="x-equals-x" className="covenant-page" data-record-technical>
       <XEqualsXOpening />
+      {/* ── THE MARK, SENT UNDER THE MARK ─────────────────────────────────────────
+          Brian, 10 December: "where's x=x Morse over that bro". It was written on 26
+          November and then lost when the page was rebuilt: the component was still in the
+          app with nothing rendering it and no styles behind it, so the one page that argues
+          for the record was the one page where the smallest signal was missing.
+          It stands directly under the law, because that is what it is — the same three
+          characters in a code that needs no tongue, no font and no power beyond a switch. */}
+      <XEqualsXMorseLine />
       <XEqualsXTheMaths />
       <XEqualsXWhyTheName />
       <XEqualsXCollective />
