@@ -4,7 +4,6 @@ import { ArrowRight } from 'lucide-react';
 import XEqualsXOpening from '@/components/climate/XEqualsXOpening';
 import XEqualsXNaming from '@/components/climate/XEqualsXNaming';
 import XEqualsXMorseLine from '@/components/climate/XEqualsXMorseLine';
-import XEqualsXWhyTheName from '@/components/climate/XEqualsXWhyTheName';
 import XEqualsXCollective from '@/components/climate/XEqualsXCollective';
 import XEqualsXJanineStory from '@/components/climate/XEqualsXJanineStory';
 import XEqualsXWorking from '@/components/climate/XEqualsXWorking';
@@ -26,7 +25,8 @@ export default function XEqualsX() {
       <XEqualsXNaming />
       {/* The same mark as a sound, played only on request. */}
       <XEqualsXMorseLine />
-      <XEqualsXWhyTheName />
+      {/* What the mark means is said inside the naming band above, once, rather than in a
+          band of its own that repeated it. */}
       <XEqualsXCollective />
       <XEqualsXJanineStory />
       <XEqualsXWorking />

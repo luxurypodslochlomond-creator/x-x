@@ -113,6 +113,21 @@ export default function XEqualsXNaming() {
       <p className="naming-stamp-note">
         The mark is what stops the first from being sold out from under the second.
       </p>
+
+      {/* ── WHAT THE MARK MEANS, SAID ONCE ────────────────────────────────────────
+          This was a band of its own, headed "Us included.", and it opened by repeating the
+          third plate word for word: "No one above anyone. Not the founder, not a funder,
+          not the machine." Brian, 11 December: "simplify coolasfuck x=x". A page that says
+          its own law twice is asking to be skimmed.
+
+          So the band is folded in here and the repeated line is gone. What is left is the
+          two things the three plates could not say: what a person's worth is not, and that
+          a name is not proof — ours included. The hero's "What the mark means ↓" still
+          lands on this block, which is exactly what it always promised. */}
+      <div id="why-the-name" className="naming-meaning">
+        <p>Your worth is not your wealth, passport, title or following. No life is disposable. That is what the mark means here, not something an equation can prove.</p>
+        <p className="covenant-identity-strong"><strong>A name is not proof. Ours either.</strong> Equal dignity does not make every claim equally true. Follow the evidence. Question the record.</p>
+      </div>
     </section>
   );
 }

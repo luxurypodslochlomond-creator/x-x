@@ -109,6 +109,25 @@
   to { opacity: 1; transform: none; }
 }
 
+/* ── WHAT THE MARK MEANS, UNDER THE WORDS THAT NAME IT ────────────────────────
+   One hairline, then the plainest sentences on the page. It sits under the stamp rather
+   than in a band of its own, because it is the same argument carried one step further and
+   a second heading in between only made the page look like it had two. */
+#x-equals-x .naming-meaning {
+  margin-top: 1.8rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgb(var(--record-ink) / .3);
+}
+
+#x-equals-x .naming-meaning p {
+  margin: 0 0 .9rem;
+  font-size: .95rem;
+  line-height: 1.62;
+  color: rgb(var(--record-ink) / .82);
+}
+
+#x-equals-x .naming-meaning p:last-child { margin-bottom: 0; }
+
 @media (prefers-reduced-motion: reduce) {
   #x-equals-x .naming-plate { animation: none; }
 }

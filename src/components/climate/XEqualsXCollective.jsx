@@ -1,6 +1,6 @@
 import React from 'react';
 import XEqualsXDoors from '@/components/climate/XEqualsXDoors';
-import { MarkRoll, MarkMethod, MarkDoors, MarkSignal } from '@/components/climate/RecordFootMarks';
+import { MarkRoll, MarkDoors, MarkSignal } from '@/components/climate/RecordFootMarks';
 
 
 export default function XEqualsXCollective() {
@@ -25,7 +25,10 @@ export default function XEqualsXCollective() {
               // stands here as its own door, in the same ink as the other three.
               { name: 'Follow the wire', detail: 'What changed, and who says so', to: '/ClimateWire', Mark: MarkSignal },
 
-              { name: 'Inspect the method', detail: 'How a claim gets on the record', to: '/ClimateMethod', Mark: MarkMethod },
+              // The method had a door here and another at the foot of the page, both to the
+              // same room. Two doors to one room is not twice the way through; it is one
+              // door drawn twice. It stays at the foot, where "how the record works" is the
+              // question a reader actually has by then.
               { name: 'Start a group', detail: 'Put your own work on it', to: '/TogetherChangeClimate?submit=1&type=group', Mark: MarkDoors },
             ]}
           />

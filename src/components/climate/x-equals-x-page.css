@@ -623,6 +623,12 @@ html .climate-record[data-record-page="XEqualsX"] #x-equals-x .covenant-hero {
 }
 /* ── UNDER THE THUMB: THE DOORS ARE THE THUMB'S SIZE ─────────────────────────── */
 @media (max-width: 1023px) {
+  /* ── ONE PAIR OF DOORS AT THE FOOT, NOT TWO ───────────────────────────────────
+     The fixed bar already carries "Open the record" and "Share", and it is still there
+     when a reader reaches the very bottom of the page — so the sheet printed the same two
+     buttons again directly above it and both pairs sat on the glass at once. The sheet's
+     own pair stays for a desk, where there is no bar to reach for. */
+  #x-equals-x .covenant-close { display: none; }
   #x-equals-x .covenant-mark-door { min-height: 6.8rem; }
   #x-equals-x .covenant-mark-door strong { font-size: .84rem; }
   #x-equals-x .covenant-mark-door span { font-size: .75rem; }
