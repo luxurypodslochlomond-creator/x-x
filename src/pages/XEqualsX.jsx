@@ -7,6 +7,7 @@ import XEqualsXMorseLine from '@/components/climate/XEqualsXMorseLine';
 import XEqualsXCollective from '@/components/climate/XEqualsXCollective';
 import XEqualsXJanineStory from '@/components/climate/XEqualsXJanineStory';
 import XEqualsXWorking from '@/components/climate/XEqualsXWorking';
+import XEqualsXShareClip from '@/components/climate/XEqualsXShareClip';
 import XEqualsXClosing from '@/components/climate/XEqualsXClosing';
 import XEqualsXPhoneBar from '@/components/climate/XEqualsXPhoneBar';
 import ShareCardButton from '@/components/climate/ShareCardButton';
@@ -30,6 +31,8 @@ export default function XEqualsX() {
       <XEqualsXCollective />
       <XEqualsXJanineStory />
       <XEqualsXWorking />
+      {/* Six seconds of the mark on paper, for a reader who wants to send it on. */}
+      <XEqualsXShareClip />
       <XEqualsXClosing />
       <div className="covenant-close">
         <Link to="/TogetherChangeClimate" className="covenant-btn">Open the record <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
