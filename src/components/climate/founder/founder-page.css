@@ -18,7 +18,12 @@ html .climate-record[data-record-page="ClimateFounder"] .record-book { backgroun
 /* One full-width wash, no grey inner rectangle and no second veil. */
 #record-founder .record-founder-hero.record-continuous-band { background: linear-gradient(180deg, rgb(var(--record-ink) / .52), rgb(var(--record-ink) / .12) 46%, rgb(var(--record-ink) / .8)); border-bottom: 3px solid rgb(var(--record-signal)); }
 #record-founder .record-founder-hero-inner { display: grid; gap: 1.8rem; max-width: 72rem; margin: auto; padding: 2.6rem 2rem 1.1rem; color: rgb(var(--record-paper)); }
-#record-founder .record-founder-name { margin: 0; color: rgb(var(--record-signal)); font-size: clamp(2.5rem, 4.7vw, 4.6rem); font-weight: 400 !important; line-height: 1.02 !important; letter-spacing: .025em !important; text-transform: uppercase !important; text-shadow: 0 2px 18px rgb(var(--record-ink) / .9); }
+/* Her name in the record's gold, on the record's bold cut, pulled tight like a printed
+   plate. The impact is scale, weight and tracking inside the one face the record has —
+   not a second poster typeface, because one page set in Impact is exactly what makes a
+   book look like two books. Her name is the only thing on the record allowed to be gold:
+   it is the one name the record would not exist without. */
+#record-founder .record-founder-name { margin: 0; color: rgb(var(--cartoon-sun)); font-size: clamp(2.5rem, 4.7vw, 4.6rem); font-weight: 700 !important; line-height: 1.02 !important; letter-spacing: -.015em !important; text-transform: uppercase !important; text-shadow: 0 2px 24px rgb(var(--record-ink) / .95), 0 1px 0 rgb(var(--record-ochre) / .5); }
 #record-founder .record-founder-name span { display: block; }
 #record-founder .record-founder-name span:last-child { font-size: 1.28em; }
 #record-founder .record-founder-credit { margin: 1rem 0 0; font-size: .76rem !important; letter-spacing: .08em; text-transform: uppercase; text-shadow: 0 1px 8px rgb(var(--record-ink)); }
