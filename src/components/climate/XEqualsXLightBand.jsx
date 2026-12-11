@@ -13,7 +13,7 @@ export default function XEqualsXLightBand() {
           <p className="covenant-light-lead">This is the one part of the page anybody can check without trusting us. Hydrogen and sodium each leave their own lines in light — the way a star’s make-up is read from a distance nobody will ever cross. Switch between them. Drag the light.</p>
         </div>
         <XEqualsXSpectrum />
-        <p className="covenant-light-limit">We are not borrowing light’s authority for the law below. Light can say what a star is made of; it cannot say who is worth more. What we borrow is the habit — show the working, and let anyone check it.</p>
+        <p className="covenant-light-limit">Spectral lines are evidence of a material’s composition, not evidence of anyone’s worth. The connection is a method: show what can be observed, and let others check it.</p>
         <XEqualsXLightNotes />
       </div>
     </section>

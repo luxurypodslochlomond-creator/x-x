@@ -1,5 +1,5 @@
 import React from 'react';
-import { Play, Radio } from 'lucide-react';
+import { MarkMusic, MarkSignal } from '@/components/climate/RecordFootMarks';
 import useMorseSignal from '@/hooks/useMorseSignal';
 import { MORSE_DRAWING, signalX, pulseWave } from '@/components/climate/morseDrawing';
 
@@ -23,7 +23,7 @@ export default function XEqualsXSignalDrawing() {
             </g>
           ))}
         </svg>
-        <span className="covenant-signal-control">{playing ? <Radio aria-hidden="true" /> : <Play aria-hidden="true" />}<span>{playing ? 'Signal playing' : 'Hear x=x'}<small>660 Hz · one play</small></span></span>
+        <span className="covenant-signal-control">{playing ? <MarkSignal size={24} /> : <MarkMusic size={24} />}<span>{playing ? 'Signal playing' : 'Hear x=x'}<small>660 Hz · one play</small></span></span>
       </button>
       <figcaption id="signal-drawing-caption">International Morse: <span translate="no">−··− / −···− / −··−</span>. The bars and sound wave light together. Timing to scale; wave cycles simplified. An illustration of the tone, not a radio-wave measurement.</figcaption>
       <span className="sr-only" role="status">{playing ? 'Playing x equals x.' : 'Ready to play x equals x.'}</span>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { MarkRecord } from '@/components/climate/RecordFootMarks';
+import { InkArrow } from '@/components/climate/cartoons/CartoonInkIcons';
 import XEqualsXOpening from '@/components/climate/XEqualsXOpening';
 import XEqualsXNaming from '@/components/climate/XEqualsXNaming';
 import XEqualsXMorseLine from '@/components/climate/XEqualsXMorseLine';
@@ -9,7 +10,6 @@ import XEqualsXJanineStory from '@/components/climate/XEqualsXJanineStory';
 import XEqualsXWorking from '@/components/climate/XEqualsXWorking';
 import XEqualsXShareClip from '@/components/climate/XEqualsXShareClip';
 import XEqualsXClosing from '@/components/climate/XEqualsXClosing';
-import XEqualsXPhoneBar from '@/components/climate/XEqualsXPhoneBar';
 import ShareCardButton from '@/components/climate/ShareCardButton';
 import { buildCovenantCard } from '@/components/climate/xEqualsXCard';
 import { recordAddress } from '@/components/climate/recordAddress';
@@ -17,6 +17,7 @@ import { COVENANT_ENTRY, COVENANT_SHARE } from '@/components/climate/xEqualsXCop
 import '@/components/climate/x-equals-x-page.css';
 import '@/components/climate/x-equals-x-connections.css';
 import '@/components/climate/x-equals-x-desktop.css';
+import '@/components/climate/x-equals-x-mobile.css';
 
 export default function XEqualsX() {
   return (
@@ -35,10 +36,9 @@ export default function XEqualsX() {
       <XEqualsXShareClip />
       <XEqualsXClosing />
       <div className="covenant-close">
-        <Link to="/TogetherChangeClimate" className="covenant-btn">Open the record <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-        <div className="covenant-share"><ShareCardButton instant entry={COVENANT_ENTRY} build={buildCovenantCard} label="Share" link={recordAddress('/x=x')} description={COVENANT_SHARE} includeMessage windowTitle="Share x=x" /></div>
+        <Link to="/TogetherChangeClimate" className="covenant-btn"><MarkRecord size={22} />Open the record</Link>
+        <div className="covenant-share"><ShareCardButton icon={InkArrow} instant entry={COVENANT_ENTRY} build={buildCovenantCard} label="Share" link={recordAddress('/x=x')} description={COVENANT_SHARE} includeMessage windowTitle="Share x=x" /></div>
       </div>
-      <XEqualsXPhoneBar />
     </div>
   );
 }

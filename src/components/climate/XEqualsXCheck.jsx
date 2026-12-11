@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { InkArrow } from '@/components/climate/cartoons/CartoonInkIcons';
 
 const DOORS = [
   { title: 'Read the record.', body: 'Crises, solutions and actions, with their sources.', to: '/TogetherChangeClimate' },
@@ -21,7 +21,7 @@ export default function XEqualsXCheck() {
           <li key={to}>
             <Link to={to} className="covenant-door">
               <span><strong className="covenant-door-title">{title}</strong><span className="covenant-door-detail">{body}</span></span>
-              <ArrowRight className="h-5 w-5" aria-hidden="true" />
+              <InkArrow size={22} />
             </Link>
           </li>
         ))}

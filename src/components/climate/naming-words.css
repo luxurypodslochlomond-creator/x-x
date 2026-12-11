@@ -1,133 +1,30 @@
-/* ── THREE WORDS ON ONE THREAD ────────────────────────────────────────────────
-   Brian, 10 December: "doesn't feel alive or intelligently pure love intention
-   connected bri".
-
-   Three definitions stacked in a column are a dictionary, and a dictionary is the one
-   thing this page cannot be. So the three words hang off a single hairline — the same
-   thread the gestures and the definitions hang from, in the same ink, so this section
-   reads as part of the record and not as a memo lying on top of it.
-
-   A phone gets the thread running down through the gaps: each plate's line turns at the
-   left edge and reaches for the plate below it, so the stack is one filament with three
-   things growing off it. A wider screen gets the same line reaching sideways across the
-   gap instead, because three plates side by side are a row and a row connects across.
-   Neither version adds a border, a box or a colour that the record does not already use. */
-
-#x-equals-x .naming-thread {
-  display: grid;
-  gap: 1.5rem;
-  margin-top: .5rem;
+/* One account of the people, their work and their mark, not three competing identities. */
+#x-equals-x .covenant-identity.naming-words { display: block; }
+#x-equals-x .naming-heading { display: flex; align-items: flex-start; gap: .8rem; }
+#x-equals-x .naming-heading > svg { flex: none; margin-top: .15rem; }
+#x-equals-x .naming-intro { margin-top: 1rem; }
+#x-equals-x .naming-record {
+  display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: .8rem;
+  margin-top: 1.8rem; padding-top: 1.4rem;
+  border-top: 1px solid rgb(var(--record-ink) / .22);
 }
-
-#x-equals-x .naming-plate {
-  position: relative;
-  padding-top: 1.15rem;
-  animation: naming-arrive .5s cubic-bezier(.2, .7, .2, 1) both;
-  animation-delay: calc(var(--i, 0) * 90ms);
-}
-
-/* The line the word hangs from. */
-#x-equals-x .naming-plate::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: rgb(var(--record-ink) / .3);
-}
-
-/* The turn down into the next plate — phone only. */
-#x-equals-x .naming-plate::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 100%;
-  width: 1px;
-  height: 1.5rem;
-  background: rgb(var(--record-ink) / .3);
-}
-
-#x-equals-x .naming-plate:last-child::after { content: none; }
-
-#x-equals-x .naming-mark { display: block; margin-bottom: .75rem; color: rgb(var(--record-ink)); }
-#x-equals-x .naming-mark svg { display: block; width: 2.1rem; height: auto; }
-
-#x-equals-x .naming-name {
-  margin: 0 0 .4rem;
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  line-height: 1.1;
-  color: rgb(var(--record-ink));
-}
-
-#x-equals-x .naming-job {
-  margin: 0;
-  font-size: .95rem;
-  line-height: 1.55;
-  color: rgb(var(--record-ink) / .78);
-}
-
-/* ── THE LINE THAT SHOULD STOP THE SPINNING ──────────────────────────────────── */
-#x-equals-x .naming-stamp {
-  margin: 2rem 0 0;
-  padding-top: .9rem;
-  border-top: 2px solid rgb(var(--record-ink));
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  line-height: 1.3;
-  color: rgb(var(--record-ink));
-}
-
-#x-equals-x .naming-stamp-red { color: rgb(var(--record-red)); }
-
-#x-equals-x .naming-stamp-note {
-  margin: .5rem 0 0;
-  font-size: .9rem;
-  line-height: 1.5;
-  color: rgb(var(--record-ink) / .6);
-}
-
-@media (min-width: 768px) {
-  #x-equals-x .naming-thread {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.9rem;
-  }
-
-  /* Neighbours reach for each other across the gap and meet in the middle, so the row
-     is one unbroken line rather than three separate cells. */
-  #x-equals-x .naming-plate::before { left: -1rem; right: -1rem; }
-  #x-equals-x .naming-plate:first-child::before { left: 0; }
-  #x-equals-x .naming-plate:last-child::before { right: 0; }
-  #x-equals-x .naming-plate::after { content: none; }
-
-  #x-equals-x .naming-stamp { font-size: 1.5rem; }
-}
-
-@keyframes naming-arrive {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
-}
-
-/* ── WHAT THE MARK MEANS, UNDER THE WORDS THAT NAME IT ────────────────────────
-   One hairline, then the plainest sentences on the page. It sits under the stamp rather
-   than in a band of its own, because it is the same argument carried one step further and
-   a second heading in between only made the page look like it had two. */
+#x-equals-x .naming-record h3 { margin-bottom: .6rem; }
+#x-equals-x .naming-record > svg { margin-top: .1rem; }
 #x-equals-x .naming-meaning {
-  margin-top: 1.8rem;
-  padding-top: 1.15rem;
-  border-top: 1px solid rgb(var(--record-ink) / .3);
+  margin-top: 1.8rem; padding-top: 1.4rem;
+  border-top: 1px solid rgb(var(--record-ink) / .22);
+  scroll-margin-top: calc(var(--record-masthead, 9rem) + 1rem);
 }
-
-#x-equals-x .naming-meaning p {
-  margin: 0 0 .9rem;
-  font-size: .95rem;
-  line-height: 1.62;
-  color: rgb(var(--record-ink) / .82);
-}
-
-#x-equals-x .naming-meaning p:last-child { margin-bottom: 0; }
-
-@media (prefers-reduced-motion: reduce) {
-  #x-equals-x .naming-plate { animation: none; }
+#x-equals-x .naming-meaning > svg { display: block; margin-bottom: 1rem; }
+#x-equals-x .naming-meaning h3 { margin-bottom: .8rem; }
+#x-equals-x .naming-meaning p + p { margin-top: .85rem; }
+@media (min-width: 1024px) {
+  #x-equals-x .covenant-identity.naming-words {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: 1.4rem 3.5rem;
+  }
+  #x-equals-x .naming-heading { grid-column: 1; grid-row: 1; }
+  #x-equals-x .naming-intro { grid-column: 1; grid-row: 2; margin: 0; }
+  #x-equals-x .naming-record { grid-column: 2; grid-row: 1; margin: 0; padding: 0; border: 0; }
+  #x-equals-x .naming-meaning { grid-column: 2; grid-row: 2; margin: 0; }
 }

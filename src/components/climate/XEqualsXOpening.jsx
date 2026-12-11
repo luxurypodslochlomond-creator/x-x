@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
-import { MarkXEqualsX } from '@/components/climate/RecordFootMarks';
+import { MarkRecord, MarkXEqualsX } from '@/components/climate/RecordFootMarks';
+import { InkArrow } from '@/components/climate/cartoons/CartoonInkIcons';
 import ShareCardButton from '@/components/climate/ShareCardButton';
 import { buildCovenantCard } from '@/components/climate/xEqualsXCard';
 import { recordAddress } from '@/components/climate/recordAddress';
@@ -20,7 +20,7 @@ export default function XEqualsXOpening() {
         {/* The mark's human meaning comes before the optional arithmetic. */}
         <p className="covenant-place-line">
           {COVENANT.place}{' '}
-          <a href="#why-the-name" className="covenant-maths-jump">What the mark means ↓</a>
+          <a href="#three-words" className="covenant-maths-jump">Who we are</a>
         </p>
         <div className="covenant-hero-context">
           <div className="covenant-hero-statement">
@@ -33,8 +33,8 @@ export default function XEqualsXOpening() {
           <div className="covenant-hero-invitation">
             <p className="covenant-purpose">{COVENANT.meaning}</p>
             <div className="covenant-hero-actions">
-              <Link to="/TogetherChangeClimate" className="covenant-btn">Open the record <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-              <div className="covenant-share"><ShareCardButton instant entry={COVENANT_ENTRY} build={buildCovenantCard} label="Share" link={recordAddress('/x=x')} description={COVENANT_SHARE} includeMessage windowTitle="Share x=x" /></div>
+              <Link to="/TogetherChangeClimate" className="covenant-btn"><MarkRecord size={22} />Open the record</Link>
+              <div className="covenant-share"><ShareCardButton icon={InkArrow} instant entry={COVENANT_ENTRY} build={buildCovenantCard} label="Share" link={recordAddress('/x=x')} description={COVENANT_SHARE} includeMessage windowTitle="Share x=x" /></div>
             </div>
             <p className="covenant-access">Free to read. No account needed.</p>
           </div>

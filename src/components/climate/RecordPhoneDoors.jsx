@@ -5,7 +5,7 @@ import RecordNavDoor from '@/components/climate/RecordNavDoor';
 import { MarkExplore } from '@/components/climate/RecordFootMarks';
 
 const SHORT_LABELS = {
-  '/TogetherChangeClimate': 'Commons',
+  '/TogetherChangeClimate': 'Record',
   '/ClimateWire': 'Wire',
   '/ClimateCartoons': 'Wall',
 };

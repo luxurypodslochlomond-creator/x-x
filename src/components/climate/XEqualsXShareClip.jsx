@@ -30,12 +30,8 @@ export default function XEqualsXShareClip() {
         </figure>
         <div className="covenant-clip-say">
           <p className="covenant-kicker">Six seconds</p>
-          <h2 id="send-the-mark">If you want to send it on.</h2>
-          <p>
-            The mark, printed on paper. Nothing said over it and no music under it, so it
-            plays the same in a feed with the sound off, and it uses nobody else’s work to
-            make its own line feel bigger.
-          </p>
+          <h2 id="send-the-mark">Pass it on.</h2>
+          <p>The x=x mark in red ink. Six seconds, silent, ready to share.</p>
           <p className="covenant-clip-save-line">
             {/* A plain link, not a forced download: the file sits on another host, so
                 "download" is ignored by every browser and a button that lies is worse
@@ -43,10 +39,6 @@ export default function XEqualsXShareClip() {
             <a className="covenant-clip-save" href={CLIP} target="_blank" rel="noopener noreferrer">
               Open the clip
             </a>
-          </p>
-          <p className="covenant-clip-note">
-            Post it wherever you like. It carries no claim the page above does not make, and
-            it asks nothing of whoever sees it.
           </p>
         </div>
       </div>
