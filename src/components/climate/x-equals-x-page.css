@@ -320,12 +320,14 @@ html .climate-record[data-record-page="XEqualsX"] #x-equals-x .covenant-hero {
    paper, a red rule at the head, and the record's own margin. The painting shows in the
    gutters between them, which is the whole reason for it. */
 #x-equals-x :is(.covenant-identity, .covenant-origin, .covenant-world, .covenant-arrangement, .covenant-rules, .covenant-signal, .covenant-use, .covenant-future, .covenant-clip) {
-  background: rgb(var(--record-paper) / .97);
+  /* Opaque, not 97%: a sheet you can see the painting through is a panel, and the page
+     read as a stack of panels rather than one printed record. */
+  background: rgb(var(--record-paper));
   border-top: 3px solid rgb(var(--record-mark));
   padding: 2.2rem 1.25rem;
 }
 #x-equals-x :is(.covenant-origin, .covenant-rules, .covenant-signal) {
-  background: rgb(var(--record-bone) / .97);
+  background: rgb(var(--record-bone));
 }
 /* ── A HEADING ON PAPER IS THE RECORD'S RED, AND THE LINE ABOVE IT IS ITS YELLOW ──
    On the record every section is named in red over a small yellow chip. That pairing is
@@ -492,7 +494,7 @@ html .climate-record[data-record-page="XEqualsX"] #x-equals-x .covenant-hero {
 }
 #x-equals-x .covenant-inline-links { display: flex; flex-wrap: wrap; gap: 0 1.3rem; margin-top: .7rem; }
 #x-equals-x .covenant-inline-links a { display: inline-flex; align-items: center; min-height: 2.7rem; font-size: .84rem; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
-#x-equals-x .covenant-small-print { padding: 1.3rem 1.25rem; background: rgb(var(--record-paper) / .97); border-top: 1px solid rgb(var(--record-ink) / .18); }
+#x-equals-x .covenant-small-print { padding: 1.3rem 1.25rem; background: rgb(var(--record-paper)); border-top: 1px solid rgb(var(--record-ink) / .18); }
 #x-equals-x .covenant-small-print > * { max-width: 46rem; margin-inline: auto; }
 #x-equals-x .covenant-small-print p { color: rgb(var(--record-muted)); font-size: .76rem !important; line-height: 1.6 !important; }
 #x-equals-x .covenant-small-print p:last-child { margin-top: .7rem; }
@@ -708,7 +710,7 @@ html[data-tongue="th"] #x-equals-x :is(p, li) { line-height: 1.95 !important; ov
    and two slabs of the same sheet in a row is what a wall of text actually is: not the
    length of the writing, but the absence of any change in the ground under it. */
 #x-equals-x .covenant-ai {
-  background: rgb(var(--record-bone) / .97);
+  background: rgb(var(--record-bone));
   border-top: 3px solid rgb(var(--record-mark));
   padding: 2.2rem 1.25rem;
 }
@@ -915,7 +917,7 @@ html[data-tongue="th"] #x-equals-x :is(p, li) { line-height: 1.95 !important; ov
    bands inside bring their own paper and their own rules, which is why the body adds no
    background of its own: it is a shelf, not a panel. */
 #x-equals-x .covenant-hold-inner {
-  background: rgb(var(--record-paper) / .97);
+  background: rgb(var(--record-paper));
   border-top: 3px solid rgb(var(--record-mark));
   padding: 2.2rem 1.25rem;
 }

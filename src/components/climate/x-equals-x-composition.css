@@ -44,8 +44,15 @@
   #x-equals-x .covenant-hero-statement { padding-top: .75rem; }
   #x-equals-x .covenant-voice { font-size: .93rem !important; }
   #x-equals-x .covenant-cover-credit { margin-top: .65rem; }
+  /* ── NO FLOATING SLABS ON A PHONE ─────────────────────────────────────────
+     Brian, 11 December: "blocks of background on pages looks not coolasfuck."
+     He was right, and it was this line: every band was inset by half a centimetre
+     each side, so a phone showed a stack of paper cards with the painting in the
+     gaps — boxes on a page, which is the one thing a printed record never is.
+     The bands now run edge to edge like the record's own, and the red rule is what
+     separates them. The painting keeps the opening, where it belongs. */
   #x-equals-x > :is(.covenant-identity, .covenant-collective, .covenant-future),
-  #x-equals-x .covenant-hold-inner { margin: .65rem .5rem; padding: 1.15rem .9rem; border-top: 2px solid rgb(var(--record-mark)); }
+  #x-equals-x .covenant-hold-inner { margin: 0; padding: 1.5rem 1.25rem; border-top: 2px solid rgb(var(--record-mark)); }
   #x-equals-x > .covenant-fold.covenant-origin { margin: 0; padding: 0; border: 0; }
   #x-equals-x .naming-heading { gap: .65rem; }
   #x-equals-x .naming-heading > svg { width: 1.35rem; height: 1.35rem; }
