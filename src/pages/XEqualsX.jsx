@@ -22,16 +22,19 @@ import '@/components/climate/x-equals-x-mobile.css';
 export default function XEqualsX() {
   return (
     <div id="x-equals-x" className="covenant-page" data-record-technical>
+      {/* What it is, and whose sentence it follows. */}
       <XEqualsXOpening />
-      {/* Which word means what, before the page says what the mark means. */}
+      {/* What we are: the Commons, the Record they fill, and the mark that holds them equal. */}
       <XEqualsXNaming />
-      {/* The same mark as a sound, played only on request. */}
-      <XEqualsXMorseLine />
-      {/* What the mark means is said inside the naming band above, once, rather than in a
-          band of its own that repeated it. */}
+      {/* What is on the record, and the doors out of this page. */}
       <XEqualsXCollective />
+      {/* Why it exists, in her own work. */}
       <XEqualsXJanineStory />
+      {/* How an entry is checked, and what the page will not claim. */}
       <XEqualsXWorking />
+      {/* The mark as a signal: three characters, sounded only when asked. It sits here, next
+          to the passing on, rather than between the reader and what the record holds. */}
+      <XEqualsXMorseLine />
       {/* Six seconds of the mark on paper, for a reader who wants to send it on. */}
       <XEqualsXShareClip />
       <XEqualsXClosing />

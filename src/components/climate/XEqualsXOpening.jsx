@@ -18,10 +18,7 @@ export default function XEqualsXOpening() {
           {COVENANT.titleLead} <span className="covenant-front-line-mark">{COVENANT.titleMark}</span>
         </p>
         {/* The mark's human meaning comes before the optional arithmetic. */}
-        <p className="covenant-place-line">
-          {COVENANT.place}{' '}
-          <a href="#three-words" className="covenant-maths-jump">Who we are</a>
-        </p>
+        <p className="covenant-place-line">{COVENANT.place}</p>
         <div className="covenant-hero-context">
           <div className="covenant-hero-statement">
             <blockquote className="covenant-voice">“Together we can change the course of climate change.”</blockquote>

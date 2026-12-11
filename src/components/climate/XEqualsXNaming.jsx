@@ -9,7 +9,7 @@ export default function XEqualsXNaming() {
         <MarkDoors size={38} />
         <h2 id="three-words-heading">We are the Commons.</h2>
       </header>
-      <p className="naming-intro">People contributing evidence, art and practical responses to climate change.</p>
+      <p className="naming-intro">People contributing evidence, art and practical responses to climate change. Anyone can read the record. Anyone can add to it. Nobody owns it.</p>
       <div className="naming-record">
         <MarkRecord size={34} />
         <div>
