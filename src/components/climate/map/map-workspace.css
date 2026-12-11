@@ -146,11 +146,11 @@
   }
   .record-unified-map .record-map-opening > div { display: block; padding: 2.5rem 2rem 1.75rem; }
   .record-unified-map .record-map-opening > div > p:first-child { margin: 0; color: rgb(var(--record-signal)); }
+  /* On the painting the name is paper, and that is the only thing this width changes:
+     size, weight and tracking are the record's one room-title rule in unified-map.css,
+     so the room's name is the same hand here as in every other room. */
   .record-unified-map .record-map-opening h1 {
     margin: .75rem 0 0;
-    font-size: clamp(2.25rem, 3.6vw, 3.75rem) !important;
-    line-height: 1.04 !important;
-    letter-spacing: -.02em !important;
     color: rgb(var(--record-paper)) !important;
   }
   .record-unified-map .record-map-opening p:not(.uppercase) {

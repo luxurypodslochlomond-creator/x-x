@@ -53,10 +53,10 @@ export default function ClimateMapPage() {
           <p className="font-record-ui text-[11px] font-extrabold uppercase tracking-[0.2em] text-record-red">
             Where it stands · where it is read
           </p>
-          <h1
-            className="mt-4 max-w-[24ch] leading-[1.03] text-record-ink"
-            style={{ fontSize: 'clamp(34px, 5vw, 60px)', letterSpacing: '-0.02em' }}
-          >
+          {/* The name of the room is set by the record's own rule in unified-map.css, at the
+              same size, weight and tracking as every other room's name — so this page no
+              longer opens in a type scale of its own. */}
+          <h1 className="record-map-title mt-4 max-w-[24ch] text-record-ink">
             One planet. One record.
           </h1>
           <p

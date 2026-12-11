@@ -6,6 +6,23 @@
   background-color: rgb(var(--record-bone));
   border-bottom: 1px solid rgb(var(--record-ink) / .22);
 }
+/* ── THE ROOM'S NAME, SET IN THE SAME SCALE AS EVERY OTHER ROOM'S ─────────────────
+   Brian, 11 December: "fonts right bri… no jumps". Every room on the record names itself
+   in one size — the front page's title, the founder's, the wall's — because a reader
+   crossing from one room to another should feel a page turn, not a different publication.
+   The map was the one room that did not: on a phone its name was set smaller and tracked
+   twice as far out as anybody else's, and at desk width it fell back to the body face at a
+   negative tracking. Same face, same scale, same tracking, one rule — and it is the rule
+   the painted rooms already use, so nothing here is new design. The painting, the figures
+   and the plate are untouched. */
+.record-unified-map .record-map-opening .record-map-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 6.2vw, 5rem);
+  line-height: 1.04;
+  letter-spacing: .04em;
+  text-wrap: balance;
+}
 .record-unified-map .record-reach-page { min-height: 0; background: rgb(var(--record-paper)); }
 .record-map-frame { border: 1px solid rgb(var(--record-red) / .5); }
 .record-map-coastline { display: inline; }
@@ -82,15 +99,11 @@
   }
   #root .record-unified-map .record-map-opening > div { padding: 2rem 1.25rem 1.5rem; }
   #root .record-unified-map .record-map-opening > div > p:first-child { color: rgb(var(--record-signal)); }
-  #root .record-unified-map .record-map-opening h1 {
-    margin-top: 1rem;
-    font-family: var(--font-record-ui) !important;
-    font-size: clamp(1.75rem, 7.5vw, 2.5rem) !important;
-    font-weight: 400 !important;
-    line-height: 1.14 !important;
-    letter-spacing: .08em !important;
+  /* On the painting the name is paper-coloured; every other thing about it — face,
+     weight, size, tracking — is the record's one room-title rule above, so the phone and
+     the desk read the same page. */
+  #root .record-unified-map .record-map-opening .record-map-title {
     color: rgb(var(--record-paper));
-    text-wrap: pretty;
   }
   #root .record-unified-map .record-map-opening p:not(.uppercase) {
     margin-top: 1.5rem;
@@ -195,13 +208,11 @@
     border-bottom: 1px solid rgb(var(--record-ink) / .22);
   }
   .record-unified-map .record-map-opening > div { max-width: none; padding: 1.75rem 2rem 1.25rem; }
+  /* The name keeps the record's one room-title rule (face, size, weight, tracking) at this
+     width too. Only its measure and its air are set here. */
   .record-unified-map .record-map-opening h1 {
     max-width: none;
     margin-top: .5rem;
-    font-size: clamp(2rem, 2.8vw, 3rem) !important;
-    line-height: 1.1 !important;
-    letter-spacing: -.025em !important;
-    text-transform: none;
   }
   .record-unified-map .record-map-opening p:not(.uppercase) {
     max-width: 78ch;
