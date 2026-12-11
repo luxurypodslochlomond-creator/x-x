@@ -21,6 +21,7 @@ import SignalBeacon from '@/components/climate/SignalBeacon';
 import RecordHomeVoice from '@/components/climate/RecordHomeVoice';
 import SmallGesturesBand from '@/components/climate/SmallGesturesBand';
 import DefinitionsBand from '@/components/climate/DefinitionsBand';
+import RecordOrderBand from '@/components/climate/RecordOrderBand';
 import RecordSectionHeading from '@/components/climate/RecordSectionHeading';
 import RecordStandfirst from '@/components/climate/RecordStandfirst';
 import RecordAddBand from '@/components/climate/RecordAddBand';
@@ -900,6 +901,15 @@ export default function TogetherChangeClimate() {
                and the way through to that body so it can be checked. ── */}
         <div className="record-defer">
           <DefinitionsBand heading={t.defs} onAdd={(term) => openContribution('solution', term)} />
+        </div>
+
+        {/* ── THE ORDER, SAID BEFORE THE RULES ──────────────────────────────────
+            Brian, 11 December: "is x = x underneath the commons… some kind of intelligence
+            order that will resonate with the planet." It is the one question the page never
+            answered: which of the three names holds which. It stands here, after the words
+            and before the rules, because the order is what makes the rules follow. */}
+        <div className="record-defer">
+          <RecordOrderBand />
         </div>
 
         {/* ── GOVERNANCE ── */}
