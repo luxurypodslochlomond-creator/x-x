@@ -53,9 +53,15 @@ export default function WireOpening({ onAdd, kind = 'all', onKindChange }) {
             which this is the dated room. */}
         <p className="wire-kicker"><Link to="/TogetherChangeClimate">The Record</Link> · the dated room</p>
         <h1 id="the-wire" className="wire-title">The Wire</h1>
+        {/* ── NOT A FORECAST ────────────────────────────────────────────────────────
+            Brian, 11 December: the record needs to be more activist without being less
+            honest. This sentence described the Wire's filing system — dated, sourced,
+            checked — and never said why a dated room exists at all. It leads with the
+            position now and keeps every guarantee it had: the day, the origin, the name of
+            the checker, and the one line that makes a wire useful instead of merely news. */}
         <p className="wire-standfirst">
-          Dated updates, filed as a crisis, a solution or an action — each one carrying the day it
-          happened, the source it came from, and who checked it.
+          Nothing here is a forecast. What changed and the day it changed, who says so, who checked
+          it — and what another community can copy from it.
         </p>
         <ul className="wire-keys" aria-label="What an update can be filed as — press one to see only those">
           {KEYS.map(({ id, word, tone, note }) => (

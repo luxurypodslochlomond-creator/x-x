@@ -53,8 +53,10 @@ export default function RecordSearchPrompts({ onPick, disabled }) {
   return (
     <div className="record-search-prompts mt-4">
       <p className="record-search-prompts-label base-one-label font-mono uppercase text-record-muted">
-        <span className="lg:hidden">In the record</span>
-        <span className="hidden lg:inline">Try a subject the record keeps</span>
+        {/* "In the record" and "Try a subject the record keeps" both described a shelf.
+            These are the subjects a reader actually fights on, drawn live from what is
+            published, so the label says what the choice is. */}
+        <span>Pick a front</span>
       </p>
       <div className="record-search-subjects mt-2 grid grid-cols-2 gap-1.5 sm:grid-cols-3">
         {subjects.map((name) => (

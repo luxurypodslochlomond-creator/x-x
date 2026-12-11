@@ -70,7 +70,7 @@ export default function ClimateSearch() {
           className="mb-5"
           title="Search the record"
           marker="One question · every room"
-          line="Everything the record holds — entries, the wire, the drawings, the music and the people — read in one go, with the origin beside every answer."
+          line="What is going wrong, what already works, and how well each one is known — searched together, because harm on its own teaches people to give up."
         />
         <RecordSearchLine
           value={query}
@@ -189,9 +189,18 @@ export default function ClimateSearch() {
       {!loading && !error && !data && (
         <div className="mt-8 grid gap-7 lg:grid-cols-2 lg:gap-12">
           <div>
-            <p className="hidden lg:block text-[11px] lg:text-[12px] font-mono text-record-muted leading-relaxed mb-6">
-              Search what the record actually holds. Nothing is guessed and nothing is ranked for you — the record
-              shows what matches, and where it came from.
+            {/* ── THE RECORD'S POSITION, SAID AT ITS OWN DOOR ────────────────────────
+                Brian, 11 December: "needs to be more activist not giving a fuck but
+                intelligence." He was right about where it was soft, and it was not the
+                facts — it was this paragraph. It is the best sentence on the page and it
+                was `hidden lg:block`, so the reader on a phone, the one who arrives with a
+                question and no patience, never read the record's position at all. It is
+                visible at every width now, and it volunteers the thing a record like this
+                is most tempted to bury: that much of it rests on one origin, and says so
+                on the entry rather than in a footnote. */}
+            <p className="text-[11px] lg:text-[12px] font-mono text-record-muted leading-relaxed mb-6">
+              Nothing here is guessed and nothing is ranked for you. The record shows what matches, where
+              it came from, and how well it is known — including when the answer is one source only.
             </p>
             <RecordSearchHelp />
           </div>
