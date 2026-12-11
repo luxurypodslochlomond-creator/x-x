@@ -1,6 +1,7 @@
 import React from 'react';
 import XEqualsXDoors from '@/components/climate/XEqualsXDoors';
-import { MarkRoll, MarkDoors, MarkSignal } from '@/components/climate/RecordFootMarks';
+import { MarkSignal, MarkSignature } from '@/components/climate/RecordFootMarks';
+import { RoomMarkGroups } from '@/components/climate/RoomMarks';
 
 
 export default function XEqualsXCollective() {
@@ -16,7 +17,7 @@ export default function XEqualsXCollective() {
           <XEqualsXDoors
             label="Doors out of this page"
             doors={[
-              { name: 'Find the people', detail: 'Groups already doing the work', to: '/TogetherChangeClimate?room=all#record-room-groups', Mark: MarkRoll },
+              { name: 'Find the people', detail: 'Groups already doing the work', to: '/TogetherChangeClimate?room=all#record-room-groups', Mark: RoomMarkGroups },
               // ── AND THE REPORTING ────────────────────────────────────────────────
               // Brian, 9 December: "you sure commons page and the wires and x=x all connected."
               // They were not, in either direction: the record's front page had no door to the
@@ -29,7 +30,7 @@ export default function XEqualsXCollective() {
               // same room. Two doors to one room is not twice the way through; it is one
               // door drawn twice. It stays at the foot, where "how the record works" is the
               // question a reader actually has by then.
-              { name: 'Start a group', detail: 'Put your own work on it', to: '/TogetherChangeClimate?submit=1&type=group', Mark: MarkDoors },
+              { name: 'Start a group', detail: 'Put your name to it', to: '/TogetherChangeClimate?submit=1&type=group', Mark: MarkSignature },
             ]}
           />
         </div>

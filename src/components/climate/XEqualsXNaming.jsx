@@ -1,12 +1,15 @@
 import React from 'react';
-import { MarkDoors, MarkRecord, MarkXEqualsX } from '@/components/climate/RecordFootMarks';
+import { MarkRecord, MarkXEqualsX } from '@/components/climate/RecordFootMarks';
+import { RoomMarkGroups } from '@/components/climate/RoomMarks';
 import '@/components/climate/naming-words.css';
 
 export default function XEqualsXNaming() {
   return (
     <section id="three-words" className="covenant-identity naming-words" aria-labelledby="three-words-heading">
       <header className="naming-heading">
-        <MarkDoors size={22} />
+        {/* The same drawing the record uses for a group of people, not the three-door mark
+            borrowed from another room: one thing, one picture. */}
+        <RoomMarkGroups size={26} />
         <h2 id="three-words-heading">We are the Commons.</h2>
       </header>
       <p className="naming-intro">People sharing knowledge, art and action for a living planet. Anyone can read, contribute or help check the work. You do not need to belong to an institution.</p>
