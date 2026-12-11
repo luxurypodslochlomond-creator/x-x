@@ -12,13 +12,16 @@ export default function XEqualsXOpening() {
   return (
     <section className="covenant-hero" aria-labelledby="why-this-record">
       <div className="covenant-hero-inner">
-        <p className="covenant-kicker">{COVENANT.kicker}</p>
-        <h1 id="why-this-record" className="covenant-title" translate="no" aria-label="x equals x"><MarkXEqualsX size={100} /></h1>
+        <div className="covenant-hero-signature">
+          <h1 id="why-this-record" className="covenant-title" translate="no" aria-label="x equals x"><MarkXEqualsX size={64} /></h1>
+          <p className="covenant-kicker">{COVENANT.kicker}</p>
+        </div>
         <p className="covenant-front-line">
           {COVENANT.titleLead} <span className="covenant-front-line-mark">{COVENANT.titleMark}</span>
         </p>
         {/* The mark's human meaning comes before the optional arithmetic. */}
         <p className="covenant-place-line">{COVENANT.place}</p>
+        <p className="covenant-hero-commons"><a href="#three-words">The Commons is all of us.</a> The Record is what we share.</p>
         <div className="covenant-hero-context">
           <div className="covenant-hero-statement">
             <blockquote className="covenant-voice">“Together we can change the course of climate change.”</blockquote>
@@ -28,7 +31,6 @@ export default function XEqualsXOpening() {
             </div>
           </div>
           <div className="covenant-hero-invitation">
-            <p className="covenant-purpose">{COVENANT.meaning}</p>
             <div className="covenant-hero-actions">
               <Link to="/TogetherChangeClimate" className="covenant-btn"><MarkRecord size={22} />Open the record</Link>
               <div className="covenant-share"><ShareCardButton icon={InkArrow} instant entry={COVENANT_ENTRY} build={buildCovenantCard} label="Share" link={recordAddress('/x=x')} description={COVENANT_SHARE} includeMessage windowTitle="Share x=x" /></div>

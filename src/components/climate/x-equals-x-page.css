@@ -82,7 +82,11 @@ html .climate-record[data-record-page="XEqualsX"] .record-book {
    way down, so the painting never once showed at full strength and the page read as dusk. */
 html .climate-record[data-record-page="XEqualsX"] #x-equals-x .covenant-hero {
   color: rgb(var(--record-paper));
-  background: linear-gradient(180deg, rgb(var(--record-ink) / .55), rgb(var(--record-ink) / .2) 42%, rgb(var(--record-ink) / .82));
+  /* Keep the existing painting on this surface, independent of opaque page wrappers. */
+  background-color: rgb(var(--record-ink));
+  background-image: linear-gradient(180deg, rgb(var(--record-ink) / .72), rgb(var(--record-ink) / .2) 52%, rgb(var(--record-ink) / .78)), var(--record-cover);
+  background-size: cover;
+  background-position: center 56%;
 }
 #x-equals-x .covenant-hero-inner {
   max-width: 64rem; margin: auto; padding: 1.8rem 1.25rem 1.25rem; text-align: center;

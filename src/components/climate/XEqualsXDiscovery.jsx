@@ -26,7 +26,7 @@ import React from 'react';
 const LINES = [
   'It is not true because a crown says so, or a party, or a border, or a man who would like to own it.',
   'A finding has to withstand scrutiny of its evidence and methods. Where a test can be repeated, others must be able to try it. Repetition alone does not make a claim true.',
-  'Intelligence is not a private asset either: not the machine’s, not the institute’s, and not the kind that lives in a forest, a whale or a child who has not been asked yet.',
+  'Our commitment is care for people, other living beings and the planet. That is an ethical position, not a claim that biology or mathematics proves our platform right.',
 ];
 
 export default function XEqualsXDiscovery() {

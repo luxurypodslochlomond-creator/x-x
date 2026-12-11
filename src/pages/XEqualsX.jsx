@@ -18,6 +18,7 @@ import '@/components/climate/x-equals-x-page.css';
 import '@/components/climate/x-equals-x-connections.css';
 import '@/components/climate/x-equals-x-desktop.css';
 import '@/components/climate/x-equals-x-mobile.css';
+import '@/components/climate/x-equals-x-composition.css';
 
 export default function XEqualsX() {
   return (
@@ -34,9 +35,11 @@ export default function XEqualsX() {
       <XEqualsXWorking />
       {/* The mark as a signal: three characters, sounded only when asked. It sits here, next
           to the passing on, rather than between the reader and what the record holds. */}
-      <XEqualsXMorseLine />
-      {/* Six seconds of the mark on paper, for a reader who wants to send it on. */}
-      <XEqualsXShareClip />
+      <details className="covenant-takeaway covenant-fold">
+        <summary>Hear the mark · take the six-second film</summary>
+        <XEqualsXMorseLine />
+        <XEqualsXShareClip />
+      </details>
       <XEqualsXClosing />
       <div className="covenant-close">
         <Link to="/TogetherChangeClimate" className="covenant-btn"><MarkRecord size={22} />Open the record</Link>

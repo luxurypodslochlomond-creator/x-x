@@ -3,12 +3,13 @@ import { Link } from 'react-router-dom';
 
 export default function XEqualsXJanineStory() {
   return (
-    <section className="covenant-origin" aria-labelledby="janines-work">
+    <details className="covenant-origin covenant-fold">
+      <summary>Janine’s work &amp; the origins</summary>
       <div className="covenant-origin-inner">
         <p className="covenant-kicker">Janine Selendy · Horizon International</p>
         <h2 id="janines-work">The work this builds on.</h2>
         <p>Janine Selendy’s work through Horizon International connects health, the environment and practical responses. This record follows that approach: document the damage, examine the response, keep the source.</p>
-        <p>The Wall carries artists’ commentary and witness, not scientific evidence. Their names and rights stay with the drawings.</p>
+        <p>The Wall carries artists’ commentary and witness. A drawing does not, by itself, verify a factual claim. The artist’s name and rights stay with the work.</p>
         <div className="covenant-inline-links">
           <Link to="/ClimateFounder">Janine’s account and work →</Link>
           <Link to="/ClimateCartoons">Meet the hands on the Wall →</Link>
@@ -23,6 +24,6 @@ export default function XEqualsXJanineStory() {
           </div>
         </details>
       </div>
-    </section>
+    </details>
   );
 }

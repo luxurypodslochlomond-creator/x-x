@@ -8,15 +8,15 @@ export default function XEqualsXCollective() {
     <section id="collective" className="covenant-collective" aria-labelledby="collective-heading">
       <div className="covenant-collective-inner">
         <div className="covenant-collective-position">
-          <h2 id="collective-heading">The planet<br />is not content.</h2>
+          <h2 id="collective-heading">Connected by the work.</h2>
         </div>
         <div className="covenant-collective-argument">
-          <p>No advertising, no paid placement, no ranking by what keeps you scrolling. Sources, credits and corrections stay with the work.</p>
-          <p className="covenant-collective-call"><strong>A public record, not an attention auction.</strong> Find the evidence. Find the people doing the work. Put it to use.</p>
+          <p>A drawing can answer an entry. A Wire report can follow that same entry. A group connects through the subject it chooses. These are links you can follow, not a claim that one thing proves another.</p>
+          <p className="covenant-collective-call"><strong>Care is something we do.</strong> Keep the credit. Show the source. Help someone act. No advertising or paid placement.</p>
           <XEqualsXDoors
             label="Doors out of this page"
             doors={[
-              { name: 'Find the people', detail: 'Groups already doing the work', to: '/TogetherChangeClimate#record-room-groups', Mark: MarkRoll },
+              { name: 'Find the people', detail: 'Groups already doing the work', to: '/TogetherChangeClimate?room=all#record-room-groups', Mark: MarkRoll },
               // ── AND THE REPORTING ────────────────────────────────────────────────
               // Brian, 9 December: "you sure commons page and the wires and x=x all connected."
               // They were not, in either direction: the record's front page had no door to the

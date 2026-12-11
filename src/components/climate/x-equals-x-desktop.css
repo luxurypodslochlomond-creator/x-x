@@ -1,6 +1,6 @@
 /* Desktop composition only. The shared masthead and phone layout stay intact. */
 @media screen and (min-width: 1024px) {
-  #x-equals-x.covenant-page { background: rgb(var(--record-paper)); }
+  #x-equals-x.covenant-page { background: transparent; }
   #x-equals-x.covenant-page :is(h2, h3) { letter-spacing: -.035em !important; font-weight: 650 !important; }
   #x-equals-x .covenant-hero { padding-bottom: 0; }
   #x-equals-x .covenant-hero-inner {

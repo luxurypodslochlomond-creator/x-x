@@ -6,23 +6,21 @@ export default function XEqualsXNaming() {
   return (
     <section id="three-words" className="covenant-identity naming-words" aria-labelledby="three-words-heading">
       <header className="naming-heading">
-        <MarkDoors size={38} />
+        <MarkDoors size={22} />
         <h2 id="three-words-heading">We are the Commons.</h2>
       </header>
-      <p className="naming-intro">People contributing evidence, art and practical responses to climate change. Anyone can read the record. Anyone can add to it. Nobody owns it.</p>
+      <p className="naming-intro">People sharing knowledge, art and action for a living planet. Anyone can read, contribute or help check the work. You do not need to belong to an institution.</p>
       <div className="naming-record">
-        <MarkRecord size={34} />
+        <MarkRecord size={22} />
         <div>
-          <h3>The Record is our shared work.</h3>
-          <p>Crises, solutions, actions and reporting, with their sources. Drawings and music, with the people who made them named. Corrections stay visible.</p>
+          <h3>The Record is what we share.</h3>
+          <p>Crises, solutions, actions, reporting, drawings and music. Open to read, not ownerless: contributors keep their rights and credits.</p>
         </div>
       </div>
       <div id="why-the-name" className="naming-meaning">
-        <MarkXEqualsX size={36} />
-        <h3>Equal standing. Accountable claims.</h3>
-        <p>No one above anyone. Not the founder, a funder or the machine.</p>
-        <p>In mathematics, x=x says a value equals itself. Here it is our mark for equal dignity, not a law of nature or proof of it.</p>
-        <p><strong>People have equal worth. Claims still need evidence.</strong></p>
+        <h3><MarkXEqualsX size={28} /> Equal dignity. Accountable claims.</h3>
+        <p>No title, money or machine makes a claim true. Sources matter. Corrections stay visible.</p>
+        <p>In mathematics, x=x is an identity. Equal dignity is our commitment, not something the equation proves.</p>
       </div>
     </section>
   );

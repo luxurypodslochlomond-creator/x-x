@@ -34,12 +34,12 @@ const PARTS = [
     body: 'It drafted sentences, helped organise the record, assisted with source checks, and built parts of the platform. It also assists screening, search and translation. That is real work and it is credited as machine assistance. It is not independent evidence or a human editorial signature.',
   },
   {
-    head: 'What it did not do.',
-    body: 'It did not decide what goes on the record. A drawing sent to the wall is always written as a draft and waits for a keeper. An entry of any other kind is screened by BASE 1 and, if nothing in it is flagged, stands on the record without a person reading it first — that limit is printed on the method page rather than hidden here. Automatic clearance is not a signature. It cannot sign, it holds no stake, and it is not a source — and where its words are kept, they are kept apart from a person’s and labelled as its own.',
+    head: 'What screening decides.',
+    body: 'Some entries can be published after automatic screening, without a person reading them first. Drawings submitted to the Wall wait for a custodian. Neither route turns a model’s output into independent evidence or a human signature. People remain responsible for the publication rules and decisions.',
   },
   {
     head: 'Why that is not a contradiction.',
-    body: 'This record is against extraction: of people’s work, of their data, of the planet. It is not against tools. A pen did not write the letter and a word processor did not write the book. What turns a tool into an extractor is who holds the authority at the end of it, and whether anybody can be argued with. Here somebody can: a person answers for this page and the intelligence that helped is named on it, the code is public, and every entry is meant to carry its sources — the ones that do not are marked as gaps rather than quietly kept.',
+    body: 'Using a tool does not put the work beyond criticism. Credit, permission, access, resource costs and who answers for publication still matter. These are commitments to examine in practice, not guarantees conferred by the way the platform was built.',
   },
   {
     head: 'The cost we are not hiding.',

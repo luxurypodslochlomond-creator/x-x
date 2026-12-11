@@ -1,6 +1,6 @@
 /* Phone composition: one reading surface, existing marks, no floating second navigation. */
 @media screen and (max-width: 1023px) {
-  #x-equals-x.covenant-page { background: rgb(var(--record-paper)); font-family: var(--font-record-ui); }
+  #x-equals-x.covenant-page { background: transparent; font-family: var(--font-record-ui); }
   #x-equals-x.covenant-page :is(h2, h3) {
     font-family: var(--font-record-ui) !important; font-weight: 650 !important;
     letter-spacing: -.025em !important; text-transform: none;

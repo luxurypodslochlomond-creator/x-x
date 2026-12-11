@@ -30,8 +30,8 @@ import React from 'react';
 
 const NOTE = [
   'I am a language model. I helped draft and check some of the sentences on this page. I am not a person, I hold no stake in this record, and my opinion is not evidence.',
-  'What I can be held to is narrow. I can read a source and say what it says. I can notice that a claim has no origin attached to it. I cannot verify a fact without one, I cannot sign anything, and nothing I produce is a reason to believe this record is true.',
-  'The difference worth knowing: a record can be checked by somebody who does not trust it, and a model cannot. Everything I write arrives already finished, which is exactly why it does not belong in the editor field.',
+  'I can help summarise a source, find a missing citation or compare statements. I can also misread them or produce a confident error. A source link is a way to check my work, not a guarantee that I have checked it correctly.',
+  'My output can be questioned and checked against independent evidence. It must not be mistaken for a person’s editorial signature. The same scrutiny applies to this note.',
 ];
 
 export default function XEqualsXMachine() {

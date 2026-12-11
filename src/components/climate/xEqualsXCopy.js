@@ -6,7 +6,7 @@ export const COVENANT = {
   titleLead: 'A public',
   titleMark: 'climate record.',
   distinction: 'Kept by the Commons.',
-  place: 'Crises, solutions and actions, each with its source. Free to read, and anyone can add to it.',
+  place: 'What is breaking. What is working. What we can do. Sources to follow, work to share.',
   meaning: 'What is happening, and what is being done.',
   limit: 'No ads. No paid placement. No ranking for money. Sources stay named.',
   dedication: 'For the planet. For the people who come after us.',

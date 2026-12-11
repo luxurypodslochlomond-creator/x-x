@@ -1,0 +1,83 @@
+/* The existing painting is the opening; reading stays on warm, solid paper.
+   Scoped to this page so the shared rooms and navigation do not change. */
+#x-equals-x .covenant-hero-signature {
+  display: flex; align-items: center; gap: 1rem;
+  grid-column: 1; margin-bottom: 1.25rem;
+}
+#x-equals-x .covenant-hero-signature .covenant-title { margin: 0; flex: none; }
+#x-equals-x .covenant-hero-signature .covenant-title > svg { width: 5rem; height: auto; margin: 0; }
+#x-equals-x .covenant-hero-signature .covenant-kicker {
+  margin: 0; padding: 0 0 0 1rem; border-left: 1px solid rgb(var(--record-paper) / .5);
+  color: rgb(var(--record-signal)); text-shadow: none;
+}
+#x-equals-x .covenant-hero-signature .covenant-kicker::before { display: none; }
+#x-equals-x .covenant-hero-commons {
+  grid-column: 1; max-width: 35ch; margin-top: .85rem;
+  font-family: var(--font-record-ui); color: rgb(var(--record-paper));
+  font-size: var(--record-reading-size) !important; text-shadow: 0 1px 5px rgb(var(--record-ink));
+}
+#x-equals-x .covenant-hero-commons a { text-decoration: underline; text-decoration-color: rgb(var(--record-signal)); }
+#x-equals-x .naming-meaning h3 { display: flex; align-items: center; gap: .65rem; }
+#x-equals-x .naming-meaning h3 > svg { flex: none; width: 2.6rem; height: auto; }
+#x-equals-x .covenant-fold {
+  display: block; margin: 0; padding: 0; border: 0;
+  background: rgb(var(--record-paper)); color: rgb(var(--record-ink));
+}
+#x-equals-x .covenant-fold > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  min-height: 3.5rem; padding: .85rem 1.25rem; border-top: 1px solid rgb(var(--record-ink) / .25);
+  font-family: var(--font-record-ui); font-size: .94rem; font-weight: 650; line-height: 1.4;
+  cursor: pointer; list-style: none;
+}
+#x-equals-x .covenant-fold > summary::-webkit-details-marker { display: none; }
+#x-equals-x .covenant-fold > summary::after { content: '+'; flex: none; font-size: 1.4rem; color: rgb(var(--record-mark)); }
+#x-equals-x .covenant-fold[open] > summary::after { content: '−'; }
+#x-equals-x .covenant-fold > summary:focus-visible { outline: 2px solid rgb(var(--record-mark)); outline-offset: -4px; }
+#x-equals-x .covenant-fold > .covenant-origin-inner { padding: 1.4rem 1.25rem; }
+#x-equals-x .covenant-fold.covenant-origin h2 { margin-bottom: .9rem; }
+#x-equals-x .covenant-takeaway .covenant-clip { margin: 0; }
+@media screen and (max-width: 1023px) {
+  #x-equals-x .covenant-hero-inner { padding: 1.4rem 1.25rem 1rem; }
+  #x-equals-x .covenant-front-line { max-width: 16ch; font-size: 2rem !important; text-shadow: 0 1px 6px rgb(var(--record-ink)); }
+  #x-equals-x .covenant-place-line { max-width: 34ch; text-shadow: 0 1px 5px rgb(var(--record-ink)); }
+  #x-equals-x .covenant-hero-context { gap: .85rem; margin-top: .5rem; }
+  #x-equals-x .covenant-hero-statement { padding-top: .75rem; }
+  #x-equals-x .covenant-voice { font-size: .93rem !important; }
+  #x-equals-x .covenant-cover-credit { margin-top: .65rem; }
+  #x-equals-x > :is(.covenant-identity, .covenant-collective, .covenant-future),
+  #x-equals-x .covenant-hold-inner { margin: .65rem .5rem; padding: 1.15rem .9rem; border-top: 2px solid rgb(var(--record-mark)); }
+  #x-equals-x > .covenant-fold.covenant-origin { margin: 0; padding: 0; border: 0; }
+  #x-equals-x .naming-heading { gap: .65rem; }
+  #x-equals-x .naming-heading > svg { width: 1.35rem; height: 1.35rem; }
+  #x-equals-x .naming-intro { margin-top: .7rem; }
+  #x-equals-x .naming-record { grid-template-columns: 1.35rem minmax(0, 1fr); gap: .65rem; margin-top: 1rem; padding-top: 1rem; }
+  #x-equals-x .naming-meaning { margin-top: 1rem; padding-top: 1rem; }
+  #x-equals-x .naming-meaning h3 { font-size: 1rem !important; }
+  #x-equals-x .naming-meaning p + p { margin-top: .6rem; }
+  #x-equals-x .covenant-collective h2 { margin-bottom: .75rem; }
+  #x-equals-x .covenant-collective-call { padding-top: .7rem; }
+  #x-equals-x .covenant-mark-doors-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 0; }
+  #x-equals-x .covenant-mark-door {
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start;
+    min-height: 2.75rem; gap: .35rem; padding: .75rem .4rem .3rem;
+    border: 0; border-top: 1px solid rgb(var(--record-ink) / .25);
+  }
+  #x-equals-x .covenant-mark-door + .covenant-mark-door { border-left: 1px solid rgb(var(--record-ink) / .16); padding-left: .65rem; }
+  #x-equals-x .covenant-mark-door-art { width: 1.25rem; height: 1.25rem; align-self: flex-start; }
+  #x-equals-x .covenant-mark-door strong { font-size: .84rem; line-height: 1.35; letter-spacing: 0; }
+  #x-equals-x .covenant-mark-door span { font-size: .8rem; line-height: 1.45; }
+  #x-equals-x .covenant-hold-inner h2 { margin-bottom: .7rem; }
+  #x-equals-x .covenant-hold-details { margin-top: .85rem; }
+  #x-equals-x .covenant-hold-details > summary { font-family: var(--font-record-ui); font-size: 1rem; letter-spacing: 0; }
+  #x-equals-x .covenant-clip-plate { max-width: 12rem; }
+  #x-equals-x .covenant-future-strong { margin-top: .85rem; }
+  #x-equals-x .covenant-small-print { margin: 1rem 0 0; padding: 0; background: transparent; border: 0; }
+  #x-equals-x .covenant-small-print .covenant-provenance { margin-top: 0; }
+  #x-equals-x .covenant-close { padding: .8rem 1rem 1rem; }
+}
+@media screen and (min-width: 1024px) {
+  #x-equals-x .covenant-hero-signature { grid-row: 1; }
+  #x-equals-x .covenant-hero-inner .covenant-hero-context { grid-row: 1 / 8; }
+  #x-equals-x .covenant-fold > summary { padding-inline: 4rem; }
+  #x-equals-x .covenant-fold > .covenant-origin-inner { padding: 2rem 4rem; }
+}
