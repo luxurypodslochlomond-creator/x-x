@@ -60,7 +60,12 @@ export const POVERTY_EVIDENCE = [
   },
   {
     id: 'school', value: '273', unit: 'million children', title: 'Out of school.',
-    claim: 'UNESCO counts 273 million children and young people out of school as of 2024. In low-income countries that is 33% of school-age children, against 3% in high-income ones.',
+    // The 273 million is on the page this cites, word for word. The second sentence used to
+    // print "33% of school-age children against 3% in high-income countries", and neither
+    // number is on that page — so a reader who opened the source to check the figure would
+    // find the record quoting something the origin never said. This says what the page
+    // actually says: a 29% rise in low-income countries since 2015, broadly flat elsewhere.
+    claim: 'UNESCO counts 273 million children and young people out of school as of 2024. In low-income countries that population has risen 29% since 2015, while remaining broadly flat elsewhere.',
     source: 'UNESCO · Out-of-school rates and population · 2024',
     href: 'https://www.unesco.org/en/education/view/outofschool',
   },
