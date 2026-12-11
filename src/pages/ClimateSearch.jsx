@@ -11,6 +11,7 @@ import BaseOneAnswer from '@/components/climate/search/BaseOneAnswer';
 import useBaseOneAnswer from '@/components/climate/search/useBaseOneAnswer';
 import SearchAnswerLine from '@/components/climate/search/SearchAnswerLine';
 import SearchSectionHead from '@/components/climate/search/SearchSectionHead';
+import RecordRoomHead from '@/components/climate/RecordRoomHead';
 
 // ── SEARCH THE RECORD ────────────────────────────────────────────────────────────
 // Type it or say it. One query reads everything the record holds — solutions, climate
@@ -60,6 +61,17 @@ export default function ClimateSearch() {
       <BaseOnePlate statement="Type it or say it. Search everything the record holds, with the origin beside every answer." />
 
       <div className="relative z-10">
+        {/* ── THE ROOM SAYS ITS OWN NAME, IN THE BOOK'S OWN VOICE ─────────────────
+            Brian, 11 December: "no jumpy from page… unified design." The poster above
+            is this room's own artwork, and it stays. What was missing was the line
+            every other room opens with: the rule, the name in the record's red, one
+            sentence at the record's measure. Same grammar, no second design. */}
+        <RecordRoomHead
+          className="mb-5"
+          title="Search the record"
+          marker="One question · every room"
+          line="Everything the record holds — entries, the wire, the drawings, the music and the people — read in one go, with the origin beside every answer."
+        />
         <RecordSearchLine
           value={query}
           onSearch={start}
