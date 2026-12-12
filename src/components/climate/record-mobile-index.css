@@ -22,18 +22,32 @@
      page is named here now, so a new one cannot jump the queue by being new.
      The order is the order of the argument: what it is, what it is made of, one entry
      proved whole, how much is on it, the filter, the pictures, and then the record. */
+  /* ── FIVE THINGS, AND THEN THE RECORD ────────────────────────────────────────
+     Brian, 12 December: "doesn't make sense to me now bro, order etc, nothing really
+     making sense, I don't want to use it." He was reading a phone, and he was right:
+     the page asked him to meet seven bands before it showed him an entry, and a page
+     that makes you work before it gives you anything is a page you stop opening.
+     A phone now carries five things, in the order a person actually asks them:
+       · what this is            the voice on the painting
+       · what it is made of      the four rooms
+       · one entry, whole        the promise, proved instead of claimed
+       · how much is on it       one ink line, carrying the score
+       · the record itself       the entries, with the filter directly above them
+     The pictures and the reach figures follow the entries now, as a reward rather than
+     a toll. Nothing has been taken off the record; every band is still on the page. */
   #root .record-home-page .record-one-entry { order: 2; }
   #root .record-home-page .record-home-tally { order: 3; }
   #root .record-home-page .record-home-subjects { order: 4; }
-  #root .record-home-page .record-home-photographs { order: 5; }
+  #root .record-home-page .record-home-photographs { order: 6; }
   /* How far the record has travelled is an argument for it, not a way into it — and it
      stood between the filter and the first entry, which is one stop too many before the
      thing a reader came for. It sits under the entries now, where it answers a question
      somebody has after reading one rather than before. */
-  #root .record-home-page .record-home-reach { order: 8; }
+  #root .record-home-page .record-home-reach { order: 7; }
   /* Rules close the page; they never interrupt the way from the doors to the entries. */
   #root .record-home-page .record-home-rule { order: 8; }
-  #root .record-home-page .record-entry-sections { order: 7; }
+  /* The record itself comes straight after the score, not after the photographs. */
+  #root .record-home-page .record-entry-sections { order: 5; }
   #root .record-home-page .record-home-sections { order: 8; }
 
   /* The phone opens with the introduction, quotation and a quiet utility row.

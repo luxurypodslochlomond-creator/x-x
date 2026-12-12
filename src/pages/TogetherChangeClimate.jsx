@@ -425,6 +425,22 @@ export default function TogetherChangeClimate() {
     actions: actions.length,
   }), [items, groups, actions]);
 
+  // ── THE SCORE, IN THE LINE THAT ALREADY STOOD THERE ────────────────────────────
+  // Brian, 12 December: "Bri needs to know score, what needs sorting." The record already
+  // printed how much it holds; what it never printed, on the page he opens, was how much of
+  // it is unfinished. Two of those faults can be counted from the entries this page is
+  // already holding — no second request, no spinner — so they are counted here rather than
+  // claimed. The rest need the wire, the drawings and the link checks, which this page does
+  // not load; that is what "all of it" opens.
+  // It counts what is on the record, so an entry still waiting for a keeper is not a fault
+  // the page can honestly charge itself for.
+  const score = useMemo(() => {
+    const live = items.filter(i => (i.status || 'published') === 'published');
+    const single = live.filter(i => (i.verification || 'single_source') === 'single_source').length;
+    const unsigned = live.filter(i => !String(i.editor || '').trim()).length;
+    return { single, unsigned, total: single + unsigned };
+  }, [items]);
+
   // ── THE SUBJECT INDEX ───────────────────────────────────────────────────────────
   // One count per subject, taken from the entries the page is actually holding — solutions,
   // crises and actions together, because a reader asking about water wants all of it.
@@ -637,11 +653,32 @@ export default function TogetherChangeClimate() {
           dark browns a few screens apart is the sort of thing nobody can name and
           everybody feels: the page stops looking printed and starts looking assembled.
           It is the record's ink now, and its words are the record's paper. */}
-      <div className="record-home-tally bg-record-ink px-4 py-2.5 lg:px-10 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-record-paper/70">The record holds</span>
-        <span className="text-[11px] font-mono tracking-[0.04em] text-record-paper">
-          {items.length + actions.length} {t.entries_now}
-        </span>
+      <div className="record-home-tally bg-record-ink px-4 py-2.5 lg:px-10">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-record-paper/70">The record holds</span>
+          <span className="text-[11px] font-mono tracking-[0.04em] text-record-paper">
+            {items.length + actions.length} {t.entries_now}
+          </span>
+        </div>
+        {/* ── THE SCORE ──────────────────────────────────────────────────────────
+            The number that matters is not how much the record holds but how much of it is
+            unfinished, so it is printed on the same line rather than in a room of its own.
+            It counts only what this page is holding, and it says so — "of the entries here"
+            — because a count that quietly leaves out the wire is the kind of number this
+            record exists to refuse. The door opens the whole count. */}
+        {score.total > 0 && (
+          <Link
+            to="/ClimateForReview"
+            className="mt-1.5 flex min-h-[44px] items-center justify-between gap-3 border-t border-record-paper/20 pt-1.5"
+          >
+            <span className="shrink-0 text-[11px] font-mono font-black uppercase tracking-[0.18em] text-record-signal">
+              The score
+            </span>
+            <span className="text-right text-[11px] font-mono leading-snug tracking-[0.04em] text-record-paper/80">
+              {score.total} to sort of the entries here — {score.single} known from one origin only, {score.unsigned} with no name
+            </span>
+          </Link>
+        )}
       </div>
 
 
