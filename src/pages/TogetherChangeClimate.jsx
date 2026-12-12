@@ -25,6 +25,7 @@ import RecordOrderBand from '@/components/climate/RecordOrderBand';
 import RecordSectionHeading from '@/components/climate/RecordSectionHeading';
 import RecordStandfirst from '@/components/climate/RecordStandfirst';
 import RecordAddBand from '@/components/climate/RecordAddBand';
+import RecordAddBar from '@/components/climate/RecordAddBar';
 import RecordTheRuleBand from '@/components/climate/RecordTakeNothingBand';
 import { RoomMarkSolution, RoomMarkCrisis, RoomMarkGroups } from '@/components/climate/RoomMarks';
 import '@/components/climate/record-mobile-index.css';
@@ -570,7 +571,16 @@ export default function TogetherChangeClimate() {
       {/* The way in, straight under the four rooms rather than below the entries — Janine
           asked for it to be prominent on 30 November, and a record that asks the world for
           its crises and solutions should ask before it shows anything else. */}
-      {!focused && <RecordAddBand onPick={openContribution} onWire={() => setShowWireForm(true)} />}
+      {/* ── ONE WAY IN ON A PHONE, ONE ON A DESK ──────────────────────────────────
+          The band is the desk's door: it stands in the page, between the four rooms and
+          the pictures, and it is read rather than hunted for. On a phone it is hidden,
+          because the same door is now on the glass at the foot of the screen (see
+          RecordAddBar) — always in reach, and never a second one to be confused by. */}
+      {!focused && (
+        <div className="hidden lg:block">
+          <RecordAddBand onPick={openContribution} onWire={() => setShowWireForm(true)} />
+        </div>
+      )}
 
       {/* On a phone, browsing and contributing come before the photographs.
           Desktop keeps its existing order through record-home-canvas.css. */}
@@ -951,6 +961,11 @@ export default function TogetherChangeClimate() {
 
       {/* The entries come first. The rule closes the page without a second menu. */}
       {!focused && <RecordTheRuleBand />}
+
+      {/* ── THE DOOR THAT IS NEVER SCROLLED AWAY ─────────────────────────────────
+          Phone only. It stands down while the form is open, so it can never lie across
+          the sheet the person is writing on. */}
+      {!showSubmit && <RecordAddBar onAdd={openContribution} />}
 
       {showWireForm && (
         <NewsSubmitForm returnLabel="Back to the record" onClose={() => setShowWireForm(false)} />
