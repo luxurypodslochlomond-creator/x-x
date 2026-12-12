@@ -254,6 +254,16 @@ export default function AletheiaPage() {
       <div className="text-center pb-4">
         <p className="font-mono font-black tracking-[0.3em] text-[10px] text-record-mark">x = x</p>
         <p className="font-mono text-[9px] text-[#6b6258] mt-1">Every claim is an entry on the record, with the origin that entry carries. Not on the record? It says so.</p>
+        {/* ── THE ENGINE'S OWN LIMIT, SAID ONCE ────────────────────────────────────
+            Brian, 12 December: "mind coolasfuck always". The machine is never given a
+            byline on this record — the schema says an entry with no person's name on it
+            prints "Unsigned", because a machine has no name to sign with. So the engine
+            says that about itself, at the foot, once, and in the quietest type on the
+            page. It is the reason every line above it carries somebody else's name. */}
+        <p className="font-mono text-[9px] text-[#6b6258] mt-2 max-w-sm mx-auto leading-relaxed">
+          Answered from this record only. The engine has no name to sign with — everything it
+          gives you is somebody else's, or it says the record does not hold it.
+        </p>
       </div>
     </div>
   );
