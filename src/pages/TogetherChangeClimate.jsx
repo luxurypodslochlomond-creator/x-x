@@ -27,7 +27,11 @@ import RecordStandfirst from '@/components/climate/RecordStandfirst';
 import RecordAddBand from '@/components/climate/RecordAddBand';
 import RecordAddBar from '@/components/climate/RecordAddBar';
 import RecordOneEntry from '@/components/climate/RecordOneEntry';
-import RecordTheRuleBand from '@/components/climate/RecordTakeNothingBand';
+// RecordTheRuleBand came off this page on 12 December. It printed "We take nothing" in
+// the record's ink, immediately under the governance band that already answers it as
+// term 01 — two black bands back to back saying one thing, which is what made the foot
+// of the page feel like it had two feet. The band itself is untouched and still stands
+// wherever it is next wanted.
 import { RoomMarkSolution, RoomMarkCrisis, RoomMarkGroups } from '@/components/climate/RoomMarks';
 import '@/components/climate/record-mobile-index.css';
 import '@/components/climate/record-home-canvas.css';
@@ -1013,8 +1017,9 @@ export default function TogetherChangeClimate() {
 
       </div>
 
-      {/* The entries come first. The rule closes the page without a second menu. */}
-      {!focused && <RecordTheRuleBand />}
+      {/* The entries come first, and the page closes once: the governance band above,
+          then the world, then the foot. The second ink band that stood here said what
+          term 01 already says, so it is gone — see the note where its import was. */}
 
       {/* ── THE DOOR THAT IS NEVER SCROLLED AWAY ─────────────────────────────────
           Phone only. It stands down while the form is open, so it can never lie across
