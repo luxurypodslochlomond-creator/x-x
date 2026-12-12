@@ -14,11 +14,23 @@
      filters is not more prominent than the ask.
      The order is now the order of the question: what the record is made of, how to
      add to it, and then the subjects you would use to browse it. */
-  #root .record-home-page .record-home-entry-toolbar { order: 2; }
-  #root .record-home-page .record-home-subjects { order: 3; }
-  #root .record-home-page .record-home-photographs { order: 4; }
-  #root .record-home-page .record-home-reach { order: 5; }
-  #root .record-home-page .record-home-tally { order: 6; }
+  /* ── NOTHING FALLS THROUGH TO ZERO ─────────────────────────────────────────
+     This sheet is the only thing ordering the phone, and it can only order the bands it
+     names. A band it did not name defaulted to 0 — in front of the four rooms — which is
+     what "one entry, whole" did the moment it was added: it stood between Jane's voice
+     and the doors, before a reader knew what the record was made of. Every band on this
+     page is named here now, so a new one cannot jump the queue by being new.
+     The order is the order of the argument: what it is, what it is made of, one entry
+     proved whole, how much is on it, the filter, the pictures, and then the record. */
+  #root .record-home-page .record-one-entry { order: 2; }
+  #root .record-home-page .record-home-tally { order: 3; }
+  #root .record-home-page .record-home-subjects { order: 4; }
+  #root .record-home-page .record-home-photographs { order: 5; }
+  /* How far the record has travelled is an argument for it, not a way into it — and it
+     stood between the filter and the first entry, which is one stop too many before the
+     thing a reader came for. It sits under the entries now, where it answers a question
+     somebody has after reading one rather than before. */
+  #root .record-home-page .record-home-reach { order: 8; }
   /* Rules close the page; they never interrupt the way from the doors to the entries. */
   #root .record-home-page .record-home-rule { order: 8; }
   #root .record-home-page .record-entry-sections { order: 7; }

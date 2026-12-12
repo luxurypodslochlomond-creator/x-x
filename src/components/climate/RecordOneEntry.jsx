@@ -12,6 +12,10 @@ import { Link } from 'react-router-dom';
 // is no second request and no spinner. It picks the first entry that can actually be
 // checked — an entry with no link to its origin proves nothing, and proving something
 // is the only reason this band exists.
+//
+// Every size here is the record's own phone scale (0.6875 / 0.75 / 0.9375 / 1.5rem), so
+// it cannot arrive as a fifth type system in the middle of the page. Where it sits on a
+// phone is decided in record-mobile-index.css, not here.
 const KIND_WORD = { solution: 'Solution', climate_crisis: 'Crisis' };
 
 const STANDING = {
@@ -25,48 +29,46 @@ export default function RecordOneEntry({ items = [] }) {
   if (!entry) return null;
 
   const standing = STANDING[entry.verification] || STANDING.single_source;
-  const signed = entry.editor
-    ? `by ${entry.editor}`
-    : 'unsigned — and the record says so rather than showing nothing';
+  const signed = entry.editor ? entry.editor : 'unsigned — and the record says so';
 
   return (
-    <section className="record-one-entry border-y-2 border-record-ink bg-record-paper px-4 py-7 lg:px-10 lg:py-10">
+    <section className="record-one-entry border-y-2 border-record-ink bg-record-paper px-5 py-6 lg:px-10 lg:py-10">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <span className="font-mono text-[10px] font-black uppercase tracking-[0.24em] text-record-red">
+        <span className="font-mono text-[0.6875rem] font-black uppercase tracking-[0.24em] text-record-red">
           One entry, whole
         </span>
-        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-record-muted">
+        <span className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-record-muted">
           {KIND_WORD[entry.entry_type] || 'Entry'}
         </span>
       </div>
 
-      <h2 className="mt-3 max-w-[24ch] font-display text-[26px] font-bold uppercase leading-[1.05] text-record-ink lg:text-[40px]">
+      <h2 className="mt-2.5 max-w-[24ch] font-display text-[1.5rem] font-bold uppercase leading-[1.2] text-record-ink lg:text-[2.5rem]">
         {entry.title}
       </h2>
 
       {entry.summary && (
-        <p className="mt-3 max-w-[46ch] font-body text-[15px] leading-[1.6] text-record-ink/85">
+        <p className="mt-2 max-w-[46ch] font-body text-[0.9375rem] leading-[1.55] text-record-ink/85 lg:text-[1.0625rem]">
           {entry.summary}
         </p>
       )}
 
-      <dl className="mt-5 space-y-1.5 border-t border-record-ink/25 pt-3 font-mono text-[11px] leading-relaxed">
+      <dl className="mt-4 space-y-1.5 border-t border-record-ink/25 pt-3 font-mono text-[0.75rem] leading-relaxed">
         <div className="flex flex-wrap gap-x-2">
           <dt className="shrink-0 uppercase tracking-[0.16em] text-record-muted">Says so</dt>
           <dd className="text-record-ink">
-            {entry.source_name || 'the origin is named on the entry'}
+            {entry.source_name || 'named on the entry'}
             <a
               href={entry.source_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="ml-1.5 font-black text-record-red underline decoration-record-red/40 underline-offset-2 hover:decoration-record-red"
+              className="ml-1.5 font-black text-record-red underline decoration-record-red/40 underline-offset-2"
             >
-              open the source ↗
+              source ↗
             </a>
           </dd>
         </div>
         <div className="flex flex-wrap gap-x-2">
-          <dt className="shrink-0 uppercase tracking-[0.16em] text-record-muted">How well known</dt>
+          <dt className="shrink-0 uppercase tracking-[0.16em] text-record-muted">Known</dt>
           <dd className="text-record-ink">{standing}</dd>
         </div>
         <div className="flex flex-wrap gap-x-2">
@@ -77,15 +79,10 @@ export default function RecordOneEntry({ items = [] }) {
 
       <Link
         to={`/ClimateDetail/${entry.entry_type}/${entry.id}`}
-        className="mt-5 inline-flex min-h-[44px] items-center gap-1.5 border-2 border-record-ink bg-record-ink px-4 py-2 font-mono text-[10px] font-black uppercase tracking-[0.18em] text-record-paper transition-colors hover:bg-record-paper hover:text-record-ink"
+        className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 border-2 border-record-ink bg-record-ink px-4 py-2 font-mono text-[0.75rem] font-black uppercase tracking-[0.16em] text-record-paper"
       >
         Open this entry →
       </Link>
-
-      <p className="mt-4 max-w-[52ch] font-body text-[12.5px] leading-[1.6] text-record-muted">
-        That is the whole promise, on one entry: what happened, who says so, and how well it is
-        known. Every entry on this page carries the same three lines.
-      </p>
     </section>
   );
 }
