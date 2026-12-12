@@ -1,0 +1,291 @@
+/* ── THE PHONE'S ENTRANCE ────────────────────────────────────────────────────
+   The mark is the page, not a logo on a menu. See RecordPhoneEquation for the
+   argument. Every colour here is a record token, so the entrance cannot drift
+   away from the book it is printed on. */
+
+.record-eq {
+  background: rgb(var(--record-paper));
+  color: rgb(var(--record-ink));
+}
+
+/* The painting, whole and undimmed — no veil, no crop to a frame. */
+.record-eq-plane {
+  margin: 0;
+  background: rgb(var(--record-ink));
+}
+.record-eq-plane img {
+  display: block;
+  width: 100%;
+  height: 42vh;
+  min-height: 210px;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+/* x = x, printed across the seam. The paper band rises a little over the plate's
+   foot, so the mark reads as an overprint on the sheet rather than a caption
+   under a picture. Cropped by the glass, the way a printed mark is cropped by the
+   edge of the page. */
+.record-eq-mark {
+  position: relative;
+  z-index: 1;
+  margin: -0.16em 0 0;
+  padding: 0.03em 0 0.05em;
+  background: rgb(var(--record-paper));
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(66px, 33vw, 150px);
+  line-height: 0.78;
+  letter-spacing: -0.08em;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  color: rgb(var(--record-red));
+}
+
+.record-eq-head {
+  padding: 0.85rem 1rem 1.1rem;
+}
+.record-eq-label {
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgb(var(--record-muted));
+}
+.record-eq-title {
+  margin-top: 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 7.4vw, 2rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+}
+.record-eq-title em {
+  font-style: normal;
+  color: rgb(var(--record-red));
+}
+.record-eq-sub {
+  margin-top: 0.6rem;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: rgb(var(--record-ink) / 0.85);
+}
+
+/* The three rooms are the strokes under the mark: one band, three cells, no cards. */
+.record-eq-rooms {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 3px solid rgb(var(--record-ink));
+  border-bottom: 3px solid rgb(var(--record-ink));
+}
+.record-eq-room {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 114px;
+  padding: 0.85rem 0.35rem 0.75rem;
+  border: 0;
+  border-left: 1px solid rgb(var(--record-ink) / 0.2);
+  background: transparent;
+  color: inherit;
+}
+.record-eq-room:first-child {
+  border-left: 0;
+}
+.record-eq-room[aria-pressed='true'] {
+  background: rgb(var(--record-signal));
+}
+.record-eq-room-mark {
+  color: rgb(var(--record-ink));
+}
+.record-eq-room-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.record-eq-room-line {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+  line-height: 1.3;
+  letter-spacing: 0.03em;
+  text-align: center;
+  color: rgb(var(--record-muted));
+}
+.record-eq-room-count {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 900;
+  color: rgb(var(--record-red));
+}
+
+/* The heavy stroke, and one entry held up on it. */
+.record-eq-stroke {
+  height: 9px;
+  background: rgb(var(--record-ink));
+}
+.record-eq-entry {
+  padding: 1rem 1rem 1.15rem;
+}
+.record-eq-kind {
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgb(var(--record-red));
+}
+.record-eq-entry h2 {
+  margin-top: 0.4rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.12;
+}
+.record-eq-source {
+  margin-top: 0.55rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  line-height: 1.5;
+  color: rgb(var(--record-ink) / 0.8);
+}
+.record-eq-source a {
+  font-weight: 900;
+  color: rgb(var(--record-red));
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.record-eq-facts {
+  margin-top: 0.35rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  line-height: 1.5;
+  color: rgb(var(--record-muted));
+}
+.record-eq-open {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0.85rem;
+  padding: 0 0.9rem;
+  border: 2px solid rgb(var(--record-ink));
+  background: rgb(var(--record-ink));
+  color: rgb(var(--record-paper));
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+/* Everything the phone used to stack is still here, behind three folds. */
+.record-eq-fold {
+  border-top: 1px solid rgb(var(--record-ink) / 0.25);
+}
+.record-eq-fold > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 52px;
+  padding: 0 1rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.record-eq-fold > summary::-webkit-details-marker {
+  display: none;
+}
+.record-eq-fold > summary::after {
+  content: '+';
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1;
+  color: rgb(var(--record-red));
+}
+.record-eq-fold[open] > summary::after {
+  content: '−';
+}
+.record-eq-fold-body {
+  padding: 0 1rem 1.15rem;
+}
+.record-eq-fold-body blockquote {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  line-height: 1.3;
+  color: rgb(var(--record-red));
+}
+.record-eq-note {
+  margin-top: 0.45rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  line-height: 1.5;
+  color: rgb(var(--record-muted));
+}
+.record-eq-note a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.record-eq-share {
+  margin-top: 0.85rem;
+}
+.record-eq-tally {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.record-eq-tally strong {
+  font-weight: 900;
+  color: rgb(var(--record-red));
+}
+.record-eq-open-line {
+  display: block;
+  margin-top: 0.6rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  line-height: 1.5;
+  color: rgb(var(--record-ink));
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.record-eq-fold-body .record-home-reach {
+  margin-top: 0.9rem;
+}
+
+.record-eq-explore {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  border-top: 3px solid rgb(var(--record-ink));
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(var(--record-ink));
+  text-decoration: none;
+}
+
+/* ── THE BANDS THE PHONE NO LONGER STACKS ────────────────────────────────────
+   The voice, the four doors, one entry, the photographs, the tally and the reach
+   are all inside the entrance above on a phone, and every one of them stays
+   exactly where it was on a desk. Nothing was deleted: this hides a second copy
+   of the same paper on the one screen that cannot afford two. */
+@media (max-width: 1023px) {
+  .record-home-page .record-home-desktop {
+    display: none !important;
+  }
+}

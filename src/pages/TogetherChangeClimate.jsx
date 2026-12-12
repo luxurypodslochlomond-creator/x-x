@@ -66,6 +66,7 @@ const CATEGORIES = [
 ];
 
 import RecordCoverPlate from '@/components/climate/RecordCoverPlate';
+import RecordPhoneEquation from '@/components/climate/RecordPhoneEquation';
 import RecordRoomNavigation from '@/components/climate/RecordRoomNavigation';
 import recordKindOf from '@/components/climate/recordKinds';
 import RecordHolding from '@/components/climate/RecordHolding';
@@ -214,6 +215,15 @@ export default function TogetherChangeClimate() {
     setSubmitTitle(title || null);
     setSubmitType(type);
     setShowSubmit(true);
+  };
+  // ── ONE WAY OF CHOOSING A ROOM, WHATEVER DREW THE DOOR ────────────────────────
+  // The phone's entrance and the band on a desk both open the same three rooms, so they
+  // share one handler: clearing the subject and the search, then moving to the room that
+  // was pressed — or back to all of them if it was already chosen.
+  const chooseRoom = (key) => {
+    setSelectedCategory('all');
+    setQuery('');
+    setSelectedType(selectedType === key ? 'all' : key);
   };
   // The editor is fetched while the page is being read, so the tap opens on the question
   // rather than on a pause. See prefetchSubmitForm for why.
@@ -557,6 +567,20 @@ export default function TogetherChangeClimate() {
 
           And since 24 November there is one painting rather than three windows onto it:
           it is the ground of this page all the way down, and the paper is a veil over it. */}
+      {/* ── THE PHONE'S ENTRANCE ────────────────────────────────────────────────
+          On a phone the record no longer opens with six bands of paper. It opens with
+          the painting, the mark printed across it, and the three rooms — see
+          RecordPhoneEquation. A desk keeps the page exactly as it was. */}
+      <RecordPhoneEquation
+        copy={t}
+        counts={doorCounts}
+        selected={selectedType}
+        onSelectRoom={chooseRoom}
+        items={items}
+        actions={actions}
+        score={score}
+      />
+
       <div className="record-home-flow">
       {/* ── THE VOICE AND THE SENTENCE, ON THE ONE PAINTING ────────────────────────
           No band of its own and no second copy of the painting: the record's own work is
@@ -565,7 +589,7 @@ export default function TogetherChangeClimate() {
       {/* No rule of its own at the head: the masthead's red hairline is already there, and a
           second red line three pixels under it read as a double bar rather than a page. */}
       {!focused && (
-        <div className="record-home-voice-band">
+        <div className="record-home-voice-band record-home-desktop">
           <RecordHomeVoice copy={t} />
         </div>
       )}
@@ -577,15 +601,11 @@ export default function TogetherChangeClimate() {
           is made of. The counts, the colours and the doors are untouched. */}
       {/* No padding on the wrapper: the band carries its own tint and rules edge to edge of
           the sheet, and insets its contents by the record's own margin instead. */}
-      <div className="record-home-doors" ref={doorsRef}>
+      <div className="record-home-doors record-home-desktop" ref={doorsRef}>
         <RecordRoomNavigation
           counts={doorCounts}
           selected={selectedType}
-          onSelect={(key) => {
-            setSelectedCategory('all');
-            setQuery('');
-            setSelectedType(selectedType === key ? 'all' : key);
-          }}
+          onSelect={chooseRoom}
         />
       </div>
 
@@ -595,7 +615,11 @@ export default function TogetherChangeClimate() {
           screens down — by which point "every line says who says so" was still only a
           claim. One entry now stands up here, whole, with its source, its standing and
           its signature, so the promise is visible before anything is asked of anyone. */}
-      {!focused && <RecordOneEntry items={items} />}
+      {!focused && (
+        <div className="record-home-desktop">
+          <RecordOneEntry items={items} />
+        </div>
+      )}
 
       {/* The way in, straight under the four rooms rather than below the entries — Janine
           asked for it to be prominent on 30 November, and a record that asks the world for
@@ -614,7 +638,7 @@ export default function TogetherChangeClimate() {
       {/* On a phone, browsing and contributing come before the photographs.
           Desktop keeps its existing order through record-home-canvas.css. */}
       {!focused && (
-        <div className="record-home-photographs">
+        <div className="record-home-photographs record-home-desktop">
           <RecordCoverPlate />
         </div>
       )}
@@ -622,7 +646,11 @@ export default function TogetherChangeClimate() {
       {/* The full-width crawl stood here and cost a screen for three pictures. The
           photographs are plates under the cover now (CoverPhotoPlates), where a reader
           meets the world before being asked to choose a room. */}
-      {!focused && <ClimateImpactBar />}
+      {!focused && (
+        <div className="record-home-desktop">
+          <ClimateImpactBar />
+        </div>
+      )}
 
       {/* ── THE SEQUENCE, SAID ONCE ──────────────────────────────────────────────────
           Brian, 19 November: "how do we make climate page speak for itself… coolasfuck flow
@@ -657,7 +685,7 @@ export default function TogetherChangeClimate() {
           dark browns a few screens apart is the sort of thing nobody can name and
           everybody feels: the page stops looking printed and starts looking assembled.
           It is the record's ink now, and its words are the record's paper. */}
-      <div className="record-home-tally bg-record-ink px-4 py-2.5 lg:px-10">
+      <div className="record-home-tally record-home-desktop bg-record-ink px-4 py-2.5 lg:px-10">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-record-paper/70">The record holds</span>
           <span className="text-[11px] font-mono tracking-[0.04em] text-record-paper">
