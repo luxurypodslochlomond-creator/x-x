@@ -3,7 +3,10 @@ import { Link } from 'react-router-dom';
 import useRecordFaults from '@/hooks/useRecordFaults';
 import { MarkBaseOne } from '@/components/climate/RecordFootMarks';
 
-// ── THE SCORE, IN BASE 1'S OWN ROOM ──────────────────────────────────────────
+// ── STILL OPEN, IN BASE 1'S OWN ROOM ─────────────────────────────────────────
+// It was headed "the score" for an hour. Brian asked twice whether that was the right word,
+// and it is not: a score is a competition, and a record that refuses to rank anybody cannot
+// keep one. On this record a score is also what a musician reads. "Still open" is the fact.
 // Brian, 12 December: "Bri needs to know score, what needs sorting."
 //
 // The record has counted its own faults for a while, and the count was only ever printed on
@@ -34,10 +37,10 @@ export default function BaseOneSummons() {
       <div className="flex items-center gap-2">
         <MarkBaseOne size={20} className="shrink-0 text-record-ink" />
         <p className="font-mono text-[0.6875rem] font-black uppercase tracking-[0.18em] text-record-ink">
-          Base 1 · the score
+          Base 1 · still open
         </p>
         <span className="ml-auto font-mono text-[0.6875rem] font-black uppercase tracking-[0.14em] text-record-red">
-          {total} to sort
+          {total} open
         </span>
       </div>
 

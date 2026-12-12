@@ -660,22 +660,30 @@ export default function TogetherChangeClimate() {
             {items.length + actions.length} {t.entries_now}
           </span>
         </div>
-        {/* ── THE SCORE ──────────────────────────────────────────────────────────
+        {/* ── STILL OPEN, AND NOT A SCORE ────────────────────────────────────────
             The number that matters is not how much the record holds but how much of it is
             unfinished, so it is printed on the same line rather than in a room of its own.
             It counts only what this page is holding, and it says so — "of the entries here"
             — because a count that quietly leaves out the wire is the kind of number this
-            record exists to refuse. The door opens the whole count. */}
+            record exists to refuse. The door opens the whole count.
+
+            It was called "the score" for an hour. Brian, 12 December: "is score right word
+            here bro?" It is not, and there are two reasons, either of which is enough. A
+            score is a competition — points against somebody — and this record has spent its
+            whole design refusing to rank anybody: it prints what is unfinished, never a
+            rating. And on this record a score is already a thing: it is what a musician
+            reads, and there is a room full of them two doors away. "Still open" says the
+            same fact in the record's own words, and it cannot be mistaken for either. */}
         {score.total > 0 && (
           <Link
             to="/ClimateForReview"
             className="mt-1.5 flex min-h-[44px] items-center justify-between gap-3 border-t border-record-paper/20 pt-1.5"
           >
             <span className="shrink-0 text-[11px] font-mono font-black uppercase tracking-[0.18em] text-record-signal">
-              The score
+              Still open
             </span>
             <span className="text-right text-[11px] font-mono leading-snug tracking-[0.04em] text-record-paper/80">
-              {score.total} to sort of the entries here — {score.single} known from one origin only, {score.unsigned} with no name
+              {score.total} of the entries here — {score.single} known from one origin only, {score.unsigned} with no name
             </span>
           </Link>
         )}
