@@ -26,6 +26,7 @@ import RecordSectionHeading from '@/components/climate/RecordSectionHeading';
 import RecordStandfirst from '@/components/climate/RecordStandfirst';
 import RecordAddBand from '@/components/climate/RecordAddBand';
 import RecordAddBar from '@/components/climate/RecordAddBar';
+import RecordOneEntry from '@/components/climate/RecordOneEntry';
 import RecordTheRuleBand from '@/components/climate/RecordTakeNothingBand';
 import { RoomMarkSolution, RoomMarkCrisis, RoomMarkGroups } from '@/components/climate/RoomMarks';
 import '@/components/climate/record-mobile-index.css';
@@ -567,6 +568,14 @@ export default function TogetherChangeClimate() {
           }}
         />
       </div>
+
+      {/* ── THE PROOF, BEFORE THE ASK ─────────────────────────────────────────────
+          A stranger arriving cold was told what the record is made of, then shown
+          photographs, a tally and a subject row, and only met an actual entry several
+          screens down — by which point "every line says who says so" was still only a
+          claim. One entry now stands up here, whole, with its source, its standing and
+          its signature, so the promise is visible before anything is asked of anyone. */}
+      {!focused && <RecordOneEntry items={items} />}
 
       {/* The way in, straight under the four rooms rather than below the entries — Janine
           asked for it to be prominent on 30 November, and a record that asks the world for
