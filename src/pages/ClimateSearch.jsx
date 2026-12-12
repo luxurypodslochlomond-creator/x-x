@@ -12,6 +12,7 @@ import useBaseOneAnswer from '@/components/climate/search/useBaseOneAnswer';
 import SearchAnswerLine from '@/components/climate/search/SearchAnswerLine';
 import SearchSectionHead from '@/components/climate/search/SearchSectionHead';
 import RecordRoomHead from '@/components/climate/RecordRoomHead';
+import BaseOneSummons from '@/components/climate/BaseOneSummons';
 
 // ── SEARCH THE RECORD ────────────────────────────────────────────────────────────
 // Type it or say it. One query reads everything the record holds — solutions, climate
@@ -202,6 +203,11 @@ export default function ClimateSearch() {
               Nothing here is guessed and nothing is ranked for you. The record shows what matches, where
               it came from, and how well it is known — including when the answer is one source only.
             </p>
+            {/* ── THE INDEX ANSWERS FOR ITS OWN HOUSE FIRST ───────────────────────
+                Before a reader asks this room anything, the room says what is wrong with
+                itself, counted from the entries. It is the one claim on the record that
+                cannot be impressive, because it is a list of the record's own failures. */}
+            <BaseOneSummons />
             <RecordSearchHelp />
           </div>
           {/* Half the glass stood empty under the search line. The other doors in belong
