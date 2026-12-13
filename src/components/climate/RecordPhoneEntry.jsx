@@ -1,19 +1,28 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import useRecordImage from '@/components/climate/useRecordImage';
+import useRecordEntryMedia from '@/components/climate/useRecordEntryMedia';
 import RecordMediaImage from '@/components/climate/RecordMediaImage';
+import RecordKindStamp from '@/components/climate/RecordKindStamp';
+import recordKindOf from '@/components/climate/recordKinds';
+import { RoomMarkSolution, RoomMarkCrisis } from '@/components/climate/RoomMarks';
 
-// A fixed thumbnail slot: a failed picture cannot move the headline or load the cover.
 export default function RecordPhoneEntry({ item, priority = false }) {
-  const image = useRecordImage(item, { entryOnly: true });
+  const image = useRecordEntryMedia(item);
+  const Mark = item.entry_type === 'solution' ? RoomMarkSolution : RoomMarkCrisis;
   return (
-    <Link to={`/ClimateDetail/${item.entry_type}/${item.id}`} className="record-phone-entry" data-has-image={Boolean(image.src)} aria-label={`Read ${item.title}`}>
-      {image.src && <RecordMediaImage image={image} priority={priority} className="record-phone-picture" imageClassName="block h-full w-full object-contain" />}
+    <Link to={`/ClimateDetail/${item.entry_type}/${item.id}`} className="record-phone-entry" data-has-image={Boolean(image.src)} data-record-kind={recordKindOf(item.entry_type)} aria-label={`Read ${item.title}`}>
+      {image.src && <figure className="record-phone-art">
+        <RecordMediaImage image={image} alt={image.alt} priority={priority} unobscured className="record-phone-picture" imageClassName="block h-auto w-full object-contain" />
+        <figcaption className="record-phone-credit">{image.credit || 'Image credit not supplied'}</figcaption>
+      </figure>}
       <div className="record-phone-copy">
+        <div className="record-phone-entry-line">
+          <span className="flex items-center gap-2"><span aria-hidden="true"><Mark size={28} /></span><RecordKindStamp kind={item.entry_type} /></span>
+          {item.country && <span className="record-phone-location">{item.country}</span>}
+        </div>
         <h3>{item.title}</h3>
-        {(item.source_name || item.country) && <span className="record-phone-source">{[item.source_name, item.country].filter(Boolean).join(' · ')}</span>}
-        {image.src && image.credit && <span className="record-phone-credit">{image.borrowed && !/^(Illustrative|Illustration|Cover artwork|Record artwork)/i.test(image.credit) ? `${image.label} · ` : ''}{image.credit}</span>}
-        {!image.src && <span className="record-phone-credit">{image.missingLabel}</span>}
+        {item.source_name && <span className="record-phone-source">{item.source_name}</span>}
+        {!image.src && image.missingLabel === 'Photograph unavailable' && <span className="record-phone-credit">{image.missingLabel}</span>}
       </div>
     </Link>
   );

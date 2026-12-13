@@ -139,7 +139,9 @@
 .record-eq-visual img { display: block; width: 100%; height: auto; object-fit: contain; }
 .record-eq-visual figcaption { padding: .65rem 1rem 0; font-family: var(--font-record-ui); font-size: .75rem; line-height: 1.5; color: rgb(var(--record-muted)); }
 .record-eq-kind {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 9px;
   font-weight: 900;

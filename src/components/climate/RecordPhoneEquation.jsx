@@ -7,6 +7,7 @@ import { buildRecordShareCard } from '@/components/climate/shareCardImage';
 import { RECORD_LINK, RECORD_SHARE_TITLE, RECORD_SHARE_LINE } from '@/components/climate/shareRecordCard';
 import { RoomMarkSolution, RoomMarkCrisis, RoomMarkAction } from '@/components/climate/RoomMarks';
 import { RECORD_COVER_MOBILE } from '@/components/climate/categoryImages';
+import RecordPhoneLead from '@/components/climate/RecordPhoneLead';
 import '@/components/climate/record-phone-equation.css';
 
 // ── THE PHONE'S ENTRANCE: THE MARK IS THE PAGE ────────────────────────────────
@@ -37,14 +38,6 @@ const ROOMS = [
   { key: 'solution', label: 'Solutions', line: 'What works', Mark: RoomMarkSolution },
   { key: 'actions', label: 'Actions', line: 'What you can join', Mark: RoomMarkAction },
 ];
-
-const KIND_WORD = { solution: 'Solution', climate_crisis: 'Crisis' };
-
-const STANDING = {
-  single_source: 'One origin says so',
-  corroborated: 'Two independent origins agree',
-  official_record: 'The body itself put this on the record',
-};
 
 export default function RecordPhoneEquation({ copy, counts = {}, selected, onSelectRoom, items = [], actions = [], score }) {
   // The same rule the band above uses: an entry with no link to its origin proves
@@ -94,29 +87,7 @@ export default function RecordPhoneEquation({ copy, counts = {}, selected, onSel
         ))}
       </nav>
 
-      {entry && (
-        <>
-          <div aria-hidden="true" className="record-eq-stroke" />
-          <article className="record-eq-entry">
-            <span className="record-eq-kind">
-              {KIND_WORD[entry.entry_type] || 'Entry'} · one entry, whole
-            </span>
-            <h2>{entry.title}</h2>
-            <p className="record-eq-source">
-              {entry.source_name || 'named on the entry'}
-              <a href={entry.source_url} target="_blank" rel="noopener noreferrer"> source ↗</a>
-            </p>
-            <p className="record-eq-facts">
-              {STANDING[entry.verification] || STANDING.single_source}
-              {' · '}
-              {entry.editor ? `signed ${entry.editor}` : 'unsigned — and the record says so'}
-            </p>
-            <Link to={`/ClimateDetail/${entry.entry_type}/${entry.id}`} className="record-eq-open">
-              Open this entry →
-            </Link>
-          </article>
-        </>
-      )}
+      {entry && <RecordPhoneLead entry={entry} />}
 
       <details className="record-eq-fold">
         <summary>A voice on the record · Dr. Jane Goodall</summary>
