@@ -82,7 +82,11 @@ export default function RecordPhoneEquation({ copy, counts = {}, selected, onSel
             aria-label={`${label}: ${line}`}
             className="record-eq-room"
           >
-            <span aria-hidden="true" className="record-eq-room-mark"><Mark size={34} /></span>
+            {/* At 34px a hand-drawn mark reads as a glyph sitting beside a word — a bullet
+                with pretensions. At 46 it is the size of the room's name and the eye lands on
+                it first, which is the order the record actually means: the mark, then what it
+                is called. Brian, 13 December: "not our coolasfuck marks symbols bro". */}
+            <span aria-hidden="true" className="record-eq-room-mark"><Mark size={46} /></span>
             <span className="record-eq-room-label">{label}</span>
             <span className="record-eq-room-line">{line}</span>
             <span className="record-eq-room-count">{counts[key] ?? 0}</span>

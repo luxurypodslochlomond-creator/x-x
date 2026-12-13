@@ -186,36 +186,64 @@
   text-decoration: none;
 }
 
-/* Everything the phone used to stack is still here, behind three folds. */
+/* ── THREE FOLDS, DRAWN NOT TYPED ───────────────────────────────────────────
+   Brian, 13 December: "old icons and drop down… feels not us". He was reading
+   something real. These three sat on a 1px hairline with a typed + and − at the
+   right-hand end, which is the disclosure widget of every settings screen since
+   about 2012 — the one piece of the page that came from the browser instead of
+   from the record.
+
+   So the fold now uses the record's own grammar, the same one the rooms above it
+   use: a 3px ink rule, and a mark made of ink rather than a character in a font.
+   Closed, it is one red stroke — a line drawn on the sheet. Open, a second stroke
+   crosses it and the fold is marked, the way a printer's mark works. No glyph is
+   typed anywhere, so nothing on this screen depends on a font having a plus sign
+   in it, and nothing looks like software. */
 .record-eq-fold {
-  border-top: 1px solid rgb(var(--record-ink) / 0.25);
+  border-top: 3px solid rgb(var(--record-ink));
 }
 .record-eq-fold > summary {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  min-height: 52px;
+  min-height: 56px;
   padding: 0 1rem;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 900;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
+  color: rgb(var(--record-ink));
   cursor: pointer;
+  list-style: none;
 }
 .record-eq-fold > summary::-webkit-details-marker {
   display: none;
 }
+/* the stroke that is always there */
 .record-eq-fold > summary::after {
-  content: '+';
-  font-size: 17px;
-  font-weight: 900;
-  line-height: 1;
-  color: rgb(var(--record-red));
+  content: '';
+  flex: 0 0 auto;
+  width: 14px;
+  height: 3px;
+  background: rgb(var(--record-red));
+  transition: transform 220ms cubic-bezier(0.2, 0, 0, 1);
 }
-.record-eq-fold[open] > summary::after {
-  content: '−';
+/* the stroke that crosses it when the fold is open */
+.record-eq-fold > summary::before {
+  content: '';
+  position: absolute;
+  right: calc(1rem + 5.5px);
+  width: 3px;
+  height: 14px;
+  background: rgb(var(--record-red));
+  transform: scaleY(0);
+  transition: transform 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+.record-eq-fold[open] > summary::before {
+  transform: scaleY(1);
 }
 .record-eq-fold-body {
   padding: 0 1rem 1.15rem;
