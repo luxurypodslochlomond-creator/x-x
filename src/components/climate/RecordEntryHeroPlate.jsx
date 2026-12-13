@@ -1,5 +1,6 @@
 import React from 'react';
 import SubjectMark from '@/components/climate/SubjectMark';
+import RecordKindChip from '@/components/climate/RecordKindChip';
 
 // ── AN ENTRY WITH NO PHOTOGRAPH OF ITS OWN IS DRAWN, NOT DECORATED ─────────────
 // Brian, 3 December, standing on the coral-bleaching entry: "why no cartoons or images,
@@ -34,8 +35,6 @@ export default function RecordEntryHeroPlate({ entry, isSolution }) {
 
   return (
     <div className="absolute inset-0 overflow-hidden">
-      {/* The mark is drawn twice: enormous as the ground, so the plate has a picture in it
-          rather than a blank band, and again at reading size so the mark is legible as one. */}
       {/* ── DRAWN DARK ENOUGH TO BE A PICTURE ──────────────────────────────────
           Brian, 13 December: "sometimes images gone... not visual coolasfuck". Nineteen of the
           record's published entries have no photograph, so most of the entries a reader opens
@@ -57,9 +56,7 @@ export default function RecordEntryHeroPlate({ entry, isSolution }) {
       />
 
       <div className="absolute inset-x-0 bottom-0 flex flex-col gap-2 p-5 lg:p-10">
-        <span className={`w-fit px-2 py-1 border border-[#141210] text-[10px] font-black font-mono uppercase tracking-widest ${isSolution ? 'bg-record-botanical text-record-paper' : 'bg-record-red text-record-paper'}`}>
-          {isSolution ? 'Solution' : 'Crisis'}
-        </span>
+        <RecordKindChip isSolution={isSolution} />
         {/* ── THE SUBJECT, SAID AT THE SIZE IT DESERVES ────────────────────────
             The word was set at eleven pixels in mono, the size of a label on a form, so the
             one thing the record knows for certain about this entry was the smallest thing on

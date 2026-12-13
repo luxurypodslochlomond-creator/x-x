@@ -44,10 +44,20 @@ import { useDrawingsForEntry } from '@/components/climate/cartoons/useDrawingFor
 // with a gap in it.
 const COUNT_WORD = { 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six', 7: 'Seven', 8: 'Eight' };
 
-export default function DrawingsAbout({ entryId }) {
+// ── THE ONE AT THE TOP IS NOT PRINTED AGAIN HERE ─────────────────────────────
+// Brian, 13 December: an entry with no photograph should open on a drawing made about it
+// rather than on nothing, so the first drawing now stands at the top of the entry, large, in
+// the entry's own opening. That means this block has to stop printing it a second time a few
+// inches further down — the same picture twice on one page is the page not being read back.
+// Nothing is taken off the record: the drawing is still on the entry, bigger, with its hand
+// named under it. The count still says how many hands answered this entry, because that count
+// is the record's argument and it is true whether or not one of them is printed above.
+export default function DrawingsAbout({ entryId, omitId = null }) {
   const drawings = useDrawingsForEntry(entryId);
 
   if (!drawings || drawings.length === 0) return null;
+  const shown = omitId ? drawings.filter((drawing) => drawing.id !== omitId) : drawings;
+  if (shown.length === 0) return null;
 
   // ── MORE THAN ONE HAND ON THE SAME ENTRY ─────────────────────────────────────
   // Brian, 2 December: "what if more than one artist drew about this bro — be good to have
@@ -88,7 +98,7 @@ export default function DrawingsAbout({ entryId }) {
       )}
 
       <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {drawings.map((drawing) => (
+        {shown.map((drawing) => (
           <Link
             key={drawing.id}
             to={`/w/${cartoonSlug(drawing)}`}

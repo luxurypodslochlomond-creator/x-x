@@ -28,7 +28,8 @@ import { entryAddress } from '@/components/climate/recordSlug';
 import { verificationNoteOf } from '@/components/climate/verification';
 import VerificationControl from '@/components/admin/VerificationControl';
 import useRecordImage from '@/components/climate/useRecordImage';
-import RecordEntryHeroPlate from '@/components/climate/RecordEntryHeroPlate';
+import RecordEntryOpening from '@/components/climate/RecordEntryOpening';
+import useDrawingForEntry from '@/components/climate/cartoons/useDrawingForEntry';
 import TapToPlayFilm from '@/components/climate/TapToPlayFilm';
 import recordKindOf from '@/components/climate/recordKinds';
 import EntryMarkdownButton from '@/components/climate/EntryMarkdownButton';
@@ -157,6 +158,10 @@ export default function ClimateDetail({ type: typeProp, id: idProp }) {
   // photograph, or a drawing a hand made about this entry; and where neither exists the
   // page draws the entry itself (RecordEntryHeroPlate) rather than showing somebody else's.
   const image = useRecordImage(record, { entryOnly: true });
+  // The drawings made about this entry, read from the same one request the block at the foot
+  // of the page uses — so the top of the page and the foot of it can never disagree about
+  // which hands have answered this entry.
+  const drawing = useDrawingForEntry(record?.id);
 
   if (loading) {
     return (
@@ -317,51 +322,22 @@ export default function ClimateDetail({ type: typeProp, id: idProp }) {
 
   // Solution / Crisis detail
   const catCode = categories.find(c => c.id === record.category)?.code || 'OT';
-  // The card and the full entry use the same picture and labelled fallback.
-  const heroImage = image.src;
   return (
     <div data-record-kind={recordKindOf(isAction ? 'action' : record.entry_type)} className="record-kind-detail min-h-screen text-record-ink" style={{ fontFamily: 'var(--font-body)' }}>
-      {/* Hero — photo when available, paper-and-beacon when not. The picture you tapped keeps
-          its own colour through the door: it used to be drained to grey here, so an entry about
-          a river came up as a black-and-white photograph of a river — the greyest thing on the
-          page the reader had just decided to care about. */}
-      {heroImage ? (
-        <div className="record-detail-image record-media-mount relative flex min-h-[220px] items-center overflow-hidden bg-[#f7f1e5]">
-          {/* ── THE PICTURE, WHOLE AND SHARP ─────────────────────────────────────
-              Brian, 13 December: "the images when there are blurry bro not visual
-              coolasfuck". He was right, and the reason was this band. The photograph was
-              pinned into a strip 256px tall on a phone, so it was either letterboxed inside a
-              dark box or scaled past its own size to fill one — and the space left over was
-              filled with a blown-up, blurred copy of the same picture. A blurred copy of a
-              photograph is not a frame for it; it is the photograph, ruined, standing behind
-              the photograph. And a dark scrim over the top finished the job, draining the
-              colour out of the one thing the reader had just chosen to care about.
-              So the strip is gone. The picture sets its own height, at full width, on paper:
-              every edge of what was filed, at its own size, nothing cropping it, nothing
-              blurring it. A picture taller than the screen stops at 72% of it rather than
-              running off the page, and a very wide one sits in a plate tall enough to hold the
-              way out of the page. */}
-          <img src={heroImage} alt={image.illustrative ? image.label : record.title} fetchpriority="high" decoding="async" onError={image.onError} className="block h-auto max-h-[72vh] w-full object-contain" style={{ filter: 'saturate(1.05) contrast(1.03)' }} />
-          <button onClick={back} aria-label={backLabel} title={backLabel} className="absolute top-4 left-4 min-w-11 h-11 px-3 gap-2 flex items-center justify-center bg-[#efe7d6] border-2 border-[#141210] text-[#141210] active:bg-[#e2602a] transition-colors z-10">
-            <ArrowLeft className="w-5 h-5" /><span className="text-sm">{backLabel}</span>
-          </button>
-          <div className="absolute bottom-4 lg:bottom-6 left-5 lg:left-10 right-5 lg:right-10">
-            <span className={`text-[10px] font-black font-mono uppercase tracking-widest px-2 py-1 border border-[#141210] ${isSolution ? 'bg-record-botanical text-record-paper' : 'bg-record-red text-record-paper'}`}>
-              {isSolution ? 'Solution' : 'Crisis'}
-            </span>
-          </div>
-        </div>
-      ) : (
-        <div className="relative h-72 lg:h-[420px] bg-[#f7f1e5] border-b-2 border-[#141210] overflow-hidden">
-          {/* The entry drawn from what the record knows about it — its subject, its place
-              and how well the claim stands — so it opens on a picture of itself rather than
-              on the record's cover, which every other photographless entry was wearing. */}
-          <RecordEntryHeroPlate entry={record} isSolution={isSolution} />
-          <button onClick={back} aria-label={backLabel} title={backLabel} className="absolute top-4 left-4 min-w-11 h-11 px-3 gap-2 flex items-center justify-center bg-[#efe7d6] border-2 border-[#141210] text-[#141210] active:bg-[#e2602a] transition-colors z-10">
-            <ArrowLeft className="w-5 h-5" /><span className="text-sm">{backLabel}</span>
-          </button>
-        </div>
-      )}
+      {/* One opening, three answers, and the two controls in their right order — see
+          RecordEntryOpening. The entry's own photograph if it has one; the drawings made
+          about it if it has not; the entry drawn from what the record holds if neither.
+          Brian, 13 December: "some images have nothing... cartoons would be great in here
+          instead of nothing." The join is the keeper's, so nothing is invented, and the band
+          under the drawing says what it is and whose hand made it. */}
+      <RecordEntryOpening
+        record={record}
+        image={image}
+        drawing={drawing}
+        isSolution={isSolution}
+        back={back}
+        backLabel={backLabel}
+      />
 
       {/* The entry keeps its colour through the door — green for a solution, red for a
           crisis: the same mark its card wore, so tapping through never changes it. */}
@@ -434,7 +410,10 @@ export default function ClimateDetail({ type: typeProp, id: idProp }) {
             a reader had to scroll past everything to find the one picture made about the
             thing they had just read. It is here now, while the entry is still in front of
             them. A drawing is the entry's other face, not an appendix to it. */}
-        <DrawingsAbout entryId={record.id} />
+        {/* Omitted only when the opening above is actually showing it: where the entry has a
+            photograph of its own, the first drawing is not at the top and belongs down here
+            with the rest. */}
+        <DrawingsAbout entryId={record.id} omitId={image?.src ? null : drawing?.id} />
 
         {/* The other half of the thread: what the world has reported about this entry, opening
             the story's own page. Prints nothing at all where nothing has been reported. */}
