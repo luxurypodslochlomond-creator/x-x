@@ -25,3 +25,26 @@ export function recordAddress(path) {
   const where = path || (typeof window !== 'undefined' ? window.location.pathname : '/');
   return recordOrigin() + where;
 }
+
+// ── THE ADDRESS THAT CARRIES THE PICTURE ─────────────────────────────────────
+// Brian, 13 December: "making most of images bro — as visually that's where it gets you".
+// He was reading the highest-leverage fault on the record, and it was not a design one.
+//
+// Every unfurler that matters — WhatsApp, iMessage, Telegram, LinkedIn, Slack — reads
+// index.html and never runs this app's JavaScript. index.html carries one card for the
+// whole record: the painting. So a crisis in Benin and a solution in Bonaire both arrived
+// in a message as the record's house picture with the record's own headline under it, and
+// the photograph of the thing itself — the one thing a climate record cannot afford to
+// leave behind — stayed in the browser where no crawler could see it.
+//
+// So an entry is handed out at the record's own unfurler, which answers a crawler with
+// that entry's own photograph and its own line, and sends a reader straight on to the
+// entry. The address is longer in a message than /e/<name>; what arrives in the message is
+// the actual thing rather than a picture of the house.
+export function entryShareLink(record) {
+  if (!record?.id) return recordAddress();
+  // A solution and a crisis live in one table and an action in another, and the two are told
+  // apart by the field each one carries rather than by which screen is asking.
+  const kind = record.action_type ? 'action' : 'solution';
+  return recordAddress(`/functions/ogRedirect?page=ClimateEntry&id=${encodeURIComponent(record.id)}&k=${kind}`);
+}

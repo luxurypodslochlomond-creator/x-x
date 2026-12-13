@@ -381,6 +381,51 @@ export default async function(req) {
     }
     meta.title = esc(meta.title);
     meta.description = esc(meta.description);
+  } else if (page === 'ClimateEntry' && url.searchParams.get('id')) {
+    // ── ONE ENTRY, ARRIVING AS ITSELF ────────────────────────────────────────
+    // Every unfurler that matters reads index.html and never runs the app, and index.html
+    // carries one card for the whole record: the painting. So every entry shared from this
+    // record arrived in a message as the house picture with the record's own headline under
+    // it — a crisis in Benin and a solution in Bonaire unfurling identically. On a record
+    // whose whole claim is that each entry is itself, that is the quietest kind of lie.
+    //
+    // This answers with that entry: its own photograph, its own title, its own line and its
+    // own source. A reader who taps it is sent straight on to the entry.
+    const entryId = String(url.searchParams.get('id')).trim();
+    const kind = url.searchParams.get('k') === 'action' ? 'action' : 'solution';
+    const base44 = createClientFromRequest(req);
+    const entity = kind === 'action'
+      ? base44.asServiceRole.entities.ClimateAction
+      : base44.asServiceRole.entities.ClimateSolution;
+    const found = await entity.filter({ id: entryId, status: 'published' }, { limit: 1 });
+    const record = (found.items || found)[0];
+
+    pageUrl = `${origin}/ClimateDetail/${kind}/${encodeURIComponent(entryId)}`;
+
+    if (record) {
+      const line = String(record.summary || record.description || '').replace(/\s+/g, ' ').trim();
+      meta = {
+        title: record.title || 'An entry on the record',
+        description: [
+          line.slice(0, 200),
+          record.source_name ? `Source: ${record.source_name}.` : '',
+          'Together We Can Change Climate — the record.',
+        ].filter(Boolean).join(' '),
+        // The entry's own photograph, and the record's card only when there is genuinely no
+        // picture — an entry with no photograph is a gap the record prints, not one it hides
+        // behind somebody else's painting.
+        image: record.image_url || RECORD_CARD,
+        color: '#b3261e',
+      };
+    } else {
+      // Not published: say so, rather than showing a picture the link does not actually open.
+      meta = {
+        ...PAGE_META.TogetherChangeClimate,
+        description: 'This entry is not published on the record. The record itself is open, and every line on it carries its source.',
+      };
+    }
+    meta.title = esc(meta.title);
+    meta.description = esc(meta.description);
   } else {
     meta = PAGE_META[page] || PAGE_META.default;
     pageUrl = `${origin}/${page}`;

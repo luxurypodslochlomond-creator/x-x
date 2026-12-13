@@ -23,7 +23,7 @@ import { buildEntryShareCard } from '@/components/climate/shareCardImage';
 import SourceBlock from '@/components/climate/SourceBlock';
 import SourceArchiveNote from '@/components/climate/SourceArchiveNote';
 import VerificationBadge from '@/components/climate/VerificationBadge';
-import { recordAddress } from '@/components/climate/recordAddress';
+import { recordAddress, entryShareLink } from '@/components/climate/recordAddress';
 import { entryAddress } from '@/components/climate/recordSlug';
 import { verificationNoteOf } from '@/components/climate/verification';
 import VerificationControl from '@/components/admin/VerificationControl';
@@ -286,6 +286,7 @@ export default function ClimateDetail({ type: typeProp, id: idProp }) {
               entry={record}
               instant
               build={(entry, opts) => buildEntryShareCard(entry, { ...opts, kindLabel: meta.label })}
+              link={entryShareLink(record)}
               includeMessage
               windowTitle="Share this entry"
             />
@@ -480,6 +481,7 @@ export default function ClimateDetail({ type: typeProp, id: idProp }) {
             entry={record}
             instant
             build={(entry, opts) => buildEntryShareCard(entry, { ...opts, kindLabel: isSolution ? 'Solution' : 'Climate crisis' })}
+            link={entryShareLink(record)}
             includeMessage
             windowTitle="Share this entry"
           />
