@@ -34,31 +34,43 @@ export default function RecordEntryHeroPlate({ entry, isSolution }) {
 
   return (
     <div className="absolute inset-0 overflow-hidden">
-      {/* The subject's own hand, drawn twice: enormous as the ground, so the plate has a
-          picture in it rather than a blank band, and again at reading size so the mark is
-          legible as a mark. */}
-      {/* Brian, 3 December: an entry with no photograph "sometimes looks odd when you get
-          there". The marks were set so faint that the band read as an empty beige strip with
-          a line of small type at the bottom. They are drawn darker now, so the plate is a
-          picture the reader can see rather than a gap with a caption. */}
+      {/* The mark is drawn twice: enormous as the ground, so the plate has a picture in it
+          rather than a blank band, and again at reading size so the mark is legible as one. */}
+      {/* ── DRAWN DARK ENOUGH TO BE A PICTURE ──────────────────────────────────
+          Brian, 13 December: "sometimes images gone... not visual coolasfuck". Nineteen of the
+          record's published entries have no photograph, so most of the entries a reader opens
+          open on this plate — and at eighteen per cent the mark was so faint that the plate
+          read as a beige strip with a caption, which is the same thing as no picture at all.
+          The mark is drawn properly now: solid ink at nearly half strength, big enough to be
+          the subject of the band rather than a watermark in the corner. It is the same mark
+          the entry wears in the navigation, printed large — nothing invented, nothing
+          borrowed, and the line at the foot still says plainly that this is a drawing. */}
       <SubjectMark
         subject={subject}
-        size={520}
-        className="pointer-events-none absolute -right-24 -top-32 opacity-[0.18]"
+        size={640}
+        className="pointer-events-none absolute -right-28 -top-40 opacity-[0.4]"
       />
       <SubjectMark
         subject={subject}
-        size={240}
-        className="pointer-events-none absolute -left-14 -bottom-24 opacity-[0.12]"
+        size={320}
+        className="pointer-events-none absolute -left-20 -bottom-32 opacity-[0.2]"
       />
 
       <div className="absolute inset-x-0 bottom-0 flex flex-col gap-2 p-5 lg:p-10">
         <span className={`w-fit px-2 py-1 border border-[#141210] text-[10px] font-black font-mono uppercase tracking-widest ${isSolution ? 'bg-record-botanical text-record-paper' : 'bg-record-red text-record-paper'}`}>
           {isSolution ? 'Solution' : 'Crisis'}
         </span>
-        <div className="flex items-center gap-2">
-          <SubjectMark subject={subject} size={40} className="shrink-0" />
-          <span className="text-[11px] font-black font-mono uppercase tracking-widest text-[#141210]">
+        {/* ── THE SUBJECT, SAID AT THE SIZE IT DESERVES ────────────────────────
+            The word was set at eleven pixels in mono, the size of a label on a form, so the
+            one thing the record knows for certain about this entry was the smallest thing on
+            the page. It is the plate's title now, in the record's display face — the band
+            reads as a printed plate with a subject, not as a gap waiting for a photograph. */}
+        <div className="flex items-center gap-3">
+          <SubjectMark subject={subject} size={44} className="shrink-0" />
+          <span
+            className="text-[24px] lg:text-[34px] font-black uppercase leading-none text-[#141210]"
+            style={{ fontFamily: 'var(--font-display)', letterSpacing: '-0.02em' }}
+          >
             {subjectWord}
           </span>
         </div>

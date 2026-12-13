@@ -326,21 +326,22 @@ export default function ClimateDetail({ type: typeProp, id: idProp }) {
           a river came up as a black-and-white photograph of a river — the greyest thing on the
           page the reader had just decided to care about. */}
       {heroImage ? (
-        <div className="record-detail-image record-media-mount relative h-64 overflow-hidden bg-record-ink lg:h-[420px]">
-          {/* ── NO PHOTOGRAPH IS EVER CUT TO FIT THE PAGE ──────────────────────────
-              Brian, 3 December: "when click on images in climate crisis you know they get
-              cut off a bit". They did, and it was this line: the picture was forced into a
-              band with object-cover, so a photograph taller than the band lost its top and
-              its bottom — the sky, the horizon, the thing the photographer decided to
-              include. A record cannot crop a photograph and still call it the photograph.
-              So the whole picture is here, uncut, and the space either side of it is filled
-              with the same photograph, softened and held back — a plate mounted on its own
-              light rather than two dead bars. Nothing is invented and nothing is removed:
-              the reader sees every edge of what was filed, and the band still holds its
-              shape on a page that must stay calm. */}
-          <img src={heroImage} alt="" aria-hidden="true" draggable="false" className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-55 blur-2xl" />
-          <img src={heroImage} alt={image.illustrative ? image.label : record.title} fetchpriority="high" decoding="async" onError={image.onError} className="relative h-full w-full object-contain" style={{ filter: 'saturate(1.06) contrast(1.04)' }} />
-          <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(20,18,16,0.3), rgba(20,18,16,0.5) 50%, #efe7d6 100%)' }} />
+        <div className="record-detail-image record-media-mount relative flex min-h-[220px] items-center overflow-hidden bg-[#f7f1e5]">
+          {/* ── THE PICTURE, WHOLE AND SHARP ─────────────────────────────────────
+              Brian, 13 December: "the images when there are blurry bro not visual
+              coolasfuck". He was right, and the reason was this band. The photograph was
+              pinned into a strip 256px tall on a phone, so it was either letterboxed inside a
+              dark box or scaled past its own size to fill one — and the space left over was
+              filled with a blown-up, blurred copy of the same picture. A blurred copy of a
+              photograph is not a frame for it; it is the photograph, ruined, standing behind
+              the photograph. And a dark scrim over the top finished the job, draining the
+              colour out of the one thing the reader had just chosen to care about.
+              So the strip is gone. The picture sets its own height, at full width, on paper:
+              every edge of what was filed, at its own size, nothing cropping it, nothing
+              blurring it. A picture taller than the screen stops at 72% of it rather than
+              running off the page, and a very wide one sits in a plate tall enough to hold the
+              way out of the page. */}
+          <img src={heroImage} alt={image.illustrative ? image.label : record.title} fetchpriority="high" decoding="async" onError={image.onError} className="block h-auto max-h-[72vh] w-full object-contain" style={{ filter: 'saturate(1.05) contrast(1.03)' }} />
           <button onClick={back} aria-label={backLabel} title={backLabel} className="absolute top-4 left-4 min-w-11 h-11 px-3 gap-2 flex items-center justify-center bg-[#efe7d6] border-2 border-[#141210] text-[#141210] active:bg-[#e2602a] transition-colors z-10">
             <ArrowLeft className="w-5 h-5" /><span className="text-sm">{backLabel}</span>
           </button>
@@ -351,7 +352,7 @@ export default function ClimateDetail({ type: typeProp, id: idProp }) {
           </div>
         </div>
       ) : (
-        <div className="relative h-64 lg:h-[420px] bg-[#f7f1e5] border-b-2 border-[#141210] overflow-hidden">
+        <div className="relative h-72 lg:h-[420px] bg-[#f7f1e5] border-b-2 border-[#141210] overflow-hidden">
           {/* The entry drawn from what the record knows about it — its subject, its place
               and how well the claim stands — so it opens on a picture of itself rather than
               on the record's cover, which every other photographless entry was wearing. */}
