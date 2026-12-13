@@ -4,6 +4,9 @@ import { ArrowLeft } from 'lucide-react';
 import RecordEntryHeroPlate from '@/components/climate/RecordEntryHeroPlate';
 import RecordKindChip from '@/components/climate/RecordKindChip';
 import { cartoonSlug } from '@/components/climate/cartoons/cartoonSlug';
+import cartoonImageSource from '@/components/climate/cartoons/cartoonImageSources';
+import useRecordImage from '@/components/climate/useRecordImage';
+import RecordMediaImage from '@/components/climate/RecordMediaImage';
 
 // ── HOW AN ENTRY OPENS ─────────────────────────────────────────────────────────
 // One opening, three answers, in this order of preference:
@@ -24,29 +27,16 @@ import { cartoonSlug } from '@/components/climate/cartoons/cartoonSlug';
 // square sits on every answer, so the page never changes its grammar halfway down.
 export default function RecordEntryOpening({ record, image, drawing, isSolution, back, backLabel = 'Back' }) {
   const src = image?.src;
+  const drawingImage = useRecordImage(drawing ? { ...drawing, image_url: cartoonImageSource(drawing) } : null);
 
   return (
     <div className="record-detail-image record-media-mount relative overflow-hidden bg-[#f7f1e5]">
       <div className="relative flex min-h-[220px] items-center">
         {src ? (
-          <img
-            src={src}
-            alt={image.illustrative ? image.label : record.title}
-            fetchpriority="high"
-            decoding="async"
-            onError={image.onError}
-            className="block h-auto max-h-[72vh] w-full object-contain"
-            style={{ filter: 'saturate(1.05) contrast(1.03)' }}
-          />
-        ) : drawing ? (
+          <RecordMediaImage image={image} alt={record.title} priority className="w-full" imageClassName="block h-auto max-h-[72vh] w-full object-contain" />
+        ) : drawingImage.src ? (
           <Link to={`/w/${cartoonSlug(drawing)}`} className="block w-full" aria-label={drawing.title || `A drawing by ${drawing.artist_name}`}>
-            <img
-              src={drawing.image_url}
-              alt={drawing.title || `A drawing by ${drawing.artist_name}`}
-              fetchpriority="high"
-              decoding="async"
-              className="block h-auto max-h-[72vh] w-full object-contain"
-            />
+            <RecordMediaImage image={drawingImage} alt={drawing.title || `A drawing by ${drawing.artist_name}`} priority className="w-full" imageClassName="block h-auto max-h-[72vh] w-full object-contain" />
           </Link>
         ) : (
           <div className="relative h-72 w-full lg:h-[420px]">
@@ -68,7 +58,7 @@ export default function RecordEntryOpening({ record, image, drawing, isSolution,
         {/* The kind, printed over the picture rather than over the plate's own words: the
             plate already carries its kind in its foot, and two of them on one band would be
             the same fault in the other direction. */}
-        {(src || drawing) && <RecordKindChip isSolution={isSolution} className="absolute bottom-3 left-3 z-10" />}
+        {(src || drawingImage.src) && <RecordKindChip isSolution={isSolution} className="absolute bottom-3 left-3 z-10" />}
       </div>
 
       {/* ── A DRAWING IS NEVER SHOWN WITHOUT SAYING WHAT IT IS ───────────────────
@@ -77,7 +67,7 @@ export default function RecordEntryOpening({ record, image, drawing, isSolution,
           names the hand that made it and the country it came from, and says outright that it
           is not a photograph of the place. A reader who stops at the picture still leaves
           knowing what they were looking at. */}
-      {!src && drawing && (
+      {!src && drawingImage.src && (
         <p className="border-t-2 border-[#141210] bg-[#efe7d6] px-3 py-2 font-mono text-[10px] uppercase leading-relaxed tracking-[0.12em] text-[#5a5246]">
           A drawing about this entry · {drawing.artist_name}
           {drawing.country ? ` · ${drawing.country}` : ''} · not a photograph of the place

@@ -1,5 +1,6 @@
 import React from 'react';
 import RecordDrawnPlate from '@/components/climate/RecordDrawnPlate';
+import RecordMediaImage from '@/components/climate/RecordMediaImage';
 
 // Only a picture saved with the entry is shown. An illustrative image says so;
 // a missing or failed image leaves a text entry, never an enlarged navigation mark.
@@ -37,15 +38,7 @@ export default function RecordEntryPicture({ image, entry = null, className = ''
           word that lost a picture's cool: a drawing was being trimmed to fit furniture it
           was not drawn for. See the note in record-reading.css. */}
       <div className="record-picture-frame relative overflow-hidden bg-record-bone" style={{ aspectRatio: ratio }}>
-        <img
-          src={image.src}
-          alt=""
-          loading={priority ? 'eager' : 'lazy'}
-          fetchpriority={priority ? 'high' : 'auto'}
-          decoding="async"
-          onError={image.onError}
-          className="absolute inset-0 h-full w-full object-contain"
-        />
+        <RecordMediaImage image={image} priority={priority} className="absolute inset-0 h-full w-full" imageClassName="h-full w-full object-contain" />
       </div>
       {/* The stamp that said "drawn about this entry" came off with the drawings themselves:
           no drawing stands in this frame any more, so there is nothing here to announce. The

@@ -16,7 +16,7 @@ export default function RecordEntryList({ items = [] }) {
     return () => [desk, phone].forEach(mq => mq.removeEventListener('change', sync));
   }, []);
 
-  if (size === 'phone') return <div className="record-phone-entries">{items.map(item => <RecordPhoneEntry key={item.id} item={item} />)}</div>;
+  if (size === 'phone') return <div className="record-phone-entries">{items.map((item, index) => <RecordPhoneEntry key={item.id} item={item} priority={index < 2} />)}</div>;
 
   if (size === 'desk') {
     return (

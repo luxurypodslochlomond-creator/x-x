@@ -1,3 +1,5 @@
+import { directImageSource } from '@/components/climate/recordImageSource';
+
 const METADATA = 'twcc_photos_v1';
 const PHOTO_CACHE = 'twcc-photos-v1';
 
@@ -23,9 +25,10 @@ export async function storeClimatePhotos(photos) {
     // Called after an image loads. Reuse the browser's copy, rather than starting
     // a second set of downloads while the page is trying to open.
     await Promise.all(photos.filter(photo => !photo.display_url).map(async ({ image_url }) => {
-      if (await cache.match(image_url)) return;
-      const response = await fetch(image_url, { cache: 'force-cache', credentials: 'omit', signal: AbortSignal.timeout(15000) });
-      if (response.ok && response.headers.get('content-type')?.startsWith('image/')) await cache.put(image_url, response);
+      const source = directImageSource(image_url);
+      if (await cache.match(source)) return;
+      const response = await fetch(source, { cache: 'force-cache', credentials: 'omit', signal: AbortSignal.timeout(15000) });
+      if (response.ok && response.headers.get('content-type')?.startsWith('image/')) await cache.put(source, response);
     }));
   } catch { /* Offline saving is optional when storage or connectivity is unavailable. */ }
 }
@@ -35,7 +38,7 @@ export async function offlineClimatePhotos(photos) {
   try {
     const cache = await caches.open(PHOTO_CACHE);
     return await Promise.all(photos.map(async photo => {
-      const response = await cache.match(photo.image_url);
+      const response = await cache.match(directImageSource(photo.image_url)) || await cache.match(photo.image_url);
       return response ? { ...photo, display_url: URL.createObjectURL(await response.blob()) } : photo;
     }));
   } catch { return photos; }

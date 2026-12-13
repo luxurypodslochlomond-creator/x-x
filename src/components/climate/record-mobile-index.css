@@ -183,6 +183,7 @@
 
   /* Phone entries are rendered once, with small image requests and fixed geometry. */
   #root .record-home-page .record-phone-entry { display: grid; grid-template-columns: 5rem minmax(0, 1fr); align-items: start; gap: .8rem; padding: 1.15rem 0; border-bottom: 1px solid rgb(var(--record-ink) / .17); text-decoration: none; color: rgb(var(--record-ink)); }
+  #root .record-home-page .record-phone-entry[data-has-image="false"] { grid-template-columns: minmax(0, 1fr); }
   #root .record-home-page .record-phone-picture { display: grid; place-items: center; width: 5rem; height: 5rem; overflow: hidden; background: rgb(var(--record-bone)); }
   #root .record-home-page .record-phone-picture img { display: block; width: 100%; height: 100%; object-fit: cover; }
   #root .record-home-page .record-phone-copy { display: flex; min-width: 0; flex-direction: column; gap: .4rem; }

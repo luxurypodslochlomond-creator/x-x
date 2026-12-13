@@ -71,6 +71,7 @@ import RecordRoomNavigation from '@/components/climate/RecordRoomNavigation';
 import recordKindOf from '@/components/climate/recordKinds';
 import RecordHolding from '@/components/climate/RecordHolding';
 import RecordEntryList from '@/components/climate/RecordEntryList';
+import { uniqueEntryPhotos } from '@/components/climate/recordImageSource';
 
 // ── Interface language support — Janine's "all languages" spec: broad preset list + free-type any language (AI-translated live) ──
 const LANGS = [
@@ -415,7 +416,7 @@ export default function TogetherChangeClimate() {
   // The opening pictures — Janine's ask: real entries, real photographs, straight away.
   // Featured entries with images lead; if nothing is flagged as featured, the newest pictures do.
   const featured = useMemo(() => {
-    const withImages = items.filter(i => i.image_url);
+    const withImages = uniqueEntryPhotos(items);
     const picked = withImages.filter(i => i.featured);
     const rest = withImages.filter(i => !i.featured);
     return [...picked, ...rest].slice(0, 4);
