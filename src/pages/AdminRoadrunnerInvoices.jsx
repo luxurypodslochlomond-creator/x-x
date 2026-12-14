@@ -14,6 +14,7 @@ import { RR } from '@/components/roadrunner/roadrunnerBrand';
 import { mono, label } from '@/components/roadrunner/roadrunnerUi';
 import SignButton from '@/components/roadrunner/SignButton';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
+import RoadrunnerShare from '@/components/roadrunner/RoadrunnerShare';
 
 const statusTone = { draft: '#6E6884', sent: '#4E8FD8', paid: '#5FB894' };
 
@@ -72,6 +73,7 @@ export default function AdminRoadrunnerInvoices() {
   const [notice, setNotice] = useState('');
   const [confirming, setConfirming] = useState(null);
   const [revisions, setRevisions] = useState([]);
+  const [sharing, setSharing] = useState(false);
   const sheetRef = useRef(null);
   const narrow = useNarrow(760);
 
@@ -323,7 +325,10 @@ export default function AdminRoadrunnerInvoices() {
         onBack={() => setDraft(null)}
         onDownload={download}
         onSave={save}
+        onShare={() => setSharing(true)}
       />
+
+      <RoadrunnerShare open={sharing} onClose={() => setSharing(false)} />
     </div>
   );
 }

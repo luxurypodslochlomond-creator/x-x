@@ -14,7 +14,7 @@ import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguag
 // So the branding has gone (the masthead already says who this is) and the actions are
 // where a handheld tool keeps them: a lit deck along the bottom edge, in reach of the
 // thumb, on the darkest band on the page so it never competes with the numbers.
-export default function RoadrunnerDeck({ narrow, editing, busy, saving, onNew, onBack, onDownload, onSave }) {
+export default function RoadrunnerDeck({ narrow, editing, busy, saving, onNew, onBack, onDownload, onSave, onShare }) {
   const { t } = useRoadrunnerLanguage();
   const wide = { flex: 1, justifyContent: 'center', whiteSpace: 'normal', textAlign: 'center', lineHeight: 1.25 };
 
@@ -54,9 +54,14 @@ export default function RoadrunnerDeck({ narrow, editing, busy, saving, onNew, o
             </SignButton>
           </>
         ) : (
-          <SignButton tone="lit" onClick={onNew} style={{ ...wide, padding: narrow ? '15px 18px' : '12px 22px', fontSize: narrow ? 14 : 13 }}>
-            {t('New invoice')}
-          </SignButton>
+          <>
+            <SignButton tone="quiet" onClick={onShare} style={{ flex: '0 0 auto', whiteSpace: 'normal' }}>
+              {t('Share')}
+            </SignButton>
+            <SignButton tone="lit" onClick={onNew} style={{ ...wide, padding: narrow ? '15px 18px' : '12px 22px', fontSize: narrow ? 14 : 13 }}>
+              {t('New invoice')}
+            </SignButton>
+          </>
         )}
       </div>
 
