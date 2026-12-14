@@ -1,7 +1,7 @@
 {
   "name": "RoadrunnerInvoice",
   "type": "object",
-  "description": "One invoice on the Roadrunner book: the loads a haulier actually drove, priced, and sent out. The work comes first and the money follows it, because an invoice is a list of loads with a total underneath it, not a total with work attached. The list is cut into weeks and each week carries its own subtotal, the way a haulier's own sheet does, because that is how the money gets checked \u2014 a week at a time against the diary. Every line is editable and every rate can be changed after the fact, and where a rate was changed the invoice says so in the open, on itself, rather than quietly showing a different number to the customer than the one that was first quoted. The papers that go with the work \u2014 the signed POD, the CMR, the weighbridge ticket \u2014 are kept on the invoice they belong to, in private storage, so nobody has to go looking through a phone three weeks later. This is a ledger of money owed to a named person by a named person, so it is private in every direction: only an admin can read it, add to it, change it or remove it, and nothing here is ever served to a visitor.",
+  "description": "One invoice on the Roadrunner book: the loads a haulier actually drove, priced, and sent out. The work comes first and the money follows it, because an invoice is a list of loads with a total underneath it, not a total with work attached. The list is cut into weeks and each week carries its own subtotal, the way a haulier's own sheet does, because that is how the money gets checked \u2014 a week at a time against the diary. Every line is editable and every rate can be changed after the fact, and where a rate was changed the invoice says so in the open, on itself, rather than quietly showing a different number to the customer than the one that was first quoted. VAT is worked out line by line, because a week's work is not all taxed the same \u2014 the run abroad is zero-rated and the run up the road is not, and charging one rate across the lot is not a rounding difference, it is money the customer never owed. The papers that go with the work \u2014 the signed POD, the CMR, the weighbridge ticket \u2014 are kept on the invoice they belong to, in private storage, so nobody has to go looking through a phone three weeks later. This is a ledger of money owed to a named person by a named person, so it is private in every direction: only an admin can read it, add to it, change it or remove it, and nothing here is ever served to a visitor.",
   "properties": {
     "invoice_number": {
       "type": "string",
@@ -67,6 +67,10 @@
             "type": "number",
             "description": "The rate charged for one unit. Changing this is a reprice, and the invoice says so where it happens."
           },
+          "vat_rate": {
+            "type": "number",
+            "description": "The VAT rate for this line alone, as a percentage. Kept on the line because a haulage week is not all taxed the same: a run to Boulogne is zero-rated and the run to Livingston beside it is not, and both sit on the same sheet. Left empty the line follows the invoice's own rate, which is what a ticket with a single number on it has always meant."
+          },
           "amount": {
             "type": "number",
             "description": "Quantity multiplied by the rate, kept alongside the line so the printed figure can be checked without arithmetic."
@@ -99,7 +103,7 @@
     "vat_rate": {
       "type": "number",
       "default": 20,
-      "description": "The VAT rate applied, as a percentage. Held as a number rather than baked into the total so a different rate can be applied without retyping every line. A rate of zero prints no VAT line at all, which is what a reverse-charge subcontractor invoice needs."
+      "description": "The rate a line falls back to when it has not been given one of its own. Held as a number rather than baked into the total so a different rate can be applied without retyping every line. A rate of zero prints no VAT line at all, which is what a reverse-charge subcontractor invoice needs."
     },
     "subtotal": {
       "type": "number",
@@ -107,7 +111,7 @@
     },
     "vat_amount": {
       "type": "number",
-      "description": "The VAT worked out on the subtotal."
+      "description": "The VAT worked out on the subtotal, line by line at each line's own rate \u2014 never one rate across the whole ticket."
     },
     "total": {
       "type": "number",

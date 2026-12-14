@@ -7,21 +7,32 @@ import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguag
 
 // ── THE SHEET IS THE INVOICE ───────────────────────────────────────────────────
 // A haulier does not retype his week into an invoice; the invoice IS his week. So the
-// spreadsheet goes on the book and the book becomes exactly what the sheet says — every
-// load on it, nothing that is not on it. That is the point: if a line is on the sheet it
-// prints, if it is not on the sheet it does not, and there is no third state for anybody
-// to argue about three weeks later.
+// sheet goes on the book and the book becomes exactly what the sheet says — every load
+// on it, nothing that is not on it. That is the point: if a line is on the sheet it
+// prints, if it is not on the sheet it does not, and there is no third state for
+// anybody to argue about three weeks later.
 //
-// The sheet itself is kept with the invoice as a paper, because the person checking the
-// figures will want to see the thing the figures came off, not a retyped version of it.
-const SHEET = /\.(csv|xlsx|xls)$/i;
+// ── AND THE SHEET IS A PHOTOGRAPH ──────────────────────────────────────────────
+// It only took a spreadsheet, which meant the one thing a haulier actually has — a photo
+// of the sheet off the desk, or the printout with his thumb at the corner — could not be
+// read at all. Now a photo, a scan or a PDF goes in the same door. A photograph is read
+// by eye (a vision model) because that is what a photograph needs; a real .csv or .xlsx
+// is still read as a table, because that is exact and a model would only get in the way.
+//
+// The rule that makes it safe: the sheet's own subtotals, its section headings and its
+// TOTAL line are NOT loads and never become invoice lines. The only thing that prints is
+// the work, and the invoice's total is worked out from those lines — never copied off the
+// bottom of the sheet. That is the difference between recalculating and transcribing.
+const SPREADSHEET = /\.(csv|xlsx|xls)$/i;
+const PICTURE = /\.(png|jpe?g|webp|pdf)$/i;
 
 const COLUMNS = {
   type: 'object',
   properties: {
     jobs: {
       type: 'array',
-      description: 'Every load on the sheet, in the order it appears. One entry per row of work.',
+      description:
+        'Every LOAD on the sheet, in the order it appears — one entry per row of work. Never include a subtotal row, a section heading, a blank row, or the sheet TOTAL.',
       items: {
         type: 'object',
         properties: {
@@ -38,11 +49,26 @@ const COLUMNS = {
   },
 };
 
+const READING = `You are reading a photograph of a haulier's weekly work sheet. Transcribe it exactly.
+
+Rules, and they matter more than speed:
+- One entry per ROW OF WORK. A row of work has a date, a job number and a description of a run.
+- NEVER return a subtotal row, a week total, a section heading (such as "MISC HAULAGE LOADS"), a blank row, or the sheet's TOTAL line. Those are arithmetic, not work. If you return them the invoice will be wrong.
+- The amount for a row is the money written on that row, as a plain number of pounds: 2,350.00 becomes 2350.00.
+- The description is what the row says was done, e.g. "1 LOAD EX SCRABSTER TO HEATHROW". Copy it as written, in capitals if it is in capitals.
+- The job number is the number in the job column, e.g. 902685. Digits only, no letters added.
+- The date as the sheet writes it, e.g. 06/10/2026.
+- If a row is partly illegible, still return the row with what you can read and leave the rest empty. Never invent a figure: an invented amount is worse than a blank one.
+- Do not add anything that is not written on the sheet.`;
+
 const toNumber = (value) => {
   if (typeof value === 'number') return value;
   const cleaned = String(value ?? '').replace(/[^0-9.-]/g, '');
   return Number(cleaned) || 0;
 };
+
+// A total or a heading will never survive this: a load has something to say about itself.
+const isWork = (job) => Boolean(job.description || job.job_no) && Boolean(job.unit_price);
 
 const tidy = (row) => ({
   date: String(row?.date ?? '').trim(),
@@ -52,7 +78,13 @@ const tidy = (row) => ({
   quantity: toNumber(row?.quantity) || 1,
   unit: String(row?.unit ?? '').trim() || 'loads',
   unit_price: toNumber(row?.unit_price),
+  vat_rate: '',
 });
+
+const rowsFrom = (output) => {
+  const rows = Array.isArray(output) ? output : output?.jobs;
+  return (Array.isArray(rows) ? rows : []).map(tidy).filter(isWork);
+};
 
 export default function SheetImport({ existingCount, onReplace, onAdd, onKeepSheet }) {
   const { t } = useRoadrunnerLanguage();
@@ -66,19 +98,22 @@ export default function SheetImport({ existingCount, onReplace, onAdd, onKeepShe
     setBusy(true);
     try {
       const { file_uri } = await base44.integrations.Core.UploadPrivateFile({ file });
-      const result = await base44.integrations.Core.ExtractDataFromUploadedFile({
-        file_url: file_uri,
-        json_schema: COLUMNS,
-      });
+
+      // A photograph or a scan is read by eye; a real spreadsheet is read as a table.
+      const result = PICTURE.test(file.name)
+        ? await base44.integrations.Core.InvokeLLM({
+            prompt: READING,
+            file_urls: [file_uri],
+            response_json_schema: COLUMNS,
+          })
+        : await base44.integrations.Core.ExtractDataFromUploadedFile({
+            file_url: file_uri,
+            json_schema: COLUMNS,
+          });
 
       if (result?.status === 'error') throw new Error(result.details || 'no rows');
 
-      const output = result?.output;
-      const rows = Array.isArray(output) ? output : output?.jobs;
-      const jobs = (Array.isArray(rows) ? rows : [])
-        .map(tidy)
-        .filter((job) => job.description || job.job_no || job.unit_price);
-
+      const jobs = rowsFrom(result?.output ?? result);
       if (jobs.length === 0) throw new Error('no rows');
 
       // The sheet stays with the invoice whichever way the lines are taken.
@@ -86,9 +121,9 @@ export default function SheetImport({ existingCount, onReplace, onAdd, onKeepShe
       setRead({ jobs, name: file.name });
     } catch (e) {
       setError(
-        SHEET.test(file.name)
+        SPREADSHEET.test(file.name)
           ? 'That sheet did not give up its rows. Try saving it as CSV and dropping it again.'
-          : 'That is not a spreadsheet. Drop the .csv or .xlsx the runs are on.'
+          : 'That photo did not give up its rows. Get the whole sheet in the frame, straight on, and try again.'
       );
     } finally {
       setBusy(false);
@@ -115,7 +150,7 @@ export default function SheetImport({ existingCount, onReplace, onAdd, onKeepShe
       <input
         ref={inputRef}
         type="file"
-        accept=".csv,.xlsx,.xls"
+        accept=".csv,.xlsx,.xls,.pdf,image/*"
         hidden
         onChange={(e) => e.target.files?.[0] && readSheet(e.target.files[0])}
       />

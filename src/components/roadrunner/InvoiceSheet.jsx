@@ -1,7 +1,7 @@
 import React, { forwardRef } from 'react';
 import { RR } from './roadrunnerBrand';
 import { mono, condensed } from './roadrunnerUi';
-import { money, lineAmount, totalsOf } from './invoiceTotals';
+import { money, lineAmount, totalsOf, lineVatRate, ratesOn } from './invoiceTotals';
 import { weeklyBlocks, dayOf } from './subbieWeeks';
 import RoadrunnerMark from './RoadrunnerMark';
 
@@ -87,6 +87,10 @@ const Foot = ({ label, value }) => (
 const InvoiceSheet = forwardRef(function InvoiceSheet({ invoice }, ref) {
   const jobs = invoice?.jobs || [];
   const totals = totalsOf(invoice);
+  // A ticket can carry more than one rate — the zero-rated run abroad beside the
+  // domestic one — so the VAT line only names a rate when there is a single one to name.
+  const rates = ratesOn(invoice);
+  const vatLabel = rates.length === 1 ? `vat ${rates[0]}%` : 'vat';
   const blocks = weeklyBlocks(jobs);
   const dated = jobs.map((job) => dayOf(job.date)).filter(Boolean).sort((a, b) => a - b);
   const dayText = (d) => d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
@@ -231,7 +235,7 @@ const InvoiceSheet = forwardRef(function InvoiceSheet({ invoice }, ref) {
                       ) : null}
                     </td>
                     <td style={moneyCell}>{money(Number(job.unit_price) || 0)}</td>
-                    <td style={{ ...moneyCell, fontSize: 10 }}>{totals.rate > 0 ? `${totals.rate}%` : '0%'}</td>
+                    <td style={{ ...moneyCell, fontSize: 10 }}>{lineVatRate(job, invoice)}%</td>
                     <td style={{ ...moneyCell, fontWeight: 700 }}>{money(lineAmount(job))}</td>
                   </tr>
                 ))}
@@ -264,7 +268,7 @@ const InvoiceSheet = forwardRef(function InvoiceSheet({ invoice }, ref) {
         <div style={{ width: 286, borderLeft: `1px solid ${rule}`, borderRight: `1px solid ${rule}`, borderTop: `1px solid ${rule}` }}>
           <div style={{ padding: '0 10px' }}>
             <Foot label="net total" value={money(totals.subtotal)} />
-            <Foot label={`vat ${totals.rate > 0 ? `${totals.rate}%` : ''}`.trim()} value={money(totals.vat_amount)} />
+            <Foot label={vatLabel} value={money(totals.vat_amount)} />
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: ink, padding: '9px 10px' }}>
             <span style={{ ...cap, color: RR.amber, fontSize: 9 }}>gbp total</span>

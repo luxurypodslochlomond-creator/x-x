@@ -25,7 +25,7 @@ const tinyLabel = {
   marginBottom: 4,
 };
 
-const blankJob = () => ({ date: '', job_no: '', description: '', goods: '', quantity: 1, unit: 'loads', unit_price: 0 });
+const blankJob = () => ({ date: '', job_no: '', description: '', goods: '', quantity: 1, unit: 'loads', unit_price: 0, vat_rate: '' });
 
 const amountOf = (value) => Number(String(value || '').replace(/[^0-9.-]/g, '')) || 0;
 
@@ -171,7 +171,7 @@ export default function JobRows({ jobs, onChange, narrow, onKeepSheet }) {
                 placeholder={t('goods & customs — steel coil · T1 MRN…')}
                 style={{ ...field, fontSize: 11 }}
               />
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 8 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 8 }}>
                 <label>
                   <span style={tinyLabel}>{t('qty')}</span>
                   <input
@@ -200,6 +200,18 @@ export default function JobRows({ jobs, onChange, narrow, onKeepSheet }) {
                     style={{ ...field, fontSize: 12 }}
                   />
                 </label>
+                {/* the rate this load is taxed at, on its own: a run abroad is zero-rated
+                    and the domestic one beside it is not, on the same week */}
+                <label>
+                  <span style={tinyLabel}>{t('vat %')}</span>
+                  <input
+                    value={job.vat_rate ?? ''}
+                    onChange={(e) => set(i, { vat_rate: e.target.value })}
+                    inputMode="decimal"
+                    placeholder="20"
+                    style={{ ...field, fontSize: 12 }}
+                  />
+                </label>
               </div>
             </div>
           ))}
@@ -207,7 +219,7 @@ export default function JobRows({ jobs, onChange, narrow, onKeepSheet }) {
       ) : (
         <div style={{ display: 'grid', gap: 8 }}>
           {jobs.map((job, i) => (
-            <div key={i} style={{ display: 'grid', gridTemplateColumns: '96px 76px 1fr 46px 62px 74px 70px 26px', gap: 6, alignItems: 'start' }}>
+            <div key={i} style={{ display: 'grid', gridTemplateColumns: '96px 76px 1fr 46px 62px 74px 52px 70px 26px', gap: 6, alignItems: 'start' }}>
               <input value={job.date || ''} onChange={(e) => set(i, { date: e.target.value })} placeholder={t('date')} style={{ ...field, fontSize: 12 }} />
               <input value={job.job_no || ''} onChange={(e) => set(i, { job_no: e.target.value })} placeholder={t('job no.')} style={{ ...field, fontSize: 12 }} />
               <div style={{ display: 'grid', gap: 4 }}>
@@ -217,6 +229,7 @@ export default function JobRows({ jobs, onChange, narrow, onKeepSheet }) {
               <input value={job.quantity ?? ''} onChange={(e) => set(i, { quantity: e.target.value })} inputMode="decimal" style={{ ...field, fontSize: 12, textAlign: 'right' }} />
               <input value={job.unit || ''} onChange={(e) => set(i, { unit: e.target.value })} placeholder={t('loads')} style={{ ...field, fontSize: 12 }} />
               <input value={job.unit_price ?? ''} onChange={(e) => set(i, { unit_price: e.target.value })} inputMode="decimal" placeholder={t('rate')} style={{ ...field, fontSize: 12, textAlign: 'right' }} />
+              <input value={job.vat_rate ?? ''} onChange={(e) => set(i, { vat_rate: e.target.value })} inputMode="decimal" placeholder="20" title={t('vat %')} style={{ ...field, fontSize: 12, textAlign: 'right' }} />
               <div style={{ fontFamily: mono, fontSize: 12, color: RR.amber, textAlign: 'right' }}>{money(lineAmount(job))}</div>
               <button type="button" onClick={() => remove(i)} title={t('Remove this job')}
                   aria-label={t('Remove this job')} style={{ background: 'transparent', border: 'none', color: RR.faint, cursor: 'pointer', padding: 4 }}>

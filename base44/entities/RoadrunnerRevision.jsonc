@@ -1,7 +1,7 @@
 {
   "name": "RoadrunnerRevision",
   "type": "object",
-  "description": "A copy of an invoice as it stood before it was changed. This is the only way a haulier can honestly say what was quoted and what is being charged, and the only way a customer can check a line that moved without having to take anybody's word for it. Every time a saved ticket is edited and saved again, the version being replaced is written here first, whole \u2014 the same jobs, the same rates, the same total, the same papers \u2014 so the original is never lost to an overwrite. Nothing here is ever edited or tidied: a kept version is a photograph of a document, and a photograph that can be retouched is worth nothing as evidence. Private in every direction, like the book itself: only an admin can read it, add to it, change it or remove it, and nothing here is ever served to a visitor.",
+  "description": "A copy of an invoice as it stood before it was changed. This is the only way a haulier can honestly say what was quoted and what is being charged, and the only way a customer can check a line that moved without having to take anybody's word for it. Every time a saved ticket is edited and saved again, the version being replaced is written here first, whole \u2014 the same jobs, the same rates, the same VAT on every line, the same total, the same papers \u2014 so the original is never lost to an overwrite. Nothing here is ever edited or tidied: a kept version is a photograph of a document, and a photograph that can be retouched is worth nothing as evidence. Private in every direction, like the book itself: only an admin can read it, add to it, change it or remove it, and nothing here is ever served to a visitor.",
   "properties": {
     "invoice_id": {
       "type": "string",
@@ -69,6 +69,10 @@
           "unit_price": {
             "type": "number"
           },
+          "vat_rate": {
+            "type": "number",
+            "description": "The VAT rate this line carried on that version. Kept per line, because the rate that was charged on a run is part of what the customer was shown, and a kept copy that lost it could not be reprinted as it went out."
+          },
           "amount": {
             "type": "number"
           }
@@ -96,7 +100,7 @@
     },
     "vat_rate": {
       "type": "number",
-      "description": "The VAT rate as it stood on that version."
+      "description": "The invoice's own fallback rate as it stood on that version."
     },
     "subtotal": {
       "type": "number",
@@ -104,7 +108,7 @@
     },
     "vat_amount": {
       "type": "number",
-      "description": "The VAT as it stood on that version."
+      "description": "The VAT as it stood on that version, worked out line by line at each line's own rate."
     },
     "total": {
       "type": "number",
