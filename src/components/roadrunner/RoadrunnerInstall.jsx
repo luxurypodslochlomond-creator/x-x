@@ -119,192 +119,73 @@ export default function RoadrunnerInstall() {
   if (installed || dismissed) return null;
   if (!prompt && !ios) return null;
 
+  // ── ONE LINE, NOT A GANTRY ───────────────────────────────────────────────────
+  // This used to be a whole sign: a steel beam, two straps, a green plate the size of a
+  // phone, and a button underneath it — half a screen, above the book, every single time
+  // a man opened it. It is a one-line offer, so it is one line now: what it is, how far
+  // away it is, and the two things you can say about it. Nothing else.
   return (
-    <div style={{ background: RR.cab }}>
-      {/* the beam the sign hangs off — steel, riveted at both ends */}
-      <div
-        style={{
-          position: 'relative',
-          height: 7,
-          background: 'linear-gradient(#454E5A, #22262C 60%, #14171B)',
-          boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.16)',
-        }}
-      >
-        <Rivet style={{ left: 11 }} />
-        <Rivet style={{ left: 25 }} />
-        <Rivet style={{ right: 11 }} />
-        <Rivet style={{ right: 25 }} />
-      </div>
+    <div style={{ background: RR.cab, borderBottom: `1px solid ${RR.steel}` }}>
+      <div style={{ maxWidth: 1160, margin: '0 auto', padding: '9px 13px 10px', display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, flex: '1 1 130px', minWidth: 0 }}>
+          <BoltMark />
+          <span style={{ fontFamily: condensed, fontSize: 13, fontWeight: 800, letterSpacing: '0.09em', textTransform: 'uppercase', color: RR.signWhite, whiteSpace: 'nowrap' }}>
+            {t('Home screen')}
+          </span>
+          <span style={{ fontFamily: mono, fontSize: 9.5, letterSpacing: '0.16em', textTransform: 'uppercase', color: RR.amber, whiteSpace: 'nowrap' }}>
+            {t('1 tap')}
+          </span>
+        </span>
 
-      <div style={{ padding: '0 13px 13px' }}>
-        {/* the two straps it hangs on */}
-        <div style={{ display: 'flex', gap: 44, paddingLeft: 26 }}>
-          <Strap />
-          <Strap />
-        </div>
-
-        {/* ── THE PLATE ── */}
-        <div
-          style={{
-            border: `3px solid ${RR.signWhite}`,
-            borderRadius: 5,
-            background: RR.signGreen,
-            padding: '9px 13px 10px',
-            boxShadow: 'inset 0 0 18px rgba(0,0,0,0.34)',
-          }}
-        >
-          <div
-            style={{
-              fontFamily: mono,
-              fontSize: 8,
-              letterSpacing: '0.26em',
-              textTransform: 'uppercase',
-              color: 'rgba(245,242,234,0.72)',
-            }}
-          >
-            roadrunner
-          </div>
-
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, marginTop: 3 }}>
-            <span
-              style={{
-                fontFamily: condensed,
-                fontSize: 19,
-                fontWeight: 800,
-                letterSpacing: '0.11em',
-                textTransform: 'uppercase',
-                color: RR.signWhite,
-                lineHeight: 1,
-                flex: 1,
-                minWidth: 0,
-              }}
-            >
-              {t('Home screen')}
-            </span>
-            <span
-              style={{
-                fontFamily: condensed,
-                fontSize: 15,
-                fontWeight: 800,
-                letterSpacing: '0.09em',
-                color: RR.signWhite,
-                lineHeight: 1,
-                whiteSpace: 'nowrap',
-              }}
-            >
-              {t('1 tap')}
-            </span>
-          </div>
-
-          <div
-            style={{
-              marginTop: 6,
-              paddingTop: 6,
-              borderTop: '1px solid rgba(245,242,234,0.34)',
-              fontFamily: mono,
-              fontSize: 9,
-              letterSpacing: '0.07em',
-              lineHeight: 1.5,
-              color: 'rgba(245,242,234,0.86)',
-            }}
-          >
-            {t(ios ? 'share → add to home screen' : 'no address bar · opens in a lay-by with no signal')}
-          </div>
-        </div>
-
-        {/* ── WHAT YOU DO ABOUT IT ── */}
-        <div style={{ display: 'flex', alignItems: 'stretch', gap: 9, marginTop: 9 }}>
-          {prompt ? (
-            <button
-              type="button"
-              onClick={install}
-              style={{
-                flex: 1,
-                position: 'relative',
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: 9,
-                background: RR.amber,
-                color: RR.cab,
-                border: 'none',
-                borderTop: `1px solid ${RR.neonCore}`,
-                borderBottom: '2px solid rgba(0,0,0,0.45)',
-                borderRadius: 4,
-                padding: '12px 14px',
-                fontFamily: condensed,
-                fontSize: 13,
-                fontWeight: 800,
-                letterSpacing: '0.22em',
-                textTransform: 'uppercase',
-                cursor: 'pointer',
-              }}
-            >
-              <BoltMark />
-              {t('Fit it')}
-            </button>
-          ) : (
-            // On an iPhone there is no plate to press — the way in is the Share sheet,
-            // which the sign above has already said. Nothing is repeated here.
-            <div style={{ flex: 1 }} />
-          )}
-
+        {prompt ? (
           <button
             type="button"
-            onClick={hide}
-            aria-label={t('Not now')}
+            onClick={install}
             style={{
-              background: 'transparent',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 7,
+              background: RR.amber,
+              color: RR.cab,
               border: 'none',
-              padding: '0 4px',
-              cursor: 'pointer',
-              fontFamily: mono,
-              fontSize: 9,
-              letterSpacing: '0.16em',
+              borderTop: `1px solid ${RR.neonCore}`,
+              borderBottom: '2px solid rgba(0,0,0,0.45)',
+              borderRadius: 3,
+              padding: '8px 13px',
+              fontFamily: condensed,
+              fontSize: 11.5,
+              fontWeight: 800,
+              letterSpacing: '0.18em',
               textTransform: 'uppercase',
-              color: RR.faint,
+              cursor: 'pointer',
               whiteSpace: 'nowrap',
             }}
           >
-            {t('not now')}
+            {t('Fit it')}
           </button>
-        </div>
+        ) : null}
+
+        <button
+          type="button"
+          onClick={hide}
+          aria-label={t('Not now')}
+          style={{
+            background: 'transparent',
+            border: 'none',
+            padding: '6px 2px',
+            cursor: 'pointer',
+            fontFamily: mono,
+            fontSize: 9,
+            letterSpacing: '0.16em',
+            textTransform: 'uppercase',
+            color: RR.faint,
+            whiteSpace: 'nowrap',
+          }}
+        >
+          {t('not now')}
+        </button>
       </div>
     </div>
-  );
-}
-
-// A rivet head, pressed into the beam.
-function Rivet({ style }) {
-  return (
-    <span
-      aria-hidden="true"
-      style={{
-        position: 'absolute',
-        top: 2,
-        width: 3,
-        height: 3,
-        borderRadius: '50%',
-        background: 'rgba(255,255,255,0.34)',
-        boxShadow: '0 1px 0 rgba(0,0,0,0.6)',
-        ...style,
-      }}
-    />
-  );
-}
-
-// The strap the plate hangs on: one length of steel, lit along its left edge.
-function Strap() {
-  return (
-    <div
-      aria-hidden="true"
-      style={{
-        width: 2,
-        height: 13,
-        background: `linear-gradient(90deg, ${RR.steel}, #1B1F25)`,
-        boxShadow: '1px 0 0 rgba(0,0,0,0.5)',
-      }}
-    />
   );
 }
 

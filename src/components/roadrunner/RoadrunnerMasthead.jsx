@@ -56,7 +56,7 @@ export default function RoadrunnerMasthead({ current, narrow }) {
               tone={active ? 'primary' : 'dark'}
               lit={active}
               size={narrow ? 'sm' : 'md'}
-              style={full ? { width: '100%', justifyContent: 'center', padding: '10px 9px' } : undefined}
+              style={full ? { width: '100%', justifyContent: 'center', padding: '9px 7px', whiteSpace: 'normal', textAlign: 'center', lineHeight: 1.2 } : undefined}
             >
               {!narrow ? <Mark size={13} tone={active ? RR.signWhite : RR.amberDim} /> : null}
               {t(label)}
@@ -81,8 +81,8 @@ export default function RoadrunnerMasthead({ current, narrow }) {
         backdropFilter: narrow ? undefined : 'blur(12px)',
       }}
     >
-      <div style={{ maxWidth: 1160, margin: '0 auto', padding: narrow ? '8px 12px 9px' : '11px 18px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: narrow ? 9 : 14 }}>
+      <div style={{ maxWidth: 1160, margin: '0 auto', padding: narrow ? '6px 12px 7px' : '10px 18px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: narrow ? 8 : 14 }}>
           {/* the name is the door home */}
           <Link
             to="/roadrunner"
@@ -95,8 +95,8 @@ export default function RoadrunnerMasthead({ current, narrow }) {
               flexShrink: 0,
             }}
           >
-            <RoadrunnerBadge size={narrow ? 26 : 30} />
-            <RoadrunnerWordmark size={narrow ? 11 : 14} />
+            <RoadrunnerBadge size={narrow ? 23 : 30} />
+            <RoadrunnerWordmark size={narrow ? 10 : 14} />
           </Link>
 
           <div style={{ flex: 1, minWidth: 6 }} />
@@ -117,7 +117,7 @@ export default function RoadrunnerMasthead({ current, narrow }) {
           </div>
         </div>
 
-        {narrow ? <div style={{ marginTop: 8 }}>{rail(true)}</div> : null}
+        {narrow ? <div style={{ marginTop: 6 }}>{rail(true)}</div> : null}
       </div>
 
       {/* the tube under the gantry — the sign is on, and the edge of it gives a honk */}
@@ -133,15 +133,15 @@ export default function RoadrunnerMasthead({ current, narrow }) {
         }}
         title={t('Give it a honk')}
         aria-label={t('Honk the horn')}
-        style={{ height: 9, display: 'flex', alignItems: 'flex-end', cursor: 'pointer' }}
+        style={{ height: 6, display: 'flex', alignItems: 'flex-end', cursor: 'pointer' }}
       >
         <div
           style={{
             height: 1,
             width: '100%',
             background: RR.neon,
-            opacity: 0.8,
-            boxShadow: `0 0 8px ${RR.glow}, 0 0 22px ${RR.glowWide}`,
+            opacity: 0.9,
+            boxShadow: `0 0 7px ${RR.glow}, 0 0 20px ${RR.glowWide}`,
           }}
         />
       </div>

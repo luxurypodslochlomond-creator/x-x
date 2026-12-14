@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { base44 } from '@/api/base44Client';
 import { Trash2 } from 'lucide-react';
-import RoadrunnerHeader from '@/components/roadrunner/RoadrunnerHeader';
+import RoadrunnerDeck from '@/components/roadrunner/RoadrunnerDeck';
 import BookSummary from '@/components/roadrunner/BookSummary';
 import InvoicePreview from '@/components/roadrunner/InvoicePreview';
 import InvoiceEditor from '@/components/roadrunner/InvoiceEditor';
@@ -11,11 +11,11 @@ import useNarrow from '@/components/roadrunner/useNarrow';
 import { money, totalsOf } from '@/components/roadrunner/invoiceTotals';
 import { dateOf } from '@/components/roadrunner/InvoiceSheet';
 import { RR } from '@/components/roadrunner/roadrunnerBrand';
-import { panel, mono, label } from '@/components/roadrunner/roadrunnerUi';
+import { mono, label } from '@/components/roadrunner/roadrunnerUi';
 import SignButton from '@/components/roadrunner/SignButton';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
-const statusTone = { draft: '#8B8578', sent: '#3D7BC4', paid: '#2E8B57' };
+const statusTone = { draft: '#6E6884', sent: '#4E8FD8', paid: '#5FB894' };
 
 // ── WHAT COUNTS AS A CHANGE ──
 // Everything printed on the ticket, and nothing that is not. Comparing the stored
@@ -193,86 +193,95 @@ export default function AdminRoadrunnerInvoices() {
     await load();
   };
 
-  return (
-    <div style={{ padding: narrow ? '16px 13px 40px' : '24px 18px 50px', color: RR.bone }}>
-      <div style={{ maxWidth: 1160, margin: '0 auto' }}>
-        <RoadrunnerHeader
-          narrow={narrow}
-          editing={Boolean(draft)}
-          busy={busy}
-          saving={saving}
-          onNew={startNew}
-          onBack={() => setDraft(null)}
-          onDownload={download}
-          onSave={save}
-        />
+  const chip = (status) => ({
+    fontFamily: mono,
+    fontSize: 9,
+    letterSpacing: '0.16em',
+    textTransform: 'uppercase',
+    color: '#08070C',
+    background: statusTone[status] || statusTone.draft,
+    borderRadius: 2,
+    padding: '3px 7px',
+  });
 
+  return (
+    <div style={{ padding: narrow ? '14px 14px 112px' : '26px 18px 34px', color: RR.bone }}>
+      <div style={{ maxWidth: 1160, margin: '0 auto' }}>
         {notice ? (
-          <div style={{ borderLeft: `3px solid ${RR.amber}`, paddingLeft: 11, fontSize: 13, lineHeight: 1.5, marginBottom: 18, color: 'rgba(245,242,234,0.8)' }}>
+          <div style={{ borderLeft: `2px solid ${RR.amber}`, paddingLeft: 11, fontSize: 13, lineHeight: 1.55, marginBottom: 18, color: 'rgba(245,242,234,0.82)' }}>
             {t(notice)}
           </div>
         ) : null}
 
         {draft ? (
           <>
-          <div style={{ display: 'grid', gap: 22, gridTemplateColumns: narrow ? 'minmax(0, 1fr)' : 'repeat(auto-fit, minmax(430px, 1fr))', alignItems: 'start' }}>
-            <div style={{ ...panel, padding: narrow ? 13 : 20 }}>
-              <InvoiceEditor draft={draft} onChange={setDraft} narrow={narrow} />
+            {/* ── THE DOCKET HEAD ──
+                One line that says which ticket you are standing in, and the customer it is
+                owed by underneath. No picture of a road, no second badge: the masthead has
+                already said whose book this is, and a man editing a price does not need to
+                be sold the product again. */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', paddingBottom: 13, borderBottom: `1px solid ${RR.steel}`, marginBottom: 20 }}>
+              <span style={{ fontFamily: mono, fontWeight: 800, fontSize: narrow ? 15 : 17, letterSpacing: '0.02em', color: RR.amber }}>
+                {draft.invoice_number || '—'}
+              </span>
+              <span style={chip(draft.status)}>{t(draft.status || 'draft')}</span>
+              <span style={{ flex: 1, minWidth: 0, fontSize: 13.5, color: RR.dim, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                {draft.customer_name || t('No customer yet')}
+              </span>
             </div>
-            <div style={{ minWidth: 0 }}>
-              <div style={{ ...label, marginBottom: 10 }}>{t('what they receive')}</div>
-              <InvoicePreview sheetRef={sheetRef} invoice={draft} />
+
+            <div style={{ display: 'grid', gap: narrow ? 26 : 22, gridTemplateColumns: narrow ? 'minmax(0, 1fr)' : 'repeat(auto-fit, minmax(430px, 1fr))', alignItems: 'start' }}>
+              <div style={{ minWidth: 0 }}>
+                <InvoiceEditor draft={draft} onChange={setDraft} narrow={narrow} />
+              </div>
+              <div style={{ minWidth: 0 }}>
+                <div style={{ ...label, marginBottom: 10 }}>{t('what they receive')}</div>
+                <InvoicePreview sheetRef={sheetRef} invoice={draft} />
+              </div>
             </div>
-          </div>
-          <InvoiceVersions revisions={revisions} currentTotal={totalsOf(draft).total} narrow={narrow} />
+            <InvoiceVersions revisions={revisions} currentTotal={totalsOf(draft).total} narrow={narrow} />
           </>
         ) : loading ? (
-          <div style={{ ...label, padding: '40px 0' }}>{t('loading the book…')}</div>
+          <div style={{ ...label, padding: '48px 0' }}>{t('loading the book…')}</div>
         ) : invoices.length === 0 ? (
-          <div style={{ ...panel, padding: 30, textAlign: 'center' }}>
-            <div style={{ fontSize: 15, marginBottom: 6 }}>{t('No invoices yet.')}</div>
-            <div style={{ fontSize: 13, color: RR.dim }}>
+          /* ── AN EMPTY BOOK IS NOT AN EMPTY SCREEN ──
+             It used to be a grey box saying "No invoices yet". That is a dead end. The
+             figures still print at zero, so the panel reads as a real instrument with
+             nothing on it yet, and the one thing to do is already lit at the bottom. */
+          <>
+            <BookSummary invoices={invoices} narrow={narrow} />
+            <div style={{ fontSize: narrow ? 17 : 19, lineHeight: 1.35, fontWeight: 700, letterSpacing: '-0.01em', maxWidth: '22ch' }}>
+              {t('No invoices yet.')}
+            </div>
+            <div style={{ fontSize: 13.5, lineHeight: 1.65, color: RR.dim, marginTop: 9, maxWidth: '34ch' }}>
               {t('Add the jobs, price them, download the PDF, send it.')}
             </div>
-          </div>
+          </>
         ) : (
           <>
             <BookSummary invoices={invoices} narrow={narrow} />
-            <div style={{ display: 'grid', gap: 10 }}>
+            <div style={{ borderTop: `1px solid ${RR.steel}` }}>
               {invoices.map((invoice) => (
                 <div
                   key={invoice.id}
-                  style={{ ...panel, padding: narrow ? 13 : '14px 18px', display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center', justifyContent: 'space-between' }}
+                  style={{ borderBottom: `1px solid ${RR.steel}`, padding: narrow ? '14px 0' : '15px 0', display: 'flex', flexWrap: 'wrap', gap: narrow ? 10 : 14, alignItems: 'center', justifyContent: 'space-between' }}
                 >
-                  <div style={{ flex: '1 1 200px', minWidth: 0 }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                  <div style={{ flex: '1 1 190px', minWidth: 0 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 9, flexWrap: 'wrap' }}>
                       <span style={{ fontFamily: mono, fontWeight: 800, fontSize: 13, color: RR.amber }}>
                         {invoice.invoice_number}
                       </span>
-                      <span
-                        style={{
-                          fontFamily: mono,
-                          fontSize: 9,
-                          letterSpacing: '0.16em',
-                          textTransform: 'uppercase',
-                          color: '#0B0C0E',
-                          background: statusTone[invoice.status] || statusTone.draft,
-                          borderRadius: 3,
-                          padding: '2px 7px',
-                        }}
-                      >
-                        {t(invoice.status || 'draft')}
-                      </span>
+                      <span style={chip(invoice.status)}>{t(invoice.status || 'draft')}</span>
                     </div>
-                    <div style={{ fontSize: 14, marginTop: 4, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    <div style={{ fontSize: narrow ? 15 : 14.5, marginTop: 5, fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                       {invoice.customer_name || t('No customer yet')}
                     </div>
-                    <div style={{ fontSize: 11, color: RR.faint, marginTop: 3, fontFamily: mono }}>
+                    <div style={{ fontSize: 10.5, color: RR.faint, marginTop: 4, fontFamily: mono, letterSpacing: '0.05em' }}>
                       {t('{count} jobs · issued {date}', { count: (invoice.jobs || []).length, date: dateOf(invoice.issued_on) })}
                     </div>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginLeft: 'auto' }}>
-                    <span style={{ fontFamily: mono, fontSize: 16, fontWeight: 800 }}>{money(invoice.total)}</span>
+                    <span style={{ fontFamily: mono, fontSize: narrow ? 17 : 16, fontWeight: 800, letterSpacing: '-0.02em' }}>{money(invoice.total)}</span>
                     {confirming === invoice.id ? (
                       <>
                         <SignButton size="sm" tone="stop" onClick={() => remove(invoice)}>
@@ -304,6 +313,17 @@ export default function AdminRoadrunnerInvoices() {
           </>
         )}
       </div>
+
+      <RoadrunnerDeck
+        narrow={narrow}
+        editing={Boolean(draft)}
+        busy={busy}
+        saving={saving}
+        onNew={startNew}
+        onBack={() => setDraft(null)}
+        onDownload={download}
+        onSave={save}
+      />
     </div>
   );
 }

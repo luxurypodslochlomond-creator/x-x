@@ -14,14 +14,16 @@ export const label = {
   color: RR.amberDim,
 };
 
+// 16px, not 14: anything smaller makes a phone zoom the whole page the moment a driver
+// taps a rate, and then he is reading his own invoice sideways.
 export const field = {
   width: '100%',
-  background: 'rgba(255,255,255,0.07)',
+  background: 'rgba(255,255,255,0.06)',
   border: `1px solid ${RR.steel}`,
-  borderRadius: 4,
-  padding: '8px 10px',
+  borderRadius: 3,
+  padding: '9px 10px',
   color: RR.bone,
-  fontSize: 14,
+  fontSize: 16,
   outline: 'none',
 };
 

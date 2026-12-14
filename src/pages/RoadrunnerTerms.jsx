@@ -1,10 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import RoadrunnerNightRoad from '@/components/roadrunner/RoadrunnerNightRoad';
 import RoadrunnerBadge from '@/components/roadrunner/RoadrunnerBadge';
 import useNarrow from '@/components/roadrunner/useNarrow';
 import { RR } from '@/components/roadrunner/roadrunnerBrand';
-import { mono } from '@/components/roadrunner/roadrunnerUi';
+import { condensed, mono } from '@/components/roadrunner/roadrunnerUi';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
 // The rules of the book, written the way we'd say them down the phone rather than
@@ -54,61 +53,122 @@ const rules = [
   },
 ];
 
+// ── A NOTICE, NOT A TERMS PAGE ───────────────────────────────────────────────
+// This was a box with a picture of a road in it, a subtitle in letterspaced capitals,
+// and then ten paragraphs of grey on grey — which is what every terms page on the
+// internet looks like, and it read like one. But these are not terms. They are ten
+// things said out loud by somebody who wants you to trust him with his money, and they
+// deserve to be set like a notice nailed to the wall of the yard: one number, one line,
+// and no small print anywhere near it.
+//
+// So there is no card, no picture, and no grey-on-grey. The numerals are huge and lit,
+// the titles are stamped, the body is at a size you can read standing up, and the whole
+// list hangs off one amber rule down the left, the way a works notice hangs off a nail.
 export default function RoadrunnerTerms() {
   const narrow = useNarrow(760);
   const { t } = useRoadrunnerLanguage();
 
   return (
-    <div style={{ maxWidth: 760, margin: '0 auto', padding: narrow ? '18px 13px 40px' : '28px 18px 60px' }}>
-      <div style={{ position: 'relative', overflow: 'hidden', borderRadius: 8, border: `1px solid ${RR.steel}`, marginBottom: 26 }}>
-        <RoadrunnerNightRoad />
-        <div style={{ position: 'relative', padding: narrow ? '16px 14px' : '22px 24px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-            <RoadrunnerBadge size={narrow ? 54 : 66} />
-            <div>
-              <div style={{ fontFamily: mono, fontSize: narrow ? 17 : 21, fontWeight: 800, letterSpacing: '0.06em', lineHeight: 1.15 }}>
-                {t('The conditions, in plain words')}
-              </div>
-              <div style={{ fontFamily: mono, fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: RR.amberDim, marginTop: 7 }}>
-                {t('roadrunner · conditions of carriage')}
-              </div>
-            </div>
+    <div style={{ maxWidth: 720, margin: '0 auto', padding: narrow ? '20px 15px 44px' : '34px 18px 70px' }}>
+      {/* ── THE HEAD ── */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: narrow ? 12 : 16, paddingBottom: 16 }}>
+        <RoadrunnerBadge size={narrow ? 46 : 58} />
+        <div style={{ minWidth: 0 }}>
+          <div
+            style={{
+              fontFamily: condensed,
+              fontSize: narrow ? 21 : 28,
+              fontWeight: 800,
+              letterSpacing: '0.02em',
+              lineHeight: 1.1,
+              textTransform: 'uppercase',
+              color: RR.bone,
+            }}
+          >
+            {t('The conditions, in plain words')}
+          </div>
+          <div style={{ fontFamily: mono, fontSize: 9, letterSpacing: '0.22em', textTransform: 'uppercase', color: RR.amberDim, marginTop: 8 }}>
+            {t('roadrunner · conditions of carriage')}
           </div>
         </div>
       </div>
 
-      <p style={{ fontSize: 15, lineHeight: 1.7, color: 'rgba(245,242,234,0.78)', marginBottom: 26 }}>
+      <div style={{ height: 1, background: RR.neon, opacity: 0.85, boxShadow: `0 0 8px ${RR.glow}, 0 0 22px ${RR.glowWide}` }} />
+
+      <p style={{ fontFamily: condensed, fontSize: narrow ? 16 : 17.5, lineHeight: 1.6, color: 'rgba(245,242,234,0.86)', margin: '18px 0 30px', maxWidth: '52ch' }}>
         {t('Ten things, none of them a trap. Written the way we would say it down the phone, not the way a lawyer would bury it. If a line here does not sit right with you, say so and we will change it.')}
       </p>
 
-      <div style={{ display: 'grid', gap: 0 }}>
+      {/* ── THE TEN, ON ONE RULE ── */}
+      <div style={{ borderLeft: `2px solid ${RR.steel}`, paddingLeft: narrow ? 14 : 22 }}>
         {rules.map((rule, i) => (
           <div
             key={rule.title}
             style={{
-              display: 'grid',
-              gridTemplateColumns: narrow ? '34px 1fr' : '46px 1fr',
-              gap: narrow ? 10 : 16,
-              padding: '18px 0',
-              borderTop: i === 0 ? `2px solid ${RR.amber}` : '1px solid rgba(255,255,255,0.08)',
+              paddingTop: i === 0 ? 0 : narrow ? 22 : 26,
+              paddingBottom: i === rules.length - 1 ? 0 : narrow ? 22 : 26,
+              borderBottom: i === rules.length - 1 ? 'none' : `1px solid rgba(255,255,255,0.07)`,
             }}
           >
-            <div style={{ fontFamily: mono, fontSize: narrow ? 18 : 22, fontWeight: 800, color: RR.amberDim, lineHeight: 1 }}>
-              {String(i + 1).padStart(2, '0')}
-            </div>
-            <div>
-              <div style={{ fontSize: narrow ? 15 : 16, fontWeight: 700, marginBottom: 6, letterSpacing: '0.01em' }}>
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: narrow ? 9 : 13 }}>
+              <span
+                style={{
+                  fontFamily: mono,
+                  fontSize: narrow ? 13 : 15,
+                  fontWeight: 800,
+                  letterSpacing: '0.02em',
+                  color: RR.amber,
+                  lineHeight: 1,
+                  flexShrink: 0,
+                  textShadow: `0 0 10px ${RR.amberGlow}`,
+                }}
+              >
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <span
+                style={{
+                  fontFamily: condensed,
+                  fontSize: narrow ? 15.5 : 17,
+                  fontWeight: 800,
+                  letterSpacing: '0.04em',
+                  textTransform: 'uppercase',
+                  lineHeight: 1.25,
+                  color: RR.bone,
+                }}
+              >
                 {t(rule.title)}
-              </div>
-              <div style={{ fontSize: narrow ? 13.5 : 14, lineHeight: 1.65, color: 'rgba(245,242,234,0.66)' }}>
-                {t(rule.body)}
-              </div>
+              </span>
+            </div>
+            <div
+              style={{
+                fontSize: narrow ? 14 : 14.5,
+                lineHeight: 1.68,
+                color: 'rgba(245,242,234,0.66)',
+                marginTop: 8,
+                marginLeft: narrow ? 22 : 28,
+                maxWidth: '54ch',
+              }}
+            >
+              {t(rule.body)}
             </div>
           </div>
         ))}
       </div>
 
-      <div style={{ marginTop: 30, borderLeft: `3px solid ${RR.amber}`, paddingLeft: 14, fontSize: 13.5, lineHeight: 1.7, color: 'rgba(245,242,234,0.66)' }}>
+      {/* ── THE CLOSE ── */}
+      <div
+        style={{
+          marginTop: 32,
+          border: `1px solid ${RR.steel}`,
+          borderLeft: `3px solid ${RR.amber}`,
+          borderRadius: 3,
+          background: RR.panel,
+          padding: narrow ? '14px 14px' : '18px 20px',
+          fontSize: narrow ? 14 : 14.5,
+          lineHeight: 1.7,
+          color: 'rgba(245,242,234,0.82)',
+        }}
+      >
         {t('That is the whole of it. No small print hiding behind the small print. If we have missed something that matters to you, say so — we would rather change the page than have you sign something you do not agree with.')}
       </div>
 
@@ -117,17 +177,20 @@ export default function RoadrunnerTerms() {
         style={{
           display: 'inline-flex',
           alignItems: 'center',
-          marginTop: 30,
-          fontFamily: mono,
-          fontSize: 11,
-          letterSpacing: '0.16em',
+          marginTop: 26,
+          fontFamily: condensed,
+          fontSize: 12,
+          letterSpacing: '0.18em',
           textTransform: 'uppercase',
           color: RR.cab,
           background: RR.amber,
-          borderRadius: 4,
-          padding: '11px 18px',
+          borderTop: `1px solid ${RR.neonCore}`,
+          borderBottom: '2px solid rgba(0,0,0,0.45)',
+          borderRadius: 3,
+          padding: '12px 20px',
           textDecoration: 'none',
-          fontWeight: 700,
+          fontWeight: 800,
+          boxShadow: `0 0 18px ${RR.amberGlow}`,
         }}
       >
         {t('← back to the book')}
