@@ -4,20 +4,14 @@ import { mono } from './roadrunnerUi';
 import RoadrunnerBird from './RoadrunnerBird';
 
 // Not a maker's badge — a road, and the bird the thing is named after running down it.
-// The name rides the chrome ring, the road runs away to the lights, and the roadrunner
-// is caught in them mid-stride: long tail up, crest back, beak out, both feet off the
-// ground. That is the only way a bird that outruns a car is ever drawn.
+// The ring used to be chrome, which is what a sticker looks like; it is a lit rim now,
+// the same tube as the sign, because the badge sits on the same dark surface and should
+// burn the same colour. The number came off the face: a fleet number is stencilled on
+// the door of a cab, not printed inside the badge on the grille.
 export default function RoadrunnerBadge({ size = 84 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 200 200" role="img" aria-label="Roadrunner badge">
       <defs>
-        <linearGradient id="rrChrome" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#FFFFFF" />
-          <stop offset="30%" stopColor="#B9C0C6" />
-          <stop offset="47%" stopColor="#F7F9FA" />
-          <stop offset="63%" stopColor="#7C8288" />
-          <stop offset="100%" stopColor="#DDE1E4" />
-        </linearGradient>
         <radialGradient id="rrHorizon" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stopColor={RR.amber} stopOpacity="0.55" />
           <stop offset="100%" stopColor={RR.amber} stopOpacity="0" />
@@ -30,9 +24,19 @@ export default function RoadrunnerBadge({ size = 84 }) {
           <circle cx="100" cy="100" r="89" />
         </clipPath>
         <path id="rrArc" d="M 30,100 A 70,70 0 0 1 170,100" fill="none" />
+        {/* the tube: a blur sitting under the shape that makes it, so the rim and the
+            name read as gas rather than as ink */}
+        <filter id="rrGlow" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="3.2" result="b" />
+          <feMerge>
+            <feMergeNode in="b" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
       </defs>
 
-      <circle cx="100" cy="100" r="96" fill="url(#rrChrome)" />
+      <circle cx="100" cy="100" r="96" fill="#22262C" />
+      <circle cx="100" cy="100" r="93" fill="none" stroke={RR.amber} strokeWidth="1.6" opacity="0.32" />
       <circle cx="100" cy="100" r="89" fill={RR.cab} />
 
       <g clipPath="url(#rrInner)">
@@ -52,16 +56,14 @@ export default function RoadrunnerBadge({ size = 84 }) {
         </g>
       </g>
 
-      <circle cx="100" cy="100" r="89" fill="none" stroke={RR.amber} strokeWidth="2.5" opacity="0.9" />
+      <g filter="url(#rrGlow)">
+        <circle cx="100" cy="100" r="89" fill="none" stroke={RR.amber} strokeWidth="2.2" opacity="0.85" />
+      </g>
 
-      <text fill="url(#rrChrome)" fontFamily={mono} fontSize="15" fontWeight="800" letterSpacing="3.5">
+      <text fill={RR.neonCore} fontFamily={mono} fontSize="15" fontWeight="800" letterSpacing="3.5" filter="url(#rrGlow)">
         <textPath href="#rrArc" startOffset="50%" textAnchor="middle">
           ROADRUNNER
         </textPath>
-      </text>
-
-      <text x="100" y="70" textAnchor="middle" fill={RR.amber} fontFamily={mono} fontSize="11" fontWeight="700" letterSpacing="2.4">
-        V8 · 16.4
       </text>
     </svg>
   );

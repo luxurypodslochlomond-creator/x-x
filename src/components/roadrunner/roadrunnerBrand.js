@@ -22,6 +22,26 @@ export const RR = {
   hair: '#DED8C9',
   saltire: '#0B4F8A',
 
+  // ── LIT ────────────────────────────────────────────────────────────────────
+  // A truck stop at night is not decorated, it is lit. The only reason you can read
+  // the sign from the bypass is that it is a tube of gas. Everything "neon" on this
+  // surface comes from these values and nothing else, so the wordmark, the tube under
+  // the masthead and the marker lights all burn the same colour.
+  neon: '#FFC24A', // the tube
+  neonCore: '#FFF0C9', // the filament at its centre
+  glow: 'rgba(255,176,32,0.55)',
+  glowWide: 'rgba(255,176,32,0.20)',
+
+  // ── THE SIGNS ──────────────────────────────────────────────────────────────
+  // Taken off the road rather than invented: the green of a primary route, the blue
+  // of a motorway, the red ring of a prohibition, and black on white for an
+  // information plate. A driver reads these without ever being taught, which is the
+  // whole reason to borrow them.
+  signGreen: '#0B6B3A',
+  signBlue: '#0B4F8A',
+  signRed: '#C1121F',
+  signWhite: '#F5F2EA',
+
   dim: 'rgba(245,242,234,0.72)',
   faint: 'rgba(245,242,234,0.52)',
 };

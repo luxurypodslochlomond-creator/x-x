@@ -1,28 +1,20 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import RoadrunnerBadge from './RoadrunnerBadge';
+import RoadrunnerWordmark from './RoadrunnerWordmark';
+import RoadSign from './RoadSign';
 import { BookMark, PaperMark } from './RoadrunnerMarks';
 import useTruckHorn from '@/hooks/useTruckHorn';
 import { RR } from './roadrunnerBrand';
-import { mono } from './roadrunnerUi';
+import { condensed } from './roadrunnerUi';
 
 const items = [
   { key: 'book', label: 'the book', to: '/roadrunner', Mark: BookMark },
   { key: 'terms', label: 'the rules', to: '/RoadrunnerTerms', Mark: PaperMark },
 ];
 
-const wordmark = {
-  fontFamily: mono,
-  fontWeight: 800,
-  fontSize: 13,
-  letterSpacing: '0.2em',
-  background: 'linear-gradient(180deg,#FFFFFF 0%,#C9CED3 40%,#767C82 56%,#E8EBEE 100%)',
-  WebkitBackgroundClip: 'text',
-  backgroundClip: 'text',
-  color: 'transparent',
-  lineHeight: 1,
-};
-
+// The masthead is a gantry. The sign is lit, the plate you are standing at is the
+// green one, and the edge of the whole thing is a tube you can see burning.
 export default function RoadrunnerMasthead({ current, narrow }) {
   const honk = useTruckHorn();
 
@@ -32,19 +24,18 @@ export default function RoadrunnerMasthead({ current, narrow }) {
         position: 'sticky',
         top: 0,
         zIndex: 40,
-        background: 'rgba(23,26,32,0.96)',
-        backdropFilter: 'blur(10px)',
-        borderBottom: `1px solid ${RR.steel}`,
+        background: 'rgba(11,12,14,0.94)',
+        backdropFilter: 'blur(12px)',
       }}
     >
       <div
         style={{
           maxWidth: 1160,
           margin: '0 auto',
-          padding: narrow ? '8px 11px' : '9px 18px',
+          padding: narrow ? '9px 12px' : '11px 18px',
           display: 'flex',
           alignItems: 'center',
-          gap: narrow ? 8 : 12,
+          gap: narrow ? 9 : 14,
         }}
       >
         <button
@@ -52,40 +43,31 @@ export default function RoadrunnerMasthead({ current, narrow }) {
           onClick={honk}
           title="Give it a honk"
           aria-label="Honk the horn"
-          style={{ background: 'transparent', border: 'none', padding: 0, cursor: 'pointer', lineHeight: 0 }}
+          style={{
+            background: 'transparent',
+            border: 'none',
+            padding: 0,
+            cursor: 'pointer',
+            lineHeight: 0,
+            filter: `drop-shadow(0 0 12px ${RR.glow})`,
+          }}
         >
-          <RoadrunnerBadge size={narrow ? 27 : 31} />
+          <RoadrunnerBadge size={narrow ? 26 : 30} />
         </button>
 
-        {!narrow ? <span style={wordmark}>ROADRUNNER</span> : null}
+        <RoadrunnerWordmark size={narrow ? 11 : 14} />
 
         <div style={{ flex: 1 }} />
 
-        <nav style={{ display: 'flex', gap: narrow ? 2 : 5 }}>
+        <nav style={{ display: 'flex', gap: narrow ? 4 : 6 }}>
           {items.map(({ key, label, to, Mark }) => {
             const active = current === key;
             return (
-              <Link
-                key={key}
-                to={to}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: narrow ? 5 : 7,
-                  padding: narrow ? '6px 7px' : '7px 11px',
-                  borderRadius: 4,
-                  textDecoration: 'none',
-                  fontFamily: mono,
-                  fontSize: narrow ? 9.5 : 10.5,
-                  letterSpacing: '0.14em',
-                  textTransform: 'uppercase',
-                  color: active ? RR.cab : RR.dim,
-                  background: active ? RR.amber : 'transparent',
-                  border: `1px solid ${active ? RR.amber : 'rgba(255,255,255,0.1)'}`,
-                }}
-              >
-                <Mark size={narrow ? 13 : 15} tone={active ? RR.cab : RR.amberDim} />
-                {label}
+              <Link key={key} to={to} style={{ textDecoration: 'none', display: 'inline-flex' }}>
+                <RoadSign tone={active ? 'primary' : 'dark'} lit={active} size={narrow ? 'sm' : 'md'}>
+                  {!narrow ? <Mark size={13} tone={active ? RR.signWhite : RR.amberDim} /> : null}
+                  {label}
+                </RoadSign>
               </Link>
             );
           })}
@@ -94,18 +76,29 @@ export default function RoadrunnerMasthead({ current, narrow }) {
         <Link
           to="/"
           style={{
-            fontFamily: mono,
+            fontFamily: condensed,
             fontSize: 10,
-            letterSpacing: '0.16em',
+            fontWeight: 800,
+            letterSpacing: '0.2em',
             color: RR.faint,
             textDecoration: 'none',
-            paddingLeft: narrow ? 6 : 10,
-            borderLeft: '1px solid rgba(255,255,255,0.12)',
+            paddingLeft: narrow ? 7 : 11,
+            borderLeft: '1px solid rgba(255,255,255,0.14)',
           }}
         >
           UF51
         </Link>
       </div>
+
+      {/* the tube under the gantry — the sign is on, and this is the edge of it */}
+      <div
+        style={{
+          height: 1,
+          background: RR.neon,
+          opacity: 0.8,
+          boxShadow: `0 0 8px ${RR.glow}, 0 0 22px ${RR.glowWide}`,
+        }}
+      />
     </div>
   );
 }

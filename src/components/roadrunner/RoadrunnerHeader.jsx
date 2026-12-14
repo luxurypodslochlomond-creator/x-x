@@ -2,22 +2,11 @@ import React from 'react';
 import { Plus, Download, Save, ArrowLeft } from 'lucide-react';
 import RoadrunnerBadge from './RoadrunnerBadge';
 import RoadrunnerNightRoad from './RoadrunnerNightRoad';
+import RoadrunnerWordmark from './RoadrunnerWordmark';
+import RoadSign from './RoadSign';
 import useTruckHorn from '@/hooks/useTruckHorn';
 import { RR } from './roadrunnerBrand';
 import { btnAmber, btnQuiet, mono, label } from './roadrunnerUi';
-
-// Chrome, the way a badge reads on a grille: light at the top, dark in the middle,
-// light again at the bottom, so the wordmark looks pressed out of metal.
-const chromeWord = {
-  fontFamily: mono,
-  fontWeight: 800,
-  letterSpacing: '0.14em',
-  lineHeight: 1,
-  background: 'linear-gradient(180deg,#FFFFFF 0%,#C9CED3 40%,#767C82 56%,#E8EBEE 100%)',
-  WebkitBackgroundClip: 'text',
-  backgroundClip: 'text',
-  color: 'transparent',
-};
 
 export default function RoadrunnerHeader({ narrow, editing, busy, saving, onNew, onBack, onDownload, onSave }) {
   const honk = useTruckHorn();
@@ -51,7 +40,11 @@ export default function RoadrunnerHeader({ narrow, editing, busy, saving, onNew,
               }}
             />
           ))}
-          <span style={{ ...label, marginLeft: 8, letterSpacing: '0.26em' }}>the book</span>
+          <span style={{ marginLeft: 8 }}>
+            <RoadSign tone="primary" lit size="sm">
+              the book
+            </RoadSign>
+          </span>
         </div>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'center', justifyContent: 'space-between' }}>
@@ -73,7 +66,7 @@ export default function RoadrunnerHeader({ narrow, editing, busy, saving, onNew,
               <RoadrunnerBadge size={narrow ? 72 : 92} />
             </button>
             <div>
-              <div style={{ ...chromeWord, fontSize: narrow ? 22 : 30 }}>ROADRUNNER</div>
+              <RoadrunnerWordmark size={narrow ? 21 : 29} />
               <div style={{ ...label, marginTop: 7, letterSpacing: '0.22em' }}>haulage · scotland</div>
               <div style={{ fontSize: 11, color: 'rgba(245,242,234,0.62)', marginTop: 5, fontFamily: mono }}>
                 tap the badge — it honks
