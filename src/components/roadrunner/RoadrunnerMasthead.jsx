@@ -100,7 +100,7 @@ export default function RoadrunnerMasthead({ current, narrow }) {
             }}
           >
             <RoadrunnerBadge size={narrow ? 23 : 30} />
-            <RoadrunnerWordmark size={narrow ? 10 : 14} />
+            <RoadrunnerWordmark size={narrow ? 11 : 15} />
           </Link>
 
           <div style={{ flex: 1, minWidth: 6 }} />

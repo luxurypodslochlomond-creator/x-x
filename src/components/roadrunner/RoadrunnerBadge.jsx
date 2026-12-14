@@ -1,6 +1,5 @@
 import React from 'react';
 import { RR } from './roadrunnerBrand';
-import { mono } from './roadrunnerUi';
 import RoadrunnerBird from './RoadrunnerBird';
 
 // Not a maker's badge — a road, and the bird the thing is named after running down it.
@@ -23,9 +22,8 @@ export default function RoadrunnerBadge({ size = 84 }) {
         <clipPath id="rrInner">
           <circle cx="100" cy="100" r="89" />
         </clipPath>
-        <path id="rrArc" d="M 30,100 A 70,70 0 0 1 170,100" fill="none" />
-        {/* the tube: a blur sitting under the shape that makes it, so the rim and the
-            name read as gas rather than as ink */}
+        {/* the tube: a blur sitting under the shape that makes it, so the rim reads as
+            gas rather than as ink */}
         <filter id="rrGlow" x="-60%" y="-60%" width="220%" height="220%">
           <feGaussianBlur stdDeviation="3.2" result="b" />
           <feMerge>
@@ -60,11 +58,10 @@ export default function RoadrunnerBadge({ size = 84 }) {
         <circle cx="100" cy="100" r="89" fill="none" stroke={RR.amber} strokeWidth="2.2" opacity="0.85" />
       </g>
 
-      <text fill={RR.neonCore} fontFamily={mono} fontSize="15" fontWeight="800" letterSpacing="3.5" filter="url(#rrGlow)">
-        <textPath href="#rrArc" startOffset="50%" textAnchor="middle">
-          ROADRUNNER
-        </textPath>
-      </text>
+      {/* The name used to be typed in a monospace arc around the rim. At the size this
+          badge is actually used — 23px in the gantry — that was an unreadable smudge, and
+          a system font on a badge is not a badge. The bird and the road are the mark; the
+          drawn wordmark stands beside it wherever the name is needed. */}
     </svg>
   );
 }
