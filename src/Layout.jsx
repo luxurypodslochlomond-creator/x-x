@@ -472,6 +472,11 @@ const LayoutInner = ({ children, currentPageName }) => {
       { title: "BuzzStop", url: createPageUrl("BuzzStop"), icon: Zap, highlight: true, description: "Cancel tinnitus · AI radar engine" },
       { title: "BuzzTrip", url: createPageUrl("BuzzTrip"), icon: BuzzTripIcon, highlight: true, description: "Vagal reset · anxiety · withdrawal · sleep" },
       { title: "TRACKT", url: createPageUrl("Trackt"), icon: Signal, highlight: true, description: "AI RFID asset management" },
+      // ── THE BOOK, ON THE FRONT OF THE SHOP ──
+      // Roadrunner was built for one man's trade and then filed under BUILD, which meant the
+      // only person who could find it was somebody already signed in and already looking.
+      // It is a product, not an admin tool, so it stands on the product shelf with the rest.
+      { title: "Roadrunner", url: "/AdminRoadrunnerInvoices", icon: Truck, highlight: true, description: "The book · the papers · the money" },
       { title: "Prof51", url: createPageUrl("Prof51"), icon: GraduationCap, highlight: true, description: "AI co-manager for students" },
     ];
 
@@ -637,7 +642,6 @@ const LayoutInner = ({ children, currentPageName }) => {
       // The one deadline on this list that carries a penalty, a public note and a personal
       // responsibility on a named director. It goes first, and it says the date.
       { title: "🚨 Companies House filing", url: "/AdminCompaniesHouseFiling", icon: FileText, highlight: true, description: "Confirmation statement · was due 2 December" },
-      { title: "🚚 Roadrunner invoices", url: "/AdminRoadrunnerInvoices", icon: Truck, highlight: true, description: "Jobs in · repriced · PDF out" },
       { title: "Analytics", url: createPageUrl("AdminAnalytics"), icon: Activity },
       { title: "Logo Upload", url: createPageUrl("AdminLogoUpload"), icon: Image, description: "Update UF51 branding" },
       { title: "Frequency Evidence", url: createPageUrl("AdminFrequencyAnalytics"), icon: Waves, description: "Device intel" },

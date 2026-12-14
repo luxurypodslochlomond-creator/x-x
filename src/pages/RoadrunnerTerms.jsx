@@ -65,10 +65,10 @@ export default function RoadrunnerTerms() {
             <RoadrunnerBadge size={narrow ? 54 : 66} />
             <div>
               <div style={{ fontFamily: mono, fontSize: narrow ? 17 : 21, fontWeight: 800, letterSpacing: '0.06em', lineHeight: 1.15 }}>
-                The rules, in plain words
+                The conditions, in plain words
               </div>
               <div style={{ fontFamily: mono, fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: RR.amberDim, marginTop: 7 }}>
-                roadrunner · the book
+                roadrunner · conditions of carriage
               </div>
             </div>
           </div>

@@ -49,7 +49,7 @@ export default function RoadrunnerShell({ current, children }) {
 
           <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
             <Link to="/RoadrunnerTerms" style={{ fontFamily: mono, fontSize: 10, letterSpacing: '0.14em', color: RR.faint, textDecoration: 'none' }}>
-              the rules
+              the conditions
             </Link>
             <Link to="/" style={{ fontFamily: mono, fontSize: 10, letterSpacing: '0.14em', color: RR.faint, textDecoration: 'none' }}>
               ← back to UF51

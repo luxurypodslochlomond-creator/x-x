@@ -10,7 +10,10 @@ import { RR } from './roadrunnerBrand';
 
 const items = [
   { key: 'book', label: 'the book', to: '/roadrunner', Mark: BookMark },
-  { key: 'rules', label: 'the rules', to: '/RoadrunnerTerms', Mark: PaperMark },
+  // "the conditions" — because that is what a haulier calls them: the conditions of
+  // carriage. It is a nod rather than a joke, which is the only kind of trucking language
+  // that does not sound daft coming out of a screen at a lay-by.
+  { key: 'rules', label: 'the conditions', to: '/RoadrunnerTerms', Mark: PaperMark },
 ];
 
 // ── THE GANTRY ────────────────────────────────────────────────────────────────
