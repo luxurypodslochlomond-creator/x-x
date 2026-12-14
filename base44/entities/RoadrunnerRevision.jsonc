@@ -1,0 +1,160 @@
+{
+  "name": "RoadrunnerRevision",
+  "type": "object",
+  "description": "A copy of an invoice as it stood before it was changed. This is the only way a haulier can honestly say what was quoted and what is being charged, and the only way a customer can check a line that moved without having to take anybody's word for it. Every time a saved ticket is edited and saved again, the version being replaced is written here first, whole \u2014 the same jobs, the same rates, the same total, the same papers \u2014 so the original is never lost to an overwrite. Nothing here is ever edited or tidied: a kept version is a photograph of a document, and a photograph that can be retouched is worth nothing as evidence. Private in every direction, like the book itself: only an admin can read it, add to it, change it or remove it, and nothing here is ever served to a visitor.",
+  "properties": {
+    "invoice_id": {
+      "type": "string",
+      "description": "The invoice this is a version of, so the kept copies can be found from the ticket they belong to. Required."
+    },
+    "invoice_number": {
+      "type": "string",
+      "description": "The number as it stood on the version being kept, so a version can be named without a lookup."
+    },
+    "saved_on": {
+      "type": "string",
+      "format": "date-time",
+      "description": "The moment the version being replaced was still the live one. This is what makes a kept copy a record rather than a draft. Required."
+    },
+    "customer_name": {
+      "type": "string",
+      "description": "Who the version was owed by, as it was written at the time."
+    },
+    "customer_email": {
+      "type": "string",
+      "description": "Where the version was to be sent, as it was written at the time."
+    },
+    "customer_address": {
+      "type": "string",
+      "description": "The billing address as it was printed on that version."
+    },
+    "customer_ref": {
+      "type": "string",
+      "description": "The customer's own reference as it stood on that version."
+    },
+    "issued_on": {
+      "type": "string",
+      "format": "date",
+      "description": "The issue date as it stood on that version."
+    },
+    "due_on": {
+      "type": "string",
+      "format": "date",
+      "description": "The due date as it stood on that version."
+    },
+    "jobs": {
+      "type": "array",
+      "description": "The loads exactly as they were on that version, in the same shape the live invoice keeps them, so the kept copy can be printed as a ticket without anything being reinterpreted.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "job_no": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "goods": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "unit_price": {
+            "type": "number"
+          },
+          "amount": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "documents": {
+      "type": "array",
+      "description": "The papers that were attached at the time, so a kept version says what evidence existed on the day it was replaced.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "file_uri": {
+            "type": "string"
+          },
+          "added_on": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "vat_rate": {
+      "type": "number",
+      "description": "The VAT rate as it stood on that version."
+    },
+    "subtotal": {
+      "type": "number",
+      "description": "The subtotal as it stood on that version."
+    },
+    "vat_amount": {
+      "type": "number",
+      "description": "The VAT as it stood on that version."
+    },
+    "total": {
+      "type": "number",
+      "description": "What the customer was owed on that version. Kept so a change can be stated as a figure rather than described in words."
+    },
+    "status": {
+      "type": "string",
+      "description": "The status as it stood on that version."
+    },
+    "notes": {
+      "type": "string",
+      "description": "The notes as they stood on that version."
+    },
+    "payment_details": {
+      "type": "string",
+      "description": "How to pay, as it stood on that version."
+    },
+    "reprice_note": {
+      "type": "string",
+      "description": "Any repricing line that was on that version."
+    },
+    "change_note": {
+      "type": "string",
+      "description": "Why it was replaced, in the haulier's own words, where they said. Left empty when nobody said, because an invented reason is worse than none."
+    }
+  },
+  "required": [
+    "invoice_id",
+    "saved_on"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

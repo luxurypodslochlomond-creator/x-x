@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { base44 } from '@/api/base44Client';
-import { Plus, X } from 'lucide-react';
+import { Camera, Plus, X } from 'lucide-react';
 import { RR } from './roadrunnerBrand';
 import { btnQuiet, mono } from './roadrunnerUi';
 import { ClipMark } from './RoadrunnerMarks';
@@ -9,8 +9,21 @@ import PaperThumb from './PaperThumb';
 // The papers that go with a job: the signed POD, the CMR, the weighbridge ticket,
 // a photo of the delivery note with mud on it. Kept with the invoice so nobody has
 // to go looking through a phone's camera roll three weeks later.
+//
+// Two doors, because a driver at a gate does two different things: he photographs the
+// sheet in his hand, or he attaches the PDF the office already sent him.
+const OFFSCREEN = {
+  position: 'absolute',
+  width: 1,
+  height: 1,
+  opacity: 0,
+  overflow: 'hidden',
+  pointerEvents: 'none',
+};
+
 export default function InvoiceDocuments({ documents, onChange }) {
   const inputRef = useRef(null);
+  const cameraRef = useRef(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
@@ -29,6 +42,7 @@ export default function InvoiceDocuments({ documents, onChange }) {
     } finally {
       setBusy(false);
       if (inputRef.current) inputRef.current.value = '';
+      if (cameraRef.current) cameraRef.current.value = '';
     }
   };
 
@@ -50,20 +64,43 @@ export default function InvoiceDocuments({ documents, onChange }) {
           <ClipMark size={14} tone={RR.amberDim} />
           papers — POD, CMR, weighbridge
         </span>
-        <button
-          type="button"
-          onClick={() => inputRef.current?.click()}
-          disabled={busy}
-          style={{ ...btnQuiet, padding: '6px 11px', fontSize: 12 }}
-        >
-          <Plus size={13} /> {busy ? 'Uploading…' : 'Attach a document'}
-        </button>
+        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+          <button
+            type="button"
+            onClick={() => cameraRef.current?.click()}
+            disabled={busy}
+            style={{ ...btnQuiet, padding: '6px 11px', fontSize: 12 }}
+          >
+            <Camera size={13} /> Photo
+          </button>
+          <button
+            type="button"
+            onClick={() => inputRef.current?.click()}
+            disabled={busy}
+            style={{ ...btnQuiet, padding: '6px 11px', fontSize: 12 }}
+          >
+            <Plus size={13} /> {busy ? 'Uploading…' : 'Attach a document'}
+          </button>
+        </div>
+        {/* Not `hidden`. A display:none file input is refused by some phone browsers
+            when the tap comes from the button beside it, which is exactly how a driver
+            standing at a gate is trying to use it. Off-screen but present always works. */}
         <input
           ref={inputRef}
           type="file"
           multiple
-          hidden
+          accept="image/*,application/pdf"
           onChange={(e) => e.target.files?.length && attach(e.target.files)}
+          style={OFFSCREEN}
+        />
+        {/* the camera straight out — a POD is photographed, not chosen from a folder */}
+        <input
+          ref={cameraRef}
+          type="file"
+          accept="image/*"
+          capture="environment"
+          onChange={(e) => e.target.files?.length && attach(e.target.files)}
+          style={OFFSCREEN}
         />
       </div>
 
