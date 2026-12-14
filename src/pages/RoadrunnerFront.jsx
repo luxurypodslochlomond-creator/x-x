@@ -1,9 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Share2 } from 'lucide-react';
 import RoadrunnerBadge from '@/components/roadrunner/RoadrunnerBadge';
 import RoadrunnerWordmark from '@/components/roadrunner/RoadrunnerWordmark';
 import RoadrunnerNightRoad from '@/components/roadrunner/RoadrunnerNightRoad';
 import RoadSign from '@/components/roadrunner/RoadSign';
+import RoadrunnerShare from '@/components/roadrunner/RoadrunnerShare';
 import { BookMark, PaperMark, LoadMark } from '@/components/roadrunner/RoadrunnerMarks';
 import useNarrow from '@/components/roadrunner/useNarrow';
 import { RR } from '@/components/roadrunner/roadrunnerBrand';
@@ -30,6 +32,7 @@ import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguag
 export default function RoadrunnerFront() {
   const narrow = useNarrow(760);
   const { t } = useRoadrunnerLanguage();
+  const [shareOpen, setShareOpen] = useState(false);
 
   const destinations = [
     { word: 'the book', Mark: BookMark },
@@ -180,12 +183,48 @@ export default function RoadrunnerFront() {
             letterSpacing: '0.16em',
             textTransform: 'uppercase',
             color: RR.faint,
-            marginTop: 13,
+            margin: '13px 0 0',
             lineHeight: 1.8,
           }}
         >
           {t('private to the haulier whose book it is')}
         </p>
+
+        {/* ── PASS IT ON ──
+            The card is drawn on the phone and handed to the share sheet as a picture, so it
+            arrives in a message whole: no link to unfurl, no preview for a chat app to refuse,
+            and the address printed on the picture itself for whoever screenshots it. It is the
+            gesture a haulier already makes at a counter — show the man next to you.
+            It is the third plate on the board rather than a little icon in a corner, because
+            on a phone an icon in a corner is a thing you find by accident. */}
+        <button
+          type="button"
+          onClick={() => setShareOpen(true)}
+          style={{
+            width: '100%',
+            marginTop: 9,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: 9,
+            padding: narrow ? '13px 12px' : '15px 14px',
+            background: 'rgba(255,176,32,0.06)',
+            border: `2px solid ${RR.neon}`,
+            borderRadius: 6,
+            color: RR.neonCore,
+            fontFamily: condensed,
+            fontWeight: 800,
+            fontSize: narrow ? 12 : 13,
+            letterSpacing: '0.24em',
+            textTransform: 'uppercase',
+            lineHeight: 1,
+            cursor: 'pointer',
+            boxShadow: `0 0 24px ${RR.glowWide}, inset 0 0 12px rgba(255,176,32,0.10)`,
+          }}
+        >
+          <Share2 size={15} color={RR.neon} />
+          {t('send the card')}
+        </button>
       </div>
 
       {/* ── THE ROAD ──
@@ -202,6 +241,9 @@ export default function RoadrunnerFront() {
       >
         <RoadrunnerNightRoad />
       </div>
+
+      {/* The card itself, drawn on the device — the same one the book sends. */}
+      <RoadrunnerShare open={shareOpen} onClose={() => setShareOpen(false)} />
     </div>
   );
 }
