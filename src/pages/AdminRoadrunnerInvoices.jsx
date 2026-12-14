@@ -11,7 +11,8 @@ import useNarrow from '@/components/roadrunner/useNarrow';
 import { money, totalsOf } from '@/components/roadrunner/invoiceTotals';
 import { dateOf } from '@/components/roadrunner/InvoiceSheet';
 import { RR } from '@/components/roadrunner/roadrunnerBrand';
-import { btnQuiet, panel, mono, label } from '@/components/roadrunner/roadrunnerUi';
+import { panel, mono, label } from '@/components/roadrunner/roadrunnerUi';
+import SignButton from '@/components/roadrunner/SignButton';
 
 const statusTone = { draft: '#8B8578', sent: '#3D7BC4', paid: '#2E8B57' };
 
@@ -272,18 +273,18 @@ export default function AdminRoadrunnerInvoices() {
                     <span style={{ fontFamily: mono, fontSize: 16, fontWeight: 800 }}>{money(invoice.total)}</span>
                     {confirming === invoice.id ? (
                       <>
-                        <button onClick={() => remove(invoice)} style={{ ...btnQuiet, padding: '7px 13px', borderColor: 'rgba(226,96,42,0.6)', color: '#E2602A' }}>
+                        <SignButton size="sm" tone="stop" onClick={() => remove(invoice)}>
                           Delete
-                        </button>
-                        <button onClick={() => setConfirming(null)} style={{ ...btnQuiet, padding: '7px 13px' }}>
+                        </SignButton>
+                        <SignButton size="sm" tone="quiet" onClick={() => setConfirming(null)}>
                           Keep
-                        </button>
+                        </SignButton>
                       </>
                     ) : (
                       <>
-                        <button onClick={() => open(invoice)} style={{ ...btnQuiet, padding: '7px 13px' }}>
+                        <SignButton size="sm" tone="plate" onClick={() => open(invoice)}>
                           Edit
-                        </button>
+                        </SignButton>
                         <button
                           onClick={() => setConfirming(invoice.id)}
                           title="Delete"

@@ -1,12 +1,12 @@
 import React from 'react';
-import { Plus, Download, Save, ArrowLeft } from 'lucide-react';
+import SignButton from './SignButton';
 import RoadrunnerBadge from './RoadrunnerBadge';
 import RoadrunnerNightRoad from './RoadrunnerNightRoad';
 import RoadrunnerWordmark from './RoadrunnerWordmark';
 import RoadSign from './RoadSign';
 import useTruckHorn from '@/hooks/useTruckHorn';
 import { RR } from './roadrunnerBrand';
-import { btnAmber, btnQuiet, mono, label } from './roadrunnerUi';
+import { mono, label } from './roadrunnerUi';
 
 export default function RoadrunnerHeader({ narrow, editing, busy, saving, onNew, onBack, onDownload, onSave }) {
   const honk = useTruckHorn();
@@ -77,20 +77,20 @@ export default function RoadrunnerHeader({ narrow, editing, busy, saving, onNew,
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
             {editing ? (
               <>
-                <button onClick={onBack} style={btnQuiet}>
-                  <ArrowLeft size={14} /> Back
-                </button>
-                <button onClick={onDownload} disabled={busy} style={btnQuiet}>
-                  <Download size={14} /> {busy ? 'Making PDF…' : 'Download PDF'}
-                </button>
-                <button onClick={onSave} disabled={saving} style={btnAmber}>
-                  <Save size={14} /> {saving ? 'Saving…' : 'Save'}
-                </button>
+                <SignButton tone="quiet" onClick={onBack}>
+                  Back
+                </SignButton>
+                <SignButton tone="plate" onClick={onDownload} disabled={busy}>
+                  {busy ? 'Making PDF…' : 'Download PDF'}
+                </SignButton>
+                <SignButton tone="lit" onClick={onSave} disabled={saving}>
+                  {saving ? 'Saving…' : 'Save'}
+                </SignButton>
               </>
             ) : (
-              <button onClick={onNew} style={btnAmber}>
-                <Plus size={15} /> New invoice
-              </button>
+              <SignButton tone="lit" onClick={onNew}>
+                New invoice
+              </SignButton>
             )}
           </div>
         </div>
