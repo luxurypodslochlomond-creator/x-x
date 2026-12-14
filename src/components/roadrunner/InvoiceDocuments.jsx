@@ -71,7 +71,7 @@ export default function InvoiceDocuments({ documents, onChange }) {
       ) : null}
 
       {(documents || []).length === 0 ? (
-        <div style={{ fontSize: 12, color: 'rgba(245,242,234,0.42)' }}>
+        <div style={{ fontSize: 12, color: RR.faint }}>
           Nothing attached. Drop the signed POD on here and it stays with the invoice.
         </div>
       ) : (
@@ -114,7 +114,7 @@ export default function InvoiceDocuments({ documents, onChange }) {
                 type="button"
                 onClick={() => remove(i)}
                 title="Remove this document"
-                style={{ background: 'transparent', border: 'none', color: 'rgba(245,242,234,0.35)', cursor: 'pointer', padding: 3, lineHeight: 0 }}
+                style={{ background: 'transparent', border: 'none', color: RR.faint, cursor: 'pointer', padding: 3, lineHeight: 0 }}
               >
                 <X size={13} />
               </button>

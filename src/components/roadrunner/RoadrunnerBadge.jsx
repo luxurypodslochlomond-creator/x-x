@@ -2,9 +2,10 @@ import React from 'react';
 import { RR } from './roadrunnerBrand';
 import { mono } from './roadrunnerUi';
 
-// Not a maker's badge — a road. The name rides the chrome ring, a road runs away
-// into the middle of it, and the lights are on at the far end. The V8 is a small
-// line underneath rather than the whole point, because the job is the run.
+// Not a maker's badge — a road, and the bird the thing is named after running down it.
+// The name rides the chrome ring, the road runs away to the lights, and the roadrunner
+// is caught in them mid-stride: long tail up, crest back, beak out, both feet off the
+// ground. That is the only way a bird that outruns a car is ever drawn.
 export default function RoadrunnerBadge({ size = 84 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 200 200" role="img" aria-label="Roadrunner badge">
@@ -34,17 +35,37 @@ export default function RoadrunnerBadge({ size = 84 }) {
       <circle cx="100" cy="100" r="89" fill={RR.cab} />
 
       <g clipPath="url(#rrInner)">
-        <circle cx="100" cy="96" r="58" fill="url(#rrHorizon)" />
+        <circle cx="100" cy="92" r="56" fill="url(#rrHorizon)" />
+
         {/* the road running away to the lights */}
-        <path d="M 100 96 L 168 200 L 32 200 Z" fill="url(#rrBadgeTarmac)" />
-        {/* centre line, in perspective */}
-        <rect x="99.4" y="99" width="1.2" height="5" fill={RR.amber} opacity="0.8" />
-        <rect x="98.8" y="108" width="2.4" height="8" fill={RR.amber} opacity="0.74" />
-        <rect x="97.6" y="122" width="4.8" height="13" fill={RR.amber} opacity="0.66" />
-        <rect x="95.5" y="141" width="9" height="20" fill={RR.amber} opacity="0.58" />
-        <rect x="92" y="167" width="16" height="30" fill={RR.amber} opacity="0.5" />
-        {/* the far lights, waiting */}
-        <circle cx="100" cy="95" r="2.2" fill={RR.amber} />
+        <path d="M 100 92 L 168 200 L 32 200 Z" fill="url(#rrBadgeTarmac)" />
+        <rect x="99.4" y="95" width="1.2" height="5" fill={RR.amber} opacity="0.8" />
+        <rect x="98.8" y="104" width="2.4" height="8" fill={RR.amber} opacity="0.74" />
+        <rect x="97.6" y="118" width="4.8" height="13" fill={RR.amber} opacity="0.66" />
+        <rect x="95.5" y="137" width="9" height="20" fill={RR.amber} opacity="0.58" />
+        <rect x="92" y="163" width="16" height="30" fill={RR.amber} opacity="0.5" />
+
+        {/* ── THE BIRD ── caught in the lights, both feet off the ground */}
+        <g transform="translate(97 130) scale(0.86)">
+          <g fill={RR.amber}>
+            {/* tail, swept up behind it */}
+            <path d="M-8 0 L-54 -30 L-46 -34 L-58 -33 L-47 -25 L-55 -20 L-10 6 Z" />
+            {/* body */}
+            <ellipse cx="4" cy="3" rx="24" ry="11" />
+            {/* neck up into the head */}
+            <path d="M17 -3 Q33 -18 35 -33 L46 -29 Q42 -9 25 7 Z" />
+            <circle cx="39" cy="-35" r="7.4" />
+            {/* crest */}
+            <path d="M35 -41 L27 -55 L41 -45 Z" />
+            {/* beak */}
+            <path d="M45 -38 L69 -32 L45 -28 Z" />
+          </g>
+          {/* legs, mid-stride */}
+          <g stroke={RR.amber} strokeWidth="3.2" strokeLinecap="round" fill="none">
+            <path d="M5 12 L11 35 L23 39" />
+            <path d="M1 12 L-4 33 L9 43" />
+          </g>
+        </g>
       </g>
 
       <circle cx="100" cy="100" r="89" fill="none" stroke={RR.amber} strokeWidth="2.5" opacity="0.9" />
@@ -55,7 +76,7 @@ export default function RoadrunnerBadge({ size = 84 }) {
         </textPath>
       </text>
 
-      <text x="100" y="74" textAnchor="middle" fill={RR.amber} fontFamily={mono} fontSize="11" fontWeight="700" letterSpacing="2.4">
+      <text x="100" y="70" textAnchor="middle" fill={RR.amber} fontFamily={mono} fontSize="11" fontWeight="700" letterSpacing="2.4">
         V8 · 16.4
       </text>
     </svg>

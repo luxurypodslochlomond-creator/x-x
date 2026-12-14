@@ -32,7 +32,7 @@ export default function RoadrunnerMasthead({ current, narrow }) {
         position: 'sticky',
         top: 0,
         zIndex: 40,
-        background: 'rgba(11,12,14,0.94)',
+        background: 'rgba(23,26,32,0.96)',
         backdropFilter: 'blur(10px)',
         borderBottom: `1px solid ${RR.steel}`,
       }}
@@ -79,7 +79,7 @@ export default function RoadrunnerMasthead({ current, narrow }) {
                   fontSize: narrow ? 9.5 : 10.5,
                   letterSpacing: '0.14em',
                   textTransform: 'uppercase',
-                  color: active ? RR.cab : 'rgba(245,242,234,0.62)',
+                  color: active ? RR.cab : RR.dim,
                   background: active ? RR.amber : 'transparent',
                   border: `1px solid ${active ? RR.amber : 'rgba(255,255,255,0.1)'}`,
                 }}
@@ -97,7 +97,7 @@ export default function RoadrunnerMasthead({ current, narrow }) {
             fontFamily: mono,
             fontSize: 10,
             letterSpacing: '0.16em',
-            color: 'rgba(245,242,234,0.38)',
+            color: RR.faint,
             textDecoration: 'none',
             paddingLeft: narrow ? 6 : 10,
             borderLeft: '1px solid rgba(255,255,255,0.12)',

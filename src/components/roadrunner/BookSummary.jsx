@@ -20,7 +20,7 @@ export default function BookSummary({ invoices, narrow }) {
   const figures = [
     { key: 'out there', value: money(sums.out), tone: RR.amber },
     { key: 'paid', value: money(sums.paid), tone: '#5FBF8A' },
-    { key: 'drafts', value: money(sums.draft), tone: 'rgba(245,242,234,0.5)' },
+    { key: 'drafts', value: money(sums.draft), tone: 'rgba(245,242,234,0.74)' },
   ];
 
   return (
@@ -41,7 +41,7 @@ export default function BookSummary({ invoices, narrow }) {
               fontSize: 9,
               letterSpacing: '0.16em',
               textTransform: 'uppercase',
-              color: 'rgba(245,242,234,0.4)',
+              color: 'rgba(245,242,234,0.64)',
             }}
           >
             {figure.key}

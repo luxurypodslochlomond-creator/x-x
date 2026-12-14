@@ -109,7 +109,7 @@ export default function JobRows({ jobs, onChange, narrow }) {
       ) : null}
 
       {jobs.length === 0 ? (
-        <div style={{ fontSize: 13, color: 'rgba(245,242,234,0.45)', padding: '10px 0' }}>
+        <div style={{ fontSize: 13, color: RR.dim, padding: '10px 0' }}>
           No jobs yet. Add one, or paste the block straight off the spreadsheet.
         </div>
       ) : null}
@@ -141,7 +141,7 @@ export default function JobRows({ jobs, onChange, narrow }) {
                   type="button"
                   onClick={() => remove(i)}
                   title="Remove this job"
-                  style={{ background: 'transparent', border: 'none', color: 'rgba(245,242,234,0.4)', cursor: 'pointer', padding: 4, lineHeight: 0, flexShrink: 0 }}
+                  style={{ background: 'transparent', border: 'none', color: RR.faint, cursor: 'pointer', padding: 4, lineHeight: 0, flexShrink: 0 }}
                 >
                   <Trash2 size={14} />
                 </button>
@@ -205,7 +205,7 @@ export default function JobRows({ jobs, onChange, narrow }) {
               <input value={job.unit || ''} onChange={(e) => set(i, { unit: e.target.value })} placeholder="loads" style={{ ...field, fontSize: 12 }} />
               <input value={job.unit_price ?? ''} onChange={(e) => set(i, { unit_price: e.target.value })} inputMode="decimal" placeholder="rate" style={{ ...field, fontSize: 12, textAlign: 'right' }} />
               <div style={{ fontFamily: mono, fontSize: 12, color: RR.amber, textAlign: 'right' }}>{money(lineAmount(job))}</div>
-              <button type="button" onClick={() => remove(i)} title="Remove this job" style={{ background: 'transparent', border: 'none', color: 'rgba(245,242,234,0.4)', cursor: 'pointer', padding: 4 }}>
+              <button type="button" onClick={() => remove(i)} title="Remove this job" style={{ background: 'transparent', border: 'none', color: RR.faint, cursor: 'pointer', padding: 4 }}>
                 <Trash2 size={14} />
               </button>
             </div>

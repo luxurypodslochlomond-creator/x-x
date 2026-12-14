@@ -12,7 +12,7 @@ export const label = {
 
 export const field = {
   width: '100%',
-  background: 'rgba(255,255,255,0.04)',
+  background: 'rgba(255,255,255,0.07)',
   border: `1px solid ${RR.steel}`,
   borderRadius: 4,
   padding: '8px 10px',
@@ -22,7 +22,7 @@ export const field = {
 };
 
 export const panel = {
-  background: RR.cab,
+  background: RR.panel,
   border: `1px solid ${RR.steel}`,
   borderRadius: 6,
 };
@@ -43,4 +43,4 @@ export const btn = {
 
 export const btnAmber = { ...btn, background: RR.amber, borderColor: RR.amber, color: RR.cab };
 
-export const btnQuiet = { ...btn, border: '1px solid rgba(255,255,255,0.12)', color: 'rgba(245,242,234,0.72)' };
+export const btnQuiet = { ...btn, border: '1px solid rgba(255,255,255,0.18)', color: RR.dim };

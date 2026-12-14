@@ -12,7 +12,7 @@ export default function RoadrunnerShell({ current, children }) {
   const narrow = useNarrow(760);
 
   return (
-    <div style={{ background: RR.cab, minHeight: '100vh', color: RR.bone }}>
+    <div style={{ background: RR.slate, minHeight: '100vh', color: RR.bone }}>
       <RoadrunnerMasthead current={current} narrow={narrow} />
 
       {children}
@@ -39,10 +39,10 @@ export default function RoadrunnerShell({ current, children }) {
           </span>
 
           <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
-            <Link to="/RoadrunnerTerms" style={{ fontFamily: mono, fontSize: 10, letterSpacing: '0.14em', color: 'rgba(245,242,234,0.45)', textDecoration: 'none' }}>
+            <Link to="/RoadrunnerTerms" style={{ fontFamily: mono, fontSize: 10, letterSpacing: '0.14em', color: RR.faint, textDecoration: 'none' }}>
               the rules
             </Link>
-            <Link to="/" style={{ fontFamily: mono, fontSize: 10, letterSpacing: '0.14em', color: 'rgba(245,242,234,0.45)', textDecoration: 'none' }}>
+            <Link to="/" style={{ fontFamily: mono, fontSize: 10, letterSpacing: '0.14em', color: RR.faint, textDecoration: 'none' }}>
               ← back to UF51
             </Link>
           </div>

@@ -75,7 +75,7 @@ export default function RoadrunnerHeader({ narrow, editing, busy, saving, onNew,
             <div>
               <div style={{ ...chromeWord, fontSize: narrow ? 22 : 30 }}>ROADRUNNER</div>
               <div style={{ ...label, marginTop: 7, letterSpacing: '0.22em' }}>haulage · scotland</div>
-              <div style={{ fontSize: 11, color: 'rgba(245,242,234,0.38)', marginTop: 5, fontFamily: mono }}>
+              <div style={{ fontSize: 11, color: 'rgba(245,242,234,0.62)', marginTop: 5, fontFamily: mono }}>
                 tap the badge — it honks
               </div>
             </div>

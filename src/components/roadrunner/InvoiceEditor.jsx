@@ -2,6 +2,7 @@ import React from 'react';
 import JobRows from './JobRows';
 import InvoiceDocuments from './InvoiceDocuments';
 import { field, label as labelStyle } from './roadrunnerUi';
+import { RR } from './roadrunnerBrand';
 import { totalsOf, money } from './invoiceTotals';
 
 function Field({ name, value, onChange, type = 'text', placeholder, rows, wide }) {
@@ -73,9 +74,9 @@ export default function InvoiceEditor({ draft, onChange, narrow }) {
       <InvoiceDocuments documents={draft.documents || []} onChange={(documents) => set({ documents })} />
 
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: narrow ? 12 : 22, fontFamily: 'ui-monospace, monospace', fontSize: 13 }}>
-        <span style={{ color: 'rgba(245,242,234,0.55)' }}>subtotal {money(totals.subtotal)}</span>
-        <span style={{ color: 'rgba(245,242,234,0.55)' }}>vat {money(totals.vat_amount)}</span>
-        <span style={{ color: '#FFB020', fontWeight: 800 }}>total {money(totals.total)}</span>
+        <span style={{ color: RR.dim }}>subtotal {money(totals.subtotal)}</span>
+        <span style={{ color: RR.dim }}>vat {money(totals.vat_amount)}</span>
+        <span style={{ color: RR.amber, fontWeight: 800 }}>total {money(totals.total)}</span>
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 12 }}>

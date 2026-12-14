@@ -149,7 +149,7 @@ export default function AdminRoadrunnerInvoices() {
         ) : invoices.length === 0 ? (
           <div style={{ ...panel, padding: 30, textAlign: 'center' }}>
             <div style={{ fontSize: 15, marginBottom: 6 }}>No invoices yet.</div>
-            <div style={{ fontSize: 13, color: 'rgba(245,242,234,0.5)' }}>
+            <div style={{ fontSize: 13, color: RR.dim }}>
               Add the jobs, price them, download the PDF, send it.
             </div>
           </div>
@@ -185,7 +185,7 @@ export default function AdminRoadrunnerInvoices() {
                     <div style={{ fontSize: 14, marginTop: 4, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                       {invoice.customer_name || 'No customer yet'}
                     </div>
-                    <div style={{ fontSize: 11, color: 'rgba(245,242,234,0.45)', marginTop: 3, fontFamily: mono }}>
+                    <div style={{ fontSize: 11, color: RR.faint, marginTop: 3, fontFamily: mono }}>
                       {(invoice.jobs || []).length} job{(invoice.jobs || []).length === 1 ? '' : 's'} · issued {dateOf(invoice.issued_on)}
                     </div>
                   </div>
@@ -208,7 +208,7 @@ export default function AdminRoadrunnerInvoices() {
                         <button
                           onClick={() => setConfirming(invoice.id)}
                           title="Delete"
-                          style={{ background: 'transparent', border: 'none', color: 'rgba(245,242,234,0.35)', cursor: 'pointer', padding: 4, lineHeight: 0 }}
+                          style={{ background: 'transparent', border: 'none', color: RR.faint, cursor: 'pointer', padding: 4, lineHeight: 0 }}
                         >
                           <Trash2 size={15} />
                         </button>
