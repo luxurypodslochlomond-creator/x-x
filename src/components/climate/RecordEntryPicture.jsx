@@ -36,8 +36,24 @@ export default function RecordEntryPicture({ image, entry = null, className = ''
     <figure className={`min-w-0 ${className}`}>
       {/* The art is shown whole, never cropped to fill the frame. object-cover was the one
           word that lost a picture's cool: a drawing was being trimmed to fit furniture it
-          was not drawn for. See the note in record-reading.css. */}
+          was not drawn for. See the note in record-reading.css.
+
+          ── BUT WHOLE IS NOT THE SAME AS SITTING ON A BARE BAND ────────────────────
+          A picture whose shape is not the frame's was left on bare bone above and below
+          it, and on a phone those two bands are the difference between a photograph and
+          an image that has failed to load. So the frame now carries a blurred copy of the
+          picture itself underneath. Nothing is cropped — the picture is still shown whole,
+          in the middle, at its own shape — and there is no beige anywhere. The bed costs
+          one extra paint of a file the browser already has, because it is the same file. */}
       <div className="record-picture-frame relative overflow-hidden bg-record-bone" style={{ aspectRatio: ratio }}>
+        <img
+          src={image.src}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 h-full w-full scale-110 object-cover opacity-45 blur-xl"
+        />
         <RecordMediaImage image={image} priority={priority} className="absolute inset-0 h-full w-full" imageClassName="h-full w-full object-contain" />
       </div>
       {/* The stamp that said "drawn about this entry" came off with the drawings themselves:

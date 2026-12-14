@@ -48,9 +48,16 @@ export default function RecordPhoneEquation({ copy, counts = {}, selected, onSel
   return (
     <section className="record-eq lg:hidden" aria-labelledby="record-eq-title">
       <figure className="record-eq-plane">
+        {/* The painting is the first thing on the glass, so it is fetched first and at
+            priority rather than queued behind the furniture — on a phone that is the
+            difference between the record opening on the world and opening on an empty
+            band of paper that fills in a second later. */}
         <img
           src={RECORD_COVER_MOBILE}
           alt="The record's painting: the living Earth beneath a star-filled sky."
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
         />
       </figure>
 
