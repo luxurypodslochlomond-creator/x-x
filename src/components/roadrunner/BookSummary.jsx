@@ -2,10 +2,12 @@ import React from 'react';
 import { RR } from './roadrunnerBrand';
 import { money, totalsOf } from './invoiceTotals';
 import { mono } from './roadrunnerUi';
+import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
 // The whole book in three figures, so a haulier can see what is owed to him
 // without opening a single invoice.
 export default function BookSummary({ invoices, narrow }) {
+  const { t } = useRoadrunnerLanguage();
   const sums = invoices.reduce(
     (acc, invoice) => {
       const total = totalsOf(invoice).total;
@@ -44,7 +46,7 @@ export default function BookSummary({ invoices, narrow }) {
               color: 'rgba(245,242,234,0.64)',
             }}
           >
-            {figure.key}
+            {t(figure.key)}
           </div>
           <div style={{ fontFamily: mono, fontSize: narrow ? 14 : 18, fontWeight: 800, color: figure.tone, marginTop: 5 }}>
             {figure.value}

@@ -11,6 +11,7 @@ import { BookMark, PaperMark } from './RoadrunnerMarks';
 const LanguageButton = React.lazy(() => import('@/components/shared/LanguageButton'));
 import useTruckHorn from '@/hooks/useTruckHorn';
 import { RR } from './roadrunnerBrand';
+import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
 const items = [
   { key: 'book', label: 'the book', to: '/roadrunner', Mark: BookMark },
@@ -43,6 +44,7 @@ const items = [
 // them. Nothing is shrunk to the point of being unreadable, and nothing wraps.
 export default function RoadrunnerMasthead({ current, narrow }) {
   const honk = useTruckHorn();
+  const { t } = useRoadrunnerLanguage();
 
   const rail = (full) => (
     <nav style={{ display: 'flex', gap: 6, flex: full ? 1 : undefined }}>
@@ -57,7 +59,7 @@ export default function RoadrunnerMasthead({ current, narrow }) {
               style={full ? { width: '100%', justifyContent: 'center', padding: '10px 9px' } : undefined}
             >
               {!narrow ? <Mark size={13} tone={active ? RR.signWhite : RR.amberDim} /> : null}
-              {label}
+              {t(label)}
             </RoadSign>
           </Link>
         );
@@ -84,7 +86,7 @@ export default function RoadrunnerMasthead({ current, narrow }) {
           {/* the name is the door home */}
           <Link
             to="/roadrunner"
-            aria-label="The book"
+            aria-label={t('the book')}
             style={{
               display: 'inline-flex',
               alignItems: 'center',
@@ -107,7 +109,7 @@ export default function RoadrunnerMasthead({ current, narrow }) {
             >
               <LanguageButton tone="dark" size={narrow ? 18 : 20} />
             </React.Suspense>
-            <Link to="/" title="Back to UF51" style={{ textDecoration: 'none', display: 'inline-flex' }}>
+            <Link to="/" title={t('Back to UF51')} style={{ textDecoration: 'none', display: 'inline-flex' }}>
               <RoadSign tone="info" size="sm">
                 UF51
               </RoadSign>
@@ -129,8 +131,8 @@ export default function RoadrunnerMasthead({ current, narrow }) {
             honk();
           }
         }}
-        title="Give it a honk"
-        aria-label="Honk the horn"
+        title={t('Give it a honk')}
+        aria-label={t('Honk the horn')}
         style={{ height: 9, display: 'flex', alignItems: 'flex-end', cursor: 'pointer' }}
       >
         <div

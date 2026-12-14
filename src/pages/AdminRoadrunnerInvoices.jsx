@@ -13,6 +13,7 @@ import { dateOf } from '@/components/roadrunner/InvoiceSheet';
 import { RR } from '@/components/roadrunner/roadrunnerBrand';
 import { panel, mono, label } from '@/components/roadrunner/roadrunnerUi';
 import SignButton from '@/components/roadrunner/SignButton';
+import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
 const statusTone = { draft: '#8B8578', sent: '#3D7BC4', paid: '#2E8B57' };
 
@@ -62,6 +63,7 @@ const keepVersion = async (before) => {
 };
 
 export default function AdminRoadrunnerInvoices() {
+  const { t } = useRoadrunnerLanguage();
   const [invoices, setInvoices] = useState([]);
   const [loading, setLoading] = useState(true);
   const [draft, setDraft] = useState(null);
@@ -207,7 +209,7 @@ export default function AdminRoadrunnerInvoices() {
 
         {notice ? (
           <div style={{ borderLeft: `3px solid ${RR.amber}`, paddingLeft: 11, fontSize: 13, lineHeight: 1.5, marginBottom: 18, color: 'rgba(245,242,234,0.8)' }}>
-            {notice}
+            {t(notice)}
           </div>
         ) : null}
 
@@ -218,19 +220,19 @@ export default function AdminRoadrunnerInvoices() {
               <InvoiceEditor draft={draft} onChange={setDraft} narrow={narrow} />
             </div>
             <div style={{ minWidth: 0 }}>
-              <div style={{ ...label, marginBottom: 10 }}>what they receive</div>
+              <div style={{ ...label, marginBottom: 10 }}>{t('what they receive')}</div>
               <InvoicePreview sheetRef={sheetRef} invoice={draft} />
             </div>
           </div>
           <InvoiceVersions revisions={revisions} currentTotal={totalsOf(draft).total} narrow={narrow} />
           </>
         ) : loading ? (
-          <div style={{ ...label, padding: '40px 0' }}>loading the book…</div>
+          <div style={{ ...label, padding: '40px 0' }}>{t('loading the book…')}</div>
         ) : invoices.length === 0 ? (
           <div style={{ ...panel, padding: 30, textAlign: 'center' }}>
-            <div style={{ fontSize: 15, marginBottom: 6 }}>No invoices yet.</div>
+            <div style={{ fontSize: 15, marginBottom: 6 }}>{t('No invoices yet.')}</div>
             <div style={{ fontSize: 13, color: RR.dim }}>
-              Add the jobs, price them, download the PDF, send it.
+              {t('Add the jobs, price them, download the PDF, send it.')}
             </div>
           </div>
         ) : (
@@ -259,14 +261,14 @@ export default function AdminRoadrunnerInvoices() {
                           padding: '2px 7px',
                         }}
                       >
-                        {invoice.status || 'draft'}
+                        {t(invoice.status || 'draft')}
                       </span>
                     </div>
                     <div style={{ fontSize: 14, marginTop: 4, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                      {invoice.customer_name || 'No customer yet'}
+                      {invoice.customer_name || t('No customer yet')}
                     </div>
                     <div style={{ fontSize: 11, color: RR.faint, marginTop: 3, fontFamily: mono }}>
-                      {(invoice.jobs || []).length} job{(invoice.jobs || []).length === 1 ? '' : 's'} · issued {dateOf(invoice.issued_on)}
+                      {t('{count} jobs · issued {date}', { count: (invoice.jobs || []).length, date: dateOf(invoice.issued_on) })}
                     </div>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginLeft: 'auto' }}>
@@ -274,20 +276,21 @@ export default function AdminRoadrunnerInvoices() {
                     {confirming === invoice.id ? (
                       <>
                         <SignButton size="sm" tone="stop" onClick={() => remove(invoice)}>
-                          Delete
+                          {t('Delete')}
                         </SignButton>
                         <SignButton size="sm" tone="quiet" onClick={() => setConfirming(null)}>
-                          Keep
+                          {t('Keep')}
                         </SignButton>
                       </>
                     ) : (
                       <>
                         <SignButton size="sm" tone="plate" onClick={() => open(invoice)}>
-                          Edit
+                          {t('Edit')}
                         </SignButton>
                         <button
                           onClick={() => setConfirming(invoice.id)}
-                          title="Delete"
+                          title={t('Delete')}
+                          aria-label={t('Delete')}
                           style={{ background: 'transparent', border: 'none', color: RR.faint, cursor: 'pointer', padding: 4, lineHeight: 0 }}
                         >
                           <Trash2 size={15} />

@@ -5,17 +5,19 @@ import { addPapers } from './papers';
 import { field, label as labelStyle } from './roadrunnerUi';
 import { RR } from './roadrunnerBrand';
 import { totalsOf, money } from './invoiceTotals';
+import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
 function Field({ name, value, onChange, type = 'text', placeholder, rows, wide }) {
+  const { t } = useRoadrunnerLanguage();
   const shared = { ...field, gridColumn: wide ? '1 / -1' : undefined };
   return (
     <label style={{ display: 'block' }}>
-      <span style={{ ...labelStyle, display: 'block', marginBottom: 6 }}>{name}</span>
+      <span style={{ ...labelStyle, display: 'block', marginBottom: 6 }}>{t(name)}</span>
       {rows ? (
         <textarea
           value={value ?? ''}
           onChange={(e) => onChange(e.target.value)}
-          placeholder={placeholder}
+          placeholder={placeholder ? t(placeholder) : undefined}
           rows={rows}
           style={{ ...shared, resize: 'vertical' }}
         />
@@ -24,7 +26,7 @@ function Field({ name, value, onChange, type = 'text', placeholder, rows, wide }
           type={type}
           value={value ?? ''}
           onChange={(e) => onChange(e.target.value)}
-          placeholder={placeholder}
+          placeholder={placeholder ? t(placeholder) : undefined}
           style={shared}
         />
       )}
@@ -33,6 +35,7 @@ function Field({ name, value, onChange, type = 'text', placeholder, rows, wide }
 }
 
 export default function InvoiceEditor({ draft, onChange, narrow }) {
+  const { t } = useRoadrunnerLanguage();
   const set = (patch) => onChange({ ...draft, ...patch });
   const totals = totalsOf(draft);
 
@@ -50,11 +53,11 @@ export default function InvoiceEditor({ draft, onChange, narrow }) {
         <Field name="their email" type="email" value={draft.customer_email} onChange={(v) => set({ customer_email: v })} />
         <Field name="vat %" value={draft.vat_rate} onChange={(v) => set({ vat_rate: v })} placeholder="20" />
         <label style={{ display: 'block' }}>
-          <span style={{ ...labelStyle, display: 'block', marginBottom: 6 }}>status</span>
+          <span style={{ ...labelStyle, display: 'block', marginBottom: 6 }}>{t('status')}</span>
           <select value={draft.status || 'draft'} onChange={(e) => set({ status: e.target.value })} style={field}>
-            <option value="draft">Draft</option>
-            <option value="sent">Sent</option>
-            <option value="paid">Paid</option>
+            <option value="draft">{t('Draft')}</option>
+            <option value="sent">{t('Sent')}</option>
+            <option value="paid">{t('Paid')}</option>
           </select>
         </label>
       </div>
@@ -84,9 +87,9 @@ export default function InvoiceEditor({ draft, onChange, narrow }) {
       />
 
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: narrow ? 12 : 22, fontFamily: 'ui-monospace, monospace', fontSize: 13 }}>
-        <span style={{ color: RR.dim }}>subtotal {money(totals.subtotal)}</span>
-        <span style={{ color: RR.dim }}>vat {money(totals.vat_amount)}</span>
-        <span style={{ color: RR.amber, fontWeight: 800 }}>total {money(totals.total)}</span>
+        <span style={{ color: RR.dim }}>{t('subtotal')} {money(totals.subtotal)}</span>
+        <span style={{ color: RR.dim }}>{t('vat')} {money(totals.vat_amount)}</span>
+        <span style={{ color: RR.amber, fontWeight: 800 }}>{t('total')} {money(totals.total)}</span>
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 12 }}>

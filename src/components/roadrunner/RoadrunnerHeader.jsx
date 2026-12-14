@@ -7,9 +7,11 @@ import RoadSign from './RoadSign';
 import useTruckHorn from '@/hooks/useTruckHorn';
 import { RR } from './roadrunnerBrand';
 import { mono, label } from './roadrunnerUi';
+import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
 export default function RoadrunnerHeader({ narrow, editing, busy, saving, onNew, onBack, onDownload, onSave }) {
   const honk = useTruckHorn();
+  const { t } = useRoadrunnerLanguage();
 
   return (
     <div
@@ -42,7 +44,7 @@ export default function RoadrunnerHeader({ narrow, editing, busy, saving, onNew,
           ))}
           <span style={{ marginLeft: 8 }}>
             <RoadSign tone="primary" lit size="sm">
-              the book
+              {t('the book')}
             </RoadSign>
           </span>
         </div>
@@ -52,8 +54,8 @@ export default function RoadrunnerHeader({ narrow, editing, busy, saving, onNew,
             <button
               type="button"
               onClick={honk}
-              title="Give it a honk"
-              aria-label="Honk the horn"
+              title={t('Give it a honk')}
+              aria-label={t('Honk the horn')}
               style={{
                 background: 'transparent',
                 border: 'none',
@@ -67,9 +69,9 @@ export default function RoadrunnerHeader({ narrow, editing, busy, saving, onNew,
             </button>
             <div>
               <RoadrunnerWordmark size={narrow ? 21 : 29} />
-              <div style={{ ...label, marginTop: 7, letterSpacing: '0.22em' }}>haulage · scotland</div>
+              <div style={{ ...label, marginTop: 7, letterSpacing: '0.22em' }}>{t('haulage · scotland')}</div>
               <div style={{ fontSize: 11, color: 'rgba(245,242,234,0.62)', marginTop: 5, fontFamily: mono }}>
-                tap the badge — it honks
+                {t('tap the badge — it honks')}
               </div>
             </div>
           </div>
@@ -78,18 +80,18 @@ export default function RoadrunnerHeader({ narrow, editing, busy, saving, onNew,
             {editing ? (
               <>
                 <SignButton tone="quiet" onClick={onBack}>
-                  Back
+                  {t('Back')}
                 </SignButton>
                 <SignButton tone="plate" onClick={onDownload} disabled={busy}>
-                  {busy ? 'Making PDF…' : 'Download PDF'}
+                  {t(busy ? 'Making PDF…' : 'Download PDF')}
                 </SignButton>
                 <SignButton tone="lit" onClick={onSave} disabled={saving}>
-                  {saving ? 'Saving…' : 'Save'}
+                  {t(saving ? 'Saving…' : 'Save')}
                 </SignButton>
               </>
             ) : (
               <SignButton tone="lit" onClick={onNew}>
-                New invoice
+                {t('New invoice')}
               </SignButton>
             )}
           </div>
