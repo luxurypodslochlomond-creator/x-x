@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { base44 } from '@/api/base44Client';
 import { Plus, Download, Save, ArrowLeft, Trash2 } from 'lucide-react';
-import RoadrunnerMark from '@/components/roadrunner/RoadrunnerMark';
+import RoadrunnerBadge from '@/components/roadrunner/RoadrunnerBadge';
+import useTruckHorn from '@/hooks/useTruckHorn';
 import InvoiceSheet, { dateOf } from '@/components/roadrunner/InvoiceSheet';
 import InvoiceEditor from '@/components/roadrunner/InvoiceEditor';
 import downloadInvoicePdf from '@/components/roadrunner/downloadInvoicePdf';
@@ -11,6 +12,22 @@ import { btnAmber, btnQuiet, panel, mono, label } from '@/components/roadrunner/
 
 const statusTone = { draft: '#8B8578', sent: '#3D7BC4', paid: '#2E8B57' };
 
+// Chrome, the way a badge reads on a grille: light at the top, dark in the middle,
+// light again at the bottom, so the wordmark looks pressed out of metal.
+const chromeWord = {
+  fontFamily: mono,
+  fontWeight: 800,
+  letterSpacing: '0.14em',
+  lineHeight: 1,
+  background: 'linear-gradient(180deg,#FFFFFF 0%,#C9CED3 40%,#767C82 56%,#E8EBEE 100%)',
+  WebkitBackgroundClip: 'text',
+  backgroundClip: 'text',
+  color: 'transparent',
+};
+
+const markerLights = (count) =>
+  Array.from({ length: count }, (_, i) => i);
+
 export default function AdminRoadrunnerInvoices() {
   const [invoices, setInvoices] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -18,6 +35,7 @@ export default function AdminRoadrunnerInvoices() {
   const [saving, setSaving] = useState(false);
   const [busy, setBusy] = useState(false);
   const sheetRef = useRef(null);
+  const honk = useTruckHorn();
 
   const load = async () => {
     const page = await base44.entities.RoadrunnerInvoice.list({ sort: '-created_date', limit: 100 });
@@ -85,10 +103,49 @@ export default function AdminRoadrunnerInvoices() {
   return (
     <div style={{ background: RR.cab, minHeight: '100vh', padding: '26px 18px 70px', color: RR.bone }}>
       <div style={{ maxWidth: 1160, margin: '0 auto' }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, alignItems: 'center', justifyContent: 'space-between', marginBottom: 24 }}>
-          <div>
-            <RoadrunnerMark tone="light" size={22} />
-            <div style={{ ...label, marginTop: 8, letterSpacing: '0.24em' }}>invoices · the book</div>
+        {/* the roof lights, running across the top of the cab */}
+        <div style={{ display: 'flex', gap: 8, marginBottom: 20, alignItems: 'center' }}>
+          {markerLights(11).map((i) => (
+            <span
+              key={i}
+              style={{
+                width: 6,
+                height: 6,
+                borderRadius: '50%',
+                background: RR.amber,
+                opacity: i % 3 === 0 ? 1 : 0.26,
+                boxShadow: i % 3 === 0 ? '0 0 9px rgba(255,176,32,0.95)' : 'none',
+              }}
+            />
+          ))}
+          <span style={{ ...label, marginLeft: 8, letterSpacing: '0.26em' }}>the book</span>
+        </div>
+
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 18, alignItems: 'center', justifyContent: 'space-between', marginBottom: 26 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+            <button
+              type="button"
+              onClick={honk}
+              title="Give it a honk"
+              aria-label="Honk the horn"
+              style={{
+                background: 'transparent',
+                border: 'none',
+                padding: 0,
+                cursor: 'pointer',
+                lineHeight: 0,
+                filter: 'drop-shadow(0 0 14px rgba(255,176,32,0.18))',
+              }}
+            >
+              <RoadrunnerBadge size={86} />
+            </button>
+            <div>
+              <div style={{ ...chromeWord, fontSize: 27 }}>ROADRUNNER</div>
+              <div style={{ ...label, marginTop: 8, letterSpacing: '0.24em' }}>haulage · scotland · v8 16.4</div>
+              <div style={{ fontSize: 11, color: 'rgba(245,242,234,0.34)', marginTop: 6, fontFamily: mono }}>
+                tap the badge — it honks
+              </div>
+            </div>
           </div>
           <div style={{ display: 'flex', gap: 10 }}>
             {draft ? (

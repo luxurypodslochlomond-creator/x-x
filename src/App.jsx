@@ -812,6 +812,8 @@ const AuthenticatedApp = () => {
       <Route path="/AdminClimateDesk" element={<Navigate to="/CustodianRoom?tab=counts" replace />} />
       <Route path="/AdminSecureVault" element={<LayoutWrapper currentPageName="AdminSecureVault"><AdminOnly><AdminSecureVaultPage /></AdminOnly></LayoutWrapper>} />
       <Route path="/AdminRoadrunnerInvoices" element={<LayoutWrapper currentPageName="AdminRoadrunnerInvoices"><AdminOnly><AdminRoadrunnerInvoicesPage /></AdminOnly></LayoutWrapper>} />
+      {/* The short door. A haulier at a lay-by types a word, not a camel-case filename. */}
+      <Route path="/roadrunner" element={<Navigate to="/AdminRoadrunnerInvoices" replace />} />
       <Route path="/AdminSponsorRoute" element={<Navigate to="/" replace />} />
       <Route path="/Uf51Road" element={<LayoutWrapper currentPageName="Uf51Road"><AdminOnly><Uf51RoadPage /></AdminOnly></LayoutWrapper>} />
       <Route path="/ClimateImpact" element={<RecordSectionRedirect to="/ClimateMap" fallbackHash="#reach" />} />
