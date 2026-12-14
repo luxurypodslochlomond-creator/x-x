@@ -38,7 +38,7 @@ export default async function(req) {
     // is met, the reader is handed their own words back rather than an error: the page still
     // reads, in the language it was written in.
     if (!(await allowRequest(base44, req, 'tongue', 150))) {
-      return Response.json({ translations: strings, kept: 0, made: 0 });
+      return Response.json({ translations: null, error: 'Translation is temporarily busy. Try again shortly.', incomplete: true }, { status: 429 });
     }
 
     // 1. The tongue we already hold — words made for anyone are held for everyone.
@@ -278,7 +278,7 @@ async function askModel(base44, words, lang) {
   const target = /^(chr|cherokee|tsalagi|ᏣᎳᎩ)$/i.test(String(lang).trim())
     ? 'Cherokee (ᏣᎳᎩ, ISO 639-3 chr), written in the Cherokee syllabary, not Latin transliteration. Cherokee is a living language. Do not invent words: return an empty value for any wording you cannot translate reliably'
     : (named || lang);
-  const prompt = `You are a precise, professional translator for a public climate-action record — "Together We Can Change Climate", built in honour of Horizon International. Translate every VALUE in this JSON object into ${target} (this may be an ISO code like "fr" or a language name like "Yoruba" — work out the language from it). Keep the keys exactly the same. Keep punctuation, emoji, quotes, capitalisation style and brand names (Horizon International, UF51, SORTED, Roots & Shoots, Dr. Jane Goodall) unchanged. Tone: warm, clear, hopeful, plain.${frameNote}${thinNote} Return ONLY the JSON object.
+  const prompt = `You are a precise, professional translator for a public climate-action record — "Together We Can Change Climate", built in honour of Horizon International. Translate every VALUE in this JSON object into ${target} (this may be an ISO code like "fr" or a language name like "Yoruba" — work out the language from it). Keep the keys exactly the same. Keep punctuation, emoji, quotes, capitalisation style and brand names (Horizon International, UF51, SORTED, Roadrunner, Roots & Shoots, Dr. Jane Goodall) unchanged. Preserve every brace placeholder such as {count}, {date}, {name}, {names}, {original} and {current} exactly, including the spelling inside its braces; these values are inserted by the app, not translated. Tone: warm, clear, hopeful, plain.${frameNote}${thinNote} Return ONLY the JSON object.
 
 JSON:
 ${JSON.stringify(payload)}`;

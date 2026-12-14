@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { RR } from './roadrunnerBrand';
 import { condensed, mono } from './roadrunnerUi';
+import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
 const MANIFEST = '/api/functions/serveRoadrunnerManifest';
 const ICON = '/api/functions/serveRoadrunnerIcon?size=180';
@@ -26,6 +27,7 @@ const isStandalone = () =>
 // it goes, the figure on the right is how far away it is, and the thing you press is a
 // plate you fit, not a button you tap. Nothing here is borrowed from an icon set.
 export default function RoadrunnerInstall() {
+  const { t } = useRoadrunnerLanguage();
   const [prompt, setPrompt] = useState(null);
   const [installed, setInstalled] = useState(isStandalone);
   const [dismissed, setDismissed] = useState(() => {
@@ -177,7 +179,7 @@ export default function RoadrunnerInstall() {
                 minWidth: 0,
               }}
             >
-              Home screen
+              {t('Home screen')}
             </span>
             <span
               style={{
@@ -190,7 +192,7 @@ export default function RoadrunnerInstall() {
                 whiteSpace: 'nowrap',
               }}
             >
-              1 tap
+              {t('1 tap')}
             </span>
           </div>
 
@@ -206,7 +208,7 @@ export default function RoadrunnerInstall() {
               color: 'rgba(245,242,234,0.86)',
             }}
           >
-            {ios ? 'share → add to home screen' : 'no address bar · opens in a lay-by with no signal'}
+            {t(ios ? 'share → add to home screen' : 'no address bar · opens in a lay-by with no signal')}
           </div>
         </div>
 
@@ -239,7 +241,7 @@ export default function RoadrunnerInstall() {
               }}
             >
               <BoltMark />
-              Fit it
+              {t('Fit it')}
             </button>
           ) : (
             // On an iPhone there is no plate to press — the way in is the Share sheet,
@@ -250,7 +252,7 @@ export default function RoadrunnerInstall() {
           <button
             type="button"
             onClick={hide}
-            aria-label="Not now"
+            aria-label={t('Not now')}
             style={{
               background: 'transparent',
               border: 'none',
@@ -264,7 +266,7 @@ export default function RoadrunnerInstall() {
               whiteSpace: 'nowrap',
             }}
           >
-            not now
+            {t('not now')}
           </button>
         </div>
       </div>

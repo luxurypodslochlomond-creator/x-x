@@ -4,6 +4,8 @@ import { X } from 'lucide-react';
 import { RR } from './roadrunnerBrand';
 import { condensed, mono } from './roadrunnerUi';
 import { LoadMark } from './RoadrunnerMarks';
+import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
+import { useSiteLanguage } from '@/components/shared/SiteLanguage';
 
 // ── ASK ABOUT THIS PAPER ──────────────────────────────────────────────────────
 // A driver at a gate is holding a weighbridge ticket and does not know whether the tonnage
@@ -20,14 +22,14 @@ const ASKS = [
   'Read me the dates and the figures',
 ];
 
-const buildPrompt = (question, doc, invoice) => {
+const buildPrompt = (question, doc, invoice, language) => {
   const which = invoice?.invoice_number ? `invoice ${invoice.invoice_number}` : 'an invoice';
   const who = invoice?.customer_name ? ` for ${invoice.customer_name}` : '';
   return `You are helping a haulier who runs his invoices from the road. He has attached one paper to ${which}${who}: "${doc?.name || 'a document'}".
 
-Read the attached document and answer his question in plain English. Be short and specific — two or three sentences, unless he asks for a list.
+Read the attached document and answer his question in plain, clear language. Be short and specific — two or three sentences, unless he asks for a list.
 
-Answer in the same language the question is written in: if he asks in Polish, answer in Polish, and if he asks in English, answer in English.
+The selected interface language is ${language}. Answer in that language unless the question explicitly requests another language. Keep document names, quoted references and figures exactly as printed.
 
 Rules, and they matter more than being helpful:
 - Never guess a figure. If a number, date, name or reference is not legible on the paper, say plainly that it is not there.
@@ -39,6 +41,8 @@ His question: ${question}`;
 };
 
 export default function PaperHelp({ doc, invoice, onClose }) {
+  const { t } = useRoadrunnerLanguage();
+  const { chosen } = useSiteLanguage();
   const [question, setQuestion] = useState('');
   const [answer, setAnswer] = useState('');
   const [busy, setBusy] = useState(false);
@@ -52,7 +56,7 @@ export default function PaperHelp({ doc, invoice, onClose }) {
     setAnswer('');
     try {
       const reply = await base44.integrations.Core.InvokeLLM({
-        prompt: buildPrompt(said, doc, invoice),
+        prompt: buildPrompt(said, doc, invoice, chosen),
         file_urls: [doc.file_uri],
       });
       setAnswer(typeof reply === 'string' ? reply : String(reply ?? ''));
@@ -91,12 +95,13 @@ export default function PaperHelp({ doc, invoice, onClose }) {
             whiteSpace: 'nowrap',
           }}
         >
-          ask about {doc?.name || 'this paper'}
+          {t('ask about {name}', { name: doc?.name || t('this paper') })}
         </span>
         <button
           type="button"
           onClick={onClose}
-          title="Close"
+          title={t('Close')}
+          aria-label={t('Close')}
           style={{ background: 'transparent', border: 'none', padding: 2, lineHeight: 0, cursor: 'pointer', color: RR.muted }}
         >
           <X size={14} />
@@ -108,7 +113,7 @@ export default function PaperHelp({ doc, invoice, onClose }) {
           <button
             key={line}
             type="button"
-            onClick={() => ask(line)}
+            onClick={() => ask(t(line))}
             disabled={busy}
             style={{
               background: 'transparent',
@@ -122,7 +127,7 @@ export default function PaperHelp({ doc, invoice, onClose }) {
               opacity: busy ? 0.45 : 1,
             }}
           >
-            {line}
+            {t(line)}
           </button>
         ))}
       </div>
@@ -134,7 +139,7 @@ export default function PaperHelp({ doc, invoice, onClose }) {
           onKeyDown={(e) => {
             if (e.key === 'Enter') ask();
           }}
-          placeholder="or ask it your own way…"
+          placeholder={t('or ask it your own way…')}
           style={{
             flex: 1,
             minWidth: 0,
@@ -166,18 +171,18 @@ export default function PaperHelp({ doc, invoice, onClose }) {
             cursor: question.trim() && !busy ? 'pointer' : 'default',
           }}
         >
-          ask
+          {t('ask')}
         </button>
       </div>
 
       {busy ? (
         <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginTop: 10, fontFamily: mono, fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', color: RR.muted }}>
-          <LoadMark size={13} tone={RR.muted} /> reading the paper…
+          <LoadMark size={13} tone={RR.muted} /> {t('reading the paper…')}
         </div>
       ) : null}
 
       {error ? (
-        <div style={{ marginTop: 10, fontSize: 12.5, color: RR.signRed, fontFamily: condensed }}>{error}</div>
+        <div style={{ marginTop: 10, fontSize: 12.5, color: RR.signRed, fontFamily: condensed }}>{t(error)}</div>
       ) : null}
 
       {answer ? (

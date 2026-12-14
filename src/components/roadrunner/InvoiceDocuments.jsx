@@ -7,6 +7,7 @@ import { ClipMark, LoadMark } from './RoadrunnerMarks';
 import PaperThumb from './PaperThumb';
 import PaperHelp from './PaperHelp';
 import { addPapers, namesOn, tidyPapers } from './papers';
+import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
 // ── THE PAPERS THAT GO WITH THE JOB ───────────────────────────────────────────
 // The signed POD, the CMR, the weighbridge ticket, a photograph of a delivery note with
@@ -69,6 +70,7 @@ const smallLink = {
 };
 
 export default function InvoiceDocuments({ documents, onChange, invoice }) {
+  const { t } = useRoadrunnerLanguage();
   const fileRef = useRef(null);
   const cameraRef = useRef(null);
   const [choosing, setChoosing] = useState(false);
@@ -99,7 +101,7 @@ export default function InvoiceDocuments({ documents, onChange, invoice }) {
       }
     }
     if (already.length) {
-      setNote(`${already.join(', ')} ${already.length === 1 ? 'is' : 'are'} already on here.`);
+      setNote(t('{names} already on here.', { names: already.join(', ') }));
     }
     if (!keep.length) {
       if (fileRef.current) fileRef.current.value = '';
@@ -143,7 +145,7 @@ export default function InvoiceDocuments({ documents, onChange, invoice }) {
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap', marginBottom: 11 }}>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, fontFamily: mono, fontSize: 9, letterSpacing: '0.16em', textTransform: 'uppercase', color: RR.amberDim }}>
           <ClipMark size={14} tone={RR.amberDim} />
-          papers — POD, CMR, weighbridge
+          {t('papers — POD, CMR, weighbridge')}
         </span>
         <button
           type="button"
@@ -153,11 +155,11 @@ export default function InvoiceDocuments({ documents, onChange, invoice }) {
         >
           {busy ? (
             <>
-              <LoadMark size={13} tone={RR.cab} /> putting it up…
+              <LoadMark size={13} tone={RR.cab} /> {t('putting it up…')}
             </>
           ) : (
             <>
-              <Plus size={14} /> {choosing ? 'never mind' : 'add a paper'}
+              <Plus size={14} /> {t(choosing ? 'never mind' : 'add a paper')}
             </>
           )}
         </button>
@@ -167,10 +169,10 @@ export default function InvoiceDocuments({ documents, onChange, invoice }) {
       {choosing && !busy ? (
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7, marginBottom: 11 }}>
           <button type="button" onClick={() => cameraRef.current?.click()} style={door}>
-            <Camera size={16} /> photograph it
+            <Camera size={16} /> {t('photograph it')}
           </button>
           <button type="button" onClick={() => fileRef.current?.click()} style={door}>
-            <Plus size={16} /> the file from the office
+            <Plus size={16} /> {t('the file from the office')}
           </button>
         </div>
       ) : null}
@@ -196,13 +198,12 @@ export default function InvoiceDocuments({ documents, onChange, invoice }) {
       />
 
       {note ? (
-        <div style={{ fontSize: 12.5, color: RR.neon, marginBottom: 9, fontFamily: condensed }}>{note}</div>
+        <div style={{ fontSize: 12.5, color: RR.neon, marginBottom: 9, fontFamily: condensed }}>{t(note)}</div>
       ) : null}
 
       {papers.length === 0 ? (
         <div style={{ fontSize: 13, color: RR.faint, fontFamily: condensed, lineHeight: 1.5 }}>
-          Nothing on here yet. A POD photographed at the gate is worth more than a memory of it
-          three weeks later.
+          {t('Nothing on here yet. A POD photographed at the gate is worth more than a memory of it three weeks later.')}
         </div>
       ) : (
         <div style={{ display: 'grid', gap: 7 }}>
@@ -247,17 +248,18 @@ export default function InvoiceDocuments({ documents, onChange, invoice }) {
                       onClick={() => setHelpFor(helpFor === doc ? null : doc)}
                       style={{ ...smallLink, color: RR.signRed, fontWeight: 700 }}
                     >
-                      ask about it
+                      {t('ask about it')}
                     </button>
                     <button type="button" onClick={() => open(doc)} style={smallLink}>
-                      open
+                      {t('open')}
                     </button>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => remove(doc)}
-                  title="Take this paper off"
+                  title={t('Take this paper off')}
+                  aria-label={t('Take this paper off')}
                   style={{ background: 'transparent', border: 'none', color: RR.muted, cursor: 'pointer', padding: 4, lineHeight: 0 }}
                 >
                   <X size={14} />

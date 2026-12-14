@@ -5,6 +5,7 @@ import RoadrunnerBadge from '@/components/roadrunner/RoadrunnerBadge';
 import useNarrow from '@/components/roadrunner/useNarrow';
 import { RR } from '@/components/roadrunner/roadrunnerBrand';
 import { mono } from '@/components/roadrunner/roadrunnerUi';
+import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
 // The rules of the book, written the way we'd say them down the phone rather than
 // the way a lawyer would bury them. Every line is something that actually matters
@@ -55,6 +56,7 @@ const rules = [
 
 export default function RoadrunnerTerms() {
   const narrow = useNarrow(760);
+  const { t } = useRoadrunnerLanguage();
 
   return (
     <div style={{ maxWidth: 760, margin: '0 auto', padding: narrow ? '18px 13px 40px' : '28px 18px 60px' }}>
@@ -65,10 +67,10 @@ export default function RoadrunnerTerms() {
             <RoadrunnerBadge size={narrow ? 54 : 66} />
             <div>
               <div style={{ fontFamily: mono, fontSize: narrow ? 17 : 21, fontWeight: 800, letterSpacing: '0.06em', lineHeight: 1.15 }}>
-                The conditions, in plain words
+                {t('The conditions, in plain words')}
               </div>
               <div style={{ fontFamily: mono, fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: RR.amberDim, marginTop: 7 }}>
-                roadrunner · conditions of carriage
+                {t('roadrunner · conditions of carriage')}
               </div>
             </div>
           </div>
@@ -76,8 +78,7 @@ export default function RoadrunnerTerms() {
       </div>
 
       <p style={{ fontSize: 15, lineHeight: 1.7, color: 'rgba(245,242,234,0.78)', marginBottom: 26 }}>
-        Ten things, none of them a trap. Written the way we would say it down the phone, not the way a
-        lawyer would bury it. If a line here does not sit right with you, say so and we will change it.
+        {t('Ten things, none of them a trap. Written the way we would say it down the phone, not the way a lawyer would bury it. If a line here does not sit right with you, say so and we will change it.')}
       </p>
 
       <div style={{ display: 'grid', gap: 0 }}>
@@ -97,10 +98,10 @@ export default function RoadrunnerTerms() {
             </div>
             <div>
               <div style={{ fontSize: narrow ? 15 : 16, fontWeight: 700, marginBottom: 6, letterSpacing: '0.01em' }}>
-                {rule.title}
+                {t(rule.title)}
               </div>
               <div style={{ fontSize: narrow ? 13.5 : 14, lineHeight: 1.65, color: 'rgba(245,242,234,0.66)' }}>
-                {rule.body}
+                {t(rule.body)}
               </div>
             </div>
           </div>
@@ -108,9 +109,7 @@ export default function RoadrunnerTerms() {
       </div>
 
       <div style={{ marginTop: 30, borderLeft: `3px solid ${RR.amber}`, paddingLeft: 14, fontSize: 13.5, lineHeight: 1.7, color: 'rgba(245,242,234,0.66)' }}>
-        That is the whole of it. No small print hiding behind the small print. If we have missed
-        something that matters to you, say so — we would rather change the page than have you sign
-        something you do not agree with.
+        {t('That is the whole of it. No small print hiding behind the small print. If we have missed something that matters to you, say so — we would rather change the page than have you sign something you do not agree with.')}
       </div>
 
       <Link
@@ -131,7 +130,7 @@ export default function RoadrunnerTerms() {
           fontWeight: 700,
         }}
       >
-        ← back to the book
+        {t('← back to the book')}
       </Link>
     </div>
   );

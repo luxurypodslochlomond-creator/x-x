@@ -3,6 +3,7 @@ import { RR } from './roadrunnerBrand';
 import { btnQuiet, mono, label, panel } from './roadrunnerUi';
 import { money } from './invoiceTotals';
 import InvoicePreview from './InvoicePreview';
+import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
 // ── THE ORIGINAL, AND THE ONE THAT REPLACED IT ──────────────────────────────
 // An invoice that can only be seen as it is now cannot be argued with. Every time a
@@ -23,6 +24,7 @@ const keptOn = (iso) => {
 };
 
 export default function InvoiceVersions({ revisions = [], currentTotal = 0, narrow }) {
+  const { t } = useRoadrunnerLanguage();
   const [openId, setOpenId] = useState(null);
   const sheetRef = useRef(null);
 
@@ -43,17 +45,17 @@ export default function InvoiceVersions({ revisions = [], currentTotal = 0, narr
           marginBottom: 12,
         }}
       >
-        <span style={label}>kept versions</span>
+        <span style={label}>{t('kept versions')}</span>
         {original ? (
           <span style={{ fontFamily: mono, fontSize: 11, color: RR.dim }}>
-            original {money(original.total)} → now {money(currentTotal)}
+            {t('original {original} → now {current}', { original: money(original.total), current: money(currentTotal) })}
             <span
               style={{
                 marginLeft: 8,
                 color: moved === 0 ? RR.faint : moved > 0 ? RR.amber : '#7FD1A0',
               }}
             >
-              {moved === 0 ? 'no change' : `${moved > 0 ? '+' : '−'}${money(Math.abs(moved))}`}
+              {moved === 0 ? t('no change') : `${moved > 0 ? '+' : '−'}${money(Math.abs(moved))}`}
             </span>
           </span>
         ) : null}
@@ -61,9 +63,7 @@ export default function InvoiceVersions({ revisions = [], currentTotal = 0, narr
 
       {revisions.length === 0 ? (
         <div style={{ fontSize: 12, color: RR.faint, lineHeight: 1.6 }}>
-          Nothing kept yet. Change a rate or a job and save, and the version you replace is
-          kept here whole — so the original can always be produced, and nobody has to take
-          anybody's word for what it said.
+          {t('Nothing kept yet. Change a rate or a job and save, and the version you replace is kept here whole — so the original can always be produced, and nobody has to take anybody’s word for what it said.')}
         </div>
       ) : (
         <div style={{ display: 'grid', gap: 6 }}>
@@ -87,7 +87,7 @@ export default function InvoiceVersions({ revisions = [], currentTotal = 0, narr
                   {keptOn(rev.saved_on)}
                   <span style={{ color: RR.faint }}>
                     {' '}
-                    · {count} job{count === 1 ? '' : 's'}
+                    · {t('{count} jobs', { count })}
                   </span>
                 </span>
                 <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -99,7 +99,7 @@ export default function InvoiceVersions({ revisions = [], currentTotal = 0, narr
                     onClick={() => setOpenId(openId === rev.id ? null : rev.id)}
                     style={{ ...btnQuiet, padding: '5px 10px', fontSize: 11.5 }}
                   >
-                    {openId === rev.id ? 'close' : 'see it'}
+                    {t(openId === rev.id ? 'close' : 'see it')}
                   </button>
                 </span>
               </div>
@@ -111,7 +111,7 @@ export default function InvoiceVersions({ revisions = [], currentTotal = 0, narr
       {open ? (
         <div style={{ marginTop: 14 }}>
           <div style={{ ...label, marginBottom: 8 }}>
-            the version replaced on {keptOn(open.saved_on)} — exactly as it stood
+            {t('the version replaced on {date} — exactly as it stood', { date: keptOn(open.saved_on) })}
           </div>
           <div key={open.id}>
             <InvoicePreview sheetRef={sheetRef} invoice={open} />

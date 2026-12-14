@@ -3,6 +3,7 @@ import { base44 } from '@/api/base44Client';
 import { FileSpreadsheet } from 'lucide-react';
 import { RR } from './roadrunnerBrand';
 import { btnQuiet, mono } from './roadrunnerUi';
+import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
 // ── THE SHEET IS THE INVOICE ───────────────────────────────────────────────────
 // A haulier does not retype his week into an invoice; the invoice IS his week. So the
@@ -54,6 +55,7 @@ const tidy = (row) => ({
 });
 
 export default function SheetImport({ existingCount, onReplace, onAdd, onKeepSheet }) {
+  const { t } = useRoadrunnerLanguage();
   const inputRef = useRef(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -108,7 +110,7 @@ export default function SheetImport({ existingCount, onReplace, onAdd, onKeepShe
         disabled={busy}
         style={{ ...btnQuiet, padding: '6px 11px', fontSize: 12, borderColor: RR.amberDim, color: RR.amber }}
       >
-        <FileSpreadsheet size={13} /> {busy ? 'Reading the sheet…' : 'Read the sheet'}
+        <FileSpreadsheet size={13} /> {t(busy ? 'Reading the sheet…' : 'Read the sheet')}
       </button>
       <input
         ref={inputRef}
@@ -118,7 +120,7 @@ export default function SheetImport({ existingCount, onReplace, onAdd, onKeepShe
         onChange={(e) => e.target.files?.[0] && readSheet(e.target.files[0])}
       />
 
-      {error ? <div style={{ fontSize: 12, color: '#E2602A', marginTop: 8 }}>{error}</div> : null}
+      {error ? <div style={{ fontSize: 12, color: '#E2602A', marginTop: 8 }}>{t(error)}</div> : null}
 
       {read ? (
         <div
@@ -131,20 +133,18 @@ export default function SheetImport({ existingCount, onReplace, onAdd, onKeepShe
           }}
         >
           <div style={{ fontFamily: mono, fontSize: 12, color: RR.bone, lineHeight: 1.6 }}>
-            {read.jobs.length} {read.jobs.length === 1 ? 'load' : 'loads'} on {read.name}.
-            {existingCount > 0
-              ? ` The book has ${existingCount} line${existingCount === 1 ? '' : 's'} on it now.`
-              : ''}
+            {t('{count} loads on {name}.', { count: read.jobs.length, name: read.name })}
+            {existingCount > 0 ? ` ${t('The book has {count} lines on it now.', { count: existingCount })}` : ''}
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 10 }}>
             <button type="button" onClick={() => take('replace')} style={{ ...btnQuiet, padding: '6px 11px', fontSize: 12, borderColor: RR.amber, color: RR.amber }}>
-              Put these on the book
+              {t('Put these on the book')}
             </button>
             <button type="button" onClick={() => take('add')} style={{ ...btnQuiet, padding: '6px 11px', fontSize: 12 }}>
-              Add them to the rest
+              {t('Add them to the rest')}
             </button>
             <button type="button" onClick={() => setRead(null)} style={{ ...btnQuiet, padding: '6px 11px', fontSize: 12 }}>
-              Leave it
+              {t('Leave it')}
             </button>
           </div>
         </div>

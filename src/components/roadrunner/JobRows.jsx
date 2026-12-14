@@ -4,6 +4,7 @@ import { RR } from './roadrunnerBrand';
 import { field, btnQuiet, mono } from './roadrunnerUi';
 import { lineAmount, money } from './invoiceTotals';
 import SheetImport from './SheetImport';
+import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
 const head = {
   fontFamily: mono,
@@ -29,6 +30,7 @@ const blankJob = () => ({ date: '', job_no: '', description: '', goods: '', quan
 const amountOf = (value) => Number(String(value || '').replace(/[^0-9.-]/g, '')) || 0;
 
 export default function JobRows({ jobs, onChange, narrow, onKeepSheet }) {
+  const { t } = useRoadrunnerLanguage();
   const [pasting, setPasting] = useState(false);
   const [raw, setRaw] = useState('');
 
@@ -87,13 +89,13 @@ export default function JobRows({ jobs, onChange, narrow, onKeepSheet }) {
       ) : null}
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-        <div style={head}>the work — one load a line</div>
+        <div style={head}>{t('the work — one load a line')}</div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
           <button type="button" onClick={() => setPasting((v) => !v)} style={{ ...btnQuiet, padding: '6px 11px', fontSize: 12 }}>
-            <ClipboardPaste size={13} /> Paste a block
+            <ClipboardPaste size={13} /> {t('Paste a block')}
           </button>
           <button type="button" onClick={add} style={{ ...btnQuiet, padding: '6px 11px', fontSize: 12 }}>
-            <Plus size={13} /> Add job
+            <Plus size={13} /> {t('Add job')}
           </button>
         </div>
       </div>
@@ -109,10 +111,10 @@ export default function JobRows({ jobs, onChange, narrow, onKeepSheet }) {
           />
           <div style={{ display: 'flex', gap: 8, marginTop: 8 }}>
             <button type="button" onClick={applyPaste} style={{ ...btnQuiet, padding: '6px 11px', fontSize: 12 }}>
-              Add these jobs
+              {t('Add these jobs')}
             </button>
             <button type="button" onClick={() => setPasting(false)} style={{ ...btnQuiet, padding: '6px 11px', fontSize: 12 }}>
-              Cancel
+              {t('Cancel')}
             </button>
           </div>
         </div>
@@ -120,7 +122,7 @@ export default function JobRows({ jobs, onChange, narrow, onKeepSheet }) {
 
       {jobs.length === 0 ? (
         <div style={{ fontSize: 13, color: RR.dim, padding: '10px 0' }}>
-          No jobs yet. Add one, or paste the block straight off the spreadsheet.
+          {t('No jobs yet. Add one, or paste the block straight off the spreadsheet.')}
         </div>
       ) : null}
 
@@ -134,13 +136,13 @@ export default function JobRows({ jobs, onChange, narrow, onKeepSheet }) {
                 <input
                   value={job.date || ''}
                   onChange={(e) => set(i, { date: e.target.value })}
-                  placeholder="date"
+                  placeholder={t('date')}
                   style={{ ...field, fontSize: 12, flex: '1 1 auto', minWidth: 0 }}
                 />
                 <input
                   value={job.job_no || ''}
                   onChange={(e) => set(i, { job_no: e.target.value })}
-                  placeholder="job no."
+                  placeholder={t('job no.')}
                   inputMode="numeric"
                   style={{ ...field, fontSize: 12, width: 84, flexShrink: 0 }}
                 />
@@ -150,7 +152,8 @@ export default function JobRows({ jobs, onChange, narrow, onKeepSheet }) {
                 <button
                   type="button"
                   onClick={() => remove(i)}
-                  title="Remove this job"
+                  title={t('Remove this job')}
+                  aria-label={t('Remove this job')}
                   style={{ background: 'transparent', border: 'none', color: RR.faint, cursor: 'pointer', padding: 4, lineHeight: 0, flexShrink: 0 }}
                 >
                   <Trash2 size={14} />
@@ -159,18 +162,18 @@ export default function JobRows({ jobs, onChange, narrow, onKeepSheet }) {
               <input
                 value={job.description || ''}
                 onChange={(e) => set(i, { description: e.target.value })}
-                placeholder="1 load ex Scrabster to Heathrow"
+                placeholder={t('1 load ex Scrabster to Heathrow')}
                 style={{ ...field, fontSize: 13 }}
               />
               <input
                 value={job.goods || ''}
                 onChange={(e) => set(i, { goods: e.target.value })}
-                placeholder="goods & customs — steel coil · T1 MRN…"
+                placeholder={t('goods & customs — steel coil · T1 MRN…')}
                 style={{ ...field, fontSize: 11 }}
               />
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 8 }}>
                 <label>
-                  <span style={tinyLabel}>qty</span>
+                  <span style={tinyLabel}>{t('qty')}</span>
                   <input
                     value={job.quantity ?? ''}
                     onChange={(e) => set(i, { quantity: e.target.value })}
@@ -179,16 +182,16 @@ export default function JobRows({ jobs, onChange, narrow, onKeepSheet }) {
                   />
                 </label>
                 <label>
-                  <span style={tinyLabel}>unit</span>
+                  <span style={tinyLabel}>{t('unit')}</span>
                   <input
                     value={job.unit || ''}
                     onChange={(e) => set(i, { unit: e.target.value })}
-                    placeholder="loads"
+                    placeholder={t('loads')}
                     style={{ ...field, fontSize: 12 }}
                   />
                 </label>
                 <label>
-                  <span style={tinyLabel}>rate</span>
+                  <span style={tinyLabel}>{t('rate')}</span>
                   <input
                     value={job.unit_price ?? ''}
                     onChange={(e) => set(i, { unit_price: e.target.value })}
@@ -205,17 +208,18 @@ export default function JobRows({ jobs, onChange, narrow, onKeepSheet }) {
         <div style={{ display: 'grid', gap: 8 }}>
           {jobs.map((job, i) => (
             <div key={i} style={{ display: 'grid', gridTemplateColumns: '96px 76px 1fr 46px 62px 74px 70px 26px', gap: 6, alignItems: 'start' }}>
-              <input value={job.date || ''} onChange={(e) => set(i, { date: e.target.value })} placeholder="date" style={{ ...field, fontSize: 12 }} />
-              <input value={job.job_no || ''} onChange={(e) => set(i, { job_no: e.target.value })} placeholder="job no." style={{ ...field, fontSize: 12 }} />
+              <input value={job.date || ''} onChange={(e) => set(i, { date: e.target.value })} placeholder={t('date')} style={{ ...field, fontSize: 12 }} />
+              <input value={job.job_no || ''} onChange={(e) => set(i, { job_no: e.target.value })} placeholder={t('job no.')} style={{ ...field, fontSize: 12 }} />
               <div style={{ display: 'grid', gap: 4 }}>
-                <input value={job.description || ''} onChange={(e) => set(i, { description: e.target.value })} placeholder="what was done" style={{ ...field, fontSize: 13 }} />
-                <input value={job.goods || ''} onChange={(e) => set(i, { goods: e.target.value })} placeholder="goods & customs — steel coil · T1 MRN…" style={{ ...field, fontSize: 11 }} />
+                <input value={job.description || ''} onChange={(e) => set(i, { description: e.target.value })} placeholder={t('what was done')} style={{ ...field, fontSize: 13 }} />
+                <input value={job.goods || ''} onChange={(e) => set(i, { goods: e.target.value })} placeholder={t('goods & customs — steel coil · T1 MRN…')} style={{ ...field, fontSize: 11 }} />
               </div>
               <input value={job.quantity ?? ''} onChange={(e) => set(i, { quantity: e.target.value })} inputMode="decimal" style={{ ...field, fontSize: 12, textAlign: 'right' }} />
-              <input value={job.unit || ''} onChange={(e) => set(i, { unit: e.target.value })} placeholder="loads" style={{ ...field, fontSize: 12 }} />
-              <input value={job.unit_price ?? ''} onChange={(e) => set(i, { unit_price: e.target.value })} inputMode="decimal" placeholder="rate" style={{ ...field, fontSize: 12, textAlign: 'right' }} />
+              <input value={job.unit || ''} onChange={(e) => set(i, { unit: e.target.value })} placeholder={t('loads')} style={{ ...field, fontSize: 12 }} />
+              <input value={job.unit_price ?? ''} onChange={(e) => set(i, { unit_price: e.target.value })} inputMode="decimal" placeholder={t('rate')} style={{ ...field, fontSize: 12, textAlign: 'right' }} />
               <div style={{ fontFamily: mono, fontSize: 12, color: RR.amber, textAlign: 'right' }}>{money(lineAmount(job))}</div>
-              <button type="button" onClick={() => remove(i)} title="Remove this job" style={{ background: 'transparent', border: 'none', color: RR.faint, cursor: 'pointer', padding: 4 }}>
+              <button type="button" onClick={() => remove(i)} title={t('Remove this job')}
+                  aria-label={t('Remove this job')} style={{ background: 'transparent', border: 'none', color: RR.faint, cursor: 'pointer', padding: 4 }}>
                 <Trash2 size={14} />
               </button>
             </div>
