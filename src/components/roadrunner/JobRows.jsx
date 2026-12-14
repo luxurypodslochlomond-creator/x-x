@@ -3,6 +3,7 @@ import { Plus, Trash2, ClipboardPaste } from 'lucide-react';
 import { RR } from './roadrunnerBrand';
 import { field, btnQuiet, mono } from './roadrunnerUi';
 import { lineAmount, money } from './invoiceTotals';
+import SheetImport from './SheetImport';
 
 const head = {
   fontFamily: mono,
@@ -27,7 +28,7 @@ const blankJob = () => ({ date: '', job_no: '', description: '', goods: '', quan
 
 const amountOf = (value) => Number(String(value || '').replace(/[^0-9.-]/g, '')) || 0;
 
-export default function JobRows({ jobs, onChange, narrow }) {
+export default function JobRows({ jobs, onChange, narrow, onKeepSheet }) {
   const [pasting, setPasting] = useState(false);
   const [raw, setRaw] = useState('');
 
@@ -76,6 +77,15 @@ export default function JobRows({ jobs, onChange, narrow }) {
 
   return (
     <div>
+      {onKeepSheet ? (
+        <SheetImport
+          existingCount={jobs.length}
+          onReplace={onChange}
+          onAdd={(next) => onChange([...jobs, ...next])}
+          onKeepSheet={onKeepSheet}
+        />
+      ) : null}
+
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
         <div style={head}>the work — one load a line</div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>

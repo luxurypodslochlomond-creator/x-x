@@ -4,6 +4,7 @@ import { Plus, X } from 'lucide-react';
 import { RR } from './roadrunnerBrand';
 import { btnQuiet, mono } from './roadrunnerUi';
 import { ClipMark } from './RoadrunnerMarks';
+import PaperThumb from './PaperThumb';
 
 // The papers that go with a job: the signed POD, the CMR, the weighbridge ticket,
 // a photo of the delivery note with mud on it. Kept with the invoice so nobody has
@@ -88,7 +89,7 @@ export default function InvoiceDocuments({ documents, onChange }) {
                 padding: '7px 10px',
               }}
             >
-              <ClipMark size={13} tone={RR.amberDim} />
+              <PaperThumb doc={doc} />
               <button
                 type="button"
                 onClick={() => open(doc)}

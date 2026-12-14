@@ -68,7 +68,12 @@ export default function InvoiceEditor({ draft, onChange, narrow }) {
       />
 
       <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: 16 }}>
-        <JobRows jobs={draft.jobs || []} onChange={(jobs) => set({ jobs })} narrow={narrow} />
+        <JobRows
+          jobs={draft.jobs || []}
+          onChange={(jobs) => set({ jobs })}
+          narrow={narrow}
+          onKeepSheet={(doc) => set({ documents: [...(draft.documents || []), doc] })}
+        />
       </div>
 
       <InvoiceDocuments documents={draft.documents || []} onChange={(documents) => set({ documents })} />
