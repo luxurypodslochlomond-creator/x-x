@@ -49,6 +49,18 @@ export function RoadMark({ size = 18, tone = '#FFB020' }) {
   );
 }
 
+// A drawer, not a folder: what the book keeps is filed away in something with a handle
+// on it, and the handle is the whole point — a record you cannot pull out is not a record.
+export function ArchiveMark({ size = 18, tone = '#FFB020' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" {...base} stroke={tone} aria-hidden="true">
+      <rect x="3.5" y="4" width="17" height="6" rx="1.2" />
+      <path d="M5 10v9.5h14V10" />
+      <path d="M9.5 13.5h5" />
+    </svg>
+  );
+}
+
 export function ClipMark({ size = 18, tone = '#FFB020' }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" {...base} stroke={tone} aria-hidden="true">

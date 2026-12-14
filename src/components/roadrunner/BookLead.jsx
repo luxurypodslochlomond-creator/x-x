@@ -1,6 +1,8 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { RR } from './roadrunnerBrand';
-import { condensed } from './roadrunnerUi';
+import { condensed, mono } from './roadrunnerUi';
+import { ArchiveMark } from './RoadrunnerMarks';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
 // ── WHAT THIS PLACE IS ────────────────────────────────────────────────────────
@@ -9,6 +11,11 @@ import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguag
 // so the top of the book says it in one line and then stops talking: what it is,
 // what it does, and what comes out of the other end. Two lines, no more — this is a
 // sign at the entrance to a yard, not the front of a magazine.
+//
+// Underneath it is the drawer, because the figures are money and the book is more than
+// money: the papers are what get a haulier paid and get him through a border, and they
+// have to be findable months later. That door is here rather than in a menu, because
+// "where does it all go?" is the second question anybody asks.
 //
 // The edge is a lit tube rather than a border, because a border is what a document
 // has and a tube is what a sign has.
@@ -44,6 +51,26 @@ export default function BookLead({ narrow }) {
         <div style={{ fontSize: 13, lineHeight: 1.55, color: RR.dim, marginTop: 7, maxWidth: '46ch' }}>
           {t('Every load you drove, priced. The POD clipped to the job. Out as a PDF.')}
         </div>
+        <Link
+          to="/RoadrunnerArchive"
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 7,
+            marginTop: 11,
+            paddingBottom: 3,
+            borderBottom: `1px solid ${RR.steel}`,
+            textDecoration: 'none',
+            fontFamily: mono,
+            fontSize: 9.5,
+            letterSpacing: '0.16em',
+            textTransform: 'uppercase',
+            color: RR.amberDim,
+          }}
+        >
+          <ArchiveMark size={12} tone={RR.amberDim} />
+          {t('the archive — everything kept')}
+        </Link>
       </div>
     </div>
   );

@@ -204,6 +204,9 @@ const AdminRoadrunnerInvoicesPage = React.lazy(() => import('./pages/AdminRoadru
 // way out, so the book never sits inside another product's sidebar.
 const RoadrunnerShell = React.lazy(() => import('./components/roadrunner/RoadrunnerShell'));
 const RoadrunnerTermsPage = React.lazy(() => import('./pages/RoadrunnerTerms'));
+// The drawer: every ticket, every paper and every version the book has kept, for the day
+// a customer, an insurer or a border asks to see one of them.
+const RoadrunnerArchivePage = React.lazy(() => import('./pages/RoadrunnerArchive'));
 
 // ── THE FILING, IN ONE PLACE ──
 // The reminder that arrived on 20 November named a date and a penalty, and nothing about
@@ -821,6 +824,8 @@ const AuthenticatedApp = () => {
           the book is, whose the figures are, and the one rule that matters — if you
           change a rate, say so on the invoice. */}
       <Route path="/RoadrunnerTerms" element={<RoadrunnerShell current="terms"><RoadrunnerTermsPage /></RoadrunnerShell>} />
+      <Route path="/RoadrunnerArchive" element={<AdminOnly><RoadrunnerShell current="archive"><RoadrunnerArchivePage /></RoadrunnerShell></AdminOnly>} />
+      <Route path="/roadrunner/archive" element={<Navigate to="/RoadrunnerArchive" replace />} />
       {/* The short doors. A haulier at a lay-by types a word, not a camel-case filename. */}
       <Route path="/roadrunner" element={<Navigate to="/AdminRoadrunnerInvoices" replace />} />
       <Route path="/roadrunner/terms" element={<Navigate to="/RoadrunnerTerms" replace />} />

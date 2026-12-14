@@ -155,7 +155,7 @@ export default function InvoiceDocuments({ documents, onChange, invoice }) {
           onClick={() => fileRef.current?.click()}
           style={{ flex: 1, justifyContent: 'center', padding: '15px 8px', fontSize: 13 }}
         >
-          <PaperMark size={15} tone={RR.bone} /> {t('the office file')}
+          <PaperMark size={15} tone={RR.bone} /> {t('office file')}
         </SignButton>
       </div>
 
