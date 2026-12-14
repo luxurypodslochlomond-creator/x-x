@@ -26,7 +26,7 @@ export default function BookSummary({ invoices, narrow }) {
   const figures = [
     { key: 'out there', value: money(sums.out), tone: RR.amber },
     { key: 'paid', value: money(sums.paid), tone: RR.signal },
-    { key: 'drafts', value: money(sums.draft), tone: RR.dim },
+    { key: 'drafts', value: money(sums.draft), tone: RR.signBlueLit },
   ];
 
   return (

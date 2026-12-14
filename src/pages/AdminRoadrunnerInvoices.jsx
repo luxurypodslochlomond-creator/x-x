@@ -3,6 +3,7 @@ import { base44 } from '@/api/base44Client';
 import { Trash2 } from 'lucide-react';
 import RoadrunnerDeck from '@/components/roadrunner/RoadrunnerDeck';
 import BookSummary from '@/components/roadrunner/BookSummary';
+import BookLead from '@/components/roadrunner/BookLead';
 import InvoicePreview from '@/components/roadrunner/InvoicePreview';
 import InvoiceEditor from '@/components/roadrunner/InvoiceEditor';
 import InvoiceVersions from '@/components/roadrunner/InvoiceVersions';
@@ -214,6 +215,8 @@ export default function AdminRoadrunnerInvoices() {
             {t(notice)}
           </div>
         ) : null}
+
+        {draft || loading ? null : <BookLead narrow={narrow} />}
 
         {draft ? (
           <>

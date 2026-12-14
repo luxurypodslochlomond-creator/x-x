@@ -46,6 +46,10 @@ export const RR = {
   // whole reason to borrow them.
   signGreen: '#0B6B3A',
   signBlue: '#0B4F8A',
+  // A motorway sign read at night, rather than a motorway sign in daylight. The plate
+  // colour is too dark to print a figure in on a dark panel, so this is the same blue
+  // lifted until it reads — used for a reading that is neither money in nor money out.
+  signBlueLit: '#7FB0E8',
   signRed: '#C1121F',
   signWhite: '#F5F2EA',
 
