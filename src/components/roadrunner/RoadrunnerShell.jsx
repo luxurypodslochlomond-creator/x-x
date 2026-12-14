@@ -23,11 +23,16 @@ export default function RoadrunnerShell({ current, children }) {
       <RoadrunnerMasthead current={current} narrow={narrow} />
       <RoadrunnerLanguageStatus />
 
-      {/* The book can be saved to the phone as its own app — its own amber icon, its
-          own full-screen window, no browser around it. */}
-      <RoadrunnerInstall />
-
       {children}
+
+      {/* ── THE OFFER GOES LAST, NOT FIRST ──────────────────────────────────────
+          The book can be saved to the phone as its own app — its own amber icon, its own
+          full-screen window, no browser around it. It used to sit directly under the
+          masthead, which meant the first thing a man saw when he opened his book was a
+          strip asking him to install something. That is the app talking about itself
+          before it has shown him a single figure. The work comes first; the offer is made
+          at the foot of the page, once he has seen what he would be installing. */}
+      <RoadrunnerInstall />
 
       <RoadrunnerFooter narrow={narrow} />
     </div>

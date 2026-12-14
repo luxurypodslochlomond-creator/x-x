@@ -216,7 +216,9 @@ export default function AdminRoadrunnerInvoices() {
           </div>
         ) : null}
 
-        {draft || loading ? null : <BookLead narrow={narrow} />}
+        {/* An empty book does not need a paragraph about what a book is. The empty state
+            underneath says what to do in fewer words, and it says it first. */}
+        {draft || loading || invoices.length === 0 ? null : <BookLead narrow={narrow} />}
 
         {draft ? (
           <>
@@ -254,12 +256,17 @@ export default function AdminRoadrunnerInvoices() {
              figures still print at zero, so the panel reads as a real instrument with
              nothing on it yet, and the one thing to do is already lit at the bottom. */
           <>
-            <BookSummary invoices={invoices} narrow={narrow} />
-            <div style={{ fontSize: narrow ? 17 : 19, lineHeight: 1.35, fontWeight: 700, letterSpacing: '-0.01em', maxWidth: '22ch' }}>
+            {/* The words first, the instrument underneath. Landing on three £0.00 is
+                landing on a machine that has nothing in it; landing on the one thing to
+                do is landing on a book that is waiting. */}
+            <div style={{ fontSize: narrow ? 23 : 19, lineHeight: 1.25, fontWeight: 800, letterSpacing: '-0.015em', maxWidth: '22ch', color: RR.bone }}>
               {t('No invoices yet.')}
             </div>
             <div style={{ fontSize: 13.5, lineHeight: 1.65, color: RR.dim, marginTop: 9, maxWidth: '34ch' }}>
               {t('Add the jobs, price them, download the PDF, send it.')}
+            </div>
+            <div style={{ marginTop: narrow ? 22 : 26 }}>
+              <BookSummary invoices={invoices} narrow={narrow} />
             </div>
           </>
         ) : (

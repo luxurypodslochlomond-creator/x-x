@@ -22,6 +22,35 @@ import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguag
 export default function BookLead({ narrow }) {
   const { t } = useRoadrunnerLanguage();
 
+  // ── ON A PHONE THIS IS ONE LINE ──────────────────────────────────────────────
+  // A headline, a sentence and a drawer door is three things to read before you have
+  // seen a single figure, on the smallest screen in the yard. The rail above already
+  // carries the archive, so the door here was a second door to the same room. It is one
+  // line on a handset — what this is — and then it gets out of the way.
+  if (narrow) {
+    return (
+      <div style={{ display: 'flex', gap: 9, alignItems: 'stretch', marginBottom: 16 }}>
+        <div
+          aria-hidden
+          style={{ width: 3, flexShrink: 0, borderRadius: 2, background: RR.neon, boxShadow: `0 0 10px ${RR.glow}` }}
+        />
+        <div
+          style={{
+            fontFamily: condensed,
+            fontSize: 12,
+            fontWeight: 800,
+            letterSpacing: '0.12em',
+            lineHeight: 1.4,
+            textTransform: 'uppercase',
+            color: RR.amberDim,
+          }}
+        >
+          {t('every load you drove, priced — out as a pdf')}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div style={{ display: 'flex', gap: narrow ? 11 : 13, marginBottom: narrow ? 18 : 24 }}>
       <div
