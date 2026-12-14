@@ -4,19 +4,59 @@ import RoadrunnerBadge from './RoadrunnerBadge';
 import RoadrunnerWordmark from './RoadrunnerWordmark';
 import RoadSign from './RoadSign';
 import { BookMark, PaperMark } from './RoadrunnerMarks';
+import LanguageButton from '@/components/shared/LanguageButton';
 import useTruckHorn from '@/hooks/useTruckHorn';
 import { RR } from './roadrunnerBrand';
-import { condensed } from './roadrunnerUi';
 
 const items = [
   { key: 'book', label: 'the book', to: '/roadrunner', Mark: BookMark },
-  { key: 'terms', label: 'the rules', to: '/RoadrunnerTerms', Mark: PaperMark },
+  { key: 'rules', label: 'the rules', to: '/RoadrunnerTerms', Mark: PaperMark },
 ];
 
-// The masthead is a gantry. The sign is lit, the plate you are standing at is the
-// green one, and the edge of the whole thing is a tube you can see burning.
+// ── THE GANTRY ────────────────────────────────────────────────────────────────
+// The sign is lit, the plate you are standing at is the green one, and the edge of the
+// whole thing is a tube you can see burning.
+//
+// Three faults fixed here, all found by using it on a phone:
+//
+// 1. THE NAME WAS NOT A DOOR. Brian, on the rules page: "can't click logo to go back."
+//    The badge was a horn button and the wordmark was dead text, so the one thing every
+//    hand reaches for did nothing. The whole lockup is now the way home. The horn has not
+//    gone — it lives on the tube under the gantry, which is the part that looks like it
+//    would make a noise anyway.
+// 2. THERE WAS NO TONGUE. Every other surface on the platform has the record's own door
+//    and this one had nothing, so a haulier who reads Welsh, Polish or Punjabi had no way
+//    of saying so. It is on the rail now, in the record's own mark.
+// 3. THE WAY OUT WAS PLAIN TEXT. "UF51" in grey monospace at the top right read like a
+//    caption, not a door. It is an information plate now — black on white, the sign a
+//    road actually uses to send you somewhere else.
+//
+// On a handset the gantry is two storeys: the name, the tongue and the way out on the
+// top, and the two destinations on a full-width rail underneath where a thumb can reach
+// them. Nothing is shrunk to the point of being unreadable, and nothing wraps.
 export default function RoadrunnerMasthead({ current, narrow }) {
   const honk = useTruckHorn();
+
+  const rail = (full) => (
+    <nav style={{ display: 'flex', gap: 6, flex: full ? 1 : undefined }}>
+      {items.map(({ key, label, to, Mark }) => {
+        const active = current === key;
+        return (
+          <Link key={key} to={to} style={{ textDecoration: 'none', display: 'inline-flex', flex: full ? 1 : undefined }}>
+            <RoadSign
+              tone={active ? 'primary' : 'dark'}
+              lit={active}
+              size={narrow ? 'sm' : 'md'}
+              style={full ? { width: '100%', justifyContent: 'center', padding: '10px 9px' } : undefined}
+            >
+              {!narrow ? <Mark size={13} tone={active ? RR.signWhite : RR.amberDim} /> : null}
+              {label}
+            </RoadSign>
+          </Link>
+        );
+      })}
+    </nav>
+  );
 
   return (
     <div
@@ -32,77 +72,66 @@ export default function RoadrunnerMasthead({ current, narrow }) {
         backdropFilter: narrow ? undefined : 'blur(12px)',
       }}
     >
-      <div
-        style={{
-          maxWidth: 1160,
-          margin: '0 auto',
-          padding: narrow ? '9px 12px' : '11px 18px',
-          display: 'flex',
-          alignItems: 'center',
-          gap: narrow ? 9 : 14,
-        }}
-      >
-        <button
-          type="button"
-          onClick={honk}
-          title="Give it a honk"
-          aria-label="Honk the horn"
-          style={{
-            background: 'transparent',
-            border: 'none',
-            padding: 0,
-            cursor: 'pointer',
-            lineHeight: 0,
-            filter: `drop-shadow(0 0 12px ${RR.glow})`,
-          }}
-        >
-          <RoadrunnerBadge size={narrow ? 26 : 30} />
-        </button>
+      <div style={{ maxWidth: 1160, margin: '0 auto', padding: narrow ? '8px 12px 9px' : '11px 18px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: narrow ? 9 : 14 }}>
+          {/* the name is the door home */}
+          <Link
+            to="/roadrunner"
+            aria-label="The book"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: narrow ? 9 : 12,
+              textDecoration: 'none',
+              flexShrink: 0,
+            }}
+          >
+            <RoadrunnerBadge size={narrow ? 26 : 30} />
+            <RoadrunnerWordmark size={narrow ? 11 : 14} />
+          </Link>
 
-        <RoadrunnerWordmark size={narrow ? 11 : 14} />
+          <div style={{ flex: 1, minWidth: 6 }} />
 
-        <div style={{ flex: 1 }} />
+          {!narrow ? rail(false) : null}
 
-        <nav style={{ display: 'flex', gap: narrow ? 4 : 6 }}>
-          {items.map(({ key, label, to, Mark }) => {
-            const active = current === key;
-            return (
-              <Link key={key} to={to} style={{ textDecoration: 'none', display: 'inline-flex' }}>
-                <RoadSign tone={active ? 'primary' : 'dark'} lit={active} size={narrow ? 'sm' : 'md'}>
-                  {!narrow ? <Mark size={13} tone={active ? RR.signWhite : RR.amberDim} /> : null}
-                  {label}
-                </RoadSign>
-              </Link>
-            );
-          })}
-        </nav>
+          <div style={{ display: 'flex', alignItems: 'center', gap: narrow ? 6 : 10, flexShrink: 0 }}>
+            <LanguageButton tone="dark" size={narrow ? 18 : 20} />
+            <Link to="/" title="Back to UF51" style={{ textDecoration: 'none', display: 'inline-flex' }}>
+              <RoadSign tone="info" size="sm">
+                UF51
+              </RoadSign>
+            </Link>
+          </div>
+        </div>
 
-        <Link
-          to="/"
-          style={{
-            fontFamily: condensed,
-            fontSize: 10,
-            fontWeight: 800,
-            letterSpacing: '0.2em',
-            color: RR.faint,
-            textDecoration: 'none',
-            paddingLeft: narrow ? 7 : 11,
-            borderLeft: '1px solid rgba(255,255,255,0.14)',
-          }}
-        >
-          UF51
-        </Link>
+        {narrow ? <div style={{ marginTop: 8 }}>{rail(true)}</div> : null}
       </div>
 
-      {/* the tube under the gantry — the sign is on, and this is the edge of it */}
+      {/* the tube under the gantry — the sign is on, and the edge of it gives a honk */}
       <div
-        style={{
-          height: 1,
-          background: RR.neon,
-          opacity: 0.8,
-          boxShadow: `0 0 8px ${RR.glow}, 0 0 22px ${RR.glowWide}`,
+        onClick={honk}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            honk();
+          }
         }}
-      />
+        title="Give it a honk"
+        aria-label="Honk the horn"
+        style={{ height: 9, display: 'flex', alignItems: 'flex-end', cursor: 'pointer' }}
+      >
+        <div
+          style={{
+            height: 1,
+            width: '100%',
+            background: RR.neon,
+            opacity: 0.8,
+            boxShadow: `0 0 8px ${RR.glow}, 0 0 22px ${RR.glowWide}`,
+          }}
+        />
+      </div>
     </div>
   );
 }

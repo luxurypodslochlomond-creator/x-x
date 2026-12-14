@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import RoadrunnerMasthead from './RoadrunnerMasthead';
 import RoadrunnerInstall from './RoadrunnerInstall';
 import useNarrow from './useNarrow';
+import { SiteLanguageProvider } from '@/components/shared/SiteLanguage';
 import { RR } from './roadrunnerBrand';
 import { mono } from './roadrunnerUi';
 
@@ -13,6 +14,9 @@ export default function RoadrunnerShell({ current, children }) {
   const narrow = useNarrow(760);
 
   return (
+    // The tongue door in the gantry reads and writes the platform's one language choice.
+    // Without this provider it would save nothing at all — a door painted on a wall.
+    <SiteLanguageProvider>
     <div style={{ background: RR.slate, minHeight: '100vh', color: RR.bone }}>
       <RoadrunnerMasthead current={current} narrow={narrow} />
 
@@ -54,5 +58,6 @@ export default function RoadrunnerShell({ current, children }) {
         </div>
       </div>
     </div>
+    </SiteLanguageProvider>
   );
 }
