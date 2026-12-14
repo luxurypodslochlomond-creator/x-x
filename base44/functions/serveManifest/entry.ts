@@ -6,8 +6,45 @@ Deno.serve(async (req) => {
     const isCB51 = hostname.includes('cb51.') || referer.includes('/CB51') || referer.includes('/Scott') || url.searchParams.get('brand') === 'cb51';
     const isSorted = referer.includes('/Sorted') || referer.includes('/Family51') || url.searchParams.get('brand') === 'sorted';
     const isClimate = url.searchParams.get('brand') === 'climate' || referer.includes('/TogetherChangeClimate') || referer.includes('/ClimatePlatform') || referer.includes('/Climate');
+    // Roadrunner is its own tool on its own phone: a haulier saving his book must get
+    // "Roadrunner" under an amber road on the home screen, not this platform's house card.
+    const isRoadrunner = url.searchParams.get('brand') === 'roadrunner' || referer.includes('/AdminRoadrunnerInvoices') || referer.includes('/RoadrunnerTerms');
 
-    const manifest = isSorted ? {
+    const manifest = isRoadrunner ? {
+      id: '/roadrunner',
+      name: 'Roadrunner — haulage invoicing',
+      short_name: 'Roadrunner',
+      description: 'The loads you drove, priced and out the door. Jobs in, repriced in the open, PDF out.',
+      start_url: '/roadrunner',
+      scope: '/',
+      display: 'standalone',
+      display_override: ['standalone', 'minimal-ui'],
+      orientation: 'portrait-primary',
+      background_color: '#171A20',
+      theme_color: '#0B0C0E',
+      icons: [
+        { src: '/api/functions/serveRoadrunnerIcon?size=192', sizes: '192x192', type: 'image/png', purpose: 'any' },
+        { src: '/api/functions/serveRoadrunnerIcon?size=512', sizes: '512x512', type: 'image/png', purpose: 'any' },
+        { src: '/api/functions/serveRoadrunnerIcon?size=512&maskable=1', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+      ],
+      categories: ['business', 'productivity'],
+      shortcuts: [
+        {
+          name: 'The book',
+          short_name: 'Book',
+          description: 'Every ticket, and what is owed',
+          url: '/roadrunner',
+          icons: [{ src: '/api/functions/serveRoadrunnerIcon?size=192', sizes: '192x192' }]
+        },
+        {
+          name: 'The rules',
+          short_name: 'Rules',
+          description: 'What the book is, in plain words',
+          url: '/RoadrunnerTerms',
+          icons: [{ src: '/api/functions/serveRoadrunnerIcon?size=192', sizes: '192x192' }]
+        }
+      ]
+    } : isSorted ? {
       name: "SORTED — We've Got You",
       short_name: "SORTED",
       description: "Decode scary letters instantly. Plain English advice. Nothing stored.",

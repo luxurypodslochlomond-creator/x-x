@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import RoadrunnerMasthead from './RoadrunnerMasthead';
+import RoadrunnerInstall from './RoadrunnerInstall';
 import useNarrow from './useNarrow';
 import { RR } from './roadrunnerBrand';
 import { mono } from './roadrunnerUi';
@@ -14,6 +15,10 @@ export default function RoadrunnerShell({ current, children }) {
   return (
     <div style={{ background: RR.slate, minHeight: '100vh', color: RR.bone }}>
       <RoadrunnerMasthead current={current} narrow={narrow} />
+
+      {/* The book can be saved to the phone as its own app — its own amber icon, its
+          own full-screen window, no browser around it. */}
+      <RoadrunnerInstall />
 
       {children}
 
