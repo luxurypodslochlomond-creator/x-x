@@ -49,3 +49,29 @@ export function tidyPapers(documents) {
 export function namesOn(documents) {
   return new Set((documents || []).map(nameKey).filter(Boolean));
 }
+
+// ── WHAT THE PAPER IS, IN A WORD ───────────────────────────────────────────────
+// A driver should never be shown IMG_4821.HEIC and asked to work out which docket that
+// is. The name he was given already says it, so the book reads the name and says it
+// back in plain words. Nothing is guessed: if the name says nothing, the extension
+// decides, and the file's own name is still printed underneath it.
+const KIND_WORDS = [
+  [/weigh/i, 'weighbridge ticket'],
+  [/\bcmr\b/i, 'CMR'],
+  [/\bpod\b|proof of delivery/i, 'POD'],
+  [/delivery note/i, 'delivery note'],
+  [/invoice/i, 'invoice'],
+  [/\bticket\b/i, 'ticket'],
+];
+const IMAGE = /\.(png|jpe?g|webp|gif|bmp)$/i;
+const PDF = /\.pdf$/i;
+
+export function paperKind(doc) {
+  const name = doc?.name || '';
+  for (const [pattern, word] of KIND_WORDS) {
+    if (pattern.test(name)) return word;
+  }
+  if (PDF.test(name)) return 'PDF';
+  if (IMAGE.test(name)) return 'photograph';
+  return 'document';
+}

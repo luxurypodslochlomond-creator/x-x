@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { base44 } from '@/api/base44Client';
 import { RR } from './roadrunnerBrand';
-import { ClipMark } from './RoadrunnerMarks';
 
 // A paper you can see is a paper you can check. A photograph of a signed POD looks like
-// nothing but a filename until you open it, so the picture is shown at the size of a
-// thumbnail and the person checking the invoice knows what they are looking at without
-// opening five files to find the one they wanted.
+// nothing but a filename until you open it, so it is shown as a print — the picture with
+// a white edge round it, the way a photograph of a docket actually looks on a dash — and
+// anything that is not a picture is shown as a sheet with a folded corner and ink on it.
+// Either way the eye lands on paper, not on a grey tile.
 const IMAGE = /\.(png|jpe?g|webp|gif|bmp)$/i;
 
 export default function PaperThumb({ doc }) {
@@ -32,21 +32,25 @@ export default function PaperThumb({ doc }) {
         src={url}
         alt={doc.name}
         style={{
-          width: 38,
-          height: 46,
+          width: 44,
+          height: 54,
           objectFit: 'cover',
-          borderRadius: 3,
-          border: `1px solid ${RR.steel}`,
           flexShrink: 0,
-          background: RR.panel,
+          background: RR.ink,
+          border: `3px solid ${RR.paper}`,
+          boxShadow: '0 1px 3px rgba(0,0,0,0.4)',
         }}
       />
     );
   }
 
   return (
-    <div style={{ width: 38, height: 46, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-      <ClipMark size={15} tone={RR.amberDim} />
-    </div>
+    <span style={{ width: 44, height: 54, flexShrink: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+      <svg width="34" height="42" viewBox="0 0 34 42" aria-hidden="true">
+        <path d="M2 1h22l8 8v32H2z" fill={RR.paper} stroke={RR.hair} strokeWidth="1" />
+        <path d="M24 1v8h8" fill={RR.hair} />
+        <path d="M7 17h18M7 22h18M7 27h12" stroke={RR.muted} strokeWidth="1.2" strokeLinecap="round" opacity="0.5" />
+      </svg>
+    </span>
   );
 }
