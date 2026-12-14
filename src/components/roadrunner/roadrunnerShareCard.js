@@ -13,9 +13,15 @@ import { condensed, mono } from './roadrunnerUi';
 export const CARD_W = 1080;
 export const CARD_H = 1350;
 
+// ── THE ADDRESS GOES IN THE WORDS ────────────────────────────────────────────
+// The card is a picture, and a picture cannot be tapped. So the message that
+// travels with it carries the book's own address on its own line, where every
+// messaging app turns it into a link — otherwise the man receiving the card is
+// looking at a photograph of a product he has no way of opening.
 export const SHARE_TEXT = [
   'Roadrunner — the book, the papers and the money.',
-  'Every load priced, week by week. The POD, the CMR and the weighbridge ticket kept on the job they belong to. Change a rate and the invoice says so on itself. Out as a PDF.',
+  'Every load priced, out as a PDF.',
+  'https://cb51.io/roadrunner',
 ].join('\n');
 
 // The bird, exactly as it is drawn on the badge, so the mark on the card is the same
@@ -168,17 +174,17 @@ export function drawRoadrunnerCard() {
   ctx.stroke();
 
   // ── WHAT IT ACTUALLY DOES ──
-  // Four lines, each one a thing you can go and check in the book.
+  // Two lines, not four. A card is read at arm's length in a message thread, and the
+  // third and fourth line of a description is where a man stops reading. Both of these
+  // are things you can go and check in the book.
   const lines = [
-    'Every load, priced, week by week.',
+    'Every load, priced. Out as a PDF.',
     'The POD, the CMR, the ticket · kept on the job.',
-    'Change a rate and the invoice says so.',
-    'Out as a PDF. That is the whole thing.',
   ];
   ctx.font = `400 27px ${mono}`;
   ctx.fillStyle = RR.dim;
   ctx.textAlign = 'center';
-  lines.forEach((line, i) => ctx.fillText(line, mid, 776 + i * 46));
+  lines.forEach((line, i) => ctx.fillText(line, mid, 786 + i * 46));
   ctx.textAlign = 'left';
 
   // ── THE FOOT ──
@@ -195,11 +201,13 @@ export function drawRoadrunnerCard() {
   ctx.lineTo(CARD_W, 1232);
   ctx.stroke();
 
+  // The address is printed on the picture as well as in the words, because the picture
+  // is what survives a screenshot, a forward, or a message app that strips the caption.
   ctx.font = `500 22px ${mono}`;
-  ctx.fillStyle = RR.faint;
-  ctx.fillText('HAULAGE INVOICING', 96, 1290);
-  ctx.textAlign = 'right';
   ctx.fillStyle = RR.amberDim;
+  ctx.fillText('cb51.io/roadrunner', 96, 1290);
+  ctx.textAlign = 'right';
+  ctx.fillStyle = RR.faint;
   ctx.fillText(stamp(), CARD_W - 96, 1290);
   ctx.textAlign = 'left';
 

@@ -216,9 +216,12 @@ export default function AdminRoadrunnerInvoices() {
           </div>
         ) : null}
 
-        {/* An empty book does not need a paragraph about what a book is. The empty state
-            underneath says what to do in fewer words, and it says it first. */}
-        {draft || loading || invoices.length === 0 ? null : <BookLead narrow={narrow} />}
+        {/* ── WHAT IT IS COMES BEFORE THE FIGURES ──
+            Opening the book for the first time gave you three £0.00 and the word
+            Roadrunner, and nothing on the screen said what the thing was for. So the one
+            line goes above the figures, every time, including when the book is empty —
+            a man should never have to work out what he is looking at from a nought. */}
+        {draft || loading ? null : <BookLead narrow={narrow} />}
 
         {draft ? (
           <>
@@ -265,9 +268,9 @@ export default function AdminRoadrunnerInvoices() {
             <div style={{ fontSize: 13.5, lineHeight: 1.65, color: RR.dim, marginTop: 9, maxWidth: '34ch' }}>
               {t('Add the jobs, price them, download the PDF, send it.')}
             </div>
-            <div style={{ marginTop: narrow ? 22 : 26 }}>
-              <BookSummary invoices={invoices} narrow={narrow} />
-            </div>
+            {/* No readout on an empty book. Three figures at zero are not information,
+                they are a machine idling — the words above already say what to do. */}
+
           </>
         ) : (
           <>
