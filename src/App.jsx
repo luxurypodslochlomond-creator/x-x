@@ -362,9 +362,20 @@ const AuthenticatedApp = () => {
     // Other products retain their existing transitions.
     if (document.startViewTransition && document.visibilityState !== 'hidden') {
       try {
-        document.startViewTransition(() => {
+        const transition = document.startViewTransition(() => {
           document.documentElement.style.viewTransitionName = 'page-transition';
         });
+        // ── A SECOND TAP IS NOT A FAULT ──
+        // A view transition hands back three promises, and they reject with an AbortError
+        // the moment a newer transition starts before the old one has finished. That is
+        // what happens when somebody taps two links quickly, or the router settles a
+        // redirect straight after a navigation: the old transition is *meant* to be
+        // dropped. A try/catch around the call cannot see that, because the throw happens
+        // asynchronously, so the rejection escaped as an uncaught error. Each promise is
+        // marked handled here — the old transition being replaced is the design, not a bug.
+        transition.ready.catch(() => {});
+        transition.updateCallbackDone.catch(() => {});
+        transition.finished.catch(() => {});
       } catch (e) {
         // View transitions can throw if visibility changes mid-transition — safe to ignore
       }
