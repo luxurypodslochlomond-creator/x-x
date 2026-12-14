@@ -47,7 +47,7 @@ const SiteTranslator = React.lazy(() => import('@/components/shared/SiteTranslat
 // import CB51MobileMenu from '@/components/scott/CB51MobileMenu';
 import {
   Menu, X, Heart, Home, LogOut, Sparkles, Map, User, Globe,
-  BookOpen, Shield, Target, Briefcase, FileText, Settings, Search, Brain, Calculator, GraduationCap, Zap, AlertTriangle, Mic2, Lightbulb, Building, Play, Pause, Atom, Eye, Scale, Users, WifiOff, CheckCircle, Waves, ChevronDown, ChevronRight, Calendar, DollarSign, Moon, Signal, ArrowLeft, Radio, Activity, Mail, Dna, Lock, Paintbrush, Trophy, Image, Share2, Handshake, Bell, Tag
+  BookOpen, Shield, Target, Briefcase, FileText, Settings, Search, Brain, Calculator, GraduationCap, Zap, AlertTriangle, Mic2, Lightbulb, Building, Play, Pause, Atom, Eye, Scale, Users, WifiOff, CheckCircle, Waves, ChevronDown, ChevronRight, Calendar, DollarSign, Moon, Signal, ArrowLeft, Radio, Activity, Mail, Dna, Lock, Paintbrush, Trophy, Image, Share2, Handshake, Bell, Tag, Truck
 } from 'lucide-react';
 
 import { COOLASFUCKHeart, COOLASFUCKWaves, COOLASFUCKHouse, COOLASFUCKHouse51, COOLASFUCKSorted, COOLASFUCKPaw } from '@/components/shared/COOLASFUCKIcon';
@@ -632,6 +632,7 @@ const LayoutInner = ({ children, currentPageName }) => {
       // The one deadline on this list that carries a penalty, a public note and a personal
       // responsibility on a named director. It goes first, and it says the date.
       { title: "🚨 Companies House filing", url: "/AdminCompaniesHouseFiling", icon: FileText, highlight: true, description: "Confirmation statement · was due 2 December" },
+      { title: "🚚 Roadrunner invoices", url: "/AdminRoadrunnerInvoices", icon: Truck, highlight: true, description: "Jobs in · repriced · PDF out" },
       { title: "Analytics", url: createPageUrl("AdminAnalytics"), icon: Activity },
       { title: "Logo Upload", url: createPageUrl("AdminLogoUpload"), icon: Image, description: "Update UF51 branding" },
       { title: "Frequency Evidence", url: createPageUrl("AdminFrequencyAnalytics"), icon: Waves, description: "Device intel" },

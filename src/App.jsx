@@ -195,6 +195,11 @@ const ClimateCheckingPage = React.lazy(() => import('./pages/ClimateChecking'));
 const AdminClimateCheckersPage = React.lazy(() => import('./pages/AdminClimateCheckers'));
 const AdminClimateDeskPage = React.lazy(() => import('./pages/AdminClimateDesk'));
 const AdminSecureVaultPage = React.lazy(() => import('./pages/AdminSecureVault'));
+// ── ROADRUNNER ──────────────────────────────────────────────────────────────
+// The first piece of the haulage software: one haulier's jobs, priced, out the door
+// as a PDF. Its own product surface, its own amber, so it can grow into the rest of
+// the thing without ever having to be untangled from this page.
+const AdminRoadrunnerInvoicesPage = React.lazy(() => import('./pages/AdminRoadrunnerInvoices'));
 
 // ── THE FILING, IN ONE PLACE ──
 // The reminder that arrived on 20 November named a date and a penalty, and nothing about
@@ -806,6 +811,7 @@ const AuthenticatedApp = () => {
           desk is the counts room; it now lands on it. */}
       <Route path="/AdminClimateDesk" element={<Navigate to="/CustodianRoom?tab=counts" replace />} />
       <Route path="/AdminSecureVault" element={<LayoutWrapper currentPageName="AdminSecureVault"><AdminOnly><AdminSecureVaultPage /></AdminOnly></LayoutWrapper>} />
+      <Route path="/AdminRoadrunnerInvoices" element={<LayoutWrapper currentPageName="AdminRoadrunnerInvoices"><AdminOnly><AdminRoadrunnerInvoicesPage /></AdminOnly></LayoutWrapper>} />
       <Route path="/AdminSponsorRoute" element={<Navigate to="/" replace />} />
       <Route path="/Uf51Road" element={<LayoutWrapper currentPageName="Uf51Road"><AdminOnly><Uf51RoadPage /></AdminOnly></LayoutWrapper>} />
       <Route path="/ClimateImpact" element={<RecordSectionRedirect to="/ClimateMap" fallbackHash="#reach" />} />

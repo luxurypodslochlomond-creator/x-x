@@ -1,0 +1,146 @@
+{
+  "name": "RoadrunnerInvoice",
+  "type": "object",
+  "description": "One invoice on the Roadrunner book: the jobs a haulier actually did, priced, and sent out. The jobs come first and the money follows them, because an invoice is a list of work with a total underneath it, not a total with work attached. Every line is editable and every rate can be changed after the fact, and where a rate was changed the invoice says so in the open, on itself, rather than quietly showing a different number to the customer than the one that was first quoted. This is a ledger of money owed to a named person by a named person, so it is private in every direction: only an admin can read it, add to it, change it or remove it, and nothing here is ever served to a visitor.",
+  "properties": {
+    "invoice_number": {
+      "type": "string",
+      "description": "The number printed on the invoice and quoted in the email that carries it, e.g. RR-2026-0001. Required, because an invoice with no number cannot be argued with or paid against."
+    },
+    "customer_name": {
+      "type": "string",
+      "description": "Who the invoice is owed by \u2014 the company or person the work was done for. Required."
+    },
+    "customer_email": {
+      "type": "string",
+      "description": "Where the invoice is sent. Kept so the book can reach the customer about this invoice, and never shown to anyone else."
+    },
+    "customer_address": {
+      "type": "string",
+      "description": "The billing address as it should be printed on the invoice, line by line."
+    },
+    "customer_ref": {
+      "type": "string",
+      "description": "The customer's own reference \u2014 a purchase order or job number \u2014 when they gave one. Printed on the invoice so their accounts department can match it to their own paperwork."
+    },
+    "issued_on": {
+      "type": "string",
+      "format": "date",
+      "description": "The day the invoice goes out."
+    },
+    "due_on": {
+      "type": "string",
+      "format": "date",
+      "description": "The day the money is due. Left empty the invoice simply has no due date printed on it rather than a guessed one."
+    },
+    "jobs": {
+      "type": "array",
+      "description": "The work itself, in the order it is printed. These are the lines that come first on the invoice; the totals are only ever the sum of them.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "description": "The day the job was done, as YYYY-MM-DD. Printed beside the job so a customer can check it against their own site diary."
+          },
+          "description": {
+            "type": "string",
+            "description": "What was actually done \u2014 the load, the run, the collection \u2014 in plain words the customer will recognise."
+          },
+          "quantity": {
+            "type": "number",
+            "description": "How many of the thing: loads, hours, miles, tonnes."
+          },
+          "unit": {
+            "type": "string",
+            "description": "What the quantity counts \u2014 loads, hours, miles, tonnes. Printed so a rate can never be misread as being for something else."
+          },
+          "unit_price": {
+            "type": "number",
+            "description": "The rate charged for one unit. Changing this is a reprice, and the invoice says so where it happens."
+          },
+          "amount": {
+            "type": "number",
+            "description": "Quantity multiplied by the rate, kept alongside the line so the printed figure can be checked without arithmetic."
+          }
+        }
+      }
+    },
+    "vat_rate": {
+      "type": "number",
+      "default": 20,
+      "description": "The VAT rate applied, as a percentage. Held as a number rather than baked into the total so a different rate can be applied without retyping every line."
+    },
+    "subtotal": {
+      "type": "number",
+      "description": "The sum of the job lines before VAT."
+    },
+    "vat_amount": {
+      "type": "number",
+      "description": "The VAT worked out on the subtotal."
+    },
+    "total": {
+      "type": "number",
+      "description": "What is owed in all. Always the subtotal plus the VAT, and never typed by hand."
+    },
+    "currency": {
+      "type": "string",
+      "default": "GBP",
+      "description": "The currency the figures are in, so a total is never read against the wrong one."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "sent",
+        "paid"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "green"
+      ],
+      "default": "draft",
+      "description": "draft \u2014 still being worked on and not yet sent to anybody. sent \u2014 it has gone to the customer and the money has not come back. paid \u2014 the money has arrived."
+    },
+    "reprice_note": {
+      "type": "string",
+      "description": "A plain line saying what was repriced and why, printed on the invoice itself. A rate that changed quietly teaches a customer to check every figure; a rate that changed in the open does not."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Anything the customer needs to read alongside the work \u2014 what was included, what was extra, what was waited for."
+    },
+    "payment_details": {
+      "type": "string",
+      "description": "How to pay: the account name, sort code and number, or whatever the haulier uses. Printed on the invoice so the customer never has to ask."
+    }
+  },
+  "required": [
+    "invoice_number",
+    "customer_name",
+    "jobs"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
