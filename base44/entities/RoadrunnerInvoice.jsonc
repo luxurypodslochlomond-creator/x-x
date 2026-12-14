@@ -1,7 +1,7 @@
 {
   "name": "RoadrunnerInvoice",
   "type": "object",
-  "description": "One invoice on the Roadrunner book: the jobs a haulier actually did, priced, and sent out. The jobs come first and the money follows them, because an invoice is a list of work with a total underneath it, not a total with work attached. Every line is editable and every rate can be changed after the fact, and where a rate was changed the invoice says so in the open, on itself, rather than quietly showing a different number to the customer than the one that was first quoted. The papers that go with the work \u2014 the signed POD, the CMR, the weighbridge ticket \u2014 are kept on the invoice they belong to, in private storage, so nobody has to go looking through a phone three weeks later. This is a ledger of money owed to a named person by a named person, so it is private in every direction: only an admin can read it, add to it, change it or remove it, and nothing here is ever served to a visitor.",
+  "description": "One invoice on the Roadrunner book: the loads a haulier actually drove, priced, and sent out. The work comes first and the money follows it, because an invoice is a list of loads with a total underneath it, not a total with work attached. The list is cut into weeks and each week carries its own subtotal, the way a haulier's own sheet does, because that is how the money gets checked \u2014 a week at a time against the diary. Every line is editable and every rate can be changed after the fact, and where a rate was changed the invoice says so in the open, on itself, rather than quietly showing a different number to the customer than the one that was first quoted. The papers that go with the work \u2014 the signed POD, the CMR, the weighbridge ticket \u2014 are kept on the invoice they belong to, in private storage, so nobody has to go looking through a phone three weeks later. This is a ledger of money owed to a named person by a named person, so it is private in every direction: only an admin can read it, add to it, change it or remove it, and nothing here is ever served to a visitor.",
   "properties": {
     "invoice_number": {
       "type": "string",
@@ -35,17 +35,21 @@
     },
     "jobs": {
       "type": "array",
-      "description": "The work itself, in the order it is printed. These are the lines that come first on the invoice; the totals are only ever the sum of them.",
+      "description": "The loads themselves, in the order they were driven. These are the lines that come first on the invoice; the totals are only ever the sum of them.",
       "items": {
         "type": "object",
         "properties": {
           "date": {
             "type": "string",
-            "description": "The day the job was done, as YYYY-MM-DD. Printed beside the job so a customer can check it against their own site diary."
+            "description": "The day the load was driven, as YYYY-MM-DD or DD/MM/YYYY. Printed beside the job so a customer can check it against their own site diary, and used to cut the list into weeks."
+          },
+          "job_no": {
+            "type": "string",
+            "description": "The customer's job or load number for this line \u2014 the number printed on their own paperwork. It is the spine of a haulier's sheet: it is how a customer's accounts department matches a line to the load they ordered, and how a query about one load gets answered without an argument. Left empty where the work came in without one."
           },
           "description": {
             "type": "string",
-            "description": "What was actually done \u2014 the load, the run, the collection \u2014 in plain words the customer will recognise."
+            "description": "What was actually done \u2014 the load, the run, the collection \u2014 in plain words the customer will recognise, e.g. '1 load ex Scrabster to Heathrow'."
           },
           "goods": {
             "type": "string",
@@ -95,7 +99,7 @@
     "vat_rate": {
       "type": "number",
       "default": 20,
-      "description": "The VAT rate applied, as a percentage. Held as a number rather than baked into the total so a different rate can be applied without retyping every line."
+      "description": "The VAT rate applied, as a percentage. Held as a number rather than baked into the total so a different rate can be applied without retyping every line. A rate of zero prints no VAT line at all, which is what a reverse-charge subcontractor invoice needs."
     },
     "subtotal": {
       "type": "number",
