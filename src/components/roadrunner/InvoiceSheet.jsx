@@ -1,34 +1,50 @@
 import React, { forwardRef } from 'react';
 import { RR } from './roadrunnerBrand';
-import { mono } from './roadrunnerUi';
+import { mono, condensed } from './roadrunnerUi';
 import { money, lineAmount, totalsOf } from './invoiceTotals';
 import { weeklyBlocks, dayOf } from './subbieWeeks';
 import RoadrunnerMark from './RoadrunnerMark';
 
+// ── THE ROAD TICKET ───────────────────────────────────────────────────────────
+// Built off the tickets that actually go out of a haulage yard: quantity, the job
+// number written into the details line, the rate, the VAT against each line, and the
+// net subtotal — then net total, VAT, and the GBP total underneath. That is the shape an
+// accounts department already knows how to read, so nothing has to be explained.
+//
+// And it is a ticket, not a letter. Solid ink slabs, a full grid you could put a ruler
+// on, condensed capitals, the number stencilled across the head, and one amber line
+// where the money is. Heavy duty, because the paper it stands in for is.
 const ink = RR.ink;
+const rule = '#1A1A1A';
+const slab = '#F1ECE0';
 
-const head = {
-  fontFamily: mono,
+const cap = {
+  fontFamily: condensed,
   fontSize: 9,
-  letterSpacing: '0.2em',
+  fontWeight: 800,
+  letterSpacing: '0.22em',
   textTransform: 'uppercase',
   color: ink,
 };
 
-const smallHead = {
-  fontFamily: mono,
-  fontSize: 8.5,
-  letterSpacing: '0.16em',
-  textTransform: 'uppercase',
-  color: RR.muted,
-};
+const quiet = { ...cap, color: RR.muted, letterSpacing: '0.18em' };
 
 const cell = {
-  padding: '5px 8px',
-  fontSize: 11.5,
+  padding: '6px 8px',
+  fontSize: 11,
   color: ink,
   verticalAlign: 'top',
-  borderBottom: `1px solid ${RR.hair}`,
+  borderRight: `1px solid ${rule}`,
+  borderBottom: `1px solid ${rule}`,
+  lineHeight: 1.45,
+};
+
+const moneyCell = {
+  ...cell,
+  fontFamily: mono,
+  fontSize: 11,
+  textAlign: 'right',
+  whiteSpace: 'nowrap',
 };
 
 export const dateOf = (value) => {
@@ -37,10 +53,34 @@ export const dateOf = (value) => {
   return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
 };
 
-const TotalRow = ({ label, value, strong }) => (
-  <div style={{ display: 'flex', justifyContent: 'space-between', padding: '4px 0', borderBottom: `1px solid ${RR.hair}` }}>
-    <span style={smallHead}>{label}</span>
-    <span style={{ fontFamily: mono, fontSize: strong ? 13 : 11.5, fontWeight: strong ? 700 : 400 }}>{value}</span>
+const shortDate = (value) => {
+  const d = dayOf(value);
+  if (!d) return value ? String(value) : '';
+  return d.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' });
+};
+
+// "1 LOAD EX GLASGOW TO WOKINGHAM" — the job number sits inside the line, the way it
+// does on the ticket the customer already has in their filing.
+const detailLine = (job) => {
+  const parts = [];
+  if (job.date) parts.push(shortDate(job.date));
+  if (job.job_no) parts.push(`(JOB No ${job.job_no})`);
+  const head = parts.join(' ');
+  const body = (job.description || '').toUpperCase();
+  return [head, body].filter(Boolean).join(' - ');
+};
+
+const quantityWord = (job) => {
+  const unit = (job.unit || 'service').trim();
+  const qty = Number(job.quantity);
+  if (!qty || qty === 1) return unit.charAt(0).toUpperCase() + unit.slice(1);
+  return `${qty} ${unit}`;
+};
+
+const Foot = ({ label, value }) => (
+  <div style={{ display: 'flex', justifyContent: 'space-between', gap: 16, padding: '5px 0', borderBottom: `1px solid ${rule}` }}>
+    <span style={quiet}>{label}</span>
+    <span style={{ fontFamily: mono, fontSize: 11, color: ink, whiteSpace: 'nowrap' }}>{value}</span>
   </div>
 );
 
@@ -60,101 +100,113 @@ const InvoiceSheet = forwardRef(function InvoiceSheet({ invoice }, ref) {
         background: RR.paper,
         color: ink,
         fontFamily: 'Helvetica, Arial, sans-serif',
-        border: `1px solid ${RR.hair}`,
         boxSizing: 'border-box',
-        backgroundImage: 'repeating-linear-gradient(0deg, rgba(0,0,0,0.016) 0px, rgba(0,0,0,0.016) 1px, transparent 1px, transparent 3px)',
+        backgroundImage: 'repeating-linear-gradient(0deg, rgba(0,0,0,0.02) 0px, rgba(0,0,0,0.02) 1px, transparent 1px, transparent 3px)',
       }}
     >
-      {/* ── THE CAB ──────────────────────────────────────────────────────────
-          The number set enormous and hollow behind the band, the way a fleet
-          number is stencilled on a door — it is the one thing on the page that
-          should be readable from across a yard. */}
-      <div style={{ background: RR.cab, padding: '17px 24px', position: 'relative', overflow: 'hidden' }}>
+      {/* ── THE HEAD SLAB ────────────────────────────────────────────────────
+          Fleet numbers are stencilled across the door of a cab so they can be read
+          from the other side of a yard. Same here: the number is the biggest thing
+          on the paper, and the rest of the head is built around it. */}
+      <div style={{ background: RR.cab, padding: '18px 24px 16px', position: 'relative', overflow: 'hidden' }}>
         <div
           style={{
             position: 'absolute',
-            right: 10,
-            top: -16,
-            fontFamily: mono,
-            fontSize: 78,
+            right: 8,
+            bottom: -22,
+            fontFamily: condensed,
+            fontSize: 96,
             fontWeight: 800,
-            letterSpacing: '-0.05em',
+            letterSpacing: '-0.04em',
             lineHeight: 1,
-            color: 'rgba(255,176,32,0.10)',
+            color: 'rgba(255,176,32,0.13)',
             whiteSpace: 'nowrap',
           }}
         >
           {invoice?.invoice_number || '—'}
         </div>
 
-        <div style={{ display: 'flex', gap: 6, marginBottom: 14, position: 'relative' }}>
-          {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
-            <span
-              key={i}
-              style={{ width: 6, height: 6, borderRadius: '50%', background: i % 3 === 0 ? RR.amber : RR.amberDim }}
-            />
-          ))}
-        </div>
-
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', position: 'relative' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', position: 'relative' }}>
           <div>
-            <RoadrunnerMark tone="light" size={20} />
-            <div style={{ ...smallHead, color: RR.amberDim, marginTop: 8, letterSpacing: '0.24em' }}>
-              haulage · scotland
+            <RoadrunnerMark tone="light" size={22} />
+            <div style={{ ...cap, color: RR.amberDim, marginTop: 9, letterSpacing: '0.3em', fontSize: 8.5 }}>
+              road ticket · haulage
             </div>
           </div>
           <div style={{ textAlign: 'right' }}>
-            <div style={{ ...smallHead, color: RR.amber }}>invoice</div>
-            <div style={{ fontFamily: mono, fontSize: 18, fontWeight: 800, color: RR.paper, letterSpacing: '0.04em', marginTop: 3 }}>
+            <div style={{ ...cap, color: RR.amber, letterSpacing: '0.34em', fontSize: 10 }}>invoice</div>
+            <div
+              style={{
+                fontFamily: condensed,
+                fontSize: 30,
+                fontWeight: 800,
+                color: RR.paper,
+                letterSpacing: '0.02em',
+                lineHeight: 1.1,
+                marginTop: 2,
+              }}
+            >
               {invoice?.invoice_number || '—'}
             </div>
           </div>
         </div>
       </div>
 
-      {/* who it is for, and the period the loads were driven in */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 30, padding: '20px 24px 0' }}>
+      {/* the heavy rule under the head — thick, then the amber line, the way a
+          ticket is set off from what follows it */}
+      <div style={{ height: 4, background: ink }} />
+      <div style={{ height: 2, background: RR.amber }} />
+
+      {/* ── WHO, AND WHEN ── */}
+      <div style={{ display: 'flex', gap: 26, padding: '16px 24px 0' }}>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={smallHead}>bill to</div>
-          <div style={{ fontSize: 14.5, fontWeight: 700, marginTop: 6 }}>{invoice?.customer_name || '—'}</div>
+          <div style={quiet}>bill to</div>
+          <div style={{ fontFamily: condensed, fontSize: 15, fontWeight: 800, marginTop: 5, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+            {invoice?.customer_name || '—'}
+          </div>
           {invoice?.customer_address ? (
-            <div style={{ fontSize: 11.5, color: RR.muted, marginTop: 4, whiteSpace: 'pre-line', lineHeight: 1.5 }}>
+            <div style={{ fontSize: 11, color: RR.muted, marginTop: 4, whiteSpace: 'pre-line', lineHeight: 1.5 }}>
               {invoice.customer_address}
             </div>
           ) : null}
           {invoice?.customer_email ? (
-            <div style={{ fontSize: 11.5, color: RR.muted, marginTop: 4 }}>{invoice.customer_email}</div>
+            <div style={{ fontSize: 11, color: RR.muted, marginTop: 4 }}>{invoice.customer_email}</div>
           ) : null}
         </div>
-        <div style={{ width: 218, flexShrink: 0 }}>
-          <TotalRow label="period" value={period} />
-          <TotalRow label="issued" value={dateOf(invoice?.issued_on)} />
-          <TotalRow label="due" value={dateOf(invoice?.due_on)} />
-          <TotalRow label="their ref" value={invoice?.customer_ref || '—'} />
+        <div style={{ width: 226, flexShrink: 0 }}>
+          <Foot label="period" value={period} />
+          <Foot label="issued" value={dateOf(invoice?.issued_on)} />
+          <Foot label="due" value={dateOf(invoice?.due_on)} />
+          <Foot label="their ref" value={invoice?.customer_ref || '—'} />
         </div>
       </div>
 
-      {/* ── THE WORK, CUT INTO WEEKS ─────────────────────────────────────────
-          Each week ends in its own subtotal, because that is how the money gets
-          checked: a week at a time, against the diary, not a page at a time. */}
-      <div style={{ padding: '18px 24px 0' }}>
-        <table style={{ width: '100%', borderCollapse: 'collapse', tableLayout: 'fixed' }}>
+      {/* ── THE WORK ─────────────────────────────────────────────────────────
+          A full grid, ruled both ways, because this is the part somebody runs a
+          finger down. Each week ends in its own subtotal, because that is how the
+          money gets checked: a week at a time against the diary. */}
+      <div style={{ padding: '16px 24px 0' }}>
+        <table style={{ width: '100%', borderCollapse: 'collapse', tableLayout: 'fixed', borderTop: `2px solid ${rule}` }}>
           <colgroup>
-            <col style={{ width: 74 }} />
-            <col style={{ width: 66 }} />
+            <col style={{ width: 62 }} />
             <col />
-            <col style={{ width: 92 }} />
+            <col style={{ width: 78 }} />
+            <col style={{ width: 48 }} />
+            <col style={{ width: 94 }} />
           </colgroup>
           <thead>
             <tr>
-              {['date', 'job no.', 'the work', 'amount'].map((heading, i) => (
+              {['qty', 'details', 'unit price (£)', 'vat', 'net subtotal (£)'].map((heading, i) => (
                 <th
                   key={heading}
                   style={{
-                    ...head,
-                    textAlign: i === 3 ? 'right' : 'left',
-                    padding: '0 8px 6px',
-                    borderBottom: `2px solid ${ink}`,
+                    ...cap,
+                    fontSize: 8.5,
+                    color: RR.bone,
+                    background: ink,
+                    textAlign: i > 1 ? 'right' : 'left',
+                    padding: '7px 8px',
+                    borderRight: i < 4 ? '1px solid rgba(255,255,255,0.28)' : 'none',
                   }}
                 >
                   {heading}
@@ -167,40 +219,25 @@ const InvoiceSheet = forwardRef(function InvoiceSheet({ invoice }, ref) {
               <React.Fragment key={String(block.key)}>
                 {block.jobs.map(({ job }, i) => (
                   <tr key={i}>
-                    <td style={{ ...cell, fontFamily: mono, whiteSpace: 'nowrap', fontSize: 11 }}>
-                      {dateOf(job.date)}
-                    </td>
-                    <td style={{ ...cell, fontFamily: mono, fontSize: 11 }}>{job.job_no || ''}</td>
+                    <td style={{ ...cell, fontFamily: mono, fontSize: 10 }}>{quantityWord(job)}</td>
                     <td style={cell}>
-                      {job.description || ''}
+                      <span style={{ fontWeight: 700, letterSpacing: '0.01em' }}>{detailLine(job)}</span>
                       {job.goods ? (
                         <div style={{ fontSize: 9.5, color: RR.muted, marginTop: 2, lineHeight: 1.4 }}>{job.goods}</div>
                       ) : null}
                     </td>
-                    <td style={{ ...cell, textAlign: 'right', fontFamily: mono, whiteSpace: 'nowrap' }}>
-                      {money(lineAmount(job))}
-                    </td>
+                    <td style={moneyCell}>{money(Number(job.unit_price) || 0)}</td>
+                    <td style={{ ...moneyCell, fontSize: 10 }}>{totals.rate > 0 ? `${totals.rate}%` : '0%'}</td>
+                    <td style={{ ...moneyCell, fontWeight: 700 }}>{money(lineAmount(job))}</td>
                   </tr>
                 ))}
 
                 {blocks.length > 1 ? (
                   <tr>
-                    <td colSpan={3} style={{ padding: '5px 8px', borderBottom: `1px solid ${ink}`, background: '#F2EEE4' }}>
-                      <span style={{ ...smallHead, color: ink }}>week {block.label}</span>
+                    <td colSpan={4} style={{ padding: '6px 8px', borderRight: `1px solid ${rule}`, borderBottom: `1px solid ${rule}`, background: slab }}>
+                      <span style={{ ...cap, fontSize: 8.5 }}>week {block.label}</span>
                     </td>
-                    <td
-                      style={{
-                        padding: '5px 8px',
-                        textAlign: 'right',
-                        fontFamily: mono,
-                        fontSize: 11.5,
-                        fontWeight: 700,
-                        borderBottom: `1px solid ${ink}`,
-                        background: '#F2EEE4',
-                      }}
-                    >
-                      {money(block.total)}
-                    </td>
+                    <td style={{ ...moneyCell, fontWeight: 800, background: slab }}>{money(block.total)}</td>
                   </tr>
                 ) : null}
               </React.Fragment>
@@ -208,8 +245,8 @@ const InvoiceSheet = forwardRef(function InvoiceSheet({ invoice }, ref) {
 
             {jobs.length === 0 ? (
               <tr>
-                <td colSpan={4} style={{ ...cell, color: RR.muted }}>
-                  No jobs on this invoice yet.
+                <td colSpan={5} style={{ ...cell, color: RR.muted }}>
+                  No jobs on this ticket yet.
                 </td>
               </tr>
             ) : null}
@@ -217,46 +254,36 @@ const InvoiceSheet = forwardRef(function InvoiceSheet({ invoice }, ref) {
         </table>
       </div>
 
-      <div style={{ display: 'flex', justifyContent: 'flex-end', padding: '14px 24px 0' }}>
-        <div style={{ width: 268 }}>
-          {totals.rate > 0 ? (
-            <>
-              <TotalRow label="subtotal" value={money(totals.subtotal)} />
-              <TotalRow label={`vat ${totals.rate}%`} value={money(totals.vat_amount)} />
-            </>
-          ) : null}
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              background: RR.cab,
-              padding: '10px 13px',
-              marginTop: 6,
-            }}
-          >
-            <span style={{ ...smallHead, color: RR.amber }}>total</span>
-            <span style={{ fontFamily: mono, fontSize: 17, fontWeight: 800, color: RR.paper }}>
+      {/* ── THE MONEY ────────────────────────────────────────────────────────
+          Net total, VAT, then the figure that matters on its own black slab. */}
+      <div style={{ display: 'flex', justifyContent: 'flex-end', padding: '0 24px' }}>
+        <div style={{ width: 286, borderLeft: `1px solid ${rule}`, borderRight: `1px solid ${rule}`, borderTop: `1px solid ${rule}` }}>
+          <div style={{ padding: '0 10px' }}>
+            <Foot label="net total" value={money(totals.subtotal)} />
+            <Foot label={`vat ${totals.rate > 0 ? `${totals.rate}%` : ''}`.trim()} value={money(totals.vat_amount)} />
+          </div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: ink, padding: '9px 10px' }}>
+            <span style={{ ...cap, color: RR.amber, fontSize: 9 }}>gbp total</span>
+            <span style={{ fontFamily: condensed, fontSize: 20, fontWeight: 800, color: RR.paper, letterSpacing: '0.01em' }}>
               {money(totals.total)}
             </span>
           </div>
         </div>
       </div>
 
+      {/* ── THE SMALL PRINT THAT SAVES THE PHONE CALL ── */}
       {invoice?.notes || invoice?.payment_details ? (
-        <div style={{ display: 'flex', gap: 30, padding: '18px 24px 0' }}>
-          {invoice?.notes ? (
-            <div style={{ flex: 1 }}>
-              <div style={smallHead}>notes</div>
-              <div style={{ fontSize: 11.5, marginTop: 5, whiteSpace: 'pre-line', lineHeight: 1.55 }}>{invoice.notes}</div>
+        <div style={{ display: 'flex', gap: 24, padding: '16px 24px 0' }}>
+          {invoice?.payment_details ? (
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div style={quiet}>payment details</div>
+              <div style={{ fontSize: 11, marginTop: 5, whiteSpace: 'pre-line', lineHeight: 1.55, fontFamily: mono }}>{invoice.payment_details}</div>
             </div>
           ) : null}
-          {invoice?.payment_details ? (
-            <div style={{ flex: 1 }}>
-              <div style={smallHead}>how to pay</div>
-              <div style={{ fontSize: 11.5, marginTop: 5, whiteSpace: 'pre-line', lineHeight: 1.55 }}>
-                {invoice.payment_details}
-              </div>
+          {invoice?.notes ? (
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div style={quiet}>other information</div>
+              <div style={{ fontSize: 11, marginTop: 5, whiteSpace: 'pre-line', lineHeight: 1.55 }}>{invoice.notes}</div>
             </div>
           ) : null}
         </div>
@@ -265,8 +292,8 @@ const InvoiceSheet = forwardRef(function InvoiceSheet({ invoice }, ref) {
       {invoice?.reprice_note ? (
         <div
           style={{
-            margin: '18px 24px 0',
-            borderLeft: `3px solid ${RR.amber}`,
+            margin: '16px 24px 0',
+            borderLeft: `4px solid ${RR.amber}`,
             paddingLeft: 11,
             fontSize: 10.5,
             lineHeight: 1.55,
@@ -277,24 +304,16 @@ const InvoiceSheet = forwardRef(function InvoiceSheet({ invoice }, ref) {
         </div>
       ) : null}
 
-      <div
-        style={{
-          marginTop: 22,
-          borderTop: `1px solid ${RR.hair}`,
-          padding: '10px 24px',
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-        }}
-      >
-        <span style={{ ...smallHead, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+      {/* the tear line, and the mark it tears off at */}
+      <div style={{ marginTop: 20, borderTop: `1px dashed ${RR.muted}`, padding: '9px 24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <span style={{ ...quiet, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
           <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true">
             <rect width="12" height="12" fill={RR.saltire} />
             <path d="M0 0 L12 12 M12 0 L0 12" stroke="#ffffff" strokeWidth="2.6" />
           </svg>
           scotland
         </span>
-        <span style={smallHead}>roadrunner · haulage invoicing</span>
+        <span style={{ ...quiet, letterSpacing: '0.26em' }}>roadrunner · road ticket</span>
       </div>
     </div>
   );

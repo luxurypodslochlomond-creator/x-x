@@ -2,6 +2,10 @@ import { RR } from './roadrunnerBrand';
 
 export const mono = 'ui-monospace, SFMono-Regular, Menlo, monospace';
 
+// The ticket's voice: narrow, heavy, all capitals. A road ticket is a document, not a
+// letter, and it is set the way freight paperwork has always been set.
+export const condensed = '"Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif';
+
 export const label = {
   fontFamily: mono,
   fontSize: 10,

@@ -1,6 +1,7 @@
 import React from 'react';
 import { RR } from './roadrunnerBrand';
 import { mono } from './roadrunnerUi';
+import RoadrunnerBird from './RoadrunnerBird';
 
 // Not a maker's badge — a road, and the bird the thing is named after running down it.
 // The name rides the chrome ring, the road runs away to the lights, and the roadrunner
@@ -47,24 +48,7 @@ export default function RoadrunnerBadge({ size = 84 }) {
 
         {/* ── THE BIRD ── caught in the lights, both feet off the ground */}
         <g transform="translate(97 130) scale(0.86)">
-          <g fill={RR.amber}>
-            {/* tail, swept up behind it */}
-            <path d="M-8 0 L-54 -30 L-46 -34 L-58 -33 L-47 -25 L-55 -20 L-10 6 Z" />
-            {/* body */}
-            <ellipse cx="4" cy="3" rx="24" ry="11" />
-            {/* neck up into the head */}
-            <path d="M17 -3 Q33 -18 35 -33 L46 -29 Q42 -9 25 7 Z" />
-            <circle cx="39" cy="-35" r="7.4" />
-            {/* crest */}
-            <path d="M35 -41 L27 -55 L41 -45 Z" />
-            {/* beak */}
-            <path d="M45 -38 L69 -32 L45 -28 Z" />
-          </g>
-          {/* legs, mid-stride */}
-          <g stroke={RR.amber} strokeWidth="3.2" strokeLinecap="round" fill="none">
-            <path d="M5 12 L11 35 L23 39" />
-            <path d="M1 12 L-4 33 L9 43" />
-          </g>
+          <RoadrunnerBird color={RR.amber} />
         </g>
       </g>
 
