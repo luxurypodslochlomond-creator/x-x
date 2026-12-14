@@ -93,8 +93,12 @@ const InvoiceSheet = forwardRef(function InvoiceSheet({ invoice }, ref) {
   const period = dated.length ? `${dayText(dated[0])} — ${dayText(dated[dated.length - 1])}` : '—';
 
   return (
+    // data-no-translate: the tongue follows the book's own words, never the sheet. A ticket
+    // that a machine quietly rewrote is not a ticket anybody can be paid against — what
+    // prints is what was typed, in the words it was typed in.
     <div
       ref={ref}
+      data-no-translate
       style={{
         width: 780,
         background: RR.paper,

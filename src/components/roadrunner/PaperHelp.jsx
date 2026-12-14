@@ -27,6 +27,8 @@ const buildPrompt = (question, doc, invoice) => {
 
 Read the attached document and answer his question in plain English. Be short and specific — two or three sentences, unless he asks for a list.
 
+Answer in the same language the question is written in: if he asks in Polish, answer in Polish, and if he asks in English, answer in English.
+
 Rules, and they matter more than being helpful:
 - Never guess a figure. If a number, date, name or reference is not legible on the paper, say plainly that it is not there.
 - Never invent a customer, a date, a total or a registration to fill a gap.

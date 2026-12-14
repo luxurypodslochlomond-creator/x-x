@@ -7,6 +7,10 @@ import { SiteLanguageProvider } from '@/components/shared/SiteLanguage';
 import { RR } from './roadrunnerBrand';
 import { mono } from './roadrunnerUi';
 
+// The piece that actually translates. Without it the door in the gantry saved a choice and
+// changed nothing — which is exactly what it looked like: a door opening onto the same room.
+const SiteTranslator = React.lazy(() => import('@/components/shared/SiteTranslator'));
+
 // Roadrunner's own shop. Its own masthead, its own marks, its own foot, and a way
 // back out that is one tap — so a haulier never has to find his book inside another
 // product's menu, and never has to hunt for the door out of it either.
@@ -17,6 +21,9 @@ export default function RoadrunnerShell({ current, children }) {
     // The tongue door in the gantry reads and writes the platform's one language choice.
     // Without this provider it would save nothing at all — a door painted on a wall.
     <SiteLanguageProvider>
+    <React.Suspense fallback={null}>
+      <SiteTranslator />
+    </React.Suspense>
     <div style={{ background: RR.slate, minHeight: '100vh', color: RR.bone }}>
       <RoadrunnerMasthead current={current} narrow={narrow} />
 

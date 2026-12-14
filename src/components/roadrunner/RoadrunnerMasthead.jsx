@@ -4,7 +4,11 @@ import RoadrunnerBadge from './RoadrunnerBadge';
 import RoadrunnerWordmark from './RoadrunnerWordmark';
 import RoadSign from './RoadSign';
 import { BookMark, PaperMark } from './RoadrunnerMarks';
-import LanguageButton from '@/components/shared/LanguageButton';
+// The tongue door carries the whole list of the world's tongues, the place search and the
+// drawn panel — a lot of code to hang on a masthead that is otherwise a badge and two signs.
+// It was making the book slow to come up on a phone, so the door is fetched once the page is
+// already standing and the panel only when somebody actually taps it.
+const LanguageButton = React.lazy(() => import('@/components/shared/LanguageButton'));
 import useTruckHorn from '@/hooks/useTruckHorn';
 import { RR } from './roadrunnerBrand';
 
@@ -98,7 +102,11 @@ export default function RoadrunnerMasthead({ current, narrow }) {
           {!narrow ? rail(false) : null}
 
           <div style={{ display: 'flex', alignItems: 'center', gap: narrow ? 6 : 10, flexShrink: 0 }}>
-            <LanguageButton tone="dark" size={narrow ? 18 : 20} />
+            <React.Suspense
+              fallback={<span style={{ display: 'inline-block', width: narrow ? 18 : 20, height: narrow ? 18 : 20 }} />}
+            >
+              <LanguageButton tone="dark" size={narrow ? 18 : 20} />
+            </React.Suspense>
             <Link to="/" title="Back to UF51" style={{ textDecoration: 'none', display: 'inline-flex' }}>
               <RoadSign tone="info" size="sm">
                 UF51
