@@ -6,49 +6,50 @@ import useNarrow from '@/components/roadrunner/useNarrow';
 import { RR } from '@/components/roadrunner/roadrunnerBrand';
 import { mono } from '@/components/roadrunner/roadrunnerUi';
 
-// The rules of the book, written the way a haulier would say them out loud rather
-// than the way a lawyer would bury them. Every line is something that actually
-// matters when money and paperwork are involved.
+// The rules of the book, written the way we'd say them down the phone rather than
+// the way a lawyer would bury them. Every line is something that actually matters
+// when money and paperwork are involved — and nothing here is trying to catch
+// anybody out, which is the only reason it can be this short.
 const rules = [
   {
     title: 'What this is',
-    body: 'Roadrunner is a book for keeping your own jobs and turning them into invoices. It is yours. It is not a marketplace, it does not find you work, and it takes no cut of anything you earn.',
+    body: 'Roadrunner is a book for keeping your own jobs and turning them into invoices. It is yours. It is not a marketplace, it will not find you work, and it takes not one penny of what you earn.',
   },
   {
     title: 'Your figures are your own',
-    body: 'The rates, the customers, the money — that is your business and nobody else on the platform can see it. Only an admin account can open the book.',
+    body: 'Your rates, your customers, your money. That is your business — not ours, and not anybody else\'s. Only the admin account on this book can open it. Nobody is looking over your shoulder.',
   },
   {
     title: 'What you type is what prints',
-    body: 'The invoice says exactly what you put in it, down to the penny. Check the rate, the quantity and the customer name before you send it. Once it is out, it is out.',
+    body: 'The invoice says exactly what you put in it, down to the penny. Have a look at the rate, the quantity and the customer\'s name before you send it. Once it is out, it is out.',
   },
   {
     title: 'If you change a rate, say so',
-    body: 'There is a box for it on every invoice. Use it. A customer who finds a different number to the one they were quoted stops trusting every other number on the page.',
+    body: 'There is a box for it on every invoice. Use it. A customer who finds a different number to the one they were quoted stops believing every other number on the page — and they are right to.',
   },
   {
     title: 'VAT is yours to get right',
-    body: 'The book adds whatever percentage you give it. Whether that percentage is right for that job, that customer or that load is your call, not ours.',
+    body: 'The book adds whatever percentage you give it. Whether that percentage is right for that job and that customer is your call. We would not pretend to know your trade better than you do.',
   },
   {
     title: 'The papers you attach stay private',
-    body: 'PODs, CMRs, weighbridge tickets, delivery notes — they go into private storage. They are not published, not indexed, and not readable by anyone except an admin account on this book.',
+    body: 'PODs, CMRs, weighbridge tickets, delivery notes — they go into private storage. Not published, not indexed, not readable by anybody but the admin account on this book.',
   },
   {
     title: 'We cannot promise the customer pays',
-    body: 'No software can. The book tells you what is out there and what has landed. Chasing it is still your job.',
+    body: 'No software can, and anybody who tells you different is selling something. The book shows you what is out there and what has landed. The chasing is still yours, and it always will be.',
   },
   {
     title: 'Put your own name on your own invoices',
-    body: 'The badge at the top of this page was drawn for this book. Scania\'s griffin, Volvo\'s iron mark and the rest belong to the people who make those lorries. Use your own trading name on your own paperwork.',
+    body: 'The badge at the top of this page was drawn for this book. Scania\'s griffin, Volvo\'s iron mark and the rest belong to the people who build those lorries. Your own trading name on your own paperwork — that is the one that holds up.',
   },
   {
     title: 'If you leave, you take the lot',
-    body: 'Every invoice downloads as a PDF, any time you like. Nothing of yours is held hostage here.',
+    body: 'Every invoice downloads as a PDF, any time you like. Nothing of yours is kept hostage here, and it never will be.',
   },
   {
     title: 'The book can break',
-    body: 'It is software. If a figure looks wrong, do not send it — check it against your own paperwork first and fix it in the book. That is what the edit button is for.',
+    body: 'It is software, and software breaks. If a figure looks wrong, do not send it — check it against your own paperwork and fix it in the book. That is what the edit button is for. If it is properly broken, tell us and we will sort it.',
   },
 ];
 
@@ -75,8 +76,8 @@ export default function RoadrunnerTerms() {
       </div>
 
       <p style={{ fontSize: 15, lineHeight: 1.7, color: 'rgba(245,242,234,0.78)', marginBottom: 26 }}>
-        Ten things, none of them a trap. If a lawyer ever needs to read it, this is the whole of it —
-        there is nothing hiding behind the small print because there is no small print.
+        Ten things, none of them a trap. Written the way we would say it down the phone, not the way a
+        lawyer would bury it. If a line here does not sit right with you, say so and we will change it.
       </p>
 
       <div style={{ display: 'grid', gap: 0 }}>
@@ -107,7 +108,9 @@ export default function RoadrunnerTerms() {
       </div>
 
       <div style={{ marginTop: 30, borderLeft: `3px solid ${RR.amber}`, paddingLeft: 14, fontSize: 13.5, lineHeight: 1.7, color: 'rgba(245,242,234,0.66)' }}>
-        That is the whole of it. Anything not written here is not agreed here.
+        That is the whole of it. No small print hiding behind the small print. If we have missed
+        something that matters to you, say so — we would rather change the page than have you sign
+        something you do not agree with.
       </div>
 
       <Link
