@@ -24,8 +24,12 @@ export default function RoadrunnerMasthead({ current, narrow }) {
         position: 'sticky',
         top: 0,
         zIndex: 40,
-        background: 'rgba(11,12,14,0.94)',
-        backdropFilter: 'blur(12px)',
+        // A blurred backdrop on a sticky bar is the single most expensive thing you can
+        // put on a phone: every scrolled pixel is re-blurred, and the whole page feels
+        // like it is dragging. It is a solid bar on a handset instead, which nobody can
+        // tell apart from the blur because the bar is already 94% solid.
+        background: narrow ? RR.cab : 'rgba(11,12,14,0.94)',
+        backdropFilter: narrow ? undefined : 'blur(12px)',
       }}
     >
       <div
