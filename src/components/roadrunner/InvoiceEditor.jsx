@@ -1,5 +1,6 @@
 import React from 'react';
 import JobRows from './JobRows';
+import InvoiceDocuments from './InvoiceDocuments';
 import { field, label as labelStyle } from './roadrunnerUi';
 import { totalsOf, money } from './invoiceTotals';
 
@@ -68,6 +69,8 @@ export default function InvoiceEditor({ draft, onChange, narrow }) {
       <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: 16 }}>
         <JobRows jobs={draft.jobs || []} onChange={(jobs) => set({ jobs })} narrow={narrow} />
       </div>
+
+      <InvoiceDocuments documents={draft.documents || []} onChange={(documents) => set({ documents })} />
 
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: narrow ? 12 : 22, fontFamily: 'ui-monospace, monospace', fontSize: 13 }}>
         <span style={{ color: 'rgba(245,242,234,0.55)' }}>subtotal {money(totals.subtotal)}</span>

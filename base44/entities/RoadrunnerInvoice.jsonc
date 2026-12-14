@@ -1,7 +1,7 @@
 {
   "name": "RoadrunnerInvoice",
   "type": "object",
-  "description": "One invoice on the Roadrunner book: the jobs a haulier actually did, priced, and sent out. The jobs come first and the money follows them, because an invoice is a list of work with a total underneath it, not a total with work attached. Every line is editable and every rate can be changed after the fact, and where a rate was changed the invoice says so in the open, on itself, rather than quietly showing a different number to the customer than the one that was first quoted. This is a ledger of money owed to a named person by a named person, so it is private in every direction: only an admin can read it, add to it, change it or remove it, and nothing here is ever served to a visitor.",
+  "description": "One invoice on the Roadrunner book: the jobs a haulier actually did, priced, and sent out. The jobs come first and the money follows them, because an invoice is a list of work with a total underneath it, not a total with work attached. Every line is editable and every rate can be changed after the fact, and where a rate was changed the invoice says so in the open, on itself, rather than quietly showing a different number to the customer than the one that was first quoted. The papers that go with the work \u2014 the signed POD, the CMR, the weighbridge ticket \u2014 are kept on the invoice they belong to, in private storage, so nobody has to go looking through a phone three weeks later. This is a ledger of money owed to a named person by a named person, so it is private in every direction: only an admin can read it, add to it, change it or remove it, and nothing here is ever served to a visitor.",
   "properties": {
     "invoice_number": {
       "type": "string",
@@ -66,6 +66,28 @@
           "amount": {
             "type": "number",
             "description": "Quantity multiplied by the rate, kept alongside the line so the printed figure can be checked without arithmetic."
+          }
+        }
+      }
+    },
+    "documents": {
+      "type": "array",
+      "description": "The papers that go with the work \u2014 the signed proof of delivery, the CMR, the weighbridge ticket, a photograph of a delivery note with mud on it. Each one is held in private storage and is only reachable through a signed link made on demand, so the papers travel with the invoice without ever being published alongside it.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The file's own name, as it was called when it was attached, so a person can recognise the POD from the delivery note."
+          },
+          "file_uri": {
+            "type": "string",
+            "description": "Where the file actually sits in private storage. This is not a link and cannot be opened directly: a signed link is made from it when somebody asks to see the paper."
+          },
+          "added_on": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the paper was attached, so a keeper can tell a document that came with the job from one that was found three weeks later."
           }
         }
       }

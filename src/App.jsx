@@ -200,6 +200,10 @@ const AdminSecureVaultPage = React.lazy(() => import('./pages/AdminSecureVault')
 // as a PDF. Its own product surface, its own amber, so it can grow into the rest of
 // the thing without ever having to be untangled from this page.
 const AdminRoadrunnerInvoicesPage = React.lazy(() => import('./pages/AdminRoadrunnerInvoices'));
+// Roadrunner's own shop: its own masthead, its own marks, its own rules and its own
+// way out, so the book never sits inside another product's sidebar.
+const RoadrunnerShell = React.lazy(() => import('./components/roadrunner/RoadrunnerShell'));
+const RoadrunnerTermsPage = React.lazy(() => import('./pages/RoadrunnerTerms'));
 
 // ── THE FILING, IN ONE PLACE ──
 // The reminder that arrived on 20 November named a date and a penalty, and nothing about
@@ -811,9 +815,15 @@ const AuthenticatedApp = () => {
           desk is the counts room; it now lands on it. */}
       <Route path="/AdminClimateDesk" element={<Navigate to="/CustodianRoom?tab=counts" replace />} />
       <Route path="/AdminSecureVault" element={<LayoutWrapper currentPageName="AdminSecureVault"><AdminOnly><AdminSecureVaultPage /></AdminOnly></LayoutWrapper>} />
-      <Route path="/AdminRoadrunnerInvoices" element={<LayoutWrapper currentPageName="AdminRoadrunnerInvoices"><AdminOnly><AdminRoadrunnerInvoicesPage /></AdminOnly></LayoutWrapper>} />
-      {/* The short door. A haulier at a lay-by types a word, not a camel-case filename. */}
+      <Route path="/AdminRoadrunnerInvoices" element={<AdminOnly><RoadrunnerShell current="book"><AdminRoadrunnerInvoicesPage /></RoadrunnerShell></AdminOnly>} />
+      {/* ── THE RULES, IN PLAIN WORDS ──
+          Written the way a haulier says them, not the way a lawyer buries them: what
+          the book is, whose the figures are, and the one rule that matters — if you
+          change a rate, say so on the invoice. */}
+      <Route path="/RoadrunnerTerms" element={<RoadrunnerShell current="terms"><RoadrunnerTermsPage /></RoadrunnerShell>} />
+      {/* The short doors. A haulier at a lay-by types a word, not a camel-case filename. */}
       <Route path="/roadrunner" element={<Navigate to="/AdminRoadrunnerInvoices" replace />} />
+      <Route path="/roadrunner/terms" element={<Navigate to="/RoadrunnerTerms" replace />} />
       <Route path="/AdminSponsorRoute" element={<Navigate to="/" replace />} />
       <Route path="/Uf51Road" element={<LayoutWrapper currentPageName="Uf51Road"><AdminOnly><Uf51RoadPage /></AdminOnly></LayoutWrapper>} />
       <Route path="/ClimateImpact" element={<RecordSectionRedirect to="/ClimateMap" fallbackHash="#reach" />} />

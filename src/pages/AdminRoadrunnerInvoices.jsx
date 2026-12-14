@@ -55,6 +55,7 @@ export default function AdminRoadrunnerInvoices() {
       issued_on: new Date().toISOString().slice(0, 10),
       due_on: '',
       jobs: [],
+      documents: [],
       vat_rate: 20,
       status: 'draft',
       notes: '',
@@ -114,7 +115,7 @@ export default function AdminRoadrunnerInvoices() {
   };
 
   return (
-    <div style={{ background: RR.cab, minHeight: '100vh', padding: narrow ? '18px 13px 70px' : '26px 18px 70px', color: RR.bone }}>
+    <div style={{ padding: narrow ? '16px 13px 40px' : '24px 18px 50px', color: RR.bone }}>
       <div style={{ maxWidth: 1160, margin: '0 auto' }}>
         <RoadrunnerHeader
           narrow={narrow}
