@@ -204,6 +204,10 @@ const AdminRoadrunnerInvoicesPage = React.lazy(() => import('./pages/AdminRoadru
 // way out, so the book never sits inside another product's sidebar.
 const RoadrunnerShell = React.lazy(() => import('./components/roadrunner/RoadrunnerShell'));
 const RoadrunnerTermsPage = React.lazy(() => import('./pages/RoadrunnerTerms'));
+// The public front of the yard: what a card opens onto when it is sent to somebody who
+// does not have the book. Not behind the admin door, because a card that opens onto a
+// locked screen is worse than no card at all.
+const RoadrunnerFrontPage = React.lazy(() => import('./pages/RoadrunnerFront'));
 // The drawer: every ticket, every paper and every version the book has kept, for the day
 // a customer, an insurer or a border asks to see one of them.
 const RoadrunnerArchivePage = React.lazy(() => import('./pages/RoadrunnerArchive'));
@@ -837,8 +841,12 @@ const AuthenticatedApp = () => {
       <Route path="/RoadrunnerTerms" element={<RoadrunnerShell current="terms"><RoadrunnerTermsPage /></RoadrunnerShell>} />
       <Route path="/RoadrunnerArchive" element={<AdminOnly><RoadrunnerShell current="archive"><RoadrunnerArchivePage /></RoadrunnerShell></AdminOnly>} />
       <Route path="/roadrunner/archive" element={<Navigate to="/RoadrunnerArchive" replace />} />
-      {/* The short doors. A haulier at a lay-by types a word, not a camel-case filename. */}
-      <Route path="/roadrunner" element={<Navigate to="/AdminRoadrunnerInvoices" replace />} />
+      {/* ── THE SHORT DOOR IS NOW THE FRONT DOOR ─────────────────────────────────
+          /roadrunner used to jump straight into the book, so every card sent to a man
+          who is not the haulier landed him on "Admins only". It is the front of the yard
+          now — the lit sign, the three words and one way in — and the book keeps its own
+          address, behind its own door, exactly where it was. */}
+      <Route path="/roadrunner" element={<RoadrunnerShell current="front"><RoadrunnerFrontPage /></RoadrunnerShell>} />
       <Route path="/roadrunner/terms" element={<Navigate to="/RoadrunnerTerms" replace />} />
       <Route path="/AdminSponsorRoute" element={<Navigate to="/" replace />} />
       <Route path="/Uf51Road" element={<LayoutWrapper currentPageName="Uf51Road"><AdminOnly><Uf51RoadPage /></AdminOnly></LayoutWrapper>} />

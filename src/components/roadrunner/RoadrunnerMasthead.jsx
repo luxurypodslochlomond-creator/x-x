@@ -13,8 +13,13 @@ import useTruckHorn from '@/hooks/useTruckHorn';
 import { RR } from './roadrunnerBrand';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
+// ── THE NAME IS THE FRONT OF THE YARD, THE PLATE IS THE BOOK ──────────────────
+// /roadrunner is the public front now, so the badge and the drawn name take you there —
+// that is what a name over a gate does. "the book" has to point at the book itself,
+// otherwise the one plate a haulier taps to get back to his own invoices would take him
+// out to the street.
 const items = [
-  { key: 'book', label: 'the book', to: '/roadrunner', Mark: BookMark },
+  { key: 'book', label: 'the book', to: '/AdminRoadrunnerInvoices', Mark: BookMark },
   // What the book keeps, kept somewhere you can go and look at it. A haulier's papers are
   // not a by-product of the job, they are the job: the POD is what gets him paid and the
   // CMR is what gets him through the border. So the record has its own drawer.
