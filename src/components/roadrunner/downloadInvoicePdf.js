@@ -6,11 +6,15 @@ import { jsPDF } from 'jspdf';
 export default async function downloadInvoicePdf(el, filename) {
   if (!el) throw new Error('There is no invoice on screen to save.');
 
+  // The sheet on screen is scaled down to fit a phone, but the PDF must be the
+  // real thing, so the capture is pinned to the element's own un-scaled size.
   const canvas = await html2canvas(el, {
     scale: 2,
     backgroundColor: '#ffffff',
     useCORS: true,
     logging: false,
+    width: el.scrollWidth,
+    height: el.scrollHeight,
     windowWidth: el.scrollWidth,
   });
 

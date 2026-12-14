@@ -29,7 +29,7 @@ function Field({ name, value, onChange, type = 'text', placeholder, rows, wide }
   );
 }
 
-export default function InvoiceEditor({ draft, onChange }) {
+export default function InvoiceEditor({ draft, onChange, narrow }) {
   const set = (patch) => onChange({ ...draft, ...patch });
   const totals = totalsOf(draft);
 
@@ -66,10 +66,10 @@ export default function InvoiceEditor({ draft, onChange }) {
       />
 
       <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: 16 }}>
-        <JobRows jobs={draft.jobs || []} onChange={(jobs) => set({ jobs })} />
+        <JobRows jobs={draft.jobs || []} onChange={(jobs) => set({ jobs })} narrow={narrow} />
       </div>
 
-      <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 22, fontFamily: 'ui-monospace, monospace', fontSize: 13 }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: narrow ? 12 : 22, fontFamily: 'ui-monospace, monospace', fontSize: 13 }}>
         <span style={{ color: 'rgba(245,242,234,0.55)' }}>subtotal {money(totals.subtotal)}</span>
         <span style={{ color: 'rgba(245,242,234,0.55)' }}>vat {money(totals.vat_amount)}</span>
         <span style={{ color: '#FFB020', fontWeight: 800 }}>total {money(totals.total)}</span>
