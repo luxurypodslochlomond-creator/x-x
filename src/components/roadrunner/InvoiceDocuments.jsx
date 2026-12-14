@@ -2,16 +2,26 @@ import React, { useRef, useState } from 'react';
 import { base44 } from '@/api/base44Client';
 import { Camera, Plus, X } from 'lucide-react';
 import { RR } from './roadrunnerBrand';
-import { btnQuiet, mono } from './roadrunnerUi';
-import { ClipMark } from './RoadrunnerMarks';
+import { btnAmber, condensed, mono } from './roadrunnerUi';
+import { ClipMark, LoadMark } from './RoadrunnerMarks';
 import PaperThumb from './PaperThumb';
+import PaperHelp from './PaperHelp';
+import { addPapers, namesOn, tidyPapers } from './papers';
 
-// The papers that go with a job: the signed POD, the CMR, the weighbridge ticket,
-// a photo of the delivery note with mud on it. Kept with the invoice so nobody has
-// to go looking through a phone's camera roll three weeks later.
+// ── THE PAPERS THAT GO WITH THE JOB ───────────────────────────────────────────
+// The signed POD, the CMR, the weighbridge ticket, a photograph of a delivery note with
+// mud on it. They stay on the invoice they belong to, in private storage, so nobody has to
+// go looking through a phone three weeks later.
 //
-// Two doors, because a driver at a gate does two different things: he photographs the
-// sheet in his hand, or he attaches the PDF the office already sent him.
+// This was two permanent buttons — "Photo" and "Attach a document" — which read as the same
+// control printed twice, and a third door in the paste-a-block box quietly attached the same
+// sheet again. So it is one door now, opened into the two things a driver actually does at a
+// gate: photograph the sheet in his hand, or attach the file the office sent him.
+//
+// And the papers are paper. A POD is a piece of paper on a dash, not a row in a list of
+// grey rectangles, so each one is drawn as a bone sheet with the ink on it and a lit edge
+// down its side — the same paper-and-ink the rest of the platform is printed in, sitting on
+// the dark of the cab where it belongs.
 const OFFSCREEN = {
   position: 'absolute',
   width: 1,
@@ -21,27 +31,95 @@ const OFFSCREEN = {
   pointerEvents: 'none',
 };
 
-export default function InvoiceDocuments({ documents, onChange }) {
-  const inputRef = useRef(null);
-  const cameraRef = useRef(null);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
+const shortDate = (iso) => {
+  if (!iso) return '';
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return '';
+  return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+};
 
-  const attach = async (files) => {
-    setError('');
+const door = {
+  flex: 1,
+  minWidth: 130,
+  display: 'inline-flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  gap: 8,
+  background: RR.bone,
+  color: RR.ink,
+  border: '1px solid rgba(26,22,18,0.18)',
+  borderRadius: 3,
+  padding: '13px 10px',
+  fontFamily: condensed,
+  fontSize: 14,
+  fontWeight: 700,
+  cursor: 'pointer',
+};
+
+const smallLink = {
+  background: 'transparent',
+  border: 'none',
+  padding: 0,
+  cursor: 'pointer',
+  fontFamily: mono,
+  fontSize: 9.5,
+  letterSpacing: '0.1em',
+  textTransform: 'uppercase',
+  color: RR.muted,
+};
+
+export default function InvoiceDocuments({ documents, onChange, invoice }) {
+  const fileRef = useRef(null);
+  const cameraRef = useRef(null);
+  const [choosing, setChoosing] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState('');
+  const [helpFor, setHelpFor] = useState(null);
+
+  const papers = tidyPapers(documents);
+
+  const attach = async (fileList) => {
+    const chosen = Array.from(fileList || []);
+    if (!chosen.length) return;
+    setNote('');
+    setChoosing(false);
+
+    // Turned away before it is uploaded, not after: a paper already on this invoice is
+    // already on this invoice, and a second copy of it helps nobody check anything.
+    const on = namesOn(papers);
+    const keep = [];
+    const already = [];
+    for (const file of chosen) {
+      const key = file.name.trim().toLowerCase();
+      if (on.has(key)) {
+        already.push(file.name);
+      } else {
+        on.add(key);
+        keep.push(file);
+      }
+    }
+    if (already.length) {
+      setNote(`${already.join(', ')} ${already.length === 1 ? 'is' : 'are'} already on here.`);
+    }
+    if (!keep.length) {
+      if (fileRef.current) fileRef.current.value = '';
+      if (cameraRef.current) cameraRef.current.value = '';
+      return;
+    }
+
     setBusy(true);
     try {
       const added = [];
-      for (const file of Array.from(files)) {
+      for (const file of keep) {
         const { file_uri } = await base44.integrations.Core.UploadPrivateFile({ file });
         added.push({ name: file.name, file_uri, added_on: new Date().toISOString() });
       }
-      onChange([...(documents || []), ...added]);
+      onChange(addPapers(papers, added).documents);
     } catch (e) {
-      setError('That one did not go up. Try it again.');
+      setNote('That one did not go up. Try it again.');
     } finally {
       setBusy(false);
-      if (inputRef.current) inputRef.current.value = '';
+      if (fileRef.current) fileRef.current.value = '';
       if (cameraRef.current) cameraRef.current.value = '';
     }
   };
@@ -55,107 +133,140 @@ export default function InvoiceDocuments({ documents, onChange }) {
     }
   };
 
-  const remove = (index) => onChange((documents || []).filter((_, i) => i !== index));
+  const remove = (doc) => {
+    if (helpFor === doc) setHelpFor(null);
+    onChange(papers.filter((paper) => paper !== doc));
+  };
 
   return (
     <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: 16 }}>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap', marginBottom: 11 }}>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, fontFamily: mono, fontSize: 9, letterSpacing: '0.16em', textTransform: 'uppercase', color: RR.amberDim }}>
           <ClipMark size={14} tone={RR.amberDim} />
           papers — POD, CMR, weighbridge
         </span>
-        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-          <button
-            type="button"
-            onClick={() => cameraRef.current?.click()}
-            disabled={busy}
-            style={{ ...btnQuiet, padding: '6px 11px', fontSize: 12 }}
-          >
-            <Camera size={13} /> Photo
-          </button>
-          <button
-            type="button"
-            onClick={() => inputRef.current?.click()}
-            disabled={busy}
-            style={{ ...btnQuiet, padding: '6px 11px', fontSize: 12 }}
-          >
-            <Plus size={13} /> {busy ? 'Uploading…' : 'Attach a document'}
-          </button>
-        </div>
-        {/* Not `hidden`. A display:none file input is refused by some phone browsers
-            when the tap comes from the button beside it, which is exactly how a driver
-            standing at a gate is trying to use it. Off-screen but present always works. */}
-        <input
-          ref={inputRef}
-          type="file"
-          multiple
-          accept="image/*,application/pdf"
-          onChange={(e) => e.target.files?.length && attach(e.target.files)}
-          style={OFFSCREEN}
-        />
-        {/* the camera straight out — a POD is photographed, not chosen from a folder */}
-        <input
-          ref={cameraRef}
-          type="file"
-          accept="image/*"
-          capture="environment"
-          onChange={(e) => e.target.files?.length && attach(e.target.files)}
-          style={OFFSCREEN}
-        />
+        <button
+          type="button"
+          onClick={() => setChoosing((open) => !open)}
+          disabled={busy}
+          style={{ ...btnAmber, padding: '8px 13px', fontSize: 12, display: 'inline-flex', alignItems: 'center', gap: 7, opacity: busy ? 0.7 : 1 }}
+        >
+          {busy ? (
+            <>
+              <LoadMark size={13} tone={RR.cab} /> putting it up…
+            </>
+          ) : (
+            <>
+              <Plus size={14} /> {choosing ? 'never mind' : 'add a paper'}
+            </>
+          )}
+        </button>
       </div>
 
-      {error ? (
-        <div style={{ fontSize: 12, color: '#E2602A', marginBottom: 8 }}>{error}</div>
+      {/* The two things a driver actually does, and only when he is doing them. */}
+      {choosing && !busy ? (
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7, marginBottom: 11 }}>
+          <button type="button" onClick={() => cameraRef.current?.click()} style={door}>
+            <Camera size={16} /> photograph it
+          </button>
+          <button type="button" onClick={() => fileRef.current?.click()} style={door}>
+            <Plus size={16} /> the file from the office
+          </button>
+        </div>
       ) : null}
 
-      {(documents || []).length === 0 ? (
-        <div style={{ fontSize: 12, color: RR.faint }}>
-          Nothing attached. Drop the signed POD on here and it stays with the invoice.
+      {/* Not `hidden`. A display:none file input is refused by some phone browsers when the
+          tap comes from the button beside it, which is exactly how a driver standing at a
+          gate is trying to use it. Off-screen but present always works. */}
+      <input
+        ref={fileRef}
+        type="file"
+        multiple
+        accept="image/*,application/pdf"
+        onChange={(e) => attach(e.target.files)}
+        style={OFFSCREEN}
+      />
+      <input
+        ref={cameraRef}
+        type="file"
+        accept="image/*"
+        capture="environment"
+        onChange={(e) => attach(e.target.files)}
+        style={OFFSCREEN}
+      />
+
+      {note ? (
+        <div style={{ fontSize: 12.5, color: RR.neon, marginBottom: 9, fontFamily: condensed }}>{note}</div>
+      ) : null}
+
+      {papers.length === 0 ? (
+        <div style={{ fontSize: 13, color: RR.faint, fontFamily: condensed, lineHeight: 1.5 }}>
+          Nothing on here yet. A POD photographed at the gate is worth more than a memory of it
+          three weeks later.
         </div>
       ) : (
-        <div style={{ display: 'grid', gap: 6 }}>
-          {(documents || []).map((doc, i) => (
-            <div
-              key={`${doc.file_uri}-${i}`}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: 10,
-                border: `1px solid ${RR.steel}`,
-                borderRadius: 4,
-                padding: '7px 10px',
-              }}
-            >
-              <PaperThumb doc={doc} />
-              <button
-                type="button"
-                onClick={() => open(doc)}
+        <div style={{ display: 'grid', gap: 7 }}>
+          {papers.map((doc) => (
+            <div key={doc.file_uri || doc.name}>
+              <div
                 style={{
-                  flex: 1,
-                  minWidth: 0,
-                  background: 'transparent',
-                  border: 'none',
-                  padding: 0,
-                  textAlign: 'left',
-                  cursor: 'pointer',
-                  color: RR.bone,
-                  fontFamily: mono,
-                  fontSize: 12,
-                  overflow: 'hidden',
-                  textOverflow: 'ellipsis',
-                  whiteSpace: 'nowrap',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 10,
+                  background: RR.bone,
+                  color: RR.ink,
+                  borderLeft: `3px solid ${RR.amber}`,
+                  borderRadius: 3,
+                  padding: '8px 10px',
+                  boxShadow: '0 1px 0 rgba(0,0,0,0.45), 0 8px 18px rgba(0,0,0,0.32)',
                 }}
               >
-                {doc.name}
-              </button>
-              <button
-                type="button"
-                onClick={() => remove(i)}
-                title="Remove this document"
-                style={{ background: 'transparent', border: 'none', color: RR.faint, cursor: 'pointer', padding: 3, lineHeight: 0 }}
-              >
-                <X size={13} />
-              </button>
+                <PaperThumb doc={doc} />
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div
+                    style={{
+                      fontFamily: condensed,
+                      fontSize: 14.5,
+                      fontWeight: 700,
+                      lineHeight: 1.25,
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
+                      whiteSpace: 'nowrap',
+                    }}
+                  >
+                    {doc.name}
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginTop: 4 }}>
+                    {shortDate(doc.added_on) ? (
+                      <span style={{ fontFamily: mono, fontSize: 9.5, letterSpacing: '0.1em', textTransform: 'uppercase', color: RR.muted }}>
+                        {shortDate(doc.added_on)}
+                      </span>
+                    ) : null}
+                    <button
+                      type="button"
+                      onClick={() => setHelpFor(helpFor === doc ? null : doc)}
+                      style={{ ...smallLink, color: RR.signRed, fontWeight: 700 }}
+                    >
+                      ask about it
+                    </button>
+                    <button type="button" onClick={() => open(doc)} style={smallLink}>
+                      open
+                    </button>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => remove(doc)}
+                  title="Take this paper off"
+                  style={{ background: 'transparent', border: 'none', color: RR.muted, cursor: 'pointer', padding: 4, lineHeight: 0 }}
+                >
+                  <X size={14} />
+                </button>
+              </div>
+
+              {helpFor === doc ? (
+                <PaperHelp doc={doc} invoice={invoice} onClose={() => setHelpFor(null)} />
+              ) : null}
             </div>
           ))}
         </div>
