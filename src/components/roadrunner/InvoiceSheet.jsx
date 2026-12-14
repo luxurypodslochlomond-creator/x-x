@@ -130,7 +130,12 @@ const InvoiceSheet = forwardRef(function InvoiceSheet({ invoice }, ref) {
             {jobs.map((job, i) => (
               <tr key={i}>
                 <td style={{ ...cell, fontFamily: mono, whiteSpace: 'nowrap' }}>{dateOf(job.date)}</td>
-                <td style={cell}>{job.description || ''}</td>
+                <td style={cell}>
+                  {job.description || ''}
+                  {job.goods ? (
+                    <div style={{ fontSize: 10, color: RR.muted, marginTop: 3, lineHeight: 1.4 }}>{job.goods}</div>
+                  ) : null}
+                </td>
                 <td style={numCell}>{job.quantity ?? ''}</td>
                 <td style={{ ...cell, color: RR.muted }}>{job.unit || ''}</td>
                 <td style={numCell}>{job.unit_price != null ? money(job.unit_price) : ''}</td>

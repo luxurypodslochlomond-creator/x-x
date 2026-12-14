@@ -23,7 +23,7 @@ const tinyLabel = {
   marginBottom: 4,
 };
 
-const blankJob = () => ({ date: '', description: '', quantity: 1, unit: 'loads', unit_price: 0 });
+const blankJob = () => ({ date: '', description: '', goods: '', quantity: 1, unit: 'loads', unit_price: 0 });
 
 export default function JobRows({ jobs, onChange, narrow }) {
   const [pasting, setPasting] = useState(false);
@@ -127,6 +127,12 @@ export default function JobRows({ jobs, onChange, narrow }) {
                 placeholder="what was done — Glasgow to Aberdeen, 2 loads"
                 style={{ ...field, fontSize: 13 }}
               />
+              <input
+                value={job.goods || ''}
+                onChange={(e) => set(i, { goods: e.target.value })}
+                placeholder="goods & customs — steel coil · T1 MRN…"
+                style={{ ...field, fontSize: 11 }}
+              />
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 8 }}>
                 <label>
                   <span style={tinyLabel}>qty</span>
@@ -163,9 +169,12 @@ export default function JobRows({ jobs, onChange, narrow }) {
       ) : (
         <div style={{ display: 'grid', gap: 8 }}>
           {jobs.map((job, i) => (
-            <div key={i} style={{ display: 'grid', gridTemplateColumns: '110px 1fr 60px 80px 90px 84px 32px', gap: 6, alignItems: 'center' }}>
+            <div key={i} style={{ display: 'grid', gridTemplateColumns: '110px 1fr 60px 80px 90px 84px 32px', gap: 6, alignItems: 'start' }}>
               <input value={job.date || ''} onChange={(e) => set(i, { date: e.target.value })} placeholder="date" style={{ ...field, fontSize: 12 }} />
-              <input value={job.description || ''} onChange={(e) => set(i, { description: e.target.value })} placeholder="what was done" style={{ ...field, fontSize: 13 }} />
+              <div style={{ display: 'grid', gap: 4 }}>
+                <input value={job.description || ''} onChange={(e) => set(i, { description: e.target.value })} placeholder="what was done" style={{ ...field, fontSize: 13 }} />
+                <input value={job.goods || ''} onChange={(e) => set(i, { goods: e.target.value })} placeholder="goods & customs — steel coil · T1 MRN…" style={{ ...field, fontSize: 11 }} />
+              </div>
               <input value={job.quantity ?? ''} onChange={(e) => set(i, { quantity: e.target.value })} inputMode="decimal" style={{ ...field, fontSize: 12, textAlign: 'right' }} />
               <input value={job.unit || ''} onChange={(e) => set(i, { unit: e.target.value })} placeholder="loads" style={{ ...field, fontSize: 12 }} />
               <input value={job.unit_price ?? ''} onChange={(e) => set(i, { unit_price: e.target.value })} inputMode="decimal" placeholder="rate" style={{ ...field, fontSize: 12, textAlign: 'right' }} />

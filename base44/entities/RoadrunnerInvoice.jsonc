@@ -47,6 +47,10 @@
             "type": "string",
             "description": "What was actually done \u2014 the load, the run, the collection \u2014 in plain words the customer will recognise."
           },
+          "goods": {
+            "type": "string",
+            "description": "What was on board, and the paperwork that carried it: the goods themselves, and the customs reference where the run crossed a border \u2014 a T1, an MRN, a CMR number. Printed underneath the job in smaller type, so the line says what was carried and what it travelled on, and nobody has to hunt for the declaration later. Left empty on the ordinary domestic run, which most of them are."
+          },
           "quantity": {
             "type": "number",
             "description": "How many of the thing: loads, hours, miles, tonnes."
