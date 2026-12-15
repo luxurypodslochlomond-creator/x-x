@@ -4,6 +4,7 @@ import { X, RotateCw, ZoomIn, ZoomOut, ExternalLink } from 'lucide-react';
 import { RR } from './roadrunnerBrand';
 import { condensed, mono } from './roadrunnerUi';
 import { paperKind } from './papers';
+import RoadrunnerWorking from './RoadrunnerWorking';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
 // ── A PAPER, HELD UP TO THE LIGHT ─────────────────────────────────────────────
@@ -150,9 +151,10 @@ export default function PaperViewer({ doc, invoice, onClose }) {
         {failed ? (
           <div style={{ fontFamily: condensed, fontSize: 13.5, color: RR.bone, lineHeight: 1.5 }}>{t('that paper would not open')}</div>
         ) : !url ? (
-          <div style={{ fontFamily: mono, fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'rgba(239,231,214,0.5)' }}>
-            {t('opening the paper…')}
-          </div>
+          // The book's own lit plate, not a grey line: a man waiting on a paper has to be
+          // able to tell it is coming rather than gone. Same lamp as every other wait in
+          // the book, so this one looks like the book and not like a browser.
+          <RoadrunnerWorking line={t('fetching the paper…')} note={t('out of the safe, and onto the screen')} />
         ) : isImage ? (
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100%' }}>
             <img

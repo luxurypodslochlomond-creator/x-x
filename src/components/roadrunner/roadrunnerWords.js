@@ -134,7 +134,8 @@ const words = [
   'Every ticket you save lands here by itself, with the PODs clipped to it and every version it has been through. There is nothing to file twice.',
   // The paper held up in the cab — the reader that replaced the second tab, which on a
   // phone was either blocked or opened somewhere a man then had to go and find.
-  'opening the paper…', 'that paper would not open', 'turn it', 'zoom', 'smaller',
+  'fetching the paper…', 'out of the safe, and onto the screen',
+  'that paper would not open', 'turn it', 'zoom', 'smaller',
   'open the original', 'load',
 ];
 export default words;
