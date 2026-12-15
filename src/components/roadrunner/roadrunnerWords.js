@@ -85,6 +85,8 @@ const words = [
   // translator, so it stayed in English in every tongue. Anything added to a screen
   // from here on goes on this list in the same breath, or it is a word that never
   // translates.
+  // The dash's own words: every door, and the one line that says what is behind it.
+  'the yard', 'what it is', 'every ticket', 'PODs, CMRs', 'ten plain lines', 'no name needed',
   'the papers', 'the money', 'the work', 'the card', 'the sheet', 'the ticket',
   'the archive — everything kept', 'the book, the papers and the money',
   'open the book', 'send the card', 'every load priced · out as a pdf',
