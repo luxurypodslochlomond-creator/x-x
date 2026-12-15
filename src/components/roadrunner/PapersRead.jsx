@@ -100,7 +100,12 @@ export default function PapersRead({ documents, invoice, onNotes, onClose }) {
   const keep = () => {
     if (!reading || !onNotes) return;
     const stamp = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-    const line = `${t('read from the papers, {date}', { date: stamp })}:\n${reading}`;
+    // ── IT SAYS WHO WROTE IT ──
+    // This reading is a machine's, and it goes on a document a man gets paid against. So it
+    // carries that on its own first line: not in small print, not in a footnote, but where
+    // the customer reading the invoice will see it. If it turns out to be wrong, the fault
+    // is visible on the paper rather than buried in it.
+    const line = `${t('read by machine from the papers on {date} — check it against the paper', { date: stamp })}:\n${reading}`;
     const existing = String(invoice?.notes || '').trim();
     onNotes(existing ? `${existing}\n\n${line}` : line);
     setKept(true);
