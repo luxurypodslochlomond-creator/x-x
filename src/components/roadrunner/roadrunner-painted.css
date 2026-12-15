@@ -145,10 +145,12 @@
 .rrf-native-footer { position: relative; display: grid; justify-items: center; gap: .62rem; margin: 0 auto; max-width: 1120px; padding: 1.4rem 1.4rem max(1.4rem, env(safe-area-inset-bottom)); border-top: 2px solid rgb(255 194 74 / .88); background: radial-gradient(120% 150% at 50% -20%, rgb(255 176 32 / .17), transparent 62%), linear-gradient(180deg, rgb(var(--record-red)) 0%, rgb(var(--record-red) / .9) 100%); box-shadow: 0 1px 0 rgb(255 240 201 / .18) inset, 0 -14px 34px rgb(179 38 30 / .22); text-align: center; }
 /* The maker's mark, exactly as it stands over the doors: the bird and the name in the same
    hand, so the top and the bottom of the product are visibly one object. */
-/* The lid has no lockup and no plate on it any more: the bird and the name are over the top
-   of the page, and the share is up there with them. What is left is who it belongs to and
-   who made it — which is the whole job of a foot. */
+/* The lid carries the name and nothing else of the mark: no bird, no plate, no share — the
+   bird stands over the doors at the top, the share is up there with the horn, and down here
+   is the name lettered the same hand plus who it belongs to and who made it. The bird twice
+   on one sheet is wallpaper; the name at the foot is a signature. */
 .rrf-foot-private { margin: 0; font-size: .66rem; line-height: 1.55; color: rgb(245 242 234 / .82); }
+.rrf-foot-name { font-size: 1.34rem; line-height: 1; color: rgb(255 240 201); text-shadow: 0 0 18px rgb(255 176 32 / .34), 0 1px 0 rgb(0 0 0 / .35); }
 .rrf-production { font-size: .56rem; letter-spacing: .2em; text-transform: uppercase; color: rgb(255 240 201 / .84); }
 .rrf-painted-shell :is(a, button):focus-visible { outline: 2px solid rgb(var(--record-red)); outline-offset: 4px; }
 .rrf-painted-shell :is(a, button):active { opacity: .72; }

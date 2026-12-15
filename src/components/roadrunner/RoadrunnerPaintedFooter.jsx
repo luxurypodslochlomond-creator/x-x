@@ -19,6 +19,11 @@ export default function RoadrunnerPaintedFooter({ card = false }) {
     <footer className="rrf-native-footer">
       {card ? <p className="rrf-foot-private">{t('private to the haulier whose book it is')}</p> : null}
 
+      {/* The name, lettered, with no bird beside it. A lid that says nothing at all reads as
+          a page that failed to finish; the bird over the top of the page is the mark, and the
+          name at the foot is the signature. */}
+      <span className="rrf-foot-name rrf-western">{t('Roadrunner')}</span>
+
       <span className="rrf-production">
         <span aria-hidden="true">©</span> Coolasfuck Cowboy Production<span aria-hidden="true">™</span>
       </span>
