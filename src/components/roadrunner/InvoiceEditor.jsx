@@ -35,6 +35,16 @@ function Field({ name, value, onChange, type = 'text', placeholder, rows, wide }
   );
 }
 
+// ── THE ORDER A MAN ACTUALLY WORKS IN ─────────────────────────────────────────
+// The editor used to open with eight boxes: invoice number, their ref, issued, due,
+// customer, their email, VAT, status, then the address — and the two doors a driver
+// actually uses at a gate, photograph it and office file, were below all of it. On a phone
+// that is a screen of questions before the one thing he came to do.
+//
+// So the sheet now reads in the order the job happens: the paper goes in first (it is in his
+// hand, and the reading of it fills in the rest), then the work, then who it is for, then
+// how to pay. Nothing has been removed and nothing new is asked for — it is the same sheet,
+// put down in the order a haulier does it.
 export default function InvoiceEditor({ draft, onChange, narrow }) {
   const { t } = useRoadrunnerLanguage();
   const set = (patch) => onChange({ ...draft, ...patch });
@@ -42,42 +52,16 @@ export default function InvoiceEditor({ draft, onChange, narrow }) {
 
   return (
     <div style={{ display: 'grid', gap: 16 }}>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12 }}>
-        <Field name="invoice number" value={draft.invoice_number} onChange={(v) => set({ invoice_number: v })} />
-        <Field name="their ref" value={draft.customer_ref} onChange={(v) => set({ customer_ref: v })} placeholder="PO or job no." />
-        <Field name="issued" type="date" value={draft.issued_on} onChange={(v) => set({ issued_on: v })} />
-        <Field name="due" type="date" value={draft.due_on} onChange={(v) => set({ due_on: v })} />
-      </div>
-
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12 }}>
-        <Field name="customer" value={draft.customer_name} onChange={(v) => set({ customer_name: v })} placeholder="who owes it" />
-        <Field name="their email" type="email" value={draft.customer_email} onChange={(v) => set({ customer_email: v })} />
-        <Field name="vat %" value={draft.vat_rate} onChange={(v) => set({ vat_rate: v })} placeholder="20" />
-        <label style={{ display: 'block' }}>
-          <span style={{ ...labelStyle, display: 'block', marginBottom: 6 }}>{t('status')}</span>
-          <select value={draft.status || 'draft'} onChange={(e) => set({ status: e.target.value })} style={field}>
-            <option value="draft">{t('Draft')}</option>
-            <option value="sent">{t('Sent')}</option>
-            <option value="paid">{t('Paid')}</option>
-          </select>
-        </label>
-      </div>
-
-      <Field
-        name="billing address"
-        value={draft.customer_address}
-        onChange={(v) => set({ customer_address: v })}
-        rows={3}
-        wide
-        placeholder={'Unit 4, Industrial Estate\nAberdeen AB12 3CD'}
+      {/* The paper first: shoot the POD at the gate, or take the file the office sent. */}
+      <InvoiceDocuments
+        documents={draft.documents || []}
+        jobs={draft.jobs || []}
+        invoice={draft}
+        onChange={(documents) => set({ documents })}
+        onNotes={(notes) => set({ notes })}
       />
 
-      {/* The door where he says what he wants in his own words. It proposes; it never
-          changes anything on its own — the press is his. */}
-      <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: 16 }}>
-        <AskTheBook draft={draft} onChange={onChange} />
-      </div>
-
+      {/* Then the work the paper proves. */}
       <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: 16 }}>
         <JobRows
           jobs={draft.jobs || []}
@@ -87,13 +71,44 @@ export default function InvoiceEditor({ draft, onChange, narrow }) {
         />
       </div>
 
-      <InvoiceDocuments
-        documents={draft.documents || []}
-        jobs={draft.jobs || []}
-        invoice={draft}
-        onChange={(documents) => set({ documents })}
-        onNotes={(notes) => set({ notes })}
-      />
+      {/* Then the ticket itself. */}
+      <div style={{ display: 'grid', gap: 16, borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: 16 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12 }}>
+          <Field name="invoice number" value={draft.invoice_number} onChange={(v) => set({ invoice_number: v })} />
+          <Field name="their ref" value={draft.customer_ref} onChange={(v) => set({ customer_ref: v })} placeholder="PO or job no." />
+          <Field name="issued" type="date" value={draft.issued_on} onChange={(v) => set({ issued_on: v })} />
+          <Field name="due" type="date" value={draft.due_on} onChange={(v) => set({ due_on: v })} />
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12 }}>
+          <Field name="customer" value={draft.customer_name} onChange={(v) => set({ customer_name: v })} placeholder="who owes it" />
+          <Field name="their email" type="email" value={draft.customer_email} onChange={(v) => set({ customer_email: v })} />
+          <Field name="vat %" value={draft.vat_rate} onChange={(v) => set({ vat_rate: v })} placeholder="20" />
+          <label style={{ display: 'block' }}>
+            <span style={{ ...labelStyle, display: 'block', marginBottom: 6 }}>{t('status')}</span>
+            <select value={draft.status || 'draft'} onChange={(e) => set({ status: e.target.value })} style={field}>
+              <option value="draft">{t('Draft')}</option>
+              <option value="sent">{t('Sent')}</option>
+              <option value="paid">{t('Paid')}</option>
+            </select>
+          </label>
+        </div>
+
+        <Field
+          name="billing address"
+          value={draft.customer_address}
+          onChange={(v) => set({ customer_address: v })}
+          rows={3}
+          wide
+          placeholder={'Unit 4, Industrial Estate\nAberdeen AB12 3CD'}
+        />
+      </div>
+
+      {/* The door where he says what he wants in his own words. It proposes; it never
+          changes anything on its own — the press is his. */}
+      <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: 16 }}>
+        <AskTheBook draft={draft} onChange={onChange} />
+      </div>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: narrow ? 12 : 22, fontFamily: 'ui-monospace, monospace', fontSize: 13 }}>
         <span style={{ color: RR.dim }}>{t('subtotal')} {money(totals.subtotal)}</span>
