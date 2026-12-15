@@ -117,10 +117,17 @@
 .rrf-word-kept h2 { margin: 0 0 .5rem; font-size: 1.35rem; }
 .rrf-word-kept p { margin: 0 0 1rem; line-height: 1.65; }
 .rrf-word-again { min-height: 48px; padding: .5rem 0; border: 0; background: transparent; color: rgb(var(--record-red)); font-size: .85rem; text-decoration: underline; cursor: pointer; }
-/* The foot carries no doors and no second menu: every door is on the dash. It says whose
-   production this is, once, quietly, like a name stamp on the back of a painting. */
-.rrf-native-footer { display: block; margin: 0 auto; max-width: 1120px; border-top: 1px solid rgb(var(--record-ink) / .14); padding: 1.15rem 1.4rem max(1.2rem, env(safe-area-inset-bottom)); text-align: center; }
-.rrf-production { font-size: .56rem; letter-spacing: .18em; text-transform: uppercase; color: rgb(var(--record-muted)); }
+/* ── THE BOOT LID ────────────────────────────────────────────────────────────
+   The foot is the back of the motor, not a footnote. Same dark plate and same warm tube
+   line as the sign at the top, the bird standing over the name, and the production
+   stamped in cream the way a signwriter finishes the tail of a livery — so a man who has
+   scrolled to the bottom of the book is still standing in the same yard he came in by.
+   No doors, no second menu: every door is on the dash, and the only thing down here is
+   whose production this is. */
+.rrf-native-footer { position: relative; display: grid; justify-items: center; gap: .55rem; margin: 2rem auto 0; max-width: 1120px; padding: 1.5rem 1.4rem max(1.5rem, env(safe-area-inset-bottom)); border-top: 1px solid rgb(var(--rr-cream) / .18); border-radius: 4px 4px 0 0; background: radial-gradient(120% 160% at 50% -30%, rgb(var(--rr-ember) / .22), transparent 60%), linear-gradient(180deg, #2b2620, rgb(var(--rr-cab)) 72%); box-shadow: 0 1px 0 rgb(255 255 255 / .08) inset; text-align: center; }
+.rrf-native-footer::before { content: ''; position: absolute; top: -2px; left: 12%; right: 12%; height: 2px; background: linear-gradient(90deg, transparent, rgb(var(--rr-ember) / .6) 30%, rgb(var(--rr-ember) / .6) 70%, transparent); }
+.rrf-footer-bird { display: block; color: #FFC24A; filter: drop-shadow(0 0 8px rgb(255 176 32 / .45)); }
+.rrf-production { font-size: .57rem; letter-spacing: .2em; text-transform: uppercase; color: rgb(var(--rr-cream) / .86); }
 .rrf-painted-shell :is(a, button):focus-visible { outline: 2px solid rgb(var(--record-red)); outline-offset: 4px; }
 .rrf-painted-shell :is(a, button):active { opacity: .72; }
 .rrf-native-install { background: rgb(var(--record-bone)) !important; border-color: rgb(var(--record-ink) / .14) !important; }
@@ -140,7 +147,7 @@
 @media (min-width: 900px) {
   .rrf-native-header { padding-block: .7rem; }
   .rrf-identity .rrf-western { font-size: 1.9rem; }
-  .rrf-yard-rail { grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 1060px; margin-inline: auto; }
+  .rrf-yard-rail { max-width: 1060px; margin-inline: auto; }
   .rrf-yard-rail a { min-height: 70px; gap: .18rem; }
   .rrf-yard-label { font-size: .64rem; }
   .rrf-yard-gloss { font-size: .56rem; }
@@ -149,5 +156,5 @@
   .rrf-workbench { margin-top: 0; padding-inline: 0; }
   .rrf-purpose { font-size: 1rem; line-height: 1.7; margin-bottom: 1.5rem; }
   .rr-sign { min-height: 74px; }
-  .rrf-native-footer { font-size: .7rem; }
+  .rrf-production { font-size: .62rem; }
 }
