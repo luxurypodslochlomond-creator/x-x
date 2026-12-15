@@ -198,6 +198,21 @@
 #root .rr-painted-share-controls button:last-child { background: transparent !important; border-color: rgb(var(--record-ink) / .42) !important; color: rgb(var(--record-ink)) !important; box-shadow: none !important; }
 #root .rr-painted-share-loading { color: rgb(var(--record-muted)) !important; text-align: center; }
 @media (max-width: 359px) { .rrf-yard-rail a { font-size: .58rem; } .rrf-native-header { gap: .3rem; padding-inline: .8rem; } .rrf-header-controls { gap: 0; } .rrf-workbench { padding-inline: 1rem; } }
+/* ── THE STRAPLINE HAS TO BE READ TO THE END ─────────────────────────────────
+   Brian, 15 December, looking at a phone: "why can't see tagline what is tagline bro?"
+   He could not read it because he could not finish it — on a 393 glass the three words
+   ran under the horn and were cut off at the edge of the screen, leaving "every load ·
+   every paper · e" and no way to know what the third thing was. A strapline you cannot
+   finish reading is worse than no strapline at all.
+
+   The horn, the tongue and the share are three drawn marks and they are not moving, so
+   the words give instead: the type tightens to fit the glass it is actually on, and if a
+   longer tongue still cannot make one line it takes a second rather than losing its last
+   word. On a wide screen nothing changes — it is one line, wide-tracked, as painted. */
+@media (max-width: 430px) {
+  .rrf-tagline { font-size: .47rem; letter-spacing: .055em; white-space: normal; line-height: 1.45; text-wrap: balance; }
+  .rrf-identity-words { gap: .22rem; }
+}
 @media (min-width: 900px) {
   .rrf-native-header { padding-block: .7rem; }
   .rrf-identity .rrf-western { font-size: 1.9rem; }
