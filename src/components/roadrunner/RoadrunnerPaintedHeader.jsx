@@ -1,6 +1,8 @@
-import React, { Suspense } from 'react';
+import React, { Suspense, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import useTruckHorn from '@/hooks/useTruckHorn';
+import { ShareMark } from '@/components/roadrunner/RoadrunnerMarks';
+import RoadrunnerShare from '@/components/roadrunner/RoadrunnerShare';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import RoadrunnerBird, { birdViewBox } from '@/components/roadrunner/RoadrunnerBird';
 import { YARD_DOORS } from '@/components/roadrunner/roadrunnerDoors';
@@ -22,6 +24,7 @@ export default function RoadrunnerPaintedHeader({ title = false, current }) {
   const { t } = useRoadrunnerLanguage();
   const honk = useTruckHorn();
   const { pathname } = useLocation();
+  const [shareOpen, setShareOpen] = useState(false);
   const Name = title ? 'h1' : 'span';
   return (
     <header className="rrf-yard-head">
@@ -46,6 +49,23 @@ export default function RoadrunnerPaintedHeader({ title = false, current }) {
             <svg width="23" height="23" viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h7l7-5v14l-7-5H4zM8 16v5h4v-4M22 10q4 4 0 8M22 6l2-2M22 22l2 2" /></svg>
           </button>
           <Suspense fallback={<span className="rrf-language-space" />}><LanguageButton tone="paper" size={23} /></Suspense>
+          {/* ── THE SHARE CAME UP TO THE SIGN ────────────────────────────────────
+              Brian, 15 December: the card's button sat in the lid looking like a button
+              from an older website. A plate in a band of colour is the one thing on this
+              page that is not a mark, and the yard is the page you send — so the share is
+              a third drawn mark in the masthead, beside the horn and the tongue, and the
+              lid goes back to being a lid. Yard only: the card belongs to the yard. */}
+          {title ? (
+            <button
+              type="button"
+              onClick={() => setShareOpen(true)}
+              aria-label={t('send the card')}
+              title={t('send the card')}
+              className="rrf-head-share"
+            >
+              <ShareMark size={22} tone="currentColor" />
+            </button>
+          ) : null}
         </div>
       </div>
       <nav className="rrf-yard-rail" aria-label={t('the yard')}>
@@ -60,6 +80,8 @@ export default function RoadrunnerPaintedHeader({ title = false, current }) {
           );
         })}
       </nav>
+
+      {title ? <RoadrunnerShare open={shareOpen} onClose={() => setShareOpen(false)} painted /> : null}
     </header>
   );
 }

@@ -37,9 +37,21 @@
 // 4:5 — the shape it actually hangs in — so what was painted is what is on the wall, on a
 // phone and on a desk, with no crop at all.
 //
-// The two previous paintings are kept below, commented, because a taste call is his and not
-// mine: one line swapped back and the yard is exactly as it was.
+// ── GO SIX: THE WHEELS WERE THE TELL ───────────────────────────────────────
+// Brian, 15 December, straight after go five: "wheels not custom in this truck, not beefy
+// enough". That is the difference between a lorry that has been painted black and a lorry
+// somebody has built. A stealth cab on ordinary wheels is a van in a suit — the stance and
+// the rubber are the whole argument, and on a picture seen at four hundred pixels wide the
+// wheels are doing more of the talking than the paint is.
+//
+// So the wheels lead now: fat deep-dish rims, wide low rubber, flared arches, a low stance,
+// and the near front wheel turned into the light so the dish reads. Nothing else about the
+// picture changed — the stealth reduction of go five is kept, because that was right.
+//
+// The three previous paintings are kept below, commented, because a taste call is his and
+// not mine: one line swapped back and the yard is exactly as it was.
 // https://media.base44.com/images/public/6889f31e76713b9cd47e043c/e5a63bd884390b0c290ded7127a7902d_generated_image.png
 // https://media.base44.com/images/public/6889f31e76713b9cd47e043c/5531699b68eb970086c8a47b0659bc92_generated_image.png
-export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/af7da80c0b6a8c8a02d4495f5cee9fbe_generated_image.png';
-export const ROADRUNNER_PAINTING_ALT = 'A bold hot-rod oil painting of a custom stealth-black cab-over lorry bursting out toward the right at speed — matte black paint, one thin amber coachline along the flank, a single lit roof light bar, twin stacks and a low ember streak on the road — with a grinning cartoon roadrunner sprinting ahead of it, against snow-capped mountains under a cold starry night sky.';
+// https://media.base44.com/images/public/6889f31e76713b9cd47e043c/af7da80c0b6a8c8a02d4495f5cee9fbe_generated_image.png
+export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/0124e38a411156f170fca097689235fc_generated_image.png';
+export const ROADRUNNER_PAINTING_ALT = 'A bold hot-rod oil painting of a custom stealth-black cab-over lorry bursting out toward the right at speed — matte black paint, huge fat deep-dish custom wheels with wide low tyres and flared arches, one thin amber coachline along the flank, a single lit roof light bar, twin stacks and a low ember streak on the road — with a grinning cartoon roadrunner sprinting ahead of it, against snow-capped mountains under a cold starry night sky.';

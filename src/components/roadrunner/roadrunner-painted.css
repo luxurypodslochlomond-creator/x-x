@@ -81,7 +81,7 @@
 .rrf-yard-rail a.is-here svg { color: #FFF6DA; filter: drop-shadow(0 0 6px rgb(255 176 32 / .95)); }
 .rrf-yard-rail a.is-here .rrf-yard-label { color: #FFF6DA; }
 .rrf-header-controls { display: flex; gap: .5rem; align-items: center; flex: 0 0 auto; }
-.rrf-horn { display: grid; place-items: center; min-width: 44px; min-height: 44px; border: 0; background: transparent; color: rgb(var(--rr-ember)); cursor: pointer; }
+.rrf-horn, .rrf-head-share { display: grid; place-items: center; min-width: 44px; min-height: 44px; border: 0; background: transparent; color: rgb(var(--rr-ember)); cursor: pointer; }
 .rrf-language-space { display: block; width: 44px; height: 44px; }
 .rrf-painted-front { max-width: 580px; margin: 0 auto; }
 .rrf-painted-cover { position: relative; isolation: isolate; margin: 0; }
@@ -145,12 +145,10 @@
 .rrf-native-footer { position: relative; display: grid; justify-items: center; gap: .62rem; margin: 0 auto; max-width: 1120px; padding: 1.4rem 1.4rem max(1.4rem, env(safe-area-inset-bottom)); border-top: 2px solid rgb(255 194 74 / .88); background: radial-gradient(120% 150% at 50% -20%, rgb(255 176 32 / .17), transparent 62%), linear-gradient(180deg, rgb(var(--record-red)) 0%, rgb(var(--record-red) / .9) 100%); box-shadow: 0 1px 0 rgb(255 240 201 / .18) inset, 0 -14px 34px rgb(179 38 30 / .22); text-align: center; }
 /* The maker's mark, exactly as it stands over the doors: the bird and the name in the same
    hand, so the top and the bottom of the product are visibly one object. */
-.rrf-foot-lockup { display: inline-flex; align-items: center; gap: .5rem; color: rgb(255 240 201); }
-.rrf-foot-name { font-size: 1.32rem; line-height: 1; color: rgb(255 240 201); text-shadow: 0 0 18px rgb(255 176 32 / .38), 0 1px 0 rgb(0 0 0 / .35); }
+/* The lid has no lockup and no plate on it any more: the bird and the name are over the top
+   of the page, and the share is up there with them. What is left is who it belongs to and
+   who made it — which is the whole job of a foot. */
 .rrf-foot-private { margin: 0; font-size: .66rem; line-height: 1.55; color: rgb(245 242 234 / .82); }
-.rrf-foot-share { display: inline-flex; align-items: center; justify-content: center; gap: .48rem; min-height: 46px; padding: .5rem 1.05rem; border: 1px solid rgb(255 240 201 / .55); border-radius: 4px; background: rgb(8 7 12 / .24); color: rgb(255 240 201); font-size: .78rem; font-weight: 700; letter-spacing: .03em; cursor: pointer; -webkit-tap-highlight-color: transparent; box-shadow: 0 1px 0 rgb(255 255 255 / .12) inset; }
-.rrf-foot-share:active { transform: translateY(1px); }
-.rrf-foot-share:focus-visible { outline: 2px solid rgb(255 240 201); outline-offset: 3px; }
 .rrf-production { font-size: .56rem; letter-spacing: .2em; text-transform: uppercase; color: rgb(255 240 201 / .84); }
 .rrf-painted-shell :is(a, button):focus-visible { outline: 2px solid rgb(var(--record-red)); outline-offset: 4px; }
 .rrf-painted-shell :is(a, button):active { opacity: .72; }
@@ -165,9 +163,16 @@
 .rr-painted-share-sheet { width: 100%; background: rgb(var(--record-paper)); color: rgb(var(--record-ink)); border-radius: 22px; padding: 1.15rem; max-height: calc(100dvh - 36px); overflow-y: auto; }
 #root .rr-painted-share-sheet > div:first-child > span { color: rgb(var(--record-muted)) !important; letter-spacing: .04em !important; }
 #root .rr-painted-share-sheet img { border: 0 !important; border-radius: 5px; max-height: 58dvh; width: auto !important; max-width: 100%; margin-inline: auto; }
-#root .rr-painted-share-sheet button { min-height: 44px; color: rgb(var(--record-ink)) !important; font-size: .85rem !important; text-transform: none !important; letter-spacing: 0 !important; border-color: rgb(var(--record-ink) / .2) !important; box-shadow: none !important; border-radius: 12px !important; background: transparent !important; }
-#root .rr-painted-share-controls button:first-child { background: rgb(var(--rr-cab)) !important; border-color: rgb(var(--rr-cream) / .3) !important; color: rgb(255 240 201) !important; }
-.rr-painted-share-controls button > span[aria-hidden] { display: none; }
+/* The close is the only bare button in the sheet. */
+#root .rr-painted-share-sheet > div:first-child button { min-height: 44px; background: transparent !important; border: 0 !important; box-shadow: none !important; color: rgb(var(--record-muted)) !important; }
+/* ── THE TWO ACTIONS ARE PLATES OFF THE MOTOR ────────────────────────────────
+   They were flattened into rounded web buttons so they would not fight the paper, and that
+   is exactly what made them look old: everything else in this product is a plate with a
+   heavy edge, a rivet at each end and condensed capitals on it. The one that sends the card
+   is a lit plate on the cab; the one that keeps it is a plain plate on the paper. */
+#root .rr-painted-share-controls button { min-height: 48px; border-radius: 3px !important; border-width: 2px !important; font-size: .78rem !important; text-transform: uppercase !important; letter-spacing: .14em !important; }
+#root .rr-painted-share-controls button:first-child { background: rgb(var(--rr-cab)) !important; border-color: rgb(255 176 32 / .78) !important; color: rgb(255 240 201) !important; box-shadow: 0 0 18px rgb(255 176 32 / .22) inset !important; }
+#root .rr-painted-share-controls button:last-child { background: transparent !important; border-color: rgb(var(--record-ink) / .42) !important; color: rgb(var(--record-ink)) !important; box-shadow: none !important; }
 #root .rr-painted-share-loading { color: rgb(var(--record-muted)) !important; text-align: center; }
 @media (max-width: 359px) { .rrf-yard-rail a { font-size: .58rem; } .rrf-native-header { gap: .3rem; padding-inline: .8rem; } .rrf-header-controls { gap: 0; } .rrf-workbench { padding-inline: 1rem; } }
 @media (min-width: 900px) {
