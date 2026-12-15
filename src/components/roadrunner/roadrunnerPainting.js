@@ -49,6 +49,30 @@
 // the matte black, the single amber coachline, the one roof light and the snow are all go
 // five's, because those were right the first time.
 //
+// ── GO FOURTEEN: THE BIRD WAS A STICKER, AND THAT WAS THE FAULT ────────────
+// Brian, 15 December: "sorry roadrunner looks weird now bri can you think about this please?"
+//
+// He was right, and thinking about it properly gives one answer rather than another try: the
+// fault was never the bird's colours. It was that there were two mediums on one canvas. A flat
+// graphic with a heavy contour and a white halo, laid on top of a wet oil painting, is a sticker
+// — and a sticker always looks like a sticker, no matter how good the bird in it is. The white
+// outline was the give-away: it separated the bird from the world instead of putting it in it.
+//
+// So the bird is painted now, not pasted. Same loaded brush, same cold blue-hour light, the same
+// amber off the lamps catching a rim along its back. Its edges break up and feather into the
+// spray and the wet air instead of ending in a line, and the streaked feathers are three or four
+// confident strokes rather than a pattern. The colours stay the real roadrunner's — sandy ochre,
+// umber bars, black crest, yellow eye with the blue and red behind it — because that part was
+// never wrong.
+//
+// The flames are painted too. Same wet brush, ragged smeared tongues of amber and orange tearing
+// backwards off the tail, thinning into the road spray, throwing real glow onto the wet tarmac.
+// A printed flame on a painted road reads as a cartoon; a painted flame on a painted road reads
+// as speed.
+//
+// The rule this leaves behind, worth keeping: on this canvas everything is painted, including the
+// joke. The moment one element is a graphic, the painting stops being a painting.
+//
 // ── GO THIRTEEN: THE SIXTEEN-LITRE V8, AND HANES'S SWIRL ───────────────────
 // Brian, 15 December: "V8 16 liter best scania bri and can custom coolasfuck hanes said he
 // loved swirl about that bri."
@@ -193,5 +217,5 @@
 // https://media.base44.com/images/public/6889f31e76713b9cd47e043c/5531699b68eb970086c8a47b0659bc92_generated_image.png
 // https://media.base44.com/images/public/6889f31e76713b9cd47e043c/af7da80c0b6a8c8a02d4495f5cee9fbe_generated_image.png
 // https://media.base44.com/images/public/6889f31e76713b9cd47e043c/0124e38a411156f170fca097689235fc_generated_image.png
-export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/e2f91faa6f8495aecb0f8b2616832a5a_generated_image.png';
-export const ROADRUNNER_PAINTING_ALT = 'A dynamic oil painting of a custom stealth-black sixteen-litre V8 cab-over lorry driving left to right on a wet road beside Loch Lomond at blue hour — wide deep grille with fine slats and a small chrome V8 mark, a fine amber pinstripe swirl curling on the cab shoulder and tapering back down the flank, matte black forged ten-hole alloys with a machined lip on premium low-profile tyres, twin large chrome stacks, the front number plate reading ROADRUNNER19, headlamps blazing and the amber marker lamps lit, a driver in a flat cap visible through the windscreen with a paper cup on the lit dash, and a flat poster-style roadrunner in its true colours — sandy ochre body, dark streak bars, black crest, yellow eye with the blue and red patch behind it — bursting round the lorry with flat orange flames trailing off its heels, the loch and snow-dusted hills dragged into motion behind.';
+export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/550ab7ae2c3d818f2999163316b0ff77_generated_image.png';
+export const ROADRUNNER_PAINTING_ALT =   'A dynamic oil painting of a custom stealth-black sixteen-litre V8 cab-over lorry driving left to right on a wet road beside Loch Lomond at blue hour — wide slatted grille with a small chrome V8 mark, a fine amber pinstripe swirl curling on the cab shoulder and tapering back down the flank, matte black forged ten-hole alloys with a machined lip on premium low-profile tyres, twin chrome stacks, the front number plate reading ROADRUNNER19, headlamps blazing and the amber marker lamps lit, a driver in a flat cap visible through the windscreen with a paper cup on the lit dash, and a roadrunner painted into the same canvas in its true colours — sandy ochre, umber bars, black crest, yellow eye — bursting round the lorry with painted flames smearing back off its heels, the loch and snow-dusted hills dragged into motion behind.';
