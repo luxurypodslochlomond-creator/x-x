@@ -136,9 +136,18 @@
 .rrf-word-field { display: grid; gap: .25rem; }
 .rrf-word-field > span { font-size: .8rem; font-weight: 700; }
 .rrf-word-field > em { font-size: .73rem; font-style: normal; color: rgb(var(--record-muted)); }
-.rrf-word-field :is(input, textarea) { width: 100%; min-height: 44px; padding: .5rem 0; border: 0; border-bottom: 1px solid rgb(var(--record-ink) / .26); border-radius: 0; background: transparent; color: rgb(var(--record-ink)); font: inherit; font-size: 16px; }
+/* ── A PLACE YOU CAN SEE YOU CAN WRITE IN ────────────────────────────────────
+   The fields on this page were a ruled line and nothing else — no box, no fill — which
+   reads beautifully in a book and reads like a broken page on a phone. Brian, 15 December:
+   "your say doesn't work". He was not being told it did not work: he was looking at seven
+   labels with nothing under them, on paper, with nothing to tap. So a field is a sheet of
+   white paper laid on the page, with a hairline round it and an ember rule under the words
+   as they are written. The same ruled-line idea, given a visible edge so a man can see
+   where his sentence goes before he has written any of it. */
+.rrf-word-field :is(input, textarea) { width: 100%; min-height: 46px; padding: .68rem .78rem; border: 1px solid rgb(var(--record-ink) / .2); border-bottom: 2px solid rgb(var(--rr-ember) / .55); border-radius: 2px; background: rgb(255 255 255 / .8); color: rgb(var(--record-ink)); font: inherit; font-size: 16px; }
 .rrf-word-field textarea { min-height: 8.5rem; resize: vertical; line-height: 1.6; }
-.rrf-word-field :is(input, textarea):focus { outline: none; border-bottom-color: rgb(var(--record-red)); }
+.rrf-word-field :is(input, textarea)::placeholder { color: rgb(var(--record-muted) / .7); }
+.rrf-word-field :is(input, textarea):focus { outline: none; border-color: rgb(var(--rr-ember) / .7); background: #fff; box-shadow: 0 0 0 3px rgb(var(--rr-ember) / .12); }
 .rrf-word-error { margin: 0; font-size: .82rem; color: rgb(var(--record-red)); }
 /* The same plate as the door into the book, so sending a page and opening the book are
    visibly the same act: you press a lit sign, not a coloured rectangle. */

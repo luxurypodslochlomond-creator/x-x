@@ -98,25 +98,26 @@ export default function RoadrunnerTerms() {
   const { t } = useRoadrunnerLanguage();
 
   return (
-    <div style={{ maxWidth: 720, margin: '0 auto', padding: narrow ? '20px 15px 44px' : '34px 18px 70px' }}>
+    <div style={{ maxWidth: 720, margin: '0 auto', padding: narrow ? '20px 15px 44px' : '34px 18px 70px', color: RR.ink }}>
       {/* ── THE HEAD ── */}
       <RoadrunnerPageHead
+        tone="paper"
         Mark={LockMark}
         title="the rules"
         standfirst="Thirteen lines, none of them a trap. Written the way we would say it down the phone, not the way a lawyer would bury it. If a line here does not sit right with you, say so and we will change it."
       />
 
-      <div style={{ height: 1, background: RR.neon, opacity: 0.85, boxShadow: `0 0 8px ${RR.glow}, 0 0 22px ${RR.glowWide}`, marginBottom: narrow ? 20 : 26 }} />
+      <div style={{ height: 1, background: RR.birdEmber, opacity: 0.5, marginBottom: narrow ? 20 : 26 }} />
 
       {/* ── THE TEN, ON ONE RULE ── */}
-      <div style={{ borderLeft: `2px solid ${RR.steel}`, paddingLeft: narrow ? 14 : 22 }}>
+      <div style={{ borderLeft: `2px solid ${RR.hair}`, paddingLeft: narrow ? 14 : 22 }}>
         {rules.map((rule, i) => (
           <div
             key={rule.title}
             style={{
               paddingTop: i === 0 ? 0 : narrow ? 22 : 26,
               paddingBottom: i === rules.length - 1 ? 0 : narrow ? 22 : 26,
-              borderBottom: i === rules.length - 1 ? 'none' : `1px solid rgba(255,255,255,0.07)`,
+              borderBottom: i === rules.length - 1 ? 'none' : `1px solid rgba(18,19,15,0.10)`,
             }}
           >
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: narrow ? 9 : 13 }}>
@@ -125,10 +126,9 @@ export default function RoadrunnerTerms() {
                   flexShrink: 0,
                   display: 'inline-flex',
                   marginTop: 1,
-                  filter: `drop-shadow(0 0 7px ${RR.amberGlow})`,
                 }}
               >
-                {React.createElement(MARKS[i] || BookMark, { size: narrow ? 17 : 19, tone: RR.amber })}
+                {React.createElement(MARKS[i] || BookMark, { size: narrow ? 17 : 19, tone: RR.birdEmber })}
               </span>
               <span
                 style={{
@@ -138,7 +138,7 @@ export default function RoadrunnerTerms() {
                   letterSpacing: '0.04em',
                   textTransform: 'uppercase',
                   lineHeight: 1.25,
-                  color: RR.bone,
+                  color: RR.ink,
                 }}
               >
                 {t(rule.title)}
@@ -148,7 +148,7 @@ export default function RoadrunnerTerms() {
               style={{
                 fontSize: narrow ? 14 : 14.5,
                 lineHeight: 1.68,
-                color: 'rgba(245,242,234,0.66)',
+                color: 'rgba(18,19,15,0.76)',
                 marginTop: 8,
                 marginLeft: narrow ? 22 : 28,
                 maxWidth: '54ch',
@@ -164,14 +164,14 @@ export default function RoadrunnerTerms() {
       <div
         style={{
           marginTop: 32,
-          border: `1px solid ${RR.steel}`,
-          borderLeft: `3px solid ${RR.amber}`,
+          border: `1px solid ${RR.hair}`,
+          borderLeft: `3px solid ${RR.birdEmber}`,
           borderRadius: 3,
-          background: RR.panel,
+          background: 'rgba(255,255,255,0.7)',
           padding: narrow ? '14px 14px' : '18px 20px',
           fontSize: narrow ? 14 : 14.5,
           lineHeight: 1.7,
-          color: 'rgba(245,242,234,0.82)',
+          color: 'rgba(18,19,15,0.84)',
         }}
       >
         {t('That is the whole of it. No small print hiding behind the small print. If we have missed something that matters to you, say so — we would rather change the page than have you sign something you do not agree with.')}
@@ -187,15 +187,14 @@ export default function RoadrunnerTerms() {
           fontSize: 12,
           letterSpacing: '0.18em',
           textTransform: 'uppercase',
-          color: RR.cab,
-          background: RR.amber,
-          borderTop: `1px solid ${RR.neonCore}`,
-          borderBottom: '2px solid rgba(0,0,0,0.45)',
+          color: '#FFF0C9',
+          background: RR.cab,
+          border: '1px solid rgba(233,220,192,0.24)',
           borderRadius: 3,
           padding: '12px 20px',
           textDecoration: 'none',
           fontWeight: 800,
-          boxShadow: `0 0 18px ${RR.amberGlow}`,
+          boxShadow: '0 12px 26px -16px rgba(11,9,16,0.85)',
         }}
       >
         {t('← back to the book')}

@@ -38,6 +38,23 @@ const TONES = {
     text: '#F08A84',
     glow: '0 0 12px rgba(193,18,31,0.3)',
   },
+  // ── THE SAME PLATE, ON PAPER ──────────────────────────────────────────────
+  // A sign drawn for a dark cab cannot be bolted to the record's paper: cream text on a
+  // white sheet is a sign nobody can read. So the same plate is cut again in the paper's
+  // own inks — the ember edge and the umber lettering of the yard — and it stays the same
+  // object: heavy edge, rivet at each end, condensed capitals. One control, two grounds.
+  paperLit: {
+    plate: 'rgba(210,69,30,0.07)',
+    edge: RR.birdEmber,
+    text: '#8A2A0E',
+    glow: 'none',
+  },
+  paper: {
+    plate: 'rgba(255,255,255,0.62)',
+    edge: 'rgba(18,19,15,0.3)',
+    text: RR.birdUmber,
+    glow: 'none',
+  },
 };
 
 const rivet = {

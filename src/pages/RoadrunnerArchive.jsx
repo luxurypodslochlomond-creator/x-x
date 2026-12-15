@@ -7,7 +7,7 @@ import RoadrunnerPageHead from '@/components/roadrunner/RoadrunnerPageHead';
 import BookBackup from '@/components/roadrunner/BookBackup';
 import useNarrow from '@/components/roadrunner/useNarrow';
 import { RR } from '@/components/roadrunner/roadrunnerBrand';
-import { condensed, field, mono } from '@/components/roadrunner/roadrunnerUi';
+import { condensed, fieldPaper, mono } from '@/components/roadrunner/roadrunnerUi';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
 // ── THE DRAWER ────────────────────────────────────────────────────────────────
@@ -73,15 +73,16 @@ export default function RoadrunnerArchive() {
 
   const papers = invoices.reduce((n, invoice) => n + (invoice.documents || []).length, 0);
   const figures = [
-    { key: t('tickets'), value: invoices.length, tone: RR.amber },
-    { key: t('papers'), value: papers, tone: RR.signBlueLit },
-    { key: t('versions'), value: revisions.length, tone: '#5FB894' },
+    { key: t('tickets'), value: invoices.length, tone: RR.birdEmber },
+    { key: t('papers'), value: papers, tone: RR.saltire },
+    { key: t('versions'), value: revisions.length, tone: '#336B38' },
   ];
 
   return (
-    <div style={{ padding: narrow ? '16px 14px 40px' : '26px 18px 34px', color: RR.bone }}>
+    <div style={{ padding: narrow ? '16px 14px 40px' : '26px 18px 34px', color: RR.ink }}>
       <div style={{ maxWidth: 1160, margin: '0 auto' }}>
         <RoadrunnerPageHead
+          tone="paper"
           Mark={ArchiveMark}
           title="the papers"
           standfirst="Every ticket, every paper, every version, exactly as it stood. Nothing is tidied up and nothing is thrown away."
@@ -103,7 +104,7 @@ export default function RoadrunnerArchive() {
               <div style={{ fontFamily: mono, fontSize: narrow ? 19 : 22, fontWeight: 800, letterSpacing: '-0.02em', color: figure.tone }}>
                 {figure.value}
               </div>
-              <div style={{ fontFamily: mono, fontSize: 9, letterSpacing: '0.16em', textTransform: 'uppercase', color: RR.faint, marginTop: 3 }}>
+              <div style={{ fontFamily: mono, fontSize: 9, letterSpacing: '0.16em', textTransform: 'uppercase', color: RR.muted, marginTop: 3 }}>
                 {figure.key}
               </div>
             </div>
@@ -119,14 +120,14 @@ export default function RoadrunnerArchive() {
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t('a job number, a customer, what was on the load')}
           aria-label={t('Search the archive')}
-          style={{ ...field, marginBottom: 18 }}
+          style={{ ...fieldPaper, marginBottom: 18 }}
         />
         ) : null}
 
         <BookBackup onRestored={() => setReload((n) => n + 1)} />
 
         {loading ? (
-          <div style={{ fontFamily: mono, fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: RR.faint, padding: '40px 0' }}>
+          <div style={{ fontFamily: mono, fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: RR.muted, padding: '40px 0' }}>
             {t('opening the drawer…')}
           </div>
         ) : shown.length === 0 && invoices.length === 0 ? (
@@ -134,17 +135,17 @@ export default function RoadrunnerArchive() {
              one door that fills it, rather than in a line of grey type. */
           <div
             style={{
-              border: `1px solid ${RR.steel}`,
-              borderLeft: `3px solid ${RR.amber}`,
+              border: `1px solid ${RR.hair}`,
+              borderLeft: `3px solid ${RR.birdEmber}`,
               borderRadius: 3,
-              background: RR.panel,
+              background: 'rgba(255,255,255,0.7)',
               padding: narrow ? '15px 15px 17px' : '19px 22px 21px',
             }}
           >
-            <div style={{ fontFamily: condensed, fontSize: narrow ? 15.5 : 17, fontWeight: 800, letterSpacing: '0.03em', textTransform: 'uppercase', lineHeight: 1.25, color: RR.bone }}>
+            <div style={{ fontFamily: condensed, fontSize: narrow ? 15.5 : 17, fontWeight: 800, letterSpacing: '0.03em', textTransform: 'uppercase', lineHeight: 1.25, color: RR.ink }}>
               {t('the drawer fills itself')}
             </div>
-            <p style={{ margin: '9px 0 0', fontSize: narrow ? 13.5 : 14, lineHeight: 1.68, color: 'rgba(245,242,234,0.76)', maxWidth: '48ch' }}>
+            <p style={{ margin: '9px 0 0', fontSize: narrow ? 13.5 : 14, lineHeight: 1.68, color: 'rgba(18,19,15,0.76)', maxWidth: '48ch' }}>
               {t('Every ticket you save lands here by itself, with the PODs clipped to it and every version it has been through. There is nothing to file twice.')}
             </p>
             <Link
@@ -159,25 +160,24 @@ export default function RoadrunnerArchive() {
                 fontWeight: 800,
                 letterSpacing: '0.18em',
                 textTransform: 'uppercase',
-                color: RR.cab,
-                background: RR.amber,
-                borderTop: `1px solid ${RR.neonCore}`,
-                borderBottom: '2px solid rgba(0,0,0,0.45)',
+                color: '#FFF0C9',
+                background: RR.cab,
+                border: '1px solid rgba(233,220,192,0.24)',
                 borderRadius: 3,
                 padding: '11px 18px',
                 textDecoration: 'none',
-                boxShadow: `0 0 18px ${RR.amberGlow}`,
+                boxShadow: '0 12px 26px -16px rgba(11,9,16,0.85)',
               }}
             >
               {t('make the first ticket')} <span aria-hidden="true">→</span>
             </Link>
           </div>
         ) : shown.length === 0 ? (
-          <div style={{ fontSize: 13, color: RR.faint, fontFamily: condensed, lineHeight: 1.5, padding: '8px 0' }}>
+          <div style={{ fontSize: 13, color: RR.muted, fontFamily: condensed, lineHeight: 1.5, padding: '8px 0' }}>
             {t('Nothing in the drawer matches that.')}
           </div>
         ) : (
-          <div style={{ borderTop: `1px solid ${RR.steel}` }}>
+          <div style={{ borderTop: `1px solid ${RR.hair}` }}>
             {shown.map((invoice) => (
               <ArchiveRecord
                 key={invoice.id}

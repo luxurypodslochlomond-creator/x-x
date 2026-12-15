@@ -12,8 +12,20 @@ import '@/components/roadrunner/roadrunner-painted.css';
 // back out that is one tap — so a haulier never has to find his book inside another
 // product's menu, and never has to hunt for the door out of it either.
 export default function RoadrunnerShell({ current, children }) {
-  // The yard and the drivers' page stand on paper. The book keeps its dark cab.
-  const painted = current === 'front' || current === 'word';
+  // ── ONE GROUND, EXCEPT THE INSTRUMENT ──────────────────────────────────────
+  // Brian, 15 December, the second time he said it: "why papers and yours and rule in
+  // navigation feel like going to another website... didn't feel connected". He was right
+  // and the fault was the ground under his feet. The yard and the drivers' page stood on
+  // the record's paper, and the papers and the rules stood on a violet-black slab, so two
+  // taps from the front door put a man on something that looked like somebody else's site
+  // with our sign bolted to the top of it.
+  //
+  // Every page now stands on the yard's own paper: same ground, same ink, same rule under
+  // the sign, so walking through a door changes the page and nothing else. Only the book
+  // keeps the dark cab, and it keeps it on purpose — the book is the instrument, the place
+  // figures are read at four in the morning, and a lit panel is the right ground for a
+  // reading. Everything else is a page of the same book, and now it looks like one.
+  const painted = current !== 'book';
 
   return (
     // The tongue door in the gantry reads and writes the platform's one language choice.

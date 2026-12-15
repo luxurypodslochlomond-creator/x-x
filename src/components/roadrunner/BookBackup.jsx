@@ -56,13 +56,13 @@ export default function BookBackup({ onRestored }) {
   };
 
   return (
-    <div style={{ borderTop: `1px solid ${RR.steel}`, paddingTop: 13, marginBottom: 18 }}>
+    <div style={{ borderTop: `1px solid ${RR.hair}`, paddingTop: 13, marginBottom: 18 }}>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-        <SignButton size="sm" tone="lit" onClick={save}>
-          <ArchiveMark size={13} tone={RR.cab} /> {t('save the whole book')}
+        <SignButton size="sm" tone="paperLit" onClick={save}>
+          <ArchiveMark size={13} tone={RR.birdEmber} /> {t('save the whole book')}
         </SignButton>
-        <SignButton size="sm" tone="plate" onClick={() => fileRef.current?.click()} disabled={busy}>
-          <PaperMark size={13} tone={RR.bone} /> {busy ? t('putting it back…') : t('put a book back')}
+        <SignButton size="sm" tone="paper" onClick={() => fileRef.current?.click()} disabled={busy}>
+          <PaperMark size={13} tone={RR.birdUmber} /> {busy ? t('putting it back…') : t('put a book back')}
         </SignButton>
       </div>
       <input
@@ -73,7 +73,7 @@ export default function BookBackup({ onRestored }) {
         style={OFFSCREEN}
       />
       {note ? (
-        <div style={{ fontFamily: condensed, fontSize: 12.5, color: RR.neon, marginTop: 9, lineHeight: 1.5 }}>
+        <div style={{ fontFamily: condensed, fontSize: 12.5, color: RR.birdUmber, marginTop: 9, lineHeight: 1.5 }}>
           {note}
         </div>
       ) : null}

@@ -41,6 +41,23 @@ export const field = {
   boxShadow: 'inset 0 -10px 14px -14px rgba(255,176,32,0.55)',
 };
 
+// The same ruled line, cut for the record's paper: ink on a warm sheet, an ember rule
+// under it rather than an amber one, because amber on paper is a colour that cannot be
+// read. Used by the papers, which stand on paper now like every room but the book.
+export const fieldPaper = {
+  width: '100%',
+  background: 'rgba(255,255,255,0.66)',
+  border: `1px solid ${RR.hair}`,
+  borderBottom: `1px solid ${RR.birdEmber}`,
+  borderRadius: 2,
+  padding: '9px 11px',
+  color: RR.ink,
+  fontFamily: condensed,
+  fontSize: 16,
+  letterSpacing: '0.03em',
+  outline: 'none',
+};
+
 export const panel = {
   background: RR.panel,
   border: `1px solid ${RR.steel}`,
