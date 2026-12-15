@@ -1,15 +1,13 @@
-import React, { useState } from 'react';
+import React from 'react';
 import RoadrunnerPaintedCover from '@/components/roadrunner/RoadrunnerPaintedCover';
-import RoadrunnerFrontActions from '@/components/roadrunner/RoadrunnerFrontActions';
-import RoadrunnerShare from '@/components/roadrunner/RoadrunnerShare';
 
+// The yard is the painting and the foot, and nothing else. The explanation that used to sit
+// under the painting — private, and how to send the card — is on the back of the motor now
+// (see RoadrunnerPaintedFooter), which is where a man looks once he has finished reading.
 export default function RoadrunnerFront() {
-  const [shareOpen, setShareOpen] = useState(false);
   return (
     <main className="rrf-painted-front">
       <RoadrunnerPaintedCover />
-      <RoadrunnerFrontActions onShare={() => setShareOpen(true)} />
-      <RoadrunnerShare open={shareOpen} onClose={() => setShareOpen(false)} painted />
     </main>
   );
 }

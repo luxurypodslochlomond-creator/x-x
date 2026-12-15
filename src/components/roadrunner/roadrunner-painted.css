@@ -89,7 +89,9 @@
 .rrf-painting { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 45%; }
 /* No veil, no frame, no fade over the work: the painting dissolves into the paper itself. */
 #root .rrf-western { font-family: var(--font-roadrunner-display) !important; font-weight: 400 !important; font-synthesis: none; }
-.rrf-painted-note { margin: .55rem 0 0; font-size: .67rem; letter-spacing: .02em; text-align: center; color: rgb(var(--record-muted)); }
+/* The caption is the last thing on the paper now that the explanation has gone to the foot,
+   so it keeps a gallery margin under it and the lid comes straight up after it. */
+.rrf-painted-note { margin: .55rem 0 1.05rem; font-size: .67rem; letter-spacing: .02em; text-align: center; color: rgb(var(--record-muted)); }
 .rrf-workbench { position: relative; z-index: 2; padding: 0 1.4rem 1.15rem; margin-top: .2rem; }
 .rrf-purpose { margin: 0 0 1rem; font-size: .86rem; font-weight: 400; line-height: 1.5; text-align: center; color: rgb(var(--record-muted)); }
 /* ── THE DOOR IS A SIGN ──────────────────────────────────────────────────────
@@ -140,16 +142,24 @@
    scrolled to the bottom of the book is still standing in the same yard he came in by.
    No doors, no second menu: every door is on the dash, and the only thing down here is
    whose production this is. */
-.rrf-native-footer { position: relative; display: grid; justify-items: center; gap: .55rem; margin: 2rem auto 0; max-width: 1120px; padding: 1.5rem 1.4rem max(1.5rem, env(safe-area-inset-bottom)); border-top: 1px solid rgb(var(--rr-cream) / .18); border-radius: 4px 4px 0 0; background: radial-gradient(120% 160% at 50% -30%, rgb(var(--rr-ember) / .22), transparent 60%), linear-gradient(180deg, rgb(var(--rr-cab-lift)), rgb(var(--rr-cab)) 72%); box-shadow: 0 1px 0 rgb(255 255 255 / .08) inset; text-align: center; }
-.rrf-native-footer::before { content: ''; position: absolute; top: -2px; left: 12%; right: 12%; height: 2px; background: linear-gradient(90deg, transparent, rgb(var(--rr-ember) / .6) 30%, rgb(var(--rr-ember) / .6) 70%, transparent); }
-.rrf-footer-bird { display: block; color: #FFC24A; filter: drop-shadow(0 0 8px rgb(255 176 32 / .45)); }
-.rrf-production { font-size: .57rem; letter-spacing: .2em; text-transform: uppercase; color: rgb(var(--rr-cream) / .86); }
+.rrf-native-footer { position: relative; display: grid; justify-items: center; gap: .62rem; margin: 0 auto; max-width: 1120px; padding: 1.4rem 1.4rem max(1.4rem, env(safe-area-inset-bottom)); border-top: 2px solid rgb(255 194 74 / .88); background: radial-gradient(120% 150% at 50% -20%, rgb(255 176 32 / .17), transparent 62%), linear-gradient(180deg, rgb(var(--record-red)) 0%, rgb(var(--record-red) / .9) 100%); box-shadow: 0 1px 0 rgb(255 240 201 / .18) inset, 0 -14px 34px rgb(179 38 30 / .22); text-align: center; }
+/* The maker's mark, exactly as it stands over the doors: the bird and the name in the same
+   hand, so the top and the bottom of the product are visibly one object. */
+.rrf-foot-lockup { display: inline-flex; align-items: center; gap: .5rem; color: rgb(255 240 201); }
+.rrf-foot-name { font-size: 1.32rem; line-height: 1; color: rgb(255 240 201); text-shadow: 0 0 18px rgb(255 176 32 / .38), 0 1px 0 rgb(0 0 0 / .35); }
+.rrf-foot-private { margin: 0; font-size: .66rem; line-height: 1.55; color: rgb(245 242 234 / .82); }
+.rrf-foot-share { display: inline-flex; align-items: center; justify-content: center; gap: .48rem; min-height: 46px; padding: .5rem 1.05rem; border: 1px solid rgb(255 240 201 / .55); border-radius: 4px; background: rgb(8 7 12 / .24); color: rgb(255 240 201); font-size: .78rem; font-weight: 700; letter-spacing: .03em; cursor: pointer; -webkit-tap-highlight-color: transparent; box-shadow: 0 1px 0 rgb(255 255 255 / .12) inset; }
+.rrf-foot-share:active { transform: translateY(1px); }
+.rrf-foot-share:focus-visible { outline: 2px solid rgb(255 240 201); outline-offset: 3px; }
+.rrf-production { font-size: .56rem; letter-spacing: .2em; text-transform: uppercase; color: rgb(255 240 201 / .84); }
 .rrf-painted-shell :is(a, button):focus-visible { outline: 2px solid rgb(var(--record-red)); outline-offset: 4px; }
 .rrf-painted-shell :is(a, button):active { opacity: .72; }
-.rrf-native-install { background: rgb(var(--record-bone)) !important; border-color: rgb(var(--record-ink) / .14) !important; }
-#root .rrf-native-install span { color: rgb(var(--record-ink)) !important; }
-#root .rrf-native-install svg { stroke: rgb(var(--record-red)); }
-#root .rrf-native-install button { min-height: 44px; border: 0 !important; border-radius: 10px !important; color: rgb(var(--record-red)) !important; background: transparent !important; text-transform: none !important; letter-spacing: 0 !important; }
+/* ── THE HOME-SCREEN OFFER WEARS THE MOTOR, NOT THE PAPER ───────────────────────
+   On the yard this strip was bone, so the bottom of the page was a cream band asking a
+   favour, then a dark lid — three different grounds in the last two hundred pixels. It is
+   the same dark cab as the foot now, so the offer, the lid and the production line read as
+   the back of one motor instead of three panels stacked up. The strip's own inline colours
+   already suit a dark ground, so nothing else is overridden. */
 /* This style is opt-in: the book and its working dialogs are untouched. */
 #root .rr-painted-share { display: flex; align-items: center; justify-content: center; background: rgb(var(--record-ink) / .62) !important; }
 .rr-painted-share-sheet { width: 100%; background: rgb(var(--record-paper)); color: rgb(var(--record-ink)); border-radius: 22px; padding: 1.15rem; max-height: calc(100dvh - 36px); overflow-y: auto; }

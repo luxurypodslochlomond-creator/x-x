@@ -1,7 +1,5 @@
 import React from 'react';
-import RoadrunnerFooter from '@/components/roadrunner/RoadrunnerFooter';
 import RoadrunnerInstall from './RoadrunnerInstall';
-import useNarrow from './useNarrow';
 import { SiteLanguageProvider } from '@/components/shared/SiteLanguage';
 import { RR } from './roadrunnerBrand';
 import RoadrunnerLanguage from '@/components/roadrunner/RoadrunnerLanguage';
@@ -14,7 +12,6 @@ import '@/components/roadrunner/roadrunner-painted.css';
 // back out that is one tap — so a haulier never has to find his book inside another
 // product's menu, and never has to hunt for the door out of it either.
 export default function RoadrunnerShell({ current, children }) {
-  const narrow = useNarrow(760);
   // The yard and the drivers' page stand on paper. The book keeps its dark cab.
   const painted = current === 'front' || current === 'word';
 
@@ -44,7 +41,13 @@ export default function RoadrunnerShell({ current, children }) {
           at the foot of the page, once he has seen what he would be installing. */}
       <RoadrunnerInstall painted={painted} />
 
-      {painted ? <RoadrunnerPaintedFooter /> : <RoadrunnerFooter narrow={narrow} />}
+      {/* ── ONE LID ON EVERY PAGE ────────────────────────────────────────────────
+          The painted foot was only fitted to the two paper pages, so the book, the papers
+          and the rules ended on a bare line of copyright in a different hand — the same
+          drift the masthead had before it was made one sign. Every page of the product now
+          ends on the same painted lid, and only the yard gets the extra plate on it, because
+          the yard is the thing you send. */}
+      <RoadrunnerPaintedFooter card={current === 'front'} />
     </div>
     </RoadrunnerLanguage>
     </SiteLanguageProvider>
