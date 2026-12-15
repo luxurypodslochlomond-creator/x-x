@@ -1,5 +1,12 @@
 /* The painting does the expressive work. The controls are quiet, real controls. */
-.rrf-painted-shell { min-height: 100svh; background: rgb(var(--record-paper)); color: rgb(var(--record-ink)); color-scheme: light; --rr-umber: 110 74 46; --rr-cream: 233 220 192; --rr-ember: 210 69 30; --rr-slate: 94 108 119; --rr-cab: 18 16 14; }
+.rrf-painted-shell { min-height: 100svh; background: rgb(var(--record-paper)); color: rgb(var(--record-ink)); color-scheme: light; }
+/* ── THE PALETTE TRAVELS WITH THE PAINTED PARTS, NOT WITH THE PAGE ────────────
+   The sign and the foot stand on every page of the product — including the dark book and
+   the papers, where the shell itself is not the painted one. Held on the shell alone, the
+   rail had no ground and the foot had no ink on those pages, which is exactly the sort of
+   quiet break that makes one product look like two. So the inks are held by the painted
+   parts themselves. */
+.rrf-painted-shell, .rrf-yard-head, .rrf-native-footer { --rr-umber: 110 74 46; --rr-cream: 233 220 192; --rr-ember: 210 69 30; --rr-slate: 94 108 119; --rr-cab: 18 16 14; }
 .rrf-native-header { position: relative; z-index: 10; display: flex; align-items: center; gap: .8rem; max-width: 1120px; margin-inline: auto; padding: max(.35rem, env(safe-area-inset-top)) .9rem .3rem; }
 /* The yard's own sign: the bird and the name, then a rail of drawn marks. */
 /* The sign stands on the record's paper on every page of the product, so the chrome never
@@ -16,42 +23,45 @@
 .rrf-wordmark::after { content: ''; position: absolute; left: -.05em; right: -.08em; bottom: -.14em; height: .09em; min-height: 2px; border-radius: 2px; background: linear-gradient(90deg, rgb(var(--rr-ember)), rgb(var(--rr-umber)) 76%, rgb(var(--rr-ember) / .25)); transform: rotate(-.7deg) skewX(-18deg); }
 .rrf-identity .rrf-western { margin: 0; font-size: clamp(1.2rem, 5.4vw, 1.5rem); line-height: 1; letter-spacing: -.005em; white-space: nowrap; }
 /* ── THE DASH ─────────────────────────────────────────────────────────────────
-   The rail is the cab's own switch panel, and it is the only navigation on the page now:
-   a black plate under the paper with a chrome hairline round it, a row of marker lamps
-   burnt into the top edge the way the lamps sit over a windscreen, and one drawn mark per
-   door in amber over the door's name in cream and the one line that says what is behind
-   it. Six doors — the yard, the book, the papers, the conditions, the page that asks what
-   the job costs you, and the gate out — so nothing is hidden in a footer and nothing has
-   to be opened to find out what it is.
+   The rail is the cab's own switch panel and the only navigation on the page: a black
+   plate under the paper, a chrome hairline round it, and one drawn mark per door in amber
+   over the door's name in cream. Each switch carries its own marker lamp in the top edge,
+   dark until you are standing in that door — so the panel says where you are without a
+   word of explanation.
 
-   ONE BAR, SIX SWITCHES — ON EVERY GLASS.
-   It was three doors across two rows on a phone, which pushed the painting most of a
-   screen down and turned the dash into a panel. Brian, 15 December: "make top level nav
-   one bar". So it is one bar: the six doors share the width whatever the width is, and the
-   only thing that changes between a phone and a desk is that the one line under each door
-   is dropped on the phone — where the marks and the names carry it — and printed on the
-   desk, where there is room to say what is behind the door without a swipe.
-   The door you are standing in is lit, the way the switch you pressed is lit. */
-.rrf-yard-rail { position: relative; display: flex; align-items: stretch; gap: 1px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin: .1rem .7rem .6rem; padding: .58rem .18rem .2rem; border-radius: 5px; background: radial-gradient(120% 150% at 50% -25%, rgb(var(--rr-ember) / .34), transparent 62%), linear-gradient(180deg, #2b2620, rgb(var(--rr-cab))); box-shadow: 0 1px 0 rgb(255 255 255 / .1) inset, 0 0 0 1px rgb(var(--rr-cream) / .15), 0 16px 30px -24px rgb(var(--rr-cab) / .95); }
-.rrf-yard-rail::before { content: ''; position: absolute; top: .22rem; left: 50%; width: 78px; height: 3px; transform: translateX(-50%); border-radius: 2px; background: repeating-linear-gradient(90deg, #FFC24A 0 5px, transparent 5px 13px); box-shadow: 0 0 9px rgb(255 176 32 / .55); }
+   FIVE SWITCHES, ONE BAR, ON EVERY GLASS.
+   It was three doors across two rows on a phone, then six doors in one bar, and the sixth
+   was the way out — a door back to the yard a man is already standing in. Brian, 15
+   December: "top nav not have way out not useful for this... make top nav coolasfuck on
+   mobile". So the way out is gone and the five that are left share the width of any glass
+   without a swipe: bigger marks, a lamp each, and the name at a size you can read with the
+   phone held where a phone is held. The one line behind each door is dropped on a handset,
+   where a name at eight pixels beats a name and a gloss at six, and printed on a desk,
+   where there is room to say what is behind the door. */
+.rrf-yard-rail { position: relative; display: flex; align-items: stretch; gap: 2px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin: .1rem .7rem .65rem; padding: .5rem .3rem .34rem; border-radius: 5px; background: radial-gradient(120% 150% at 50% -25%, rgb(var(--rr-ember) / .34), transparent 62%), linear-gradient(180deg, #2b2620, rgb(var(--rr-cab))); box-shadow: 0 1px 0 rgb(255 255 255 / .1) inset, 0 0 0 1px rgb(var(--rr-cream) / .15), 0 16px 30px -24px rgb(var(--rr-cab) / .95); }
+/* The chrome rail the lamps sit on, running the length of the panel. */
+.rrf-yard-rail::before { content: ''; position: absolute; top: .3rem; left: .9rem; right: .9rem; height: 1px; background: linear-gradient(90deg, transparent, rgb(var(--rr-cream) / .26), transparent); }
 .rrf-yard-rail::-webkit-scrollbar { display: none; }
 /* Six doors share the bar on a normal handset and only scroll on a glass too narrow to
    hold them at a readable size — so nothing is squashed to a sliver and nothing hides
    behind a swipe on the phone most people actually carry. */
-.rrf-yard-rail a { flex: 1 1 3.6rem; scroll-snap-align: start; min-width: 3.6rem; display: grid; justify-items: center; align-content: start; gap: .14rem; min-height: 56px; padding: .3rem .1rem .34rem; background: rgb(255 255 255 / .028); color: rgb(var(--rr-cream)); text-decoration: none; text-align: center; border-radius: 2px; }
-.rrf-yard-rail a:active { background: rgb(255 255 255 / .07); }
+.rrf-yard-rail a { position: relative; flex: 1 1 3.4rem; scroll-snap-align: start; min-width: 3.4rem; display: grid; justify-items: center; align-content: start; gap: .22rem; min-height: 58px; padding: .62rem .12rem .38rem; border-radius: 3px; background: rgb(255 255 255 / .03); color: rgb(var(--rr-cream)); text-decoration: none; text-align: center; }
+/* The switch's own lamp: dark until you are standing in that door. */
+.rrf-yard-rail a::before { content: ''; position: absolute; top: .13rem; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: #6b4a22; box-shadow: 0 0 0 1px rgb(0 0 0 / .55) inset; }
+.rrf-yard-rail a:active { background: rgb(255 255 255 / .08); }
 .rrf-yard-rail svg { color: #FFC24A; }
-.rrf-yard-label { font-size: .5rem; line-height: 1.1; letter-spacing: 0; text-transform: uppercase; }
-/* The one line behind each door is a desk luxury: on a phone the six doors need the width
+.rrf-yard-label { font-size: .55rem; line-height: 1.08; letter-spacing: .02em; text-transform: uppercase; }
+/* The one line behind each door is a desk luxury: on a phone the five doors need the width
    for their names, and a name at eight pixels beats a name and a gloss at six. */
 .rrf-yard-gloss { display: none; font-size: .5rem; line-height: 1.15; letter-spacing: .01em; color: rgb(var(--rr-cream) / .5); }
 @media (min-width: 760px) {
-  .rrf-yard-rail { overflow: visible; margin-inline: .9rem; }
-  .rrf-yard-rail a { flex: 1 1 0; min-width: 0; padding: .36rem .2rem .4rem; }
+  .rrf-yard-rail { overflow: visible; margin-inline: .9rem; gap: 1px; }
+  .rrf-yard-rail a { flex: 1 1 0; min-width: 0; padding: .7rem .2rem .42rem; }
   .rrf-yard-label { font-size: .57rem; letter-spacing: .05em; }
   .rrf-yard-gloss { display: block; }
 }
-.rrf-yard-rail a.is-here { background: radial-gradient(120% 140% at 50% 0%, rgb(255 176 32 / .26), rgb(255 255 255 / .03) 72%); box-shadow: 0 0 0 1px rgb(255 176 32 / .34) inset; }
+.rrf-yard-rail a.is-here { background: radial-gradient(120% 140% at 50% 0%, rgb(255 176 32 / .3), rgb(255 255 255 / .03) 72%); box-shadow: 0 0 0 1px rgb(255 176 32 / .36) inset; }
+.rrf-yard-rail a.is-here::before { background: #FFC24A; box-shadow: 0 0 8px 1px rgb(255 176 32 / .9); }
 .rrf-yard-rail a.is-here svg { color: #FFF6DA; filter: drop-shadow(0 0 6px rgb(255 176 32 / .95)); }
 .rrf-yard-rail a.is-here .rrf-yard-label { color: #FFF6DA; }
 .rrf-header-controls { display: flex; gap: .5rem; align-items: center; flex: 0 0 auto; }

@@ -16,7 +16,7 @@ const LanguageButton = React.lazy(() => import('@/components/shared/LanguageButt
 // papers and the conditions wore a different masthead with different doors, so walking
 // from the yard into the book changed the menu and the light, and the product stopped
 // looking like itself halfway through. It is the same sign on every page now, standing on
-// the record's paper, with the same six doors underneath it and the one you are standing
+// the record's paper, with the same five doors underneath it and the one you are standing
 // in lit. The sheet below it can be paper or a dark cab — the sign does not change.
 export default function RoadrunnerPaintedHeader({ title = false, current }) {
   const { t } = useRoadrunnerLanguage();
@@ -42,7 +42,7 @@ export default function RoadrunnerPaintedHeader({ title = false, current }) {
           const here = current ? current === key : pathname === to;
           return (
             <Link key={key} to={to} className={here ? 'is-here' : undefined} aria-current={here ? 'page' : undefined}>
-              <Mark size={19} tone="currentColor" />
+              <Mark size={21} tone="currentColor" />
               <span className="rrf-yard-label">{t(label)}</span>
               <span className="rrf-yard-gloss">{t(gloss)}</span>
             </Link>
