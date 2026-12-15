@@ -128,5 +128,8 @@ const words = [
   'A bold hot-rod painting of a custom black cab-over lorry bursting out toward the right — chrome bull bar with two amber spots blazing, five roof lamps lit, chrome stacks, flames along the flank, ROADRUNNER lettered on the door — with a grinning cartoon roadrunner sprinting ahead of it, against snow-capped mountains under a cold starry sky.',
   '{amount} late', '{n} draft',
   '{number} was still open on this phone. It never reached the book.',
+  // The empty drawer, which used to open on three zeros and a dead search box.
+  'the drawer fills itself', 'make the first ticket',
+  'Every ticket you save lands here by itself, with the PODs clipped to it and every version it has been through. There is nothing to file twice.',
 ];
 export default words;

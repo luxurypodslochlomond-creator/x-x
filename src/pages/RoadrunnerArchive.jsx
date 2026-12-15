@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { book } from '@/components/roadrunner/bookStore';
 import { ArchiveMark } from '@/components/roadrunner/RoadrunnerMarks';
 import ArchiveRecord from '@/components/roadrunner/ArchiveRecord';
@@ -86,6 +87,16 @@ export default function RoadrunnerArchive() {
           standfirst="Every ticket, every paper, every version, exactly as it stood. Nothing is tidied up and nothing is thrown away."
         />
 
+        {/* ── NOTHING IS COUNTED UNTIL THERE IS SOMETHING TO COUNT ──────────────────
+            Brian, 15 December: "in papers rules your say it look dead and not working".
+            He was reading an empty book, and an empty drawer used to open on three big
+            zeros, a search box that could find nothing, and a line of grey small print.
+            Three figures at nought is not an empty state, it is a broken-looking one: a
+            man cannot tell whether the drawer is empty or the drawer is faulty.
+
+            So the instruments only appear once they are reading something. An empty
+            drawer says what it is for and gives him the one door that fills it. */}
+        {invoices.length > 0 ? (
         <div style={{ display: 'flex', gap: narrow ? 18 : 30, marginBottom: 18 }}>
           {figures.map((figure) => (
             <div key={figure.key}>
@@ -98,7 +109,11 @@ export default function RoadrunnerArchive() {
             </div>
           ))}
         </div>
+        ) : null}
 
+        {/* A search field with nothing behind it is a field that does not work. It is
+            only here once there is a drawer to search. */}
+        {invoices.length > 0 ? (
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
@@ -106,6 +121,7 @@ export default function RoadrunnerArchive() {
           aria-label={t('Search the archive')}
           style={{ ...field, marginBottom: 18 }}
         />
+        ) : null}
 
         <BookBackup onRestored={() => setReload((n) => n + 1)} />
 
@@ -113,11 +129,52 @@ export default function RoadrunnerArchive() {
           <div style={{ fontFamily: mono, fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: RR.faint, padding: '40px 0' }}>
             {t('opening the drawer…')}
           </div>
+        ) : shown.length === 0 && invoices.length === 0 ? (
+          /* The drawer is not broken, it is waiting — and it says so in a plate, with the
+             one door that fills it, rather than in a line of grey type. */
+          <div
+            style={{
+              border: `1px solid ${RR.steel}`,
+              borderLeft: `3px solid ${RR.amber}`,
+              borderRadius: 3,
+              background: RR.panel,
+              padding: narrow ? '15px 15px 17px' : '19px 22px 21px',
+            }}
+          >
+            <div style={{ fontFamily: condensed, fontSize: narrow ? 15.5 : 17, fontWeight: 800, letterSpacing: '0.03em', textTransform: 'uppercase', lineHeight: 1.25, color: RR.bone }}>
+              {t('the drawer fills itself')}
+            </div>
+            <p style={{ margin: '9px 0 0', fontSize: narrow ? 13.5 : 14, lineHeight: 1.68, color: 'rgba(245,242,234,0.76)', maxWidth: '48ch' }}>
+              {t('Every ticket you save lands here by itself, with the PODs clipped to it and every version it has been through. There is nothing to file twice.')}
+            </p>
+            <Link
+              to="/AdminRoadrunnerInvoices"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 8,
+                marginTop: 15,
+                fontFamily: condensed,
+                fontSize: 12,
+                fontWeight: 800,
+                letterSpacing: '0.18em',
+                textTransform: 'uppercase',
+                color: RR.cab,
+                background: RR.amber,
+                borderTop: `1px solid ${RR.neonCore}`,
+                borderBottom: '2px solid rgba(0,0,0,0.45)',
+                borderRadius: 3,
+                padding: '11px 18px',
+                textDecoration: 'none',
+                boxShadow: `0 0 18px ${RR.amberGlow}`,
+              }}
+            >
+              {t('make the first ticket')} <span aria-hidden="true">→</span>
+            </Link>
+          </div>
         ) : shown.length === 0 ? (
           <div style={{ fontSize: 13, color: RR.faint, fontFamily: condensed, lineHeight: 1.5, padding: '8px 0' }}>
-            {invoices.length === 0
-              ? t('Nothing in the drawer yet. Every ticket you save is kept here with its papers.')
-              : t('Nothing in the drawer matches that.')}
+            {t('Nothing in the drawer matches that.')}
           </div>
         ) : (
           <div style={{ borderTop: `1px solid ${RR.steel}` }}>
