@@ -23,6 +23,7 @@ export default function StatementDesk({ invoices, narrow }) {
   const [fit, setFit] = useState({ scale: 1, height: 0 });
   const [busy, setBusy] = useState(false);
   const sheetRef = useRef(null);
+  const wrapRef = useRef(null);
 
   const openCustomer = customers.find((held) => held.name === openName) || null;
 
@@ -31,13 +32,26 @@ export default function StatementDesk({ invoices, narrow }) {
     const measure = () => {
       const el = sheetRef.current;
       if (!el) return;
-      const scale = Math.min(1, (window.innerWidth - 26) / 820);
+      // ── MEASURE THE BOX, NOT THE WINDOW ────────────────────────────────────────
+      // Brian, 15 December: "I can't see some of table on mobile". He could not, and this
+      // was why. The sheet is 820 wide and has to be, because that is what gets made into
+      // the PDF. The preview was scaled against the window, but the sheet does not sit in
+      // the window: it sits inside this overlay's padding and inside the book's, so the
+      // width it was given was always a little more generous than the room it had — and the
+      // right-hand column, which is the money, ran off the edge and was clipped away.
+      // So it is measured against the box it is actually in. Nothing wider than that box is
+      // ever drawn, at any width of glass.
+      const room = wrapRef.current?.clientWidth || window.innerWidth - 26;
+      const scale = Math.min(1, room / 820);
       setFit({ scale, height: el.scrollHeight * scale });
     };
     const id = setTimeout(measure, 40);
+    const observer = new ResizeObserver(measure);
+    if (wrapRef.current) observer.observe(wrapRef.current);
     window.addEventListener('resize', measure);
     return () => {
       clearTimeout(id);
+      observer.disconnect();
       window.removeEventListener('resize', measure);
     };
   }, [openName]);
@@ -121,7 +135,7 @@ export default function StatementDesk({ invoices, narrow }) {
             padding: 'max(10px, env(safe-area-inset-top)) 10px 24px',
           }}
         >
-          <div style={{ maxWidth: 860, margin: '0 auto' }}>
+          <div ref={wrapRef} style={{ maxWidth: 860, margin: '0 auto' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '4px 2px 12px', flexWrap: 'wrap' }}>
               <span style={{ fontFamily: condensed, fontSize: 15, fontWeight: 800, letterSpacing: '0.06em', textTransform: 'uppercase', color: RR.bone, flex: '1 1 140px', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 {openCustomer.name}
