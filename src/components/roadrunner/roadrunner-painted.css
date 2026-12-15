@@ -118,6 +118,7 @@
 .rrf-language-space { display: block; width: 44px; height: 44px; }
 .rrf-painted-front { max-width: 580px; margin: 0 auto; }
 .rrf-painted-cover { position: relative; isolation: isolate; margin: 0; }
+.rrf-painted-cover picture { display: block; }
 /* The painting is shown as a plate, never with type stamped across it. */
 .rrf-painting { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 45%; }
 /* No veil, no frame, no fade over the work: the painting dissolves into the paper itself. */
@@ -259,9 +260,17 @@
      to fill. On a wide screen the plate is now sized by the height of the window — the
      most a portrait can ever be on a landscape screen — and centred on the paper, which
      is how a painting is hung. */
-  .rrf-painted-front { display: block; max-width: 1320px; margin: 0 auto; padding: 0 1.4rem 1rem; }
-  .rrf-painted-cover { display: flex; justify-content: center; }
-  .rrf-painting { width: auto; height: min(calc(100vh - 110px), 1180px); max-width: 100%; object-fit: contain; }
+  /* ── FULL BLEED, EDGE TO EDGE, WALL TO WALL ──────────────────────────────────
+     Brian, 15 December, straight after the last one: "make desktop painting full
+     screen… more sky the lot." A portrait plate can never fill a wide screen without
+     either sitting in a pool of empty paper or being cropped to a strip, so on a
+     desktop the yard is now a different painting: the wide one, no frame, no margin,
+     no maximum width — the picture runs from the left edge of the screen to the right
+     one and the back of the motor comes up underneath it. The phone keeps the portrait,
+     which is the shape a phone actually is. */
+  .rrf-painted-front { display: block; max-width: none; margin: 0; padding: 0; }
+  .rrf-painted-cover { display: block; }
+  .rrf-painting { width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 50%; }
   .rrf-workbench { margin-top: 0; padding-inline: 0; }
   .rrf-purpose { font-size: 1rem; line-height: 1.7; margin-bottom: 1.5rem; }
   .rr-sign { min-height: 74px; }
