@@ -34,10 +34,15 @@ export default function RoadrunnerFront() {
   const { t } = useRoadrunnerLanguage();
   const [shareOpen, setShareOpen] = useState(false);
 
+  // ── THE THREE WORDS GO SOMEWHERE ────────────────────────────────────────────
+  // They were three rows of type with a mark on the end: a board that read like three
+  // destinations and answered to nothing when a thumb landed on it. Each one now opens
+  // the part of the book it names — the work, the drawer of papers, and the money that
+  // the work adds up to.
   const destinations = [
-    { word: 'the book', Mark: BookMark },
-    { word: 'the papers', Mark: PaperMark },
-    { word: 'the money', Mark: LoadMark },
+    { word: 'the book', Mark: BookMark, to: '/AdminRoadrunnerInvoices' },
+    { word: 'the papers', Mark: PaperMark, to: '/RoadrunnerArchive' },
+    { word: 'the money', Mark: LoadMark, to: '/AdminRoadrunnerInvoices' },
   ];
 
   return (
@@ -95,9 +100,10 @@ export default function RoadrunnerFront() {
             a haulier's office actually is. No descriptions underneath them, because a
             sign that explains itself is not a sign. */}
         <div style={{ marginTop: narrow ? 20 : 40, borderTop: `1px solid ${RR.steel}` }}>
-          {destinations.map(({ word, Mark }) => (
-            <div
+          {destinations.map(({ word, Mark, to }) => (
+            <Link
               key={word}
+              to={to}
               style={{
                 display: 'flex',
                 alignItems: 'center',
@@ -105,6 +111,9 @@ export default function RoadrunnerFront() {
                 gap: 12,
                 padding: narrow ? '12px 2px' : '18px 2px',
                 borderBottom: `1px solid ${RR.steel}`,
+                textDecoration: 'none',
+                color: 'inherit',
+                cursor: 'pointer',
               }}
             >
               <span
@@ -121,7 +130,7 @@ export default function RoadrunnerFront() {
                 {t(word)}
               </span>
               <Mark size={narrow ? 19 : 22} tone={RR.amberDim} />
-            </div>
+            </Link>
           ))}
         </div>
 

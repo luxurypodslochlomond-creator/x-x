@@ -14,17 +14,31 @@ export const label = {
   color: RR.amberDim,
 };
 
+// ── A FIELD IS A RULED LINE, NOT A BOX ────────────────────────────────────────
+// Every input in the book was a grey rounded rectangle with a thin border — the same
+// control as every web form on the internet, sat under a masthead drawn as a truck.
+// That is what made the inside of the book feel like a form wearing a theme.
+//
+// So a field is now a line you write on: no box, no fill, a single amber rule under it,
+// set in the ticket's own narrow capitals. Which is what freight paperwork has always
+// been — a printed form with a line for the figure — and it means the page reads as
+// something off the road even with twenty inputs on it.
+//
 // 16px, not 14: anything smaller makes a phone zoom the whole page the moment a driver
 // taps a rate, and then he is reading his own invoice sideways.
 export const field = {
   width: '100%',
-  background: 'rgba(255,255,255,0.06)',
-  border: `1px solid ${RR.steel}`,
-  borderRadius: 3,
-  padding: '9px 10px',
+  background: 'transparent',
+  border: 'none',
+  borderBottom: `1px solid rgba(255,176,32,0.42)`,
+  borderRadius: 0,
+  padding: '7px 2px',
   color: RR.bone,
+  fontFamily: condensed,
   fontSize: 16,
+  letterSpacing: '0.04em',
   outline: 'none',
+  boxShadow: 'inset 0 -10px 14px -14px rgba(255,176,32,0.55)',
 };
 
 export const panel = {
