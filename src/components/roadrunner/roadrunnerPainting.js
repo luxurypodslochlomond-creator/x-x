@@ -49,6 +49,21 @@
 // the matte black, the single amber coachline, the one roof light and the snow are all go
 // five's, because those were right the first time.
 //
+// ── GO TEN: THE PICTURE MOVES ──────────────────────────────────────────────
+// Brian, 15 December, on go nine: "getting there, it looks static bro… can feel as if fast as
+// fuck… best custom coolasfuck, cowboys be impressed."
+//
+// Static was the right complaint, and it is the one thing every version so far had in common:
+// a beautiful picture of a lorry standing still. A haulier's day is that nothing stands still,
+// so the camera pans now. The motor stays sharp — the build is the whole point and a blurred
+// motor would hide it — and everything around it is dragged: the road smeared into dry-brush
+// streaks, spray thrown off the tyres, exhaust torn backwards off the stacks, the loch and the
+// heather streaked sideways, the amber lights trailing. The wheels go to rings with the near
+// dish still readable, because that is what a wheel actually looks like at speed.
+//
+// Nothing about the build changed: same stealth black, same lights doing real jobs, same
+// new-class deep-dish wheels, same Loch Lomond behind it. The bird is flat out and still ahead.
+//
 // ── GO NINE: HOME, AND THE GRUNT BACK ──────────────────────────────────────
 // Brian, 15 December, on go eight: "it's lost its grunt a bit so has Roadrunner… what about
 // Scottish countryside, like Loch Lomond… wheels need to be best in new class custom and
@@ -105,5 +120,5 @@
 // https://media.base44.com/images/public/6889f31e76713b9cd47e043c/5531699b68eb970086c8a47b0659bc92_generated_image.png
 // https://media.base44.com/images/public/6889f31e76713b9cd47e043c/af7da80c0b6a8c8a02d4495f5cee9fbe_generated_image.png
 // https://media.base44.com/images/public/6889f31e76713b9cd47e043c/0124e38a411156f170fca097689235fc_generated_image.png
-export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/0709cb53daaac1c1bb57c437aab43595_generated_image.png';
-export const ROADRUNNER_PAINTING_ALT = 'A richly detailed oil painting of a custom stealth-black cab-over lorry with its grunt back, big in the frame and looming toward the right on a wet single-track road along Loch Lomond at blue hour — headlamps lit and raking the road, the slim amber lamp bar on the visor lit, marker lamps down the roofline and side skirts lit, deep-dish polished alloy wheels on wide low-profile tyres with arches flared just enough to sit over them, twin chrome stacks trailing exhaust, one thin amber coachline and a restrained ghost graphic on the flank — with a grinning cartoon roadrunner sprinting ahead of it, heather and wooded islands along the still loch, a snow-dusted hill and first stars under a breath of aurora.';
+export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/dad85037ec0b87ac47a746f4c004bbf6_generated_image.png';
+export const ROADRUNNER_PAINTING_ALT = 'A dynamic oil painting of a custom stealth-black cab-over lorry at speed on a wet single-track road along Loch Lomond at blue hour — headlamps blazing and raking the road, the amber lamp bar and marker lamps lit and trailing streaks, deep-dish polished alloy wheels spinning into a blur, twin chrome stacks blasting exhaust, the road smeared into streaks with spray thrown up off the tyres, one thin amber coachline and a restrained ghost graphic on the flank — with a grinning cartoon roadrunner sprinting flat out ahead of it, the loch, heather and snow-dusted hills dragged into motion behind.';
