@@ -244,5 +244,32 @@
 // wearing a manufacturer's word across the front, which is exactly the thing that promise
 // forbids. It is a plain matte black grille with fine slats now, and no lettering anywhere in
 // the picture at all — not a badge, not a plate, not a signature.
-export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/e8a546e978a611d72960e27f7607db58_generated_image.png';
-export const ROADRUNNER_PAINTING_ALT =   'A large oil painting of a custom stealth-black cab-over lorry driving left to right on a wet road beside Loch Lomond at blue hour — a plain unbranded slatted black grille with no badge or lettering anywhere, a fine amber pinstripe curl on the cab shoulder tapering back down the flank, matte black deep-dish alloys with a machined lip on wide low-profile tyres, twin stacks, amber roof markers and one slim lit bar on the visor, the windscreen dark and empty with nobody visible inside, and a greater roadrunner painted into the same canvas in its true colours — sandy ochre, umber bars, shaggy black crest, long white-tipped tail — sprinting flat out on the tarmac just ahead of the lorry toward the right edge with its tail streaming into the road spray, the loch, wooded island and snow-dusted hills dragged into motion behind.';
+// ── GO SIXTEEN: THE ONE HE PICKED, WITH THE MOTOR SAID OUT LOUD ────────────
+// Brian, 15 December, looking at the live site: "this is live and much better sorry can you
+// put back and make detail what's level about v8 16 liter the coolasfuck bro and mind custom
+// inside too."
+//
+// So the night mountain road goes back — the one already on the live site, with the crescent
+// moon, the star field, the snow on the peaks, the flames tearing off the rear wheels and the
+// blue bird flat out in front of the bumper. Fifteen passes of argument and the answer was the
+// picture already hanging on the wall, which is worth remembering the next time this gets
+// over-thought.
+//
+// Two things were asked for on top of it, and both are about the motor being understood rather
+// than decorated:
+//
+// THE SIXTEEN-LITRE V8 IS NOW VISIBLE AS WHAT IT IS. The Scania DC16 is 16.4 litres of V8, the
+// biggest production lorry engine there is, and nothing on a British road pulls like it. So the
+// grille is deeper and wider with fine slats and a stainless bumper insert, the front axle and
+// sump sit lower and heavier so she is planted rather than perched, twin large chrome stacks
+// rise behind the cab with heat shimmer coming off them, and one small chrome V8 badge sits at
+// the lower corner of the grille. Still no manufacturer's name anywhere: the griffin belongs to
+// the people who build those lorries, and that promise is on the conditions page.
+//
+// AND THE INSIDE IS CUSTOM, BECAUSE A CUSTOM LORRY IS FINISHED IN THE CAB. Quilted black leather
+// across the seats, a hand-stitched wheel with a chrome spoke, a brushed metal dash with warm
+// amber-lit instruments and a row of switch lights — all of it catching the same glow as the
+// roof bar. There is a shoulder in shadow in the seat and no face, because the last pass taught
+// the lesson plainly: the trim is the subject, not the man.
+export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/d246b5243156cdd7c4cba06eb4a9f943_generated_image.png';
+export const ROADRUNNER_PAINTING_ALT =   'An oil painting of a custom matte black sixteen-litre V8 cab-over lorry on a wet mountain road at night, leaning toward the right past jagged snow-capped peaks under a deep star-filled sky with a crescent moon — a deep wide slatted grille with a small chrome V8 badge at its lower corner and a stainless bumper insert, a heavy low front axle, twin chrome stacks with heat shimmer, polished deep-dish custom wheels, an amber roof light bar and marker lamps lit, orange flame streaking off the rear wheels along the tarmac, the cab interior visible through the windscreen as custom quilted black leather with a hand-stitched wheel and a brushed metal dash glowing amber, the dark silhouette of a shoulder at the wheel and no face, and a bright blue cartoon roadrunner running flat out in the foreground just ahead of the front bumper.';
