@@ -1,4 +1,4 @@
-import { useCallback, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 
 // ── THE MOTOR IS NOW THE MOTOR, AND IT IS BENJI'S ───────────────────────────
 // 15 December. Not my recording and not Brian's: the V8 file came from Benji the cowboy, who
@@ -11,31 +11,52 @@ import { useCallback, useRef } from 'react';
 // re-licensed, and works with no network. But a man who drives for a living knows what his
 // own motor sounds like, and no oscillator stack is going to fool him.
 //
-// So the recording he sent is the motor now, played at zero compression from our own storage.
-// The synthesised engine is still in the app and still reachable (useRoadrunnerBeep), because
-// it is the fallback for a phone that cannot decode the file — the sound degrades, the yard
-// never goes silent.
+// ── WHY THE OLD SOUND KEPT LEAKING THROUGH, AND WHY THE TAP FELT DEAD ───────
+// Brian, 15 December: "sometimes the old sound goes through on mobile and desktop and not
+// responsive when tap." Two faults, and both were mine:
+//
+// 1. The truck was still wired to the synthesised horn. The bird and the name had been moved
+//    to Benji's recording; the painting — the biggest thing on a phone, the one a thumb
+//    actually lands on — was left on the old sound. So the yard played two motors depending
+//    on where you tapped. Every mark now plays this one file.
+//
+// 2. The file was being fetched at the moment of the tap. On a phone on a yard's signal that
+//    is a second of nothing, which reads as a button that does not work. It is now loaded
+//    when the sign appears, so the tap starts the motor that is already in memory, and a
+//    second tap restarts it from the top instead of being swallowed.
+//
+// Nothing is re-encoded or processed here: the file Benji sent is served byte for byte from
+// our own storage at full volume, because any loss would be ours, not his.
 export const ROADRUNNER_V8_RECORDING =
   'https://base44.app/api/apps/6889f31e76713b9cd47e043c/files/mp/public/6889f31e76713b9cd47e043c/0c8df2455bb88cd64e6a701021e5dc9c_ScaniaV8.mp3';
 
 export default function useV8Audio() {
   const audio = useRef(null);
 
+  // Loaded on mount, not on the tap: the motor is in memory before a thumb reaches it.
+  useEffect(() => {
+    const element = new Audio(ROADRUNNER_V8_RECORDING);
+    element.preload = 'auto';
+    element.volume = 1;
+    element.load();
+    audio.current = element;
+    return () => {
+      element.pause();
+      audio.current = null;
+    };
+  }, []);
+
   return useCallback(async () => {
-    if (!audio.current) {
-      const element = new Audio(ROADRUNNER_V8_RECORDING);
-      element.preload = 'auto';
-      element.volume = 1;
-      audio.current = element;
-    }
     const element = audio.current;
+    if (!element) return;
     try {
+      element.pause();
       element.currentTime = 0;
     } catch {
       // not decoded yet — play() will start it from the top anyway
     }
-    // A rejected promise here means the browser refused to start audio; the caller shows
-    // the same "tap again" line it shows for the synthesised engine.
+    // A rejected promise means the browser refused to start audio; the caller shows the
+    // same "tap again" line it shows for anything else that will not start.
     await element.play();
   }, []);
 }

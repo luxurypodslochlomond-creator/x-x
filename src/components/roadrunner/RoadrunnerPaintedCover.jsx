@@ -1,23 +1,24 @@
 import React, { useState } from 'react';
 import { ROADRUNNER_PAINTING, ROADRUNNER_PAINTING_WIDE, ROADRUNNER_PAINTING_ALT } from '@/components/roadrunner/roadrunnerPainting';
-import useTruckHorn from '@/hooks/useTruckHorn';
+import useV8Audio from '@/hooks/useV8Audio';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
 export default function RoadrunnerPaintedCover() {
   const { t } = useRoadrunnerLanguage();
-  const honk = useTruckHorn();
+  const beep = useV8Audio();
   const [soundError, setSoundError] = useState('');
 
-  // ── THE TRUCK IS THE HORN BUTTON ─────────────────────────────────────────────
-  // Brian, 15 December: the megaphone icon came off the sign, and the sounds moved into
-  // the things the yard is actually made of. The bird and the name give the motor; the
-  // painting gives the horn. A man taps the motor he can see, not a speaker glyph he has
-  // to be told about. Nothing is sampled — the horn is built out of oscillators and air
-  // at the moment of the tap, so there is no file to lose and nothing to license.
+  // ── THE TRUCK GIVES THE MOTOR, NOT A STAND-IN FOR IT ─────────────────────────
+  // Brian, 15 December: the megaphone icon came off the sign, and the sounds moved into the
+  // things the yard is actually made of. Then he caught the fault himself: the painting was
+  // still firing the synthesised horn while the bird and the name played Benji's recording,
+  // so the yard had two motors depending on where a thumb landed — and on a phone the
+  // painting is most of the screen. All three now play the one file. The picture of the
+  // motor makes the sound of the motor, and nothing on this page plays anything else.
   const sound = async () => {
     setSoundError('');
     try {
-      await honk();
+      await beep();
     } catch (error) {
       setSoundError(error.message === 'This browser cannot play this sound.'
         ? t('This browser cannot play this sound.')
@@ -35,7 +36,7 @@ export default function RoadrunnerPaintedCover() {
           itself underneath its own best work. So the picture runs to the edge of the paper
           and the back of the motor comes straight up under it — nothing between the work and
           the lid. The alt text stays, because that sentence was never for the eye anyway. */}
-      <button type="button" onClick={sound} className="rrf-painting-button" aria-label={t('Honk the horn')} title={t('Give it a honk')}>
+      <button type="button" onClick={sound} className="rrf-painting-button" aria-label={t('Play the engine')} title={t('Play the engine')}>
         {/* ── TWO PAINTINGS, ONE YARD ──────────────────────────────────────────────
             A portrait plate cannot fill a desktop screen and a panorama cannot fill a phone,
             so the browser is given both and picks one: the wide painting above 900px, the
