@@ -6,7 +6,17 @@
    rail had no ground and the foot had no ink on those pages, which is exactly the sort of
    quiet break that makes one product look like two. So the inks are held by the painted
    parts themselves. */
-.rrf-painted-shell, .rrf-yard-head, .rrf-native-footer { --rr-umber: 110 74 46; --rr-cream: 233 220 192; --rr-ember: 210 69 30; --rr-slate: 94 108 119; --rr-cab: 11 9 16; --rr-cab-lift: 34 30 41; }
+/* ── THE NAME IS PAINTED IN THE COLOUR OF THE LIGHT INSIDE HER ───────────────
+   Brian, 15 December: "roadrunner in top nav… think should be coolasfuck red bri or amber?"
+   Red, and the reason is the painting. The rose-red inside that cab is the one warm colour on
+   the whole motor that is not a lamp — it is the light a man sits in — and the mark now sits at
+   both ends of her in exactly that colour. So the name over the doors wears it too, and the
+   product's identity and its painting are the same red instead of two different brands.
+   Amber could not do this job and it is worth writing down why: amber is a LAMP, and a lamp on
+   paper has no light behind it. #FFB020 on this paper measures under 2:1 — a name nobody can
+   read is not a bolder name. Amber stays exactly where it works: as the ember stroke under the
+   letters, and as every marker lamp on the motor. */
+.rrf-painted-shell, .rrf-yard-head, .rrf-native-footer { --rr-umber: 110 74 46; --rr-cream: 233 220 192; --rr-ember: 210 69 30; --rr-cab-red: 179 36 36; --rr-slate: 94 108 119; --rr-cab: 11 9 16; --rr-cab-lift: 34 30 41; }
 .rrf-native-header { position: relative; z-index: 10; display: flex; align-items: center; gap: .8rem; max-width: 1120px; margin-inline: auto; padding: max(.35rem, env(safe-area-inset-top)) .9rem .3rem; }
 /* The yard's own sign: the bird and the name, then a rail of drawn marks. */
 /* The sign stands on the record's paper on every page of the product, so the chrome never
@@ -30,7 +40,14 @@
    a sign standing over whatever room follows it, paper or dark cab. */
 .rrf-yard-head::after { content: ''; display: block; height: 2px; background: linear-gradient(90deg, transparent, rgb(var(--rr-ember) / .5) 22%, rgb(var(--rr-ember) / .5) 78%, transparent); }
 .rrf-identity { display: inline-flex; align-items: center; gap: .45rem; flex: 1 1 auto; min-width: 0; min-height: 44px; color: rgb(var(--rr-umber)); text-decoration: none; }
-.rrf-identity-words { display: grid; gap: .3rem; min-width: 0; overflow: hidden; }
+/* ── THE LAST LETTER WAS BEING CUT OFF ON A PHONE ────────────────────────────
+   Brian, 15 December: "roadrunner in top nav can't read last letter on mobile". The box the
+   name sits in was clipping to its own width, and the western face carries its final R past
+   the width it declares — so on a narrow glass the last letter was sliced down its stem.
+   The box no longer clips, and it carries a little air on the right so the letter has
+   somewhere to finish. Nothing is smaller than it needs to be: a name you have to squint at
+   is not a fix for a name that was cut. */
+.rrf-identity-words { display: grid; gap: .3rem; min-width: 0; overflow: visible; padding-right: .16em; }
 /* ── THE STRAPLINE UNDER THE NAME ────────────────────────────────────────────
    Brian, 15 December: "need some kind of coolasfuck transportation tagline bri...
    they hate technology". The line under the name is the three things a haulier carries
@@ -46,9 +63,9 @@
 /* The name is lettered, not typed: a hand-laid ember stroke under the word, the way a
    signwriter finishes a name on a door. It sits under the letters rather than beside
    them, so the mark reads as one painted thing and not as a font with a rule on it. */
-.rrf-wordmark { position: relative; display: inline-block; color: rgb(var(--record-ink)); }
+.rrf-wordmark { position: relative; display: inline-block; color: rgb(var(--rr-cab-red)); }
 .rrf-wordmark::after { content: ''; position: absolute; left: -.05em; right: -.08em; bottom: -.14em; height: .09em; min-height: 2px; border-radius: 2px; background: linear-gradient(90deg, rgb(var(--rr-ember)), rgb(var(--rr-umber)) 76%, rgb(var(--rr-ember) / .25)); transform: rotate(-.7deg) skewX(-18deg); }
-.rrf-identity .rrf-western { margin: 0; font-size: clamp(1.2rem, 5.4vw, 1.5rem); line-height: 1; letter-spacing: -.005em; white-space: nowrap; }
+.rrf-identity .rrf-western { margin: 0; font-size: clamp(1.14rem, 5vw, 1.5rem); line-height: 1; letter-spacing: -.005em; white-space: nowrap; padding-right: .05em; color: rgb(var(--rr-cab-red)); }
 /* ── THE TAP BAR ──────────────────────────────────────────────────────────────
    Brian, 15 December: "the home screen tap bar is very clunky old as well bro,
    feeling?" He was right, and the fault was the chrome. A black plate with a radial
