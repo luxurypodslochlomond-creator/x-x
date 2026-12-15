@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { base44 } from '@/api/base44Client';
 import { Trash2 } from 'lucide-react';
 import RoadrunnerDeck from '@/components/roadrunner/RoadrunnerDeck';
 import BookSummary from '@/components/roadrunner/BookSummary';
@@ -17,6 +16,8 @@ import SignButton from '@/components/roadrunner/SignButton';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import RoadrunnerShare from '@/components/roadrunner/RoadrunnerShare';
 import { keepDraft, readDraft, dropDraft } from '@/components/roadrunner/draftKeeper';
+// The book is kept on this device, not on a server behind a sign-in. See bookStore.js.
+import { book } from '@/components/roadrunner/bookStore';
 
 const statusTone = { draft: '#6E6884', sent: '#4E8FD8', paid: '#5FB894' };
 
@@ -62,7 +63,7 @@ const keepVersion = async (before) => {
   };
   if (before.issued_on) kept.issued_on = before.issued_on;
   if (before.due_on) kept.due_on = before.due_on;
-  await base44.entities.RoadrunnerRevision.create(kept);
+  await book.RoadrunnerRevision.create(kept);
 };
 
 export default function AdminRoadrunnerInvoices() {
@@ -82,7 +83,7 @@ export default function AdminRoadrunnerInvoices() {
   const narrow = useNarrow(760);
 
   const load = async () => {
-    const page = await base44.entities.RoadrunnerInvoice.list({ sort: '-created_date', limit: 100 });
+    const page = await book.RoadrunnerInvoice.list({ sort: '-created_date', limit: 100 });
     setInvoices(Array.isArray(page) ? page : page.items || []);
   };
 
@@ -91,7 +92,7 @@ export default function AdminRoadrunnerInvoices() {
       setRevisions([]);
       return;
     }
-    const page = await base44.entities.RoadrunnerRevision.filter(
+    const page = await book.RoadrunnerRevision.filter(
       { invoice_id: invoiceId },
       { sort: '-saved_on', limit: 50 }
     );
@@ -187,8 +188,8 @@ export default function AdminRoadrunnerInvoices() {
       if (replaced) await keepVersion(before);
 
       const record = draft.id
-        ? await base44.entities.RoadrunnerInvoice.update(draft.id, payload)
-        : await base44.entities.RoadrunnerInvoice.create(payload);
+        ? await book.RoadrunnerInvoice.update(draft.id, payload)
+        : await book.RoadrunnerInvoice.create(payload);
       // Saved means saved: the device copy has done its job and is let go, so the book
       // never offers back a ticket that is already in it.
       justSaved.current = true;
@@ -216,7 +217,7 @@ export default function AdminRoadrunnerInvoices() {
   };
 
   const remove = async (invoice) => {
-    await base44.entities.RoadrunnerInvoice.delete(invoice.id);
+    await book.RoadrunnerInvoice.delete(invoice.id);
     setConfirming(null);
     if (draft?.id === invoice.id) setDraft(null);
     await load();

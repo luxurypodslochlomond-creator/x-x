@@ -1,0 +1,123 @@
+// ── THE BOOK ON THE DEVICE ────────────────────────────────────────────────────
+// The book used to live on the server, behind an admin door: a haulier had to sign in as
+// a keeper of the whole platform to open his own invoices, and a man at a gate on a phone
+// with no signal could not open his own book at all. That was the wrong way round. A
+// ledger of money owed to a named person by a named person is not platform data — it is
+// the haulier's own paperwork, and it belongs on the phone in his pocket.
+//
+// So the book is kept here, on the device, in the same browser that typed it. No sign-in,
+// no server, no door. It opens in a yard with no signal because there is nothing to fetch.
+//
+// What that means, said plainly, because it matters: this book is one device's book. The
+// phone that typed a ticket is the phone that holds it. That is the point — nothing leaves
+// the hand it was written in — and it is also the one thing to know before it is relied on
+// for a year's accounts.
+//
+// The shape of a record is unchanged, so everything built on it — the sheet, the PDF, the
+// versions, the drawer — reads exactly what it read before. Only the shelf it sits on has
+// moved.
+const KEY = 'roadrunner:book:v1';
+
+const blank = () => ({ invoices: [], revisions: [] });
+
+const read = () => {
+  try {
+    const held = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (!held || !Array.isArray(held.invoices)) return blank();
+    return { invoices: held.invoices, revisions: Array.isArray(held.revisions) ? held.revisions : [] };
+  } catch {
+    // A book that cannot be read is not a book that should be wiped: the caller gets an
+    // empty shelf and nothing on disk is touched.
+    return blank();
+  }
+};
+
+const write = (state) => {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(state));
+  } catch {
+    // No room left on the device. The screen still works for this session; it is the one
+    // honest failure this store has, and it is not silent on the way out.
+    throw new Error('This phone has no room left to keep the book. Free some space and save again.');
+  }
+};
+
+const stamp = () => new Date().toISOString();
+const newId = () => `rr_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+
+// Newest first, the way the book has always been read, and by whichever date the caller
+// asked for — a ticket is ordered by when it was written, a version by when it was kept.
+const ordered = (rows, sort) => {
+  const field = String(sort || '-created_date').replace(/^-/, '');
+  const newestFirst = String(sort || '-created_date').startsWith('-');
+  return [...rows].sort((a, b) => {
+    const left = a[field] || '';
+    const right = b[field] || '';
+    if (left === right) return 0;
+    return (left < right ? -1 : 1) * (newestFirst ? -1 : 1);
+  });
+};
+
+const withLimit = (rows, limit) => (limit ? rows.slice(0, limit) : rows);
+
+export const bookInvoices = {
+  // Same call shape the server had, so the pages that read the book did not have to change
+  // their minds about how a book is read.
+  list: (options = {}) => withLimit(ordered(read().invoices, options.sort), options.limit),
+
+  filter: (query = {}, options = {}) => {
+    const rows = read().invoices.filter((invoice) =>
+      Object.entries(query).every(([key, value]) => invoice[key] === value)
+    );
+    return withLimit(ordered(rows, options.sort), options.limit);
+  },
+
+  create: (data) => {
+    const state = read();
+    const record = { ...data, id: newId(), created_date: stamp(), updated_date: stamp() };
+    state.invoices = [record, ...state.invoices];
+    write(state);
+    return record;
+  },
+
+  update: (id, data) => {
+    const state = read();
+    const index = state.invoices.findIndex((invoice) => invoice.id === id);
+    if (index === -1) throw new Error('That ticket is not in this phone’s book any more.');
+    const record = { ...state.invoices[index], ...data, id, updated_date: stamp() };
+    state.invoices[index] = record;
+    write(state);
+    return record;
+  },
+
+  delete: (id) => {
+    const state = read();
+    state.invoices = state.invoices.filter((invoice) => invoice.id !== id);
+    // A ticket's versions go with it. A version of nothing is not a record, it is litter.
+    state.revisions = state.revisions.filter((revision) => revision.invoice_id !== id);
+    write(state);
+  },
+};
+
+export const bookRevisions = {
+  list: (options = {}) => withLimit(ordered(read().revisions, options.sort), options.limit),
+
+  filter: (query = {}, options = {}) => {
+    const rows = read().revisions.filter((revision) =>
+      Object.entries(query).every(([key, value]) => revision[key] === value)
+    );
+    return withLimit(ordered(rows, options.sort), options.limit);
+  },
+
+  create: (data) => {
+    const state = read();
+    const record = { ...data, id: newId(), created_date: stamp() };
+    state.revisions = [record, ...state.revisions];
+    write(state);
+    return record;
+  },
+};
+
+// One name for the shelf, so a page can say which book it means without importing two
+// things and remembering which is which.
+export const book = { RoadrunnerInvoice: bookInvoices, RoadrunnerRevision: bookRevisions };

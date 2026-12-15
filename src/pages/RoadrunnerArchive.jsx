@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { base44 } from '@/api/base44Client';
+import { book } from '@/components/roadrunner/bookStore';
 import { ArchiveMark } from '@/components/roadrunner/RoadrunnerMarks';
 import ArchiveRecord from '@/components/roadrunner/ArchiveRecord';
 import useNarrow from '@/components/roadrunner/useNarrow';
@@ -31,8 +31,8 @@ export default function RoadrunnerArchive() {
   useEffect(() => {
     const load = async () => {
       const [inv, rev] = await Promise.all([
-        base44.entities.RoadrunnerInvoice.list({ sort: '-created_date', limit: 200 }),
-        base44.entities.RoadrunnerRevision.list({ sort: '-saved_on', limit: 500 }),
+        book.RoadrunnerInvoice.list({ sort: '-created_date', limit: 200 }),
+        book.RoadrunnerRevision.list({ sort: '-saved_on', limit: 500 }),
       ]);
       setInvoices(Array.isArray(inv) ? inv : inv.items || []);
       setRevisions(Array.isArray(rev) ? rev : rev.items || []);

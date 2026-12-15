@@ -833,13 +833,18 @@ const AuthenticatedApp = () => {
           desk is the counts room; it now lands on it. */}
       <Route path="/AdminClimateDesk" element={<Navigate to="/CustodianRoom?tab=counts" replace />} />
       <Route path="/AdminSecureVault" element={<LayoutWrapper currentPageName="AdminSecureVault"><AdminOnly><AdminSecureVaultPage /></AdminOnly></LayoutWrapper>} />
-      <Route path="/AdminRoadrunnerInvoices" element={<AdminOnly><RoadrunnerShell current="book"><AdminRoadrunnerInvoicesPage /></RoadrunnerShell></AdminOnly>} />
+      {/* ── THE BOOK OPENS WITHOUT A SIGN-IN ────────────────────────────────────
+          It was behind the admin door, so a haulier who does not keep this platform's keys
+          was asked to sign in as one before he could open his own invoices — and on a phone
+          with no signal, not at all. The book now lives on the device itself (see
+          bookStore.js), so there is nothing to sign in to and nothing to fetch. */}
+      <Route path="/AdminRoadrunnerInvoices" element={<RoadrunnerShell current="book"><AdminRoadrunnerInvoicesPage /></RoadrunnerShell>} />
       {/* ── THE RULES, IN PLAIN WORDS ──
           Written the way a haulier says them, not the way a lawyer buries them: what
           the book is, whose the figures are, and the one rule that matters — if you
           change a rate, say so on the invoice. */}
       <Route path="/RoadrunnerTerms" element={<RoadrunnerShell current="terms"><RoadrunnerTermsPage /></RoadrunnerShell>} />
-      <Route path="/RoadrunnerArchive" element={<AdminOnly><RoadrunnerShell current="archive"><RoadrunnerArchivePage /></RoadrunnerShell></AdminOnly>} />
+      <Route path="/RoadrunnerArchive" element={<RoadrunnerShell current="archive"><RoadrunnerArchivePage /></RoadrunnerShell>} />
       <Route path="/roadrunner/archive" element={<Navigate to="/RoadrunnerArchive" replace />} />
       {/* ── THE SHORT DOOR IS NOW THE FRONT DOOR ─────────────────────────────────
           /roadrunner used to jump straight into the book, so every card sent to a man
