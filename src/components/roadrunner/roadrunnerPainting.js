@@ -475,5 +475,30 @@
 //
 // The future instance is kept in the drawer — the file below is the one the yard shows, and
 // the other URL is still on the shelf if he ever wants it back.
-export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/c8c144aa420552196ee4d43f6168f1a9_generated_image.png';
-export const ROADRUNNER_PAINTING_ALT =   'An oil painting of a matte black sixteen-litre V8 cab-over lorry — a bobtail tractor unit with no trailer, the kind a working owner-driver runs — climbing a snowbound alpine pass at night, coming toward the viewer and slightly right, on polished silver deep-dish wheels, with a plain black slatted grille carrying one small V8 badge and no maker’s name anywhere on her, amber marker lamps across the roof visor and along the skirts and bumper, twin chrome stacks behind the cab, the cab interior lit a deep red behind dark glass with no driver in it, and a small roadrunner mark signwritten in pale gold on the cab door. Both verges are banked high with ploughed snow, snow dusting the roof and the mirrors, spindrift blowing across the wet black road in front of her, and above and behind the road the Mont Blanc massif fills the top of the picture — ridges of snow and black granite, hanging glaciers, the summit half lost in thin cloud, lit only by the cold blue-white of its own snow. No moon, no stars, no trees, no village lights and no people.';
+// ── GO TWENTY-FIVE: THE ROSE IN IT, AND THE MARK AT BOTH ENDS ────────────────
+// Brian, 15 December: "could be more pink please… need more snow, snow looks frosty and road
+// wet… needs to have atmosphere… can roadrunner at top and bottom of the motor be cabin
+// coolasfuck inside colour".
+//
+// Four corrections, and one of them is the good idea in the message. The mark used to sit on
+// the door, small and pale gold, where a signwriter would put it. He wants it at the top of
+// her on the visor and at the bottom on the bumper, in the same deep red-rose as the light
+// inside the cab — which is not a signwriter's layout at all, it is a livery: the mark at both
+// ends so she is recognisable coming at you and going away from you. That is how a haulier
+// actually marks a motor, and it is better than what was there.
+//
+// PINK, WITHOUT THE CHRISTMAS CARD. The rose is alpenglow — dawn light landing on the high
+// snow and the cloud behind the massif, while everything at road level stays blue-white and
+// cold. The colour is in the light, never in a lamp, never in the sky all the way down. Rose
+// only: the first pass brought orange with it and orange is a sunset poster.
+//
+// SNOW THAT IS DEEP RATHER THAN FROSTY. The last one had thin sparkle on the verges and a
+// white dusting on the motor, which reads as cold weather instead of a mountain. This is
+// thigh-deep drift with blue shadow in the folds, snow lying down the middle of the road and
+// packed in the wheel tracks, and only wet snow left on the truck where a working motor
+// actually keeps it.
+//
+// AND THE ROAD IS WET. Black, glassy, holding a long broken mirror of her amber lamps and the
+// rose above. A dry road under a mountain is a photograph; a wet one is a night.
+export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/ac4e51e52dee388e765a732a98df7158_generated_image.png';
+export const ROADRUNNER_PAINTING_ALT =   'An oil painting of a matte black sixteen-litre V8 cab-over lorry — a bobtail tractor unit with no trailer, the kind a working owner-driver runs — on a snowbound alpine pass at first light, coming toward the viewer and slightly right, on polished silver deep-dish wheels, with a plain black slatted grille carrying one small V8 badge and no maker’s name anywhere on her, amber marker lamps across the roof visor and along the skirts and bumper, twin chrome stacks behind the cab, and the cab lit a deep red-rose inside behind dark glass with no driver in it. A small roadrunner is signwritten twice on her in that same red-rose, once at the top on the roof visor and once at the bottom on the front bumper. Both verges are buried in deep drifts with blue shadow in the folds, snow lies down the middle of the road and packs into the wheel tracks, and the road itself is black wet tarmac holding a long broken mirror of her lamps. Above and behind her the Mont Blanc massif fills the top of the picture — ridges of snow and black granite, hanging glaciers, the summit half lost in thin cloud — its high snow catching a rose-pink alpenglow while everything at road level stays cold blue-white. No moon, no stars, no trees, no village lights and no people.';
