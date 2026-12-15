@@ -25,8 +25,8 @@ export default function RoadrunnerPaintedHeader({ title = false }) {
     <header className="rrf-yard-head">
       <div className="rrf-native-header">
         <Link to="/roadrunner" className="rrf-identity" aria-label="Roadrunner">
-          <svg width="34" height="27" viewBox={birdViewBox} aria-hidden="true"><RoadrunnerBird color="currentColor" /></svg>
-          <Name className="rrf-western">{t('Roadrunner')}</Name>
+          <svg width="38" height="30" viewBox={birdViewBox} aria-hidden="true"><RoadrunnerBird plumage /></svg>
+          <Name className="rrf-western rrf-wordmark">{t('Roadrunner')}</Name>
         </Link>
         <div className="rrf-header-controls">
           <button type="button" onClick={honk} aria-label={t('Honk the horn')} title={t('Give it a honk')} className="rrf-horn">

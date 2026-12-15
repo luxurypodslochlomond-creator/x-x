@@ -55,4 +55,18 @@ export const RR = {
 
   dim: 'rgba(245,242,234,0.72)',
   faint: 'rgba(245,242,234,0.52)',
+
+  // ── THE BIRD, PAINTED FROM THE BIRD ────────────────────────────────────────
+  // Zero bullshit: a greater roadrunner is not black and it is not red. It is a streaked
+  // burnt-umber bird with a cream underside, black-and-white barring on the wing, a shaggy
+  // crest, a bare ember-red patch of skin behind the eye, slate-blue legs and a dark tail
+  // tipped white. So the yard's ink is umber, cream, ember and slate, the motor is gloss
+  // black because a man who has spent money on a motor has it black, and the amber stays
+  // exactly what it was: the only light. Four inks and a lamp. That is the whole palette,
+  // and nothing on this surface may be a colour a bird or a bulb could not be.
+  birdUmber: '#6E4A2E',
+  birdCream: '#E9DCC0',
+  birdEmber: '#D2451E',
+  birdSlate: '#5E6C77',
+  cabBlack: '#12100E',
 };

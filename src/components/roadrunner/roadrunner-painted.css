@@ -1,16 +1,21 @@
 /* The painting does the expressive work. The controls are quiet, real controls. */
-.rrf-painted-shell { min-height: 100svh; background: rgb(var(--record-paper)); color: rgb(var(--record-ink)); color-scheme: light; }
+.rrf-painted-shell { min-height: 100svh; background: rgb(var(--record-paper)); color: rgb(var(--record-ink)); color-scheme: light; --rr-umber: 110 74 46; --rr-cream: 233 220 192; --rr-ember: 210 69 30; --rr-slate: 94 108 119; --rr-cab: 18 16 14; }
 .rrf-native-header { position: relative; z-index: 10; display: flex; align-items: center; gap: .8rem; max-width: 1120px; margin-inline: auto; padding: max(.35rem, env(safe-area-inset-top)) 1.25rem .35rem; }
 /* The yard's own sign: the bird and the name, then a rail of drawn marks. */
 .rrf-yard-head { position: relative; z-index: 10; }
-.rrf-identity { display: inline-flex; align-items: center; gap: .5rem; flex: 1; min-height: 44px; color: rgb(var(--record-red)); text-decoration: none; }
-.rrf-identity .rrf-western { margin: 0; font-size: clamp(1.35rem, 6.2vw, 1.7rem); line-height: 1; letter-spacing: -.005em; white-space: nowrap; }
+.rrf-identity { display: inline-flex; align-items: center; gap: .45rem; flex: 1 1 auto; min-width: 0; min-height: 44px; color: rgb(var(--rr-umber)); text-decoration: none; }
+/* The name is lettered, not typed: a hand-laid ember stroke under the word, the way a
+   signwriter finishes a name on a door. It sits under the letters rather than beside
+   them, so the mark reads as one painted thing and not as a font with a rule on it. */
+.rrf-wordmark { position: relative; display: inline-block; color: rgb(var(--record-ink)); }
+.rrf-wordmark::after { content: ''; position: absolute; left: -.05em; right: -.08em; bottom: -.14em; height: .09em; min-height: 2px; border-radius: 2px; background: linear-gradient(90deg, rgb(var(--rr-ember)), rgb(var(--rr-umber)) 76%, rgb(var(--rr-ember) / .25)); transform: rotate(-.7deg) skewX(-18deg); }
+.rrf-identity .rrf-western { margin: 0; font-size: clamp(1.2rem, 5.4vw, 1.5rem); line-height: 1; letter-spacing: -.005em; white-space: nowrap; }
 .rrf-yard-rail { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 1120px; margin-inline: auto; padding: 0 1.25rem .45rem; border-bottom: 1px solid rgb(var(--record-ink) / .12); }
 .rrf-yard-rail a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .35rem; min-height: 56px; color: rgb(var(--record-ink)); text-decoration: none; text-align: center; font-size: .65rem; line-height: 1.25; }
-.rrf-yard-rail a:active { color: rgb(var(--record-red)); }
-.rrf-yard-rail svg { color: rgb(var(--record-red)); }
-.rrf-header-controls { display: flex; gap: .5rem; align-items: center; }
-.rrf-horn { display: grid; place-items: center; min-width: 44px; min-height: 44px; border: 0; background: transparent; color: rgb(var(--record-red)); cursor: pointer; }
+.rrf-yard-rail a:active { color: rgb(var(--rr-ember)); }
+.rrf-yard-rail svg { color: rgb(var(--rr-umber)); }
+.rrf-header-controls { display: flex; gap: .5rem; align-items: center; flex: 0 0 auto; }
+.rrf-horn { display: grid; place-items: center; min-width: 44px; min-height: 44px; border: 0; background: transparent; color: rgb(var(--rr-ember)); cursor: pointer; }
 .rrf-language-space { display: block; width: 44px; height: 44px; }
 .rrf-painted-front { max-width: 580px; margin: 0 auto; }
 .rrf-painted-cover { position: relative; isolation: isolate; margin: 0; }
@@ -21,16 +26,30 @@
 .rrf-painted-note { margin: .55rem 0 0; font-size: .67rem; letter-spacing: .02em; text-align: center; color: rgb(var(--record-muted)); }
 .rrf-workbench { position: relative; z-index: 2; padding: 0 1.4rem 1.15rem; margin-top: .2rem; }
 .rrf-purpose { margin: 0 0 1rem; font-size: .86rem; font-weight: 400; line-height: 1.5; text-align: center; color: rgb(var(--record-muted)); }
-.rrf-open-book { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 60px; padding: .9rem 1.2rem; border-radius: 14px; background: rgb(var(--record-red)); color: rgb(var(--record-paper)); font-size: 1.16rem; font-weight: 700; text-decoration: none; }
-.rrf-open-book > span:last-child { font-size: 1.65rem; font-weight: 400; line-height: 1; }
+/* ── THE DOOR IS A SIGN ──────────────────────────────────────────────────────
+   A yard does not have a button; it has a lit plate over a doorway. Near-black ground, a
+   hairline chrome edge, five marker lamps along the top lighting in turn, and the words
+   in cream under a warm halo. The only thing on the page that glows is the way in. */
+.rr-sign { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 68px; padding: 1rem 1.2rem 1.05rem; border: 1px solid rgb(var(--rr-cream) / .24); border-radius: 3px; background: radial-gradient(130% 150% at 50% 0%, rgb(var(--rr-ember) / .18), transparent 62%), rgb(var(--rr-cab)); color: rgb(var(--rr-cream)); text-decoration: none; box-shadow: 0 1px 0 rgb(255 255 255 / .09) inset, 0 12px 26px -16px rgb(var(--rr-cab) / .85); }
+.rr-sign::after { content: ''; position: absolute; inset: 3px; border: 1px solid rgb(255 176 32 / .2); border-radius: 2px; pointer-events: none; }
+.rr-sign:active { transform: translateY(1px); }
+.rr-sign-word { font-size: 1.45rem; line-height: 1.05; color: rgb(255 240 201); text-shadow: 0 0 16px rgb(255 176 32 / .42), 0 1px 0 rgb(0 0 0 / .65); }
+.rr-sign-arrow { position: absolute; right: .9rem; top: 50%; transform: translateY(-50%); font-size: 1.3rem; color: rgb(255 240 201 / .7); }
+.rr-sign-lamps { position: absolute; top: -5px; left: 0; right: 0; display: flex; justify-content: center; gap: 9px; }
+.rr-sign-lamps i { width: 6px; height: 6px; border-radius: 50%; background: #FFC24A; box-shadow: 0 0 9px 1px rgb(255 176 32 / .8); animation: rr-sign-lamp 2.6s ease-in-out infinite; }
+.rr-sign-lamps i:nth-child(2) { animation-delay: .26s; }
+.rr-sign-lamps i:nth-child(3) { animation-delay: .52s; }
+.rr-sign-lamps i:nth-child(4) { animation-delay: .78s; }
+.rr-sign-lamps i:nth-child(5) { animation-delay: 1.04s; }
+@keyframes rr-sign-lamp { 0%, 100% { opacity: .32; } 50% { opacity: 1; } }
 .rrf-private { margin: .8rem 0 .5rem; font-size: .69rem; line-height: 1.6; color: rgb(var(--record-muted)); text-align: center; }
 .rrf-small-actions { display: flex; align-items: center; justify-content: center; gap: .8rem; }
 .rrf-small-actions > * { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 48px; padding: .5rem 0; background: transparent; border: 0; color: rgb(var(--record-ink)); font-size: .77rem; text-decoration: none; cursor: pointer; }
 /* ── THE PAGE A DRIVER WRITES ─────────────────────────────────────────────── */
 .rrf-word { max-width: 640px; margin: 0 auto; padding: 1.6rem 1.4rem 2rem; }
-.rrf-word h1 { margin: 0 0 .7rem; color: rgb(var(--record-red)); font-size: clamp(2.1rem, 10vw, 2.9rem); line-height: 1.04; }
+.rrf-word h1 { margin: 0 0 .7rem; color: rgb(var(--rr-umber)); font-size: clamp(2.1rem, 10vw, 2.9rem); line-height: 1.04; }
 .rrf-word-standfirst { margin: 0 0 1rem; font-size: 1rem; line-height: 1.62; }
-.rrf-word-said { margin: 0 0 1.7rem; padding-inline-start: .9rem; border-inline-start: 3px solid rgb(var(--record-red)); font-size: .93rem; line-height: 1.62; color: rgb(var(--record-muted)); }
+.rrf-word-said { margin: 0 0 1.7rem; padding-inline-start: .9rem; border-inline-start: 3px solid rgb(var(--rr-ember)); font-size: .93rem; line-height: 1.62; color: rgb(var(--record-muted)); }
 .rrf-word-form { display: grid; gap: 1.15rem; }
 .rrf-word-field { display: grid; gap: .25rem; }
 .rrf-word-field > span { font-size: .8rem; font-weight: 700; }
@@ -39,7 +58,9 @@
 .rrf-word-field textarea { min-height: 8.5rem; resize: vertical; line-height: 1.6; }
 .rrf-word-field :is(input, textarea):focus { outline: none; border-bottom-color: rgb(var(--record-red)); }
 .rrf-word-error { margin: 0; font-size: .82rem; color: rgb(var(--record-red)); }
-.rrf-word-send { display: flex; align-items: center; justify-content: space-between; min-height: 58px; padding: .85rem 1.2rem; border: 0; border-radius: 14px; background: rgb(var(--record-red)); color: rgb(var(--record-paper)); font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+/* The same plate as the door into the book, so sending a page and opening the book are
+   visibly the same act: you press a lit sign, not a coloured rectangle. */
+.rrf-word-send { display: flex; align-items: center; justify-content: space-between; min-height: 58px; padding: .85rem 1.2rem; border: 1px solid rgb(var(--rr-cream) / .24); border-radius: 3px; background: radial-gradient(130% 150% at 50% 0%, rgb(var(--rr-ember) / .18), transparent 62%), rgb(var(--rr-cab)); color: rgb(255 240 201); font-size: 1.05rem; font-weight: 700; cursor: pointer; box-shadow: 0 1px 0 rgb(255 255 255 / .09) inset; }
 .rrf-word-send > span:last-child { font-size: 1.5rem; font-weight: 400; }
 .rrf-word-send:disabled { opacity: .55; }
 .rrf-word-kept { padding: 1rem 0 0; }
@@ -60,7 +81,7 @@
 #root .rr-painted-share-sheet > div:first-child > span { color: rgb(var(--record-muted)) !important; letter-spacing: .04em !important; }
 #root .rr-painted-share-sheet img { border: 0 !important; border-radius: 5px; max-height: 58dvh; width: auto !important; max-width: 100%; margin-inline: auto; }
 #root .rr-painted-share-sheet button { min-height: 44px; color: rgb(var(--record-ink)) !important; font-size: .85rem !important; text-transform: none !important; letter-spacing: 0 !important; border-color: rgb(var(--record-ink) / .2) !important; box-shadow: none !important; border-radius: 12px !important; background: transparent !important; }
-#root .rr-painted-share-controls button:first-child { background: rgb(var(--record-red)) !important; border-color: rgb(var(--record-red)) !important; color: rgb(var(--record-paper)) !important; }
+#root .rr-painted-share-controls button:first-child { background: rgb(var(--rr-cab)) !important; border-color: rgb(var(--rr-cream) / .3) !important; color: rgb(255 240 201) !important; }
 .rr-painted-share-controls button > span[aria-hidden] { display: none; }
 #root .rr-painted-share-loading { color: rgb(var(--record-muted)) !important; text-align: center; }
 @media (max-width: 359px) { .rrf-yard-rail a { font-size: .58rem; } .rrf-native-header { gap: .3rem; padding-inline: .8rem; } .rrf-header-controls { gap: 0; } .rrf-workbench { padding-inline: 1rem; } }
@@ -69,9 +90,9 @@
   .rrf-identity .rrf-western { font-size: 1.9rem; }
   .rrf-yard-rail a { flex-direction: row; gap: .55rem; font-size: .74rem; }
   .rrf-painted-front { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(290px, .8fr); align-items: center; max-width: 1080px; gap: 1.4rem; padding: 0 1.4rem 1rem; }
-  .rrf-painting { aspect-ratio: 3 / 4; object-fit: fill; }
+  .rrf-painting { aspect-ratio: 4 / 5; object-fit: cover; }
   .rrf-workbench { margin-top: 0; padding-inline: 0; }
   .rrf-purpose { font-size: 1rem; line-height: 1.7; margin-bottom: 1.5rem; }
-  .rrf-open-book { min-height: 68px; }
+  .rr-sign { min-height: 74px; }
   .rrf-native-footer { font-size: .7rem; }
 }
