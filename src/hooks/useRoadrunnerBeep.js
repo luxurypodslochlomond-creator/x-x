@@ -1,22 +1,33 @@
 import { useCallback, useRef } from 'react';
 
-// ── THE MOTOR ANSWERS, NOT A BIRD ──────────────────────────────────────────────
+// ── THE MOTOR ANSWERS ──────────────────────────────────────────────────────────
 // Brian, 15 December: the tap on the bird made a chirp, and the chirp was the one
-// thing on the yard that sounded like a ringtone instead of a motor. "V8 engine
-// rumble." So the mark answers with the thing the painting is of.
+// thing on the yard that read as a ringtone rather than a motor. Then: "V8 16 litre,
+// real deal, zero loss."
 //
-// The engine decides every number in this file, because it is a real one: a
-// 16.4-litre diesel V8 fires four times for every turn of the crank, so 600 rpm at
-// idle is forty firing pulses a second — that throb is the lope, and 40 Hz is why
-// you feel a Scania in your chest before you hear it. A boot of throttle takes it
-// to about 1,200 rpm, which is 78.
+// ── ZERO LOSS, SAID PLAINLY ────────────────────────────────────────────────────
+// Nothing here is a recording. It is the engine, built out of oscillators and noise
+// every time the mark is tapped: no sample, no file, no compression, nothing to
+// license and nothing that can degrade. A recording of a Scania would be a lossy
+// copy of one; this is not a copy of anything, so there is no loss to have.
+//
+// ── WHAT MAKES IT THAT ENGINE RATHER THAN A NOISE ──────────────────────────────
+// A 16.4-litre diesel V8 fires four times for every turn of the crank, so 600 rpm
+// at idle is forty firing pulses a second — 40 Hz, which is why you feel one of
+// these in your chest before you hear it. A boot of throttle takes it to about
+// 1,200 rpm, and the note climbs with it.
+//
+// Three things sit on top of that note, and each of them is what your ear uses to
+// say "lorry" instead of "car":
+//   · the exhaust box, opening as the pedal goes down and closing as it settles;
+//   · the injector clatter, a hard tick on every firing — the sound a diesel makes
+//     that no amount of low drone will imitate;
+//   · the two banks never exactly in step with each other, which is the lope. An
+//     engine that was perfectly even would hum, and this one never does.
 //
 // A phone cannot move air at 40 Hz — see useTruckHorn for the whole argument — so
 // the weight is carried by the harmonics above the fundamental, driven hard enough
 // to saturate. The ear puts back the note the speaker cannot make.
-//
-// Made, not sampled, like the horn: nothing to license, nothing that degrades, and
-// what leaves the speaker was made a microsecond earlier.
 const IDLE = 40; // firing pulses per second at idle
 const BLIP = 78; // ...and at the top of the throttle blip
 
@@ -28,9 +39,8 @@ export default function useRoadrunnerBeep() {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return;
 
-    // Same reason as the horn: iOS keeps Web Audio behind the ring/silent switch
-    // unless it is told this is playback. A motor that only runs with the ringer on
-    // does not run.
+    // iOS keeps Web Audio behind the ring/silent switch unless it is told this is
+    // playback. A motor that only runs with the ringer on does not run.
     try {
       if (navigator.audioSession) navigator.audioSession.type = 'playback';
     } catch {
@@ -45,14 +55,14 @@ export default function useRoadrunnerBeep() {
     if (now - lastRef.current < 0.9) return; // one boot of throttle, not a queue
     lastRef.current = now;
 
-    const END = now + 1.25;
+    const END = now + 1.35;
 
     // ── THE VALVE ──────────────────────────────────────────────────────────────
     const master = ctx.createGain();
     master.gain.setValueAtTime(0.0001, now);
-    master.gain.exponentialRampToValueAtTime(0.6, now + 0.03);
-    master.gain.setValueAtTime(0.6, now + 0.95);
-    master.gain.exponentialRampToValueAtTime(0.0001, now + 1.25);
+    master.gain.exponentialRampToValueAtTime(0.62, now + 0.03);
+    master.gain.setValueAtTime(0.62, now + 1.0);
+    master.gain.exponentialRampToValueAtTime(0.0001, now + 1.35);
     master.connect(ctx.destination);
 
     // loud without tearing the speaker
@@ -70,7 +80,7 @@ export default function useRoadrunnerBeep() {
     const curve = new Float32Array(2048);
     for (let i = 0; i < 2048; i += 1) {
       const x = (i / 2047) * 2 - 1;
-      curve[i] = Math.tanh(x * 2.6);
+      curve[i] = Math.tanh(x * 2.8);
     }
     shaper.curve = curve;
     shaper.oversample = '2x';
@@ -81,13 +91,13 @@ export default function useRoadrunnerBeep() {
     box.type = 'lowpass';
     box.Q.value = 1.1;
     box.frequency.setValueAtTime(420, now);
-    box.frequency.linearRampToValueAtTime(1900, now + 0.2);
+    box.frequency.linearRampToValueAtTime(2000, now + 0.2);
     box.frequency.linearRampToValueAtTime(1100, now + 0.6);
-    box.frequency.exponentialRampToValueAtTime(380, now + 1.1);
+    box.frequency.exponentialRampToValueAtTime(360, now + 1.15);
     box.connect(shaper);
 
     // ── THE LOPE ───────────────────────────────────────────────────────────────
-    // The firing itself, as an amplitude: this is the uneven beat of a big V8 and
+    // The firing itself, as an amplitude. This is the uneven beat of a big V8 and
     // the one thing that separates it from a synth drone.
     const pulse = ctx.createGain();
     pulse.gain.value = 0.55;
@@ -98,7 +108,7 @@ export default function useRoadrunnerBeep() {
     fire.frequency.setValueAtTime(IDLE, now);
     fire.frequency.exponentialRampToValueAtTime(BLIP, now + 0.2);
     fire.frequency.setValueAtTime(BLIP, now + 0.5);
-    fire.frequency.exponentialRampToValueAtTime(IDLE, now + 1.0);
+    fire.frequency.exponentialRampToValueAtTime(IDLE, now + 1.05);
 
     const depth = ctx.createGain();
     depth.gain.value = 0.45;
@@ -108,14 +118,14 @@ export default function useRoadrunnerBeep() {
     fire.stop(END);
 
     // ── THE BANKS ──────────────────────────────────────────────────────────────
-    // Two banks of four, and neither sits exactly on the other: a few cents apart is
-    // the difference between a motor and a tone generator.
+    // Two banks, and neither sits exactly on the other: a few cents apart is the
+    // difference between a motor and a tone generator.
     const HARMONICS = [
-      { mult: 1, gain: 0.34, type: 'sawtooth', detune: -6 },
+      { mult: 1, gain: 0.34, type: 'sawtooth', detune: -7 },
       { mult: 2, gain: 0.2, type: 'sawtooth', detune: 7 },
       { mult: 3, gain: 0.13, type: 'square', detune: -4 },
       { mult: 4, gain: 0.09, type: 'sawtooth', detune: 5 },
-      { mult: 6, gain: 0.055, type: 'sawtooth', detune: -8 },
+      { mult: 6, gain: 0.055, type: 'sawtooth', detune: -9 },
       { mult: 8, gain: 0.035, type: 'square', detune: 3 },
     ];
 
@@ -128,7 +138,7 @@ export default function useRoadrunnerBeep() {
       osc.frequency.setValueAtTime(low, now);
       osc.frequency.exponentialRampToValueAtTime(high, now + 0.2);
       osc.frequency.setValueAtTime(high, now + 0.5);
-      osc.frequency.exponentialRampToValueAtTime(low * 1.02, now + 1.0);
+      osc.frequency.exponentialRampToValueAtTime(low * 1.02, now + 1.05);
 
       const g = ctx.createGain();
       g.gain.value = gain;
@@ -138,18 +148,56 @@ export default function useRoadrunnerBeep() {
       osc.stop(END);
     });
 
+    // ── THE INJECTORS ──────────────────────────────────────────────────────────
+    // A hard tick on every firing, written into one buffer rather than fired forty
+    // times: the tick is the sound a diesel makes that a drone never will, and the
+    // revs are baked into it so it climbs and settles with the note underneath.
+    const rate = ctx.sampleRate;
+    const CLATTER = 1.05;
+    const length = Math.floor(rate * CLATTER);
+    const clatter = ctx.createBuffer(1, length, rate);
+    const samples = clatter.getChannelData(0);
+    let phase = 0;
+    for (let i = 0; i < length; i += 1) {
+      const t = i / rate;
+      const revs = t < 0.2 ? 1 + (t / 0.2) * 1.9 : t < 0.55 ? 2.9 : Math.max(1, 2.9 - ((t - 0.55) / 0.5) * 1.9);
+      phase += (IDLE * revs) / rate;
+      const frac = phase % 1;
+      // a sharp tick that has gone by the time the next firing lands
+      const tick = Math.exp(-frac * 9);
+      // and a fade at the very end so the buffer stops rather than clicks
+      const out = t > CLATTER - 0.12 ? (CLATTER - t) / 0.12 : 1;
+      samples[i] = (Math.random() * 2 - 1) * tick * out;
+    }
+
+    const ticks = ctx.createBufferSource();
+    ticks.buffer = clatter;
+
+    const ticksBand = ctx.createBiquadFilter();
+    ticksBand.type = 'bandpass';
+    ticksBand.Q.value = 0.8;
+    ticksBand.frequency.value = 1900;
+
+    const ticksGain = ctx.createGain();
+    ticksGain.gain.value = 0.13;
+
+    ticks.connect(ticksBand);
+    ticksBand.connect(ticksGain);
+    ticksGain.connect(shaper);
+    ticks.start(now);
+
     // ── THE CRACK OF THROTTLE ──────────────────────────────────────────────────
     // air and exhaust leaving the pipe as the pedal goes down, before the note
     // underneath has caught up
-    const length = Math.floor(ctx.sampleRate * 0.3);
-    const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
-    const data = buffer.getChannelData(0);
-    for (let i = 0; i < length; i += 1) {
-      data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, 2.2);
+    const crackLength = Math.floor(rate * 0.3);
+    const crack = ctx.createBuffer(1, crackLength, rate);
+    const crackSamples = crack.getChannelData(0);
+    for (let i = 0; i < crackLength; i += 1) {
+      crackSamples[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / crackLength, 2.2);
     }
 
     const rasp = ctx.createBufferSource();
-    rasp.buffer = buffer;
+    rasp.buffer = crack;
 
     const raspBand = ctx.createBiquadFilter();
     raspBand.type = 'bandpass';
