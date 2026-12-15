@@ -11,20 +11,27 @@
 .rrf-wordmark::after { content: ''; position: absolute; left: -.05em; right: -.08em; bottom: -.14em; height: .09em; min-height: 2px; border-radius: 2px; background: linear-gradient(90deg, rgb(var(--rr-ember)), rgb(var(--rr-umber)) 76%, rgb(var(--rr-ember) / .25)); transform: rotate(-.7deg) skewX(-18deg); }
 .rrf-identity .rrf-western { margin: 0; font-size: clamp(1.2rem, 5.4vw, 1.5rem); line-height: 1; letter-spacing: -.005em; white-space: nowrap; }
 /* ── THE DASH ─────────────────────────────────────────────────────────────────
-   The rail is the cab's own switch panel: a black dash laid under the paper, one drawn
-   mark per door in amber, the door's name in cream, and under it the single line that
-   says what is behind that door — so nothing has to be opened to find out what it is.
-   The door you are standing in is lit, the way the switch you pressed is lit.
-   Five doors, because the product has five rooms and a man should not have to hunt. */
-.rrf-yard-rail { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: .1rem .9rem .6rem; padding: .2rem; border-radius: 4px; background: linear-gradient(180deg, #24201c, rgb(var(--rr-cab))); box-shadow: 0 1px 0 rgb(255 255 255 / .08) inset, 0 14px 26px -22px rgb(var(--rr-cab) / .95); }
-.rrf-yard-rail a { display: grid; justify-items: center; align-content: center; gap: .1rem; min-height: 62px; padding: .34rem .08rem .38rem; color: rgb(var(--rr-cream)); text-decoration: none; text-align: center; border-radius: 3px; }
-.rrf-yard-rail a + a { border-left: 1px solid rgb(255 255 255 / .07); }
-.rrf-yard-rail a:active { background: rgb(255 255 255 / .05); }
+   The rail is the cab's own switch panel, and it is the only navigation on the page now:
+   a black plate under the paper with a chrome hairline round it, a row of marker lamps
+   burnt into the top edge the way the lamps sit over a windscreen, and one drawn mark per
+   door in amber over the door's name in cream and the one line that says what is behind
+   it. Six doors — the yard, the book, the papers, the conditions, the page that asks what
+   the job costs you, and the gate out — so nothing is hidden in a footer and nothing has
+   to be opened to find out what it is.
+
+   Three doors across on a phone, six on a desk. Six squeezed across a 393px glass would
+   be a row of unreadable slivers, and a dash you cannot read is a dash you do not use.
+   The door you are standing in is lit, the way the switch you pressed is lit. */
+.rrf-yard-rail { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: .1rem .9rem .6rem; padding: .58rem .22rem .22rem; border-radius: 5px; background: radial-gradient(120% 150% at 50% -25%, rgb(var(--rr-ember) / .34), transparent 62%), linear-gradient(180deg, #2b2620, rgb(var(--rr-cab))); box-shadow: 0 1px 0 rgb(255 255 255 / .1) inset, 0 0 0 1px rgb(var(--rr-cream) / .15), 0 16px 30px -24px rgb(var(--rr-cab) / .95); }
+.rrf-yard-rail::before { content: ''; position: absolute; top: .22rem; left: 50%; width: 78px; height: 3px; transform: translateX(-50%); border-radius: 2px; background: repeating-linear-gradient(90deg, #FFC24A 0 5px, transparent 5px 13px); box-shadow: 0 0 9px rgb(255 176 32 / .55); }
+.rrf-yard-rail a { display: grid; justify-items: center; align-content: center; gap: .14rem; min-height: 60px; padding: .36rem .2rem .4rem; background: rgb(255 255 255 / .028); color: rgb(var(--rr-cream)); text-decoration: none; text-align: center; border-radius: 2px; }
+.rrf-yard-rail a:active { background: rgb(255 255 255 / .07); }
 .rrf-yard-rail svg { color: #FFC24A; }
-.rrf-yard-label { font-size: .6rem; line-height: 1.1; letter-spacing: .01em; }
-.rrf-yard-gloss { font-size: .49rem; line-height: 1.1; letter-spacing: .02em; color: rgb(var(--rr-cream) / .48); }
-.rrf-yard-rail a.is-here svg { color: #FFF3D0; filter: drop-shadow(0 0 5px rgb(255 176 32 / .9)); }
-.rrf-yard-rail a.is-here .rrf-yard-label { color: #FFF3D0; }
+.rrf-yard-label { font-size: .57rem; line-height: 1.15; letter-spacing: .05em; text-transform: uppercase; }
+.rrf-yard-gloss { font-size: .5rem; line-height: 1.15; letter-spacing: .01em; color: rgb(var(--rr-cream) / .5); }
+.rrf-yard-rail a.is-here { background: radial-gradient(120% 140% at 50% 0%, rgb(255 176 32 / .26), rgb(255 255 255 / .03) 72%); box-shadow: 0 0 0 1px rgb(255 176 32 / .34) inset; }
+.rrf-yard-rail a.is-here svg { color: #FFF6DA; filter: drop-shadow(0 0 6px rgb(255 176 32 / .95)); }
+.rrf-yard-rail a.is-here .rrf-yard-label { color: #FFF6DA; }
 .rrf-header-controls { display: flex; gap: .5rem; align-items: center; flex: 0 0 auto; }
 .rrf-horn { display: grid; place-items: center; min-width: 44px; min-height: 44px; border: 0; background: transparent; color: rgb(var(--rr-ember)); cursor: pointer; }
 .rrf-language-space { display: block; width: 44px; height: 44px; }
@@ -78,8 +85,10 @@
 .rrf-word-kept h2 { margin: 0 0 .5rem; font-size: 1.35rem; }
 .rrf-word-kept p { margin: 0 0 1rem; line-height: 1.65; }
 .rrf-word-again { min-height: 48px; padding: .5rem 0; border: 0; background: transparent; color: rgb(var(--record-red)); font-size: .85rem; text-decoration: underline; cursor: pointer; }
-.rrf-native-footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin: 0 auto; max-width: 1120px; border-top: 1px solid rgb(var(--record-ink) / .14); padding: 1rem 1.4rem max(1.15rem, env(safe-area-inset-bottom)); color: rgb(var(--record-muted)); font-size: .64rem; }
-.rrf-native-footer a { padding: .5rem 0; color: rgb(var(--record-red)); text-decoration: none; font-weight: 700; }
+/* The foot carries no doors and no second menu: every door is on the dash. It says whose
+   production this is, once, quietly, like a name stamp on the back of a painting. */
+.rrf-native-footer { display: block; margin: 0 auto; max-width: 1120px; border-top: 1px solid rgb(var(--record-ink) / .14); padding: 1.15rem 1.4rem max(1.2rem, env(safe-area-inset-bottom)); text-align: center; }
+.rrf-production { font-size: .56rem; letter-spacing: .18em; text-transform: uppercase; color: rgb(var(--record-muted)); }
 .rrf-painted-shell :is(a, button):focus-visible { outline: 2px solid rgb(var(--record-red)); outline-offset: 4px; }
 .rrf-painted-shell :is(a, button):active { opacity: .72; }
 .rrf-native-install { background: rgb(var(--record-bone)) !important; border-color: rgb(var(--record-ink) / .14) !important; }
@@ -99,10 +108,10 @@
 @media (min-width: 900px) {
   .rrf-native-header { padding-block: .7rem; }
   .rrf-identity .rrf-western { font-size: 1.9rem; }
-  .rrf-yard-rail { max-width: 1060px; margin-inline: auto; padding: .26rem; }
-  .rrf-yard-rail a { min-height: 66px; gap: .16rem; }
-  .rrf-yard-label { font-size: .72rem; }
-  .rrf-yard-gloss { font-size: .58rem; }
+  .rrf-yard-rail { grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 1060px; margin-inline: auto; }
+  .rrf-yard-rail a { min-height: 70px; gap: .18rem; }
+  .rrf-yard-label { font-size: .64rem; }
+  .rrf-yard-gloss { font-size: .56rem; }
   .rrf-painted-front { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(290px, .8fr); align-items: center; max-width: 1080px; gap: 1.4rem; padding: 0 1.4rem 1rem; }
   .rrf-painting { aspect-ratio: 4 / 5; object-fit: cover; }
   .rrf-workbench { margin-top: 0; padding-inline: 0; }

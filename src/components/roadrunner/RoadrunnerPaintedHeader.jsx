@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import useTruckHorn from '@/hooks/useTruckHorn';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import RoadrunnerBird, { birdViewBox } from '@/components/roadrunner/RoadrunnerBird';
-import { BookMark, ArchiveMark, LockMark, MicMark, RoadMark } from '@/components/roadrunner/RoadrunnerMarks';
+import { BookMark, ArchiveMark, LockMark, MicMark, RoadMark, GateMark } from '@/components/roadrunner/RoadrunnerMarks';
 const LanguageButton = React.lazy(() => import('@/components/shared/LanguageButton'));
 
 // The yard's own sign. The bird and the name are up top where a man looks for them,
@@ -25,6 +25,10 @@ const doors = [
   { label: 'the papers', gloss: 'PODs, CMRs', to: '/RoadrunnerArchive', Mark: ArchiveMark },
   { label: 'the conditions', gloss: 'ten plain lines', to: '/RoadrunnerTerms', Mark: LockMark },
   { label: 'tell it straight', gloss: 'no name needed', to: '/roadrunner/what-it-costs', Mark: MicMark },
+  // The way out lives on the dash now, not in the footer. A footer is the last thing a man
+  // reads on a page he has already given up on; the door out of the yard belongs with the
+  // other doors, where he looked for it in the first place.
+  { label: 'the way out', gloss: 'back to UF51', to: '/', Mark: GateMark },
 ];
 
 export default function RoadrunnerPaintedHeader({ title = false }) {

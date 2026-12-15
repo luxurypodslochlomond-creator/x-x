@@ -190,6 +190,19 @@ export function SkipMark({ size = 18, tone = '#FFB020' }) {
   );
 }
 
+// A gate, not a share arrow: the way out of the yard is a gate you drive through, and a
+// gate is a thing a man recognises before he reads the word under it.
+export function GateMark({ size = 18, tone = '#FFB020' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" {...base} stroke={tone} aria-hidden="true">
+      <path d="M4 20V7a3 3 0 013-3h10a3 3 0 013 3v13" />
+      <path d="M2.5 20h19" />
+      <path d="M9 20v-7.5h6V20" />
+      <path d="M12 12.5v3" />
+    </svg>
+  );
+}
+
 // A card with a stamp corner: what leaves the book is a piece of paper somebody can keep,
 // not a share arrow.
 export function ShareMark({ size = 18, tone = '#FFB020' }) {

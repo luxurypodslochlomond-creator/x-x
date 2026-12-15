@@ -87,6 +87,7 @@ const words = [
   // translates.
   // The dash's own words: every door, and the one line that says what is behind it.
   'the yard', 'what it is', 'every ticket', 'PODs, CMRs', 'ten plain lines', 'no name needed',
+  'the way out', 'back to UF51',
   'the papers', 'the money', 'the work', 'the card', 'the sheet', 'the ticket',
   'the archive — everything kept', 'the book, the papers and the money',
   'open the book', 'send the card', 'every load priced · out as a pdf',
