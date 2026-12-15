@@ -216,6 +216,33 @@
 // https://media.base44.com/images/public/6889f31e76713b9cd47e043c/e5a63bd884390b0c290ded7127a7902d_generated_image.png
 // https://media.base44.com/images/public/6889f31e76713b9cd47e043c/5531699b68eb970086c8a47b0659bc92_generated_image.png
 // https://media.base44.com/images/public/6889f31e76713b9cd47e043c/af7da80c0b6a8c8a02d4495f5cee9fbe_generated_image.png
-// https://media.base44.com/images/public/6889f31e76713b9cd47e043c/0124e38a411156f170fca097689235fc_generated_image.png
-export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/550ab7ae2c3d818f2999163316b0ff77_generated_image.png';
-export const ROADRUNNER_PAINTING_ALT =   'A dynamic oil painting of a custom stealth-black sixteen-litre V8 cab-over lorry driving left to right on a wet road beside Loch Lomond at blue hour — wide slatted grille with a small chrome V8 mark, a fine amber pinstripe swirl curling on the cab shoulder and tapering back down the flank, matte black forged ten-hole alloys with a machined lip on premium low-profile tyres, twin chrome stacks, the front number plate reading ROADRUNNER19, headlamps blazing and the amber marker lamps lit, a driver in a flat cap visible through the windscreen with a paper cup on the lit dash, and a roadrunner painted into the same canvas in its true colours — sandy ochre, umber bars, black crest, yellow eye — bursting round the lorry with painted flames smearing back off its heels, the loch and snow-dusted hills dragged into motion behind.';
+// ── GO FIFTEEN: THE DIRECTION WAS A CAMERA PROBLEM, AND THE DRIVER WAS THE CLICHE ──
+// Brian, 15 December: "truck still painting wrong direction and roadrunner looks weird bro
+// not coolasfuck and planted on... driver looks weird starting to look closer bro sorry hate
+// cliche haha."
+//
+// Fourteen passes went at this and the motor kept coming out facing the wrong way, so the
+// fault had to be in the asking rather than in the painting. A three-quarter angle leaves the
+// eye to decide which end is leading, and a viewer decides wrongly as often as rightly. So the
+// camera went round to a clean side-on profile at knee height, the cab placed hard against the
+// right edge and the body running back to the left, and everything behind it smeared to the
+// left in the pan. There is nothing left to interpret: the cab leads, the road runs right.
+//
+// The bird was "planted on" for the reason the last pass named and then failed to fix — it was
+// doing a stunt. Flames off its heels, a bright contour, and a pose no bird holds made it a
+// sticker of a joke. Here it is simply a bird going somewhere: flat out on the tarmac a little
+// ahead of the lorry, tail streaming into the road spray, no flames, no outline, no halo, same
+// loaded brush as the wet road it is standing on. It is the same animal as the painting, not a
+// mark laid over it. And it runs the same way the lorry does, which is the whole point of it.
+//
+// The driver went. He was the cliche Brian was pointing at: a flat cap, a paper cup, a face
+// arranged for the viewer. A man reading a lorry looks at the build, not through the glass, so
+// the screen is dark tinted and empty, the dash carries a faint warm glow and nothing else.
+//
+// And the grille carries no name. The conditions page promises the griffin and the iron mark
+// belong to the people who build those lorries, and the first pass of this picture came back
+// wearing a manufacturer's word across the front, which is exactly the thing that promise
+// forbids. It is a plain matte black grille with fine slats now, and no lettering anywhere in
+// the picture at all — not a badge, not a plate, not a signature.
+export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/e8a546e978a611d72960e27f7607db58_generated_image.png';
+export const ROADRUNNER_PAINTING_ALT =   'A large oil painting of a custom stealth-black cab-over lorry driving left to right on a wet road beside Loch Lomond at blue hour — a plain unbranded slatted black grille with no badge or lettering anywhere, a fine amber pinstripe curl on the cab shoulder tapering back down the flank, matte black deep-dish alloys with a machined lip on wide low-profile tyres, twin stacks, amber roof markers and one slim lit bar on the visor, the windscreen dark and empty with nobody visible inside, and a greater roadrunner painted into the same canvas in its true colours — sandy ochre, umber bars, shaggy black crest, long white-tipped tail — sprinting flat out on the tarmac just ahead of the lorry toward the right edge with its tail streaming into the road spray, the loch, wooded island and snow-dusted hills dragged into motion behind.';
