@@ -1,6 +1,5 @@
 import React, { Suspense, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import useTruckHorn from '@/hooks/useTruckHorn';
 import useRoadrunnerBeep from '@/hooks/useRoadrunnerBeep';
 import { ShareMark } from '@/components/roadrunner/RoadrunnerMarks';
 import RoadrunnerShare from '@/components/roadrunner/RoadrunnerShare';
@@ -23,7 +22,6 @@ const LanguageButton = React.lazy(() => import('@/components/shared/LanguageButt
 // in lit. The sheet below it can be paper or a dark cab — the sign does not change.
 export default function RoadrunnerPaintedHeader({ title = false, current }) {
   const { t } = useRoadrunnerLanguage();
-  const honk = useTruckHorn();
   const beep = useRoadrunnerBeep();
   const { pathname } = useLocation();
   const [shareOpen, setShareOpen] = useState(false);
@@ -53,7 +51,9 @@ export default function RoadrunnerPaintedHeader({ title = false, current }) {
           <button type="button" onClick={() => playSound(beep)} className="rrf-bird" aria-label={t('Play the engine')} title={t('Play the engine')}>
             <svg width="34" height="27" viewBox={birdViewBox} aria-hidden="true"><RoadrunnerBird plumage /></svg>
           </button>
-          <Link to="/roadrunner" className="rrf-identity-words" aria-label="Roadrunner">
+          {/* The name answers as well as goes home: a tap still takes you to the yard,
+              and the motor catches on the way. */}
+          <Link to="/roadrunner" onClick={() => playSound(beep)} className="rrf-identity-words" aria-label="Roadrunner">
             <Name className="rrf-western rrf-wordmark">{t('Roadrunner')}</Name>
             {/* ── THE STRAPLINE IS ONE WORD, AND IT IS THE NAME'S OTHER HALF ───────
                 Brian, 15 December: "our tagline isn't what it is it's ROADRUNNER :
@@ -68,9 +68,13 @@ export default function RoadrunnerPaintedHeader({ title = false, current }) {
           </Link>
         </div>
         <div className="rrf-header-controls">
-          <button type="button" onClick={() => playSound(honk)} aria-label={t('Honk the horn')} title={t('Give it a honk')} className="rrf-horn">
-            <svg width="23" height="23" viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h7l7-5v14l-7-5H4zM8 16v5h4v-4M22 10q4 4 0 8M22 6l2-2M22 22l2 2" /></svg>
-          </button>
+          {/* ── THE MEGAPHONE IS GONE ────────────────────────────────────────────
+              Brian, 15 December: "take the megaphone icons away and make the roadrunner
+              and the logo and the truck make noise". A speaker glyph is a control; the
+              yard's own marks are the instrument. So the horn button has left the sign
+              and the sounds now come from the things the page is made of — the bird, the
+              name beside it, and the truck herself down the page. Nothing was lost: the
+              horn is louder than it ever was, it just answers to the picture now. */}
           <Suspense fallback={<span className="rrf-language-space" />}><LanguageButton tone="paper" size={23} /></Suspense>
           {/* ── THE SHARE CAME UP TO THE SIGN ────────────────────────────────────
               Brian, 15 December: the card's button sat in the lid looking like a button

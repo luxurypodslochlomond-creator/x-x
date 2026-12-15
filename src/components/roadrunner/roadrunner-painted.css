@@ -119,6 +119,9 @@
 .rrf-painted-front { max-width: 580px; margin: 0 auto; }
 .rrf-painted-cover { position: relative; isolation: isolate; margin: 0; }
 .rrf-painted-cover picture { display: block; }
+/* The truck is the button: a tap anywhere on the painting gives the horn. */
+.rrf-painting-button { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.rrf-painting-error { margin: 0; padding: 0.5rem 1rem; font-size: 0.8rem; text-align: center; color: rgb(var(--rr-ember)); }
 /* The painting is shown as a plate, never with type stamped across it. */
 .rrf-painting { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 45%; }
 /* No veil, no frame, no fade over the work: the painting dissolves into the paper itself. */

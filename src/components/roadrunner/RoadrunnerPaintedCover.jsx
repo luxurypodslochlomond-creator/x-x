@@ -1,9 +1,30 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ROADRUNNER_PAINTING, ROADRUNNER_PAINTING_WIDE, ROADRUNNER_PAINTING_ALT } from '@/components/roadrunner/roadrunnerPainting';
+import useTruckHorn from '@/hooks/useTruckHorn';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
 export default function RoadrunnerPaintedCover() {
   const { t } = useRoadrunnerLanguage();
+  const honk = useTruckHorn();
+  const [soundError, setSoundError] = useState('');
+
+  // ── THE TRUCK IS THE HORN BUTTON ─────────────────────────────────────────────
+  // Brian, 15 December: the megaphone icon came off the sign, and the sounds moved into
+  // the things the yard is actually made of. The bird and the name give the motor; the
+  // painting gives the horn. A man taps the motor he can see, not a speaker glyph he has
+  // to be told about. Nothing is sampled — the horn is built out of oscillators and air
+  // at the moment of the tap, so there is no file to lose and nothing to license.
+  const sound = async () => {
+    setSoundError('');
+    try {
+      await honk();
+    } catch (error) {
+      setSoundError(error.message === 'This browser cannot play this sound.'
+        ? t('This browser cannot play this sound.')
+        : t('Sound could not start. Tap again to retry.'));
+    }
+  };
+
   return (
     <figure className="rrf-painted-cover">
       {/* ── THE PICTURE EXPLAINS ITSELF ──────────────────────────────────────────
@@ -14,14 +35,17 @@ export default function RoadrunnerPaintedCover() {
           itself underneath its own best work. So the picture runs to the edge of the paper
           and the back of the motor comes straight up under it — nothing between the work and
           the lid. The alt text stays, because that sentence was never for the eye anyway. */}
-      {/* ── TWO PAINTINGS, ONE YARD ──────────────────────────────────────────────
-          A portrait plate cannot fill a desktop screen and a panorama cannot fill a phone,
-          so the browser is given both and picks one: the wide painting above 900px, the
-          portrait in the hand. Only the one being shown is downloaded. */}
-      <picture>
-        <source media="(min-width: 900px)" srcSet={ROADRUNNER_PAINTING_WIDE} />
-        <img className="rrf-painting" src={ROADRUNNER_PAINTING} alt={t(ROADRUNNER_PAINTING_ALT)} width="800" height="1000" fetchPriority="high" decoding="async" />
-      </picture>
+      <button type="button" onClick={sound} className="rrf-painting-button" aria-label={t('Honk the horn')} title={t('Give it a honk')}>
+        {/* ── TWO PAINTINGS, ONE YARD ──────────────────────────────────────────────
+            A portrait plate cannot fill a desktop screen and a panorama cannot fill a phone,
+            so the browser is given both and picks one: the wide painting above 900px, the
+            portrait in the hand. Only the one being shown is downloaded. */}
+        <picture>
+          <source media="(min-width: 900px)" srcSet={ROADRUNNER_PAINTING_WIDE} />
+          <img className="rrf-painting" src={ROADRUNNER_PAINTING} alt={t(ROADRUNNER_PAINTING_ALT)} width="800" height="1000" fetchPriority="high" decoding="async" />
+        </picture>
+      </button>
+      {soundError ? <p role="alert" className="rrf-painting-error">{soundError}</p> : null}
     </figure>
   );
 }
