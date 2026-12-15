@@ -1,8 +1,14 @@
 /* The painting does the expressive work. The controls are quiet, real controls. */
 .rrf-painted-shell { min-height: 100svh; background: rgb(var(--record-paper)); color: rgb(var(--record-ink)); color-scheme: light; }
 .rrf-native-header { position: relative; z-index: 10; display: flex; align-items: center; gap: .8rem; max-width: 1120px; margin-inline: auto; padding: max(.35rem, env(safe-area-inset-top)) 1.25rem .35rem; }
-.rrf-home-link { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font-size: .75rem; font-weight: 700; text-decoration: none; }
-.rrf-place { flex: 1; text-align: center; font-size: .61rem; letter-spacing: .11em; text-transform: uppercase; color: rgb(var(--record-muted)); }
+/* The yard's own sign: the bird and the name, then a rail of drawn marks. */
+.rrf-yard-head { position: relative; z-index: 10; }
+.rrf-identity { display: inline-flex; align-items: center; gap: .5rem; flex: 1; min-height: 44px; color: rgb(var(--record-red)); text-decoration: none; }
+.rrf-identity .rrf-western { margin: 0; font-size: clamp(1.35rem, 6.2vw, 1.7rem); line-height: 1; letter-spacing: -.005em; white-space: nowrap; }
+.rrf-yard-rail { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 1120px; margin-inline: auto; padding: 0 1.25rem .45rem; border-bottom: 1px solid rgb(var(--record-ink) / .12); }
+.rrf-yard-rail a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .35rem; min-height: 56px; color: rgb(var(--record-ink)); text-decoration: none; text-align: center; font-size: .65rem; line-height: 1.25; }
+.rrf-yard-rail a:active { color: rgb(var(--record-red)); }
+.rrf-yard-rail svg { color: rgb(var(--record-red)); }
 .rrf-header-controls { display: flex; gap: .5rem; align-items: center; }
 .rrf-horn { display: grid; place-items: center; min-width: 44px; min-height: 44px; border: 0; background: transparent; color: rgb(var(--record-red)); cursor: pointer; }
 .rrf-language-space { display: block; width: 44px; height: 44px; }
@@ -12,21 +18,13 @@
 .rrf-painting { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 45%; }
 /* No veil, no frame, no fade over the work: the painting dissolves into the paper itself. */
 #root .rrf-western { font-family: var(--font-roadrunner-display) !important; font-weight: 400 !important; font-synthesis: none; }
-.rrf-painted-caption { position: relative; z-index: 1; margin-top: .15rem; }
-.rrf-painted-title { margin: 0; color: rgb(var(--record-red)); font-size: clamp(2.35rem, 12vw, 3.1rem); line-height: 1; text-align: center; letter-spacing: -.005em; white-space: nowrap; }
-.rrf-painted-note { margin: .5rem 0 0; font-size: .67rem; letter-spacing: .02em; text-align: center; color: rgb(var(--record-muted)); }
+.rrf-painted-note { margin: .55rem 0 0; font-size: .67rem; letter-spacing: .02em; text-align: center; color: rgb(var(--record-muted)); }
 .rrf-workbench { position: relative; z-index: 2; padding: 0 1.4rem 1.15rem; margin-top: .2rem; }
 .rrf-purpose { margin: 0 0 1rem; font-size: .86rem; font-weight: 400; line-height: 1.5; text-align: center; color: rgb(var(--record-muted)); }
 .rrf-open-book { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 60px; padding: .9rem 1.2rem; border-radius: 14px; background: rgb(var(--record-red)); color: rgb(var(--record-paper)); font-size: 1.16rem; font-weight: 700; text-decoration: none; }
 .rrf-open-book > span:last-child { font-size: 1.65rem; font-weight: 400; line-height: 1; }
-.rrf-pocket-doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 1.1rem 0 0; padding-block: .7rem; border-bottom: 1px solid rgb(var(--record-ink) / .16); }
-.rrf-pocket-doors a { display: flex; flex-direction: column; gap: .45rem; justify-content: center; align-items: center; padding: .35rem .2rem; min-height: 64px; color: rgb(var(--record-ink)); text-align: center; font-size: .79rem; line-height: 1.3; text-decoration: none; }
-.rrf-pocket-doors a + a { border-inline-start: 1px solid rgb(var(--record-ink) / .13); }
-.rrf-pocket-doors svg { color: rgb(var(--record-red)); }
-.rrf-word-door { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 52px; margin-top: 1rem; padding: .75rem 0; border-top: 1px solid rgb(var(--record-ink) / .14); border-bottom: 1px solid rgb(var(--record-ink) / .14); color: rgb(var(--record-ink)); font-size: .84rem; line-height: 1.45; text-decoration: none; }
-.rrf-word-door > span:last-child { color: rgb(var(--record-red)); font-size: 1.2rem; }
 .rrf-private { margin: .8rem 0 .5rem; font-size: .69rem; line-height: 1.6; color: rgb(var(--record-muted)); text-align: center; }
-.rrf-small-actions { display: flex; align-items: center; justify-content: space-between; gap: .8rem; }
+.rrf-small-actions { display: flex; align-items: center; justify-content: center; gap: .8rem; }
 .rrf-small-actions > * { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 48px; padding: .5rem 0; background: transparent; border: 0; color: rgb(var(--record-ink)); font-size: .77rem; text-decoration: none; cursor: pointer; }
 /* ── THE PAGE A DRIVER WRITES ─────────────────────────────────────────────── */
 .rrf-word { max-width: 640px; margin: 0 auto; padding: 1.6rem 1.4rem 2rem; }
@@ -65,16 +63,15 @@
 #root .rr-painted-share-controls button:first-child { background: rgb(var(--record-red)) !important; border-color: rgb(var(--record-red)) !important; color: rgb(var(--record-paper)) !important; }
 .rr-painted-share-controls button > span[aria-hidden] { display: none; }
 #root .rr-painted-share-loading { color: rgb(var(--record-muted)) !important; text-align: center; }
-@media (max-width: 359px) { .rrf-place { font-size: .52rem; letter-spacing: .04em; } .rrf-native-header { gap: .3rem; padding-inline: .8rem; } .rrf-header-controls { gap: 0; } .rrf-workbench { padding-inline: 1rem; } }
+@media (max-width: 359px) { .rrf-yard-rail a { font-size: .58rem; } .rrf-native-header { gap: .3rem; padding-inline: .8rem; } .rrf-header-controls { gap: 0; } .rrf-workbench { padding-inline: 1rem; } }
 @media (min-width: 900px) {
   .rrf-native-header { padding-block: .7rem; }
-  .rrf-place { font-size: .71rem; }
+  .rrf-identity .rrf-western { font-size: 1.9rem; }
+  .rrf-yard-rail a { flex-direction: row; gap: .55rem; font-size: .74rem; }
   .rrf-painted-front { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(290px, .8fr); align-items: center; max-width: 1080px; gap: 1.4rem; padding: 0 1.4rem 1rem; }
   .rrf-painting { aspect-ratio: 3 / 4; object-fit: fill; }
-  .rrf-painted-title { font-size: clamp(2.8rem, 3.9vw, 3.7rem); }
-  .rrf-workbench { margin-top: 1.4rem; padding-inline: 0; }
+  .rrf-workbench { margin-top: 0; padding-inline: 0; }
   .rrf-purpose { font-size: 1rem; line-height: 1.7; margin-bottom: 1.5rem; }
   .rrf-open-book { min-height: 68px; }
-  .rrf-pocket-doors { margin-top: 1.5rem; padding-block: 1rem; }
   .rrf-native-footer { font-size: .7rem; }
 }

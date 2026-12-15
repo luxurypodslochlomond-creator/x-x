@@ -25,7 +25,7 @@ export default function RoadrunnerShell({ current, children }) {
     <SiteLanguageProvider>
     <RoadrunnerLanguage>
     <div className={painted ? 'rrf-painted-shell' : undefined} style={painted ? undefined : { background: RR.slate, minHeight: '100vh', color: RR.bone }}>
-      {painted ? <RoadrunnerPaintedHeader /> : <RoadrunnerMasthead current={current} narrow={narrow} />}
+      {painted ? <RoadrunnerPaintedHeader title={current === 'front'} /> : <RoadrunnerMasthead current={current} narrow={narrow} />}
       <RoadrunnerLanguageStatus />
 
       {children}
