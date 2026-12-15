@@ -4,13 +4,15 @@ import { Link } from 'react-router-dom';
 import RoadrunnerBadge from '@/components/roadrunner/RoadrunnerBadge';
 import RoadrunnerWordmark from '@/components/roadrunner/RoadrunnerWordmark';
 import RoadrunnerNightRoad from '@/components/roadrunner/RoadrunnerNightRoad';
-import RoadSign from '@/components/roadrunner/RoadSign';
 import RoadrunnerShare from '@/components/roadrunner/RoadrunnerShare';
+import FrontLights from '@/components/roadrunner/FrontLights';
+import PinstripeRule from '@/components/roadrunner/PinstripeRule';
 import { BookMark, PaperMark, LoadMark, ShareMark } from '@/components/roadrunner/RoadrunnerMarks';
 import useNarrow from '@/components/roadrunner/useNarrow';
 import { RR } from '@/components/roadrunner/roadrunnerBrand';
 import { condensed, mono } from '@/components/roadrunner/roadrunnerUi';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
+import '@/components/roadrunner/roadrunner-front.css';
 
 // ── THE FRONT OF THE YARD ─────────────────────────────────────────────────────
 // A card gets sent to a man on WhatsApp, he taps it, and he lands here. Before this
@@ -21,24 +23,25 @@ import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguag
 // So this is the front of the yard rather than the inside of the cab: the sign is lit,
 // the three words are the three things the book is, and there is one way in. It is not
 // a landing page — there is no picture of a smiling driver, no pricing table, no form.
-// It is what you would see walking up to a haulage yard at night: a name over a gate
-// and a light on.
 //
-// ── WHY IT IS BUILT OUT OF SIGNS AND NOT CARDS ────────────────────────────────
-// Every other product on the internet greets you with a rounded panel, a shadow and a
-// button. A haulier reads road signs without being taught to, so the page is made of
-// the same things: marker lights along the top, three destinations on a board, a green
-// primary-route plate for the way in, and the road running away underneath.
+// ── AND IT IS BUILT, NOT LAID OUT ─────────────────────────────────────────────
+// The last pass was road signs on a dark ground: correct, and flat. Correct is what a
+// dashboard is. A man who spends his own money on a cab is not buying clean — he is
+// buying chrome that catches the forecourt lights, a pinstripe pulled by hand, a row
+// of marker lamps that chase, and a plate with rivets in the corners that says
+// something about the thing it is bolted to. So the page is built the same way: a
+// chrome bezel round the sign, a double pinstripe inside it, a lamp rail across the
+// top and again under the name, three plates instead of three rows, and a green route
+// plate with a light running across it for the way in. Nothing here is a rounded card
+// with a shadow, and nothing moves that a thumb is not already looking at.
 export default function RoadrunnerFront() {
   const narrow = useNarrow(760);
   const { t } = useRoadrunnerLanguage();
   const [shareOpen, setShareOpen] = useState(false);
 
   // ── THE THREE WORDS GO SOMEWHERE ────────────────────────────────────────────
-  // They were three rows of type with a mark on the end: a board that read like three
-  // destinations and answered to nothing when a thumb landed on it. Each one now opens
-  // the part of the book it names — the work, the drawer of papers, and the money that
-  // the work adds up to.
+  // Each one opens the part of the book it names — the work, the drawer of papers,
+  // and the money that the work adds up to.
   const destinations = [
     { word: 'the book', Mark: BookMark, to: '/AdminRoadrunnerInvoices' },
     { word: 'the papers', Mark: PaperMark, to: '/RoadrunnerArchive' },
@@ -46,80 +49,74 @@ export default function RoadrunnerFront() {
   ];
 
   return (
-    <div style={{ color: RR.bone }}>
-      <div style={{ maxWidth: 720, margin: '0 auto', padding: narrow ? '16px 14px 0' : '30px 18px 0' }}>
-
+    <div className="rrf" style={{ color: RR.bone }}>
+      <div
+        className="rrf-inner"
+        style={{ maxWidth: 720, margin: '0 auto', padding: narrow ? '14px 12px 0' : '26px 18px 0' }}
+      >
         {/* ── THE MARKER LIGHTS ──
             The first thing you see on a motorway at night is a line of lamps coming at
-            you. It is the cheapest way to say "you are on a road" and it costs nine dots. */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0 2px' }} aria-hidden="true">
-          {Array.from({ length: 9 }).map((_, i) => (
-            <span
-              key={i}
-              style={{
-                width: narrow ? 4 : 5,
-                height: narrow ? 4 : 5,
-                borderRadius: '50%',
-                background: RR.neon,
-                boxShadow: `0 0 12px ${RR.glow}, 0 0 26px ${RR.glowWide}`,
-              }}
-            />
-          ))}
-        </div>
+            you. It is the cheapest way to say "you are on a road", and a row that chases
+            is the cheapest way to say somebody built this. */}
+        <FrontLights count={narrow ? 9 : 13} />
 
-        {/* ── THE LOCKUP ──
-            Badge, drawn name, and the one line the whole product rests on. Centred,
-            because this is a sign over a gate and signs are read from the middle out. */}
-        <div
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            gap: narrow ? 11 : 16,
-            marginTop: narrow ? 16 : 34,
-          }}
-        >
-          <RoadrunnerBadge size={narrow ? 104 : 124} />
-          <RoadrunnerWordmark size={narrow ? 27 : 38} />
+        {/* ── THE SIGN ──
+            A black plate in a chrome bezel with a double pinstripe inside it and rivets
+            in the corners: the shape of a maker's plate bolted to a cab door, not a panel
+            floating on a page. Centred, because this is a sign over a gate and signs are
+            read from the middle out. */}
+        <section className="rrf-sign" style={{ marginTop: narrow ? 12 : 18 }}>
+          <div className="rrf-sign-glare" aria-hidden="true" />
+
           <div
             style={{
-              fontFamily: mono,
-              fontSize: narrow ? 9.5 : 11,
-              letterSpacing: '0.26em',
-              textTransform: 'uppercase',
-              color: RR.amberDim,
-              textAlign: 'center',
+              position: 'relative',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              gap: narrow ? 10 : 14,
+              padding: narrow ? '18px 14px 12px' : '26px 20px 16px',
             }}
           >
-            {t('every load priced · out as a pdf')}
-          </div>
-        </div>
-
-        {/* ── THE BOARD ──
-            Three words, one under the other, with a rule between each: the three things
-            a haulier's office actually is. No descriptions underneath them, because a
-            sign that explains itself is not a sign. */}
-        <div style={{ marginTop: narrow ? 20 : 40, borderTop: `1px solid ${RR.steel}` }}>
-          {destinations.map(({ word, Mark, to }) => (
-            <Link
-              key={word}
-              to={to}
+            <div className="rrf-mark">
+              <RoadrunnerBadge size={narrow ? 104 : 124} />
+            </div>
+            <div className="rrf-mark">
+              <RoadrunnerWordmark size={narrow ? 27 : 38} />
+            </div>
+            <div
               style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: 12,
-                padding: narrow ? '12px 2px' : '18px 2px',
-                borderBottom: `1px solid ${RR.steel}`,
-                textDecoration: 'none',
-                color: 'inherit',
-                cursor: 'pointer',
+                fontFamily: mono,
+                fontSize: narrow ? 9.5 : 11,
+                letterSpacing: '0.26em',
+                textTransform: 'uppercase',
+                color: RR.amberDim,
+                textAlign: 'center',
               }}
             >
+              {t('every load priced · out as a pdf')}
+            </div>
+          </div>
+
+          <PinstripeRule opacity={0.6} />
+
+          {/* the second rail, smaller — the lights under the name on a cab door */}
+          <div style={{ padding: '0 10px 10px' }}>
+            <FrontLights count={narrow ? 7 : 11} small />
+          </div>
+        </section>
+
+        {/* ── THE BOARD ──
+            Three plates, one under the other, each with a lit keyline down the edge and
+            its mark in a lamp housing. No descriptions underneath, because a sign that
+            explains itself is not a sign. */}
+        <nav className="rrf-board" style={{ marginTop: narrow ? 14 : 22 }} aria-label={t('the book, the papers and the money')}>
+          {destinations.map(({ word, Mark, to }) => (
+            <Link key={word} to={to} className="rrf-door">
               <span
                 style={{
                   fontFamily: condensed,
-                  fontSize: narrow ? 25 : 30,
+                  fontSize: narrow ? 24 : 29,
                   fontWeight: 800,
                   letterSpacing: '0.09em',
                   textTransform: 'uppercase',
@@ -129,41 +126,54 @@ export default function RoadrunnerFront() {
               >
                 {t(word)}
               </span>
-              <Mark size={narrow ? 19 : 22} tone={RR.amberDim} />
+              <span className="rrf-door-mark">
+                <Mark size={narrow ? 18 : 21} tone={RR.amber} />
+              </span>
             </Link>
           ))}
-        </div>
+        </nav>
 
         {/* ── THE WAY IN ──
             One lit plate. The green of a primary route, which is the colour a driver
-            already reads as "this way", and nothing else on the page is lit. */}
-        <div style={{ display: 'grid', gap: 9, marginTop: narrow ? 16 : 28 }}>
-          <Link to="/AdminRoadrunnerInvoices" style={{ textDecoration: 'none', display: 'block' }}>
-            <RoadSign
-              tone="primary"
-              lit
-              size="md"
-              style={{
-                width: '100%',
-                justifyContent: 'center',
-                padding: narrow ? '15px 12px' : '17px 14px',
-                fontSize: narrow ? 13 : 14,
-                letterSpacing: '0.24em',
-                borderRadius: 6,
-              }}
-            >
-              {t('open the book')}
-            </RoadSign>
+            already reads as "this way", in the same chrome bezel as the sign, with a
+            light running across it. Nothing else on the page is lit this hard. */}
+        <div style={{ marginTop: narrow ? 16 : 24 }}>
+          <Link to="/AdminRoadrunnerInvoices" className="rrf-gate">
+            <span className="rrf-gate-face" style={{ padding: narrow ? '16px 12px' : '19px 14px' }}>
+              <span
+                style={{
+                  position: 'relative',
+                  zIndex: 1,
+                  fontFamily: condensed,
+                  fontWeight: 800,
+                  fontSize: narrow ? 13 : 14,
+                  letterSpacing: '0.24em',
+                  textTransform: 'uppercase',
+                  color: RR.signWhite,
+                }}
+              >
+                {t('open the book')}
+              </span>
+            </span>
           </Link>
 
-          <Link to="/RoadrunnerTerms" style={{ textDecoration: 'none', display: 'block' }}>
-            <RoadSign
-              tone="dark"
-              size="md"
-              style={{ width: '100%', justifyContent: 'center', padding: '12px 12px', letterSpacing: '0.22em' }}
-            >
-              {t('the conditions')}
-            </RoadSign>
+          <Link to="/RoadrunnerTerms" className="rrf-gate">
+            <span className="rrf-gate-face rrf-gate-face--dark" style={{ padding: '13px 12px' }}>
+              <span
+                style={{
+                  position: 'relative',
+                  zIndex: 1,
+                  fontFamily: condensed,
+                  fontWeight: 800,
+                  fontSize: narrow ? 11 : 12,
+                  letterSpacing: '0.22em',
+                  textTransform: 'uppercase',
+                  color: RR.dim,
+                }}
+              >
+                {t('the conditions')}
+              </span>
+            </span>
           </Link>
         </div>
 
@@ -177,7 +187,7 @@ export default function RoadrunnerFront() {
             letterSpacing: '0.16em',
             textTransform: 'uppercase',
             color: RR.faint,
-            margin: '13px 0 0',
+            margin: '14px 0 0',
             lineHeight: 1.8,
           }}
         >
@@ -185,35 +195,23 @@ export default function RoadrunnerFront() {
         </p>
 
         {/* ── PASS IT ON ──
-            The card is drawn on the phone and handed to the share sheet as a picture, so it
-            arrives in a message whole: no link to unfurl, no preview for a chat app to refuse,
-            and the address printed on the picture itself for whoever screenshots it. It is the
-            gesture a haulier already makes at a counter — show the man next to you.
-            It is the third plate on the board rather than a little icon in a corner, because
-            on a phone an icon in a corner is a thing you find by accident. */}
+            The card is drawn on the phone and handed to the share sheet as a picture, so
+            it arrives in a message whole: no link to unfurl, no preview for a chat app to
+            refuse, and the address printed on the picture itself. It is the gesture a
+            haulier already makes at a counter — show the man next to you. */}
         <button
           type="button"
           onClick={() => setShareOpen(true)}
+          className="rrf-send"
           style={{
-            width: '100%',
-            marginTop: 9,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: 9,
-            padding: narrow ? '13px 12px' : '15px 14px',
-            background: 'rgba(255,176,32,0.06)',
-            border: `2px solid ${RR.neon}`,
-            borderRadius: 6,
-            color: RR.neonCore,
+            marginTop: 10,
+            padding: narrow ? '14px 12px' : '16px 14px',
             fontFamily: condensed,
             fontWeight: 800,
             fontSize: narrow ? 12 : 13,
             letterSpacing: '0.24em',
             textTransform: 'uppercase',
             lineHeight: 1,
-            cursor: 'pointer',
-            boxShadow: `0 0 24px ${RR.glowWide}, inset 0 0 12px rgba(255,176,32,0.10)`,
           }}
         >
           <ShareMark size={15} tone={RR.neon} />
@@ -228,7 +226,7 @@ export default function RoadrunnerFront() {
         aria-hidden="true"
         style={{
           position: 'relative',
-          height: narrow ? 104 : 220,
+          height: narrow ? 116 : 230,
           marginTop: narrow ? 16 : 34,
           overflow: 'hidden',
         }}

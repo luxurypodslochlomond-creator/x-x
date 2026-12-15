@@ -79,5 +79,31 @@ const words = [
   'The book can break',
   'It is software, and software breaks. If a figure looks wrong, do not send it — check it against your own paperwork and fix it in the book. That is what the edit button is for. If it is properly broken, tell us and we will sort it.',
   'That is the whole of it. No small print hiding behind the small print. If we have missed something that matters to you, say so — we would rather change the page than have you sign something you do not agree with.',
+  // ── THE WORDS THAT WERE STILL COMING OUT IN ENGLISH ─────────────────────────
+  // Found by reading every t() call in the book against this list on 15 December:
+  // each one below was on a screen or a button and had never been sent to the
+  // translator, so it stayed in English in every tongue. Anything added to a screen
+  // from here on goes on this list in the same breath, or it is a word that never
+  // translates.
+  'the papers', 'the money', 'the work', 'the card', 'the sheet', 'the ticket',
+  'the archive — everything kept', 'the book, the papers and the money',
+  'open the book', 'send the card', 'every load priced · out as a pdf',
+  'every load you drove, priced — out as a pdf',
+  'Every load you drove, priced. The POD clipped to the job. Out as a PDF.',
+  'private to the haulier whose book it is',
+  'a job number, a customer, what was on the load', 'no description',
+  'ask the book — it reads the papers and proposes the change',
+  'reading the ticket and the papers…', 'listening — say it', 'say it',
+  'Search the archive', 'Nothing in the drawer yet. Every ticket you save is kept here with its papers.',
+  'Nothing in the drawer matches that.', 'No papers kept with this one.',
+  'Every ticket, every paper, every version, exactly as it stood. Nothing is tidied up and nothing is thrown away.',
+  'every version it has had', 'everything you have kept',
+  'One sheet per customer: every ticket, what is paid, what is late. Print it, or send it on.',
+  'what each customer owes', 'nothing late', 'opening the drawer…',
+  'put it on the book', 'Bring it back', 'Let it go', 'leave it as it is',
+  'take off the two that never ran…', 'office file',
+  'Roadrunner share card', 'Save image', 'Share', 'making the card…',
+  '{amount} late', '{n} draft',
+  '{number} was still open on this phone. It never reached the book.',
 ];
 export default words;
