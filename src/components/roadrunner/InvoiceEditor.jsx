@@ -1,6 +1,7 @@
 import React from 'react';
 import JobRows from './JobRows';
 import InvoiceDocuments from './InvoiceDocuments';
+import AskTheBook from './AskTheBook';
 import { addPapers } from './papers';
 import { field, label as labelStyle } from './roadrunnerUi';
 import { RR } from './roadrunnerBrand';
@@ -70,6 +71,12 @@ export default function InvoiceEditor({ draft, onChange, narrow }) {
         wide
         placeholder={'Unit 4, Industrial Estate\nAberdeen AB12 3CD'}
       />
+
+      {/* The door where he says what he wants in his own words. It proposes; it never
+          changes anything on its own — the press is his. */}
+      <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: 16 }}>
+        <AskTheBook draft={draft} onChange={onChange} />
+      </div>
 
       <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: 16 }}>
         <JobRows

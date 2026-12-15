@@ -1,0 +1,382 @@
+import React, { useState } from 'react';
+import { base44 } from '@/api/base44Client';
+import { RR } from './roadrunnerBrand';
+import { condensed, mono, field } from './roadrunnerUi';
+import { LoadMark } from './RoadrunnerMarks';
+import SignButton from './SignButton';
+import { money, totalsOf, lineAmount } from './invoiceTotals';
+import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
+import { useSiteLanguage } from '@/components/shared/SiteLanguage';
+
+// ── ASK THE BOOK, AND LET IT MOVE ─────────────────────────────────────────────
+// The papers could already be read and asked about one at a time, and the answer could
+// not do anything: it would tell him the names on a docket and leave him to find the
+// line himself. This is the door that closes that gap — he says what he wants in his own
+// words ("take off the two that never ran", "put the Scrabster load at 2500", "that run
+// was zero-rated") and the book works out WHICH line and WHAT it would say.
+//
+// ── AND NOTHING MOVES ON A MACHINE'S WORD ─────────────────────────────────────
+// The model never touches the invoice. It proposes: this line, this field, this value,
+// and why. Every proposal is printed as the line stands now beside the line as it would
+// read, with the old total and the new total underneath it, and the only thing that
+// changes anything is a man pressing once. That is the whole design: a reading machine
+// is useful, a writing machine on somebody's invoice is not.
+//
+// The arithmetic is never the model's either — the new lines go through the same
+// lineAmount and totalsOf the printed ticket uses, so a proposed total cannot disagree
+// with the total that gets saved.
+const ASKS = [
+  'Take off anything that never ran',
+  'Check the totals against the papers',
+  'Which names are on the papers?',
+];
+
+const REPLY = {
+  type: 'object',
+  properties: {
+    answer: {
+      type: 'string',
+      description:
+        'What he needs to know, in two or three sentences of plain language. If he asked for changes, say in words what you are proposing and why. Never claim a change has been made — it has not yet.',
+    },
+    changes: {
+      type: 'array',
+      description:
+        'Only the changes he actually asked for. Empty when he only asked a question. Never propose a change he did not ask for, however wrong the invoice looks.',
+      items: {
+        type: 'object',
+        properties: {
+          line: {
+            type: 'number',
+            description:
+              'The line number from the list above (1 is the first line). Use 0 for the invoice itself — its own VAT rate or its notes.',
+          },
+          field: {
+            type: 'string',
+            enum: ['remove', 'unit_price', 'quantity', 'vat_rate', 'description', 'job_no', 'date', 'goods', 'invoice_vat', 'notes'],
+            description:
+              'remove takes the whole line off. unit_price reprices it. vat_rate sets that line\'s own VAT (0 for a zero-rated run). invoice_vat sets the fallback rate for every line without its own.',
+          },
+          value: {
+            type: 'string',
+            description: 'The new value as plain text: 2500, 0, 06/10/2026. Leave empty for remove.',
+          },
+          why: {
+            type: 'string',
+            description: 'One short line on why — what he said, or what the paper says.',
+          },
+        },
+        required: ['line', 'field'],
+      },
+    },
+  },
+  required: ['answer'],
+};
+
+const FIELD_WORD = {
+  remove: 'take the line off',
+  unit_price: 'rate',
+  quantity: 'quantity',
+  vat_rate: 'VAT on this line',
+  description: 'what it says',
+  job_no: 'job no',
+  date: 'date',
+  goods: 'goods',
+  invoice_vat: 'VAT on the invoice',
+  notes: 'notes',
+};
+
+const num = (value) => {
+  const n = Number(String(value ?? '').replace(/[^0-9.-]/g, ''));
+  return Number.isFinite(n) ? n : 0;
+};
+
+const brief = (draft) => {
+  const totals = totalsOf(draft);
+  const lines = (draft.jobs || []).map((job, index) => {
+    const parts = [
+      `${index + 1}.`,
+      job.date || 'no date',
+      job.job_no ? `job ${job.job_no}` : 'no job no',
+      job.description || 'no description',
+      job.goods ? `(${job.goods})` : '',
+      `${job.quantity ?? 1} ${job.unit || 'loads'} @ ${money(job.unit_price)} = ${money(lineAmount(job))}`,
+      job.vat_rate !== undefined && job.vat_rate !== null && job.vat_rate !== '' ? `VAT ${job.vat_rate}%` : '',
+    ];
+    return parts.filter(Boolean).join(' · ');
+  });
+  const papers = (draft.documents || []).map((doc) => doc.name).filter(Boolean);
+  return `THE INVOICE ON THE BOOK NOW
+Number: ${draft.invoice_number || '—'}
+Customer: ${draft.customer_name || 'not named yet'}
+Their ref: ${draft.customer_ref || '—'}
+Invoice VAT rate: ${draft.vat_rate ?? 0}%
+Subtotal ${money(totals.subtotal)} · VAT ${money(totals.vat_amount)} · TOTAL ${money(totals.total)}
+Notes: ${draft.notes || '—'}
+Repricing already on the ticket: ${draft.reprice_note || '—'}
+
+THE LINES, AS THEY STAND
+${lines.length ? lines.join('\n') : 'no lines yet'}
+
+PAPERS ATTACHED TO THIS INVOICE
+${papers.length ? papers.join(', ') : 'none attached'}`;
+};
+
+const buildPrompt = (draft, question, language) =>
+  `You are the book's own clerk, helping a haulier who runs his invoices from the road. Below is his invoice exactly as it stands, and the papers attached to it are attached to this message.
+
+Answer his question in plain, clear language, and where he asks for something to change, propose it precisely — one entry per line that moves.
+
+The selected interface language is ${language}. Answer in that language unless he asked in another. Keep job numbers, names, dates and figures exactly as printed.
+
+Rules, and they matter more than being helpful:
+- Never guess a figure. If something is not legible on a paper, say plainly that it is not there, and propose no change built on a guess.
+- Never invent a customer, a date, a total or a job number.
+- Propose only what he asked for. Do not tidy, do not reorder, do not "improve" anything he did not mention.
+- If a question needs no change at all, return an empty list of changes.
+- If what he asked for is ambiguous — two lines could be the one he means — say so in the answer and propose nothing.
+- You are not saving anything. A person reads your proposal and presses.
+
+${brief(draft)}
+
+His words: ${question}`;
+
+// ── THE PROPOSAL, APPLIED BY CODE, NOT BY THE MODEL ──────────────────────────
+// The same arithmetic the printed ticket uses, so the figure he is shown and the figure
+// that gets saved can never disagree.
+const propose = (draft, changes) => {
+  const jobs = (draft.jobs || []).map((job) => ({ ...job }));
+  const patch = {};
+  const drop = new Set();
+  const repriced = [];
+
+  for (const change of changes) {
+    const line = Number(change?.line) || 0;
+    const value = change?.value ?? '';
+    if (change?.field === 'remove') {
+      if (line >= 1 && line <= jobs.length) drop.add(line - 1);
+      continue;
+    }
+    if (change?.field === 'invoice_vat') {
+      patch.vat_rate = num(value);
+      continue;
+    }
+    if (change?.field === 'notes') {
+      patch.notes = value;
+      continue;
+    }
+    const job = jobs[line - 1];
+    if (!job) continue;
+    if (change.field === 'unit_price') {
+      repriced.push({ job, from: num(job.unit_price), to: num(value) });
+      job.unit_price = num(value);
+    } else if (change.field === 'quantity') {
+      job.quantity = num(value) || 1;
+    } else if (change.field === 'vat_rate') {
+      job.vat_rate = num(value);
+    } else if (change.field === 'description') {
+      job.description = value;
+    } else if (change.field === 'job_no') {
+      job.job_no = value;
+    } else if (change.field === 'date') {
+      job.date = value;
+    } else if (change.field === 'goods') {
+      job.goods = value;
+    }
+  }
+
+  const kept = jobs.filter((_, index) => !drop.has(index)).map((job) => ({ ...job, amount: lineAmount(job) }));
+
+  // A rate that moved is said on the ticket, in the open, in the haulier's own record —
+  // never quietly showing the customer a different number than the one first quoted.
+  if (repriced.length) {
+    const day = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+    const said = repriced.map(({ job, from, to }) => {
+      const which = job.job_no ? `job ${job.job_no}` : job.description || 'a line';
+      return `${which} was ${money(from)}, now ${money(to)}`;
+    });
+    const line = `Repriced ${day}: ${said.join('; ')}.`;
+    patch.reprice_note = draft.reprice_note ? `${draft.reprice_note} ${line}` : line;
+  }
+
+  return { ...draft, ...patch, jobs: kept };
+};
+
+const wasIs = (draft, change) => {
+  const line = Number(change?.line) || 0;
+  if (change?.field === 'invoice_vat') return { now: `${draft.vat_rate ?? 0}%`, would: `${num(change.value)}%` };
+  if (change?.field === 'notes') return { now: draft.notes || '—', would: change.value || '—' };
+  const job = (draft.jobs || [])[line - 1];
+  if (!job) return null;
+  if (change.field === 'remove') return { now: money(lineAmount(job)), would: 'off the ticket' };
+  if (change.field === 'unit_price') return { now: money(job.unit_price), would: money(num(change.value)) };
+  if (change.field === 'vat_rate') {
+    const own = job.vat_rate !== undefined && job.vat_rate !== null && job.vat_rate !== '' ? job.vat_rate : draft.vat_rate;
+    return { now: `${own ?? 0}%`, would: `${num(change.value)}%` };
+  }
+  return { now: String(job[change.field] ?? '—') || '—', would: change.value || '—' };
+};
+
+export default function AskTheBook({ draft, onChange }) {
+  const { t } = useRoadrunnerLanguage();
+  const { chosen } = useSiteLanguage();
+  const [question, setQuestion] = useState('');
+  const [answer, setAnswer] = useState('');
+  const [changes, setChanges] = useState([]);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [done, setDone] = useState('');
+
+  const ask = async (text) => {
+    const said = (text ?? question).trim();
+    if (!said || busy) return;
+    setBusy(true);
+    setError('');
+    setAnswer('');
+    setChanges([]);
+    setDone('');
+    try {
+      const papers = (draft.documents || []).map((doc) => doc.file_uri).filter(Boolean);
+      const call = { prompt: buildPrompt(draft, said, chosen), response_json_schema: REPLY };
+      if (papers.length) call.file_urls = papers;
+      const reply = await base44.integrations.Core.InvokeLLM(call);
+      setAnswer(String(reply?.answer ?? reply ?? ''));
+      setChanges(Array.isArray(reply?.changes) ? reply.changes : []);
+      setQuestion('');
+    } catch (e) {
+      setError('Nothing came back from that one. Try it again.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const proposed = changes.length ? propose(draft, changes) : null;
+  const before = totalsOf(draft);
+  const after = proposed ? totalsOf(proposed) : null;
+
+  const put = () => {
+    if (!proposed) return;
+    onChange(proposed);
+    setChanges([]);
+    setAnswer('');
+    setDone('On the book. Press save and the version you replaced is kept whole underneath the ticket, so the original is still there to compare.');
+  };
+
+  return (
+    <div style={{ border: `1px solid ${RR.amberDim}`, borderRadius: 4, background: RR.amberGlow, padding: 12 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 7, fontFamily: mono, fontSize: 9, letterSpacing: '0.16em', textTransform: 'uppercase', color: RR.amber, marginBottom: 10 }}>
+        <span style={{ flex: 1 }}>{t('ask the book — it reads the papers and proposes the change')}</span>
+      </div>
+
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, marginBottom: 9 }}>
+        {ASKS.map((line) => (
+          <button
+            key={line}
+            type="button"
+            onClick={() => ask(t(line))}
+            disabled={busy}
+            style={{
+              background: 'transparent',
+              border: `1px solid ${RR.amberDim}`,
+              borderRadius: 2,
+              padding: '5px 8px',
+              fontFamily: condensed,
+              fontSize: 12,
+              color: RR.bone,
+              cursor: busy ? 'default' : 'pointer',
+              opacity: busy ? 0.45 : 1,
+            }}
+          >
+            {t(line)}
+          </button>
+        ))}
+      </div>
+
+      <div style={{ display: 'flex', gap: 6 }}>
+        <input
+          value={question}
+          onChange={(e) => setQuestion(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') ask();
+          }}
+          placeholder={t('take off the two that never ran…')}
+          style={{ ...field, flex: 1, minWidth: 0, fontSize: 14 }}
+        />
+        <button
+          type="button"
+          onClick={() => ask()}
+          disabled={busy || !question.trim()}
+          style={{
+            background: question.trim() && !busy ? RR.amber : 'rgba(255,255,255,0.12)',
+            color: RR.ink,
+            border: 'none',
+            borderRadius: 2,
+            padding: '0 14px',
+            fontFamily: mono,
+            fontSize: 10,
+            letterSpacing: '0.12em',
+            textTransform: 'uppercase',
+            fontWeight: 800,
+            cursor: question.trim() && !busy ? 'pointer' : 'default',
+          }}
+        >
+          {t('ask')}
+        </button>
+      </div>
+
+      {busy ? (
+        <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginTop: 10, fontFamily: mono, fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', color: RR.dim }}>
+          <LoadMark size={13} tone={RR.dim} /> {t('reading the ticket and the papers…')}
+        </div>
+      ) : null}
+
+      {error ? <div style={{ marginTop: 10, fontSize: 12.5, color: RR.signRed, fontFamily: condensed }}>{t(error)}</div> : null}
+      {done ? <div style={{ marginTop: 10, fontSize: 12.5, color: RR.neon, fontFamily: condensed, lineHeight: 1.5 }}>{t(done)}</div> : null}
+
+      {answer ? (
+        <div style={{ marginTop: 10, paddingTop: 10, borderTop: `1px solid ${RR.steel}`, fontFamily: condensed, fontSize: 14, lineHeight: 1.5, color: RR.bone, whiteSpace: 'pre-wrap' }}>
+          {answer}
+        </div>
+      ) : null}
+
+      {proposed ? (
+        <div style={{ marginTop: 11, paddingTop: 11, borderTop: `1px solid ${RR.steel}` }}>
+          <div style={{ display: 'grid', gap: 7 }}>
+            {changes.map((change, index) => {
+              const move = wasIs(draft, change);
+              if (!move) return null;
+              return (
+                <div key={`${change.line}-${change.field}-${index}`} style={{ background: RR.bone, color: RR.ink, borderRadius: 2, borderLeft: `3px solid ${RR.signRed}`, padding: '8px 9px' }}>
+                  <div style={{ fontFamily: mono, fontSize: 9, letterSpacing: '0.14em', textTransform: 'uppercase', color: RR.muted }}>
+                    {change.line ? `${t('line')} ${change.line} · ` : ''}{t(FIELD_WORD[change.field] || change.field)}
+                  </div>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: 7, marginTop: 4, fontFamily: condensed, fontSize: 14, fontWeight: 700 }}>
+                    <span style={{ color: RR.muted, textDecoration: change.field === 'remove' ? 'line-through' : 'none' }}>{move.now}</span>
+                    <span style={{ color: RR.signRed }}>→</span>
+                    <span>{move.would}</span>
+                  </div>
+                  {change.why ? <div style={{ fontFamily: condensed, fontSize: 12.5, color: RR.muted, marginTop: 3, lineHeight: 1.45 }}>{change.why}</div> : null}
+                </div>
+              );
+            })}
+          </div>
+
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: 10, marginTop: 11, fontFamily: mono, fontSize: 12.5 }}>
+            <span style={{ color: RR.dim }}>{t('was')} {money(before.total)}</span>
+            <span style={{ color: RR.dim }}>→</span>
+            <span style={{ color: RR.amber, fontWeight: 800 }}>{t('would be')} {money(after.total)}</span>
+          </div>
+
+          <div style={{ display: 'flex', gap: 8, marginTop: 11, flexWrap: 'wrap' }}>
+            <SignButton tone="lit" onClick={put} style={{ padding: '11px 14px', fontSize: 12.5 }}>
+              {t('put it on the book')}
+            </SignButton>
+            <SignButton tone="quiet" onClick={() => { setChanges([]); setAnswer(''); }} style={{ padding: '11px 14px', fontSize: 12.5 }}>
+              {t('leave it as it is')}
+            </SignButton>
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+}
