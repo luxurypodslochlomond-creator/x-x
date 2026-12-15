@@ -6,7 +6,7 @@
    rail had no ground and the foot had no ink on those pages, which is exactly the sort of
    quiet break that makes one product look like two. So the inks are held by the painted
    parts themselves. */
-.rrf-painted-shell, .rrf-yard-head, .rrf-native-footer { --rr-umber: 110 74 46; --rr-cream: 233 220 192; --rr-ember: 210 69 30; --rr-slate: 94 108 119; --rr-cab: 18 16 14; }
+.rrf-painted-shell, .rrf-yard-head, .rrf-native-footer { --rr-umber: 110 74 46; --rr-cream: 233 220 192; --rr-ember: 210 69 30; --rr-slate: 94 108 119; --rr-cab: 11 9 16; --rr-cab-lift: 34 30 41; }
 .rrf-native-header { position: relative; z-index: 10; display: flex; align-items: center; gap: .8rem; max-width: 1120px; margin-inline: auto; padding: max(.35rem, env(safe-area-inset-top)) .9rem .3rem; }
 /* The yard's own sign: the bird and the name, then a rail of drawn marks. */
 /* The sign stands on the record's paper on every page of the product, so the chrome never
@@ -16,6 +16,10 @@
    a sign standing over whatever room follows it, paper or dark cab. */
 .rrf-yard-head::after { content: ''; display: block; height: 2px; background: linear-gradient(90deg, transparent, rgb(var(--rr-ember) / .5) 22%, rgb(var(--rr-ember) / .5) 78%, transparent); }
 .rrf-identity { display: inline-flex; align-items: center; gap: .45rem; flex: 1 1 auto; min-width: 0; min-height: 44px; color: rgb(var(--rr-umber)); text-decoration: none; }
+.rrf-identity-words { display: grid; gap: .18rem; min-width: 0; }
+/* The strapline under the name: a signwriter's line, letterspaced and quiet, so the name is
+   still the loudest thing on the paper. It only exists on the yard. */
+.rrf-tagline { font-family: var(--font-record-ui); font-size: .53rem; font-weight: 700; letter-spacing: .17em; line-height: 1; text-transform: uppercase; color: rgb(var(--rr-umber) / .82); white-space: nowrap; }
 /* The name is lettered, not typed: a hand-laid ember stroke under the word, the way a
    signwriter finishes a name on a door. It sits under the letters rather than beside
    them, so the mark reads as one painted thing and not as a font with a rule on it. */
@@ -38,7 +42,7 @@
    phone held where a phone is held. The one line behind each door is dropped on a handset,
    where a name at eight pixels beats a name and a gloss at six, and printed on a desk,
    where there is room to say what is behind the door. */
-.rrf-yard-rail { position: relative; display: flex; align-items: stretch; gap: 2px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin: .1rem .7rem .65rem; padding: .5rem .3rem .34rem; border-radius: 5px; background: radial-gradient(120% 150% at 50% -25%, rgb(var(--rr-ember) / .34), transparent 62%), linear-gradient(180deg, #2b2620, rgb(var(--rr-cab))); box-shadow: 0 1px 0 rgb(255 255 255 / .1) inset, 0 0 0 1px rgb(var(--rr-cream) / .15), 0 16px 30px -24px rgb(var(--rr-cab) / .95); }
+.rrf-yard-rail { position: relative; display: flex; align-items: stretch; gap: 2px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin: .1rem .7rem .65rem; padding: .5rem .3rem .34rem; border-radius: 5px; background: radial-gradient(120% 150% at 50% -25%, rgb(var(--rr-ember) / .34), transparent 62%), linear-gradient(180deg, rgb(var(--rr-cab-lift)), rgb(var(--rr-cab))); box-shadow: 0 1px 0 rgb(255 255 255 / .1) inset, 0 0 0 1px rgb(var(--rr-cream) / .15), 0 16px 30px -24px rgb(var(--rr-cab) / .95); }
 /* The chrome rail the lamps sit on, running the length of the panel. */
 .rrf-yard-rail::before { content: ''; position: absolute; top: .3rem; left: .9rem; right: .9rem; height: 1px; background: linear-gradient(90deg, transparent, rgb(var(--rr-cream) / .26), transparent); }
 .rrf-yard-rail::-webkit-scrollbar { display: none; }
@@ -124,7 +128,7 @@
    scrolled to the bottom of the book is still standing in the same yard he came in by.
    No doors, no second menu: every door is on the dash, and the only thing down here is
    whose production this is. */
-.rrf-native-footer { position: relative; display: grid; justify-items: center; gap: .55rem; margin: 2rem auto 0; max-width: 1120px; padding: 1.5rem 1.4rem max(1.5rem, env(safe-area-inset-bottom)); border-top: 1px solid rgb(var(--rr-cream) / .18); border-radius: 4px 4px 0 0; background: radial-gradient(120% 160% at 50% -30%, rgb(var(--rr-ember) / .22), transparent 60%), linear-gradient(180deg, #2b2620, rgb(var(--rr-cab)) 72%); box-shadow: 0 1px 0 rgb(255 255 255 / .08) inset; text-align: center; }
+.rrf-native-footer { position: relative; display: grid; justify-items: center; gap: .55rem; margin: 2rem auto 0; max-width: 1120px; padding: 1.5rem 1.4rem max(1.5rem, env(safe-area-inset-bottom)); border-top: 1px solid rgb(var(--rr-cream) / .18); border-radius: 4px 4px 0 0; background: radial-gradient(120% 160% at 50% -30%, rgb(var(--rr-ember) / .22), transparent 60%), linear-gradient(180deg, rgb(var(--rr-cab-lift)), rgb(var(--rr-cab)) 72%); box-shadow: 0 1px 0 rgb(255 255 255 / .08) inset; text-align: center; }
 .rrf-native-footer::before { content: ''; position: absolute; top: -2px; left: 12%; right: 12%; height: 2px; background: linear-gradient(90deg, transparent, rgb(var(--rr-ember) / .6) 30%, rgb(var(--rr-ember) / .6) 70%, transparent); }
 .rrf-footer-bird { display: block; color: #FFC24A; filter: drop-shadow(0 0 8px rgb(255 176 32 / .45)); }
 .rrf-production { font-size: .57rem; letter-spacing: .2em; text-transform: uppercase; color: rgb(var(--rr-cream) / .86); }

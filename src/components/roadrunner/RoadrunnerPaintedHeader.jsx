@@ -28,7 +28,17 @@ export default function RoadrunnerPaintedHeader({ title = false, current }) {
       <div className="rrf-native-header">
         <Link to="/roadrunner" className="rrf-identity" aria-label="Roadrunner">
           <svg width="34" height="27" viewBox={birdViewBox} aria-hidden="true"><RoadrunnerBird plumage /></svg>
-          <Name className="rrf-western rrf-wordmark">{t('Roadrunner')}</Name>
+          <div className="rrf-identity-words">
+            <Name className="rrf-western rrf-wordmark">{t('Roadrunner')}</Name>
+            {/* ── THE STRAPLINE, ON THE YARD ONLY ─────────────────────────────────
+                Brian, 15 December: "you think we need coolasfuck tagline?" Yes — one, and
+                only where a stranger arrives. The painting is the argument, but a painting
+                does not say what is being sold, so the name carries the three words that do:
+                your loads, your money, your book. It is on the yard alone, because a
+                strapline repeated on every page stops being a strapline and becomes
+                furniture — and because a man inside his own book does not need telling. */}
+            {title ? <span className="rrf-tagline">{t('your loads · your money · your book')}</span> : null}
+          </div>
         </Link>
         <div className="rrf-header-controls">
           <button type="button" onClick={honk} aria-label={t('Honk the horn')} title={t('Give it a honk')} className="rrf-horn">
