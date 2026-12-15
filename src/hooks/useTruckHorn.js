@@ -1,15 +1,45 @@
 import { useCallback, useRef } from 'react';
 
-// A real air horn is not a note. It is a chord of pipes fed off one compressor, and the
-// chord is minor — which is the whole reason it sounds like a warning and not a tune.
-// These are the pipes of a Nathan five-chime: D sharp minor, 311 · 370 · 415 · 466.
+// ── A HORN, NOT A BEEP ──────────────────────────────────────────────────────────
+// Brian, 15 December: "can our honk be real — low bass but loud, zero loss, coolasfuck".
+// Half of that is already true, half of it is physics, and it is worth writing down which
+// is which so nobody goes hunting in this file for the missing half.
 //
-// Every part of it is here because the real thing has it: the pitch sags as the pressure
-// settles, the throat of the horn takes the top off, the air blats as the valve snaps
-// open, the valve thumps as it shuts, and it rings off the buildings because it happened
-// somewhere. All generated — no sample, no file, nothing to license, and it comes out of
-// the page rather than the earpiece, so it works with the phone on silent.
-const PIPES = [311.13, 369.99, 415.3, 466.16];
+// ZERO LOSS: true, and it always was. This is not a recording of a horn — it is the horn,
+// made out of oscillators and air every time the button is pressed. No sample, no file, no
+// compression, nothing to license and nothing that can degrade over time. What leaves the
+// speaker was made a microsecond earlier, so there is no loss to have.
+//
+// LOW BASS: a phone cannot do it, and no code will make it. The driver in the bottom of a
+// handset is the size of a fingernail; it cannot move the air a 40 Hz wave needs. Pushing
+// real sub-bass at it makes the cone flail, the limiter duck everything else, and the horn
+// come out quieter and muddier than before. So the low end is done the way a cinema does
+// it — the ear is handed the harmonics of a deep note and the brain supplies the missing
+// fundamental. A 55 Hz horn implied by 110 · 165 · 220 · 275, driven hard enough to
+// saturate, is heard as a horn far bigger than the speaker in your hand. That is not a
+// trick played on the listener; it is how hearing works, and it is why a bass line reads
+// on a phone at all.
+//
+// The rest is the real thing's own anatomy, kept because it is what separates an air horn
+// from a synth patch: five bells with the bottom one an octave below the chime (a Nathan is
+// built exactly that way), the pitch sagging as the pressure settles, the throat closing as
+// the air runs out, the valve snapping open and thumping shut, and the yard ringing back at
+// you because it happened somewhere.
+const BELLS = [
+  { freq: 155.56, gain: 0.3, type: 'sawtooth' }, // the bottom bell — the one you feel
+  { freq: 311.13, gain: 0.21, type: 'sawtooth' }, // the chime
+  { freq: 369.99, gain: 0.15, type: 'square' },
+  { freq: 415.3, gain: 0.13, type: 'square' },
+  { freq: 466.16, gain: 0.11, type: 'square' },
+];
+
+// The fundamental the speaker cannot make, said with the harmonics it can.
+const BASS = [
+  { freq: 110.0, gain: 0.26 },
+  { freq: 165.0, gain: 0.16 },
+  { freq: 220.0, gain: 0.11 },
+  { freq: 275.0, gain: 0.07 },
+];
 
 export default function useTruckHorn() {
   const ctxRef = useRef(null);
@@ -18,6 +48,16 @@ export default function useTruckHorn() {
   return useCallback(() => {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return;
+
+    // iOS keeps Web Audio behind the ring/silent switch unless it is told this is playback.
+    // Where the browser offers that switch, ask for it: a horn that only works with the
+    // ringer on is a horn that does not work.
+    try {
+      if (navigator.audioSession) navigator.audioSession.type = 'playback';
+    } catch {
+      // Not offered, or not allowed yet. The horn still plays.
+    }
+
     if (!ctxRef.current) ctxRef.current = new AudioCtx();
     const ctx = ctxRef.current;
     if (ctx.state === 'suspended') ctx.resume();
@@ -33,26 +73,36 @@ export default function useTruckHorn() {
     // ── THE VALVE ────────────────────────────────────────────────────────────
     const master = ctx.createGain();
     master.gain.setValueAtTime(0.0001, now);
-    master.gain.exponentialRampToValueAtTime(0.8, now + 0.01);
-    master.gain.setValueAtTime(0.8, now + HOLD);
+    master.gain.exponentialRampToValueAtTime(0.86, now + 0.012);
+    master.gain.setValueAtTime(0.86, now + HOLD);
     master.gain.exponentialRampToValueAtTime(0.0001, now + HOLD + TAIL);
+
+    // Nothing below here is worth sending to a phone: it cannot make it, and the excursion
+    // it costs is taken straight out of the part you can hear. So the very bottom is cut and
+    // the weight is left to the harmonics above it.
+    const floor = ctx.createBiquadFilter();
+    floor.type = 'highpass';
+    floor.frequency.value = 88;
+    floor.Q.value = 0.7;
+    floor.connect(master);
     master.connect(ctx.destination);
 
-    // loud without clipping the phone speaker
+    // loud without tearing the speaker — a limiter, not a squash
     const glue = ctx.createDynamicsCompressor();
-    glue.threshold.value = -16;
-    glue.knee.value = 10;
-    glue.ratio.value = 7;
-    glue.attack.value = 0.003;
-    glue.release.value = 0.22;
-    glue.connect(master);
+    glue.threshold.value = -12;
+    glue.knee.value = 6;
+    glue.ratio.value = 12;
+    glue.attack.value = 0.002;
+    glue.release.value = 0.16;
+    glue.connect(floor);
 
-    // the brass: a soft clip is what gives a horn its edge
+    // the brass: a hard clip is what gives a horn its edge, and it is also what manufactures
+    // the harmonics that make the low end read
     const shaper = ctx.createWaveShaper();
     const curve = new Float32Array(2048);
     for (let i = 0; i < 2048; i += 1) {
       const x = (i / 2047) * 2 - 1;
-      curve[i] = Math.tanh(x * 2.4);
+      curve[i] = Math.tanh(x * 3.1);
     }
     shaper.curve = curve;
     shaper.oversample = '2x';
@@ -61,29 +111,29 @@ export default function useTruckHorn() {
     // the throat of the horn, closing as the air runs out
     const body = ctx.createBiquadFilter();
     body.type = 'lowpass';
-    body.Q.value = 1.8;
-    body.frequency.setValueAtTime(3200, now);
-    body.frequency.exponentialRampToValueAtTime(1400, now + HOLD);
+    body.Q.value = 1.6;
+    body.frequency.setValueAtTime(3600, now);
+    body.frequency.exponentialRampToValueAtTime(1300, now + HOLD);
     body.connect(shaper);
 
-    // ── THE PIPES ────────────────────────────────────────────────────────────
-    PIPES.forEach((freq, pipe) => {
+    // ── THE BELLS ────────────────────────────────────────────────────────────
+    BELLS.forEach((bell, pipe) => {
       const panner = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
       if (panner) {
-        panner.pan.value = (pipe - 1.5) * 0.26;
+        panner.pan.value = (pipe - 2) * 0.2;
         panner.connect(body);
       }
 
-      [-4, 4].forEach((cents) => {
-        const detuned = freq * Math.pow(2, cents / 1200);
+      [-5, 5].forEach((cents) => {
+        const detuned = bell.freq * Math.pow(2, cents / 1200);
         const osc = ctx.createOscillator();
-        osc.type = pipe === 0 ? 'sawtooth' : 'square';
-        osc.frequency.setValueAtTime(detuned * 1.06, now);
-        osc.frequency.exponentialRampToValueAtTime(detuned, now + 0.07);
-        osc.frequency.linearRampToValueAtTime(detuned * 0.994, now + HOLD);
+        osc.type = bell.type;
+        osc.frequency.setValueAtTime(detuned * 1.07, now);
+        osc.frequency.exponentialRampToValueAtTime(detuned, now + 0.08);
+        osc.frequency.linearRampToValueAtTime(detuned * 0.99, now + HOLD);
 
         const gain = ctx.createGain();
-        gain.gain.value = (pipe === 0 ? 0.3 : 0.17) / 2;
+        gain.gain.value = bell.gain / 2;
 
         osc.connect(gain);
         gain.connect(panner || body);
@@ -92,23 +142,33 @@ export default function useTruckHorn() {
       });
     });
 
-    // the chest — the part you feel rather than hear
-    const sub = ctx.createOscillator();
-    sub.type = 'sine';
-    sub.frequency.setValueAtTime(77.8, now);
-    const subGain = ctx.createGain();
-    subGain.gain.value = 0.16;
-    sub.connect(subGain);
-    subGain.connect(glue);
-    sub.start(now);
-    sub.stop(END);
+    // ── THE WEIGHT ───────────────────────────────────────────────────────────
+    // Fed straight into the shaper rather than through the throat, because the clip is what
+    // turns a set of quiet sines into something the ear reads as a much lower note.
+    BASS.forEach((note) => {
+      const osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(note.freq * 1.04, now);
+      osc.frequency.exponentialRampToValueAtTime(note.freq, now + 0.09);
+      osc.frequency.linearRampToValueAtTime(note.freq * 0.985, now + HOLD);
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(note.gain, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + HOLD + TAIL * 0.6);
+
+      osc.connect(gain);
+      gain.connect(shaper);
+      osc.start(now);
+      osc.stop(END);
+    });
 
     // ── THE AIR ──────────────────────────────────────────────────────────────
-    const length = Math.floor(ctx.sampleRate * 0.12);
+    const length = Math.floor(ctx.sampleRate * 0.16);
     const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
     const data = buffer.getChannelData(0);
     for (let i = 0; i < length; i += 1) {
-      data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, 1.7);
+      data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, 1.5);
     }
 
     const source = ctx.createBufferSource();
@@ -116,12 +176,12 @@ export default function useTruckHorn() {
 
     const breath = ctx.createBiquadFilter();
     breath.type = 'bandpass';
-    breath.Q.value = 1.1;
-    breath.frequency.setValueAtTime(700, now);
-    breath.frequency.exponentialRampToValueAtTime(2800, now + 0.1);
+    breath.Q.value = 0.9;
+    breath.frequency.setValueAtTime(600, now);
+    breath.frequency.exponentialRampToValueAtTime(2600, now + 0.12);
 
     const breathGain = ctx.createGain();
-    breathGain.gain.value = 0.34;
+    breathGain.gain.value = 0.4;
 
     source.connect(breath);
     breath.connect(breathGain);
@@ -133,12 +193,12 @@ export default function useTruckHorn() {
     const delay = ctx.createDelay(0.6);
     delay.delayTime.value = 0.115;
     const feedback = ctx.createGain();
-    feedback.gain.value = 0.3;
+    feedback.gain.value = 0.26;
     const damp = ctx.createBiquadFilter();
     damp.type = 'lowpass';
-    damp.frequency.value = 1500;
+    damp.frequency.value = 1400;
     const wet = ctx.createGain();
-    wet.gain.value = 0.28;
+    wet.gain.value = 0.24;
 
     glue.connect(delay);
     delay.connect(damp);
@@ -150,13 +210,13 @@ export default function useTruckHorn() {
     // ── THE VALVE SHUTTING ───────────────────────────────────────────────────
     const thump = ctx.createOscillator();
     thump.type = 'sine';
-    thump.frequency.setValueAtTime(95, now + HOLD);
-    thump.frequency.exponentialRampToValueAtTime(38, now + HOLD + 0.16);
+    thump.frequency.setValueAtTime(110, now + HOLD);
+    thump.frequency.exponentialRampToValueAtTime(48, now + HOLD + 0.16);
 
     const thumpGain = ctx.createGain();
     thumpGain.gain.setValueAtTime(0.0001, now);
     thumpGain.gain.setValueAtTime(0.0001, now + HOLD);
-    thumpGain.gain.exponentialRampToValueAtTime(0.22, now + HOLD + 0.012);
+    thumpGain.gain.exponentialRampToValueAtTime(0.2, now + HOLD + 0.012);
     thumpGain.gain.exponentialRampToValueAtTime(0.0001, now + HOLD + 0.2);
 
     thump.connect(thumpGain);

@@ -1,7 +1,7 @@
 // One commissioned, AI-generated painting; the entrance and the travelling card share it.
 //
 // ── THE MOTOR COMES OUT OF THE PICTURE ──────────────────────────────────────
-// Four goes at this, and every note from Brian was the same complaint said differently:
+// Five goes at this, and every note from Brian was the same complaint said differently:
 // it has to feel like something, not look like a photograph of something.
 //
 // Go one: an American bonneted tractor, facing right — a postcard.
@@ -10,27 +10,36 @@
 // photograph of a bird.
 // Go three: the motor turned round to come out of the frame at you, a wall of flame behind
 // it, and the bird drawn as a cartoon. Right direction — but "maybe too much flames".
-// This one: same motor bursting out toward the right, but the fire is pulled back to a bed
-// of ember along the road and a warm glow behind the cab, and behind all of it there is
-// now a range of snow-capped mountains under a cold starry sky.
+// Go four: same motor bursting out toward the right, fire pulled back to a bed of ember and
+// a warm glow, snow-capped mountains under a cold starry sky behind it.
 //
-// That is the picture he was asking for without saying it: cold behind, heat in front. The
-// snow does the work the flames were doing too loudly — it gives the motor something to be
-// small and fast against, and it makes the yard look like somewhere with weather in it
-// rather than a bonfire with a lorry in it.
+// ── GO FIVE: STEALTH IS A REDUCTION, NOT AN ADDITION ────────────────────────
+// Brian, 15 December: "could our painting be more scania stealth custom, or is that over
+// cooking — feel like we can do better."
 //
-// ── THE BIRD IS A CARTOON, NOT A SPECIMEN ───────────────────────────────────
-// Drawn, not observed: a rubber-hose bird with one big round eye, a swept-back quiff of
-// feathers, a grin, and legs going like a duck in a hurry. Brian asked for exactly that —
-// "more coolasfuck like flugel duck rather than real". A realistic bird beside a custom
-// motor is a nature documentary with a lorry in it; a cartoon bird is the mascot, which is
-// what a yard has.
+// The answer is that stealth is the opposite of over-cooking. Every version of this picture
+// that read as clip-art read that way because it had too many things on it — five lamps,
+// two spots, a bull bar, chrome stacks, flames, lettering, all lit at once. A stealth build
+// is the same motor with most of that taken away: matte near-black, one thin amber line
+// along the flank, one light source, and everything else in shadow. Fewer and bigger shapes
+// is what makes a painting read as painted rather than assembled.
 //
-// On the "will we get sued by the real roadrunner" question, the short answer is that the
-// bird here is ours: a cartoon drawn from a real species (Geococcyx californianus), with no
-// borrowed styling from any studio's character, no catchphrase, no beep. The name is the
-// name of the bird. The badge on the grille is our own small painted bird, and there is no
-// manufacturer's badge anywhere on the motor, because the conditions page promises the
-// griffin and the iron mark belong to the people who build those lorries.
-export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/e5a63bd884390b0c290ded7127a7902d_generated_image.png';
-export const ROADRUNNER_PAINTING_ALT = 'A bold hot-rod painting of a custom black cab-over lorry bursting out toward the right — chrome bull bar with two amber spots blazing, five roof lamps lit, chrome stacks, flames along the flank, ROADRUNNER lettered on the door — with a grinning cartoon roadrunner sprinting ahead of it, against snow-capped mountains under a cold starry sky.';
+// So go five keeps the composition that was already right — motor out to the right, bird
+// ahead of it, cold mountains behind, warm road under it — and spends the detail budget on
+// the light instead of the fittings. There is no manufacturer's badge anywhere on the motor,
+// because the conditions page promises the griffin and the iron mark belong to the people
+// who build those lorries; the badge on the grille is our own small painted bird.
+//
+// ── AND IT IS PAINTED TO THE SHAPE IT IS SHOWN IN ──────────────────────────
+// Every previous version of this was a wide landscape squeezed into a tall frame: the
+// picture was 3:2 and the page shows it at 4:5, so the browser was quietly throwing away a
+// third of the painting on each side and nobody could see that it had. This one is made at
+// 4:5 — the shape it actually hangs in — so what was painted is what is on the wall, on a
+// phone and on a desk, with no crop at all.
+//
+// The two previous paintings are kept below, commented, because a taste call is his and not
+// mine: one line swapped back and the yard is exactly as it was.
+// https://media.base44.com/images/public/6889f31e76713b9cd47e043c/e5a63bd884390b0c290ded7127a7902d_generated_image.png
+// https://media.base44.com/images/public/6889f31e76713b9cd47e043c/5531699b68eb970086c8a47b0659bc92_generated_image.png
+export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/af7da80c0b6a8c8a02d4495f5cee9fbe_generated_image.png';
+export const ROADRUNNER_PAINTING_ALT = 'A bold hot-rod oil painting of a custom stealth-black cab-over lorry bursting out toward the right at speed — matte black paint, one thin amber coachline along the flank, a single lit roof light bar, twin stacks and a low ember streak on the road — with a grinning cartoon roadrunner sprinting ahead of it, against snow-capped mountains under a cold starry night sky.';
