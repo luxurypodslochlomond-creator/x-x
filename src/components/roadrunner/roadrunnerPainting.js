@@ -449,5 +449,30 @@
 // AND THE NOSE IS STILL BLANK. Two passes came back with the maker's name across the
 // grille because the word was in my own prompt. The grille is black slats and one small
 // V8. Their name belongs to them, and the conditions page says so.
-export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/b164dc8904e9e12067ad0637c2d961ca_generated_image.png';
-export const ROADRUNNER_PAINTING_ALT =   'An oil painting of a custom matte black sixteen-litre V8 cab-over lorry — a bobtail tractor unit with no trailer, the kind a working owner-driver runs — square and planted on a snow-ploughed alpine road at night, coming toward the viewer and slightly right, on polished silver forged aluminium deep-dish wheels, with a plain black slatted grille carrying one small V8 badge and no maker’s name anywhere on her, amber marker lamps across the roof visor and along the skirts and bumper, a line of red LED along the chassis rails, twin chrome stacks with one short clean flame, the cab interior lit a faint deep red behind dark glass with no driver in it, and a small roadrunner mark signwritten in pale gold on the cab door. Both verges are ploughed into high banks of old snow, grey and brown with grit at the edge, snow crusted on the visor and mirrors and blowing off the tops of the banks, over wet black tarmac in cold sodium pools, with bare dark rock above the snow and no trees, no moon, no stars and no streetlamp.';
+// ── GO TWENTY-THREE: THE FUTURE INSTANCE, AND WHY IT IS NOT A SPACESHIP ──────
+// Brian, 15 December: "more like coolasfuck instance in Blade Runner future… intelligence
+// here to help, zero bullshit… something will never age".
+//
+// This is the same motor, a generation on. Not a concept lorry and not a spacecraft: the
+// silhouette, the deep-slat grille, the one small V8, the twin stacks and the silver
+// deep-dish wheels are all still the machine a man actually owns. What has moved forward
+// is only what a working truck would honestly grow — one continuous blade of light along
+// the roof instead of a scatter of bulbs, a body with no seams to argue with, and a faint
+// red inside the cab because the thing on the other side of that glass is thinking and
+// does not need to say so.
+//
+// THE RED IS DELIBERATELY QUIET. The first pass came back with a glowing red box where a
+// cab should be, which is a nightclub, not a motor. It is a wash over the dash and the
+// bunk now — you notice it second, and only because everything else in the picture is
+// cold.
+//
+// THE CITY IS NOT THE SUBJECT. Concrete, fog, sleet, cold cyan light and sodium far back:
+// no holograms, no flying cars, no signage, nobody in the frame. A future that never got
+// silly ages; a future with a flying police car in it is a costume party, and a costume
+// party looks dated in three years. Nothing in this picture can be dated to a decade,
+// which is the whole brief.
+//
+// AND STILL NO NAME ON THE NOSE. The maker's name is theirs, the conditions page says so,
+// and the only mark on the motor is the roadrunner signwritten on the door.
+export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/cb0eae94ba55af6424a05a68c24af3a9_generated_image.png';
+export const ROADRUNNER_PAINTING_ALT =   'An oil painting of a matte black sixteen-litre V8 cab-over lorry of the near future — a bobtail tractor unit with no trailer, square and level on a wet black road at night, coming toward the viewer and slightly right, on polished silver forged aluminium deep-dish wheels. One continuous thin blade of cold white light runs the length of the roof, a plain black slatted grille carries a single small V8 badge and no maker’s name anywhere on her, amber marker lamps sit across the visor and along the skirts, a tall twin exhaust stack stands behind the cab, and the only mark on the motor is a small roadrunner signwritten in pale gold on the cab door. Behind the dark glass the cab is lit a faint, quiet deep red over the dash and the bunk, with no driver in it. Around her, a hard future night: rain and sleet falling through the light, long broken reflections on the wet tarmac, ploughed snow along the shoulders, and concrete and steel structures dissolving into cold fog, cyan and sodium light far back, no people, no flying vehicles, no signage and no lettering.';
