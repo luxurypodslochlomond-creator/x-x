@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { book } from '@/components/roadrunner/bookStore';
 import { ArchiveMark } from '@/components/roadrunner/RoadrunnerMarks';
 import ArchiveRecord from '@/components/roadrunner/ArchiveRecord';
+import RoadrunnerPageHead from '@/components/roadrunner/RoadrunnerPageHead';
 import BookBackup from '@/components/roadrunner/BookBackup';
 import useNarrow from '@/components/roadrunner/useNarrow';
 import { RR } from '@/components/roadrunner/roadrunnerBrand';
@@ -79,23 +80,11 @@ export default function RoadrunnerArchive() {
   return (
     <div style={{ padding: narrow ? '16px 14px 40px' : '26px 18px 34px', color: RR.bone }}>
       <div style={{ maxWidth: 1160, margin: '0 auto' }}>
-        <div style={{ display: 'flex', gap: narrow ? 11 : 13, marginBottom: narrow ? 18 : 24 }}>
-          <div
-            aria-hidden
-            style={{ width: 3, flexShrink: 0, borderRadius: 2, background: RR.neon, boxShadow: `0 0 10px ${RR.glow}, 0 0 24px ${RR.glowWide}` }}
-          />
-          <div style={{ minWidth: 0 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
-              <ArchiveMark size={narrow ? 17 : 20} tone={RR.amberDim} />
-              <span style={{ fontFamily: condensed, fontSize: narrow ? 20 : 24, fontWeight: 800, letterSpacing: '0.02em', lineHeight: 1.1, textTransform: 'uppercase' }}>
-                {t('everything you have kept')}
-              </span>
-            </div>
-            <div style={{ fontSize: 13, lineHeight: 1.55, color: RR.dim, marginTop: 7, maxWidth: '48ch' }}>
-              {t('Every ticket, every paper, every version, exactly as it stood. Nothing is tidied up and nothing is thrown away.')}
-            </div>
-          </div>
-        </div>
+        <RoadrunnerPageHead
+          Mark={ArchiveMark}
+          title="the papers"
+          standfirst="Every ticket, every paper, every version, exactly as it stood. Nothing is tidied up and nothing is thrown away."
+        />
 
         <div style={{ display: 'flex', gap: narrow ? 18 : 30, marginBottom: 18 }}>
           {figures.map((figure) => (

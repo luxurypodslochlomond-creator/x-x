@@ -23,7 +23,7 @@ export default function RoadrunnerShell({ current, children }) {
     // Without this provider it would save nothing at all — a door painted on a wall.
     <SiteLanguageProvider>
     <RoadrunnerLanguage>
-    <div className={painted ? 'rrf-painted-shell' : undefined} style={painted ? undefined : { background: RR.slate, minHeight: '100vh', color: RR.bone }}>
+    <div data-roadrunner="" className={painted ? 'rrf-painted-shell' : undefined} style={painted ? undefined : { background: RR.slate, minHeight: '100vh', color: RR.bone }}>
       {/* ── ONE SIGN, EVERY PAGE ────────────────────────────────────────────────
           The book, the papers and the conditions used to wear a different masthead with a
           different set of doors, so the product changed its own menu halfway through and

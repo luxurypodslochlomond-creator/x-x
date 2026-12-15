@@ -647,7 +647,15 @@ button:focus-visible {
   font-family: var(--font-record-ui) !important;
 }
 /* Older product wrappers set a family inline instead of using the shared tokens. */
-body [style*="font-family"]:not(.climate-record):not(.climate-record *):not(code):not(pre):not(code *):not(pre *):not(.break-all):not([data-record-technical]):not([data-record-technical] *) {
+/* ── ROADRUNNER KEEPS ITS OWN VOICE ──────────────────────────────────────────────
+   This rule exists so a product that set a family inline by hand cannot drift out of the
+   record's one voice. Roadrunner is the one surface that is deliberately NOT in that
+   voice: it is a freight ticket, set in narrow capitals with a fixed-width hand for the
+   figures, and its shell says so with data-roadrunner. Without this exclusion the rule
+   was quietly flattening every condensed title and every monospace figure in the book
+   back to Helvetica — which is exactly why the pages looked the same size everywhere and
+   nothing inside them looked like paperwork. Scoped to Roadrunner and nothing else. */
+body [style*="font-family"]:not([data-roadrunner]):not([data-roadrunner] *):not(.climate-record):not(.climate-record *):not(code):not(pre):not(code *):not(pre *):not(.break-all):not([data-record-technical]):not([data-record-technical] *) {
   font-family: var(--font-record-ui) !important;
 }
 :is(.font-black, .font-extrabold) { font-weight: 700; }

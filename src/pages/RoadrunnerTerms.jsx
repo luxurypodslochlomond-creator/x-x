@@ -1,9 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import RoadrunnerBadge from '@/components/roadrunner/RoadrunnerBadge';
+import RoadrunnerPageHead from '@/components/roadrunner/RoadrunnerPageHead';
 import useNarrow from '@/components/roadrunner/useNarrow';
 import { RR } from '@/components/roadrunner/roadrunnerBrand';
-import { condensed, mono } from '@/components/roadrunner/roadrunnerUi';
+import { condensed } from '@/components/roadrunner/roadrunnerUi';
 import {
   BookMark, LockMark, PaperMark, PencilMark, PercentMark,
   ArchiveMark, RoadMark, PlateMark, LoadMark, CrackMark,
@@ -21,8 +21,11 @@ const MARKS = [BookMark, LockMark, PaperMark, PencilMark, PercentMark, ArchiveMa
 // anybody out, which is the only reason it can be this short.
 const rules = [
   {
-    title: 'What this is',
-    body: 'Roadrunner is a book for keeping your own jobs and turning them into invoices. It is yours. It is not a marketplace, it will not find you work, and it takes not one penny of what you earn.',
+    // The head above now says what the book is, once, in the same words on every page —
+    // so this rule stops repeating it and says the thing a man actually wants to know:
+    // what it is not.
+    title: 'What this is not',
+    body: 'It is not a marketplace, it will not find you work, and it takes not one penny of what you earn.',
   },
   {
     title: 'Your figures are your own',
@@ -80,33 +83,13 @@ export default function RoadrunnerTerms() {
   return (
     <div style={{ maxWidth: 720, margin: '0 auto', padding: narrow ? '20px 15px 44px' : '34px 18px 70px' }}>
       {/* ── THE HEAD ── */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: narrow ? 12 : 16, paddingBottom: 16 }}>
-        <RoadrunnerBadge size={narrow ? 46 : 58} />
-        <div style={{ minWidth: 0 }}>
-          <div
-            style={{
-              fontFamily: condensed,
-              fontSize: narrow ? 21 : 28,
-              fontWeight: 800,
-              letterSpacing: '0.02em',
-              lineHeight: 1.1,
-              textTransform: 'uppercase',
-              color: RR.bone,
-            }}
-          >
-            {t('The conditions, in plain words')}
-          </div>
-          <div style={{ fontFamily: mono, fontSize: 9, letterSpacing: '0.22em', textTransform: 'uppercase', color: RR.amberDim, marginTop: 8 }}>
-            {t('roadrunner · conditions of carriage')}
-          </div>
-        </div>
-      </div>
+      <RoadrunnerPageHead
+        Mark={LockMark}
+        title="the rules"
+        standfirst="Ten things, none of them a trap. Written the way we would say it down the phone, not the way a lawyer would bury it. If a line here does not sit right with you, say so and we will change it."
+      />
 
-      <div style={{ height: 1, background: RR.neon, opacity: 0.85, boxShadow: `0 0 8px ${RR.glow}, 0 0 22px ${RR.glowWide}` }} />
-
-      <p style={{ fontFamily: condensed, fontSize: narrow ? 16 : 17.5, lineHeight: 1.6, color: 'rgba(245,242,234,0.86)', margin: '18px 0 30px', maxWidth: '52ch' }}>
-        {t('Ten things, none of them a trap. Written the way we would say it down the phone, not the way a lawyer would bury it. If a line here does not sit right with you, say so and we will change it.')}
-      </p>
+      <div style={{ height: 1, background: RR.neon, opacity: 0.85, boxShadow: `0 0 8px ${RR.glow}, 0 0 22px ${RR.glowWide}`, marginBottom: narrow ? 20 : 26 }} />
 
       {/* ── THE TEN, ON ONE RULE ── */}
       <div style={{ borderLeft: `2px solid ${RR.steel}`, paddingLeft: narrow ? 14 : 22 }}>

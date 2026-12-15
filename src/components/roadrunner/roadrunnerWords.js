@@ -94,6 +94,7 @@ const words = [
   'every load you drove, priced — out as a pdf',
   'Every load you drove, priced. The POD clipped to the job. Out as a PDF.',
   'private to the haulier whose book it is',
+  'a book for keeping your own jobs, and turning them into invoices',
   'a job number, a customer, what was on the load', 'no description',
   'ask the book — it reads the papers and proposes the change',
   'reading the ticket and the papers…', 'listening — say it', 'say it',
