@@ -33,6 +33,21 @@ const BELLS = [
   { freq: 466.16, gain: 0.11, type: 'square' },
 ];
 
+// ── THE COWBOY IS IN IT TOO ─────────────────────────────────────────────────────
+// Brian, 15 December: the horn should carry the cowboy as well as the motor. There is no
+// audio file in this book and there never was one to include — every sound here is made in
+// the browser at the moment the button is pressed, so nothing is sampled, nothing is
+// licensed, and nothing can be withdrawn or degraded later. So the cowboy is a shape rather
+// than a file: a three-chime minor triad, the chord a Western whistle and a big air horn
+// both use, held long and allowed to fall away mournfully over the V8 underneath it. The
+// slow vibrato is what stops it reading as a synth patch — it is the sound of air still
+// moving through a bell, not a note being held.
+const CHIME = [
+  { freq: 415.3, gain: 0.1 },
+  { freq: 493.88, gain: 0.085 },
+  { freq: 622.25, gain: 0.07 },
+];
+
 // The fundamental the speaker cannot make, said with the harmonics it can.
 const BASS = [
   { freq: 110.0, gain: 0.26 },
@@ -68,7 +83,7 @@ export default function useTruckHorn() {
     if (lastRef.current !== null && now - lastRef.current < 0.7) return;
     lastRef.current = now;
 
-    const HOLD = 0.95;
+    const HOLD = 1.25;
     const TAIL = 0.42;
     const END = now + HOLD + TAIL;
 
@@ -142,6 +157,38 @@ export default function useTruckHorn() {
         osc.start(now);
         osc.stop(END);
       });
+    });
+
+    // ── THE COWBOY, OVER THE TOP OF IT ───────────────────────────────────────
+    // Three bells held long and let go, the way a whistle is sounded across a valley and
+    // then runs out of air. The vibrato is slow and shallow because a fast one is a synth
+    // and a slow one is breath.
+    CHIME.forEach((note, pipe) => {
+      const osc = ctx.createOscillator();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(note.freq * 1.02, now);
+      osc.frequency.exponentialRampToValueAtTime(note.freq * 0.93, END);
+
+      const vibrato = ctx.createOscillator();
+      vibrato.type = 'sine';
+      vibrato.frequency.value = 5.2 + pipe * 0.13;
+      const depth = ctx.createGain();
+      depth.gain.value = note.freq * 0.011;
+      vibrato.connect(depth);
+      depth.connect(osc.frequency);
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(note.gain, now + 0.06);
+      gain.gain.setValueAtTime(note.gain, now + HOLD * 0.8);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + HOLD + TAIL);
+
+      osc.connect(gain);
+      gain.connect(body);
+      osc.start(now);
+      osc.stop(END);
+      vibrato.start(now);
+      vibrato.stop(END);
     });
 
     // ── THE WEIGHT ───────────────────────────────────────────────────────────

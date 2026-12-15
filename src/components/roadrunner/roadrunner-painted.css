@@ -249,8 +249,19 @@
   .rrf-yard-rail a { min-height: 70px; gap: .18rem; }
   .rrf-yard-label { font-size: .64rem; }
   .rrf-yard-gloss { font-size: .56rem; }
-  .rrf-painted-front { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(290px, .8fr); align-items: center; max-width: 1080px; gap: 1.4rem; padding: 0 1.4rem 1rem; }
-  .rrf-painting { aspect-ratio: 4 / 5; object-fit: cover; }
+  /* ── THE PAINTING GETS THE SCREEN ────────────────────────────────────────────
+     Brian, 15 December: "on desktop the painting is only a small bit of the screen,
+     needs to be bigger and detailed, feels alive."
+     He was right, and the cause was a two-column grid with only one child in it: the
+     picture was held in the left column of a 1080px block while the right column stood
+     empty, so the best thing on the page was the smallest thing on it. The yard is the
+     painting and the words are on the back of the motor, so there is no second column
+     to fill. On a wide screen the plate is now sized by the height of the window — the
+     most a portrait can ever be on a landscape screen — and centred on the paper, which
+     is how a painting is hung. */
+  .rrf-painted-front { display: block; max-width: 1320px; margin: 0 auto; padding: 0 1.4rem 1rem; }
+  .rrf-painted-cover { display: flex; justify-content: center; }
+  .rrf-painting { width: auto; height: min(calc(100vh - 110px), 1180px); max-width: 100%; object-fit: contain; }
   .rrf-workbench { margin-top: 0; padding-inline: 0; }
   .rrf-purpose { font-size: 1rem; line-height: 1.7; margin-bottom: 1.5rem; }
   .rr-sign { min-height: 74px; }
