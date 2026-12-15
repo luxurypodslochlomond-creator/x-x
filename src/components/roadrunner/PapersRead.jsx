@@ -176,9 +176,6 @@ export default function PapersRead({ documents, invoice, onNotes, onClose }) {
               {t('read them again')}
             </SignButton>
           </div>
-          <div style={{ marginTop: 8, fontSize: 11.5, lineHeight: 1.5, color: RR.muted, fontFamily: condensed }}>
-            {t('On the ticket means it prints on the invoice under notes. A sheet is a document of its own, to send.')}
-          </div>
         </>
       ) : null}
 

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { base44 } from '@/api/base44Client';
 import { X } from 'lucide-react';
 import { RR } from './roadrunnerBrand';
@@ -47,6 +47,14 @@ export default function PaperHelp({ doc, invoice, onClose }) {
   const [answer, setAnswer] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const boxRef = useRef(null);
+
+  // The panel opens underneath the docket, which on a phone is below the fold — so the tap
+  // used to land a man at the bottom of the page with nothing to see but a stray bar. It
+  // brings itself into view now, which is the whole of why it felt dead.
+  useEffect(() => {
+    boxRef.current?.scrollIntoView({ block: 'nearest' });
+  }, []);
 
   const ask = async (text) => {
     const said = (text ?? question).trim();
@@ -69,6 +77,7 @@ export default function PaperHelp({ doc, invoice, onClose }) {
 
   return (
     <div
+      ref={boxRef}
       style={{
         background: RR.bone,
         color: RR.ink,
