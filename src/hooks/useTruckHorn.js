@@ -33,19 +33,21 @@ const BELLS = [
   { freq: 466.16, gain: 0.11, type: 'square' },
 ];
 
-// ── THE COWBOY IS IN IT TOO ─────────────────────────────────────────────────────
-// Brian, 15 December: the horn should carry the cowboy as well as the motor. There is no
-// audio file in this book and there never was one to include — every sound here is made in
-// the browser at the moment the button is pressed, so nothing is sampled, nothing is
-// licensed, and nothing can be withdrawn or degraded later. So the cowboy is a shape rather
-// than a file: a three-chime minor triad, the chord a Western whistle and a big air horn
-// both use, held long and allowed to fall away mournfully over the V8 underneath it. The
-// slow vibrato is what stops it reading as a synth patch — it is the sound of air still
-// moving through a bell, not a note being held.
-const CHIME = [
-  { freq: 415.3, gain: 0.1 },
-  { freq: 493.88, gain: 0.085 },
-  { freq: 622.25, gain: 0.07 },
+// ── THE SHAPE OF THE MOUNTAIN ───────────────────────────────────────────────────
+// Brian, 15 December: the three-chime came out laughing. He is right, and the reason is
+// worth keeping: a short repeated motif that wobbles is exactly what a laugh is, and a
+// horn that giggles is not a horn. So the cowboy chime is gone and the shape is the
+// landscape in the painting instead — a horn sounded in a pass.
+//
+// Nothing here wobbles. Three voices, and each one arrives a beat later than the one
+// before it and sits a little wider in the stereo field: the near ridge, the far ridge,
+// then the summit last of all. So the horn starts narrow and opens out as it holds, the
+// way the view does when the road crests. Each voice lifts a hair in pitch as it arrives
+// — a rise, never a slide, because a slide is a whistle and a whistle is a toy.
+const RIDGE = [
+  { freq: 311.13, gain: 0.075, open: 0 }, // the near ridge
+  { freq: 466.16, gain: 0.055, open: 0.24 }, // the far ridge
+  { freq: 622.25, gain: 0.038, open: 0.46 }, // the summit, last to arrive
 ];
 
 // The fundamental the speaker cannot make, said with the harmonics it can.
@@ -83,8 +85,10 @@ export default function useTruckHorn() {
     if (lastRef.current !== null && now - lastRef.current < 0.7) return;
     lastRef.current = now;
 
-    const HOLD = 1.25;
-    const TAIL = 0.42;
+    // Longer than the chime's hold, because the mountain opens rather than falls away: the
+    // summit voice only arrives at 0.46s, and the valley needs room to answer it twice.
+    const HOLD = 1.45;
+    const TAIL = 0.6;
     const END = now + HOLD + TAIL;
 
     // ── THE VALVE ────────────────────────────────────────────────────────────
@@ -159,36 +163,34 @@ export default function useTruckHorn() {
       });
     });
 
-    // ── THE COWBOY, OVER THE TOP OF IT ───────────────────────────────────────
-    // Three bells held long and let go, the way a whistle is sounded across a valley and
-    // then runs out of air. The vibrato is slow and shallow because a fast one is a synth
-    // and a slow one is breath.
-    CHIME.forEach((note, pipe) => {
+    // ── THE MOUNTAIN, OVER THE TOP OF IT ─────────────────────────────────────
+    // Each voice opens a beat after the one before it and a little wider out, so the horn
+    // widens as it holds instead of sitting still. No vibrato anywhere: wobble is what made
+    // it laugh, and a held note does not need one to sound like moving air — the pitch lift
+    // on arrival does that on its own.
+    RIDGE.forEach((note, pipe) => {
+      const panner = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+      if (panner) {
+        panner.pan.value = [-0.4, 0.35, 0.85][pipe];
+        panner.connect(body);
+      }
+
       const osc = ctx.createOscillator();
       osc.type = 'triangle';
-      osc.frequency.setValueAtTime(note.freq * 1.02, now);
-      osc.frequency.exponentialRampToValueAtTime(note.freq * 0.93, END);
-
-      const vibrato = ctx.createOscillator();
-      vibrato.type = 'sine';
-      vibrato.frequency.value = 5.2 + pipe * 0.13;
-      const depth = ctx.createGain();
-      depth.gain.value = note.freq * 0.011;
-      vibrato.connect(depth);
-      depth.connect(osc.frequency);
+      osc.frequency.setValueAtTime(note.freq * 0.982, now + note.open);
+      osc.frequency.exponentialRampToValueAtTime(note.freq, now + note.open + 0.34);
 
       const gain = ctx.createGain();
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(note.gain, now + 0.06);
-      gain.gain.setValueAtTime(note.gain, now + HOLD * 0.8);
+      gain.gain.setValueAtTime(0.0001, now + note.open);
+      gain.gain.exponentialRampToValueAtTime(note.gain, now + note.open + 0.09);
+      gain.gain.setValueAtTime(note.gain, now + HOLD * 0.86);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + HOLD + TAIL);
 
       osc.connect(gain);
-      gain.connect(body);
+      gain.connect(panner || body);
       osc.start(now);
       osc.stop(END);
-      vibrato.start(now);
-      vibrato.stop(END);
     });
 
     // ── THE WEIGHT ───────────────────────────────────────────────────────────
@@ -237,24 +239,34 @@ export default function useTruckHorn() {
     breathGain.connect(shaper);
     source.start(now);
 
-    // ── THE YARD ─────────────────────────────────────────────────────────────
-    // a short slap off the buildings, so it sounds like it happened somewhere
-    const delay = ctx.createDelay(0.6);
-    delay.delayTime.value = 0.115;
-    const feedback = ctx.createGain();
-    feedback.gain.value = 0.26;
-    const damp = ctx.createBiquadFilter();
-    damp.type = 'lowpass';
-    damp.frequency.value = 1400;
-    const wet = ctx.createGain();
-    wet.gain.value = 0.24;
+    // ── THE VALLEY ANSWERING ─────────────────────────────────────────────────
+    // Not a slap off a wall — this horn was sounded in a pass, so it comes back twice:
+    // once from the far side, once from further again, later and softer each time and
+    // thrown to opposite sides of the head. That is the surrounding areas, and it is the
+    // half of the mountain's shape you only get to hear.
+    const farTap = (time, pan, level, tone) => {
+      const echo = ctx.createDelay(1.4);
+      echo.delayTime.value = time;
+      const damp = ctx.createBiquadFilter();
+      damp.type = 'lowpass';
+      damp.frequency.value = tone;
+      const repeat = ctx.createGain();
+      repeat.gain.value = 0.17;
+      const side = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+      if (side) side.pan.value = pan;
+      const wet = ctx.createGain();
+      wet.gain.value = level;
 
-    glue.connect(delay);
-    delay.connect(damp);
-    damp.connect(feedback);
-    feedback.connect(delay);
-    delay.connect(wet);
-    wet.connect(master);
+      glue.connect(echo);
+      echo.connect(damp);
+      damp.connect(repeat);
+      repeat.connect(echo);
+      damp.connect(side || wet);
+      if (side) side.connect(wet);
+      wet.connect(master);
+    };
+    farTap(0.34, -0.85, 0.2, 1250);
+    farTap(0.72, 0.9, 0.11, 760);
 
     // ── THE VALVE SHUTTING ───────────────────────────────────────────────────
     const thump = ctx.createOscillator();
