@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Mic } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { RR } from './roadrunnerBrand';
 import { condensed, mono, field } from './roadrunnerUi';
@@ -29,6 +30,7 @@ const ASKS = [
   'Take off anything that never ran',
   'Check the totals against the papers',
   'Which names are on the papers?',
+  'Add the load off this paper',
 ];
 
 const REPLY = {
@@ -49,18 +51,26 @@ const REPLY = {
           line: {
             type: 'number',
             description:
-              'The line number from the list above (1 is the first line). Use 0 for the invoice itself — its own VAT rate or its notes.',
+              'The line number from the list above (1 is the first line). Use 0 for the invoice itself — its own VAT rate, its notes — and for a line you are adding.',
           },
           field: {
             type: 'string',
-            enum: ['remove', 'unit_price', 'quantity', 'vat_rate', 'description', 'job_no', 'date', 'goods', 'invoice_vat', 'notes'],
+            enum: ['remove', 'unit_price', 'quantity', 'vat_rate', 'description', 'job_no', 'date', 'goods', 'invoice_vat', 'notes', 'add_line'],
             description:
-              'remove takes the whole line off. unit_price reprices it. vat_rate sets that line\'s own VAT (0 for a zero-rated run). invoice_vat sets the fallback rate for every line without its own.',
+              "remove takes the whole line off. unit_price reprices it. vat_rate sets that line's own VAT (0 for a zero-rated run). invoice_vat sets the fallback rate for every line without its own. add_line makes a NEW line on the ticket — fill that line's own fields below when you use it.",
           },
           value: {
             type: 'string',
-            description: 'The new value as plain text: 2500, 0, 06/10/2026. Leave empty for remove.',
+            description: 'The new value as plain text: 2500, 0, 06/10/2026. Leave empty for remove and add_line.',
           },
+          date: { type: 'string', description: 'add_line only: the day the load ran, as the paper writes it.' },
+          job_no: { type: 'string', description: 'add_line only: the job or load number on the paper.' },
+          description: { type: 'string', description: "add_line only: what was done, in the paper's own words." },
+          goods: { type: 'string', description: 'add_line only: what was carried, and any customs reference.' },
+          quantity: { type: 'number', description: 'add_line only: how many. Use 1 for a single load.' },
+          unit: { type: 'string', description: 'add_line only: loads, hours, miles or tonnes.' },
+          unit_price: { type: 'number', description: 'add_line only: the money for the line in pounds, as a number. Never guess it — no price on the paper means no new line.' },
+          vat_rate: { type: 'number', description: 'add_line only: the VAT this new line carries, when the paper says it is zero-rated.' },
           why: {
             type: 'string',
             description: 'One short line on why — what he said, or what the paper says.',
@@ -84,6 +94,7 @@ const FIELD_WORD = {
   goods: 'goods',
   invoice_vat: 'VAT on the invoice',
   notes: 'notes',
+  add_line: 'a new line',
 };
 
 const num = (value) => {
@@ -133,6 +144,7 @@ Rules, and they matter more than being helpful:
 - Never guess a figure. If something is not legible on a paper, say plainly that it is not there, and propose no change built on a guess.
 - Never invent a customer, a date, a total or a job number.
 - Propose only what he asked for. Do not tidy, do not reorder, do not "improve" anything he did not mention.
+- He can ask for a NEW line as well as a change to one — "put this ticket on the book", "add the Aberdeen load". Then propose add_line and fill that line's own fields from the paper. If the paper carries no money for it, say so and propose nothing: a line with a guessed rate is worse than no line.
 - If a question needs no change at all, return an empty list of changes.
 - If what he asked for is ambiguous — two lines could be the one he means — say so in the answer and propose nothing.
 - You are not saving anything. A person reads your proposal and presses.
@@ -153,6 +165,21 @@ const propose = (draft, changes) => {
   for (const change of changes) {
     const line = Number(change?.line) || 0;
     const value = change?.value ?? '';
+    // A new line, read off a paper. It goes on the end of the ticket, and the same
+    // arithmetic prices it as everything else.
+    if (change?.field === 'add_line') {
+      jobs.push({
+        date: String(change.date ?? '').trim(),
+        job_no: String(change.job_no ?? '').trim(),
+        description: String(change.description ?? '').trim(),
+        goods: String(change.goods ?? '').trim(),
+        quantity: num(change.quantity) || 1,
+        unit: String(change.unit ?? '').trim() || 'loads',
+        unit_price: num(change.unit_price),
+        vat_rate: change.vat_rate ?? '',
+      });
+      continue;
+    }
     if (change?.field === 'remove') {
       if (line >= 1 && line <= jobs.length) drop.add(line - 1);
       continue;
@@ -204,6 +231,12 @@ const propose = (draft, changes) => {
 
 const wasIs = (draft, change) => {
   const line = Number(change?.line) || 0;
+  if (change?.field === 'add_line') {
+    return {
+      now: 'not on the ticket',
+      would: `${change.description || 'a new line'} · ${money(num(change.unit_price))}`,
+    };
+  }
   if (change?.field === 'invoice_vat') return { now: `${draft.vat_rate ?? 0}%`, would: `${num(change.value)}%` };
   if (change?.field === 'notes') return { now: draft.notes || '—', would: change.value || '—' };
   const job = (draft.jobs || [])[line - 1];
@@ -226,6 +259,7 @@ export default function AskTheBook({ draft, onChange }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [done, setDone] = useState('');
+  const [listening, setListening] = useState(false);
 
   const ask = async (text) => {
     const said = (text ?? question).trim();
@@ -248,6 +282,37 @@ export default function AskTheBook({ draft, onChange }) {
     } finally {
       setBusy(false);
     }
+  };
+
+  // ── SAY IT INSTEAD OF TYPING IT ─────────────────────────────────────────────
+  // He is holding a phone in one hand and a weighbridge ticket in the other, so the
+  // instruction should be spoken. This is the phone's own dictation: one sentence, taken
+  // once, then handed to exactly the same ask as if he had typed it. Nothing is recorded
+  // and nothing is kept.
+  const listen = () => {
+    const Engine = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!Engine) {
+      setError('This browser will not listen. Type it instead.');
+      return;
+    }
+    const ear = new Engine();
+    ear.lang = chosen || 'en-GB';
+    ear.interimResults = false;
+    ear.maxAlternatives = 1;
+    ear.onresult = (event) => {
+      const said = event.results?.[0]?.[0]?.transcript || '';
+      setListening(false);
+      setQuestion(said);
+      if (said.trim()) ask(said);
+    };
+    ear.onerror = () => {
+      setListening(false);
+      setError('It did not catch that. Try again, or type it.');
+    };
+    ear.onend = () => setListening(false);
+    setError('');
+    setListening(true);
+    ear.start();
   };
 
   const proposed = changes.length ? propose(draft, changes) : null;
@@ -304,6 +369,24 @@ export default function AskTheBook({ draft, onChange }) {
         />
         <button
           type="button"
+          onClick={listen}
+          disabled={busy || listening}
+          title={t('say it')}
+          aria-label={t('say it')}
+          style={{
+            background: listening ? RR.signRed : 'transparent',
+            border: `1px solid ${listening ? RR.signRed : RR.amberDim}`,
+            borderRadius: 2,
+            padding: '0 10px',
+            lineHeight: 0,
+            cursor: busy || listening ? 'default' : 'pointer',
+            color: listening ? RR.bone : RR.amber,
+          }}
+        >
+          <Mic size={15} />
+        </button>
+        <button
+          type="button"
           onClick={() => ask()}
           disabled={busy || !question.trim()}
           style={{
@@ -323,6 +406,12 @@ export default function AskTheBook({ draft, onChange }) {
           {t('ask')}
         </button>
       </div>
+
+      {listening ? (
+        <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginTop: 10, fontFamily: mono, fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', color: RR.signRed }}>
+          <Mic size={13} /> {t('listening — say it')}
+        </div>
+      ) : null}
 
       {busy ? (
         <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginTop: 10, fontFamily: mono, fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', color: RR.dim }}>
