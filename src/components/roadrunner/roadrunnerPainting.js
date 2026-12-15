@@ -49,11 +49,34 @@
 // the matte black, the single amber coachline, the one roof light and the snow are all go
 // five's, because those were right the first time.
 //
+// ── GO EIGHT: THE MOTOR COMES FORWARD ──────────────────────────────────────
+// Brian, 15 December: "James said loved the details in the scania… can make truck bigger,
+// make stealth… best custom scania, power the lot, mind in the details."
+//
+// Go seven was right about restraint and wrong about scale. The motor sat small in the
+// bottom corner of the frame, so every bit of that detail was detail nobody could actually
+// see — a man had to lean in to find the dish in the wheel. This is the same picture with
+// the camera walked in: the unit now fills the lower two thirds of the glass, close enough
+// to read the slats in the grille, the near wheel's polished dish and the one lit line on
+// the visor.
+//
+// And the detail budget went on the build rather than on more fittings, which is the whole
+// argument of go five kept and spent properly: painted black grille with fine horizontal
+// slats and a stainless bumper insert, a deep sun visor carrying one slim amber lamp bar,
+// twin vertical stacks, air horns and a roof deflector, painted mirror arms and tinted
+// glass, aero side skirts with chassis infill, mudguards over the drive axle, deep-dish
+// polished alloys on wide but proportionate rubber with arches flared just enough to sit
+// over them, one thin amber coachline down the flank and one restrained ghost graphic
+// following the shoulder of the cab. No badge anywhere: the conditions page promises the
+// griffin and the iron mark belong to the people who build those lorries, so the only mark
+// on this motor is our own painted bird, and it is not on the grille.
+//
 // Every previous painting is kept below, commented, because a taste call is his and not mine:
 // one line swapped back and the yard is exactly as it was.
+// https://media.base44.com/images/public/6889f31e76713b9cd47e043c/bf9a511d30db074c0456481e976a24b6_generated_image.png
 // https://media.base44.com/images/public/6889f31e76713b9cd47e043c/e5a63bd884390b0c290ded7127a7902d_generated_image.png
 // https://media.base44.com/images/public/6889f31e76713b9cd47e043c/5531699b68eb970086c8a47b0659bc92_generated_image.png
 // https://media.base44.com/images/public/6889f31e76713b9cd47e043c/af7da80c0b6a8c8a02d4495f5cee9fbe_generated_image.png
 // https://media.base44.com/images/public/6889f31e76713b9cd47e043c/0124e38a411156f170fca097689235fc_generated_image.png
-export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/bf9a511d30db074c0456481e976a24b6_generated_image.png';
-export const ROADRUNNER_PAINTING_ALT = 'A bold hot-rod oil painting of a custom stealth-black cab-over lorry bursting out toward the right at speed — matte black paint, custom deep-dish polished wheels with wide low-profile tyres and subtly flared arches, one thin amber coachline along the flank, a single lit roof light bar, twin stacks and a low ember streak on the road — with a grinning cartoon roadrunner sprinting ahead of it, against snow-capped mountains under a cold starry night sky.';
+export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/48d04e49ac1d5b1aac57bb5e201cf60d_generated_image.png';
+export const ROADRUNNER_PAINTING_ALT = 'A richly detailed oil painting of a custom stealth-black cab-over lorry, big in the frame and coming out toward the right — a painted black grille with fine slats and a stainless bumper insert, a deep sun visor carrying one slim lit amber lamp bar, twin chrome stacks, air horns, aero side skirts, painted mirror arms, deep-dish polished alloy wheels on wide low-profile tyres with arches flared just enough to sit over them, one thin amber coachline down the flank — with a grinning cartoon roadrunner sprinting ahead of it, against snow-capped mountains under a cold starry night sky.';
