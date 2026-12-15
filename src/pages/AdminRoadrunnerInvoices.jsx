@@ -16,6 +16,7 @@ import { mono, label } from '@/components/roadrunner/roadrunnerUi';
 import SignButton from '@/components/roadrunner/SignButton';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import RoadrunnerShare from '@/components/roadrunner/RoadrunnerShare';
+import { keepDraft, readDraft, dropDraft } from '@/components/roadrunner/draftKeeper';
 
 const statusTone = { draft: '#6E6884', sent: '#4E8FD8', paid: '#5FB894' };
 
@@ -76,6 +77,8 @@ export default function AdminRoadrunnerInvoices() {
   const [revisions, setRevisions] = useState([]);
   const [sharing, setSharing] = useState(false);
   const sheetRef = useRef(null);
+  const justSaved = useRef(false);
+  const [kept, setKept] = useState(null);
   const narrow = useNarrow(760);
 
   const load = async () => {
@@ -98,6 +101,25 @@ export default function AdminRoadrunnerInvoices() {
   useEffect(() => {
     load().finally(() => setLoading(false));
   }, []);
+
+  // ── THE TICKET THAT WAS STILL OPEN ───────────────────────────────────────────
+  // The book keeps whatever was on the phone when the tab went. It is offered back on the
+  // next visit rather than put straight on the screen, because a man opening the book to
+  // start this week must not have last week's half-priced ticket put in front of him.
+  useEffect(() => {
+    setKept(readDraft());
+  }, []);
+
+  // Kept as he types, not when he presses anything. A save that only happens on save is
+  // no use to the one case this exists for.
+  useEffect(() => {
+    if (!draft) return;
+    if (justSaved.current) {
+      justSaved.current = false;
+      return;
+    }
+    keepDraft(draft);
+  }, [draft]);
 
   const nextNumber = () => {
     const year = new Date().getFullYear();
@@ -167,7 +189,11 @@ export default function AdminRoadrunnerInvoices() {
       const record = draft.id
         ? await base44.entities.RoadrunnerInvoice.update(draft.id, payload)
         : await base44.entities.RoadrunnerInvoice.create(payload);
+      // Saved means saved: the device copy has done its job and is let go, so the book
+      // never offers back a ticket that is already in it.
+      justSaved.current = true;
       setDraft({ ...payload, ...record });
+      dropDraft();
       await loadRevisions(record.id);
       await load();
       setNotice(
@@ -210,6 +236,54 @@ export default function AdminRoadrunnerInvoices() {
   return (
     <div style={{ padding: narrow ? '14px 14px 112px' : '26px 18px 34px', color: RR.bone }}>
       <div style={{ maxWidth: 1160, margin: '0 auto' }}>
+        {/* ── THE TICKET HE WAS ON WHEN THE PHONE WENT ──
+            Offered, never opened for him: one line saying what it is, and two plates —
+            bring it back, or let it go. Nothing has been saved to the book, and the line
+            says so, because a man should know exactly what he is picking up. */}
+        {kept && !draft ? (
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              gap: 10,
+              padding: '11px 12px',
+              marginBottom: 16,
+              background: RR.panel,
+              border: `1px solid ${RR.steel}`,
+              borderLeft: `3px solid ${RR.amber}`,
+              borderRadius: 3,
+            }}
+          >
+            <span style={{ flex: '1 1 190px', minWidth: 0, fontSize: 13, lineHeight: 1.55, color: 'rgba(245,242,234,0.82)' }}>
+              {t('{number} was still open on this phone. It never reached the book.', {
+                number: kept.draft.invoice_number || t('a ticket'),
+              })}
+            </span>
+            <SignButton
+              size="sm"
+              tone="lit"
+              onClick={() => {
+                setDraft(kept.draft);
+                if (kept.draft.id) loadRevisions(kept.draft.id);
+                setKept(null);
+              }}
+            >
+              {t('Bring it back')}
+            </SignButton>
+            <SignButton
+              size="sm"
+              tone="quiet"
+              onClick={() => {
+                dropDraft();
+                setKept(null);
+              }}
+            >
+              {t('Let it go')}
+            </SignButton>
+          </div>
+        ) : null}
+
         {notice ? (
           <div style={{ borderLeft: `2px solid ${RR.amber}`, paddingLeft: 11, fontSize: 13, lineHeight: 1.55, marginBottom: 18, color: 'rgba(245,242,234,0.82)' }}>
             {t(notice)}
