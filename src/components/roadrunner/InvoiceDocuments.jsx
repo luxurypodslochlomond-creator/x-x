@@ -1,9 +1,9 @@
 import React, { useRef, useState } from 'react';
 import { base44 } from '@/api/base44Client';
-import { Camera, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { RR } from './roadrunnerBrand';
 import { condensed, mono } from './roadrunnerUi';
-import { ClipMark, LoadMark, PaperMark } from './RoadrunnerMarks';
+import { CameraMark, ClipMark, LoadMark, OfficeMark, PaperMark } from './RoadrunnerMarks';
 import SignButton from './SignButton';
 import PaperThumb from './PaperThumb';
 import PaperHelp from './PaperHelp';
@@ -158,7 +158,7 @@ export default function InvoiceDocuments({ documents, onChange, invoice, jobs = 
           onClick={() => cameraRef.current?.click()}
           style={{ flex: 1, justifyContent: 'center', padding: '15px 8px', fontSize: 13 }}
         >
-          <Camera size={15} /> {t('photograph it')}
+          <CameraMark size={15} tone={RR.amber} /> {t('photograph it')}
         </SignButton>
         <SignButton
           tone="plate"
@@ -166,7 +166,7 @@ export default function InvoiceDocuments({ documents, onChange, invoice, jobs = 
           onClick={() => fileRef.current?.click()}
           style={{ flex: 1, justifyContent: 'center', padding: '15px 8px', fontSize: 13 }}
         >
-          <PaperMark size={15} tone={RR.bone} /> {t('office file')}
+          <OfficeMark size={15} tone={RR.bone} /> {t('office file')}
         </SignButton>
       </div>
 

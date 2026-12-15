@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Share2 } from 'lucide-react';
+
 import RoadrunnerBadge from '@/components/roadrunner/RoadrunnerBadge';
 import RoadrunnerWordmark from '@/components/roadrunner/RoadrunnerWordmark';
 import RoadrunnerNightRoad from '@/components/roadrunner/RoadrunnerNightRoad';
 import RoadSign from '@/components/roadrunner/RoadSign';
 import RoadrunnerShare from '@/components/roadrunner/RoadrunnerShare';
-import { BookMark, PaperMark, LoadMark } from '@/components/roadrunner/RoadrunnerMarks';
+import { BookMark, PaperMark, LoadMark, ShareMark } from '@/components/roadrunner/RoadrunnerMarks';
 import useNarrow from '@/components/roadrunner/useNarrow';
 import { RR } from '@/components/roadrunner/roadrunnerBrand';
 import { condensed, mono } from '@/components/roadrunner/roadrunnerUi';
@@ -216,7 +216,7 @@ export default function RoadrunnerFront() {
             boxShadow: `0 0 24px ${RR.glowWide}, inset 0 0 12px rgba(255,176,32,0.10)`,
           }}
         >
-          <Share2 size={15} color={RR.neon} />
+          <ShareMark size={15} tone={RR.neon} />
           {t('send the card')}
         </button>
       </div>

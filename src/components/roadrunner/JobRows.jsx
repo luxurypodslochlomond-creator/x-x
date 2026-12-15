@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Plus, Trash2, ClipboardPaste } from 'lucide-react';
+import { PasteMark, PlusMark, SkipMark } from './RoadrunnerMarks';
 import { RR } from './roadrunnerBrand';
 import { field, btnQuiet, mono } from './roadrunnerUi';
 import { lineAmount, money } from './invoiceTotals';
@@ -92,10 +92,10 @@ export default function JobRows({ jobs, onChange, narrow, onKeepSheet }) {
         <div style={head}>{t('the work — one load a line')}</div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
           <button type="button" onClick={() => setPasting((v) => !v)} style={{ ...btnQuiet, padding: '6px 11px', fontSize: 12 }}>
-            <ClipboardPaste size={13} /> {t('Paste a block')}
+            <PasteMark size={13} tone="currentColor" /> {t('Paste a block')}
           </button>
           <button type="button" onClick={add} style={{ ...btnQuiet, padding: '6px 11px', fontSize: 12 }}>
-            <Plus size={13} /> {t('Add job')}
+            <PlusMark size={13} tone="currentColor" /> {t('Add job')}
           </button>
         </div>
       </div>
@@ -156,7 +156,7 @@ export default function JobRows({ jobs, onChange, narrow, onKeepSheet }) {
                   aria-label={t('Remove this job')}
                   style={{ background: 'transparent', border: 'none', color: RR.faint, cursor: 'pointer', padding: 4, lineHeight: 0, flexShrink: 0 }}
                 >
-                  <Trash2 size={14} />
+                  <SkipMark size={14} tone="currentColor" />
                 </button>
               </div>
               <input
@@ -233,7 +233,7 @@ export default function JobRows({ jobs, onChange, narrow, onKeepSheet }) {
               <div style={{ fontFamily: mono, fontSize: 12, color: RR.amber, textAlign: 'right' }}>{money(lineAmount(job))}</div>
               <button type="button" onClick={() => remove(i)} title={t('Remove this job')}
                   aria-label={t('Remove this job')} style={{ background: 'transparent', border: 'none', color: RR.faint, cursor: 'pointer', padding: 4 }}>
-                <Trash2 size={14} />
+                <SkipMark size={14} tone="currentColor" />
               </button>
             </div>
           ))}

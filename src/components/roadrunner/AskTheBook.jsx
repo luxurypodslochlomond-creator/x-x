@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Mic } from 'lucide-react';
+
 import { base44 } from '@/api/base44Client';
 import { RR } from './roadrunnerBrand';
 import { condensed, mono, field } from './roadrunnerUi';
-import { LoadMark } from './RoadrunnerMarks';
+import { LoadMark, MicMark } from './RoadrunnerMarks';
 import SignButton from './SignButton';
 import { money, totalsOf, lineAmount } from './invoiceTotals';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
@@ -397,7 +397,7 @@ export default function AskTheBook({ draft, onChange, opening }) {
             color: listening ? RR.bone : RR.amber,
           }}
         >
-          <Mic size={15} />
+          <MicMark size={15} tone={listening ? RR.bone : RR.amber} />
         </button>
         <button
           type="button"
@@ -423,7 +423,7 @@ export default function AskTheBook({ draft, onChange, opening }) {
 
       {listening ? (
         <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginTop: 10, fontFamily: mono, fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', color: RR.signRed }}>
-          <Mic size={13} /> {t('listening — say it')}
+          <MicMark size={13} tone={RR.signRed} /> {t('listening — say it')}
         </div>
       ) : null}
 

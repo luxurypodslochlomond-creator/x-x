@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Trash2 } from 'lucide-react';
+import { SkipMark } from '@/components/roadrunner/RoadrunnerMarks';
 import RoadrunnerDeck from '@/components/roadrunner/RoadrunnerDeck';
 import BookSummary from '@/components/roadrunner/BookSummary';
 import BookLead from '@/components/roadrunner/BookLead';
@@ -393,7 +393,7 @@ export default function AdminRoadrunnerInvoices() {
                           aria-label={t('Delete')}
                           style={{ background: 'transparent', border: 'none', color: RR.faint, cursor: 'pointer', padding: 4, lineHeight: 0 }}
                         >
-                          <Trash2 size={15} />
+                          <SkipMark size={15} tone="currentColor" />
                         </button>
                       </>
                     )}

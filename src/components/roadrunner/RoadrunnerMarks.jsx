@@ -124,3 +124,80 @@ export function CrackMark({ size = 18, tone = '#FFB020' }) {
     </svg>
   );
 }
+
+// ── THE MARKS THAT WERE STILL SOMEBODY ELSE'S ─────────────────────────────────
+// The papers row was drawn with a camera and a document from an icon set, and a borrowed
+// camera looks like every other camera on every other form. These are the same hand as the
+// rest of the cab: one weight, rounded ends, nothing filled in. A photograph is a box with
+// an eye in it; an office file is a folder with the tab you pull it out by; the skip is the
+// skip, because that is where a line that never ran belongs.
+export function CameraMark({ size = 18, tone = '#FFB020' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" {...base} stroke={tone} aria-hidden="true">
+      <rect x="3.5" y="8" width="17" height="11" rx="2" />
+      <path d="M8.5 8l1.4-2.4h4.2L15.5 8" />
+      <circle cx="12" cy="13.5" r="3.2" />
+    </svg>
+  );
+}
+
+export function OfficeMark({ size = 18, tone = '#FFB020' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" {...base} stroke={tone} aria-hidden="true">
+      <path d="M3.5 7.5A1.5 1.5 0 015 6h4l2 2.5h8a1.5 1.5 0 011.5 1.5v8.5A1.5 1.5 0 0119 20H5a1.5 1.5 0 01-1.5-1.5z" />
+      <path d="M9 13.5h6" />
+    </svg>
+  );
+}
+
+export function MicMark({ size = 18, tone = '#FFB020' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" {...base} stroke={tone} aria-hidden="true">
+      <rect x="9" y="2.8" width="6" height="10" rx="3" />
+      <path d="M5.5 11a6.5 6.5 0 0013 0" />
+      <path d="M12 17.5V21M8.5 21h7" />
+    </svg>
+  );
+}
+
+export function PlusMark({ size = 18, tone = '#FFB020' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" {...base} stroke={tone} aria-hidden="true">
+      <path d="M12 5.5v13M5.5 12h13" />
+    </svg>
+  );
+}
+
+export function PasteMark({ size = 18, tone = '#FFB020' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" {...base} stroke={tone} aria-hidden="true">
+      <rect x="5.5" y="5" width="13" height="16" rx="1.5" />
+      <path d="M9.5 5V3.2h5V5" />
+      <path d="M9 11h6M9 14.5h6" />
+    </svg>
+  );
+}
+
+// A skip, not a bin: what comes off the ticket is carted away, and the slats are the way
+// you know it is a skip and not a waste-paper basket.
+export function SkipMark({ size = 18, tone = '#FFB020' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" {...base} stroke={tone} aria-hidden="true">
+      <path d="M3.5 8.5h17" />
+      <path d="M6 8.5l1.6 11h8.8L18 8.5" />
+      <path d="M9.5 11.5v5M14.5 11.5v5" />
+    </svg>
+  );
+}
+
+// A card with a stamp corner: what leaves the book is a piece of paper somebody can keep,
+// not a share arrow.
+export function ShareMark({ size = 18, tone = '#FFB020' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" {...base} stroke={tone} aria-hidden="true">
+      <rect x="3.5" y="6" width="17" height="12" rx="1.5" />
+      <path d="M14.5 6v4.5H20.5" />
+      <path d="M7 12.5h5M7 15.5h3.5" />
+    </svg>
+  );
+}
