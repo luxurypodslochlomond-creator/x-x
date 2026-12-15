@@ -449,30 +449,31 @@
 // AND THE NOSE IS STILL BLANK. Two passes came back with the maker's name across the
 // grille because the word was in my own prompt. The grille is black slats and one small
 // V8. Their name belongs to them, and the conditions page says so.
-// ── GO TWENTY-THREE: THE FUTURE INSTANCE, AND WHY IT IS NOT A SPACESHIP ──────
-// Brian, 15 December: "more like coolasfuck instance in Blade Runner future… intelligence
-// here to help, zero bullshit… something will never age".
+// ── GO TWENTY-FOUR: THE MOTOR HE ACTUALLY RUNS, AND THE MOUNTAIN BEHIND HER ──
+// Brian, 15 December, an hour after the future instance: "preferred last one sorry but could
+// be more evoe and Mont Blanc please".
 //
-// This is the same motor, a generation on. Not a concept lorry and not a spacecraft: the
-// silhouette, the deep-slat grille, the one small V8, the twin stacks and the silver
-// deep-dish wheels are all still the machine a man actually owns. What has moved forward
-// is only what a working truck would honestly grow — one continuous blade of light along
-// the roof instead of a scatter of bulbs, a body with no seams to argue with, and a faint
-// red inside the cab because the thing on the other side of that glass is thinking and
-// does not need to say so.
+// That is the whole argument settled in one line, and it settles it in the right direction.
+// The near-future lorry was a good painting and the wrong picture: this book is for a man
+// with a real motor and real invoices, and a machine from a decade that has not happened
+// reads as somebody else's fantasy of his job. So the working Scania is back — the plain
+// slatted grille, the one small V8, the amber markers, the twin stacks, the red inside the
+// cab, the roadrunner signwritten on the door — and what has been added is weather and
+// distance, not technology.
 //
-// THE RED IS DELIBERATELY QUIET. The first pass came back with a glowing red box where a
-// cab should be, which is a nightclub, not a motor. It is a wash over the dash and the
-// bunk now — you notice it second, and only because everything else in the picture is
-// cold.
+// MONT BLANC, AND WHY THAT MOUNTAIN. Not a ski poster and not a postcard: it is the massif a
+// British driver actually names when he says he has been over — the Chamonix approach, the
+// tunnel, the long haul south — so the mountain is the run itself rather than scenery behind
+// it. She is on the climbing road with the massif filling the top of the frame, half lost in
+// thin cloud, lit only by the cold blue-white of its own snow. That is where the "more
+// evocative" lives: not in more things in the picture, but in more air between the road and
+// the mountain, and in spindrift crossing in front of her.
 //
-// THE CITY IS NOT THE SUBJECT. Concrete, fog, sleet, cold cyan light and sodium far back:
-// no holograms, no flying cars, no signage, nobody in the frame. A future that never got
-// silly ages; a future with a flying police car in it is a costume party, and a costume
-// party looks dated in three years. Nothing in this picture can be dated to a decade,
-// which is the whole brief.
+// STILL NO MOON, NO STARS, NO CHALETS, NO VILLAGE LIGHTS, NO TREES. The record has had that
+// argument before and it does not need it again: a warm light in the valley turns a working
+// night into a Christmas card, and this is a motor on a pass at three in the morning.
 //
-// AND STILL NO NAME ON THE NOSE. The maker's name is theirs, the conditions page says so,
-// and the only mark on the motor is the roadrunner signwritten on the door.
-export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/cb0eae94ba55af6424a05a68c24af3a9_generated_image.png';
-export const ROADRUNNER_PAINTING_ALT =   'An oil painting of a matte black sixteen-litre V8 cab-over lorry of the near future — a bobtail tractor unit with no trailer, square and level on a wet black road at night, coming toward the viewer and slightly right, on polished silver forged aluminium deep-dish wheels. One continuous thin blade of cold white light runs the length of the roof, a plain black slatted grille carries a single small V8 badge and no maker’s name anywhere on her, amber marker lamps sit across the visor and along the skirts, a tall twin exhaust stack stands behind the cab, and the only mark on the motor is a small roadrunner signwritten in pale gold on the cab door. Behind the dark glass the cab is lit a faint, quiet deep red over the dash and the bunk, with no driver in it. Around her, a hard future night: rain and sleet falling through the light, long broken reflections on the wet tarmac, ploughed snow along the shoulders, and concrete and steel structures dissolving into cold fog, cyan and sodium light far back, no people, no flying vehicles, no signage and no lettering.';
+// The future instance is kept in the drawer — the file below is the one the yard shows, and
+// the other URL is still on the shelf if he ever wants it back.
+export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/c8c144aa420552196ee4d43f6168f1a9_generated_image.png';
+export const ROADRUNNER_PAINTING_ALT =   'An oil painting of a matte black sixteen-litre V8 cab-over lorry — a bobtail tractor unit with no trailer, the kind a working owner-driver runs — climbing a snowbound alpine pass at night, coming toward the viewer and slightly right, on polished silver deep-dish wheels, with a plain black slatted grille carrying one small V8 badge and no maker’s name anywhere on her, amber marker lamps across the roof visor and along the skirts and bumper, twin chrome stacks behind the cab, the cab interior lit a deep red behind dark glass with no driver in it, and a small roadrunner mark signwritten in pale gold on the cab door. Both verges are banked high with ploughed snow, snow dusting the roof and the mirrors, spindrift blowing across the wet black road in front of her, and above and behind the road the Mont Blanc massif fills the top of the picture — ridges of snow and black granite, hanging glaciers, the summit half lost in thin cloud, lit only by the cold blue-white of its own snow. No moon, no stars, no trees, no village lights and no people.';
