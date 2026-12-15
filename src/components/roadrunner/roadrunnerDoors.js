@@ -23,6 +23,13 @@ export const YARD_DOORS = [
   { key: 'front', label: 'the yard', gloss: 'what it is', to: '/roadrunner', Mark: RoadMark },
   { key: 'book', label: 'the book', gloss: 'every ticket', to: '/AdminRoadrunnerInvoices', Mark: BookMark },
   { key: 'archive', label: 'the papers', gloss: 'PODs, CMRs', to: '/RoadrunnerArchive', Mark: ArchiveMark },
-  { key: 'rules', label: 'the conditions', gloss: 'ten plain lines', to: '/RoadrunnerTerms', Mark: LockMark },
-  { key: 'word', label: 'tell it straight', gloss: 'no name needed', to: '/roadrunner/what-it-costs', Mark: MicMark },
+  // ── TWO NAMES, SHORTENED SO NO DOOR EVER BREAKS IN HALF ─────────────────────
+  // Brian, 15 December: "navigation copy on two lines in places". He was looking at
+  // "THE CONDITIONS" and "TELL IT STRAIGHT", which needed more width than a fifth of a
+  // phone has, so they broke onto a second line and the rail went ragged. A door's name
+  // is a sign, and a sign that wraps is a sign nobody painted properly. The pages behind
+  // them keep their full titles — this is the word on the door, and it is short enough to
+  // stand on one line on the narrowest glass anybody carries.
+  { key: 'rules', label: 'the rules', gloss: 'ten plain lines', to: '/RoadrunnerTerms', Mark: LockMark },
+  { key: 'word', label: 'your say', gloss: 'no name needed', to: '/roadrunner/what-it-costs', Mark: MicMark },
 ];

@@ -16,10 +16,19 @@
    a sign standing over whatever room follows it, paper or dark cab. */
 .rrf-yard-head::after { content: ''; display: block; height: 2px; background: linear-gradient(90deg, transparent, rgb(var(--rr-ember) / .5) 22%, rgb(var(--rr-ember) / .5) 78%, transparent); }
 .rrf-identity { display: inline-flex; align-items: center; gap: .45rem; flex: 1 1 auto; min-width: 0; min-height: 44px; color: rgb(var(--rr-umber)); text-decoration: none; }
-.rrf-identity-words { display: grid; gap: .18rem; min-width: 0; }
-/* The strapline under the name: a signwriter's line, letterspaced and quiet, so the name is
-   still the loudest thing on the paper. It only exists on the yard. */
-.rrf-tagline { font-family: var(--font-record-ui); font-size: .53rem; font-weight: 700; letter-spacing: .17em; line-height: 1; text-transform: uppercase; color: rgb(var(--rr-umber) / .82); white-space: nowrap; }
+.rrf-identity-words { display: grid; gap: .3rem; min-width: 0; overflow: hidden; }
+/* ── THE STRAPLINE UNDER THE NAME ────────────────────────────────────────────
+   Brian, 15 December: "need some kind of coolasfuck transportation tagline bri...
+   they hate technology". The line under the name is the three things a haulier carries
+   — every load, every paper, every penny — set small, letterspaced and in the sign's own
+   ink, so it reads as lettering painted under a name rather than as a slogan. It is one
+   line at every width: the words are short on purpose, because a strapline that wraps
+   looks like a paragraph that got lost. */
+.rrf-tagline { font-family: var(--font-record-ui); font-size: .5rem; font-weight: 700; letter-spacing: .12em; line-height: 1; text-transform: uppercase; color: rgb(var(--rr-umber) / .92); white-space: nowrap; }
+/* On the yard the name carries a strapline, so the hand-laid ember stroke comes off: two
+   rules under one name is a name with a strike through it. The lettering carries itself. */
+.rrf-identity-yard .rrf-wordmark::after { display: none; }
+.rrf-identity.rrf-identity-yard .rrf-western { font-size: clamp(1.34rem, 6vw, 1.9rem); }
 /* The name is lettered, not typed: a hand-laid ember stroke under the word, the way a
    signwriter finishes a name on a door. It sits under the letters rather than beside
    them, so the mark reads as one painted thing and not as a font with a rule on it. */
@@ -54,7 +63,10 @@
 .rrf-yard-rail a::before { content: ''; position: absolute; top: .13rem; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: #6b4a22; box-shadow: 0 0 0 1px rgb(0 0 0 / .55) inset; }
 .rrf-yard-rail a:active { background: rgb(255 255 255 / .08); }
 .rrf-yard-rail svg { color: #FFC24A; }
-.rrf-yard-label { font-size: .55rem; line-height: 1.08; letter-spacing: .02em; text-transform: uppercase; }
+/* A door's name never breaks. It is a sign, and a sign that wraps is a sign nobody
+   painted properly — so the name stays on one line at every width, and the names are kept
+   short enough (see roadrunnerDoors.js) that one line is always enough. */
+.rrf-yard-label { font-size: .55rem; line-height: 1.08; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; }
 /* The one line behind each door is a desk luxury: on a phone the five doors need the width
    for their names, and a name at eight pixels beats a name and a gloss at six. */
 .rrf-yard-gloss { display: none; font-size: .5rem; line-height: 1.15; letter-spacing: .01em; color: rgb(var(--rr-cream) / .5); }
@@ -151,6 +163,7 @@
 @media (min-width: 900px) {
   .rrf-native-header { padding-block: .7rem; }
   .rrf-identity .rrf-western { font-size: 1.9rem; }
+  .rrf-tagline { font-size: .6rem; letter-spacing: .16em; }
   .rrf-yard-rail { max-width: 1060px; margin-inline: auto; }
   .rrf-yard-rail a { min-height: 70px; gap: .18rem; }
   .rrf-yard-label { font-size: .64rem; }
