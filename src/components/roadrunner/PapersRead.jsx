@@ -18,7 +18,11 @@ import { useSiteLanguage } from '@/components/shared/SiteLanguage';
 // reading of them together — and then lets that reading become a document, because a
 // reading that lives only in a panel on a phone is a reading nobody can send to anybody.
 const buildPrompt = (documents, invoice, language) => {
-  const list = documents.map((doc, index) => `${index + 1}. ${doc.name}`).join('\n');
+  // A paper that has been tied to a load says which one, so the reading can hold it against
+  // the line it belongs to rather than against the ticket as a whole.
+  const list = documents
+    .map((doc, index) => `${index + 1}. ${doc.name}${doc.job_no ? ` — attached to load ${doc.job_no}` : ''}`)
+    .join('\n');
   const which = invoice?.invoice_number ? `invoice ${invoice.invoice_number}` : 'an invoice';
   const who = invoice?.customer_name ? ` for ${invoice.customer_name}` : '';
 
@@ -46,7 +50,8 @@ Rules, and they matter more than being helpful:
 - Never guess a figure, a date, a name or a reference. If it is not legible, say it is not there.
 - Never invent a paper that was not attached, and never describe one paper as another.
 - If a paper is not the kind of document the list implies, say so in one line.
-- Do not summarise away a discrepancy: a disagreement between two papers is the most useful thing you can find.`;
+- Do not summarise away a discrepancy: a disagreement between two papers is the most useful thing you can find.
+- Where a paper is attached to a named load, say in one line whether what it says agrees with that load's line.`;
 };
 
 export default function PapersRead({ documents, invoice, onNotes, onClose }) {
@@ -57,6 +62,8 @@ export default function PapersRead({ documents, invoice, onNotes, onClose }) {
   const [error, setError] = useState('');
   const [kept, setKept] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [fix, setFix] = useState('');
+  const [reworking, setReworking] = useState(false);
   const sheetRef = useRef(null);
   const boxRef = useRef(null);
   const started = useRef(false);
@@ -122,6 +129,44 @@ export default function PapersRead({ documents, invoice, onNotes, onClose }) {
     }
   };
 
+  // ── AND IF IT IS WRONG, HE SAYS SO ────────────────────────────────────────────
+  // One reading and no way to answer it back was half a tool. The papers go over again with
+  // his own words in front of them, and the reading comes back whole rather than patched, so
+  // what he is looking at is always one document he can check and send. The papers stay the
+  // authority: if what he says is not on the paper, the answer has to say so rather than
+  // agree with him to be helpful.
+  const rework = async () => {
+    const said = fix.trim();
+    if (!said || !reading || busy || reworking) return;
+    setReworking(true);
+    setError('');
+    try {
+      const reply = await base44.integrations.Core.InvokeLLM({
+        prompt: `${buildPrompt(papers, invoice, chosen)}
+
+You have already written this reading of the papers:
+
+${reading}
+
+The haulier has read it and disagrees. In his own words: "${said}"
+
+Write the whole reading again from the papers themselves, with that put right. Keep the same headings and the same rules. The papers are the authority — not his note, and not your first answer: if what he says is not printed on a paper, say so plainly and say what the paper does carry. Do not mention that this is a second attempt.`,
+        file_urls: papers.map((doc) => doc.file_uri),
+      });
+      const again = typeof reply === 'string' ? reply : String(reply ?? '');
+      if (!again.trim()) throw new Error('empty');
+      setReading(again.trim());
+      setFix('');
+      // The corrected reading is a document of its own, so it has to be able to go on the
+      // ticket in its own right rather than showing the old one as already kept.
+      setKept(false);
+    } catch (e) {
+      setError('Nothing came back from that one. Try it again.');
+    } finally {
+      setReworking(false);
+    }
+  };
+
   return (
     <div
       ref={boxRef}
@@ -170,7 +215,52 @@ export default function PapersRead({ documents, invoice, onNotes, onClose }) {
           <div style={{ fontFamily: condensed, fontSize: 14, lineHeight: 1.55, color: RR.ink, whiteSpace: 'pre-wrap', maxHeight: 340, overflowY: 'auto' }}>
             {reading}
           </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7, marginTop: 12, paddingTop: 10, borderTop: '1px solid rgba(26,22,18,0.15)' }}>
+          <div style={{ display: 'flex', gap: 6, marginTop: 11, paddingTop: 10, borderTop: '1px solid rgba(26,22,18,0.15)' }}>
+            <input
+              value={fix}
+              onChange={(e) => setFix(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') rework();
+              }}
+              placeholder={t('what\'s wrong with that?')}
+              aria-label={t('what\'s wrong with that?')}
+              style={{
+                flex: 1,
+                minWidth: 0,
+                background: '#FFFFFF',
+                border: '1px solid rgba(26,22,18,0.22)',
+                borderRadius: 2,
+                padding: '8px 9px',
+                fontFamily: condensed,
+                fontSize: 13,
+                color: RR.ink,
+                outline: 'none',
+              }}
+            />
+            <button
+              type="button"
+              onClick={rework}
+              disabled={!fix.trim() || reworking || busy}
+              style={{
+                background: fix.trim() && !reworking ? RR.ink : 'rgba(26,22,18,0.25)',
+                color: RR.bone,
+                border: 'none',
+                borderRadius: 2,
+                padding: '0 12px',
+                fontFamily: mono,
+                fontSize: 9.5,
+                letterSpacing: '0.12em',
+                textTransform: 'uppercase',
+                fontWeight: 700,
+                cursor: fix.trim() && !reworking ? 'pointer' : 'default',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              {reworking ? t('reading it again…') : t('put it right')}
+            </button>
+          </div>
+
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7, marginTop: 9 }}>
             <SignButton size="sm" tone="plate" onClick={keep} disabled={kept}>
               {kept ? t('on the ticket') : t('put it on the ticket')}
             </SignButton>

@@ -56,7 +56,7 @@ const smallLink = {
   color: RR.muted,
 };
 
-export default function InvoiceDocuments({ documents, onChange, invoice, onNotes }) {
+export default function InvoiceDocuments({ documents, onChange, invoice, jobs = [], onNotes }) {
   const { t } = useRoadrunnerLanguage();
   const fileRef = useRef(null);
   const cameraRef = useRef(null);
@@ -125,6 +125,15 @@ export default function InvoiceDocuments({ documents, onChange, invoice, onNotes
   const remove = (doc) => {
     if (helpFor === doc) setHelpFor(null);
     onChange(papers.filter((paper) => paper !== doc));
+  };
+
+  // ── WHICH LOAD THIS PAPER IS FOR ──────────────────────────────────────────────
+  // A POD on a ticket with eight loads on it proves one load, and until now nothing on the
+  // paper said which one: a man reading the drawer in March had a docket and no line to put
+  // it against. The link is stored on the paper itself and never guessed from its name, so
+  // the reading can check the paper against the line it belongs to and the sheet can say so.
+  const linkJob = (doc, value) => {
+    onChange(papers.map((paper) => (paper === doc ? { ...paper, job_no: value } : paper)));
   };
 
   return (
@@ -309,6 +318,34 @@ export default function InvoiceDocuments({ documents, onChange, invoice, onNotes
                   >
                     {t('ask about it')}
                   </button>
+                  {jobs.length ? (
+                    <select
+                      value={doc.job_no || ''}
+                      onChange={(e) => linkJob(doc, e.target.value)}
+                      aria-label={t('which load this paper is for')}
+                      title={t('which load this paper is for')}
+                      style={{
+                        marginLeft: 'auto',
+                        maxWidth: '48%',
+                        background: 'transparent',
+                        border: '1px solid rgba(26,22,18,0.22)',
+                        borderRadius: 2,
+                        padding: '3px 5px',
+                        fontFamily: mono,
+                        fontSize: 9.5,
+                        letterSpacing: '0.08em',
+                        textTransform: 'uppercase',
+                        color: doc.job_no ? RR.ink : RR.muted,
+                      }}
+                    >
+                      <option value="">{t('which load?')}</option>
+                      {jobs.map((job, i) => (
+                        <option key={i} value={job.job_no || t('load {n}', { n: i + 1 })}>
+                          {[job.job_no, job.description].filter(Boolean).join(' · ') || t('load {n}', { n: i + 1 })}
+                        </option>
+                      ))}
+                    </select>
+                  ) : null}
                 </div>
               </div>
 

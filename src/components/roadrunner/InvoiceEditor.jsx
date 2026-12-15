@@ -89,6 +89,7 @@ export default function InvoiceEditor({ draft, onChange, narrow }) {
 
       <InvoiceDocuments
         documents={draft.documents || []}
+        jobs={draft.jobs || []}
         invoice={draft}
         onChange={(documents) => set({ documents })}
         onNotes={(notes) => set({ notes })}

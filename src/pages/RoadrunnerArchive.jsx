@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { book } from '@/components/roadrunner/bookStore';
 import { ArchiveMark } from '@/components/roadrunner/RoadrunnerMarks';
 import ArchiveRecord from '@/components/roadrunner/ArchiveRecord';
+import BookBackup from '@/components/roadrunner/BookBackup';
 import useNarrow from '@/components/roadrunner/useNarrow';
 import { RR } from '@/components/roadrunner/roadrunnerBrand';
 import { condensed, field, mono } from '@/components/roadrunner/roadrunnerUi';
@@ -27,6 +28,9 @@ export default function RoadrunnerArchive() {
   const [revisions, setRevisions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState('');
+  // A book put back from a file has to appear in the drawer without a reload, so the read
+  // runs again when the restore says it has finished.
+  const [reload, setReload] = useState(0);
 
   useEffect(() => {
     const load = async () => {
@@ -38,7 +42,7 @@ export default function RoadrunnerArchive() {
       setRevisions(Array.isArray(rev) ? rev : rev.items || []);
     };
     load().finally(() => setLoading(false));
-  }, []);
+  }, [reload]);
 
   const byInvoice = useMemo(() => {
     const map = new Map();
@@ -113,6 +117,8 @@ export default function RoadrunnerArchive() {
           aria-label={t('Search the archive')}
           style={{ ...field, marginBottom: 18 }}
         />
+
+        <BookBackup onRestored={() => setReload((n) => n + 1)} />
 
         {loading ? (
           <div style={{ fontFamily: mono, fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: RR.faint, padding: '40px 0' }}>
