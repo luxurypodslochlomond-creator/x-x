@@ -49,6 +49,32 @@
 // the matte black, the single amber coachline, the one roof light and the snow are all go
 // five's, because those were right the first time.
 //
+// ── GO NINE: HOME, AND THE GRUNT BACK ──────────────────────────────────────
+// Brian, 15 December, on go eight: "it's lost its grunt a bit so has Roadrunner… what about
+// Scottish countryside, like Loch Lomond… wheels need to be best in new class custom and
+// detail on the Scania… needs to be right lights so cowboys know we've thought about it."
+//
+// Three things, and all three are him being right again:
+//
+// GRUNT IS A CAMERA POSITION, NOT A BIGGER ENGINE. Go eight walked in and stood level, which
+// made the motor clear and polite. This one stands low and looks up, dumps it on its air and
+// lets the stacks trail — the same build, read as something with weight behind it.
+//
+// THE LIGHTS ARE THE ARGUMENT. A man who runs plant and lorries reads a motor by its lights
+// before he reads its paint, so every lamp on this one is doing the job it would really do:
+// headlamps lit and raking a wet road, the slim amber bar along the visor lit, marker lamps
+// across the roof deflector and down the skirts, amber sidelights, red rear positions. On a
+// wet single-track road they do the second job too — they light the picture.
+//
+// THE WHEELS ARE NEW-CLASS CUSTOM. Deep dish, polished, tapered spokes, polished nuts, the
+// near front wheel turned into the light so the dish reads, arches flared just enough to sit
+// over wide but proportionate rubber. Best in class and not a toy: go seven's argument, spent
+// on the one part a driver actually looks at first.
+//
+// And the ground changed to the one he asked for — Loch Lomond at blue hour: still water,
+// wooded islands, heather at the verge, a snow-dusted shoulder of hill, first stars and a
+// breath of aurora. The bird still runs ahead. No badge anywhere, as the conditions promise.
+//
 // ── GO EIGHT: THE MOTOR COMES FORWARD ──────────────────────────────────────
 // Brian, 15 December: "James said loved the details in the scania… can make truck bigger,
 // make stealth… best custom scania, power the lot, mind in the details."
@@ -74,9 +100,10 @@
 // Every previous painting is kept below, commented, because a taste call is his and not mine:
 // one line swapped back and the yard is exactly as it was.
 // https://media.base44.com/images/public/6889f31e76713b9cd47e043c/bf9a511d30db074c0456481e976a24b6_generated_image.png
+// https://media.base44.com/images/public/6889f31e76713b9cd47e043c/48d04e49ac1d5b1aac57bb5e201cf60d_generated_image.png
 // https://media.base44.com/images/public/6889f31e76713b9cd47e043c/e5a63bd884390b0c290ded7127a7902d_generated_image.png
 // https://media.base44.com/images/public/6889f31e76713b9cd47e043c/5531699b68eb970086c8a47b0659bc92_generated_image.png
 // https://media.base44.com/images/public/6889f31e76713b9cd47e043c/af7da80c0b6a8c8a02d4495f5cee9fbe_generated_image.png
 // https://media.base44.com/images/public/6889f31e76713b9cd47e043c/0124e38a411156f170fca097689235fc_generated_image.png
-export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/48d04e49ac1d5b1aac57bb5e201cf60d_generated_image.png';
-export const ROADRUNNER_PAINTING_ALT = 'A richly detailed oil painting of a custom stealth-black cab-over lorry, big in the frame and coming out toward the right — a painted black grille with fine slats and a stainless bumper insert, a deep sun visor carrying one slim lit amber lamp bar, twin chrome stacks, air horns, aero side skirts, painted mirror arms, deep-dish polished alloy wheels on wide low-profile tyres with arches flared just enough to sit over them, one thin amber coachline down the flank — with a grinning cartoon roadrunner sprinting ahead of it, against snow-capped mountains under a cold starry night sky.';
+export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/0709cb53daaac1c1bb57c437aab43595_generated_image.png';
+export const ROADRUNNER_PAINTING_ALT = 'A richly detailed oil painting of a custom stealth-black cab-over lorry with its grunt back, big in the frame and looming toward the right on a wet single-track road along Loch Lomond at blue hour — headlamps lit and raking the road, the slim amber lamp bar on the visor lit, marker lamps down the roofline and side skirts lit, deep-dish polished alloy wheels on wide low-profile tyres with arches flared just enough to sit over them, twin chrome stacks trailing exhaust, one thin amber coachline and a restrained ghost graphic on the flank — with a grinning cartoon roadrunner sprinting ahead of it, heather and wooded islands along the still loch, a snow-dusted hill and first stars under a breath of aurora.';

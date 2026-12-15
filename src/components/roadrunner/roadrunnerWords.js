@@ -125,7 +125,7 @@ const words = [
   // The painting's own description, kept here so the alt text is translated with the rest
   // of the page. It replaces the old oxblood-truck line, which described a painting that
   // has been painted over twice since.
-  'A richly detailed oil painting of a custom stealth-black cab-over lorry, big in the frame and coming out toward the right — a painted black grille with fine slats and a stainless bumper insert, a deep sun visor carrying one slim lit amber lamp bar, twin chrome stacks, air horns, aero side skirts, painted mirror arms, deep-dish polished alloy wheels on wide low-profile tyres with arches flared just enough to sit over them, one thin amber coachline down the flank — with a grinning cartoon roadrunner sprinting ahead of it, against snow-capped mountains under a cold starry night sky.',
+  'A richly detailed oil painting of a custom stealth-black cab-over lorry with its grunt back, big in the frame and looming toward the right on a wet single-track road along Loch Lomond at blue hour — headlamps lit and raking the road, the slim amber lamp bar on the visor lit, marker lamps down the roofline and side skirts lit, deep-dish polished alloy wheels on wide low-profile tyres with arches flared just enough to sit over them, twin chrome stacks trailing exhaust, one thin amber coachline and a restrained ghost graphic on the flank — with a grinning cartoon roadrunner sprinting ahead of it, heather and wooded islands along the still loch, a snow-dusted hill and first stars under a breath of aurora.',
   '{amount} late', '{n} draft',
   '{number} was still open on this phone. It never reached the book.',
   // The empty drawer, which used to open on three zeros and a dead search box.
