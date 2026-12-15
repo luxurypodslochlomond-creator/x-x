@@ -261,6 +261,11 @@ export default function AskTheBook({ draft, onChange, opening }) {
   const [error, setError] = useState('');
   const [done, setDone] = useState('');
   const [listening, setListening] = useState(false);
+  // Shut until it is wanted. On an empty ticket this was the loudest thing on the screen —
+  // four chips and a box of instructions for a clerk with nothing to read — and it pushed
+  // the work he actually came to do below the fold. It opens on a press, or by itself when
+  // the reading hands it something.
+  const [open, setOpen] = useState(false);
 
   const ask = async (text) => {
     const said = (text ?? question).trim();
@@ -293,6 +298,7 @@ export default function AskTheBook({ draft, onChange, opening }) {
   // would become. Nothing is changed by arriving here; the press is still his.
   useEffect(() => {
     if (!opening?.text) return;
+    setOpen(true);
     boxRef.current?.scrollIntoView({ block: 'nearest' });
     ask(opening.text);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -343,10 +349,32 @@ export default function AskTheBook({ draft, onChange, opening }) {
 
   return (
     <div ref={boxRef} style={{ border: `1px solid ${RR.amberDim}`, borderRadius: 4, background: RR.amberGlow, padding: 12 }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 7, fontFamily: mono, fontSize: 9, letterSpacing: '0.16em', textTransform: 'uppercase', color: RR.amber, marginBottom: 10 }}>
-        <span style={{ flex: 1 }}>{t('ask the book — it reads the papers and proposes the change')}</span>
-      </div>
+      <button
+        type="button"
+        onClick={() => setOpen((was) => !was)}
+        aria-expanded={open}
+        style={{
+          width: '100%',
+          display: 'flex',
+          alignItems: 'center',
+          gap: 7,
+          background: 'transparent',
+          border: 'none',
+          padding: 0,
+          cursor: 'pointer',
+          fontFamily: mono,
+          fontSize: 9,
+          letterSpacing: '0.16em',
+          textTransform: 'uppercase',
+          color: RR.amber,
+          marginBottom: open ? 10 : 0,
+        }}
+      >
+        <span style={{ flex: 1, textAlign: 'left' }}>{t('ask the book — it reads the papers and proposes the change')}</span>
+        <span style={{ color: RR.amberDim }}>{open ? t('close') : t('open')}</span>
+      </button>
 
+      {open ? (<>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, marginBottom: 9 }}>
         {ASKS.map((line) => (
           <button
@@ -480,6 +508,7 @@ export default function AskTheBook({ draft, onChange, opening }) {
           </div>
         </div>
       ) : null}
+      </>) : null}
     </div>
   );
 }

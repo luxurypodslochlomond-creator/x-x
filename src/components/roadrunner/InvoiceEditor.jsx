@@ -65,10 +65,10 @@ export default function InvoiceEditor({ draft, onChange, narrow }) {
         onSort={(text) => setAsked({ text, at: Date.now() })}
       />
 
-      {/* The clerk, right under the papers it reads. It proposes what the ticket should say
-          instead, prints every line as it stands beside the line as it would read, and moves
-          nothing until he presses. */}
-      <AskTheBook draft={draft} onChange={onChange} opening={asked} />
+      {/* The clerk, right under the papers it reads — and only once there is a paper to read.
+          It proposes what the ticket should say instead, prints every line as it stands beside
+          the line as it would read, and moves nothing until he presses. */}
+      {(draft.documents || []).length ? <AskTheBook draft={draft} onChange={onChange} opening={asked} /> : null}
 
       {/* Then the work the paper proves. */}
       <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: 16 }}>
@@ -113,15 +113,17 @@ export default function InvoiceEditor({ draft, onChange, narrow }) {
         />
       </div>
 
-      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: narrow ? 12 : 22, fontFamily: 'ui-monospace, monospace', fontSize: 13 }}>
-        <span style={{ color: RR.dim }}>{t('subtotal')} {money(totals.subtotal)}</span>
-        <span style={{ color: RR.dim }}>{t('vat')} {money(totals.vat_amount)}</span>
-        <span style={{ color: RR.amber, fontWeight: 800 }}>{t('total')} {money(totals.total)}</span>
-      </div>
-
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 12 }}>
         <Field name="notes" value={draft.notes} onChange={(v) => set({ notes: v })} rows={3} />
         <Field name="how to pay" value={draft.payment_details} onChange={(v) => set({ payment_details: v })} rows={3} placeholder={'Account 12345678\nSort 00-00-00'} />
+      </div>
+
+      {/* The money lands at the foot of the sheet, where a man reads it last — it used to sit
+          halfway down, with two more boxes underneath it. */}
+      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: narrow ? 12 : 22, fontFamily: 'ui-monospace, monospace', fontSize: 13, borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: 14 }}>
+        <span style={{ color: RR.dim }}>{t('subtotal')} {money(totals.subtotal)}</span>
+        <span style={{ color: RR.dim }}>{t('vat')} {money(totals.vat_amount)}</span>
+        <span style={{ color: RR.amber, fontWeight: 800 }}>{t('total')} {money(totals.total)}</span>
       </div>
 
       <Field

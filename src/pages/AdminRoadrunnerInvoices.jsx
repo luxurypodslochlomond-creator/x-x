@@ -411,6 +411,10 @@ export default function AdminRoadrunnerInvoices() {
         )}
       </div>
 
+      {/* The deck is fixed to the bottom of a phone, so the last field on the sheet — the line
+          that says a rate moved — was sitting behind it. Room is made for the deck instead. */}
+      {narrow && draft ? <div style={{ height: 84 }} aria-hidden="true" /> : null}
+
       <RoadrunnerDeck
         narrow={narrow}
         editing={Boolean(draft)}
