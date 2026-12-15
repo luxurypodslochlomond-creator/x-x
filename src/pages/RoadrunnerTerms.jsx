@@ -4,7 +4,16 @@ import RoadrunnerBadge from '@/components/roadrunner/RoadrunnerBadge';
 import useNarrow from '@/components/roadrunner/useNarrow';
 import { RR } from '@/components/roadrunner/roadrunnerBrand';
 import { condensed, mono } from '@/components/roadrunner/roadrunnerUi';
+import {
+  BookMark, LockMark, PaperMark, PencilMark, PercentMark,
+  ArchiveMark, RoadMark, PlateMark, LoadMark, CrackMark,
+} from '@/components/roadrunner/RoadrunnerMarks';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
+
+// One drawn mark per rule, in the order the rules are written below — a picture of the
+// thing being said instead of a numeral counting off a list. A sign says what it means;
+// a number only says where you are.
+const MARKS = [BookMark, LockMark, PaperMark, PencilMark, PercentMark, ArchiveMark, RoadMark, PlateMark, LoadMark, CrackMark];
 
 // The rules of the book, written the way we'd say them down the phone rather than
 // the way a lawyer would bury them. Every line is something that actually matters
@@ -58,10 +67,10 @@ const rules = [
 // and then ten paragraphs of grey on grey — which is what every terms page on the
 // internet looks like, and it read like one. But these are not terms. They are ten
 // things said out loud by somebody who wants you to trust him with his money, and they
-// deserve to be set like a notice nailed to the wall of the yard: one number, one line,
+// deserve to be set like a notice nailed to the wall of the yard: one mark, one line,
 // and no small print anywhere near it.
 //
-// So there is no card, no picture, and no grey-on-grey. The numerals are huge and lit,
+// So there is no card, no picture, and no grey-on-grey. Each rule carries a drawn mark,
 // the titles are stamped, the body is at a size you can read standing up, and the whole
 // list hangs off one amber rule down the left, the way a works notice hangs off a nail.
 export default function RoadrunnerTerms() {
@@ -110,20 +119,16 @@ export default function RoadrunnerTerms() {
               borderBottom: i === rules.length - 1 ? 'none' : `1px solid rgba(255,255,255,0.07)`,
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'baseline', gap: narrow ? 9 : 13 }}>
+            <div style={{ display: 'flex', alignItems: 'flex-start', gap: narrow ? 9 : 13 }}>
               <span
                 style={{
-                  fontFamily: mono,
-                  fontSize: narrow ? 13 : 15,
-                  fontWeight: 800,
-                  letterSpacing: '0.02em',
-                  color: RR.amber,
-                  lineHeight: 1,
                   flexShrink: 0,
-                  textShadow: `0 0 10px ${RR.amberGlow}`,
+                  display: 'inline-flex',
+                  marginTop: 1,
+                  filter: `drop-shadow(0 0 7px ${RR.amberGlow})`,
                 }}
               >
-                {String(i + 1).padStart(2, '0')}
+                {React.createElement(MARKS[i] || BookMark, { size: narrow ? 17 : 19, tone: RR.amber })}
               </span>
               <span
                 style={{

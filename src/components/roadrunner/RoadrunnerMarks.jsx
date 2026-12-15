@@ -68,3 +68,59 @@ export function ClipMark({ size = 18, tone = '#FFB020' }) {
     </svg>
   );
 }
+
+// ── THE MARKS THAT SAY A THING IN WORDS ───────────────────────────────────────
+// The conditions were explained with big lit numerals — 01, 02, 03 — which is a form
+// telling you where you are in a list. A yard does not number its notices; it hangs a
+// picture of the thing on the nail. So each of the ten now has a drawn mark of its own,
+// in the same single weight as the rest: a lock for what is yours, a pencil for a rate
+// that moved, a cracked plate for software that can break.
+export function LockMark({ size = 18, tone = '#FFB020' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" {...base} stroke={tone} aria-hidden="true">
+      <path d="M8 10.5V8a4 4 0 018 0v2.5" />
+      <rect x="5.5" y="10.5" width="13" height="9" rx="1.5" />
+      <path d="M12 14v2" />
+    </svg>
+  );
+}
+
+export function PencilMark({ size = 18, tone = '#FFB020' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" {...base} stroke={tone} aria-hidden="true">
+      <path d="M15.5 4.5l4 4L9 19l-4.5 1 1-4.5z" />
+      <path d="M13 7l4 4" />
+      <path d="M4 22h16" />
+    </svg>
+  );
+}
+
+export function PercentMark({ size = 18, tone = '#FFB020' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" {...base} stroke={tone} aria-hidden="true">
+      <circle cx="8" cy="8" r="2.3" />
+      <circle cx="16" cy="16" r="2.3" />
+      <path d="M18.5 5.5L5.5 18.5" />
+    </svg>
+  );
+}
+
+// A plate with bolts in it — your own trading name, fixed to your own paperwork.
+export function PlateMark({ size = 18, tone = '#FFB020' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" {...base} stroke={tone} aria-hidden="true">
+      <rect x="3.5" y="6.5" width="17" height="11" rx="1.5" />
+      <path d="M7 12h10" />
+      <path d="M6 6.5V4.5M18 6.5V4.5" />
+    </svg>
+  );
+}
+
+export function CrackMark({ size = 18, tone = '#FFB020' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" {...base} stroke={tone} aria-hidden="true">
+      <rect x="4" y="4.5" width="16" height="15" rx="1.5" />
+      <path d="M13 4.5l-2.5 4.5 3.5 2.5-2.5 4 1.5 3.5" />
+    </svg>
+  );
+}
