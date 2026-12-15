@@ -137,5 +137,21 @@ const words = [
   'fetching the paper…', 'out of the safe, and onto the screen',
   'that paper would not open', 'turn it', 'zoom', 'smaller',
   'open the original', 'load',
+  // ── THE JOB SHEET ────────────────────────────────────────────────────────────
+  // Sam Garner's page, 15 December: a job with its own number and a lamp that says how far
+  // along it is. His columns, in his order, so a sheet a man already reads is not rearranged.
+  'the job sheet', 'every job accepted, and how far along it is', 'the sheet',
+  'every job accepted, on one sheet, with its own number and a lamp that says how far along it is',
+  'POD outstanding', 'work in hand', 'POD in, invoice not out', 'invoice out, not paid',
+  'no jobs on the sheet yet', 'the first one takes its own number the moment you write it.',
+  'new job', 'loading the sheet…', 'on the sheet.', 'off the sheet.',
+  'where from, and where to? those two are the job.',
+  'save the job', 'saving…', 'back to the sheet', 'take it off the sheet',
+  'take {number} off the sheet?', 'take it off', 'keep it', 'this job',
+  'date accepted', 'who it is for', 'the customer on the paperwork',
+  'from', 'collection', 'to', 'delivery', 'via', 'anywhere in between, or the route',
+  'special instructions', 'what the driver has to know',
+  'custom requirements', 'what this customer always wants',
+  'how far along', 'POD', 'invoice',
 ];
 export default words;

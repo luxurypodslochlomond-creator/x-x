@@ -1,0 +1,56 @@
+import { RR } from '@/components/roadrunner/roadrunnerBrand';
+
+// ── SAM GARNER'S SHEET, 15 DECEMBER ──────────────────────────────────────────
+// Sam drives for a living and sent a page of handwriting: JOB Nº · DATE ACCEPTED · FROM · TO ·
+// VIA · SPECIAL INSTRUCTIONS · CUSTOM REQUIREMENTS · POD RETURNED · INVOICE SENT · INVOICE PAID,
+// with five notes under it. The first two are what this file is: a job gets its own number
+// without anybody allocating one, and the list carries a traffic light so a man can see at a
+// glance what is still owed a POD and what has been paid.
+//
+// The light is worked out from the three ticks he already draws on paper. Nothing is stored
+// that could disagree with them: a lamp is a reading of the sheet, not a fourth fact about it.
+export const LAMP = {
+  red: '#FF5A4E',
+  amber: RR.amber,
+  green: '#5FB894',
+  off: 'rgba(245,242,234,0.16)',
+};
+
+export const jobStage = (job = {}) => {
+  if (job.invoice_paid) return { key: 'paid', lamp: 'green', word: 'paid' };
+  if (job.invoice_sent) return { key: 'invoiced', lamp: 'amber', word: 'invoice out, not paid' };
+  if (job.pod_returned) return { key: 'pod', lamp: 'amber', word: 'POD in, invoice not out' };
+  return { key: 'running', lamp: 'red', word: 'POD outstanding' };
+};
+
+export const countStages = (jobs = []) =>
+  jobs.reduce(
+    (counts, job) => {
+      const { lamp } = jobStage(job);
+      counts[lamp] += 1;
+      return counts;
+    },
+    { red: 0, amber: 0, green: 0 }
+  );
+
+// ── THE NUMBER ALLOCATES ITSELF ──────────────────────────────────────────────
+// J-2026-0001, and it never goes backwards: the highest number on the sheet, plus one, so a
+// job taken off the sheet does not hand its number to the next one. The year is in it because
+// a haulier's own paperwork is filed by year, and a number read out over a phone should say
+// which year it belongs to without anybody having to ask.
+export const nextJobNumber = (jobs = []) => {
+  const year = new Date().getFullYear();
+  const numbers = jobs
+    .map((job) => Number(String(job.job_no || '').split('-').pop()))
+    .filter((n) => !Number.isNaN(n));
+  const next = (numbers.length ? Math.max(...numbers) : 0) + 1;
+  return `J-${year}-${String(next).padStart(4, '0')}`;
+};
+
+// The day as it is written on a sheet: 15 Dec 26. A job sheet is read at a glance, not parsed.
+export const dayOf = (value) => {
+  if (!value) return '—';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return String(value);
+  return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: '2-digit' });
+};

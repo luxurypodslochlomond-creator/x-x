@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { SkipMark } from '@/components/roadrunner/RoadrunnerMarks';
 import RoadrunnerDeck from '@/components/roadrunner/RoadrunnerDeck';
 import BookSummary from '@/components/roadrunner/BookSummary';
@@ -349,6 +350,35 @@ export default function AdminRoadrunnerInvoices() {
             Roadrunner, and nothing on the screen said what the thing was for. So the one
             line goes above the figures, every time, including when the book is empty —
             a man should never have to work out what he is looking at from a nought. */}
+        {/* ── THE SHEET COMES BEFORE THE MONEY ──
+            Sam Garner, 15 December: a job is written down and worked before it is ever priced.
+            So the book points at the sheet from its own front, in the same plate the rest of
+            the book uses, rather than the sheet hiding at an address nobody was told. */}
+        {draft || loading ? null : (
+          <Link
+            to="/roadrunner/jobs"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 8,
+              marginBottom: 16,
+              padding: '9px 13px',
+              border: `1px solid ${RR.steel}`,
+              borderLeft: `3px solid ${RR.amber}`,
+              borderRadius: 3,
+              color: RR.bone,
+              fontFamily: mono,
+              fontSize: 10,
+              letterSpacing: '0.15em',
+              textTransform: 'uppercase',
+              textDecoration: 'none',
+            }}
+          >
+            {t('the job sheet')}
+            <span aria-hidden style={{ color: RR.amber }}>→</span>
+          </Link>
+        )}
+
         {draft || loading ? null : <BookLead narrow={narrow} />}
 
         {draft ? (

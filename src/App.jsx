@@ -214,6 +214,9 @@ const RoadrunnerArchivePage = React.lazy(() => import('./pages/RoadrunnerArchive
 // The page a driver writes: what the job actually costs him, in his own words. Its own
 // open address, because it gets sent to men who have never heard of any of this.
 const RoadrunnerWordPage = React.lazy(() => import('./pages/RoadrunnerWord'));
+// The job sheet: Sam Garner's page of handwriting, 15 December — a job with its own number and
+// a lamp that says how far along it is, before it is ever priced.
+const RoadrunnerJobsPage = React.lazy(() => import('./pages/RoadrunnerJobs'));
 
 // ── THE FILING, IN ONE PLACE ──
 // The reminder that arrived on 20 November named a date and a penalty, and nothing about
@@ -856,6 +859,11 @@ const AuthenticatedApp = () => {
           address, behind its own door, exactly where it was. */}
       <Route path="/roadrunner" element={<RoadrunnerShell current="front"><RoadrunnerFrontPage /></RoadrunnerShell>} />
       <Route path="/roadrunner/what-it-costs" element={<RoadrunnerShell current="word"><RoadrunnerWordPage /></RoadrunnerShell>} />
+      {/* ── THE SHEET, IN THE BOOK'S OWN ROOM ────────────────────────────────────
+          Sam's jobs are written before they are priced, so the sheet is a second room of the
+          book rather than a sixth door on the rail: it wears the book's dark cab and lights
+          the book's door, and the book points at it. Five doors still fit a handset. */}
+      <Route path="/roadrunner/jobs" element={<RoadrunnerShell current="book"><RoadrunnerJobsPage /></RoadrunnerShell>} />
       <Route path="/roadrunner/terms" element={<Navigate to="/RoadrunnerTerms" replace />} />
       <Route path="/AdminSponsorRoute" element={<Navigate to="/" replace />} />
       <Route path="/Uf51Road" element={<LayoutWrapper currentPageName="Uf51Road"><AdminOnly><Uf51RoadPage /></AdminOnly></LayoutWrapper>} />

@@ -1,0 +1,66 @@
+import React from 'react';
+import { RR } from '@/components/roadrunner/roadrunnerBrand';
+import { condensed, mono } from '@/components/roadrunner/roadrunnerUi';
+import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
+import { jobStage, dayOf, LAMP } from '@/components/roadrunner/jobs/jobTraffic';
+import JobLamps, { Lamp } from '@/components/roadrunner/jobs/JobLamps';
+
+// ── ONE JOB ON THE SHEET ─────────────────────────────────────────────────────
+// Read left to right the way the paper is read: the number, the day it came in, the run, then
+// the lamp that says how far along it is. The whole row is the way in — a man in a cab should
+// not have to find a small word to press.
+export default function JobRow({ job, onOpen }) {
+  const { t } = useRoadrunnerLanguage();
+  const stage = jobStage(job);
+
+  return (
+    <button
+      type="button"
+      onClick={() => onOpen(job)}
+      style={{
+        display: 'block',
+        width: '100%',
+        textAlign: 'left',
+        background: 'transparent',
+        border: 'none',
+        borderBottom: `1px solid ${RR.steel}`,
+        padding: '13px 2px',
+        cursor: 'pointer',
+        color: RR.bone,
+      }}
+    >
+      <div style={{ display: 'flex', alignItems: 'center', gap: 9, flexWrap: 'wrap' }}>
+        <span style={{ fontFamily: mono, fontWeight: 800, fontSize: 12.5, letterSpacing: '0.03em', color: RR.amber }}>
+          {job.job_no}
+        </span>
+        <span style={{ fontFamily: mono, fontSize: 9.5, letterSpacing: '0.12em', color: RR.faint }}>
+          {dayOf(job.date_accepted)}
+        </span>
+        <span style={{ flex: 1, minWidth: 0 }} />
+        <Lamp lamp={stage.lamp} size={9} />
+        <span style={{ fontFamily: mono, fontSize: 9, letterSpacing: '0.13em', textTransform: 'uppercase', color: LAMP[stage.lamp] }}>
+          {t(stage.word)}
+        </span>
+      </div>
+
+      <div style={{ fontFamily: condensed, fontSize: 15.5, fontWeight: 700, letterSpacing: '0.01em', marginTop: 6, lineHeight: 1.3 }}>
+        {job.from || '—'} <span style={{ color: RR.amberDim }}>→</span> {job.to || '—'}
+      </div>
+
+      {job.via ? (
+        <div style={{ fontFamily: condensed, fontSize: 12.5, color: RR.faint, marginTop: 3 }}>
+          {t('via')} {job.via}
+        </div>
+      ) : null}
+
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginTop: 9 }}>
+        {job.customer ? (
+          <span style={{ fontFamily: mono, fontSize: 9.5, letterSpacing: '0.1em', textTransform: 'uppercase', color: RR.dim }}>
+            {job.customer}
+          </span>
+        ) : null}
+        <JobLamps job={job} />
+      </div>
+    </button>
+  );
+}

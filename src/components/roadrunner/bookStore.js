@@ -18,13 +18,20 @@
 // moved.
 const KEY = 'roadrunner:book:v1';
 
-const blank = () => ({ invoices: [], revisions: [] });
+const blank = () => ({ invoices: [], revisions: [], jobs: [] });
 
 const read = () => {
   try {
     const held = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (!held || !Array.isArray(held.invoices)) return blank();
-    return { invoices: held.invoices, revisions: Array.isArray(held.revisions) ? held.revisions : [] };
+    return {
+      invoices: held.invoices,
+      revisions: Array.isArray(held.revisions) ? held.revisions : [],
+      // ── THE SHEET SITS ON THE SAME SHELF ──
+      // A book kept before the job sheet existed has no jobs key at all, and that is not a
+      // fault to repair: it gets an empty sheet and every invoice it already held stays put.
+      jobs: Array.isArray(held.jobs) ? held.jobs : [],
+    };
   } catch {
     // A book that cannot be read is not a book that should be wiped: the caller gets an
     // empty shelf and nothing on disk is touched.
@@ -118,6 +125,45 @@ export const bookRevisions = {
   },
 };
 
+// ── THE JOB SHEET'S OWN SHELF ─────────────────────────────────────────────────
+// Sam Garner's page, 15 December: a job is written down before it is priced. So a job lives
+// here in its own right — its own number, its own run, its own three ticks — instead of only
+// existing because it was billed. An invoice can be made from the jobs that are finished.
+export const bookJobs = {
+  list: (options = {}) => withLimit(ordered(read().jobs, options.sort), options.limit),
+
+  filter: (query = {}, options = {}) => {
+    const rows = read().jobs.filter((job) =>
+      Object.entries(query).every(([key, value]) => job[key] === value)
+    );
+    return withLimit(ordered(rows, options.sort), options.limit);
+  },
+
+  create: (data) => {
+    const state = read();
+    const record = { ...data, id: newId(), created_date: stamp(), updated_date: stamp() };
+    state.jobs = [record, ...state.jobs];
+    write(state);
+    return record;
+  },
+
+  update: (id, data) => {
+    const state = read();
+    const index = state.jobs.findIndex((job) => job.id === id);
+    if (index === -1) throw new Error('That job is not on this phone’s sheet any more.');
+    const record = { ...state.jobs[index], ...data, id, updated_date: stamp() };
+    state.jobs[index] = record;
+    write(state);
+    return record;
+  },
+
+  delete: (id) => {
+    const state = read();
+    state.jobs = state.jobs.filter((job) => job.id !== id);
+    write(state);
+  },
+};
+
 // One name for the shelf, so a page can say which book it means without importing two
 // things and remembering which is which.
-export const book = { RoadrunnerInvoice: bookInvoices, RoadrunnerRevision: bookRevisions };
+export const book = { RoadrunnerInvoice: bookInvoices, RoadrunnerRevision: bookRevisions, RoadrunnerJob: bookJobs };
