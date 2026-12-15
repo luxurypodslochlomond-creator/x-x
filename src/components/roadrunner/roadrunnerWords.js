@@ -121,7 +121,10 @@ const words = [
   'sending it…', 'send it in', 'That is in. Thank you.',
   'It is read, not counted. If you left an address you will hear back from a person, not a machine.',
   'Write another',
-  'An original painting of an oxblood custom truck, its engine exposed, following a red brushstroke road through the Highlands beside a running roadrunner.',
+  // The painting's own description, kept here so the alt text is translated with the rest
+  // of the page. It replaces the old oxblood-truck line, which described a painting that
+  // has been painted over twice since.
+  'A bold hot-rod painting of a custom black cab-over lorry bursting out toward the right — chrome bull bar with two amber spots blazing, five roof lamps lit, chrome stacks, flames along the flank, ROADRUNNER lettered on the door — with a grinning cartoon roadrunner sprinting ahead of it, against snow-capped mountains under a cold starry sky.',
   '{amount} late', '{n} draft',
   '{number} was still open on this phone. It never reached the book.',
 ];
