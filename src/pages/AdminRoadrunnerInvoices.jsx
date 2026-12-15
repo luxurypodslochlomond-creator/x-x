@@ -413,11 +413,12 @@ export default function AdminRoadrunnerInvoices() {
 
       {/* The deck is fixed to the bottom of a phone, so the last field on the sheet — the line
           that says a rate moved — was sitting behind it. Room is made for the deck instead. */}
-      {narrow && draft ? <div style={{ height: 84 }} aria-hidden="true" /> : null}
+      {narrow && draft ? <div style={{ height: 118 }} aria-hidden="true" /> : null}
 
       <RoadrunnerDeck
         narrow={narrow}
         editing={Boolean(draft)}
+        total={draft ? totalsOf(draft).total : null}
         busy={busy}
         saving={saving}
         onNew={startNew}
