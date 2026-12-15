@@ -7,6 +7,9 @@ import { SiteLanguageProvider } from '@/components/shared/SiteLanguage';
 import { RR } from './roadrunnerBrand';
 import RoadrunnerLanguage from '@/components/roadrunner/RoadrunnerLanguage';
 import RoadrunnerLanguageStatus from '@/components/roadrunner/RoadrunnerLanguageStatus';
+import RoadrunnerPaintedHeader from '@/components/roadrunner/RoadrunnerPaintedHeader';
+import RoadrunnerPaintedFooter from '@/components/roadrunner/RoadrunnerPaintedFooter';
+import '@/components/roadrunner/roadrunner-painted.css';
 
 // Roadrunner's own shop. Its own masthead, its own marks, its own foot, and a way
 // back out that is one tap — so a haulier never has to find his book inside another
@@ -19,8 +22,8 @@ export default function RoadrunnerShell({ current, children }) {
     // Without this provider it would save nothing at all — a door painted on a wall.
     <SiteLanguageProvider>
     <RoadrunnerLanguage>
-    <div style={{ background: RR.slate, minHeight: '100vh', color: RR.bone }}>
-      <RoadrunnerMasthead current={current} narrow={narrow} />
+    <div className={current === 'front' ? 'rrf-painted-shell' : undefined} style={current === 'front' ? undefined : { background: RR.slate, minHeight: '100vh', color: RR.bone }}>
+      {current === 'front' ? <RoadrunnerPaintedHeader /> : <RoadrunnerMasthead current={current} narrow={narrow} />}
       <RoadrunnerLanguageStatus />
 
       {children}
@@ -32,9 +35,9 @@ export default function RoadrunnerShell({ current, children }) {
           strip asking him to install something. That is the app talking about itself
           before it has shown him a single figure. The work comes first; the offer is made
           at the foot of the page, once he has seen what he would be installing. */}
-      <RoadrunnerInstall />
+      <RoadrunnerInstall painted={current === 'front'} />
 
-      <RoadrunnerFooter narrow={narrow} />
+      {current === 'front' ? <RoadrunnerPaintedFooter /> : <RoadrunnerFooter narrow={narrow} />}
     </div>
     </RoadrunnerLanguage>
     </SiteLanguageProvider>

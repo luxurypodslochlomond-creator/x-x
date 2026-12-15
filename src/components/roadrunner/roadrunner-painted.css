@@ -1,0 +1,56 @@
+/* The painting does the expressive work. The controls are quiet, real controls. */
+.rrf-painted-shell { min-height: 100svh; background: rgb(var(--record-paper)); color: rgb(var(--record-ink)); color-scheme: light; }
+.rrf-native-header { position: relative; z-index: 10; display: flex; align-items: center; gap: .8rem; max-width: 1120px; margin-inline: auto; padding: max(.35rem, env(safe-area-inset-top)) 1.25rem .35rem; }
+.rrf-home-link { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font-size: .75rem; font-weight: 700; text-decoration: none; }
+.rrf-place { flex: 1; text-align: center; font-size: .61rem; letter-spacing: .11em; text-transform: uppercase; color: rgb(var(--record-muted)); }
+.rrf-header-controls { display: flex; gap: .5rem; align-items: center; }
+.rrf-horn { display: grid; place-items: center; min-width: 44px; min-height: 44px; border: 0; background: transparent; color: rgb(var(--record-red)); cursor: pointer; }
+.rrf-language-space { display: block; width: 44px; height: 44px; }
+.rrf-painted-front { max-width: 580px; margin: 0 auto; }
+.rrf-painted-cover { position: relative; isolation: isolate; margin: 0; }
+.rrf-painting { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; }
+/* Only blank paper is feathered, never the truck, bird or brushwork. */
+.rrf-painted-cover::after { content: ''; position: absolute; inset: auto 0 0; height: 11%; background: linear-gradient(transparent, rgb(var(--record-paper))); pointer-events: none; }
+#root .rrf-western { font-family: var(--font-roadrunner-display) !important; font-weight: 400 !important; font-synthesis: none; }
+.rrf-painted-title { position: absolute; z-index: 1; top: 3.4%; inset-inline: 1rem; margin: 0; color: rgb(var(--record-red)); font-size: clamp(3.35rem, 15.4vw, 5.6rem); line-height: 1.02; text-align: center; letter-spacing: -.045em; }
+.rrf-painted-title span { display: block; }
+.rrf-workbench { position: relative; z-index: 2; padding: 0 1.4rem 1.15rem; margin-top: -1.6rem; }
+.rrf-purpose { margin: 0 0 1rem; font-size: .86rem; font-weight: 400; line-height: 1.5; text-align: center; color: rgb(var(--record-muted)); }
+.rrf-open-book { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 60px; padding: .9rem 1.2rem; border-radius: 14px; background: rgb(var(--record-red)); color: rgb(var(--record-paper)); font-size: 1.16rem; font-weight: 700; text-decoration: none; }
+.rrf-open-book > span:last-child { font-size: 1.65rem; font-weight: 400; line-height: 1; }
+.rrf-pocket-doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 1.1rem 0 0; padding-block: .7rem; border-bottom: 1px solid rgb(var(--record-ink) / .16); }
+.rrf-pocket-doors a { display: flex; flex-direction: column; gap: .45rem; justify-content: center; align-items: center; padding: .35rem .2rem; min-height: 64px; color: rgb(var(--record-ink)); text-align: center; font-size: .79rem; line-height: 1.3; text-decoration: none; }
+.rrf-pocket-doors a + a { border-inline-start: 1px solid rgb(var(--record-ink) / .13); }
+.rrf-pocket-doors svg { color: rgb(var(--record-red)); }
+.rrf-private { margin: .8rem 0 .5rem; font-size: .69rem; line-height: 1.6; color: rgb(var(--record-muted)); text-align: center; }
+.rrf-small-actions { display: flex; align-items: center; justify-content: space-between; gap: .8rem; }
+.rrf-small-actions > * { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 48px; padding: .5rem 0; background: transparent; border: 0; color: rgb(var(--record-ink)); font-size: .77rem; text-decoration: none; cursor: pointer; }
+.rrf-native-footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin: 0 auto; max-width: 1120px; border-top: 1px solid rgb(var(--record-ink) / .14); padding: 1rem 1.4rem max(1.15rem, env(safe-area-inset-bottom)); color: rgb(var(--record-muted)); font-size: .64rem; }
+.rrf-native-footer a { padding: .5rem 0; color: rgb(var(--record-red)); text-decoration: none; font-weight: 700; }
+.rrf-painted-shell :is(a, button):focus-visible { outline: 2px solid rgb(var(--record-red)); outline-offset: 4px; }
+.rrf-painted-shell :is(a, button):active { opacity: .72; }
+.rrf-native-install { background: rgb(var(--record-bone)) !important; border-color: rgb(var(--record-ink) / .14) !important; }
+#root .rrf-native-install span { color: rgb(var(--record-ink)) !important; }
+#root .rrf-native-install svg { stroke: rgb(var(--record-red)); }
+#root .rrf-native-install button { min-height: 44px; border: 0 !important; border-radius: 10px !important; color: rgb(var(--record-red)) !important; background: transparent !important; text-transform: none !important; letter-spacing: 0 !important; }
+/* This style is opt-in: the book and its working dialogs are untouched. */
+#root .rr-painted-share { display: flex; align-items: center; justify-content: center; background: rgb(var(--record-ink) / .62) !important; }
+.rr-painted-share-sheet { width: 100%; background: rgb(var(--record-paper)); color: rgb(var(--record-ink)); border-radius: 22px; padding: 1.15rem; max-height: calc(100dvh - 36px); overflow-y: auto; }
+#root .rr-painted-share-sheet > div:first-child > span { color: rgb(var(--record-muted)) !important; letter-spacing: .04em !important; }
+#root .rr-painted-share-sheet img { border: 0 !important; border-radius: 5px; max-height: 58dvh; width: auto !important; max-width: 100%; margin-inline: auto; }
+#root .rr-painted-share-sheet button { min-height: 44px; color: rgb(var(--record-ink)) !important; font-size: .85rem !important; text-transform: none !important; letter-spacing: 0 !important; border-color: rgb(var(--record-ink) / .2) !important; box-shadow: none !important; border-radius: 12px !important; background: transparent !important; }
+#root .rr-painted-share-controls button:first-child { background: rgb(var(--record-red)) !important; border-color: rgb(var(--record-red)) !important; color: rgb(var(--record-paper)) !important; }
+.rr-painted-share-controls button > span[aria-hidden] { display: none; }
+#root .rr-painted-share-loading { color: rgb(var(--record-muted)) !important; text-align: center; }
+@media (max-width: 359px) { .rrf-place { font-size: .52rem; letter-spacing: .04em; } .rrf-native-header { gap: .3rem; padding-inline: .8rem; } .rrf-header-controls { gap: 0; } .rrf-workbench { padding-inline: 1rem; } }
+@media (min-width: 900px) {
+  .rrf-native-header { padding-block: .7rem; }
+  .rrf-place { font-size: .71rem; }
+  .rrf-painted-front { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(290px, .8fr); align-items: center; max-width: 1080px; gap: 1.4rem; padding: 0 1.4rem 1rem; }
+  .rrf-painted-title { font-size: clamp(4rem, 6.6vw, 6rem); }
+  .rrf-workbench { margin-top: 2rem; padding-inline: 0; }
+  .rrf-purpose { font-size: 1rem; line-height: 1.7; margin-bottom: 1.5rem; }
+  .rrf-open-book { min-height: 68px; }
+  .rrf-pocket-doors { margin-top: 1.5rem; padding-block: 1rem; }
+  .rrf-native-footer { font-size: .7rem; }
+}

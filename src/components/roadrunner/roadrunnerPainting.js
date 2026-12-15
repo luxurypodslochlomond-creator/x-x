@@ -1,0 +1,3 @@
+// One commissioned, AI-generated painting; the entrance and the travelling card share it.
+export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/47f0984f0a283e188d041e6f7fee5985_generated_image.png';
+export const ROADRUNNER_PAINTING_ALT = 'An original painting of an oxblood custom truck, its engine exposed, following a red brushstroke road through the Highlands beside a running roadrunner.';

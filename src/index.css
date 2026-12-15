@@ -1,5 +1,22 @@
 /* Oswald is loaded from index.html, off the critical path — first paint never waits on a font. */
 
+/* Roadrunner's cowboy display face. Body copy stays in the native working hand. */
+@font-face {
+  font-family: 'Roadrunner Western';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/rye/v17/r05XGLJT86YzEZ7t.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Roadrunner Western';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/rye/v17/r05XGLJT86YzH57tbOo.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
 /* Hand-lettered paragraphs for the cartoon room; fetched only in that room. */
 @font-face {
   font-family: 'Kalam';
@@ -226,6 +243,7 @@ button:focus-visible {
 
 @layer base {
   :root {
+    --font-roadrunner-display: 'Roadrunner Western', Rockwell, Georgia, serif;
     --font-cartoon-display: 'Bangers', 'Comic Neue', system-ui, sans-serif;
     --font-cartoon-reading: 'Kalam', 'Comic Neue', 'Record UI', system-ui, sans-serif;
     /* One shared face: the record's real regular and bold Helvetica files. */
@@ -395,6 +413,7 @@ button:focus-visible {
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
   .dark {
+    --font-roadrunner-display: 'Roadrunner Western', Rockwell, Georgia, serif;
     --font-cartoon-display: 'Bangers', 'Comic Neue', system-ui, sans-serif;
     --font-cartoon-reading: 'Kalam', 'Comic Neue', 'Record UI', system-ui, sans-serif;
     --font-display: var(--font-record-ui);

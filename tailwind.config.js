@@ -9,6 +9,7 @@ module.exports = {
         heading: ['var(--font-heading)'],
         body: ['var(--font-body)'],
         'record-ui': ['var(--font-record-ui)'],
+        'roadrunner-display': ['var(--font-roadrunner-display)'],
         mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Record Cherokee', 'monospace'],
       },
   		borderRadius: {

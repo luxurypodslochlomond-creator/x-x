@@ -26,7 +26,7 @@ const isStandalone = () =>
 // green primary-route plate hung off a steel beam on two straps, the destination is where
 // it goes, the figure on the right is how far away it is, and the thing you press is a
 // plate you fit, not a button you tap. Nothing here is borrowed from an icon set.
-export default function RoadrunnerInstall() {
+export default function RoadrunnerInstall({ painted = false }) {
   const { t } = useRoadrunnerLanguage();
   const [prompt, setPrompt] = useState(null);
   const [installed, setInstalled] = useState(isStandalone);
@@ -62,9 +62,9 @@ export default function RoadrunnerInstall() {
       return el;
     };
 
-    const theme = put('meta[name="theme-color"]', 'meta', { name: 'theme-color', content: RR.cab });
-    const oldTheme = theme.getAttribute('content');
-    theme.setAttribute('content', RR.cab);
+    const oldTheme = head.querySelector('meta[name="theme-color"]')?.getAttribute('content');
+    const themeColor = painted ? `rgb(${window.getComputedStyle(document.documentElement).getPropertyValue('--record-paper').trim()})` : RR.cab;
+    const theme = put('meta[name="theme-color"]', 'meta', { name: 'theme-color', content: themeColor });
 
     put('meta[name="apple-mobile-web-app-capable"]', 'meta', { name: 'apple-mobile-web-app-capable', content: 'yes' });
     put('meta[name="apple-mobile-web-app-status-bar-style"]', 'meta', { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' });
@@ -96,8 +96,9 @@ export default function RoadrunnerInstall() {
       if (hadManifest && oldManifest) manifest.setAttribute('href', oldManifest);
       else manifest.remove();
       if (oldTheme) theme.setAttribute('content', oldTheme);
+      else theme.remove();
     };
-  }, []);
+  }, [painted]);
 
   const hide = () => {
     setDismissed(true);
@@ -125,7 +126,7 @@ export default function RoadrunnerInstall() {
   // a man opened it. It is a one-line offer, so it is one line now: what it is, how far
   // away it is, and the two things you can say about it. Nothing else.
   return (
-    <div style={{ background: RR.cab, borderBottom: `1px solid ${RR.steel}` }}>
+    <div className={painted ? 'rrf-native-install' : undefined} style={{ background: RR.cab, borderBottom: `1px solid ${RR.steel}` }}>
       <div style={{ maxWidth: 1160, margin: '0 auto', padding: '9px 13px 10px', display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, flex: '1 1 130px', minWidth: 0 }}>
           <BoltMark />

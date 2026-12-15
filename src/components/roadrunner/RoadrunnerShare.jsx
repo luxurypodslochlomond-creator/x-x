@@ -5,6 +5,7 @@ import { RR } from './roadrunnerBrand';
 import { mono, label } from './roadrunnerUi';
 import { drawRoadrunnerCard, SHARE_TEXT } from './roadrunnerShareCard';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
+import drawPaintedRoadrunnerCard from '@/components/roadrunner/paintedRoadrunnerCard';
 
 // ── THE CARD, ON THE SCREEN BEFORE IT LEAVES ─────────────────────────────────
 // You see exactly the picture you are about to send, at the size it will be looked
@@ -12,18 +13,28 @@ import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguag
 // with WhatsApp, Messages and the rest sitting behind it, or it is saved to the
 // camera roll. No upload, no link, no account, no tracking pixel — the picture is
 // drawn on the device and handed straight to whatever the driver picks.
-export default function RoadrunnerShare({ open, onClose }) {
+export default function RoadrunnerShare({ open, onClose, painted = false }) {
   const { t } = useRoadrunnerLanguage();
   const canvasRef = useRef(null);
   const [image, setImage] = useState('');
   const [copied, setCopied] = useState(false);
+  const [cardError, setCardError] = useState(false);
 
   useEffect(() => {
     if (!open) return;
-    const canvas = drawRoadrunnerCard();
-    canvasRef.current = canvas;
-    setImage(canvas.toDataURL('image/png'));
-  }, [open]);
+    let active = true;
+    canvasRef.current = null;
+    setImage('');
+    setCardError(false);
+    const drawing = painted ? drawPaintedRoadrunnerCard(t) : Promise.resolve(drawRoadrunnerCard());
+    drawing.then((canvas) => {
+      if (!active) return;
+      const url = canvas.toDataURL('image/png');
+      canvasRef.current = canvas;
+      setImage(url);
+    }).catch(() => { if (active) setCardError(true); });
+    return () => { active = false; };
+  }, [open, painted]);
 
   if (!open) return null;
 
@@ -60,6 +71,7 @@ export default function RoadrunnerShare({ open, onClose }) {
 
   return (
     <div
+      className={painted ? 'rr-painted-share' : undefined}
       style={{
         position: 'fixed',
         inset: 0,
@@ -70,7 +82,7 @@ export default function RoadrunnerShare({ open, onClose }) {
         padding: '14px 14px calc(26px + env(safe-area-inset-bottom))',
       }}
     >
-      <div style={{ maxWidth: 460, margin: '0 auto' }}>
+      <div className={painted ? 'rr-painted-share-sheet' : undefined} style={{ maxWidth: 460, margin: '0 auto' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
           <span style={label}>{t('the card')}</span>
           <button
@@ -90,14 +102,14 @@ export default function RoadrunnerShare({ open, onClose }) {
             style={{ width: '100%', display: 'block', border: `1px solid ${RR.steel}` }}
           />
         ) : (
-          <div style={{ ...label, padding: '56px 0' }}>{t('making the card…')}</div>
+          <div role="status" className={painted ? 'rr-painted-share-loading' : undefined} style={{ ...label, padding: '56px 0' }}>{t(cardError ? 'The card could not load. Close it and try again.' : 'making the card…')}</div>
         )}
 
-        <div style={{ display: 'flex', gap: 8, marginTop: 14 }}>
-          <SignButton tone="lit" onClick={share} style={{ flex: 1, justifyContent: 'center', padding: '13px 10px' }}>
+        <div className={painted ? 'rr-painted-share-controls' : undefined} style={{ display: 'flex', gap: 8, marginTop: 14 }}>
+          <SignButton disabled={!image} tone="lit" onClick={share} style={{ flex: 1, justifyContent: 'center', padding: '13px 10px' }}>
             {t('Share')}
           </SignButton>
-          <SignButton tone="plate" onClick={save} style={{ flex: 1, justifyContent: 'center', padding: '13px 10px' }}>
+          <SignButton disabled={!image} tone="plate" onClick={save} style={{ flex: 1, justifyContent: 'center', padding: '13px 10px' }}>
             {t('Save image')}
           </SignButton>
         </div>

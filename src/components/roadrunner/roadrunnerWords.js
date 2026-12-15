@@ -103,6 +103,9 @@ const words = [
   'put it on the book', 'Bring it back', 'Let it go', 'leave it as it is',
   'take off the two that never ran…', 'office file',
   'Roadrunner share card', 'Save image', 'Share', 'making the card…',
+  'words copied', 'copy the words',
+  'The card could not load. Close it and try again.',
+  'An original painting of an oxblood custom truck, its engine exposed, following a red brushstroke road through the Highlands beside a running roadrunner.',
   '{amount} late', '{n} draft',
   '{number} was still open on this phone. It never reached the book.',
 ];
