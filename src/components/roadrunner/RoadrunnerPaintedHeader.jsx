@@ -31,12 +31,13 @@ export default function RoadrunnerPaintedHeader({ title = false, current }) {
   return (
     <header className="rrf-yard-head">
       <div className="rrf-native-header">
-        {/* ── THE BIRD IS THE ONE THAT SPEAKS ────────────────────────────────────
-            Brian, 15 December: "should be sound of road runner beep beep haha". It is not the
-            horn that says it — the horn is a real horn and stays one. The bird says it, which
-            is the only place it could honestly come from: tap the bird in the sign and it
-            answers, meep meep. The name beside it is still the way home, so a thumb that meant
-            to go back to the yard lands there, and a thumb that was only curious gets a grin. */}
+        {/* ── THE MOTOR ANSWERS ──────────────────────────────────────────────────
+            Brian, 15 December: the bird's chirp was the one sound on the yard that read as a
+            ringtone rather than a motor, so the mark answers with the engine the painting is
+            of — a 16.4-litre V8 catching and blipping the throttle. It is not the horn that
+            does it; the horn is a real horn and stays one. The name beside the bird is still
+            the way home, so a thumb that meant the yard lands there and a thumb that was only
+            curious gets the motor. */}
         <div className={title ? 'rrf-identity rrf-identity-yard' : 'rrf-identity'}>
           <button type="button" onClick={beep} className="rrf-bird" aria-label={t('Give the bird a tap')} title={t('Give the bird a tap')}>
             <svg width="34" height="27" viewBox={birdViewBox} aria-hidden="true"><RoadrunnerBird plumage /></svg>
