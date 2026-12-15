@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import useTruckHorn from '@/hooks/useTruckHorn';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import RoadrunnerBird, { birdViewBox } from '@/components/roadrunner/RoadrunnerBird';
-import { BookMark, ArchiveMark, LockMark, MicMark, RoadMark, GateMark } from '@/components/roadrunner/RoadrunnerMarks';
+import { YARD_DOORS } from '@/components/roadrunner/roadrunnerDoors';
 const LanguageButton = React.lazy(() => import('@/components/shared/LanguageButton'));
 
 // The yard's own sign. The bird and the name are up top where a man looks for them,
@@ -11,27 +11,14 @@ const LanguageButton = React.lazy(() => import('@/components/shared/LanguageButt
 // no menu of generic glyphs. UF51 is not on the cab: a haulier opening his own book
 // should not be told which building he is standing in.
 //
-// ── EVERY DOOR, AND WHAT IS BEHIND IT, ON ONE LINE ─────────────────────────
-// Brian, 15 December: "make the nav coolasfuck, do all the info there at fingertips".
-// The rail used to carry four doors and nothing else, so the front of the yard itself
-// had no door at all, and a man had to open something to find out what was inside it.
-// Now the dash carries every room the product has, each with the one line that says
-// what is in there — what it is, every ticket, the PODs, the ten plain lines, and the
-// page that asks what the job costs you and wants no name. Nothing is hidden behind a
-// menu, and nothing needs explaining once you can read the rail.
-const doors = [
-  { label: 'the yard', gloss: 'what it is', to: '/roadrunner', Mark: RoadMark },
-  { label: 'the book', gloss: 'every ticket', to: '/AdminRoadrunnerInvoices', Mark: BookMark },
-  { label: 'the papers', gloss: 'PODs, CMRs', to: '/RoadrunnerArchive', Mark: ArchiveMark },
-  { label: 'the conditions', gloss: 'ten plain lines', to: '/RoadrunnerTerms', Mark: LockMark },
-  { label: 'tell it straight', gloss: 'no name needed', to: '/roadrunner/what-it-costs', Mark: MicMark },
-  // The way out lives on the dash now, not in the footer. A footer is the last thing a man
-  // reads on a page he has already given up on; the door out of the yard belongs with the
-  // other doors, where he looked for it in the first place.
-  { label: 'the way out', gloss: 'back to UF51', to: '/', Mark: GateMark },
-];
-
-export default function RoadrunnerPaintedHeader({ title = false }) {
+// ── ONE SIGN OVER EVERY DOOR IN THE PRODUCT ──────────────────────────────────
+// This header used to belong to the yard and the drivers' page only. The book, the
+// papers and the conditions wore a different masthead with different doors, so walking
+// from the yard into the book changed the menu and the light, and the product stopped
+// looking like itself halfway through. It is the same sign on every page now, standing on
+// the record's paper, with the same six doors underneath it and the one you are standing
+// in lit. The sheet below it can be paper or a dark cab — the sign does not change.
+export default function RoadrunnerPaintedHeader({ title = false, current }) {
   const { t } = useRoadrunnerLanguage();
   const honk = useTruckHorn();
   const { pathname } = useLocation();
@@ -40,7 +27,7 @@ export default function RoadrunnerPaintedHeader({ title = false }) {
     <header className="rrf-yard-head">
       <div className="rrf-native-header">
         <Link to="/roadrunner" className="rrf-identity" aria-label="Roadrunner">
-          <svg width="38" height="30" viewBox={birdViewBox} aria-hidden="true"><RoadrunnerBird plumage /></svg>
+          <svg width="34" height="27" viewBox={birdViewBox} aria-hidden="true"><RoadrunnerBird plumage /></svg>
           <Name className="rrf-western rrf-wordmark">{t('Roadrunner')}</Name>
         </Link>
         <div className="rrf-header-controls">
@@ -51,11 +38,11 @@ export default function RoadrunnerPaintedHeader({ title = false }) {
         </div>
       </div>
       <nav className="rrf-yard-rail" aria-label={t('the yard')}>
-        {doors.map(({ label, gloss, to, Mark }) => {
-          const here = pathname === to;
+        {YARD_DOORS.map(({ key, label, gloss, to, Mark }) => {
+          const here = current ? current === key : pathname === to;
           return (
-            <Link key={label} to={to} className={here ? 'is-here' : undefined} aria-current={here ? 'page' : undefined}>
-              <Mark size={21} tone="currentColor" />
+            <Link key={key} to={to} className={here ? 'is-here' : undefined} aria-current={here ? 'page' : undefined}>
+              <Mark size={19} tone="currentColor" />
               <span className="rrf-yard-label">{t(label)}</span>
               <span className="rrf-yard-gloss">{t(gloss)}</span>
             </Link>

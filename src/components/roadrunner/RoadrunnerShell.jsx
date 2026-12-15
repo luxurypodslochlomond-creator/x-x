@@ -1,6 +1,5 @@
 import React from 'react';
 import RoadrunnerFooter from '@/components/roadrunner/RoadrunnerFooter';
-import RoadrunnerMasthead from './RoadrunnerMasthead';
 import RoadrunnerInstall from './RoadrunnerInstall';
 import useNarrow from './useNarrow';
 import { SiteLanguageProvider } from '@/components/shared/SiteLanguage';
@@ -25,7 +24,13 @@ export default function RoadrunnerShell({ current, children }) {
     <SiteLanguageProvider>
     <RoadrunnerLanguage>
     <div className={painted ? 'rrf-painted-shell' : undefined} style={painted ? undefined : { background: RR.slate, minHeight: '100vh', color: RR.bone }}>
-      {painted ? <RoadrunnerPaintedHeader title={current === 'front'} /> : <RoadrunnerMasthead current={current} narrow={narrow} />}
+      {/* ── ONE SIGN, EVERY PAGE ────────────────────────────────────────────────
+          The book, the papers and the conditions used to wear a different masthead with a
+          different set of doors, so the product changed its own menu halfway through and
+          stopped feeling like itself. Every page now stands under the same painted sign and
+          the same six doors; only the sheet below it differs — paper for the yard and the
+          drivers' page, the dark cab for the working screens. */}
+      <RoadrunnerPaintedHeader title={current === 'front'} current={current} />
       <RoadrunnerLanguageStatus />
 
       {children}
