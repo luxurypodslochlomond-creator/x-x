@@ -18,6 +18,7 @@ import RoadrunnerShare from '@/components/roadrunner/RoadrunnerShare';
 import { keepDraft, readDraft, dropDraft } from '@/components/roadrunner/draftKeeper';
 // The book is kept on this device, not on a server behind a sign-in. See bookStore.js.
 import { book } from '@/components/roadrunner/bookStore';
+import StatementDesk from '@/components/roadrunner/StatementDesk';
 
 const statusTone = { draft: '#6E6884', sent: '#4E8FD8', paid: '#5FB894' };
 
@@ -400,6 +401,12 @@ export default function AdminRoadrunnerInvoices() {
                 </div>
               ))}
             </div>
+
+            {/* ── THE ACCOUNT, NOT JUST THE TICKETS ──
+                A pile of invoices cannot answer what a customer's accounts department
+                actually asks: what is outstanding, and what is late. One line per
+                customer, and one sheet that settles it. */}
+            <StatementDesk invoices={invoices} narrow={narrow} />
           </>
         )}
       </div>
