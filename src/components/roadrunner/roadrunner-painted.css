@@ -19,16 +19,28 @@
    the job costs you, and the gate out — so nothing is hidden in a footer and nothing has
    to be opened to find out what it is.
 
-   Three doors across on a phone, six on a desk. Six squeezed across a 393px glass would
-   be a row of unreadable slivers, and a dash you cannot read is a dash you do not use.
+   ONE BAR, SIX SWITCHES — ON EVERY GLASS.
+   It was three doors across two rows on a phone, which pushed the painting most of a
+   screen down and turned the dash into a panel. Brian, 15 December: "make top level nav
+   one bar". So it is one bar: the six doors share the width whatever the width is, and the
+   only thing that changes between a phone and a desk is that the one line under each door
+   is dropped on the phone — where the marks and the names carry it — and printed on the
+   desk, where there is room to say what is behind the door without a swipe.
    The door you are standing in is lit, the way the switch you pressed is lit. */
-.rrf-yard-rail { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: .1rem .9rem .6rem; padding: .58rem .22rem .22rem; border-radius: 5px; background: radial-gradient(120% 150% at 50% -25%, rgb(var(--rr-ember) / .34), transparent 62%), linear-gradient(180deg, #2b2620, rgb(var(--rr-cab))); box-shadow: 0 1px 0 rgb(255 255 255 / .1) inset, 0 0 0 1px rgb(var(--rr-cream) / .15), 0 16px 30px -24px rgb(var(--rr-cab) / .95); }
+.rrf-yard-rail { position: relative; display: flex; align-items: stretch; gap: 1px; margin: .1rem .9rem .6rem; padding: .58rem .18rem .2rem; border-radius: 5px; background: radial-gradient(120% 150% at 50% -25%, rgb(var(--rr-ember) / .34), transparent 62%), linear-gradient(180deg, #2b2620, rgb(var(--rr-cab))); box-shadow: 0 1px 0 rgb(255 255 255 / .1) inset, 0 0 0 1px rgb(var(--rr-cream) / .15), 0 16px 30px -24px rgb(var(--rr-cab) / .95); }
 .rrf-yard-rail::before { content: ''; position: absolute; top: .22rem; left: 50%; width: 78px; height: 3px; transform: translateX(-50%); border-radius: 2px; background: repeating-linear-gradient(90deg, #FFC24A 0 5px, transparent 5px 13px); box-shadow: 0 0 9px rgb(255 176 32 / .55); }
-.rrf-yard-rail a { display: grid; justify-items: center; align-content: center; gap: .14rem; min-height: 60px; padding: .36rem .2rem .4rem; background: rgb(255 255 255 / .028); color: rgb(var(--rr-cream)); text-decoration: none; text-align: center; border-radius: 2px; }
+.rrf-yard-rail a { flex: 1 1 0; min-width: 0; display: grid; justify-items: center; align-content: start; gap: .16rem; min-height: 58px; padding: .32rem .1rem .36rem; background: rgb(255 255 255 / .028); color: rgb(var(--rr-cream)); text-decoration: none; text-align: center; border-radius: 2px; }
 .rrf-yard-rail a:active { background: rgb(255 255 255 / .07); }
 .rrf-yard-rail svg { color: #FFC24A; }
-.rrf-yard-label { font-size: .57rem; line-height: 1.15; letter-spacing: .05em; text-transform: uppercase; }
-.rrf-yard-gloss { font-size: .5rem; line-height: 1.15; letter-spacing: .01em; color: rgb(var(--rr-cream) / .5); }
+.rrf-yard-label { font-size: .53rem; line-height: 1.1; letter-spacing: .01em; text-transform: uppercase; }
+/* The one line behind each door is a desk luxury: on a phone the six doors need the width
+   for their names, and a name at eight pixels beats a name and a gloss at six. */
+.rrf-yard-gloss { display: none; font-size: .5rem; line-height: 1.15; letter-spacing: .01em; color: rgb(var(--rr-cream) / .5); }
+@media (min-width: 760px) {
+  .rrf-yard-rail a { padding: .36rem .2rem .4rem; }
+  .rrf-yard-label { font-size: .57rem; letter-spacing: .05em; }
+  .rrf-yard-gloss { display: block; }
+}
 .rrf-yard-rail a.is-here { background: radial-gradient(120% 140% at 50% 0%, rgb(255 176 32 / .26), rgb(255 255 255 / .03) 72%); box-shadow: 0 0 0 1px rgb(255 176 32 / .34) inset; }
 .rrf-yard-rail a.is-here svg { color: #FFF6DA; filter: drop-shadow(0 0 6px rgb(255 176 32 / .95)); }
 .rrf-yard-rail a.is-here .rrf-yard-label { color: #FFF6DA; }
