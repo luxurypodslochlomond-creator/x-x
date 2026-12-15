@@ -91,6 +91,7 @@ export default function InvoiceEditor({ draft, onChange, narrow }) {
         documents={draft.documents || []}
         invoice={draft}
         onChange={(documents) => set({ documents })}
+        onNotes={(notes) => set({ notes })}
       />
 
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: narrow ? 12 : 22, fontFamily: 'ui-monospace, monospace', fontSize: 13 }}>

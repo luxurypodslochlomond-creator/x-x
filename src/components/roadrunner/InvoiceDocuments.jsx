@@ -7,6 +7,7 @@ import { ClipMark, LoadMark, PaperMark } from './RoadrunnerMarks';
 import SignButton from './SignButton';
 import PaperThumb from './PaperThumb';
 import PaperHelp from './PaperHelp';
+import PapersRead from './PapersRead';
 import { addPapers, namesOn, tidyPapers, paperKind } from './papers';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
@@ -55,13 +56,14 @@ const smallLink = {
   color: RR.muted,
 };
 
-export default function InvoiceDocuments({ documents, onChange, invoice }) {
+export default function InvoiceDocuments({ documents, onChange, invoice, onNotes }) {
   const { t } = useRoadrunnerLanguage();
   const fileRef = useRef(null);
   const cameraRef = useRef(null);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState('');
   const [helpFor, setHelpFor] = useState(null);
+  const [readOpen, setReadOpen] = useState(false);
 
   const papers = tidyPapers(documents);
   const newestFirst = [...papers].reverse();
@@ -158,6 +160,29 @@ export default function InvoiceDocuments({ documents, onChange, invoice }) {
           <PaperMark size={15} tone={RR.bone} /> {t('office file')}
         </SignButton>
       </div>
+
+      {/* ── THE WHOLE PILE, IN ONE DOOR ──
+          One paper at a time was never the question. What a man needs is the set read
+          together — the weight on the ticket against the weight that was priced, the date
+          on the POD against the date on the CMR — and then that reading turned into
+          something he can send. It sits here, above the pile, only once there is a pile. */}
+      {papers.length ? (
+        <SignButton
+          tone="lit"
+          onClick={() => {
+            setHelpFor(null);
+            setReadOpen((was) => !was);
+          }}
+          style={{ width: '100%', justifyContent: 'center', padding: '13px 8px', fontSize: 13, marginBottom: 12 }}
+        >
+          <PaperMark size={15} tone={RR.cab} />
+          {readOpen
+            ? t('close the reading')
+            : papers.length === 1
+              ? t('read the paper')
+              : t('read all {n} papers together', { n: papers.length })}
+        </SignButton>
+      ) : null}
 
       {/* Not `hidden`. A display:none file input is refused by some phone browsers when the
           tap comes from the button beside it, which is exactly how a driver standing at a
@@ -294,6 +319,15 @@ export default function InvoiceDocuments({ documents, onChange, invoice }) {
           ))}
         </div>
       )}
+
+      {readOpen && papers.length ? (
+        <PapersRead
+          documents={papers}
+          invoice={invoice}
+          onNotes={onNotes}
+          onClose={() => setReadOpen(false)}
+        />
+      ) : null}
     </div>
   );
 }
