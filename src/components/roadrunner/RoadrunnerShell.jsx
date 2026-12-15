@@ -16,14 +16,16 @@ import '@/components/roadrunner/roadrunner-painted.css';
 // product's menu, and never has to hunt for the door out of it either.
 export default function RoadrunnerShell({ current, children }) {
   const narrow = useNarrow(760);
+  // The yard and the drivers' page stand on paper. The book keeps its dark cab.
+  const painted = current === 'front' || current === 'word';
 
   return (
     // The tongue door in the gantry reads and writes the platform's one language choice.
     // Without this provider it would save nothing at all — a door painted on a wall.
     <SiteLanguageProvider>
     <RoadrunnerLanguage>
-    <div className={current === 'front' ? 'rrf-painted-shell' : undefined} style={current === 'front' ? undefined : { background: RR.slate, minHeight: '100vh', color: RR.bone }}>
-      {current === 'front' ? <RoadrunnerPaintedHeader /> : <RoadrunnerMasthead current={current} narrow={narrow} />}
+    <div className={painted ? 'rrf-painted-shell' : undefined} style={painted ? undefined : { background: RR.slate, minHeight: '100vh', color: RR.bone }}>
+      {painted ? <RoadrunnerPaintedHeader /> : <RoadrunnerMasthead current={current} narrow={narrow} />}
       <RoadrunnerLanguageStatus />
 
       {children}
@@ -35,9 +37,9 @@ export default function RoadrunnerShell({ current, children }) {
           strip asking him to install something. That is the app talking about itself
           before it has shown him a single figure. The work comes first; the offer is made
           at the foot of the page, once he has seen what he would be installing. */}
-      <RoadrunnerInstall painted={current === 'front'} />
+      <RoadrunnerInstall painted={painted} />
 
-      {current === 'front' ? <RoadrunnerPaintedFooter /> : <RoadrunnerFooter narrow={narrow} />}
+      {painted ? <RoadrunnerPaintedFooter /> : <RoadrunnerFooter narrow={narrow} />}
     </div>
     </RoadrunnerLanguage>
     </SiteLanguageProvider>

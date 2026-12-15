@@ -8,13 +8,14 @@
 .rrf-language-space { display: block; width: 44px; height: 44px; }
 .rrf-painted-front { max-width: 580px; margin: 0 auto; }
 .rrf-painted-cover { position: relative; isolation: isolate; margin: 0; }
-.rrf-painting { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; }
-/* Only blank paper is feathered, never the truck, bird or brushwork. */
-.rrf-painted-cover::after { content: ''; position: absolute; inset: auto 0 0; height: 11%; background: linear-gradient(transparent, rgb(var(--record-paper))); pointer-events: none; }
+/* The painting is shown as a plate, never with type stamped across it. */
+.rrf-painting { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 45%; }
+/* No veil, no frame, no fade over the work: the painting dissolves into the paper itself. */
 #root .rrf-western { font-family: var(--font-roadrunner-display) !important; font-weight: 400 !important; font-synthesis: none; }
-.rrf-painted-title { position: absolute; z-index: 1; top: 3.4%; inset-inline: 1rem; margin: 0; color: rgb(var(--record-red)); font-size: clamp(3.35rem, 15.4vw, 5.6rem); line-height: 1.02; text-align: center; letter-spacing: -.045em; }
-.rrf-painted-title span { display: block; }
-.rrf-workbench { position: relative; z-index: 2; padding: 0 1.4rem 1.15rem; margin-top: -1.6rem; }
+.rrf-painted-caption { position: relative; z-index: 1; margin-top: .15rem; }
+.rrf-painted-title { margin: 0; color: rgb(var(--record-red)); font-size: clamp(2.35rem, 12vw, 3.1rem); line-height: 1; text-align: center; letter-spacing: -.005em; white-space: nowrap; }
+.rrf-painted-note { margin: .5rem 0 0; font-size: .67rem; letter-spacing: .02em; text-align: center; color: rgb(var(--record-muted)); }
+.rrf-workbench { position: relative; z-index: 2; padding: 0 1.4rem 1.15rem; margin-top: .2rem; }
 .rrf-purpose { margin: 0 0 1rem; font-size: .86rem; font-weight: 400; line-height: 1.5; text-align: center; color: rgb(var(--record-muted)); }
 .rrf-open-book { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 60px; padding: .9rem 1.2rem; border-radius: 14px; background: rgb(var(--record-red)); color: rgb(var(--record-paper)); font-size: 1.16rem; font-weight: 700; text-decoration: none; }
 .rrf-open-book > span:last-child { font-size: 1.65rem; font-weight: 400; line-height: 1; }
@@ -22,9 +23,31 @@
 .rrf-pocket-doors a { display: flex; flex-direction: column; gap: .45rem; justify-content: center; align-items: center; padding: .35rem .2rem; min-height: 64px; color: rgb(var(--record-ink)); text-align: center; font-size: .79rem; line-height: 1.3; text-decoration: none; }
 .rrf-pocket-doors a + a { border-inline-start: 1px solid rgb(var(--record-ink) / .13); }
 .rrf-pocket-doors svg { color: rgb(var(--record-red)); }
+.rrf-word-door { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 52px; margin-top: 1rem; padding: .75rem 0; border-top: 1px solid rgb(var(--record-ink) / .14); border-bottom: 1px solid rgb(var(--record-ink) / .14); color: rgb(var(--record-ink)); font-size: .84rem; line-height: 1.45; text-decoration: none; }
+.rrf-word-door > span:last-child { color: rgb(var(--record-red)); font-size: 1.2rem; }
 .rrf-private { margin: .8rem 0 .5rem; font-size: .69rem; line-height: 1.6; color: rgb(var(--record-muted)); text-align: center; }
 .rrf-small-actions { display: flex; align-items: center; justify-content: space-between; gap: .8rem; }
 .rrf-small-actions > * { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 48px; padding: .5rem 0; background: transparent; border: 0; color: rgb(var(--record-ink)); font-size: .77rem; text-decoration: none; cursor: pointer; }
+/* ── THE PAGE A DRIVER WRITES ─────────────────────────────────────────────── */
+.rrf-word { max-width: 640px; margin: 0 auto; padding: 1.6rem 1.4rem 2rem; }
+.rrf-word h1 { margin: 0 0 .7rem; color: rgb(var(--record-red)); font-size: clamp(2.1rem, 10vw, 2.9rem); line-height: 1.04; }
+.rrf-word-standfirst { margin: 0 0 1rem; font-size: 1rem; line-height: 1.62; }
+.rrf-word-said { margin: 0 0 1.7rem; padding-inline-start: .9rem; border-inline-start: 3px solid rgb(var(--record-red)); font-size: .93rem; line-height: 1.62; color: rgb(var(--record-muted)); }
+.rrf-word-form { display: grid; gap: 1.15rem; }
+.rrf-word-field { display: grid; gap: .25rem; }
+.rrf-word-field > span { font-size: .8rem; font-weight: 700; }
+.rrf-word-field > em { font-size: .73rem; font-style: normal; color: rgb(var(--record-muted)); }
+.rrf-word-field :is(input, textarea) { width: 100%; min-height: 44px; padding: .5rem 0; border: 0; border-bottom: 1px solid rgb(var(--record-ink) / .26); border-radius: 0; background: transparent; color: rgb(var(--record-ink)); font: inherit; font-size: 16px; }
+.rrf-word-field textarea { min-height: 8.5rem; resize: vertical; line-height: 1.6; }
+.rrf-word-field :is(input, textarea):focus { outline: none; border-bottom-color: rgb(var(--record-red)); }
+.rrf-word-error { margin: 0; font-size: .82rem; color: rgb(var(--record-red)); }
+.rrf-word-send { display: flex; align-items: center; justify-content: space-between; min-height: 58px; padding: .85rem 1.2rem; border: 0; border-radius: 14px; background: rgb(var(--record-red)); color: rgb(var(--record-paper)); font-size: 1.05rem; font-weight: 700; cursor: pointer; }
+.rrf-word-send > span:last-child { font-size: 1.5rem; font-weight: 400; }
+.rrf-word-send:disabled { opacity: .55; }
+.rrf-word-kept { padding: 1rem 0 0; }
+.rrf-word-kept h2 { margin: 0 0 .5rem; font-size: 1.35rem; }
+.rrf-word-kept p { margin: 0 0 1rem; line-height: 1.65; }
+.rrf-word-again { min-height: 48px; padding: .5rem 0; border: 0; background: transparent; color: rgb(var(--record-red)); font-size: .85rem; text-decoration: underline; cursor: pointer; }
 .rrf-native-footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin: 0 auto; max-width: 1120px; border-top: 1px solid rgb(var(--record-ink) / .14); padding: 1rem 1.4rem max(1.15rem, env(safe-area-inset-bottom)); color: rgb(var(--record-muted)); font-size: .64rem; }
 .rrf-native-footer a { padding: .5rem 0; color: rgb(var(--record-red)); text-decoration: none; font-weight: 700; }
 .rrf-painted-shell :is(a, button):focus-visible { outline: 2px solid rgb(var(--record-red)); outline-offset: 4px; }
@@ -47,8 +70,9 @@
   .rrf-native-header { padding-block: .7rem; }
   .rrf-place { font-size: .71rem; }
   .rrf-painted-front { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(290px, .8fr); align-items: center; max-width: 1080px; gap: 1.4rem; padding: 0 1.4rem 1rem; }
-  .rrf-painted-title { font-size: clamp(4rem, 6.6vw, 6rem); }
-  .rrf-workbench { margin-top: 2rem; padding-inline: 0; }
+  .rrf-painting { aspect-ratio: 3 / 4; object-fit: fill; }
+  .rrf-painted-title { font-size: clamp(2.8rem, 3.9vw, 3.7rem); }
+  .rrf-workbench { margin-top: 1.4rem; padding-inline: 0; }
   .rrf-purpose { font-size: 1rem; line-height: 1.7; margin-bottom: 1.5rem; }
   .rrf-open-book { min-height: 68px; }
   .rrf-pocket-doors { margin-top: 1.5rem; padding-block: 1rem; }

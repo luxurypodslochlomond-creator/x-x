@@ -211,6 +211,9 @@ const RoadrunnerFrontPage = React.lazy(() => import('./pages/RoadrunnerFront'));
 // The drawer: every ticket, every paper and every version the book has kept, for the day
 // a customer, an insurer or a border asks to see one of them.
 const RoadrunnerArchivePage = React.lazy(() => import('./pages/RoadrunnerArchive'));
+// The page a driver writes: what the job actually costs him, in his own words. Its own
+// open address, because it gets sent to men who have never heard of any of this.
+const RoadrunnerWordPage = React.lazy(() => import('./pages/RoadrunnerWord'));
 
 // ── THE FILING, IN ONE PLACE ──
 // The reminder that arrived on 20 November named a date and a penalty, and nothing about
@@ -852,6 +855,7 @@ const AuthenticatedApp = () => {
           now — the lit sign, the three words and one way in — and the book keeps its own
           address, behind its own door, exactly where it was. */}
       <Route path="/roadrunner" element={<RoadrunnerShell current="front"><RoadrunnerFrontPage /></RoadrunnerShell>} />
+      <Route path="/roadrunner/what-it-costs" element={<RoadrunnerShell current="word"><RoadrunnerWordPage /></RoadrunnerShell>} />
       <Route path="/roadrunner/terms" element={<Navigate to="/RoadrunnerTerms" replace />} />
       <Route path="/AdminSponsorRoute" element={<Navigate to="/" replace />} />
       <Route path="/Uf51Road" element={<LayoutWrapper currentPageName="Uf51Road"><AdminOnly><Uf51RoadPage /></AdminOnly></LayoutWrapper>} />

@@ -1,0 +1,63 @@
+{
+  "name": "RoadrunnerWord",
+  "type": "object",
+  "description": "A page written by somebody who drives for a living: what the job is actually like, in their own words. This table exists because the software is built by people who do not sit in a cab, and the only honest way to find out what wastes a driver's morning is to ask him and then read the answer. A driver may write it without an account and without a name, because the men worth hearing from are the least likely to sign up for anything. Nothing here is ever published: it is read by the people who keep the book, and by nobody else. That is why the whole table is closed in every direction but the one it was opened for \u2014 anyone may send a page in, and only an admin may read it back, change it or take it away. The email address, where one is given, is how an answer gets back to the hand that wrote the page, and it never goes anywhere else.",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "What the driver wants to be called, if he wants to be called anything. Left empty on purpose by a man who would rather not say, and the page still counts: an unsigned page is worth more than a page that was never written."
+    },
+    "trade": {
+      "type": "string",
+      "description": "What he drives and what he mostly carries \u2014 a unit on fridges, a rigid on builders' merchant work, a van on parcels. Said in his own words, because the trade's own words are the ones that tell you which part of the job he is talking about."
+    },
+    "years": {
+      "type": "string",
+      "description": "How long he has been at it, as he says it \u2014 'eleven years', 'since I was nineteen'. Not a number to be sorted by, a fact that gives the rest of the page its weight."
+    },
+    "place": {
+      "type": "string",
+      "description": "Where he runs \u2014 the towns, the counties, the runs abroad. Rough is right; a precise address is not wanted here and is never asked for."
+    },
+    "problem": {
+      "type": "string",
+      "description": "The thing that costs him most, in his own words: the hours, the waiting, the money that never lands, the thing at the gate that wastes a morning. Required, because this is the page. Nothing is tidied, corrected or summarised on the way in."
+    },
+    "first_fix": {
+      "type": "string",
+      "description": "What he would put right first, if somebody actually asked him. Often the shortest line on the page and the most useful one."
+    },
+    "email": {
+      "type": "string",
+      "description": "An address, only if he wants an answer. It is how a reply reaches the hand that wrote the page and it is never used for anything else \u2014 never a list, never a send, never shown to a reader. Only a keeper may read it back.",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "problem"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
