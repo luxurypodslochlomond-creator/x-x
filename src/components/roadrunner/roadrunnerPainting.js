@@ -425,5 +425,29 @@
 // in one clean graphic, the way a man has his own bird painted on his own door. That is the
 // answer to "where's roadrunner" that cannot go wrong: it is the mark, on the motor, every
 // time, and it never has to look like a real bird.
-export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/019c98a17bb164e9fc623661660de382_generated_image.png';
-export const ROADRUNNER_PAINTING_ALT =   'An oil painting of a custom matte black sixteen-litre V8 cab-over lorry running hard up an open alpine road at night — a bobtail tractor unit with no trailer, square and planted on the road, coming toward the viewer and slightly right, on bright polished silver forged aluminium deep-dish ten-hole wheels, with a completely blank slatted grille carrying only a small chrome V8 badge low on the corner and a second low on the cab door, a row of amber marker lamps across the roof visor and along the skirts and bumper, a line of red LED lights glowing the length of the chassis rails, twin chrome exhaust stacks throwing thick orange and white flames and embers into the cold air with fire licking back along the rails, the windscreen dark tinted with only a faint amber dash glow and no driver, and her own mark signwritten on the cab door — a roadrunner in profile at full stretch, long tail streaming straight out behind her, crest up, sleek and lean, a clean painted graphic rather than a bird — over a hard winter night: a deep banked wall of ploughed snow along both verges, gritted brown at the edge, dark wet tarmac running up between the banks in cold sodium pools, bare dark rock above the snow, a black rock face far back, no barrier, wall or sign anywhere beside it, and no moon and no stars.';
+// ── GO TWENTY-TWO: COWBOY'S MOTOR, THE RED INSIDE, AND A DEEPER BANK ─────────
+// Brian, 15 December: "think this will be coolasfuck? future connect Shania v8 16 liter…
+// subtle red inside cab… not enough snow haha".
+//
+// COWBOY'S MOTOR. The painting is not an invented lorry any more, it is the one his mate
+// Cowboy actually runs: a next-gen Scania S-series, sixteen-litre V8, bobtail, working
+// trim. That is why it now looks like something a man owns instead of something a
+// brochure would lend him — the deep-slat grille, the twin stacks, the V8 badge and the
+// salt up the skirts are all read off a real motor.
+//
+// THE RED INSIDE. The cab is lit a faint deep red behind the glass — dash and bunk
+// curtain, nothing more. It is the one warm thing in the picture that is not a lamp, and
+// it does the thing a painted lorry always struggles to do: it makes the inside of the
+// cab feel occupied at three in the morning without putting a driver in it.
+//
+// THE SNOW. He asked twice and he was right twice. The bank is the job — ploughed high on
+// both verges, old snow gone grey and brown where the grit has been through it, crusted
+// on the visor and the mirrors, spindrift coming off the tops. Deep snow is not a
+// Christmas card. A moon, stars and pines are a Christmas card. The snow stays, the card
+// does not.
+//
+// AND THE NOSE IS STILL BLANK. Two passes came back with the maker's name across the
+// grille because the word was in my own prompt. The grille is black slats and one small
+// V8. Their name belongs to them, and the conditions page says so.
+export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/b164dc8904e9e12067ad0637c2d961ca_generated_image.png';
+export const ROADRUNNER_PAINTING_ALT =   'An oil painting of a custom matte black sixteen-litre V8 cab-over lorry — a bobtail tractor unit with no trailer, the kind a working owner-driver runs — square and planted on a snow-ploughed alpine road at night, coming toward the viewer and slightly right, on polished silver forged aluminium deep-dish wheels, with a plain black slatted grille carrying one small V8 badge and no maker’s name anywhere on her, amber marker lamps across the roof visor and along the skirts and bumper, a line of red LED along the chassis rails, twin chrome stacks with one short clean flame, the cab interior lit a faint deep red behind dark glass with no driver in it, and a small roadrunner mark signwritten in pale gold on the cab door. Both verges are ploughed into high banks of old snow, grey and brown with grit at the edge, snow crusted on the visor and mirrors and blowing off the tops of the banks, over wet black tarmac in cold sodium pools, with bare dark rock above the snow and no trees, no moon, no stars and no streetlamp.';

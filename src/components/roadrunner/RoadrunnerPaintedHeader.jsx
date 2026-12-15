@@ -33,15 +33,16 @@ export default function RoadrunnerPaintedHeader({ title = false, current }) {
           <svg width="34" height="27" viewBox={birdViewBox} aria-hidden="true"><RoadrunnerBird plumage /></svg>
           <div className="rrf-identity-words">
             <Name className="rrf-western rrf-wordmark">{t('Roadrunner')}</Name>
-            {/* ── THE STRAPLINE, ON THE YARD ONLY ─────────────────────────────────
-                Brian, 15 December: "need some kind of coolasfuck transportation tagline
-                bri... they hate technology". So the line is not about software. It is the
-                three things a haulier actually carries, in the order he carries them:
-                every load, every paper that proves it, every penny it earned. Nothing in
-                it is a feature, and a man who has never opened an app can read it and
-                know what the thing is for. It sits on the yard alone, because a strapline
-                repeated on every page stops being a strapline and becomes furniture. */}
-            {title ? <span className="rrf-tagline">{t('every load · every paper · every penny')}</span> : null}
+            {/* ── THE STRAPLINE IS ONE WORD, AND IT IS THE NAME'S OTHER HALF ───────
+                Brian, 15 December: "our tagline isn't what it is it's ROADRUNNER :
+                INTELLIGENCE underneath". The three things a haulier carries was a good
+                line, but it was a sentence doing a mark's job: read once, remembered as
+                nothing. The sign now reads as a lockup — the name, and underneath it the
+                one word that says what the motor of this thing is. One word survives a
+                windscreen at a distance and a thumbnail on a phone; a sentence does not.
+                It stays on the yard alone, because a strapline repeated on every page
+                stops being a strapline and becomes furniture. */}
+            {title ? <span className="rrf-tagline">{t('intelligence')}</span> : null}
           </div>
         </Link>
         <div className="rrf-header-controls">
