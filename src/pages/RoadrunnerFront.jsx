@@ -91,7 +91,7 @@ export default function RoadrunnerFront() {
               textAlign: 'center',
             }}
           >
-            {t('the book · the papers · the money')}
+            {t('every load priced · out as a pdf')}
           </div>
         </div>
 
@@ -133,21 +133,6 @@ export default function RoadrunnerFront() {
             </Link>
           ))}
         </div>
-
-        {/* ── THE ONE LINE THAT IS NOT A SIGN ── */}
-        <p
-          style={{
-            fontFamily: mono,
-            fontSize: narrow ? 11.5 : 12.5,
-            letterSpacing: '0.1em',
-            textTransform: 'uppercase',
-            color: RR.dim,
-            margin: narrow ? '14px 0 0' : '26px 0 0',
-            lineHeight: 1.7,
-          }}
-        >
-          {t('every load priced · out as a pdf')}
-        </p>
 
         {/* ── THE WAY IN ──
             One lit plate. The green of a primary route, which is the colour a driver
