@@ -376,5 +376,29 @@
 // in silver across the grille and a guardrail down the side. The grille is blank slats with one
 // small V8 badge, because the griffin and the name belong to the people who build those lorries
 // and that promise is printed on the conditions page.
-export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/3df9aa25fc4908e81e412cecadb68c34_generated_image.png';
-export const ROADRUNNER_PAINTING_ALT =   'An oil painting of a custom matte black sixteen-litre V8 cab-over lorry running hard up an open alpine road at night — a bobtail tractor unit with no trailer, square and planted on the road, coming toward the viewer and slightly right, on bright polished silver forged aluminium deep-dish ten-hole wheels, with a completely blank slatted grille carrying only a small chrome V8 badge low on the corner and a second low on the cab door, a row of amber marker lamps across the roof visor and along the skirts and bumper, a line of red LED lights glowing the length of the chassis rails, twin chrome exhaust stacks throwing thick orange and white flames and embers into the cold air with fire licking back along the rails, the windscreen dark tinted with only a faint amber dash glow and no driver, and the Mont Blanc pass around her — snow on the verges, snow-dusted pines set well back, no barrier or wall anywhere beside the road, distant snow-capped peaks, sodium glow on wet black tarmac with the verge and the pines streaking back in soft blur behind her, and a single crescent moon in a deep star-filled sky.';
+// ── GO TWENTY: THE CARD CAME OUT, AND THE BIRD WENT BACK IN ─────────────────
+// Brian, 15 December: "why feel like Christmas card and not cool as fuck… and bri where's
+// roadrunner you ditched that?"
+//
+// Both, and both mine. Snow on the verges, a crescent moon, a sky full of stars and pines in
+// the middle distance is a greetings card with a lorry in it: every one of those is a thing you
+// hang on a wall in December, and together they made a hard night look cosy. So the snow is
+// gone, the moon is gone, the stars are gone and the pines are gone. What is left is the night
+// the job actually happens in — wet black tarmac, cold sodium pools, dark hillside and low
+// scrub, a bare rock face a long way back, and the lorry lit by nothing but her own lamps and
+// her own fire. It is colder and harder and it is the same painting.
+//
+// And he was right that I had ditched the bird. He had said "roadrunner is error" and I heard
+// "take it out", when what he meant was draw it properly — which is the older note this file
+// already carries: the bird belongs IN the canvas, painted, not stuck on top of it. She is
+// back, at full stretch on the wet road just ahead of the near front wheel, running the way
+// the lorry is going, lit from behind by the amber lamps and the flames, with a hard shadow
+// under her and her reflection smeared on the tarmac. Same paint, same light, no outline, no
+// halo, no sticker.
+//
+// One promise kept in the paint and not just on the page: the nose is blank. The pass before
+// this came back with the maker's name in silver across the grille, and the pass before that
+// with their griffin — both because the word was in my own prompt. The grille is black slats
+// and one small V8, and that is the whole of it.
+export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/e58d70e4d2f9c2aafddb5daa5f43ec7c_generated_image.png';
+export const ROADRUNNER_PAINTING_ALT =   'An oil painting of a custom matte black sixteen-litre V8 cab-over lorry running hard up an open alpine road at night — a bobtail tractor unit with no trailer, square and planted on the road, coming toward the viewer and slightly right, on bright polished silver forged aluminium deep-dish ten-hole wheels, with a completely blank slatted grille carrying only a small chrome V8 badge low on the corner and a second low on the cab door, a row of amber marker lamps across the roof visor and along the skirts and bumper, a line of red LED lights glowing the length of the chassis rails, twin chrome exhaust stacks throwing thick orange and white flames and embers into the cold air with fire licking back along the rails, the windscreen dark tinted with only a faint amber dash glow and no driver, and a greater roadrunner painted into the scene at full stretch on the wet tarmac just ahead of the near front wheel, running the same way the lorry is going, long tail streaming out behind her and her reflection smeared on the road, lit from behind by the amber lamps and the flames — over a hard night road of wet black tarmac and cold sodium pools, open dark hillside and low scrub either side, a bare rock face far back, no barrier, wall or sign anywhere beside it, and no snow, no moon and no stars.';
