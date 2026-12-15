@@ -1,6 +1,6 @@
 import React, { Suspense, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import useRoadrunnerBeep from '@/hooks/useRoadrunnerBeep';
+import useV8Audio from '@/hooks/useV8Audio';
 import { ShareMark } from '@/components/roadrunner/RoadrunnerMarks';
 import RoadrunnerShare from '@/components/roadrunner/RoadrunnerShare';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
@@ -22,7 +22,7 @@ const LanguageButton = React.lazy(() => import('@/components/shared/LanguageButt
 // in lit. The sheet below it can be paper or a dark cab — the sign does not change.
 export default function RoadrunnerPaintedHeader({ title = false, current }) {
   const { t } = useRoadrunnerLanguage();
-  const beep = useRoadrunnerBeep();
+  const beep = useV8Audio();
   const { pathname } = useLocation();
   const [shareOpen, setShareOpen] = useState(false);
   const [soundError, setSoundError] = useState('');
@@ -46,7 +46,10 @@ export default function RoadrunnerPaintedHeader({ title = false, current }) {
             of — a 16.4-litre V8 catching and blipping the throttle. It is not the horn that
             does it; the horn is a real horn and stays one. The name beside the bird is still
             the way home, so a thumb that meant the yard lands there and a thumb that was only
-            curious gets the motor. */}
+            curious gets the motor.
+            And since 15 December it is the real thing: the recording Brian sent of a V8,
+            played at zero compression from our own storage, rather than the synthesised
+            engine that stood in for it. The bird and the name both give it. */}
         <div className={title ? 'rrf-identity rrf-identity-yard' : 'rrf-identity'}>
           <button type="button" onClick={() => playSound(beep)} className="rrf-bird" aria-label={t('Play the engine')} title={t('Play the engine')}>
             <svg width="34" height="27" viewBox={birdViewBox} aria-hidden="true"><RoadrunnerBird plumage /></svg>
