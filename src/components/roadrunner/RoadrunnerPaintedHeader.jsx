@@ -47,9 +47,9 @@ export default function RoadrunnerPaintedHeader({ title = false, current }) {
             does it; the horn is a real horn and stays one. The name beside the bird is still
             the way home, so a thumb that meant the yard lands there and a thumb that was only
             curious gets the motor.
-            And since 15 December it is the real thing: the recording Brian sent of a V8,
-            played at zero compression from our own storage, rather than the synthesised
-            engine that stood in for it. The bird and the name both give it. */}
+            And since 15 December it is the real thing: the V8 recording Benji the cowboy
+            sent in, played at zero compression from our own storage, rather than the
+            synthesised engine that stood in for it. The bird and the name both give it. */}
         <div className={title ? 'rrf-identity rrf-identity-yard' : 'rrf-identity'}>
           <button type="button" onClick={() => playSound(beep)} className="rrf-bird" aria-label={t('Play the engine')} title={t('Play the engine')}>
             <svg width="34" height="27" viewBox={birdViewBox} aria-hidden="true"><RoadrunnerBird plumage /></svg>

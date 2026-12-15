@@ -1,9 +1,13 @@
 import { useCallback, useRef } from 'react';
 
-// ── THE MOTOR IS NOW THE MOTOR ───────────────────────────────────────────────
-// Brian, 15 December: "here's audio bri" — a recording of a real V8, sent straight into the
-// chat. Every engine sound on the yard up to now was built out of oscillators in the browser,
-// and the argument for that was honest: a synthesised motor cannot go missing, cannot be
+// ── THE MOTOR IS NOW THE MOTOR, AND IT IS BENJI'S ───────────────────────────
+// 15 December. Not my recording and not Brian's: the V8 file came from Benji the cowboy, who
+// sent it into the chat and handed it over to be the yard's motor. Said plainly here, because
+// a sound that came from a man's own motor is his, and the next person to touch this file
+// should know whose it is before they think about swapping it for something else.
+//
+// Every engine sound on the yard up to now was built out of oscillators in the browser, and
+// the argument for that was honest: a synthesised motor cannot go missing, cannot be
 // re-licensed, and works with no network. But a man who drives for a living knows what his
 // own motor sounds like, and no oscillator stack is going to fool him.
 //
