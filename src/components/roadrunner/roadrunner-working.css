@@ -1,0 +1,87 @@
+/* ── THE PLATE THAT IS LIT WHILE THE BOOK WORKS ────────────────────────────────
+   Everything that thinks — the reading of a pile, the clerk, a single paper being
+   asked a question — used to show a six-word line of grey mono and nothing else, so
+   a man waiting on a phone at a gate was looking at a dead panel and could not tell
+   whether it was working or broken. A lamp on a sign is the answer that belongs here:
+   the plate is dark cab, the tube is the amber the rest of the book burns in, and a
+   band of light runs across it the way a scanner runs over a page. Never a spinner,
+   never a white pill.
+
+   Two moving parts, both cheap: one travelling gradient and one breathing halo. Both
+   are opacity/transform only, so a phone does not repaint the page for them, and both
+   stop dead for anyone who has asked their device for less movement. */
+.rr-working {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 11px 13px;
+  border-radius: 2px;
+  background: #08070c;
+  border: 1px solid rgba(255, 176, 32, 0.34);
+  box-shadow: inset 0 0 22px rgba(255, 176, 32, 0.1), 0 0 14px rgba(255, 176, 32, 0.14);
+}
+
+/* The tube, running over the plate. */
+.rr-working::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 42%;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 176, 32, 0.18), transparent);
+  animation: rr-working-sweep 2.6s linear infinite;
+}
+
+.rr-working-lamp {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 194, 74, 0.5);
+  background: rgba(255, 176, 32, 0.12);
+  animation: rr-working-lamp 1.5s ease-in-out infinite;
+}
+
+.rr-working-copy {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.rr-working-line {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #ffc24a;
+}
+
+.rr-working-note {
+  font-family: 'Arial Narrow', 'Roboto Condensed', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+  color: rgba(245, 242, 234, 0.62);
+}
+
+@keyframes rr-working-sweep {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(340%); }
+}
+
+@keyframes rr-working-lamp {
+  0%, 100% { box-shadow: 0 0 0 rgba(255, 176, 32, 0); }
+  50% { box-shadow: 0 0 14px rgba(255, 176, 32, 0.6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rr-working::after,
+  .rr-working-lamp { animation: none; }
+}

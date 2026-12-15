@@ -11,6 +11,13 @@ const words = [
   'Saved to the book. Download the PDF, or send it on.',
   'draft', 'sent', 'paid', 'out there', 'drafts', 'No customer yet',
   '1 day late', '{count} days late',
+  // What the book says while it is working, and the door that turns a set of edits into a
+  // document of its own.
+  'each paper, then the set of them together', 'reading them again, with what you said',
+  'the papers stay the authority', 'working out which line moves, and what it would say',
+  'answering from what is printed on it', 'make a new ticket of it', 'what moved',
+  'made on {date} from {number}, with the papers read and the changes you asked for',
+  '{number} is on the book, made from {from} with those changes on it. {from} itself is untouched — download the new PDF, or send it on.',
   '{count} jobs · issued {date}', 'Edit', 'Delete', 'Keep',
   'invoice number', 'their ref', 'PO or job no.', 'issued', 'due', 'customer', 'who owes it',
   'their email', 'vat %', 'status', 'Draft', 'Sent', 'Paid', 'billing address',

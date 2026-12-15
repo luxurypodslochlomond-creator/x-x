@@ -5,6 +5,7 @@ import { RR } from './roadrunnerBrand';
 import { condensed, mono } from './roadrunnerUi';
 import { LoadMark } from './RoadrunnerMarks';
 import SignButton from './SignButton';
+import RoadrunnerWorking from './RoadrunnerWorking';
 import PapersReadSheet from './PapersReadSheet';
 import downloadInvoicePdf from './downloadInvoicePdf';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
@@ -208,10 +209,19 @@ Write the whole reading again from the papers themselves, with that put right. K
         </button>
       </div>
 
+      {/* A lit plate, not a grey line: a man waiting at a gate has to be able to see the
+          book is working rather than stopped. */}
       {busy ? (
-        <div style={{ display: 'flex', alignItems: 'center', gap: 7, fontFamily: mono, fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', color: RR.muted }}>
-          <LoadMark size={13} tone={RR.muted} /> {t('reading all of them…')}
-        </div>
+        <RoadrunnerWorking
+          line={papers.length === 1 ? t('reading the paper…') : t('reading all of them…')}
+          note={t('each paper, then the set of them together')}
+        />
+      ) : null}
+      {reworking ? (
+        <RoadrunnerWorking
+          line={t('reading them again, with what you said')}
+          note={t('the papers stay the authority')}
+        />
       ) : null}
 
       {error ? (

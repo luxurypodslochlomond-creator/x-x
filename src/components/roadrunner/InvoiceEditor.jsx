@@ -45,7 +45,7 @@ function Field({ name, value, onChange, type = 'text', placeholder, rows, wide }
 // hand, and the reading of it fills in the rest), then the work, then who it is for, then
 // how to pay. Nothing has been removed and nothing new is asked for — it is the same sheet,
 // put down in the order a haulier does it.
-export default function InvoiceEditor({ draft, onChange, narrow }) {
+export default function InvoiceEditor({ draft, onChange, narrow, onNewTicket }) {
   const { t } = useRoadrunnerLanguage();
   const set = (patch) => onChange({ ...draft, ...patch });
   const totals = totalsOf(draft);
@@ -68,7 +68,7 @@ export default function InvoiceEditor({ draft, onChange, narrow }) {
       {/* The clerk, right under the papers it reads — and only once there is a paper to read.
           It proposes what the ticket should say instead, prints every line as it stands beside
           the line as it would read, and moves nothing until he presses. */}
-      {(draft.documents || []).length ? <AskTheBook draft={draft} onChange={onChange} opening={asked} /> : null}
+      {(draft.documents || []).length ? <AskTheBook draft={draft} onChange={onChange} opening={asked} onNewTicket={onNewTicket} /> : null}
 
       {/* Then the work the paper proves. */}
       <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: 16 }}>

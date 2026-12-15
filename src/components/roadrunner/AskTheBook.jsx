@@ -5,6 +5,7 @@ import { RR } from './roadrunnerBrand';
 import { condensed, mono, field } from './roadrunnerUi';
 import { LoadMark, MicMark } from './RoadrunnerMarks';
 import SignButton from './SignButton';
+import RoadrunnerWorking from './RoadrunnerWorking';
 import { money, totalsOf, lineAmount } from './invoiceTotals';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import { useSiteLanguage } from '@/components/shared/SiteLanguage';
@@ -250,7 +251,7 @@ const wasIs = (draft, change) => {
   return { now: String(job[change.field] ?? '—') || '—', would: change.value || '—' };
 };
 
-export default function AskTheBook({ draft, onChange, opening }) {
+export default function AskTheBook({ draft, onChange, opening, onNewTicket }) {
   const { t } = useRoadrunnerLanguage();
   const { chosen } = useSiteLanguage();
   const boxRef = useRef(null);
@@ -345,6 +346,16 @@ export default function AskTheBook({ draft, onChange, opening }) {
     setChanges([]);
     setAnswer('');
     setDone('On the book. Press save and the version you replaced is kept whole underneath the ticket, so the original is still there to compare.');
+  };
+
+  // ── AND WHEN THE EDITS SHOULD BE A NEW DOCUMENT ─────────────────────────────
+  // Putting the changes on the ticket in front of him is one thing; the other thing he
+  // asked for is a document that carries them — a new ticket made from this one, with the
+  // papers still on it and a line saying what moved. The book makes it, opens it, and
+  // leaves the ticket he was on exactly as it was.
+  const makeNew = () => {
+    if (!proposed || !onNewTicket) return;
+    onNewTicket(proposed, changes.map((change) => change.why).filter(Boolean));
   };
 
   return (
@@ -456,9 +467,10 @@ export default function AskTheBook({ draft, onChange, opening }) {
       ) : null}
 
       {busy ? (
-        <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginTop: 10, fontFamily: mono, fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', color: RR.dim }}>
-          <LoadMark size={13} tone={RR.dim} /> {t('reading the ticket and the papers…')}
-        </div>
+        <RoadrunnerWorking
+          line={t('reading the ticket and the papers…')}
+          note={t('working out which line moves, and what it would say')}
+        />
       ) : null}
 
       {error ? <div style={{ marginTop: 10, fontSize: 12.5, color: RR.signRed, fontFamily: condensed }}>{t(error)}</div> : null}
@@ -502,6 +514,11 @@ export default function AskTheBook({ draft, onChange, opening }) {
             <SignButton tone="lit" onClick={put} style={{ padding: '11px 14px', fontSize: 12.5 }}>
               {t('put it on the book')}
             </SignButton>
+            {onNewTicket ? (
+              <SignButton tone="plate" onClick={makeNew} style={{ padding: '11px 14px', fontSize: 12.5 }}>
+                {t('make a new ticket of it')}
+              </SignButton>
+            ) : null}
             <SignButton tone="quiet" onClick={() => { setChanges([]); setAnswer(''); }} style={{ padding: '11px 14px', fontSize: 12.5 }}>
               {t('leave it as it is')}
             </SignButton>

@@ -3,7 +3,7 @@ import { base44 } from '@/api/base44Client';
 import { X } from 'lucide-react';
 import { RR } from './roadrunnerBrand';
 import { condensed, mono } from './roadrunnerUi';
-import { LoadMark } from './RoadrunnerMarks';
+import RoadrunnerWorking from './RoadrunnerWorking';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import { useSiteLanguage } from '@/components/shared/SiteLanguage';
 
@@ -185,9 +185,7 @@ export default function PaperHelp({ doc, invoice, onClose }) {
       </div>
 
       {busy ? (
-        <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginTop: 10, fontFamily: mono, fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', color: RR.muted }}>
-          <LoadMark size={13} tone={RR.muted} /> {t('reading the paper…')}
-        </div>
+        <RoadrunnerWorking line={t('reading the paper…')} note={t('answering from what is printed on it')} />
       ) : null}
 
       {error ? (

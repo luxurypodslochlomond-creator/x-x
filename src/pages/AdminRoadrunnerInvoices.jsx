@@ -211,6 +211,55 @@ export default function AdminRoadrunnerInvoices() {
     }
   };
 
+  // ── A NEW DOCUMENT OUT OF THE EDITS HE ASKED FOR ─────────────────────────────
+  // The clerk could already change the ticket in front of him. What was missing is the
+  // other half: a document that carries those changes — a new ticket, its own number, the
+  // papers still attached, and a line on it saying what moved and what it was made from.
+  // The ticket he was on is left exactly as it was, so nothing is lost by making one.
+  const newFromEdits = async (edited, whys) => {
+    if (!String(edited.customer_name || '').trim()) {
+      setNotice('Who owes it? Put the customer name in before making a new ticket.');
+      return;
+    }
+    if (!(edited.jobs || []).length) {
+      setNotice('Add at least one job — the money is only ever the sum of the jobs.');
+      return;
+    }
+    const from = edited.invoice_number || t('the ticket');
+    const stamp = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    const said = (whys || []).filter(Boolean);
+    const line = `${t('made on {date} from {number}, with the papers read and the changes you asked for', { date: stamp, number: from })}${said.length ? `\n${t('what moved')}: ${said.join('; ')}` : ''}`;
+
+    const { id: _old, ...rest } = edited;
+    const payload = {
+      ...rest,
+      invoice_number: nextNumber(),
+      status: 'draft',
+      notes: [line, edited.notes].filter(Boolean).join('\n\n'),
+    };
+    const totals = totalsOf(payload);
+    const record = await book.RoadrunnerInvoice.create({
+      ...payload,
+      subtotal: totals.subtotal,
+      vat_amount: totals.vat_amount,
+      total: totals.total,
+    });
+
+    justSaved.current = true;
+    dropDraft();
+    await load();
+    await loadRevisions(record.id);
+    // Opened, not just saved: a new document he has to go looking for in the book is the
+    // same dead end the reading had.
+    setDraft(record);
+    setNotice(
+      t('{number} is on the book, made from {from} with those changes on it. {from} itself is untouched — download the new PDF, or send it on.', {
+        number: record.invoice_number,
+        from,
+      })
+    );
+  };
+
   const download = async () => {
     setBusy(true);
     try {
@@ -321,7 +370,7 @@ export default function AdminRoadrunnerInvoices() {
 
             <div style={{ display: 'grid', gap: narrow ? 26 : 22, gridTemplateColumns: narrow ? 'minmax(0, 1fr)' : 'repeat(auto-fit, minmax(430px, 1fr))', alignItems: 'start' }}>
               <div style={{ minWidth: 0 }}>
-                <InvoiceEditor draft={draft} onChange={setDraft} narrow={narrow} />
+                <InvoiceEditor draft={draft} onChange={setDraft} narrow={narrow} onNewTicket={newFromEdits} />
               </div>
               <div style={{ minWidth: 0 }}>
                 <div style={{ ...label, marginBottom: 10 }}>{t('what they receive')}</div>
