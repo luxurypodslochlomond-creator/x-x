@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Mic } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { RR } from './roadrunnerBrand';
@@ -250,9 +250,10 @@ const wasIs = (draft, change) => {
   return { now: String(job[change.field] ?? '—') || '—', would: change.value || '—' };
 };
 
-export default function AskTheBook({ draft, onChange }) {
+export default function AskTheBook({ draft, onChange, opening }) {
   const { t } = useRoadrunnerLanguage();
   const { chosen } = useSiteLanguage();
+  const boxRef = useRef(null);
   const [question, setQuestion] = useState('');
   const [answer, setAnswer] = useState('');
   const [changes, setChanges] = useState([]);
@@ -283,6 +284,19 @@ export default function AskTheBook({ draft, onChange }) {
       setBusy(false);
     }
   };
+
+  // ── HANDED A QUESTION FROM THE READING ───────────────────────────────────────
+  // The papers can find what is wrong, and until now that finding had nowhere to go: a man
+  // read it and then had to type the same thing again into this box. Pressing "sort it on
+  // the ticket" on the reading arrives here as his own question, and the clerk answers it
+  // the only way it is allowed to — with every line printed as it stands beside what it
+  // would become. Nothing is changed by arriving here; the press is still his.
+  useEffect(() => {
+    if (!opening?.text) return;
+    boxRef.current?.scrollIntoView({ block: 'nearest' });
+    ask(opening.text);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [opening?.at]);
 
   // ── SAY IT INSTEAD OF TYPING IT ─────────────────────────────────────────────
   // He is holding a phone in one hand and a weighbridge ticket in the other, so the
@@ -328,7 +342,7 @@ export default function AskTheBook({ draft, onChange }) {
   };
 
   return (
-    <div style={{ border: `1px solid ${RR.amberDim}`, borderRadius: 4, background: RR.amberGlow, padding: 12 }}>
+    <div ref={boxRef} style={{ border: `1px solid ${RR.amberDim}`, borderRadius: 4, background: RR.amberGlow, padding: 12 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 7, fontFamily: mono, fontSize: 9, letterSpacing: '0.16em', textTransform: 'uppercase', color: RR.amber, marginBottom: 10 }}>
         <span style={{ flex: 1 }}>{t('ask the book — it reads the papers and proposes the change')}</span>
       </div>

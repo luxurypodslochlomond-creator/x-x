@@ -38,6 +38,7 @@ const words = [
   'make a sheet of it', 'making it…',
   'read by machine from the papers on {date} — check it against the paper',
   'what\'s wrong with that?', 'put it right', 'reading it again…',
+  'sort it on the ticket',
   'which load?', 'load {n}', 'which load this paper is for',
   'save the whole book', 'put a book back', 'putting it back…',
   '{n} tickets saved to a file. Keep it somewhere that is not this phone.',

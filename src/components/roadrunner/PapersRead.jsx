@@ -54,7 +54,7 @@ Rules, and they matter more than being helpful:
 - Where a paper is attached to a named load, say in one line whether what it says agrees with that load's line.`;
 };
 
-export default function PapersRead({ documents, invoice, onNotes, onClose }) {
+export default function PapersRead({ documents, invoice, onNotes, onSort, onClose }) {
   const { t } = useRoadrunnerLanguage();
   const { chosen } = useSiteLanguage();
   const [reading, setReading] = useState('');
@@ -167,6 +167,19 @@ Write the whole reading again from the papers themselves, with that put right. K
     }
   };
 
+  // ── FROM A READING TO A TICKET THAT SAYS IT ───────────────────────────────────
+  // A finding with no way to act on it is a note in a drawer. This hands the reading, and
+  // anything he typed underneath it, to the clerk, which proposes the exact lines that would
+  // make the ticket agree with the papers — printed as they stand beside as they would read,
+  // with the old total and the new one underneath, and nothing moving until he presses.
+  const sortIt = () => {
+    if (!reading || !onSort) return;
+    const said = fix.trim();
+    onSort(
+      `These papers have been read, and this is what they say:\n\n${reading}${said ? `\n\nI also say: ${said}` : ''}\n\nPut the ticket right where the papers say it is wrong. Take off any line the papers do not support, correct any figure, date, job number or VAT rate that disagrees with them, and add anything the papers prove is missing. Propose only what the papers support, and say plainly what you are changing.`
+    );
+  };
+
   return (
     <div
       ref={boxRef}
@@ -261,10 +274,15 @@ Write the whole reading again from the papers themselves, with that put right. K
           </div>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7, marginTop: 9 }}>
+            {onSort ? (
+              <SignButton size="sm" tone="lit" onClick={sortIt} disabled={reworking || busy}>
+                {t('sort it on the ticket')}
+              </SignButton>
+            ) : null}
             <SignButton size="sm" tone="plate" onClick={keep} disabled={kept}>
               {kept ? t('on the ticket') : t('put it on the ticket')}
             </SignButton>
-            <SignButton size="sm" tone="lit" onClick={sheet} disabled={saving}>
+            <SignButton size="sm" tone="plate" onClick={sheet} disabled={saving}>
               {saving ? t('making it…') : t('make a sheet of it')}
             </SignButton>
             <SignButton size="sm" tone="quiet" onClick={read} disabled={busy}>

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import JobRows from './JobRows';
 import InvoiceDocuments from './InvoiceDocuments';
 import AskTheBook from './AskTheBook';
@@ -49,6 +49,9 @@ export default function InvoiceEditor({ draft, onChange, narrow }) {
   const { t } = useRoadrunnerLanguage();
   const set = (patch) => onChange({ ...draft, ...patch });
   const totals = totalsOf(draft);
+  // What the reading hands to the clerk. It is held here because the papers and the clerk
+  // are two rooms, and the finding has to be able to walk from one to the other.
+  const [asked, setAsked] = useState(null);
 
   return (
     <div style={{ display: 'grid', gap: 16 }}>
@@ -59,7 +62,13 @@ export default function InvoiceEditor({ draft, onChange, narrow }) {
         invoice={draft}
         onChange={(documents) => set({ documents })}
         onNotes={(notes) => set({ notes })}
+        onSort={(text) => setAsked({ text, at: Date.now() })}
       />
+
+      {/* The clerk, right under the papers it reads. It proposes what the ticket should say
+          instead, prints every line as it stands beside the line as it would read, and moves
+          nothing until he presses. */}
+      <AskTheBook draft={draft} onChange={onChange} opening={asked} />
 
       {/* Then the work the paper proves. */}
       <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: 16 }}>
@@ -102,12 +111,6 @@ export default function InvoiceEditor({ draft, onChange, narrow }) {
           wide
           placeholder={'Unit 4, Industrial Estate\nAberdeen AB12 3CD'}
         />
-      </div>
-
-      {/* The door where he says what he wants in his own words. It proposes; it never
-          changes anything on its own — the press is his. */}
-      <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: 16 }}>
-        <AskTheBook draft={draft} onChange={onChange} />
       </div>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: narrow ? 12 : 22, fontFamily: 'ui-monospace, monospace', fontSize: 13 }}>

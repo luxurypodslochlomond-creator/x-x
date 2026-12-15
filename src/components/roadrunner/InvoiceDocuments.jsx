@@ -56,7 +56,7 @@ const smallLink = {
   color: RR.muted,
 };
 
-export default function InvoiceDocuments({ documents, onChange, invoice, jobs = [], onNotes }) {
+export default function InvoiceDocuments({ documents, onChange, invoice, jobs = [], onNotes, onSort }) {
   const { t } = useRoadrunnerLanguage();
   const fileRef = useRef(null);
   const cameraRef = useRef(null);
@@ -362,6 +362,7 @@ export default function InvoiceDocuments({ documents, onChange, invoice, jobs = 
           documents={papers}
           invoice={invoice}
           onNotes={onNotes}
+          onSort={onSort}
           onClose={() => setReadOpen(false)}
         />
       ) : null}
