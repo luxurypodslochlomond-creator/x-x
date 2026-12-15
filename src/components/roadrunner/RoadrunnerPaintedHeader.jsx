@@ -27,6 +27,17 @@ export default function RoadrunnerPaintedHeader({ title = false, current }) {
   const beep = useRoadrunnerBeep();
   const { pathname } = useLocation();
   const [shareOpen, setShareOpen] = useState(false);
+  const [soundError, setSoundError] = useState('');
+  const playSound = async (play) => {
+    setSoundError('');
+    try {
+      await play();
+    } catch (error) {
+      setSoundError(error.message === 'This browser cannot play this sound.'
+        ? t('This browser cannot play this sound.')
+        : t('Sound could not start. Tap again to retry.'));
+    }
+  };
   const Name = title ? 'h1' : 'span';
   return (
     <header className="rrf-yard-head">
@@ -39,7 +50,7 @@ export default function RoadrunnerPaintedHeader({ title = false, current }) {
             the way home, so a thumb that meant the yard lands there and a thumb that was only
             curious gets the motor. */}
         <div className={title ? 'rrf-identity rrf-identity-yard' : 'rrf-identity'}>
-          <button type="button" onClick={beep} className="rrf-bird" aria-label={t('Give the bird a tap')} title={t('Give the bird a tap')}>
+          <button type="button" onClick={() => playSound(beep)} className="rrf-bird" aria-label={t('Play the engine')} title={t('Play the engine')}>
             <svg width="34" height="27" viewBox={birdViewBox} aria-hidden="true"><RoadrunnerBird plumage /></svg>
           </button>
           <Link to="/roadrunner" className="rrf-identity-words" aria-label="Roadrunner">
@@ -57,7 +68,7 @@ export default function RoadrunnerPaintedHeader({ title = false, current }) {
           </Link>
         </div>
         <div className="rrf-header-controls">
-          <button type="button" onClick={honk} aria-label={t('Honk the horn')} title={t('Give it a honk')} className="rrf-horn">
+          <button type="button" onClick={() => playSound(honk)} aria-label={t('Honk the horn')} title={t('Give it a honk')} className="rrf-horn">
             <svg width="23" height="23" viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h7l7-5v14l-7-5H4zM8 16v5h4v-4M22 10q4 4 0 8M22 6l2-2M22 22l2 2" /></svg>
           </button>
           <Suspense fallback={<span className="rrf-language-space" />}><LanguageButton tone="paper" size={23} /></Suspense>
@@ -80,6 +91,7 @@ export default function RoadrunnerPaintedHeader({ title = false, current }) {
           ) : null}
         </div>
       </div>
+      {soundError ? <p role="alert" className="px-4 pb-2 text-sm text-record-red">{soundError}</p> : null}
       <nav className="rrf-yard-rail" aria-label={t('the yard')}>
         {YARD_DOORS.map(({ key, label, gloss, to, Mark }) => {
           const here = current ? current === key : pathname === to;

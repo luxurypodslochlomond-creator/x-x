@@ -33,11 +33,11 @@ const BLIP = 78; // ...and at the top of the throttle blip
 
 export default function useRoadrunnerBeep() {
   const ctxRef = useRef(null);
-  const lastRef = useRef(0);
+  const lastRef = useRef(null);
 
-  return useCallback(() => {
+  return useCallback(async () => {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
+    if (!AudioCtx) throw new Error('This browser cannot play this sound.');
 
     // iOS keeps Web Audio behind the ring/silent switch unless it is told this is
     // playback. A motor that only runs with the ringer on does not run.
@@ -47,12 +47,15 @@ export default function useRoadrunnerBeep() {
       // Not offered yet. It still runs.
     }
 
-    if (!ctxRef.current) ctxRef.current = new AudioCtx();
+    if (!ctxRef.current || ctxRef.current.state === 'closed') ctxRef.current = new AudioCtx();
     const ctx = ctxRef.current;
-    if (ctx.state === 'suspended') ctx.resume();
+    // Resume from this tap and wait for playback before scheduling any sound.
+    if (ctx.state !== 'running') await ctx.resume();
+    if (ctx.state !== 'running') throw new Error('Sound could not start. Tap again to retry.');
 
     const now = ctx.currentTime;
-    if (now - lastRef.current < 0.9) return; // one boot of throttle, not a queue
+    // A fresh audio clock starts at zero: only compare against a real previous tap.
+    if (lastRef.current !== null && now - lastRef.current < 0.9) return;
     lastRef.current = now;
 
     const END = now + 1.35;

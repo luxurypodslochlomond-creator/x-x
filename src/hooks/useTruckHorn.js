@@ -43,11 +43,11 @@ const BASS = [
 
 export default function useTruckHorn() {
   const ctxRef = useRef(null);
-  const lastRef = useRef(0);
+  const lastRef = useRef(null);
 
-  return useCallback(() => {
+  return useCallback(async () => {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
+    if (!AudioCtx) throw new Error('This browser cannot play this sound.');
 
     // iOS keeps Web Audio behind the ring/silent switch unless it is told this is playback.
     // Where the browser offers that switch, ask for it: a horn that only works with the
@@ -58,12 +58,14 @@ export default function useTruckHorn() {
       // Not offered, or not allowed yet. The horn still plays.
     }
 
-    if (!ctxRef.current) ctxRef.current = new AudioCtx();
+    if (!ctxRef.current || ctxRef.current.state === 'closed') ctxRef.current = new AudioCtx();
     const ctx = ctxRef.current;
-    if (ctx.state === 'suspended') ctx.resume();
+    if (ctx.state !== 'running') await ctx.resume();
+    if (ctx.state !== 'running') throw new Error('Sound could not start. Tap again to retry.');
 
     const now = ctx.currentTime;
-    if (now - lastRef.current < 0.7) return; // one blast, not a stutter
+    // Never discard the first press just because the new audio clock is near zero.
+    if (lastRef.current !== null && now - lastRef.current < 0.7) return;
     lastRef.current = now;
 
     const HOLD = 0.95;
