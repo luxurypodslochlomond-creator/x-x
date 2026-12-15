@@ -193,7 +193,7 @@ export default function RoadrunnerInstall() {
 // the rest of the book's marks.
 function BoltMark() {
   return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={RR.cab} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={RR.amber} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M9 4.5h6l1.5 3h-9z" />
       <path d="M12 7.5v12" />
       <path d="M8.5 16h7" />
