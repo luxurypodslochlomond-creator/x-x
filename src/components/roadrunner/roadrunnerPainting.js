@@ -49,6 +49,29 @@
 // the matte black, the single amber coachline, the one roof light and the snow are all go
 // five's, because those were right the first time.
 //
+// ── GO THIRTEEN: THE SIXTEEN-LITRE V8, AND HANES'S SWIRL ───────────────────
+// Brian, 15 December: "V8 16 liter best scania bri and can custom coolasfuck hanes said he
+// loved swirl about that bri."
+//
+// He is right about the motor, and it is worth saying plainly what the right motor is: the
+// Scania DC16 is 16.4 litres of V8, the biggest production lorry engine there is, and in its
+// top tune it makes around 770 horsepower and 3,700 newton metres. Nothing else on a British
+// road pulls like it. So Shania is drawn as that motor — a wider, deeper grille with fine
+// slats, a heavier front axle and sump line sitting her down on the road, twin large chrome
+// stacks with heat shimmer off them, and one small chrome V8 mark at the corner of the grille.
+//
+// Still no manufacturer badge, and that is deliberate: the griffin belongs to the people who
+// build the lorry, and the conditions page promises no borrowed marks. A V8 is an engine
+// designation, not somebody's crest, so that one stays.
+//
+// And the swirl. Hanes loved it, and a thing a man loves on a motor is worth getting right, so
+// it is a pinstriper's swirl rather than a graphic: one fine amber line curling into a tight
+// spiral on the cab shoulder, then running back in a long tapered tail over the rear arch, with
+// a hairline shadow a millimetre behind it. It is the oldest mark in custom painting — a
+// signature laid down in one pass — which is why it reads as craft and not as a sticker. Dark
+// enough to stay stealth, bright enough to catch the amber light, and it never touches the
+// plate.
+//
 // ── GO TWELVE: SHE DRIVES RIGHT, AND THE BIRD IS THE RIGHT BIRD ─────────────
 // Brian, 15 December: "can Shania be driving right if screen bro not pointing left and can
 // roadrunner with flames come round behind it and you sure roadrunner is right colour bro is
@@ -170,5 +193,5 @@
 // https://media.base44.com/images/public/6889f31e76713b9cd47e043c/5531699b68eb970086c8a47b0659bc92_generated_image.png
 // https://media.base44.com/images/public/6889f31e76713b9cd47e043c/af7da80c0b6a8c8a02d4495f5cee9fbe_generated_image.png
 // https://media.base44.com/images/public/6889f31e76713b9cd47e043c/0124e38a411156f170fca097689235fc_generated_image.png
-export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/06f1e5461ebdc89a5915379f0f89a446_generated_image.png';
-export const ROADRUNNER_PAINTING_ALT = 'A dynamic oil painting of a custom stealth-black cab-over lorry driving left to right on a wet road beside Loch Lomond at blue hour — matte black forged ten-hole truck alloys with a machined lip on premium low-profile tyres, the front number plate reading ROADRUNNER19, headlamps blazing and the amber marker lamps lit, a driver in a flat cap visible through the windscreen with a paper cup on the lit dash, and a flat poster-style roadrunner in its true colours — sandy ochre body, dark streak bars, black crest, yellow eye with the blue and red patch behind it, white-tipped tail — bursting round the lorry with flat orange flames trailing off its heels, the loch and snow-dusted hills dragged into motion behind.';
+export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/e2f91faa6f8495aecb0f8b2616832a5a_generated_image.png';
+export const ROADRUNNER_PAINTING_ALT = 'A dynamic oil painting of a custom stealth-black sixteen-litre V8 cab-over lorry driving left to right on a wet road beside Loch Lomond at blue hour — wide deep grille with fine slats and a small chrome V8 mark, a fine amber pinstripe swirl curling on the cab shoulder and tapering back down the flank, matte black forged ten-hole alloys with a machined lip on premium low-profile tyres, twin large chrome stacks, the front number plate reading ROADRUNNER19, headlamps blazing and the amber marker lamps lit, a driver in a flat cap visible through the windscreen with a paper cup on the lit dash, and a flat poster-style roadrunner in its true colours — sandy ochre body, dark streak bars, black crest, yellow eye with the blue and red patch behind it — bursting round the lorry with flat orange flames trailing off its heels, the loch and snow-dusted hills dragged into motion behind.';
