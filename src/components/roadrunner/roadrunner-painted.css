@@ -11,7 +11,21 @@
 /* The yard's own sign: the bird and the name, then a rail of drawn marks. */
 /* The sign stands on the record's paper on every page of the product, so the chrome never
    changes underneath a man's thumb when he walks from the yard into the book. */
-.rrf-yard-head { position: relative; z-index: 10; background: rgb(var(--record-paper)); border-bottom: 1px solid rgb(var(--rr-umber) / .14); }
+/* ── THE SIGN DOES NOT GO AWAY ───────────────────────────────────────────────
+   Brian, 15 December: "can the nav be static so it doesn't move when scrolling down across
+   all pages... have coolasfuck at your fingertips". It could not, and it did not: the sign
+   scrolled off the top of the glass and a man halfway down a ticket had to go back up to
+   find the doors. So the sign is stuck to the top of the page on every page of the product
+   — the yard, the book, the papers and the rules — and the five doors are always one thumb
+   away, whichever sheet he is reading.
+
+   Two rules made this cheap rather than janky, and both are worth keeping. The ground is
+   SOLID paper, never a blurred backdrop: a translucent sticky bar makes a handset repaint
+   the whole page behind it on every frame, which is the stutter this product already fixed
+   once. And the top padding carries the notch allowance, so on a phone with a cut-out the
+   sign sits under the glass edge rather than beneath the hardware. Nothing animates and
+   nothing is measured in script, so scrolling stays native. */
+.rrf-yard-head { position: sticky; top: 0; z-index: 10; background: rgb(var(--record-paper)); border-bottom: 1px solid rgb(var(--rr-umber) / .14); }
 /* The lit tube under the sign — the same warm line the yard had, so the paper bar reads as
    a sign standing over whatever room follows it, paper or dark cab. */
 .rrf-yard-head::after { content: ''; display: block; height: 2px; background: linear-gradient(90deg, transparent, rgb(var(--rr-ember) / .5) 22%, rgb(var(--rr-ember) / .5) 78%, transparent); }
@@ -89,9 +103,12 @@
 .rrf-painting { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 45%; }
 /* No veil, no frame, no fade over the work: the painting dissolves into the paper itself. */
 #root .rrf-western { font-family: var(--font-roadrunner-display) !important; font-weight: 400 !important; font-synthesis: none; }
-/* The caption is the last thing on the paper now that the explanation has gone to the foot,
-   so it keeps a gallery margin under it and the lid comes straight up after it. */
-.rrf-painted-note { margin: .55rem 0 1.05rem; font-size: .67rem; letter-spacing: .02em; text-align: center; color: rgb(var(--record-muted)); }
+/* ── NOTHING BETWEEN THE WORK AND THE LID ────────────────────────────────────
+   There was a caption here — "the book's own painting · 2026" — with a gallery margin under
+   it, and the two together held the foot of the page about two lines off the bottom. Both
+   are gone, on Brian's word on 15 December, and the effect is the one he asked for: the
+   painting runs to the paper's edge and the back of the motor comes up underneath it, so the
+   yard ends on the work rather than on a note about the work. */
 .rrf-workbench { position: relative; z-index: 2; padding: 0 1.4rem 1.15rem; margin-top: .2rem; }
 .rrf-purpose { margin: 0 0 1rem; font-size: .86rem; font-weight: 400; line-height: 1.5; text-align: center; color: rgb(var(--record-muted)); }
 /* ── THE DOOR IS A SIGN ──────────────────────────────────────────────────────
@@ -142,7 +159,11 @@
    scrolled to the bottom of the book is still standing in the same yard he came in by.
    No doors, no second menu: every door is on the dash, and the only thing down here is
    whose production this is. */
-.rrf-native-footer { position: relative; display: grid; justify-items: center; gap: .62rem; margin: 0 auto; max-width: 1120px; padding: 1.4rem 1.4rem max(1.4rem, env(safe-area-inset-bottom)); border-top: 2px solid rgb(255 194 74 / .88); background: radial-gradient(120% 150% at 50% -20%, rgb(255 176 32 / .17), transparent 62%), linear-gradient(180deg, rgb(var(--record-red)) 0%, rgb(var(--record-red) / .9) 100%); box-shadow: 0 1px 0 rgb(255 240 201 / .18) inset, 0 -14px 34px rgb(179 38 30 / .22); text-align: center; }
+/* The lid sits a shade higher than it did: with the caption gone the foot of the page was
+   still carrying a full hand's width of nothing above the red, which read as a gap rather
+   than as air. The block padding is trimmed and the gap between the name and the production
+   line with it, so the back of the motor comes up close under the painting. */
+.rrf-native-footer { position: relative; display: grid; justify-items: center; gap: .5rem; margin: 0 auto; max-width: 1120px; padding: 1.05rem 1.4rem max(1.15rem, env(safe-area-inset-bottom)); border-top: 2px solid rgb(255 194 74 / .88); background: radial-gradient(120% 150% at 50% -20%, rgb(255 176 32 / .17), transparent 62%), linear-gradient(180deg, rgb(var(--record-red)) 0%, rgb(var(--record-red) / .9) 100%); box-shadow: 0 1px 0 rgb(255 240 201 / .18) inset, 0 -14px 34px rgb(179 38 30 / .22); text-align: center; }
 /* The maker's mark, exactly as it stands over the doors: the bird and the name in the same
    hand, so the top and the bottom of the product are visibly one object. */
 /* The lid carries the name and nothing else of the mark: no bird, no plate, no share — the
