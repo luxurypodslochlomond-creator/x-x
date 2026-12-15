@@ -271,5 +271,43 @@
 // amber-lit instruments and a row of switch lights — all of it catching the same glow as the
 // roof bar. There is a shoulder in shadow in the seat and no face, because the last pass taught
 // the lesson plainly: the trim is the subject, not the man.
-export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/d246b5243156cdd7c4cba06eb4a9f943_generated_image.png';
-export const ROADRUNNER_PAINTING_ALT =   'An oil painting of a custom matte black sixteen-litre V8 cab-over lorry on a wet mountain road at night, leaning toward the right past jagged snow-capped peaks under a deep star-filled sky with a crescent moon — a deep wide slatted grille with a small chrome V8 badge at its lower corner and a stainless bumper insert, a heavy low front axle, twin chrome stacks with heat shimmer, polished deep-dish custom wheels, an amber roof light bar and marker lamps lit, orange flame streaking off the rear wheels along the tarmac, the cab interior visible through the windscreen as custom quilted black leather with a hand-stitched wheel and a brushed metal dash glowing amber, the dark silhouette of a shoulder at the wheel and no face, and a bright blue cartoon roadrunner running flat out in the foreground just ahead of the front bumper.';
+// ── GO SEVENTEEN: SILVER, BADGED, AND HOME — AND CHECKED RATHER THAN ASSUMED ──
+// Brian, 15 December: "silver Alcoa wheels best in world and v8 16 liter scania cowboys know
+// them and normally have badge in front and side can you make sure we're not talking shit...
+// and you sure don't want Loch Lomond in background coolasfuck?"
+//
+// He asked for the facts to be checked, so they were, and three of them are worth writing down
+// because a driver will know them in half a second and will not forgive a picture that doesn't.
+//
+// THE WHEELS. Alcoa's bright finish is Dura-Bright, and it is a surface treatment worked into
+// the alloy rather than a coating on top of it — which is exactly why it does not chip, crack,
+// peel or corrode and never needs polishing. Alcoa also make Dura-Black, which is the black
+// version this motor was wearing for the last few passes; that was not wrong, it was just not
+// what he asked for. She is on bright Dura-Bright now: polished silver, ten-hole, deep dish,
+// machined face, mirror rim lip. The earlier note in this file calling the black ones
+// "Dura-Black" was correct, and this is the other finish of the same wheel.
+//
+// THE BADGE. Scania sell the V8 mark as a part in their own accessories catalogue, and the
+// fitting positions listed for it run to the front grille, the side bar, the side skirt and the
+// door. So a V8 badge on the front and a second low on the cab side is what the real thing
+// looks like, not something invented for a picture. It sits at the lower corner of the grille
+// and low on the door behind the front wheel.
+//
+// THE ENGINE. The DC16 is 16.4 litres of V8 — the biggest production lorry engine there is — and
+// in its top tune it makes around 770 horsepower and 3,700 newton metres. That is why the grille
+// is deep and slatted, the front axle and sump sit low and heavy, and the twin stacks carry heat
+// shimmer. Nothing in that sentence is a boast; it is the specification.
+//
+// What is still NOT on the motor is the griffin and the word Scania, and that promise stands on
+// the conditions page. A V8 is an engine designation and a badge Scania sells over the counter;
+// the crest and the name belong to the people who build the lorry. So the mark we do print on
+// this picture is the bird, and the only letters on her anywhere are V8.
+//
+// AND THE LOCH IS BACK. He asked, and the answer is yes: Loch Lomond is home ground for this
+// product and a Scottish driver reads that water in one glance, where a range of alpine peaks
+// only ever said "mountains somewhere". Still black water reflecting the stars, low wooded
+// islands, heather on the verge, one snow-dusted shoulder of hill — and one moon in the sky,
+// because the pass before this one came back with two and a sky with two moons in it is the
+// quickest way to look like a picture that was not looked at.
+export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/88bee1bc7e6aefc7a2f83dad937043b2_generated_image.png';
+export const ROADRUNNER_PAINTING_ALT =   'An oil painting of a custom matte black sixteen-litre V8 cab-over lorry on a wet loch-side road at night, leaning toward the right, with bright polished silver forged aluminium deep-dish ten-hole wheels, a small chrome V8 badge at the lower corner of the deep slatted grille and a second low on the cab door, a heavy low front axle, twin chrome stacks, an amber roof light bar and marker lamps lit, orange flame streaking off the rear wheels along the tarmac, the cab interior visible through the windscreen as custom quilted black leather with a hand-stitched wheel and a brushed metal dash glowing amber, the dark silhouette of a shoulder at the wheel and no face, a bright blue cartoon roadrunner running flat out in the foreground just ahead of the front bumper, and Loch Lomond behind it — still black water reflecting the stars, low wooded islands, purple-brown heather on the verge, one snow-dusted shoulder of hill, and a single crescent moon in a deep star-filled sky.';
