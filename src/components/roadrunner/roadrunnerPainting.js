@@ -343,5 +343,38 @@
 // looked at. The motor is unchanged underneath it all: matte black, deep slatted grille, V8 low
 // on the front and low on the door, bright Dura-Bright silver ten-hole wheels, twin stacks, no
 // griffin and no manufacturer's name anywhere, because that promise stands on the conditions page.
-export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/62ed80183f5be6acd5a2d7cf7b49ebb7_generated_image.png';
-export const ROADRUNNER_PAINTING_ALT =   'An oil painting of a custom matte black sixteen-litre V8 cab-over lorry running hard up a snow-lined alpine motorway at night, coming toward the viewer and slightly right, with bright polished silver forged aluminium deep-dish ten-hole wheels blurred with speed, a small chrome V8 badge low on the deep slatted grille and a second low on the cab door, a row of amber marker lamps across the roof visor and along the skirts and bumper, a line of red LED lights glowing the length of the chassis rails, twin chrome exhaust stacks throwing thick orange and white flames and embers into the cold air with fire licking back along the rails, a silver curtainsider trailer behind her with a red rail, the windscreen dark tinted with only a faint amber dash glow and no driver, a blue roadrunner running flat out in the foreground just ahead of the front bumper, and the Mont Blanc pass behind — snow walls and white peaks either side, sodium floodlight on wet black tarmac, road spray and motion blur smearing the road backwards, and a single crescent moon in a deep star-filled sky.';
+// ── GO NINETEEN: NO TRAILER, NO CONCRETE, AND THE BIRD OUT OF THE PICTURE ───
+// Brian, 15 December, on the pass before this one: "not sure like concrete at side any part of
+// route fiilasfcuk and why truck looking like skidding bri don't need trailer I think unless you
+// do and roadrunner is error bri think we need logo rethink it am I being a dick?"
+//
+// He is not being a dick. All three were faults and all three were mine.
+//
+// THE TRAILER. He was right, and the answer to "unless you do" is that we do not. A curtainsider
+// behind her turns a custom motor into a fleet unit — the whole picture is about the lorry, and
+// the moment there is a box on the back the eye reads the box. She is a bobtail unit now, short
+// rear frame and the coupling plate bare, which is also the only way the back of the cab is
+// visible at all.
+//
+// THE SIDE OF THE ROAD. The snow walls and the retaining structure read as concrete, and he is
+// right that it killed it — a concrete wall is the one thing you cannot unsee in a picture of a
+// mountain. There is no barrier, no guardrail, no wall and no gallery now: snow on the verge,
+// pines set well back, a bare rock cutting a long way off, and open sky over the peaks.
+//
+// THE SKID. The last pass leaned her over with a fan of spray, which reads as a lorry losing it
+// rather than a lorry shifting. She is square and planted now — wheels in line with the road,
+// water only at the contact patch, and the speed carried entirely by what she is passing: the
+// verge, the pines and the lamps streaking back while the cab, the lights, the flames and the
+// wheels stay razor sharp. Motion is a decision about what stays sharp, not a smear.
+//
+// AND THE BIRD IS OUT OF THE PAINTING. A painted roadrunner running beside a painted lorry was
+// always a sticker that had learned to blend in, and he called it what it was. The bird belongs
+// in the mark, where it is drawn properly and reads at twenty pixels, and not in a picture of a
+// motor. The painting is the motor now, and nothing else.
+//
+// One more thing, caught before it shipped: the pass before this came back with the maker's name
+// in silver across the grille and a guardrail down the side. The grille is blank slats with one
+// small V8 badge, because the griffin and the name belong to the people who build those lorries
+// and that promise is printed on the conditions page.
+export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/3df9aa25fc4908e81e412cecadb68c34_generated_image.png';
+export const ROADRUNNER_PAINTING_ALT =   'An oil painting of a custom matte black sixteen-litre V8 cab-over lorry running hard up an open alpine road at night — a bobtail tractor unit with no trailer, square and planted on the road, coming toward the viewer and slightly right, on bright polished silver forged aluminium deep-dish ten-hole wheels, with a completely blank slatted grille carrying only a small chrome V8 badge low on the corner and a second low on the cab door, a row of amber marker lamps across the roof visor and along the skirts and bumper, a line of red LED lights glowing the length of the chassis rails, twin chrome exhaust stacks throwing thick orange and white flames and embers into the cold air with fire licking back along the rails, the windscreen dark tinted with only a faint amber dash glow and no driver, and the Mont Blanc pass around her — snow on the verges, snow-dusted pines set well back, no barrier or wall anywhere beside the road, distant snow-capped peaks, sodium glow on wet black tarmac with the verge and the pines streaking back in soft blur behind her, and a single crescent moon in a deep star-filled sky.';
