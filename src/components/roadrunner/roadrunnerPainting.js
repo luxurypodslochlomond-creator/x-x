@@ -49,6 +49,32 @@
 // the matte black, the single amber coachline, the one roof light and the snow are all go
 // five's, because those were right the first time.
 //
+// ── GO ELEVEN: THE RIGHT KIT, AND A MAN IN IT ──────────────────────────────
+// Brian, 15 December: "what are best custom black stealth alloys bro and tyres best in world…
+// could we go further… can we get ROADRUNNER19 on number plate… should anything be inside…
+// so no cowboy will laugh and think we're coolasfuck."
+//
+// He asked the right question, and the answer is a real answer rather than a taste: the black
+// stealth alloy in this trade is Alcoa Dura-Black — forged aluminium, hub-piloted ten-hole,
+// matte finish that is a finish and not a paint, which is why it survives a pressure washer and
+// six winters. The tyre that goes with it on long-haul work is the Michelin X Line Energy, or
+// Continental's Conti EcoPlus if the fuel figures matter more than the mileage. So the motor
+// wears black forged ten-hole alloys with the machined lip and black nuts, on premium
+// low-profile rubber with a fine ribbed tread. No chrome wheels, because chrome is the thing a
+// man who has never owned a lorry thinks looks expensive.
+//
+// The plate carries ROADRUNNER19 on the front bumper — the name of the motor, said the way a
+// man names one.
+//
+// And there is somebody inside it. That was the note that made the picture honest: an empty cab
+// is a show truck, and this product is for the man in the seat. So through the windscreen there
+// is a driver in a flat cap with one hand on the wheel, the dash lit amber, a paper cup in the
+// holder and a coat on the passenger side. Nothing staged, nothing funny — a cowboy laughs at a
+// lorry dressed as a toy, and he does not laugh at a working cab.
+//
+// Still no badge anywhere: the griffin and the iron mark belong to the people who build those
+// lorries, and that promise is on the conditions page.
+//
 // ── GO TEN: THE PICTURE MOVES ──────────────────────────────────────────────
 // Brian, 15 December, on go nine: "getting there, it looks static bro… can feel as if fast as
 // fuck… best custom coolasfuck, cowboys be impressed."
@@ -120,5 +146,5 @@
 // https://media.base44.com/images/public/6889f31e76713b9cd47e043c/5531699b68eb970086c8a47b0659bc92_generated_image.png
 // https://media.base44.com/images/public/6889f31e76713b9cd47e043c/af7da80c0b6a8c8a02d4495f5cee9fbe_generated_image.png
 // https://media.base44.com/images/public/6889f31e76713b9cd47e043c/0124e38a411156f170fca097689235fc_generated_image.png
-export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/dad85037ec0b87ac47a746f4c004bbf6_generated_image.png';
-export const ROADRUNNER_PAINTING_ALT = 'A dynamic oil painting of a custom stealth-black cab-over lorry at speed on a wet single-track road along Loch Lomond at blue hour — headlamps blazing and raking the road, the amber lamp bar and marker lamps lit and trailing streaks, deep-dish polished alloy wheels spinning into a blur, twin chrome stacks blasting exhaust, the road smeared into streaks with spray thrown up off the tyres, one thin amber coachline and a restrained ghost graphic on the flank — with a grinning cartoon roadrunner sprinting flat out ahead of it, the loch, heather and snow-dusted hills dragged into motion behind.';
+export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/33e45ddeda09d9aab34286d2cc09d7f8_generated_image.png';
+export const ROADRUNNER_PAINTING_ALT = 'A dynamic oil painting of a custom stealth-black cab-over lorry at speed on a wet road beside Loch Lomond at blue hour — matte black forged ten-hole truck alloys with a machined lip on premium low-profile tyres, the front number plate reading ROADRUNNER19, headlamps blazing and the amber marker lamps lit and streaking, a driver in a flat cap visible through the windscreen with a paper cup on the lit dash, twin chrome stacks blasting exhaust, spray thrown up off the tyres, the loch and snow-dusted hills dragged into motion behind — with a grinning cartoon roadrunner sprinting flat out ahead of it.';
