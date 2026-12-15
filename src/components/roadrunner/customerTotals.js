@@ -18,6 +18,17 @@ export const isLate = (invoice, today = todayKey()) => {
   return due < today;
 };
 
+// How far past its own date a ticket is, in whole days. Only ever asked of one that is
+// already late, so it answers 0 for anything that is not: a ticket with no date, a paid
+// one, a draft that has not gone anywhere.
+export const daysLate = (invoice, today = todayKey()) => {
+  if (!isLate(invoice, today)) return 0;
+  const due = new Date(`${String(invoice.due_on).slice(0, 10)}T00:00:00`);
+  const now = new Date(`${today}T00:00:00`);
+  if (Number.isNaN(due.getTime()) || Number.isNaN(now.getTime())) return 0;
+  return Math.max(0, Math.round((now - due) / 86400000));
+};
+
 const byDate = (a, b) => String(a.issued_on || '').localeCompare(String(b.issued_on || ''));
 
 export function customerTotals(invoices) {

@@ -19,8 +19,11 @@ import { keepDraft, readDraft, dropDraft } from '@/components/roadrunner/draftKe
 // The book is kept on this device, not on a server behind a sign-in. See bookStore.js.
 import { book } from '@/components/roadrunner/bookStore';
 import StatementDesk from '@/components/roadrunner/StatementDesk';
+import { isLate, daysLate } from '@/components/roadrunner/customerTotals';
 
-const statusTone = { draft: '#6E6884', sent: '#4E8FD8', paid: '#5FB894' };
+// 'late' is not a status — it is a ticket that has gone out and not come back. It wears
+// the record's ember so it can never be mistaken for one of the three states it sits beside.
+const statusTone = { draft: '#6E6884', sent: '#4E8FD8', paid: '#5FB894', late: '#E2602A' };
 
 // ── WHAT COUNTS AS A CHANGE ──
 // Everything printed on the ticket, and nothing that is not. Comparing the stored
@@ -363,6 +366,18 @@ export default function AdminRoadrunnerInvoices() {
                         {invoice.invoice_number}
                       </span>
                       <span style={chip(invoice.status)}>{t(invoice.status || 'draft')}</span>
+                      {/* ── THE ONE THING A MAN OPENS THE BOOK TO FIND OUT ──
+                          The book said what a ticket was worth and when it was issued, and
+                          never said which of them had gone out and not come back. Only a
+                          ticket that has actually been sent can be late: a draft with an old
+                          date on it is unfinished, not owed. */}
+                      {invoice.status === 'sent' && isLate(invoice) ? (
+                        <span style={chip('late')}>
+                          {daysLate(invoice) === 1
+                            ? t('1 day late')
+                            : t('{count} days late', { count: daysLate(invoice) })}
+                        </span>
+                      ) : null}
                     </div>
                     <div style={{ fontSize: narrow ? 15 : 14.5, marginTop: 5, fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                       {invoice.customer_name || t('No customer yet')}

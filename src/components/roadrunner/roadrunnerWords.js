@@ -10,6 +10,7 @@ const words = [
   'Saved. The version you replaced is kept whole, underneath the ticket.',
   'Saved to the book. Download the PDF, or send it on.',
   'draft', 'sent', 'paid', 'out there', 'drafts', 'No customer yet',
+  '1 day late', '{count} days late',
   '{count} jobs · issued {date}', 'Edit', 'Delete', 'Keep',
   'invoice number', 'their ref', 'PO or job no.', 'issued', 'due', 'customer', 'who owes it',
   'their email', 'vat %', 'status', 'Draft', 'Sent', 'Paid', 'billing address',
