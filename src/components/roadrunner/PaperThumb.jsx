@@ -26,6 +26,8 @@ export default function PaperThumb({ doc }) {
     };
   }, [doc?.file_uri, isImage]);
 
+  // The whole sheet, never a crop of its middle: a docket trimmed to a tile is a docket
+  // you cannot recognise, and recognising it is the only job this small picture has.
   if (isImage && url) {
     return (
       <img
@@ -34,9 +36,9 @@ export default function PaperThumb({ doc }) {
         style={{
           width: 44,
           height: 54,
-          objectFit: 'cover',
+          objectFit: 'contain',
           flexShrink: 0,
-          background: RR.ink,
+          background: '#FFFFFF',
           border: `3px solid ${RR.paper}`,
           boxShadow: '0 1px 3px rgba(0,0,0,0.4)',
         }}

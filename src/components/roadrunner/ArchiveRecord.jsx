@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import { base44 } from '@/api/base44Client';
 import { ChevronDown } from 'lucide-react';
 import { RR } from './roadrunnerBrand';
 import { condensed, mono } from './roadrunnerUi';
 import { money } from './invoiceTotals';
 import { dateOf } from './InvoiceSheet';
+import PaperViewer from './PaperViewer';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
 const statusTone = { draft: '#6E6884', sent: '#4E8FD8', paid: '#5FB894' };
@@ -38,19 +38,15 @@ const stamp = (when) => {
 export default function ArchiveRecord({ invoice, revisions, narrow }) {
   const { t } = useRoadrunnerLanguage();
   const [open, setOpen] = useState(false);
+  const [viewing, setViewing] = useState(null);
 
   const papers = invoice.documents || [];
   const jobs = invoice.jobs || [];
   const kept = revisions || [];
 
-  const openPaper = async (doc) => {
-    const tab = window.open('', '_blank');
-    const { signed_url } = await base44.integrations.Core.CreateFileSignedUrl({ file_uri: doc.file_uri });
-    if (tab) {
-      tab.opener = null;
-      tab.location.replace(signed_url);
-    }
-  };
+  // The drawer shows the paper itself rather than sending it to a second tab — which on a
+  // phone is either blocked outright or opens somewhere he then has to go and find.
+  const openPaper = (doc) => setViewing(doc);
 
   const keepLine = [
     papers.length ? t(papers.length === 1 ? '1 paper' : '{n} papers', { n: papers.length }) : null,
@@ -180,6 +176,10 @@ export default function ArchiveRecord({ invoice, revisions, narrow }) {
             </div>
           ) : null}
         </div>
+      ) : null}
+
+      {viewing ? (
+        <PaperViewer doc={viewing} invoice={invoice} onClose={() => setViewing(null)} />
       ) : null}
     </div>
   );

@@ -6,6 +6,7 @@ import { condensed, mono } from './roadrunnerUi';
 import { CameraMark, ClipMark, LoadMark, OfficeMark, PaperMark } from './RoadrunnerMarks';
 import SignButton from './SignButton';
 import PaperThumb from './PaperThumb';
+import PaperViewer from './PaperViewer';
 import PaperHelp from './PaperHelp';
 import PapersRead from './PapersRead';
 import { addPapers, namesOn, tidyPapers, paperKind } from './papers';
@@ -64,6 +65,7 @@ export default function InvoiceDocuments({ documents, onChange, invoice, jobs = 
   const [note, setNote] = useState('');
   const [helpFor, setHelpFor] = useState(null);
   const [readOpen, setReadOpen] = useState(false);
+  const [viewing, setViewing] = useState(null);
 
   const papers = tidyPapers(documents);
   const newestFirst = [...papers].reverse();
@@ -113,14 +115,9 @@ export default function InvoiceDocuments({ documents, onChange, invoice, jobs = 
     }
   };
 
-  const open = async (doc) => {
-    const tab = window.open('', '_blank');
-    const { signed_url } = await base44.integrations.Core.CreateFileSignedUrl({ file_uri: doc.file_uri });
-    if (tab) {
-      tab.opener = null;
-      tab.location.replace(signed_url);
-    }
-  };
+  // Held up in the book itself rather than sent to a second tab. A popup blocker on a
+  // phone at a gate is the difference between reading the POD and going back to hunting.
+  const open = (doc) => setViewing(doc);
 
   const remove = (doc) => {
     if (helpFor === doc) setHelpFor(null);
@@ -365,6 +362,10 @@ export default function InvoiceDocuments({ documents, onChange, invoice, jobs = 
           onSort={onSort}
           onClose={() => setReadOpen(false)}
         />
+      ) : null}
+
+      {viewing ? (
+        <PaperViewer doc={viewing} invoice={invoice} onClose={() => setViewing(null)} />
       ) : null}
     </div>
   );
