@@ -1,6 +1,7 @@
 import React, { Suspense, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import useTruckHorn from '@/hooks/useTruckHorn';
+import useRoadrunnerBeep from '@/hooks/useRoadrunnerBeep';
 import { ShareMark } from '@/components/roadrunner/RoadrunnerMarks';
 import RoadrunnerShare from '@/components/roadrunner/RoadrunnerShare';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
@@ -23,15 +24,24 @@ const LanguageButton = React.lazy(() => import('@/components/shared/LanguageButt
 export default function RoadrunnerPaintedHeader({ title = false, current }) {
   const { t } = useRoadrunnerLanguage();
   const honk = useTruckHorn();
+  const beep = useRoadrunnerBeep();
   const { pathname } = useLocation();
   const [shareOpen, setShareOpen] = useState(false);
   const Name = title ? 'h1' : 'span';
   return (
     <header className="rrf-yard-head">
       <div className="rrf-native-header">
-        <Link to="/roadrunner" className={title ? 'rrf-identity rrf-identity-yard' : 'rrf-identity'} aria-label="Roadrunner">
-          <svg width="34" height="27" viewBox={birdViewBox} aria-hidden="true"><RoadrunnerBird plumage /></svg>
-          <div className="rrf-identity-words">
+        {/* ── THE BIRD IS THE ONE THAT SPEAKS ────────────────────────────────────
+            Brian, 15 December: "should be sound of road runner beep beep haha". It is not the
+            horn that says it — the horn is a real horn and stays one. The bird says it, which
+            is the only place it could honestly come from: tap the bird in the sign and it
+            answers, meep meep. The name beside it is still the way home, so a thumb that meant
+            to go back to the yard lands there, and a thumb that was only curious gets a grin. */}
+        <div className={title ? 'rrf-identity rrf-identity-yard' : 'rrf-identity'}>
+          <button type="button" onClick={beep} className="rrf-bird" aria-label={t('Give the bird a tap')} title={t('Give the bird a tap')}>
+            <svg width="34" height="27" viewBox={birdViewBox} aria-hidden="true"><RoadrunnerBird plumage /></svg>
+          </button>
+          <Link to="/roadrunner" className="rrf-identity-words" aria-label="Roadrunner">
             <Name className="rrf-western rrf-wordmark">{t('Roadrunner')}</Name>
             {/* ── THE STRAPLINE IS ONE WORD, AND IT IS THE NAME'S OTHER HALF ───────
                 Brian, 15 December: "our tagline isn't what it is it's ROADRUNNER :
@@ -43,8 +53,8 @@ export default function RoadrunnerPaintedHeader({ title = false, current }) {
                 It stays on the yard alone, because a strapline repeated on every page
                 stops being a strapline and becomes furniture. */}
             {title ? <span className="rrf-tagline">{t('intelligence')}</span> : null}
-          </div>
-        </Link>
+          </Link>
+        </div>
         <div className="rrf-header-controls">
           <button type="button" onClick={honk} aria-label={t('Honk the horn')} title={t('Give it a honk')} className="rrf-horn">
             <svg width="23" height="23" viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h7l7-5v14l-7-5H4zM8 16v5h4v-4M22 10q4 4 0 8M22 6l2-2M22 22l2 2" /></svg>
