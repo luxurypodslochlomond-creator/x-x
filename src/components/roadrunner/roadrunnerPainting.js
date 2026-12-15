@@ -49,6 +49,30 @@
 // the matte black, the single amber coachline, the one roof light and the snow are all go
 // five's, because those were right the first time.
 //
+// ── GO TWELVE: SHE DRIVES RIGHT, AND THE BIRD IS THE RIGHT BIRD ─────────────
+// Brian, 15 December: "can Shania be driving right if screen bro not pointing left and can
+// roadrunner with flames come round behind it and you sure roadrunner is right colour bro is
+// it coolasfuck flugel style bro?"
+//
+// Three things, and the second one was a real fault.
+//
+// The motor is called Shania, and she was pointing the wrong way across the page. A reader
+// scans left to right, so a lorry facing left reads as going backwards out of the picture.
+// She travels left to right now, which is also how the whole book reads.
+//
+// The bird was blue. That is the Looney Tunes bird — a joke animal drawn in 1949 — and it is
+// not what a roadrunner is. The real greater roadrunner is sandy ochre with dark streak bars
+// down its back, a shaggy black crest, a bright yellow eye with a patch of blue and red bare
+// skin behind it, and a long white-tipped tail. Painted in the cartoon blue it looked like a
+// logo borrowed off a cereal box, which is exactly the thing a man would laugh at. So it is
+// the real bird now, in the real colours.
+//
+// And it is not painted like a photograph of a bird, because a photograph of a bird beside a
+// painted lorry looks like two pictures stapled together. It is a flat screen-print mark: thick
+// black contour, three or four flat blocks of colour, no feather texture, no gradients — a
+// poster bird, cut out and stuck onto the canvas, coming round the lorry with flat flames
+// trailing off its heels. Bold enough to carry the corner, honest enough not to be a mascot.
+//
 // ── GO ELEVEN: THE RIGHT KIT, AND A MAN IN IT ──────────────────────────────
 // Brian, 15 December: "what are best custom black stealth alloys bro and tyres best in world…
 // could we go further… can we get ROADRUNNER19 on number plate… should anything be inside…
@@ -146,5 +170,5 @@
 // https://media.base44.com/images/public/6889f31e76713b9cd47e043c/5531699b68eb970086c8a47b0659bc92_generated_image.png
 // https://media.base44.com/images/public/6889f31e76713b9cd47e043c/af7da80c0b6a8c8a02d4495f5cee9fbe_generated_image.png
 // https://media.base44.com/images/public/6889f31e76713b9cd47e043c/0124e38a411156f170fca097689235fc_generated_image.png
-export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/33e45ddeda09d9aab34286d2cc09d7f8_generated_image.png';
-export const ROADRUNNER_PAINTING_ALT = 'A dynamic oil painting of a custom stealth-black cab-over lorry at speed on a wet road beside Loch Lomond at blue hour — matte black forged ten-hole truck alloys with a machined lip on premium low-profile tyres, the front number plate reading ROADRUNNER19, headlamps blazing and the amber marker lamps lit and streaking, a driver in a flat cap visible through the windscreen with a paper cup on the lit dash, twin chrome stacks blasting exhaust, spray thrown up off the tyres, the loch and snow-dusted hills dragged into motion behind — with a grinning cartoon roadrunner sprinting flat out ahead of it.';
+export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/06f1e5461ebdc89a5915379f0f89a446_generated_image.png';
+export const ROADRUNNER_PAINTING_ALT = 'A dynamic oil painting of a custom stealth-black cab-over lorry driving left to right on a wet road beside Loch Lomond at blue hour — matte black forged ten-hole truck alloys with a machined lip on premium low-profile tyres, the front number plate reading ROADRUNNER19, headlamps blazing and the amber marker lamps lit, a driver in a flat cap visible through the windscreen with a paper cup on the lit dash, and a flat poster-style roadrunner in its true colours — sandy ochre body, dark streak bars, black crest, yellow eye with the blue and red patch behind it, white-tipped tail — bursting round the lorry with flat orange flames trailing off its heels, the loch and snow-dusted hills dragged into motion behind.';

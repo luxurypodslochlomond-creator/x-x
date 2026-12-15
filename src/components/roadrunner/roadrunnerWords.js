@@ -125,7 +125,7 @@ const words = [
   // The painting's own description, kept here so the alt text is translated with the rest
   // of the page. It replaces the old oxblood-truck line, which described a painting that
   // has been painted over twice since.
-  'A dynamic oil painting of a custom stealth-black cab-over lorry at speed on a wet road beside Loch Lomond at blue hour — matte black forged ten-hole truck alloys with a machined lip on premium low-profile tyres, the front number plate reading ROADRUNNER19, headlamps blazing and the amber marker lamps lit and streaking, a driver in a flat cap visible through the windscreen with a paper cup on the lit dash, twin chrome stacks blasting exhaust, spray thrown up off the tyres, the loch and snow-dusted hills dragged into motion behind — with a grinning cartoon roadrunner sprinting flat out ahead of it.',
+  'A dynamic oil painting of a custom stealth-black cab-over lorry driving left to right on a wet road beside Loch Lomond at blue hour — matte black forged ten-hole truck alloys with a machined lip on premium low-profile tyres, the front number plate reading ROADRUNNER19, headlamps blazing and the amber marker lamps lit, a driver in a flat cap visible through the windscreen with a paper cup on the lit dash, and a flat poster-style roadrunner in its true colours — sandy ochre body, dark streak bars, black crest, yellow eye with the blue and red patch behind it, white-tipped tail — bursting round the lorry with flat orange flames trailing off its heels, the loch and snow-dusted hills dragged into motion behind.',
   '{amount} late', '{n} draft',
   '{number} was still open on this phone. It never reached the book.',
   // The empty drawer, which used to open on three zeros and a dead search box.
