@@ -309,5 +309,39 @@
 // islands, heather on the verge, one snow-dusted shoulder of hill — and one moon in the sky,
 // because the pass before this one came back with two and a sky with two moons in it is the
 // quickest way to look like a picture that was not looked at.
-export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/88bee1bc7e6aefc7a2f83dad937043b2_generated_image.png';
-export const ROADRUNNER_PAINTING_ALT =   'An oil painting of a custom matte black sixteen-litre V8 cab-over lorry on a wet loch-side road at night, leaning toward the right, with bright polished silver forged aluminium deep-dish ten-hole wheels, a small chrome V8 badge at the lower corner of the deep slatted grille and a second low on the cab door, a heavy low front axle, twin chrome stacks, an amber roof light bar and marker lamps lit, orange flame streaking off the rear wheels along the tarmac, the cab interior visible through the windscreen as custom quilted black leather with a hand-stitched wheel and a brushed metal dash glowing amber, the dark silhouette of a shoulder at the wheel and no face, a bright blue cartoon roadrunner running flat out in the foreground just ahead of the front bumper, and Loch Lomond behind it — still black water reflecting the stars, low wooded islands, purple-brown heather on the verge, one snow-dusted shoulder of hill, and a single crescent moon in a deep star-filled sky.';
+// ── GO EIGHTEEN: JAMES'S OWN MOTOR, AND THE PASS HE LOVES ───────────────────
+// Brian, 15 December, with six photographs of a real lorry in a Tesco yard at half two in the
+// morning: "cowboy loves going through Mont Blanc aosta... calls it snow white motorway... think
+// we could blow his mind", and then the three things that were actually wrong — "anything missed
+// in details", "you sure roadrunner looks faster than scania", "flames seem to disappear".
+//
+// All three were fair, and the photographs answered the first one on their own. A working
+// next-generation black Scania at night is not a black shape: it is a black shape wearing LIGHT.
+// A row of amber markers across the roof visor. Another row along the skirts and under the
+// bumper. A line of red LEDs running the whole length of the chassis rails, which is the thing
+// that makes a motor read as somebody's pride rather than a fleet unit. And behind it a silver
+// curtainsider with a red rail, because that is what he actually pulls. None of that was in the
+// picture. It is now.
+//
+// THE FLAMES. They were the first thing asked for on the very first pass and the first thing
+// lost by the fifteenth: what was left was a smear off the rear wheels that read as dirt. So
+// they are back where a V8 actually puts them — tearing up off the stacks and licking back
+// along the rails — thick, hot, orange-white, painted rather than airbrushed. A lorry with fire
+// coming off her reads as a thing that is working, which is the whole argument of the product.
+//
+// THE SPEED. He is right that she did not look fast; she looked parked and well lit. Motion is
+// not a special effect, it is a decision about what stays sharp: the cab and the badge and the
+// bird stay sharp, and everything she is passing — the tarmac, the snow banks, the sodium
+// lights — is smeared back along the direction of travel. A picture where the ground moves and
+// the subject does not reads faster than any speed line ever drawn.
+//
+// AND THE ROAD IS THE MONT BLANC RUN, because that is where he goes and it is the one place on
+// earth a driver describes with a name he made up himself: the snow white motorway. So the loch
+// is gone — not because it was wrong, but because a man's own road beats a good background every
+// time — and in its place the snow walls, the white peaks, the sodium glow on wet black tarmac,
+// and one crescent moon, because two moons is the quickest way to look like a picture nobody
+// looked at. The motor is unchanged underneath it all: matte black, deep slatted grille, V8 low
+// on the front and low on the door, bright Dura-Bright silver ten-hole wheels, twin stacks, no
+// griffin and no manufacturer's name anywhere, because that promise stands on the conditions page.
+export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/62ed80183f5be6acd5a2d7cf7b49ebb7_generated_image.png';
+export const ROADRUNNER_PAINTING_ALT =   'An oil painting of a custom matte black sixteen-litre V8 cab-over lorry running hard up a snow-lined alpine motorway at night, coming toward the viewer and slightly right, with bright polished silver forged aluminium deep-dish ten-hole wheels blurred with speed, a small chrome V8 badge low on the deep slatted grille and a second low on the cab door, a row of amber marker lamps across the roof visor and along the skirts and bumper, a line of red LED lights glowing the length of the chassis rails, twin chrome exhaust stacks throwing thick orange and white flames and embers into the cold air with fire licking back along the rails, a silver curtainsider trailer behind her with a red rail, the windscreen dark tinted with only a faint amber dash glow and no driver, a blue roadrunner running flat out in the foreground just ahead of the front bumper, and the Mont Blanc pass behind — snow walls and white peaks either side, sodium floodlight on wet black tarmac, road spray and motion blur smearing the road backwards, and a single crescent moon in a deep star-filled sky.';
