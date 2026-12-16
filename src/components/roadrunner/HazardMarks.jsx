@@ -1,6 +1,6 @@
 import React from 'react';
 
-// ── FOUR MARKS DRAWN FOR THE PLATE, NOT BORROWED ─────────────────────────────
+// ── FIVE MARKS DRAWN FOR THE PLATE, NOT BORROWED ─────────────────────────────
 // The hazards plate had an exclamation mark on it, four times over. That is a symbol off a
 // shelf: the same one on a fuse box, a battery charger and a bag of screws, and it says
 // "something" rather than saying which something. A man at a border is not being warned that
@@ -82,10 +82,24 @@ const DialMark = ({ size = 22, color = 'currentColor' }) => frame(size, color, (
   </>
 ));
 
+// The tunnel — the mouth of it in the rock, with one lamp burning over the bore. Gill's mark:
+// a gate you can see through, which is exactly why a man drives at it believing there is
+// nothing to clear. The lamp is the whole point of the drawing — somebody is in there, and
+// they decide when you go.
+const TunnelMark = ({ size = 22, color = 'currentColor' }) => frame(size, color, (
+  <>
+    <path d="M2.6 20.6h18.8" />
+    <path d="M6.2 20.6V11.6a5.8 5.8 0 0 1 11.6 0v9" />
+    <path d="M9.4 20.6v-8.8a2.6 2.6 0 0 1 5.2 0v8.8" />
+    <circle cx="12" cy="8.2" r="0.85" fill="currentColor" stroke="none" />
+  </>
+));
+
 export const HAZARD_MARKS = {
   gate: GateMark,
   note: NoteMark,
   plate: PlateMark,
+  tunnel: TunnelMark,
   dial: DialMark,
 };
 

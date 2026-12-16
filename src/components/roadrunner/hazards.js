@@ -4,7 +4,7 @@
 // and hold a POD, and it has never once told a man what will stop the wagon before it is
 // anywhere near the customer.
 //
-// So these are the four that actually do stop it, in the order a border meets them. Not a
+// So these are the five that actually do stop it, in the order a border meets them. Not a
 // customs manual, and deliberately not one: a manual goes out of date the week it is printed
 // and this book would then be confidently wrong, which is worse than being plainly partial.
 // Each hazard is one tap, one plain paragraph, no form and nothing typed — a man reading this
@@ -14,12 +14,14 @@
 // the words a form uses. The whole plate is translated like the rest of the yard: the strings
 // below are also listed in roadrunnerWords, which is what carries them into every tongue.
 //
-// ── THE FOUR ARE ONE THING, AND NOW THEY SAY SO ──────────────────────────────
+// ── THE FIVE ARE ONE THING, AND NOW THEY SAY SO ──────────────────────────────
 // Brian, 16 December: "are the hazards connected beyond cowboy mycelium?" They were four
 // separate rows, which is how a manual lists them and not how a border meets them. Each one
 // now carries the mark drawn for it (see HazardMarks) and the thread to the next: the T1 pulls
-// the CMR in with it, the CMR carries a box for the ADR, the ADR routes and times the day, and
-// a wagon held at a border spends the hours standing still — which pulls the T1 back round.
+// the CMR in with it, the CMR carries a box for the ADR, the ADR is timed by the tunnel before
+// anything else, a hold at a tunnel mouth spends the day's hours standing still, and the hours
+// pull the T1 back round. Five, and it is a ring, which is why a man who fixes four of them
+// still gets stopped by the fifth.
 // The ring is not decoration. It is the reason a man who fixes one and not the others still
 // gets stopped, and saying it out loud is the whole of the intelligence here.
 export const HAZARDS = [
@@ -52,9 +54,29 @@ export const HAZARDS = [
     short: 'if it is classed, it is checked',
     line:
       'Anything classed as dangerous travels under ADR: the orange plates on the wagon, the certificate in the cab, and a route that can be read by whoever stops you. The load does not change the law. The law changes how the load travels.',
+    ties: ['tunnel'],
+    thread:
+      'A classed load is timed by the tunnel before it is timed by anything else, so the ADR pulls the tunnel in with it.',
+  },
+  {
+    // ── THE ONE GILL FOUND BY THE FIRE ────────────────────────────────────────
+    // Gill, 16 December, through Brian: "tunnel through Mont Blanc and blasted channel
+    // through mountain, zero checkpoint". She had put her finger on the gap in the plate, and
+    // it is the gap that catches men out: a tunnel is a border crossing with nothing in the
+    // middle of it to stop at, so it reads as no checkpoint at all. It is the opposite. The
+    // check is at the mouth, before the wagon is inside, it is run by the tunnel and not by
+    // the two countries at either end, and it moves the classed loads in its own convoys at
+    // its own hours. Mont Blanc, Fréjus, the Gotthard, the Channel: same shape, five
+    // different control rooms.
+    key: 'tunnel',
+    mark: 'tunnel',
+    title: 'the tunnel',
+    short: 'the checkpoint with no border post in it',
+    line:
+      'Mont Blanc, Fréjus, the Gotthard, the Channel: a tunnel is a gate with its own control room and its own list. There is nothing to stop at in the middle of a mountain — the check is at the mouth, before you are in it, and the classed loads go through in convoys at the hours the tunnel keeps, not the hours you kept. Turning up is not the same as getting through.',
     ties: ['hours'],
     thread:
-      'A classed load is routed and timed by its own rules, so the ADR pulls the hours in with it.',
+      'A tunnel runs its loads in its own convoys, so a hold at the mouth spends the day’s hours standing still — and the tunnel pulls the hours in with it.',
   },
   {
     key: 'hours',

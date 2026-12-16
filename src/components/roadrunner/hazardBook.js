@@ -35,6 +35,10 @@ const MEETS = {
   t1: /\bt1\b|\bmrn\b|transit|declaration|customs/i,
   cmr: /\bcmr\b|consignment/i,
   adr: /\badr\b|dangerous|class\s?\d|un\s?\d{4}|flammable|corrosive|toxic|hazardous/i,
+  // A load that names its tunnel is a load whose day is not its own. Matched on the names a
+  // man actually types on a job — "via Mont Blanc", "Channel" — because those are the words
+  // that will be sitting in his own paperwork when the plate reads it.
+  tunnel: /\btunnel\b|mont blanc|fr[eé]jus|gotthard|channel/i,
 };
 
 const words = (parts) => parts.filter(Boolean).join(' · ');
@@ -86,6 +90,7 @@ export const readTheBook = () => {
     const t1 = meets('t1');
     const cmr = meets('cmr');
     const adr = meets('adr');
+    const tunnel = meets('tunnel');
 
     // ── THE LOAD THAT ACTUALLY GETS STOPPED ──────────────────────────────────
     // Not a count of T1s and a count of CMRs: the one that costs a morning is the load with a
@@ -97,6 +102,7 @@ export const readTheBook = () => {
     rows.t1 = { count: t1.length, gap };
     rows.cmr = { count: cmr.length, gap: 0 };
     rows.adr = { count: adr.length, gap: 0 };
+    rows.tunnel = { count: tunnel.length, gap: 0 };
   }
 
   // ── THE HOURS ARE ONLY READ IF HE HAS ACTUALLY WRITTEN SOME ────────────────

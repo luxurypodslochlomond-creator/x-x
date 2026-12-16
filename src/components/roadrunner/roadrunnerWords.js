@@ -194,7 +194,13 @@ const words = [
   // round, which is how a border actually goes. Listed here so the ring reads in every tongue.
   'A declaration with no note behind it is a load nobody can prove was carried, so the T1 pulls the CMR in with it.',
   'The note has a box on it for dangerous goods, so a classed load pulls the ADR in with it.',
-  'A classed load is routed and timed by its own rules, so the ADR pulls the hours in with it.',
+  'A classed load is timed by the tunnel before it is timed by anything else, so the ADR pulls the tunnel in with it.',
+  // ── THE FIFTH: GILL'S TUNNEL ──
+  // Found by the fire on 16 December: a tunnel is a border crossing with no checkpoint in the
+  // middle of it, which is why men drive at one believing there is nothing to clear.
+  'the tunnel', 'the checkpoint with no border post in it',
+  'Mont Blanc, Fréjus, the Gotthard, the Channel: a tunnel is a gate with its own control room and its own list. There is nothing to stop at in the middle of a mountain — the check is at the mouth, before you are in it, and the classed loads go through in convoys at the hours the tunnel keeps, not the hours you kept. Turning up is not the same as getting through.',
+  'A tunnel runs its loads in its own convoys, so a hold at the mouth spends the day’s hours standing still — and the tunnel pulls the hours in with it.',
   'A wagon held at a border spends the day’s hours standing still, so the hours pull the T1 in with it.',
   'Nothing on this plate is typed in, measured or sent anywhere. It reads the loads already in your own book on this phone and answers from them, and nothing leaves the phone: no account, no signal, no tracking, and it works the same in aeroplane mode.',
   // ── THE PLATE, READ AGAINST HIS OWN BOOK ──
