@@ -13,34 +13,59 @@
 // Every line is written to be read in the cab, so the titles are the words a driver says, not
 // the words a form uses. The whole plate is translated like the rest of the yard: the strings
 // below are also listed in roadrunnerWords, which is what carries them into every tongue.
+//
+// ── THE FOUR ARE ONE THING, AND NOW THEY SAY SO ──────────────────────────────
+// Brian, 16 December: "are the hazards connected beyond cowboy mycelium?" They were four
+// separate rows, which is how a manual lists them and not how a border meets them. Each one
+// now carries the mark drawn for it (see HazardMarks) and the thread to the next: the T1 pulls
+// the CMR in with it, the CMR carries a box for the ADR, the ADR routes and times the day, and
+// a wagon held at a border spends the hours standing still — which pulls the T1 back round.
+// The ring is not decoration. It is the reason a man who fixes one and not the others still
+// gets stopped, and saying it out loud is the whole of the intelligence here.
 export const HAZARDS = [
   {
     key: 't1',
+    mark: 'gate',
     title: 'the T1',
     short: 'no declaration, no crossing',
     line:
       'The customs declaration, and the MRN is its number. It is the load’s permission to move. A wagon at a border without one is not late — it is stopped, and the load sits on your trailer while it waits.',
+    ties: ['cmr'],
+    thread:
+      'A declaration with no note behind it is a load nobody can prove was carried, so the T1 pulls the CMR in with it.',
   },
   {
     key: 'cmr',
+    mark: 'note',
     title: 'the CMR',
     short: 'the note that proves the load',
     line:
       'The consignment note, stamped at both ends. The border reads it and the customer pays against it, so a CMR that never came back is a POD that never came back, and a POD that never came back is money that never lands.',
+    ties: ['adr'],
+    thread:
+      'The note has a box on it for dangerous goods, so a classed load pulls the ADR in with it.',
   },
   {
     key: 'adr',
+    mark: 'plate',
     title: 'the ADR',
     short: 'if it is classed, it is checked',
     line:
       'Anything classed as dangerous travels under ADR: the orange plates on the wagon, the certificate in the cab, and a route that can be read by whoever stops you. The load does not change the law. The law changes how the load travels.',
+    ties: ['hours'],
+    thread:
+      'A classed load is routed and timed by its own rules, so the ADR pulls the hours in with it.',
   },
   {
     key: 'hours',
+    mark: 'dial',
     title: 'the hours',
     short: 'the one they check at the roadside',
     line:
       'Nobody at the border asks, and the roadside does. The hours are on your own tacho and nowhere else — the readings page adds them up for you and sends them to nobody, which is the whole point of it.',
+    ties: ['t1'],
+    thread:
+      'A wagon held at a border spends the day’s hours standing still, so the hours pull the T1 in with it.',
   },
 ];
 
@@ -52,3 +77,11 @@ export const HAZARD_CLOSE =
   'This is the yard’s reading of the rules, not a customs ruling. Your clearing agent signs it, not us. If we have one of these wrong, tell us and it gets changed.';
 
 export const HAZARD_HEAD = 'what actually stops a wagon at a border, in plain words';
+
+// ── WHAT IT CANNOT DO, SAID ON IT ────────────────────────────────────────────
+// The plate makes no claim that costs anything to keep: it is four paragraphs of text, so it
+// asks for no account, sets nothing on the device, measures nobody, and has nothing to send.
+// Said out loud rather than left as an engineering note, because "we collect nothing" is worth
+// nothing from a yard that does not tell you where the line is.
+export const HAZARD_KEEP =
+  'Nothing on this plate is typed in, measured or sent anywhere. It is a page: no account, no signal, no tracking, and it reads the same with the phone in aeroplane mode.';

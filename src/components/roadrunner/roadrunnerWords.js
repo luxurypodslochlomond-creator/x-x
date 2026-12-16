@@ -190,5 +190,12 @@ const words = [
   'the hours', 'the one they check at the roadside',
   'Nobody at the border asks, and the roadside does. The hours are on your own tacho and nowhere else — the readings page adds them up for you and sends them to nobody, which is the whole point of it.',
   'This is the yard’s reading of the rules, not a customs ruling. Your clearing agent signs it, not us. If we have one of these wrong, tell us and it gets changed.',
+  // The threads: each hazard pulls the next in with it, and the last one pulls the first back
+  // round, which is how a border actually goes. Listed here so the ring reads in every tongue.
+  'A declaration with no note behind it is a load nobody can prove was carried, so the T1 pulls the CMR in with it.',
+  'The note has a box on it for dangerous goods, so a classed load pulls the ADR in with it.',
+  'A classed load is routed and timed by its own rules, so the ADR pulls the hours in with it.',
+  'A wagon held at a border spends the day’s hours standing still, so the hours pull the T1 in with it.',
+  'Nothing on this plate is typed in, measured or sent anywhere. It is a page: no account, no signal, no tracking, and it reads the same with the phone in aeroplane mode.',
 ];
 export default words;

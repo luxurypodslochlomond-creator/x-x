@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
-import { HAZARDS, HAZARD_CLOSE, HAZARD_HEAD } from '@/components/roadrunner/hazards';
+import { HAZARDS, HAZARD_CLOSE, HAZARD_HEAD, HAZARD_KEEP } from '@/components/roadrunner/hazards';
+import { HAZARD_MARKS } from '@/components/roadrunner/HazardMarks';
 import '@/components/roadrunner/roadrunner-hazards.css';
 
 // ── ONE TAP, ONE ANSWER ──────────────────────────────────────────────────────
@@ -24,27 +25,36 @@ export default function HazardsPlate() {
       <ul className="rrf-hazards-list">
         {HAZARDS.map((hazard) => {
           const isOpen = open === hazard.key;
+          const Mark = HAZARD_MARKS[hazard.mark];
+          const openHazard = HAZARDS.find((h) => h.key === open);
+          const isTied = Boolean(openHazard) && openHazard.key !== hazard.key && (openHazard.ties || []).includes(hazard.key);
           return (
             <li key={hazard.key}>
               <button
                 type="button"
-                className="rrf-hazard"
+                className={isTied ? 'rrf-hazard is-tied' : 'rrf-hazard'}
                 aria-expanded={isOpen}
                 onClick={() => setOpen(isOpen ? null : hazard.key)}
               >
-                <span className="rrf-hazard-lamp" aria-hidden="true">!</span>
+                <span className="rrf-hazard-mark" aria-hidden="true"><Mark /></span>
                 <span className="rrf-hazard-words">
                   <span className="rrf-hazard-title">{t(hazard.title)}</span>
                   <span className="rrf-hazard-short">{t(hazard.short)}</span>
                 </span>
                 <span className="rrf-hazard-open" aria-hidden="true">{isOpen ? '−' : '+'}</span>
               </button>
-              {isOpen ? <p className="rrf-hazard-said">{t(hazard.line)}</p> : null}
+              {isOpen ? (
+                <>
+                  <p className="rrf-hazard-said">{t(hazard.line)}</p>
+                  <p className="rrf-hazard-thread">{t(hazard.thread)}</p>
+                </>
+              ) : null}
             </li>
           );
         })}
       </ul>
 
+      <p className="rrf-hazards-keep">{t(HAZARD_KEEP)}</p>
       <p className="rrf-hazards-foot">{t(HAZARD_CLOSE)}</p>
     </section>
   );

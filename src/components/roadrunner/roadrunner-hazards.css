@@ -65,19 +65,35 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.rrf-hazard-lamp {
+/* ── THE MARK, AND WHAT IT DOES WHEN IT IS PULLED IN ──────────────────────────
+   Each hazard carries its own drawn mark instead of the exclamation mark that was on it.
+   Ink at rest. Ember when the row is open. And when the open row names this one as the thing
+   it drags in with it, the mark comes up to ember too — so the ring between the four is
+   visible without drawing a diagram of arrows, and nothing moves to say it. */
+.rrf-hazard-mark {
   display: grid;
   place-items: center;
   flex: 0 0 auto;
-  width: 18px;
-  height: 18px;
-  border-radius: 2px;
-  background: rgb(var(--rr-ember));
-  color: #fff;
-  font-family: var(--font-record-ui);
-  font-size: 0.68rem;
-  font-weight: 800;
-  line-height: 1;
+  width: 22px;
+  height: 22px;
+  color: rgb(var(--record-muted));
+  transition: color 160ms ease;
+}
+
+.rrf-hazard[aria-expanded="true"] .rrf-hazard-mark { color: rgb(var(--rr-ember)); }
+
+.rrf-hazard.is-tied .rrf-hazard-mark { color: rgb(var(--rr-ember) / 0.8); }
+
+/* The tie itself is drawn, not described: a hairline running down the side of the thread so
+   the eye sees one hazard reaching into the next. Dashed, because it is a connection between
+   two facts and not a fact of its own. */
+.rrf-hazard-thread {
+  margin: 0 0 0.9rem 1.9rem;
+  padding-inline-start: 0.7rem;
+  border-inline-start: 1px dashed rgb(var(--rr-ember) / 0.6);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: rgb(var(--record-ink) / 0.72);
 }
 
 .rrf-hazard-words {
@@ -120,6 +136,18 @@
   font-size: 0.72rem;
   line-height: 1.58;
   color: rgb(var(--record-muted));
+}
+
+/* What the plate cannot do, printed on the plate. Set above the closing line and apart from
+   it, because the two are different promises: one is about your data, the other is about the
+   law, and a reader should be able to see where one stops and the other starts. */
+.rrf-hazards-keep {
+  margin: 1rem 0 0;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgb(var(--rr-umber) / 0.16);
+  font-size: 0.72rem;
+  line-height: 1.58;
+  color: rgb(var(--record-ink) / 0.7);
 }
 
 /* ── ON A DESKTOP IT IS A BOARD, NOT A COLUMN ─────────────────────────────────
