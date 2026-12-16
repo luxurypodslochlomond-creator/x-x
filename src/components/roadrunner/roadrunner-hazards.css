@@ -121,3 +121,24 @@
   line-height: 1.58;
   color: rgb(var(--record-muted));
 }
+
+/* ── ON A DESKTOP IT IS A BOARD, NOT A COLUMN ─────────────────────────────────
+   The painting is full bleed on a wide screen, so a 580px list under it read as a
+   narrow strip lost in the middle of the page. Two columns, a little wider, and the
+   four hazards are read at a glance instead of scrolled past. The phone keeps the
+   single column, because that is the shape a phone is. */
+@media (min-width: 900px) {
+  .rrf-hazards {
+    max-width: 900px;
+    padding: 0 2rem 2.4rem;
+  }
+  .rrf-hazards-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2.2rem;
+  }
+  .rrf-hazard-title { font-size: 1rem; }
+  .rrf-hazard-short { font-size: 0.8rem; }
+  .rrf-hazard-said { font-size: 0.88rem; }
+  .rrf-hazards-foot { font-size: 0.78rem; }
+}
