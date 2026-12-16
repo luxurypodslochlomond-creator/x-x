@@ -148,7 +148,13 @@
   .rrf-painting-lamps { transition: none; }
 }
 /* The painting is shown as a plate, never with type stamped across it. */
-.rrf-painting { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 45%; }
+/* ── THE PHONE'S PICTURE IS BLED TOO ─────────────────────────────────────────
+   The repainted portrait came back with the painter's initials in the bottom right corner,
+   the same way the wide canvas did — so the picture is set a little larger than its frame
+   and the frame crops it, exactly as the desktop panorama is cropped. Six per cent, three
+   off each edge: the initials are off the paper and nothing that was in the composition
+   has gone with them. */
+.rrf-painting { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 45%; transform: scale(1.06); transform-origin: 50% 50%; }
 /* No veil, no frame, no fade over the work: the painting dissolves into the paper itself. */
 #root .rrf-western { font-family: var(--font-roadrunner-display) !important; font-weight: 400 !important; font-synthesis: none; }
 /* ── NOTHING BETWEEN THE WORK AND THE LID ────────────────────────────────────
@@ -318,4 +324,40 @@
   .rrf-purpose { font-size: 1rem; line-height: 1.7; margin-bottom: 1.5rem; }
   .rr-sign { min-height: 74px; }
   .rrf-production { font-size: .62rem; }
+}
+
+/* ── THE WAVE ───────────────────────────────────────────────────────────────────
+   Gill, 16 December: she wants to know one of ours when she passes it, the way Land Rover
+   folk have waved at each other for fifty years. There is nothing to build for that except
+   the mark itself and the words that say what it means, so this is a sticker and a way to
+   print it.
+
+   The plate is the cab's own colours — a dark ground and the bird in one flat ember — because
+   the sticker's job is to be seen through a windscreen at twenty yards, and a mark that has to
+   be walked up to is a business card, not a wave. The printing rules at the foot of this block
+   take the entire page off the sheet, so what comes out of a printer is the mark on white and
+   nothing around it: a home printer cannot print a dark ground, and a sticker that eats a
+   cartridge is a sticker nobody makes twice. */
+.rrw-band { display: grid; gap: .85rem; justify-items: start; padding: 1.7rem 1.25rem 2.4rem; border-top: 1px solid rgb(var(--rr-umber) / .18); background: rgb(var(--record-bone)); color: rgb(var(--record-ink)); }
+.rrw-sticker { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .8rem; width: 100%; max-width: 21rem; padding: .9rem 1.05rem; border-radius: 3px; background: #0B0910; border: 1px solid rgb(var(--rr-ember) / .55); box-shadow: inset 0 0 0 3px rgb(var(--rr-ember) / .15); }
+.rrw-bird { width: 48px; height: 39px; }
+.rrw-head { margin: 0; font-family: 'Arial Narrow', 'Roboto Condensed', 'Helvetica Neue', Arial, sans-serif; font-weight: 700; font-size: 1.02rem; line-height: 1.05; letter-spacing: .1em; text-transform: uppercase; color: #FFB020; }
+.rrw-line { grid-column: 1 / -1; margin: .1rem 0 0; font-size: .78rem; line-height: 1.5; color: rgb(var(--rr-cream) / .8); }
+.rrw-community { margin: 0; max-width: 24rem; font-size: .88rem; line-height: 1.6; }
+.rrw-print { padding: .55rem .9rem; border: 1px solid rgb(var(--record-ink) / .35); background: transparent; color: rgb(var(--record-ink)); font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+.rrw-print:hover { border-color: rgb(var(--record-ink)); }
+.rrw-how { margin: 0; max-width: 24rem; font-size: .74rem; line-height: 1.55; color: rgb(var(--record-muted)); }
+@media print {
+  body * { visibility: hidden !important; }
+  .rrw-sticker, .rrw-sticker * { visibility: visible !important; }
+  .rrw-sticker {
+    position: fixed; top: 0; left: 0;
+    width: 92mm; height: 62mm; max-width: none;
+    padding: 10mm 8mm; gap: 6mm;
+    background: #fff; color: #000;
+    border: 1.5px solid #000; box-shadow: none;
+  }
+  .rrw-bird { width: 22mm; height: 18mm; }
+  .rrw-head { color: #000; font-size: 20pt; }
+  .rrw-line { color: #000; font-size: 10pt; }
 }

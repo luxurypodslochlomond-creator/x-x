@@ -38,7 +38,15 @@
 // on the metal, which is where the cowboy has always lived on this motor; and the surround is
 // painted with more nerve, in Hockney's clean colour planes and Picasso's weight in the rock,
 // because the weather had gone polite.
-export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/9348715cc60f25d4a528d77e7e9d1f35_generated_image.png';
+// ── THE PHONE'S PICTURE, PAINTED AGAIN WITH THE WIDE ONE ────────────────────
+// Brian, 16 December: "why cowboy new stuff not plumbed wired" — because the repaint had only
+// been done on the panorama, which the browser serves above 900px. On a phone the yard was
+// still showing the older portrait, so the picture he was looking at was not the one anybody
+// had just painted. Both are now from the same session: one mountain once, no lettering
+// anywhere but the yard's own name on the door, loaded brushwork on the metal, and the same
+// amber row down the flanks. The painter signed this one in the corner as well, so the frame
+// crops it (see roadrunner-painted.css).
+export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/426fed48a563872270fb04e9faa906da_generated_image.png';
 
 // ── THE SAME YARD, PAINTED WIDE ─────────────────────────────────────────────────
 // Brian, 15 December: "make desktop painting full screen… more sky the lot." A portrait

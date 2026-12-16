@@ -215,5 +215,11 @@ const words = [
   '{left} left {period}',
   'over the limit by {left}',
   'today', 'this week', 'this fortnight',
+  // The wave, Gill's mark: what a driver sees on another one of ours and answers with a hand.
+  'Wave if you see the bird',
+  'The wave Land Rover folk have always given each other, only with a lorry in it.',
+  'It is a community. It just has no membership card — the mark on the door is the card.',
+  'Print the mark',
+  'Stick it in the windscreen. Then the hand goes up when you pass one of ours.',
 ];
 export default words;
