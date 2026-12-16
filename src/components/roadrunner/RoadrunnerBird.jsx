@@ -28,6 +28,19 @@ import React from 'react';
 // The silhouette is unchanged in one respect that matters: she still runs to the right,
 // the same way every lorry on this site faces, and the viewBox is untouched so every
 // caller — the sign, the badge, the ticket, the card — keeps its own placement.
+//
+// ── SHE HAS TO *READ* RIGHT, NOT MERELY POINT RIGHT ──────────────────────────
+// Brian, 16 December: "coming up right not pointing left or is it me". It was not him. The
+// drawing ran right, but the biggest shape in it was the tail — a straight blade sixty units
+// long lying flat out to the left, while the beak was a thin dark sliver on the right. At
+// thirty-four pixels the eye takes the mass first and the beak last, so the mark read as an
+// arrow pointing left with a bird stuck on the end of it. A mark whose direction is a matter
+// of opinion has no direction.
+//
+// So the tail is shorter and swept up and back, forked into two feathers instead of one flat
+// blade, and the beak is taller and carries its weight further forward. The rightmost point
+// and the lowest reaching foot are now both on the right-hand side, so the mark leans the way
+// she is going. Nothing else moved: same viewBox, same colours, same five true ones.
 const BIRD = '-62 -60 136 108';
 
 export const birdViewBox = BIRD;
@@ -46,9 +59,13 @@ export default function RoadrunnerBird({ color = '#FFB020', plumage = false }) {
   const leg = ink ? ink.slate : color;
   return (
     <g>
-      {/* ── THE TAIL: one long tapering blade, straight out behind ── */}
-      <path d="M-2 -5 L-58 -24 L-49 -26 L-61 -15 L-48 -16 L-56 -5 L-2 7 Z" fill={body} />
-      {plumage && <path d="M-49 -26 L-61 -15 L-48 -16 Z" fill={ink.cream} />}
+      {/* ── THE TAIL: two long feathers, swept up and back ──
+          Still the longest thing in the drawing, because the tail is the whole idea — but it
+          is held up behind her rather than lying flat out to the left, so it can no longer be
+          mistaken for the arrowhead. */}
+      <path d="M-4 -7 Q-26 -23 -44 -34 Q-36 -20 -30 -8 Z" fill={body} />
+      <path d="M-4 3 Q-22 -2 -38 -10 Q-28 2 -22 9 Z" fill={body} />
+      {plumage && <path d="M-44 -34 Q-39 -25 -34 -15 L-38 -10 Q-40 -22 -44 -34 Z" fill={ink.cream} />}
 
       {/* ── THE BODY: a full teardrop, chest low and forward ── */}
       <ellipse cx="7" cy="2" rx="26" ry="12.5" fill={body} />
@@ -75,12 +92,14 @@ export default function RoadrunnerBird({ color = '#FFB020', plumage = false }) {
 
       {/* ── BOTH FEET OFF THE GROUND ── */}
       <g stroke={leg} strokeWidth="3.8" strokeLinecap="round" fill="none">
-        <path d="M9 13 L19 34 L31 40" />
+        <path d="M9 13 L21 34 L36 41" />
         <path d="M2 13 L-7 33 L7 45" />
       </g>
 
       {/* the beak last, so it is never covered by anything */}
-      <path d="M50 -33 L73 -26 L50 -22 Z" fill={ink ? ink.beak : color} />
+      {/* taller than it was, and level, so at twenty pixels the beak still says which way
+          she is going instead of dissolving into the head */}
+      <path d="M49 -35 L73 -27 L49 -18 Z" fill={ink ? ink.beak : color} />
     </g>
   );
 }
