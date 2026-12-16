@@ -120,7 +120,7 @@
 .rrf-painted-cover { position: relative; isolation: isolate; margin: 0; }
 .rrf-painted-cover picture { display: block; }
 /* The truck is the button: a tap anywhere on the painting gives the horn. */
-.rrf-painting-button { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.rrf-painting-button { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; overflow: hidden; }
 .rrf-painting-error { margin: 0; padding: 0.5rem 1rem; font-size: 0.8rem; text-align: center; color: rgb(var(--rr-ember)); }
 
 /* ── THE LAMPS ANSWER THE MOTOR ───────────────────────────────────────────────
@@ -298,7 +298,22 @@
      which is the shape a phone actually is. */
   .rrf-painted-front { display: block; max-width: none; margin: 0; padding: 0; }
   .rrf-painted-cover { display: block; }
-  .rrf-painting { width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 50%; }
+  /* ── GILL'S TWO RANGES, AND WHY THE PICTURE IS NOW BLED ─────────────────────
+     Gill, 16 December, at the fire: "why two mountain ranges on desktop — you sure reflection
+     of Mont Blanc? looks like AI haha." She was right twice. The wide panorama had been painted
+     with the massif and then a second mirrored ridge under the cloud band — the same fault the
+     portrait was cured of, still standing on the one picture a desktop actually shows. It is
+     repainted: one mountain, once, no second silhouette anywhere, no lettering on the cab, and
+     the paint loaded rather than rendered, so the snow has brush direction in it instead of a
+     gradient.
+     What the painter would not stop doing was signing the corner of the canvas — twice, then
+     once, whatever the brief said — and a scribble in the corner of a yard's own painting is
+     exactly what makes a painted picture read as a machine's. So the wide picture is set a
+     little larger than its frame and the frame crops it, the way a bleed crops a printed plate:
+     the painting runs off every edge and the corner it kept signing is off the paper. Four per
+     cent a side, and nothing that was in the composition is lost to it.
+     Desktop only. The phone painting has no mark on it and is left exactly as it was painted. */
+  .rrf-painting { width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 50%; transform: scale(1.08); transform-origin: 50% 50%; }
   .rrf-workbench { margin-top: 0; padding-inline: 0; }
   .rrf-purpose { font-size: 1rem; line-height: 1.7; margin-bottom: 1.5rem; }
   .rr-sign { min-height: 74px; }
