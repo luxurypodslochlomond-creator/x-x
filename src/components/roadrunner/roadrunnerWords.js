@@ -153,5 +153,28 @@ const words = [
   'special instructions', 'what the driver has to know',
   'custom requirements', 'what this customer always wants',
   'how far along', 'POD', 'invoice',
+  // ── THE READINGS ─────────────────────────────────────────────────────────────
+  // Sam's third note. The book has no tacho feed and no tracker: the man types the numbers he
+  // already owns and the book does the sums. Nothing here is measured, so nothing here is a
+  // word about watching him.
+  'the readings', 'the numbers', 'the wagon', 'over', 'left',
+  'the numbers off your tacho and the two dates off your wagon, added up, so you can see what will stop you first.',
+  'the book cannot read a tacho. type the numbers and it will do the rest.',
+  'kept on this phone, and nowhere else.', 'loading the readings…',
+  'off your tacho, in hours — 7.5 for seven and a half',
+  'driving today (hours)', 'driving this week (hours)', 'driving this fortnight (hours)',
+  'safety inspection due', 'MOT due', 'safety inspection', 'MOT',
+  'save the readings', 'saving…',
+  'you type the numbers. the book does the sums, and sends them nowhere.',
+  'what is short', 'today', 'this week', 'this fortnight',
+  '{time} over on {name}', '{name} is what is short: {time} left.',
+  'nothing is tight. {name} has the least room, at {time}.',
+  '9 hours driving today — 10 twice a week',
+  '56 hours driving in the week', '90 hours driving in the fortnight',
+  'the {name} is due in {days} days, on {date}.', 'the {name} is due today.',
+  'the {name} was due {days} days ago.',
+  '{count} on the sheet are dated on or after that day — if the wagon is off the road, those are the ones to look at.',
+  'what is behind on paper', '{count} still owed a POD', '{count} out and not paid',
+  'nothing behind on paper.',
 ];
 export default words;

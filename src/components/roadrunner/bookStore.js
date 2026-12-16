@@ -31,6 +31,7 @@ const read = () => {
       // A book kept before the job sheet existed has no jobs key at all, and that is not a
       // fault to repair: it gets an empty sheet and every invoice it already held stays put.
       jobs: Array.isArray(held.jobs) ? held.jobs : [],
+      readings: held.readings && typeof held.readings === 'object' ? held.readings : null,
     };
   } catch {
     // A book that cannot be read is not a book that should be wiped: the caller gets an
@@ -164,6 +165,26 @@ export const bookJobs = {
   },
 };
 
+// ── THE READINGS ─────────────────────────────────────────────────────────────
+// The numbers a driver already owns: the hours off his own tacho and the two dates off his own
+// wagon. Kept as one record on the device, because they are one answer to one question — what
+// will stop me first — and because there is nothing here that should ever be sent anywhere to
+// be watched. One record, not a history: the book needs the current figures, not a log of him.
+export const bookReadings = {
+  get: () => read().readings || null,
+  save: (data) => {
+    const state = read();
+    state.readings = { ...data, updated_date: stamp() };
+    write(state);
+    return state.readings;
+  },
+};
+
 // One name for the shelf, so a page can say which book it means without importing two
 // things and remembering which is which.
-export const book = { RoadrunnerInvoice: bookInvoices, RoadrunnerRevision: bookRevisions, RoadrunnerJob: bookJobs };
+export const book = {
+  RoadrunnerInvoice: bookInvoices,
+  RoadrunnerRevision: bookRevisions,
+  RoadrunnerJob: bookJobs,
+  RoadrunnerReadings: bookReadings,
+};

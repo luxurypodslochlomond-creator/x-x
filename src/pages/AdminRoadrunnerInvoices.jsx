@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import BookDoorLink from '@/components/roadrunner/BookDoorLink';
 import { SkipMark } from '@/components/roadrunner/RoadrunnerMarks';
 import RoadrunnerDeck from '@/components/roadrunner/RoadrunnerDeck';
 import BookSummary from '@/components/roadrunner/BookSummary';
@@ -355,28 +355,10 @@ export default function AdminRoadrunnerInvoices() {
             So the book points at the sheet from its own front, in the same plate the rest of
             the book uses, rather than the sheet hiding at an address nobody was told. */}
         {draft || loading ? null : (
-          <Link
-            to="/roadrunner/jobs"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 8,
-              marginBottom: 16,
-              padding: '9px 13px',
-              border: `1px solid ${RR.steel}`,
-              borderLeft: `3px solid ${RR.amber}`,
-              borderRadius: 3,
-              color: RR.bone,
-              fontFamily: mono,
-              fontSize: 10,
-              letterSpacing: '0.15em',
-              textTransform: 'uppercase',
-              textDecoration: 'none',
-            }}
-          >
-            {t('the job sheet')}
-            <span aria-hidden style={{ color: RR.amber }}>→</span>
-          </Link>
+          <div style={{ display: 'flex', gap: 9, flexWrap: 'wrap', marginBottom: 16 }}>
+            <BookDoorLink to="/roadrunner/jobs">{t('the job sheet')}</BookDoorLink>
+            <BookDoorLink to="/roadrunner/readings">{t('the readings')}</BookDoorLink>
+          </div>
         )}
 
         {draft || loading ? null : <BookLead narrow={narrow} />}
