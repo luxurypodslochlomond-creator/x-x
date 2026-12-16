@@ -176,5 +176,19 @@ const words = [
   '{count} on the sheet are dated on or after that day — if the wagon is off the road, those are the ones to look at.',
   'what is behind on paper', '{count} still owed a POD', '{count} out and not paid',
   'nothing behind on paper.',
+  // ── THE HAZARDS ─────────────────────────────────────────────────────────────
+  // Gill's point, 16 December. Listed here for the same reason everything else is: this file
+  // is the one list the tongue door translates, so a hazard written anywhere else would be the
+  // only part of the yard that stayed in English.
+  'the hazards', 'what actually stops a wagon at a border, in plain words',
+  'the T1', 'no declaration, no crossing',
+  'The customs declaration, and the MRN is its number. It is the load’s permission to move. A wagon at a border without one is not late — it is stopped, and the load sits on your trailer while it waits.',
+  'the CMR', 'the note that proves the load',
+  'The consignment note, stamped at both ends. The border reads it and the customer pays against it, so a CMR that never came back is a POD that never came back, and a POD that never came back is money that never lands.',
+  'the ADR', 'if it is classed, it is checked',
+  'Anything classed as dangerous travels under ADR: the orange plates on the wagon, the certificate in the cab, and a route that can be read by whoever stops you. The load does not change the law. The law changes how the load travels.',
+  'the hours', 'the one they check at the roadside',
+  'Nobody at the border asks, and the roadside does. The hours are on your own tacho and nowhere else — the readings page adds them up for you and sends them to nobody, which is the whole point of it.',
+  'This is the yard’s reading of the rules, not a customs ruling. Your clearing agent signs it, not us. If we have one of these wrong, tell us and it gets changed.',
 ];
 export default words;

@@ -1,0 +1,123 @@
+/* ── THE HAZARDS PLATE ────────────────────────────────────────────────────────
+   The hazard tape is the only borrowed furniture on the whole yard: it is the stripe that
+   is actually painted on the back of a trailer, and a man reads it without being taught.
+   One stripe, at the top edge, and then plain rows — the tape says "look here", the rows do
+   the talking. Nothing animates: a hazard board that moves is a hazard board nobody trusts. */
+
+.rrf-hazards {
+  max-width: 580px;
+  margin: 0 auto;
+  padding: 0 1.1rem 1.9rem;
+}
+
+.rrf-hazards-tape {
+  height: 9px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(-45deg, rgb(var(--rr-ember)) 0 9px, #14100c 9px 18px);
+  opacity: 0.92;
+}
+
+.rrf-hazards-head {
+  padding: 0.9rem 0 0.75rem;
+}
+
+.rrf-hazards-title {
+  margin: 0;
+  font-family: var(--font-record-ui);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: rgb(var(--rr-ember));
+}
+
+.rrf-hazards-line {
+  margin: 0.4rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: rgb(var(--record-muted));
+}
+
+.rrf-hazards-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgb(var(--rr-umber) / 0.16);
+}
+
+.rrf-hazards-list li {
+  border-bottom: 1px solid rgb(var(--rr-umber) / 0.16);
+}
+
+.rrf-hazard {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  min-height: 54px;
+  padding: 0.55rem 0;
+  border: 0;
+  background: transparent;
+  color: rgb(var(--record-ink));
+  text-align: start;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rrf-hazard-lamp {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  border-radius: 2px;
+  background: rgb(var(--rr-ember));
+  color: #fff;
+  font-family: var(--font-record-ui);
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.rrf-hazard-words {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: grid;
+  gap: 0.14rem;
+}
+
+.rrf-hazard-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+
+.rrf-hazard-short {
+  font-size: 0.74rem;
+  line-height: 1.35;
+  color: rgb(var(--record-muted));
+}
+
+.rrf-hazard-open {
+  flex: 0 0 auto;
+  font-size: 1rem;
+  line-height: 1;
+  color: rgb(var(--rr-ember));
+}
+
+.rrf-hazard-said {
+  margin: 0 0 0.85rem 1.9rem;
+  padding-inline-start: 0.7rem;
+  border-inline-start: 2px solid rgb(var(--rr-ember) / 0.5);
+  font-size: 0.84rem;
+  line-height: 1.62;
+  color: rgb(var(--record-ink) / 0.84);
+}
+
+.rrf-hazards-foot {
+  margin: 0.95rem 0 0;
+  font-size: 0.72rem;
+  line-height: 1.58;
+  color: rgb(var(--record-muted));
+}
