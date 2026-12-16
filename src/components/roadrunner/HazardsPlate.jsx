@@ -1,7 +1,9 @@
-import React, { useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import { HAZARDS, HAZARD_CLOSE, HAZARD_HEAD, HAZARD_KEEP } from '@/components/roadrunner/hazards';
 import { HAZARD_MARKS } from '@/components/roadrunner/HazardMarks';
+import { readTheBook } from '@/components/roadrunner/hazardBook';
+import HazardOnTheBook from '@/components/roadrunner/HazardOnTheBook';
 import '@/components/roadrunner/roadrunner-hazards.css';
 
 // ── ONE TAP, ONE ANSWER ──────────────────────────────────────────────────────
@@ -13,6 +15,12 @@ import '@/components/roadrunner/roadrunner-hazards.css';
 export default function HazardsPlate() {
   const { t } = useRoadrunnerLanguage();
   const [open, setOpen] = useState(null);
+
+  // ── READ ONCE, ON THE PHONE, FROM HIS OWN BOOK ──────────────────────────────
+  // One read when the plate appears: localStorage only, no request, no signal needed, and no
+  // second read while he is standing there looking at it. Memoised on nothing because there is
+  // nothing to depend on — the book cannot change while this page is the page he is on.
+  const view = useMemo(() => readTheBook(), []);
 
   // ── THE THREAD IS A WIRE, AND IT IS LIVE ────────────────────────────────────
   // The line under an open hazard names the next one it drags in with it, so the line is the
@@ -34,6 +42,15 @@ export default function HazardsPlate() {
       <div className="rrf-hazards-head">
         <h2 className="rrf-hazards-title">{t('the hazards')}</h2>
         <p className="rrf-hazards-line">{t(HAZARD_HEAD)}</p>
+        {/* ── SAID BEFORE IT IS SHOWN ────────────────────────────────────────────
+            Which book was read, and when, so the numbers under each hazard cannot be mistaken
+            for a general claim about the law. They are a reading of his own paperwork, taken
+            just now, on this phone — and the plate says out loud that it went nowhere. */}
+        <p className="rrf-hazards-book">
+          {view.loads
+            ? t('read against {n} loads in this book, on this phone, just now. Nothing sent.', { n: view.loads })
+            : t('no loads in the book yet — the plate stands on its own.')}
+        </p>
       </div>
 
       <ul className="rrf-hazards-list">
@@ -55,6 +72,7 @@ export default function HazardsPlate() {
                 <span className="rrf-hazard-words">
                   <span className="rrf-hazard-title">{t(hazard.title)}</span>
                   <span className="rrf-hazard-short">{t(hazard.short)}</span>
+                  <HazardOnTheBook row={view.rows[hazard.key] || null} />
                 </span>
                 <span className="rrf-hazard-open" aria-hidden="true">{isOpen ? '−' : '+'}</span>
               </button>

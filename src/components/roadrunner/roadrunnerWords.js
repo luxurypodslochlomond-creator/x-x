@@ -196,6 +196,18 @@ const words = [
   'The note has a box on it for dangerous goods, so a classed load pulls the ADR in with it.',
   'A classed load is routed and timed by its own rules, so the ADR pulls the hours in with it.',
   'A wagon held at a border spends the day’s hours standing still, so the hours pull the T1 in with it.',
-  'Nothing on this plate is typed in, measured or sent anywhere. It is a page: no account, no signal, no tracking, and it reads the same with the phone in aeroplane mode.',
+  'Nothing on this plate is typed in, measured or sent anywhere. It reads the loads already in your own book on this phone and answers from them, and nothing leaves the phone: no account, no signal, no tracking, and it works the same in aeroplane mode.',
+  // ── THE PLATE, READ AGAINST HIS OWN BOOK ──
+  // The same rule as everything above: a man can check the answer against his own job, so the
+  // sentence that says what was read, and the sentence that says what it found, travel in every
+  // tongue too. The {n}, {left} and {period} placeholders are filled by the plate itself.
+  'read against {n} loads in this book, on this phone, just now. Nothing sent.',
+  'no loads in the book yet — the plate stands on its own.',
+  'of your loads meet this',
+  'nothing in your book meets this',
+  '{n} of them with no CMR against it',
+  '{left} left {period}',
+  'over the limit by {left}',
+  'today', 'this week', 'this fortnight',
 ];
 export default words;

@@ -147,6 +147,55 @@
   color: rgb(var(--rr-ember));
 }
 
+/* ── WHAT THE PLATE FOUND IN HIS OWN BOOK ────────────────────────────────────
+   The count is stamped, not typeset: a small ember plate with a fixed-width figure on it, the
+   shape of a number struck onto a maker's plate. It sits inline with the sentence so the two
+   read as one fact — "2 of your loads meet this" — and the sentence is the same size as the
+   row's own line, because it is the same kind of thing: a reading of the work, not a warning. */
+.rrf-hazard-onbook {
+  display: flex;
+  align-items: center;
+  gap: 0.34rem;
+  margin-top: 0.18rem;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: rgb(var(--rr-ember));
+}
+
+.rrf-hazard-tally {
+  display: inline-grid;
+  place-items: center;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 3px;
+  border: 1px solid rgb(var(--rr-ember) / 0.55);
+  border-radius: 2px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: rgb(var(--rr-ember));
+}
+
+/* The one line on the plate that is allowed to be a warning: a declaration with no note behind
+   it is the load that costs a morning, so it is printed in the record's own red and not in the
+   yard's amber. Amber is the yard's voice; red is what it says when it means stop. */
+.rrf-hazard-gap {
+  margin-top: 0.12rem;
+  font-size: 0.7rem;
+  line-height: 1.4;
+  color: rgb(var(--record-red));
+}
+
+/* Which book was read, and when. Quiet, because it is a receipt and not a claim. */
+.rrf-hazards-book {
+  margin: 0.5rem 0 0;
+  font-size: 0.7rem;
+  line-height: 1.5;
+  color: rgb(var(--record-ink) / 0.55);
+}
+
 .rrf-hazard-said {
   margin: 0 0 0.85rem 1.9rem;
   padding-inline-start: 0.7rem;

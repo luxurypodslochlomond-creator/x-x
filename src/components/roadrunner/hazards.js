@@ -84,4 +84,4 @@ export const HAZARD_HEAD = 'what actually stops a wagon at a border, in plain wo
 // Said out loud rather than left as an engineering note, because "we collect nothing" is worth
 // nothing from a yard that does not tell you where the line is.
 export const HAZARD_KEEP =
-  'Nothing on this plate is typed in, measured or sent anywhere. It is a page: no account, no signal, no tracking, and it reads the same with the phone in aeroplane mode.';
+  'Nothing on this plate is typed in, measured or sent anywhere. It reads the loads already in your own book on this phone and answers from them, and nothing leaves the phone: no account, no signal, no tracking, and it works the same in aeroplane mode.';
