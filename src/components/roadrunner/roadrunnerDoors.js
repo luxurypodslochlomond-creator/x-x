@@ -21,7 +21,7 @@ import { BookMark, ArchiveMark, LockMark, MicMark, RoadMark } from '@/components
 // so each name can be read at a glance instead of being squeezed into a sliver.
 export const YARD_DOORS = [
   { key: 'front', label: 'the yard', gloss: 'what it is', to: '/roadrunner', Mark: RoadMark },
-  { key: 'book', label: 'the book', gloss: 'every ticket', to: '/AdminRoadrunnerInvoices', Mark: BookMark },
+  { key: 'book', label: 'the book', gloss: 'every ticket', to: '/roadrunner/book', Mark: BookMark },
   { key: 'archive', label: 'the papers', gloss: 'PODs, CMRs', to: '/RoadrunnerArchive', Mark: ArchiveMark },
   // ── TWO NAMES, SHORTENED SO NO DOOR EVER BREAKS IN HALF ─────────────────────
   // Brian, 15 December: "navigation copy on two lines in places". He was looking at

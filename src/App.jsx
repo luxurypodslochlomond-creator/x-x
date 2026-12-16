@@ -852,7 +852,7 @@ const AuthenticatedApp = () => {
           Written the way a haulier says them, not the way a lawyer buries them: what
           the book is, whose the figures are, and the one rule that matters — if you
           change a rate, say so on the invoice. */}
-      <Route path="/RoadrunnerTerms" element={<RoadrunnerShell current="terms"><RoadrunnerTermsPage /></RoadrunnerShell>} />
+      <Route path="/RoadrunnerTerms" element={<RoadrunnerShell current="rules"><RoadrunnerTermsPage /></RoadrunnerShell>} />
       <Route path="/RoadrunnerArchive" element={<RoadrunnerShell current="archive"><RoadrunnerArchivePage /></RoadrunnerShell>} />
       <Route path="/roadrunner/archive" element={<Navigate to="/RoadrunnerArchive" replace />} />
       {/* ── THE SHORT DOOR IS NOW THE FRONT DOOR ─────────────────────────────────
@@ -860,6 +860,13 @@ const AuthenticatedApp = () => {
           who is not the haulier landed him on "Admins only". It is the front of the yard
           now — the lit sign, the three words and one way in — and the book keeps its own
           address, behind its own door, exactly where it was. */}
+      {/* ── THE BOOK'S OWN ADDRESS ──────────────────────────────────────────────
+          The book was only ever reachable at /AdminRoadrunnerInvoices, which is the address of
+          a keeper's tool and not the address of a haulier's book: a man with nothing to sign
+          in to, looking at the word Admin in the bar above his own invoices. /roadrunner/book
+          is the same page under the product's own name, and the door on the rail points at it.
+          The old address stays alive, because it is in links already saved and printed. */}
+      <Route path="/roadrunner/book" element={<RoadrunnerShell current="book"><AdminRoadrunnerInvoicesPage /></RoadrunnerShell>} />
       <Route path="/roadrunner" element={<RoadrunnerShell current="front"><RoadrunnerFrontPage /></RoadrunnerShell>} />
       <Route path="/roadrunner/what-it-costs" element={<RoadrunnerShell current="word"><RoadrunnerWordPage /></RoadrunnerShell>} />
       {/* ── THE SHEET, IN THE BOOK'S OWN ROOM ────────────────────────────────────
