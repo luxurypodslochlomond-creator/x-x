@@ -23,6 +23,18 @@ export const jobStage = (job = {}) => {
   return { key: 'running', lamp: 'red', word: 'POD outstanding' };
 };
 
+// ── THE SAME LIGHT, ON THE BOOK'S OWN ROWS ───────────────────────────────────
+// A job's three ticks and an invoice's status are the same three states seen from two ends of
+// the same week, so they are lit from one place and read the same way in both rooms: a draft is
+// dark because nothing has left the yard, a ticket out is amber, money in is green, and a ticket
+// that has gone out and not come back is red. `late` is passed in rather than worked out here,
+// because only the book knows today's date against a due date.
+export const invoiceLamp = (invoice = {}, late = false) => {
+  if (invoice.status === 'paid') return 'green';
+  if (invoice.status === 'sent') return late ? 'red' : 'amber';
+  return 'off';
+};
+
 export const countStages = (jobs = []) =>
   jobs.reduce(
     (counts, job) => {

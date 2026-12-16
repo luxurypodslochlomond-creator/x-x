@@ -3,6 +3,10 @@ import BookDoorLink from '@/components/roadrunner/BookDoorLink';
 import { SkipMark } from '@/components/roadrunner/RoadrunnerMarks';
 import RoadrunnerDeck from '@/components/roadrunner/RoadrunnerDeck';
 import BookSummary from '@/components/roadrunner/BookSummary';
+// The sheet's lamps, lit on the book's own tickets: one light for the whole product, so a man
+// reads a row the same way in both rooms.
+import { Lamp } from '@/components/roadrunner/jobs/JobLamps';
+import { invoiceLamp } from '@/components/roadrunner/jobs/jobTraffic';
 import BookLead from '@/components/roadrunner/BookLead';
 import InvoicePreview from '@/components/roadrunner/InvoicePreview';
 import InvoiceEditor from '@/components/roadrunner/InvoiceEditor';
@@ -374,6 +378,7 @@ export default function AdminRoadrunnerInvoices() {
               <span style={{ fontFamily: mono, fontWeight: 800, fontSize: narrow ? 15 : 17, letterSpacing: '0.02em', color: RR.amber }}>
                 {draft.invoice_number || '—'}
               </span>
+              <Lamp lamp={invoiceLamp(draft)} size={8} />
               <span style={chip(draft.status)}>{t(draft.status || 'draft')}</span>
               <span style={{ flex: 1, minWidth: 0, fontSize: 13.5, color: RR.dim, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 {draft.customer_name || t('No customer yet')}
@@ -426,6 +431,10 @@ export default function AdminRoadrunnerInvoices() {
                       <span style={{ fontFamily: mono, fontWeight: 800, fontSize: 13, color: RR.amber }}>
                         {invoice.invoice_number}
                       </span>
+                      <Lamp
+                        lamp={invoiceLamp(invoice, invoice.status === 'sent' && isLate(invoice))}
+                        size={7}
+                      />
                       <span style={chip(invoice.status)}>{t(invoice.status || 'draft')}</span>
                       {/* ── THE ONE THING A MAN OPENS THE BOOK TO FIND OUT ──
                           The book said what a ticket was worth and when it was issued, and
