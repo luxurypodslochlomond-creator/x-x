@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ROADRUNNER_PAINTING, ROADRUNNER_PAINTING_WIDE, ROADRUNNER_PAINTING_ALT } from '@/components/roadrunner/roadrunnerPainting';
 import useV8Audio from '@/hooks/useV8Audio';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
@@ -7,6 +7,19 @@ export default function RoadrunnerPaintedCover() {
   const { t } = useRoadrunnerLanguage();
   const beep = useV8Audio();
   const [soundError, setSoundError] = useState('');
+
+  // ── THE LAMPS ANSWER THE MOTOR ───────────────────────────────────────────────
+  // While Benji's recording is turning, the sidelights painted on her come up a little in the
+  // painting itself, and they go out when it stops. Not a pulse and not a loop: the light is
+  // on for exactly as long as the sound is, which is the only claim a picture of a motor is
+  // entitled to make. It listens to the yard rather than owning a second Audio element, so
+  // there is still one motor and not two.
+  const [running, setRunning] = useState(false);
+  useEffect(() => {
+    const onMotor = (event) => setRunning(Boolean(event.detail?.playing));
+    window.addEventListener('roadrunner:motor', onMotor);
+    return () => window.removeEventListener('roadrunner:motor', onMotor);
+  }, []);
 
   // ── THE TRUCK GIVES THE MOTOR, NOT A STAND-IN FOR IT ─────────────────────────
   // Brian, 15 December: the megaphone icon came off the sign, and the sounds moved into the
@@ -27,7 +40,7 @@ export default function RoadrunnerPaintedCover() {
   };
 
   return (
-    <figure className="rrf-painted-cover">
+    <figure className={running ? 'rrf-painted-cover is-running' : 'rrf-painted-cover'}>
       {/* ── THE PICTURE EXPLAINS ITSELF ──────────────────────────────────────────
           Brian, 15 December: take the sentence off the painting and bring the lid up. He is
           right, and for the reason a signwriter would give: a line of small type under a
@@ -46,6 +59,9 @@ export default function RoadrunnerPaintedCover() {
           <img className="rrf-painting" src={ROADRUNNER_PAINTING} alt={t(ROADRUNNER_PAINTING_ALT)} width="800" height="1000" fetchPriority="high" decoding="async" />
         </picture>
       </button>
+      {/* The light of her own sidelights, laid over the paint rather than drawn into it, so the
+          picture is still the picture when the motor is off. */}
+      <span className="rrf-painting-lamps" aria-hidden="true" />
       {soundError ? <p role="alert" className="rrf-painting-error">{soundError}</p> : null}
     </figure>
   );

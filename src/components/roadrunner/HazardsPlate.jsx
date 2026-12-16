@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import { HAZARDS, HAZARD_CLOSE, HAZARD_HEAD, HAZARD_KEEP } from '@/components/roadrunner/hazards';
 import { HAZARD_MARKS } from '@/components/roadrunner/HazardMarks';
@@ -13,6 +13,20 @@ import '@/components/roadrunner/roadrunner-hazards.css';
 export default function HazardsPlate() {
   const { t } = useRoadrunnerLanguage();
   const [open, setOpen] = useState(null);
+
+  // ── THE THREAD IS A WIRE, AND IT IS LIVE ────────────────────────────────────
+  // The line under an open hazard names the next one it drags in with it, so the line is the
+  // way to it: press it and that hazard opens, with the focus following so a phone reader is
+  // looking at the right paragraph and a keyboard reader lands on the right button. The ring
+  // closes — the hours lead back to the T1 — and it can be walked round in either direction.
+  const rows = useRef({});
+  const follow = (hazard) => {
+    const next = (hazard.ties || [])[0];
+    if (!next) return;
+    setOpen(next);
+    const node = rows.current[next];
+    if (node) node.focus();
+  };
 
   return (
     <section className="rrf-hazards" aria-label={t('the hazards')}>
@@ -32,6 +46,7 @@ export default function HazardsPlate() {
             <li key={hazard.key}>
               <button
                 type="button"
+                ref={(node) => { rows.current[hazard.key] = node; }}
                 className={isTied ? 'rrf-hazard is-tied' : 'rrf-hazard'}
                 aria-expanded={isOpen}
                 onClick={() => setOpen(isOpen ? null : hazard.key)}
@@ -46,7 +61,9 @@ export default function HazardsPlate() {
               {isOpen ? (
                 <>
                   <p className="rrf-hazard-said">{t(hazard.line)}</p>
-                  <p className="rrf-hazard-thread">{t(hazard.thread)}</p>
+                  <button type="button" className="rrf-hazard-thread" onClick={() => follow(hazard)}>
+                    {t(hazard.thread)}
+                  </button>
                 </>
               ) : null}
             </li>

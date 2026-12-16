@@ -30,6 +30,18 @@ import { useCallback, useEffect, useRef } from 'react';
 export const ROADRUNNER_V8_RECORDING =
   'https://base44.app/api/apps/6889f31e76713b9cd47e043c/files/mp/public/6889f31e76713b9cd47e043c/0c8df2455bb88cd64e6a701021e5dc9c_ScaniaV8.mp3';
 
+// ── THE YARD IS TOLD WHEN THE MOTOR IS RUNNING ───────────────────────────────
+// The painting's lamps come up while Benji's motor is actually turning and go out when it
+// stops, which is a fact about the sound rather than an effect bolted next to it. It is passed
+// as a window event and not as a return value on purpose: this file owns one Audio element and
+// must go on owning exactly one, so every mark on the yard keeps playing the same recording
+// from the same place. Nothing here touches the audio graph — no context, no analyser, no
+// node — because a cross-origin file routed through Web Audio can come out silent, and a yard
+// whose motor went quiet to make a lamp prettier would have its priorities the wrong way round.
+const announceMotor = (playing) => {
+  window.dispatchEvent(new CustomEvent('roadrunner:motor', { detail: { playing } }));
+};
+
 export default function useV8Audio() {
   const audio = useRef(null);
 
@@ -40,9 +52,15 @@ export default function useV8Audio() {
     element.volume = 1;
     element.load();
     audio.current = element;
+    const stopped = () => announceMotor(false);
+    element.addEventListener('ended', stopped);
+    element.addEventListener('pause', stopped);
     return () => {
+      element.removeEventListener('ended', stopped);
+      element.removeEventListener('pause', stopped);
       element.pause();
       audio.current = null;
+      announceMotor(false);
     };
   }, []);
 
@@ -58,5 +76,6 @@ export default function useV8Audio() {
     // A rejected promise means the browser refused to start audio; the caller shows the
     // same "tap again" line it shows for anything else that will not start.
     await element.play();
+    announceMotor(true);
   }, []);
 }

@@ -122,6 +122,31 @@
 /* The truck is the button: a tap anywhere on the painting gives the horn. */
 .rrf-painting-button { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .rrf-painting-error { margin: 0; padding: 0.5rem 1rem; font-size: 0.8rem; text-align: center; color: rgb(var(--rr-ember)); }
+
+/* ── THE LAMPS ANSWER THE MOTOR ───────────────────────────────────────────────
+   Two washes of her own amber laid over the paint: the sidelights low and wide across the
+   road, and the cab light a smaller warmth behind the glass. Screen blend, because light adds
+   to a painting and does not sit on top of it. Off by default, so a man who never taps gets a
+   painting and not a glow, and it is a plain opacity change — the compositor does the work and
+   nothing repaints for it. */
+.rrf-painting-lamps {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 420ms ease;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(46% 15% at 50% 84%, rgb(var(--rr-ember) / 0.5), transparent 72%),
+    radial-gradient(30% 12% at 50% 68%, rgb(var(--rr-ember) / 0.34), transparent 74%),
+    radial-gradient(22% 9% at 50% 45%, rgb(var(--rr-ember) / 0.16), transparent 76%);
+}
+
+.rrf-painted-cover.is-running .rrf-painting-lamps { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rrf-painting-lamps { transition: none; }
+}
 /* The painting is shown as a plate, never with type stamped across it. */
 .rrf-painting { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 45%; }
 /* No veil, no frame, no fade over the work: the painting dissolves into the paper itself. */

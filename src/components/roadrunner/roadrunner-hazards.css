@@ -88,12 +88,37 @@
    the eye sees one hazard reaching into the next. Dashed, because it is a connection between
    two facts and not a fact of its own. */
 .rrf-hazard-thread {
+  display: block;
+  width: calc(100% - 1.9rem);
   margin: 0 0 0.9rem 1.9rem;
-  padding-inline-start: 0.7rem;
+  padding: 0.1rem 0 0.1rem 0.7rem;
+  border: 0;
   border-inline-start: 1px dashed rgb(var(--rr-ember) / 0.6);
+  background: transparent;
+  font-family: inherit;
   font-size: 0.78rem;
   line-height: 1.55;
+  text-align: start;
   color: rgb(var(--record-ink) / 0.72);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The thread is pressable, so it has to say so without turning into a link with an underline
+   through a sentence: the hairline it already hangs off comes up to full ember, and the words
+   take an underline only when a finger or a cursor is actually on them. */
+.rrf-hazard-thread:hover,
+.rrf-hazard-thread:focus-visible {
+  border-inline-start-color: rgb(var(--rr-ember));
+  color: rgb(var(--record-ink));
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+
+.rrf-hazard-thread:focus-visible {
+  outline: 2px solid rgb(var(--rr-ember) / 0.55);
+  outline-offset: 2px;
 }
 
 .rrf-hazard-words {
