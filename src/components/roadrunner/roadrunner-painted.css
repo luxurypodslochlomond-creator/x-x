@@ -326,8 +326,21 @@
      the height was being thrown away, taking the top of the sky and the bottom of the road with
      it, and a man looking at the yard could not see the wheels of his own motor. The frame now
      matches the painting's own shape, so what the painter composed is what the desk shows. The
-     four per cent a side stays, because the corner signature still has to go. */
-  .rrf-painting { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 50%; transform: scale(1.08); transform-origin: 50% 50%; }
+     four per cent a side stays, because the corner signature still has to go.
+
+     AND THEN IT WAS THE WRONG PAINTING ENTIRELY. Brian, the same afternoon: "looks slow… you
+     sure coolasfuck in all infinity custom cowboy and Mont Blanc." He had put his finger on the
+     real fault, and it was not the crop. The panorama is the one the painter cannot hold: two
+     massifs instead of one, four lamps on the bar instead of five, a signature in the corner
+     that has to be cropped off, and the motor small and far up the pass, which is why a painting
+     of a V8 read as parked. The portrait is the one that came back right — five lamps on the
+     bar, one mountain, the motor close and coming at the viewer — and it is the one a man has
+     already approved in his hand. So the desk shows that one, hung at the height of the window
+     and centred on the paper the way a painting goes on a wall: nothing cropped off the top or
+     the bottom, and the whole motor visible at once. The panorama stays in the painting file,
+     one line to put back up the day one comes back right. */
+  .rrf-painted-cover { width: fit-content; max-width: 100%; margin: 0 auto; }
+  .rrf-painting { width: auto; height: 86vh; max-width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 50%; transform: none; }
   .rrf-workbench { margin-top: 0; padding-inline: 0; }
   .rrf-purpose { font-size: 1rem; line-height: 1.7; margin-bottom: 1.5rem; }
   .rr-sign { min-height: 74px; }

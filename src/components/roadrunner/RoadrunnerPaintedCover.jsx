@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ROADRUNNER_PAINTING, ROADRUNNER_PAINTING_WIDE, ROADRUNNER_PAINTING_ALT } from '@/components/roadrunner/roadrunnerPainting';
+import { ROADRUNNER_PAINTING, ROADRUNNER_PAINTING_ALT } from '@/components/roadrunner/roadrunnerPainting';
 import useV8Audio from '@/hooks/useV8Audio';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
@@ -50,14 +50,15 @@ export default function RoadrunnerPaintedCover() {
           and the back of the motor comes straight up under it — nothing between the work and
           the lid. The alt text stays, because that sentence was never for the eye anyway. */}
       <button type="button" onClick={sound} className="rrf-painting-button" aria-label={t('Play the engine')} title={t('Play the engine')}>
-        {/* ── TWO PAINTINGS, ONE YARD ──────────────────────────────────────────────
-            A portrait plate cannot fill a desktop screen and a panorama cannot fill a phone,
-            so the browser is given both and picks one: the wide painting above 900px, the
-            portrait in the hand. Only the one being shown is downloaded. */}
-        <picture>
-          <source media="(min-width: 900px)" srcSet={ROADRUNNER_PAINTING_WIDE} />
-          <img className="rrf-painting" src={ROADRUNNER_PAINTING} alt={t(ROADRUNNER_PAINTING_ALT)} width="800" height="1000" fetchPriority="high" decoding="async" />
-        </picture>
+        {/* ── ONE PAINTING, THE ONE THAT IS RIGHT ──────────────────────────────────
+            Brian, 17 December: "looks slow… you sure coolasfuck in all infinity custom cowboy
+            and Mont Blanc." The desk used to be handed a separate wide panorama, and that
+            panorama is the picture the painter cannot hold — two massifs, four lamps on the bar,
+            the motor small and far up the pass. The portrait is the one that came back right,
+            so it is now the only painting the yard shows: full height on a desktop, edge to edge
+            in the hand, the same motor both times. The panorama is still in the painting file,
+            one line to bring back when one comes back right. */}
+        <img className="rrf-painting" src={ROADRUNNER_PAINTING} alt={t(ROADRUNNER_PAINTING_ALT)} width="800" height="1000" fetchPriority="high" decoding="async" />
       </button>
       {/* The light of her own sidelights, laid over the paint rather than drawn into it, so the
           picture is still the picture when the motor is off. */}
