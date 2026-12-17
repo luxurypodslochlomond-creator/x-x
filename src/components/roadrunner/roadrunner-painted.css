@@ -318,8 +318,16 @@
      little larger than its frame and the frame crops it, the way a bleed crops a printed plate:
      the painting runs off every edge and the corner it kept signing is off the paper. Four per
      cent a side, and nothing that was in the composition is lost to it.
-     Desktop only. The phone painting has no mark on it and is left exactly as it was painted. */
-  .rrf-painting { width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 50%; transform: scale(1.08); transform-origin: 50% 50%; }
+     Desktop only. The phone painting has no mark on it and is left exactly as it was painted.
+
+     ── AND THEN IT WAS CROPPED TO A BAND ──────────────────────────────────────
+     Brian, 17 December: "can't see some on screen on desktop". He could not, because the frame
+     was cut to twenty-one by nine while the picture was painted sixteen by nine: a quarter of
+     the height was being thrown away, taking the top of the sky and the bottom of the road with
+     it, and a man looking at the yard could not see the wheels of his own motor. The frame now
+     matches the painting's own shape, so what the painter composed is what the desk shows. The
+     four per cent a side stays, because the corner signature still has to go. */
+  .rrf-painting { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 50%; transform: scale(1.08); transform-origin: 50% 50%; }
   .rrf-workbench { margin-top: 0; padding-inline: 0; }
   .rrf-purpose { font-size: 1rem; line-height: 1.7; margin-bottom: 1.5rem; }
   .rr-sign { min-height: 74px; }
