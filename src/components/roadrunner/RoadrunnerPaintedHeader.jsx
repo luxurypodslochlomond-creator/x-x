@@ -56,8 +56,8 @@ export default function RoadrunnerPaintedHeader({ title = false, current }) {
           </button>
           {/* The name answers as well as goes home: a tap still takes you to the yard,
               and the motor catches on the way. */}
-          <Link to="/roadrunner" onClick={() => playSound(beep)} className="rrf-identity-words" aria-label="Roadrunner">
-            <Name className="rrf-western rrf-wordmark">{t('Roadrunner')}</Name>
+          <Link to="/roadrunner" onClick={() => playSound(beep)} className="rrf-identity-words" aria-label="roadrunner19" translate="no">
+            <Name className="rrf-western rrf-wordmark">roadrunner19</Name>
             {/* ── THE STRAPLINE IS ONE WORD, AND IT IS THE NAME'S OTHER HALF ───────
                 Brian, 15 December: "our tagline isn't what it is it's ROADRUNNER :
                 INTELLIGENCE underneath". The three things a haulier carries was a good

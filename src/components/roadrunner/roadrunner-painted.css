@@ -275,6 +275,7 @@
 @media (max-width: 430px) {
   .rrf-tagline { font-size: .47rem; letter-spacing: .055em; white-space: normal; line-height: 1.45; text-wrap: balance; }
   .rrf-identity-words { gap: .22rem; }
+  .rrf-identity .rrf-western { font-size: clamp(1rem, 4.8vw, 1.3rem); }
 }
 @media (min-width: 900px) {
   .rrf-native-header { padding-block: .7rem; }
@@ -339,13 +340,13 @@
      and centred on the paper the way a painting goes on a wall: nothing cropped off the top or
      the bottom, and the whole motor visible at once. The panorama stays in the painting file,
      one line to put back up the day one comes back right. */
-  .rrf-painted-cover { width: fit-content; max-width: 100%; margin: 0 auto; }
+  .rrf-painted-cover { width: 100%; max-width: none; margin: 0; }
   /* Nine per cent, and it is not a crop of the composition: the painter signs the bottom right
      corner of every canvas it returns, however plainly it is told not to, and a signature under
      a motor that is meant to be ours is the one thing on the picture that cannot be argued
      away. The bleed takes the corner and nothing else — the truck is centred with margin either
      side, and the whole of it, wheels and roof lamps and all, is still on the paper. */
-  .rrf-painting { width: auto; height: 86vh; max-width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 45%; transform: scale(1.09); transform-origin: 50% 50%; }
+  .rrf-painting { width: 100%; height: auto; max-width: 100%; aspect-ratio: auto; object-fit: contain; object-position: 50% 50%; transform: none; }
   .rrf-workbench { margin-top: 0; padding-inline: 0; }
   .rrf-purpose { font-size: 1rem; line-height: 1.7; margin-bottom: 1.5rem; }
   .rr-sign { min-height: 74px; }
