@@ -3,11 +3,11 @@ import { Link } from 'react-router-dom';
 import RoadrunnerPageHead from '@/components/roadrunner/RoadrunnerPageHead';
 import useNarrow from '@/components/roadrunner/useNarrow';
 import { RR } from '@/components/roadrunner/roadrunnerBrand';
-import { condensed } from '@/components/roadrunner/roadrunnerUi';
+import { condensed, mono } from '@/components/roadrunner/roadrunnerUi';
 import {
   BookMark, LockMark, PaperMark, PencilMark, PercentMark,
   ArchiveMark, RoadMark, PlateMark, LoadMark, CrackMark,
-  ClipMark, OfficeMark, GateMark,
+  ClipMark, OfficeMark, GateMark, CameraMark,
 } from '@/components/roadrunner/RoadrunnerMarks';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
@@ -16,7 +16,7 @@ import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguag
 // a number only says where you are.
 // Kept in step with the rules below: the mark for a line is the picture of what it says —
 // a kept version is a drawer, a change is a pencil, a statement is a load on one sheet.
-const MARKS = [BookMark, LockMark, PaperMark, PlateMark, ArchiveMark, PencilMark, LoadMark, PercentMark, ClipMark, RoadMark, OfficeMark, GateMark, CrackMark];
+const MARKS = [BookMark, LockMark, PaperMark, PlateMark, ArchiveMark, PencilMark, LoadMark, PercentMark, ClipMark, CameraMark, RoadMark, OfficeMark, GateMark, CrackMark];
 
 // The rules of the book, written the way we'd say them down the phone rather than
 // the way a lawyer would bury them. Every line is something that actually matters
@@ -65,6 +65,14 @@ const rules = [
     body: 'PODs, CMRs, weighbridge tickets, delivery notes — they go into private storage. Not published, not indexed, not readable by anybody but the admin account on this book.',
   },
   {
+    // The POD is the one paper this book handles that belongs to somebody else as much as to
+    // the driver: it carries a customer's signature. So it is not merely private, it is not
+    // collected at all — the photograph stays on the handset that took it, and the honest cost
+    // of that is written into the same line rather than buried under it.
+    title: 'The picture of the POD stays on your phone',
+    body: 'Photograph a signed POD on the job sheet and it is kept on this handset, not sent to us. No upload, no bucket, no link anybody could open: the signature on that paper belongs to the man who signed it and to the customer he signed it for. The trade, said plainly — clearing this browser or losing the phone loses the picture with it, so keep the paper too.',
+  },
+  {
     title: 'We cannot promise the customer pays',
     body: 'No software can, and anybody who tells you different is selling something. The book shows you what is out there and what has landed. The chasing is still yours, and it always will be.',
   },
@@ -80,6 +88,26 @@ const rules = [
     title: 'The book can break',
     body: 'It is software, and software breaks. It also lives on your own phone rather than on a server of ours, so a dropped handset or a cleared browser takes it with it unless the file has been saved. That is what the save in the drawer is for. If a figure looks wrong, do not send it — check it against your own paperwork and fix it in the book. If it is properly broken, tell us and we will sort it.',
   },
+];
+
+// ── THE CODE IT CAME FROM ────────────────────────────────────────────────────
+// Brian, 19 December: "researched cowboy protocols". A book that talks like a cowboy and does
+// not know the code is wearing the hat and nothing else. So here is the one that was actually
+// written down — Gene Autry's Cowboy Code, said on his Melody Ranch radio show from 1947 and
+// still printed by his estate — quoted in his own words, numbered as he numbered it, with where
+// it comes from printed underneath it. Nothing of it is ours, and that is the point: it is older
+// than the product and better than anything we would have written for a product page.
+const COWBOY_CODE = [
+  'The Cowboy must never shoot first, hit a smaller man, or take unfair advantage.',
+  'He must never go back on his word, or a trust confided in him.',
+  'He must always tell the truth.',
+  'He must be gentle with children, the elderly, and animals.',
+  'He must not advocate or possess racially or religiously intolerant ideas.',
+  'He must help people in distress.',
+  'He must be a good worker.',
+  'He must keep himself clean in thought, speech, action, and personal habits.',
+  'He must respect women, parents, and his nation’s laws.',
+  'The Cowboy is a patriot.',
 ];
 
 // ── A NOTICE, NOT A TERMS PAGE ───────────────────────────────────────────────
@@ -104,7 +132,7 @@ export default function RoadrunnerTerms() {
         tone="paper"
         Mark={LockMark}
         title="the rules"
-        standfirst="Thirteen lines, none of them a trap. Written the way we would say it down the phone, not the way a lawyer would bury it. If a line here does not sit right with you, say so and we will change it."
+        standfirst="Fourteen lines, none of them a trap. Written the way we would say it down the phone, not the way a lawyer would bury it. If a line here does not sit right with you, say so and we will change it."
       />
 
       <div style={{ height: 1, background: RR.birdEmber, opacity: 0.5, marginBottom: narrow ? 20 : 26 }} />
@@ -176,6 +204,96 @@ export default function RoadrunnerTerms() {
       >
         {t('That is the whole of it. No small print hiding behind the small print. If we have missed something that matters to you, say so — we would rather change the page than have you sign something you do not agree with.')}
       </div>
+
+      {/* ── THE CODE ────────────────────────────────────────────────────────────
+          Set apart from our own lines on purpose, and numbered, because a number here says
+          "this is somebody else's list and we are quoting it" — which is the honest thing for
+          a borrowed code to do. Our own rules above carry drawn marks and no numbers at all. */}
+      <section style={{ marginTop: narrow ? 34 : 42 }}>
+        <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
+          <h2
+            style={{
+              margin: 0,
+              fontFamily: condensed,
+              fontSize: narrow ? 18 : 20,
+              fontWeight: 800,
+              letterSpacing: '0.06em',
+              textTransform: 'uppercase',
+              color: RR.ink,
+            }}
+          >
+            {t('the code')}
+          </h2>
+          <span
+            style={{
+              fontFamily: mono,
+              fontSize: 9,
+              letterSpacing: '0.12em',
+              textTransform: 'uppercase',
+              color: RR.muted,
+            }}
+          >
+            {t('gene autry · 1947')}
+          </span>
+        </div>
+
+        <p
+          style={{
+            margin: '9px 0 0',
+            fontSize: narrow ? 13.5 : 14,
+            lineHeight: 1.68,
+            color: 'rgba(18,19,15,0.74)',
+            maxWidth: '56ch',
+          }}
+        >
+          {t('Not a code we invented for a product page. Gene Autry said these on his radio show and his estate still prints them, and they were written for children — which is why not one of them needs a lawyer.')}
+        </p>
+
+        <ol style={{ listStyle: 'none', margin: '16px 0 0', padding: 0, borderTop: `1px solid ${RR.hair}` }}>
+          {COWBOY_CODE.map((line, i) => (
+            <li
+              key={line}
+              style={{
+                display: 'flex',
+                alignItems: 'flex-start',
+                gap: narrow ? 10 : 14,
+                padding: '9px 0',
+                borderBottom: '1px solid rgba(18,19,15,0.08)',
+              }}
+            >
+              <span
+                style={{
+                  flexShrink: 0,
+                  fontFamily: mono,
+                  fontSize: 10,
+                  letterSpacing: '0.08em',
+                  color: RR.birdEmber,
+                  paddingTop: 3,
+                }}
+              >
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <span style={{ fontSize: narrow ? 13.5 : 14, lineHeight: 1.62, color: 'rgba(18,19,15,0.86)' }}>
+                {t(line)}
+              </span>
+            </li>
+          ))}
+        </ol>
+
+        <p style={{ margin: '12px 0 0', fontSize: 11.5, lineHeight: 1.65, color: RR.muted }}>
+          {t('Quoted from')}{' '}
+          <a
+            href="https://www.geneautry.com/geneautry/geneautry_cowboycode.php"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ color: '#8A2A0E' }}
+          >
+            {t('Gene Autry’s Cowboy Code')}
+          </a>
+          {', '}
+          {t('© Autry Qualified Interest Trust.')}
+        </p>
+      </section>
 
       <Link
         to="/roadrunner"

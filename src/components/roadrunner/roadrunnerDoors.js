@@ -30,6 +30,6 @@ export const YARD_DOORS = [
   // is a sign, and a sign that wraps is a sign nobody painted properly. The pages behind
   // them keep their full titles — this is the word on the door, and it is short enough to
   // stand on one line on the narrowest glass anybody carries.
-  { key: 'rules', label: 'the rules', gloss: 'ten plain lines', to: '/RoadrunnerTerms', Mark: LockMark },
+  { key: 'rules', label: 'the rules', gloss: 'plain lines', to: '/RoadrunnerTerms', Mark: LockMark },
   { key: 'word', label: 'your say', gloss: 'no name needed', to: '/roadrunner/what-it-costs', Mark: MicMark },
 ];

@@ -4,6 +4,7 @@ import { condensed, field, label, mono } from '@/components/roadrunner/roadrunne
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import SignButton from '@/components/roadrunner/SignButton';
 import JobLamps from '@/components/roadrunner/jobs/JobLamps';
+import PodCapture from '@/components/roadrunner/PodCapture';
 import { jobStage, LAMP } from '@/components/roadrunner/jobs/jobTraffic';
 
 // ── ONE JOB, IN SAM'S OWN ORDER ──────────────────────────────────────────────
@@ -93,6 +94,18 @@ export default function JobSheetEditor({ draft, onChange, onSave, onBack, onDele
           <span style={{ ...label, display: 'block', marginBottom: 8 }}>{t('how far along')}</span>
           <JobLamps job={draft} onToggle={(key, value) => set(key, value)} />
         </div>
+
+        {/* ── THE POD, PHOTOGRAPHED WHERE IT IS SIGNED ──
+            Sam's fourth note. One picture at the back of the trailer, kept on the phone, and
+            the job's lamp ticks itself because the POD arriving is the tick. Nothing is sent
+            anywhere — see podStore.js for what that costs and why it is still the right way
+            round for a man's own paperwork. */}
+        <PodCapture
+          jobId={draft.id}
+          pod={draft.pod}
+          onCaptured={(pod) => onChange({ ...draft, pod, pod_returned: true })}
+          onCleared={() => onChange({ ...draft, pod: null, pod_returned: false })}
+        />
       </div>
 
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center', marginTop: 22 }}>

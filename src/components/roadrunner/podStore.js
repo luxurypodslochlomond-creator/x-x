@@ -1,0 +1,98 @@
+// ── THE PICTURE OF THE POD, KEPT ON THE PHONE ─────────────────────────────────
+// Sam Garner's fourth note, 15 December: "the best way for a driver to send a POD in". The
+// honest answer is that he should not have to send it anywhere. A proof of delivery is a
+// photograph of a signature at a gate; the moment it is uploaded it is a copy of somebody
+// else's signature sitting on a server, and the driver has gained nothing but a thing that can
+// be lost, watched or asked for.
+//
+// So it is kept here, in the browser's own database on this handset, next to the book it
+// belongs to. Not in the book's own record — a photograph is far too big for that shelf — and
+// not on the server, not in a bucket, not anywhere a URL could point at it. The job record
+// carries only the fact that a picture exists, when it was taken and how big it is; the pixels
+// themselves never leave the device they were taken on.
+//
+// The one cost, said plainly because the book never hides one: this is one device's POD, the
+// same as it is one device's book. Clearing the browser's data takes it, and so does losing the
+// phone. That is the trade for a signature that was never uploaded anywhere, and it is the
+// right way round for a man's own paperwork.
+const DB_NAME = 'roadrunner-pods';
+const STORE = 'pods';
+const VERSION = 1;
+
+const open = () =>
+  new Promise((resolve, reject) => {
+    const request = indexedDB.open(DB_NAME, VERSION);
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE, { keyPath: 'job_id' });
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+
+// ── THE PHOTOGRAPH IS MADE SMALL BEFORE IT IS KEPT ───────────────────────────
+// A modern phone camera writes a four-megabyte picture, and a phone that has been in a yard
+// for a year has no room for a hundred of them. It is drawn once through a canvas at the size
+// a signature is actually read at, and stored as a JPEG. Nothing is cropped and nothing is
+// sharpened: it is the same photograph, kept at the size it needs to be.
+//
+// If the browser cannot decode the file at all — some handsets hand over a format the canvas
+// will not take — the original is kept instead. A picture that is too big is a nuisance; a
+// picture that was thrown away is a POD the driver no longer has.
+export async function shrinkPhoto(file, max = 1600) {
+  try {
+    const bitmap = await window.createImageBitmap(file, { imageOrientation: 'from-image' });
+    const scale = Math.min(1, max / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+    const context = canvas.getContext('2d');
+    context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close?.();
+    const shrunk = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.82));
+    return shrunk || file;
+  } catch {
+    return file;
+  }
+}
+
+export async function savePod(jobId, blob, meta = {}) {
+  const db = await open();
+  try {
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, 'readwrite');
+      tx.objectStore(STORE).put({ job_id: jobId, blob, ...meta });
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  } finally {
+    db.close();
+  }
+}
+
+export async function getPod(jobId) {
+  const db = await open();
+  try {
+    return await new Promise((resolve, reject) => {
+      const request = db.transaction(STORE, 'readonly').objectStore(STORE).get(jobId);
+      request.onsuccess = () => resolve(request.result || null);
+      request.onerror = () => reject(request.error);
+    });
+  } finally {
+    db.close();
+  }
+}
+
+export async function deletePod(jobId) {
+  const db = await open();
+  try {
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, 'readwrite');
+      tx.objectStore(STORE).delete(jobId);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  } finally {
+    db.close();
+  }
+}
