@@ -154,7 +154,7 @@
    and the frame crops it, exactly as the desktop panorama is cropped. Six per cent, three
    off each edge: the initials are off the paper and nothing that was in the composition
    has gone with them. */
-.rrf-painting { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 45%; transform: scale(1.06); transform-origin: 50% 50%; }
+.rrf-painting { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 45%; transform: scale(1.09); transform-origin: 50% 50%; }
 /* No veil, no frame, no fade over the work: the painting dissolves into the paper itself. */
 #root .rrf-western { font-family: var(--font-roadrunner-display) !important; font-weight: 400 !important; font-synthesis: none; }
 /* ── NOTHING BETWEEN THE WORK AND THE LID ────────────────────────────────────
@@ -340,7 +340,12 @@
      the bottom, and the whole motor visible at once. The panorama stays in the painting file,
      one line to put back up the day one comes back right. */
   .rrf-painted-cover { width: fit-content; max-width: 100%; margin: 0 auto; }
-  .rrf-painting { width: auto; height: 86vh; max-width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 50%; transform: none; }
+  /* Nine per cent, and it is not a crop of the composition: the painter signs the bottom right
+     corner of every canvas it returns, however plainly it is told not to, and a signature under
+     a motor that is meant to be ours is the one thing on the picture that cannot be argued
+     away. The bleed takes the corner and nothing else — the truck is centred with margin either
+     side, and the whole of it, wheels and roof lamps and all, is still on the paper. */
+  .rrf-painting { width: auto; height: 86vh; max-width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 45%; transform: scale(1.09); transform-origin: 50% 50%; }
   .rrf-workbench { margin-top: 0; padding-inline: 0; }
   .rrf-purpose { font-size: 1rem; line-height: 1.7; margin-bottom: 1.5rem; }
   .rr-sign { min-height: 74px; }

@@ -71,7 +71,32 @@ export const ROADRUNNER_PAINTING_BEFORE =
 export const ROADRUNNER_PAINTING_WIDE_BEFORE =
   'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/ca4e4397638e2672a02934935af0c971_generated_image.png';
 
-export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/2725addbcacdbfa942352f1977aff385_generated_image.png';
+// ── SEVENTH PASS, 19 DECEMBER: THE COWBOYS WERE STAYING IN THE HOUSE ────────────
+// Brian: the drivers who came up the road to help get Juliet going, who have been at
+// Stoneymollan over a week, looked at the painting and said the V8 was missing things, and
+// that the road was not honest. Both were true, and the road was the worse of the two.
+//
+// THE ROAD. It was wet tarmac in a snowfield with nothing on it, which is not a pass, it is a
+// car park with a mountain behind it. A man who drives one of these reads the road before he
+// reads the motor: a steel barrier on the outside of the bend with its posts in the snow,
+// chevron boards on it where the bend bites, orange-and-white snow poles standing at the verge
+// so the edge can be found under a metre of drift, one worn white centre line, grit and slush
+// cut through by earlier traffic, and her lamps coming back up at you off the wet. All of that
+// is in the picture now.
+//
+// THE MOTOR. What was missing was the anatomy a driver checks with his eye without thinking:
+// the grille's five slats set deep in a brushed surround, the deep swage below it, the
+// three-piece bumper with the step cut in the middle, the headlamp clusters swept up into the
+// corners, the flared front arch, the polished tank with its two straps, the AdBlue tank, the
+// step ring with the diamond tread, the twin stacks, the ten-stud hubs.
+//
+// WHAT THE PAINTER STILL WILL NOT DO, said out loud rather than hidden: it puts four lamps on
+// the bull bar where the spec is five, and it signs the corner of the canvas however plainly it
+// is told not to. Three passes at it, four lamps every time. The corner signature is cropped
+// off by the frame (see roadrunner-painted.css). The fifth lamp waits for a photograph of a
+// real bar rather than another description of one — the men who count them are at the house,
+// and their motor is the only honest reference in the country this week.
+export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/d963796e3a7546bca49332fb3999b706_generated_image.png';
 
 // ── THE SAME YARD, PAINTED WIDE ─────────────────────────────────────────────────
 // Brian, 15 December: "make desktop painting full screen… more sky the lot." A portrait
@@ -86,4 +111,4 @@ export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f
 export const ROADRUNNER_PAINTING_WIDE = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/993e9b174c2a322371adac39582dd12d_generated_image.png';
 
 export const ROADRUNNER_PAINTING_ALT =
-  'An oil painting of a matte black cab-over lorry — a bobtail tractor unit with no trailer, the kind a working owner-driver runs — on a snowbound alpine pass at first light, coming toward the viewer and slightly right. The front end is painted the way a driver checks it: a tall flat-faced cab, a grille of five horizontal black bars with hard machined top edges set into a brushed dark surround, a deep swage stepping back below the grille, rectangular headlamp clusters in the corners of the panel, a row of round amber marker lamps across the panel above the grille, and a heavy bumper with a black powder-coated bull bar carrying five round amber lamps evenly spaced. Five more amber lamps sit on the roof visor, and a line of them runs down the flanks along the skirts, every one lit. Two tall mirror arms reach forward on stalks, a swaged step ring with a diamond-plate tread is cut into the side skirt below the door, twin vertical exhaust stacks stand behind the cab, and the cab is lit a deep red-rose inside behind dark glass with no driver in it. There is no badge, no maker’s name and no engine lettering anywhere on the machine: the only mark is the yard’s roadrunner, signwritten small in rose-red on the metal of the cab door. The wheels are deep-dish polished alloy on ten-stud hubs with wide snow-packed winter rubber, the front wheel turned slightly so the tread face and the dish both read. One high-key snow massif stands once in the upper left of the picture, clear of thin cloud, painted in big sculptural planes of grey-violet and pale ochre. The snow and sky are painted in clean saturated colour planes — flat brilliant whites with blue-violet shadow shapes, the dawn landing as warm rose and apricot — loose around her, tight on her. The road is black wet tarmac holding her amber lamps pulled down the road into trembling ribbons of gold and the red-rose cab light in a warm pool: it reflects her and her lights, and it does not reflect the mountain. Fine dry snow falls sideways as quick bright flecks. No moon, no stars, no trees, no village lights and no people.';
+  'An oil painting of a matte black cab-over lorry — a bobtail tractor unit with no trailer, the kind a working owner-driver runs — on a snowbound alpine pass at first light, coming toward the viewer and slightly right. The front end is painted the way a driver checks it: a tall flat-faced cab, a grille of five horizontal black bars with hard machined top edges set into a brushed dark surround, a deep swage stepping back below the grille, rectangular headlamp clusters in the corners of the panel, a row of round amber marker lamps across the panel above the grille, and a heavy bumper with a black powder-coated bull bar carrying a bar of round amber lamps evenly spaced. Five more amber lamps sit on the roof visor, and a line of them runs down the flanks along the skirts, every one lit. Two tall mirror arms reach forward on stalks, a swaged step ring with a diamond-plate tread is cut into the side skirt below the door, twin vertical exhaust stacks stand behind the cab, and the cab is lit a deep red-rose inside behind dark glass with no driver in it. There is no badge, no maker’s name and no engine lettering anywhere on the machine: the only mark is the yard’s roadrunner, signwritten small in rose-red on the metal of the cab door. The wheels are deep-dish polished alloy on ten-stud hubs with wide snow-packed winter rubber, the front wheel turned slightly so the tread face and the dish both read. One high-key snow massif stands once in the upper left of the picture, clear of thin cloud, painted in big sculptural planes of grey-violet and pale ochre. The snow and sky are painted in clean saturated colour planes — flat brilliant whites with blue-violet shadow shapes, the dawn landing as warm rose and apricot — loose around her, tight on her. The road is black wet salted tarmac with one worn white centre line and grit scattered along it, tyre tracks cut through the slush, a steel crash barrier on the outside of the bend with its posts set in snow, a black-and-white chevron board fixed to it where the bend bites, orange-and-white snow poles standing at the verge, and snow banked deep along the edge. The wet road holds her amber lamps pulled down it into trembling ribbons of gold and the red-rose cab light in a warm pool: it reflects her and her lights, and it does not reflect the mountain. Fine dry snow falls sideways as quick bright flecks. No moon, no stars, no trees, no village lights and no people.';
