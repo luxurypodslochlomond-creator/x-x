@@ -476,7 +476,7 @@ const LayoutInner = ({ children, currentPageName }) => {
       // Roadrunner was built for one man's trade and then filed under BUILD, which meant the
       // only person who could find it was somebody already signed in and already looking.
       // It is a product, not an admin tool, so it stands on the product shelf with the rest.
-      { title: "Roadrunner", url: "/AdminRoadrunnerInvoices", icon: Truck, highlight: true, description: "The book · the papers · the money" },
+      { title: "Roadrunner", url: "/roadrunner", icon: Truck, highlight: true, description: "The book · the papers · the money" },
       { title: "Prof51", url: createPageUrl("Prof51"), icon: GraduationCap, highlight: true, description: "AI co-manager for students" },
     ];
 
