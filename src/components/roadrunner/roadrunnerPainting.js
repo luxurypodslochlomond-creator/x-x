@@ -294,17 +294,30 @@ export const ROADRUNNER_PAINTING_WIDE_BEFORE =
 // across the top rail of the bar rather than up on the roof.
 export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/c7aac57ae67b877e68fd023516eff8b3_generated_image.png';
 
-// ── THE SAME YARD, PAINTED WIDE ─────────────────────────────────────────────────
-// Brian, 15 December: "make desktop painting full screen… more sky the lot." A portrait
-// can fill a phone but never a desktop — it either sits in a pool of empty paper or gets
-// cropped to a strip — so this is the same scene painted as a panorama, with the sky
-// opened right up and the pass running away to the left. The browser picks the wide one
-// above 900px and the portrait below it, so nobody downloads the picture they cannot see.
-// The wide one kept the two things he named on the 16th — one massif, and paint that runs to
-// the edge with no canvas mount around it — and lost the count: the bull bar on the panorama
-// carries four lamps where the phone's picture carries five. Said out loud here rather than
-// quietly, because a driver counts them and will tell us anyway.
-export const ROADRUNNER_PAINTING_WIDE = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/993e9b174c2a322371adac39582dd12d_generated_image.png';
+// ── THE SAME YARD, PAINTED WIDE — AND NOW THE SAME MOTOR ───────────────────────
+// Brian, 15 December: "make desktop painting full screen… more sky the lot." A portrait can
+// fill a phone but never a desktop, so the panorama exists and the browser picks it above
+// 900px. The fault was that the panorama kept being left behind: every repaint went onto the
+// phone's picture and the wide one still showed an older motor, which is why he asked why the
+// new work was not plumbed through. It is plumbed through now — the same Scania face, the same
+// five-upright hi-pro bar with the five amber lamps on its top rail, the same unbranded blank
+// grille centre, the same 22.5 alloys, the same pinstriping and bird on the door.
+//
+// ── AND THE NOTE HE ASKED FOR: WHY IT DID NOT LOOK PUNK ───────────────────────
+// "Why doesn't it look punk? Activist? Radical?" Those are not the wrong words. The wrong thing
+// was the weather: bright, clean, early-morning alpine sunlight is a holiday brochure, and a
+// brochure has no attitude in it however good the motor is. What he was describing is a machine
+// built by hand by a man who works for himself, photographed by nobody and sold to nobody.
+//
+// So this one is painted at the last of the dark before the sun is up: cold slate sky, one thin
+// hard band of rose at the horizon, deep shadow on the pass, the drifts cold blue, and the only
+// two warm things in the whole picture her amber lamps and the rose-red pinstriping. Stripped
+// colour, hard blacks, visible knife work, no soft focus anywhere. That is the punk: not a
+// costume, just nothing in the frame that was put there to sell something.
+//
+// The painting's name is roadrunner19 — the 19th of December, the pass that got the face and the
+// bar and the attitude right, so nobody has to guess later which one is on the wall.
+export const ROADRUNNER_PAINTING_WIDE = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/7997b4457b202e23dfb95feb88c444bc_generated_image.png';
 
 export const ROADRUNNER_PAINTING_ALT =
   'An oil painting of a matte black cab-over lorry — a bobtail tractor unit with no trailer, the kind a working owner-driver builds for himself — rolling along a ploughed alpine pass in bright, clear, early morning sunlight, seen low and close from the front three-quarter so the whole face, the near flank and her full length read. The face is the R-series face: the cab front set forward at the top and drawn back at the bottom in a shallow V, a tall wide black grille of five slats set deep inside that V with a plain empty centre and no badge of any kind, a deep swaged panel and a step in the bumper below it, and the headlamp clusters swept back into the lower corners with a thin amber strip above each. The front end is painted the way a driver checks it: a tall flat-faced cab with a plain flat roof and no wind deflector and no roof fairing, a grille of five horizontal black slats set into a black surround, a deep swage below it, rectangular headlamp clusters in the corners of the panel, a row of round amber marker lamps across the panel, and a heavy hand-built hi-pro bull bar: full width and tall, standing proud of the bumper, made of thick rectangular box section with five stout round-tube uprights welded into it, the outer two wrapping back round the corners of the cab as corner guards, a full-width lower cradle beneath, fat weld beads at every joint, thick triangular plate gussets, heavy bolted mounting plates, and matte black powder coat that is chalky and stone-chipped at the leading edges — black, not chrome, and clearly built by hand rather than bought. Custom lighting everywhere a driver puts it: small round amber marker lamps running the chassis rails, the mudguard edges and the skirt, roof lamps and two chrome air horns on the roof, and red tail lamps at the end of the chassis. The machine is blacked out end to end — cab, grille, bumper, mirrors and tanks — and the bright metal is the wheels: big polished multi-spoke alloy truck wheels on ten studs, a mirror-polished face of many slim tapered spokes, a deep dish behind them, chrome nuts standing proud, wide winter tyres with snow packed into the tread. Hand-laid pinstriping in rose-red and gold runs the flanks and scrolls round the door handle, a roadrunner bird is signwritten in rose-red on the cab door, a polished aluminium tank sits on two straps, a heat-stained vertical stack stands behind the cab, and nothing on her is a hybrid: no battery pack, no aero skirt, no electric badging — a working diesel painted honestly. The cab faces the way she is going, wipers on the raked screen, the glass dark with a deep red-rose light inside and no driver in it. She is moving: the spokes turning, slush and spray thrown up behind the rear wheels, spindrift streaming off the drifts, the wet road holding her amber lamps in trembling ribbons of gold — and no mirrored peak in the wet. The Mont Blanc massif standing high over the pass in the upper left, broad and snow-covered with rock ribs showing through it, under a violet sky with a thin cold band of rose at the horizon. The road is a real two-lane pass a loaded lorry drives, on a gentle climb and a long sweeping bend, with a steel crash barrier and its black-and-white chevron board on the outside of the bend, orange-and-white snow poles at the verge, and the snow ploughed and banked deep along both edges. No badge, no maker’s name and no engine lettering anywhere on the machine.';
