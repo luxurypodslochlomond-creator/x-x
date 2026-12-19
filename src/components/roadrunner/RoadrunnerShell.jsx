@@ -6,6 +6,7 @@ import RoadrunnerLanguage from '@/components/roadrunner/RoadrunnerLanguage';
 import RoadrunnerLanguageStatus from '@/components/roadrunner/RoadrunnerLanguageStatus';
 import RoadrunnerPaintedHeader from '@/components/roadrunner/RoadrunnerPaintedHeader';
 import RoadrunnerPaintedFooter from '@/components/roadrunner/RoadrunnerPaintedFooter';
+import BookDeskStrip from './BookDeskStrip';
 import '@/components/roadrunner/roadrunner-painted.css';
 
 // Roadrunner's own shop. Its own masthead, its own marks, its own foot, and a way
@@ -41,6 +42,9 @@ export default function RoadrunnerShell({ current, children }) {
           drivers' page, the dark cab for the working screens. */}
       <RoadrunnerPaintedHeader title={current === 'front'} current={current} />
       <RoadrunnerLanguageStatus />
+      {/* The book's own desk, so the job sheet and the readings are reachable from the room
+          they belong to instead of being addresses only their author knew. */}
+      {current === 'book' ? <BookDeskStrip /> : null}
 
       {children}
 
