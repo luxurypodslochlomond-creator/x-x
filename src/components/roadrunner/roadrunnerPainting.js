@@ -271,11 +271,28 @@ export const ROADRUNNER_PAINTING_WIDE_BEFORE =
 // The rule from here is the rule he gave: the bar is always custom, always hand-built, always
 // black. Never a bought accessory, never chrome, never a plastic insert.
 //
-// Said out loud rather than left to be counted: the painter moved the five amber lamps up to
-// the roof and left the bar's own lamps off, where the spec is five across the top rail. That
-// is the next pass, and it waits on a photograph of a real bar rather than another description
-// of one.
-export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/627f95ce11b205c37cd970ce045a94fd_generated_image.png';
+// ── SEVENTEENTH PASS, 19 DECEMBER: A SCANIA FACE, NOT A VOLVO'S ───────────────
+// Brian, on the sixteenth pass: "thanks, Volvo not scania." He was right and the fault was in
+// the brief rather than in the paint. Every pass so far had asked for "an R-series front" and
+// described a grille and a V, and a painter reaching for a European cab-over with a V and a
+// slatted grille will put a Volvo's face on it as readily as a Scania's — they are the two
+// shapes the whole of Europe drives, and the difference between them is the difference a
+// driver sees in a mirror at a hundred yards.
+//
+// So the face is now told as a Scania and nothing else: the tall grille set high under the
+// screen, four slats with bright machined top edges in a bright-edged surround, a wider lower
+// grille of three slats split by a slim divider beneath it, the headlamps large and low in the
+// corners with the amber strip over each, a deep three-piece bumper with the step and the
+// blank plate panel in the middle, forward-reaching mirror stalks, a plain crowned roof. And
+// the brief says out loud what NOT to paint, because that is what was missing: no diagonal
+// slash across the grille, no tall narrow badge plate, no lamps high in the corners. Still no
+// badge, no maker's name and no lettering anywhere — the shape earns it.
+//
+// The bar came right in the same pass, which is worth saying because it took four: full width,
+// five welded uprights, the outer two wrapping round the corners as guards, gussets, weld
+// beads, matte black and stone-chipped — and the five amber lamps back where they belong,
+// across the top rail of the bar rather than up on the roof.
+export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/c7aac57ae67b877e68fd023516eff8b3_generated_image.png';
 
 // ── THE SAME YARD, PAINTED WIDE ─────────────────────────────────────────────────
 // Brian, 15 December: "make desktop painting full screen… more sky the lot." A portrait
