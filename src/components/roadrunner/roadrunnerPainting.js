@@ -238,7 +238,44 @@ export const ROADRUNNER_PAINTING_WIDE_BEFORE =
 // Said out loud rather than left to be found: the painter put four lamps on the bull bar
 // again where the spec is five, and the massif came back reading as a range instead of the
 // single broad dome. Both are the next pass. The light is right, and the light was the point.
-export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/58f5b7f516ba04ba018f8b28e4172b40_generated_image.png';
+// ── FIFTEENTH PASS, 19 DECEMBER: THE R-SERIES FRONT ───────────────────────────
+// The cowboys asked for an R-series, and they were asking for the front end. A driver does
+// not check a badge, he checks the face: the shallow V leaning forward at the top and drawing
+// back at the bottom, the tall black slatted grille set inside that V, the deep swaged panel
+// and the step in the bumper below it, and the headlamp clusters swept back into the lower
+// corners with the amber strip over them. That face is painted properly now, and it is the
+// reason this one reads as a motor somebody knows rather than a lorry from a stock library.
+//
+// It is still unbranded, on his own instruction of the 15th: no badge, no maker's name, no
+// engine lettering, nothing on the metal but the yard's bird on the door. The shape earns the
+// respect; the name is somebody else's property the moment this is sold. Two of the three
+// passes at this face came back with a maker's badge painted on the grille, which is why the
+// brief now says it three times and why this one was the one kept.
+//
+// Bright, simple, daylight, one mountain, nothing else in the frame — the cowboy's "keep it
+// simple, stupid" and Brian's "too dark, doesn't feel custom", both answered in one picture:
+// the sun comes from the front left so the pinstriping, the bird, the polished tanks and the
+// alloy wheels can actually be seen.
+//
+// ── SIXTEENTH PASS: THE BAR IS A HI-PRO, AND IT IS CUSTOM — ALWAYS ────────────
+// Brian: "bull bar needs to be hypro mind, custom always." So the bar is no longer a slim
+// brush guard hung off the bumper. It is the real thing a man has built for his own motor:
+// full width and tall, standing proud of the bumper and reaching up the lower half of the
+// grille, made of thick rectangular box section with five stout round-tube uprights welded
+// into it, the outer two turning and wrapping back round the corners of the cab as corner
+// guards, a full-width lower cradle under the rails, fat weld beads at every joint, thick
+// triangular plate gussets where the uprights meet the rails, heavy bolted plates back to the
+// chassis, the ends of the box blanked with welded plates, and matte black powder coat that is
+// chalky and stone-chipped at the leading edges because it is steel that has been used.
+//
+// The rule from here is the rule he gave: the bar is always custom, always hand-built, always
+// black. Never a bought accessory, never chrome, never a plastic insert.
+//
+// Said out loud rather than left to be counted: the painter moved the five amber lamps up to
+// the roof and left the bar's own lamps off, where the spec is five across the top rail. That
+// is the next pass, and it waits on a photograph of a real bar rather than another description
+// of one.
+export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/627f95ce11b205c37cd970ce045a94fd_generated_image.png';
 
 // ── THE SAME YARD, PAINTED WIDE ─────────────────────────────────────────────────
 // Brian, 15 December: "make desktop painting full screen… more sky the lot." A portrait
@@ -253,4 +290,4 @@ export const ROADRUNNER_PAINTING = 'https://media.base44.com/images/public/6889f
 export const ROADRUNNER_PAINTING_WIDE = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/993e9b174c2a322371adac39582dd12d_generated_image.png';
 
 export const ROADRUNNER_PAINTING_ALT =
-  'An oil painting of a matte black cab-over lorry — a bobtail tractor unit with no trailer, the kind a working owner-driver builds for himself — rolling along a ploughed alpine pass in bright, clear, early morning sunlight, seen low and close from the front three-quarter so the whole face, the near flank and her full length read. The front end is painted the way a driver checks it: a tall flat-faced cab with a plain flat roof and no wind deflector and no roof fairing, a grille of five horizontal black slats set into a black surround, a deep swage below it, rectangular headlamp clusters in the corners of the panel, a row of round amber marker lamps across the panel, and a heavy welded steel bull bar in matte black powder coat — black, not chrome, with the weld beads and the plate gussets showing — carrying round amber spot lamps. Custom lighting everywhere a driver puts it: small round amber marker lamps running the chassis rails, the mudguard edges and the skirt, roof lamps and two chrome air horns on the roof, and red tail lamps at the end of the chassis. The machine is blacked out end to end — cab, grille, bumper, mirrors and tanks — and the bright metal is the wheels: big polished multi-spoke alloy truck wheels on ten studs, a mirror-polished face of many slim tapered spokes, a deep dish behind them, chrome nuts standing proud, wide winter tyres with snow packed into the tread. Hand-laid pinstriping in rose-red and gold runs the flanks and scrolls round the door handle, a roadrunner bird is signwritten in rose-red on the cab door, a polished aluminium tank sits on two straps, a heat-stained vertical stack stands behind the cab, and nothing on her is a hybrid: no battery pack, no aero skirt, no electric badging — a working diesel painted honestly. The cab faces the way she is going, wipers on the raked screen, the glass dark with a deep red-rose light inside and no driver in it. She is moving: the spokes turning, slush and spray thrown up behind the rear wheels, spindrift streaming off the drifts, the wet road holding her amber lamps in trembling ribbons of gold — and no mirrored peak in the wet. The Mont Blanc massif standing high over the pass in the upper left, broad and snow-covered with rock ribs showing through it, under a violet sky with a thin cold band of rose at the horizon. The road is a real two-lane pass a loaded lorry drives, on a gentle climb and a long sweeping bend, with a steel crash barrier and its black-and-white chevron board on the outside of the bend, orange-and-white snow poles at the verge, and the snow ploughed and banked deep along both edges. No badge, no maker’s name and no engine lettering anywhere on the machine.';
+  'An oil painting of a matte black cab-over lorry — a bobtail tractor unit with no trailer, the kind a working owner-driver builds for himself — rolling along a ploughed alpine pass in bright, clear, early morning sunlight, seen low and close from the front three-quarter so the whole face, the near flank and her full length read. The face is the R-series face: the cab front set forward at the top and drawn back at the bottom in a shallow V, a tall wide black grille of five slats set deep inside that V with a plain empty centre and no badge of any kind, a deep swaged panel and a step in the bumper below it, and the headlamp clusters swept back into the lower corners with a thin amber strip above each. The front end is painted the way a driver checks it: a tall flat-faced cab with a plain flat roof and no wind deflector and no roof fairing, a grille of five horizontal black slats set into a black surround, a deep swage below it, rectangular headlamp clusters in the corners of the panel, a row of round amber marker lamps across the panel, and a heavy hand-built hi-pro bull bar: full width and tall, standing proud of the bumper, made of thick rectangular box section with five stout round-tube uprights welded into it, the outer two wrapping back round the corners of the cab as corner guards, a full-width lower cradle beneath, fat weld beads at every joint, thick triangular plate gussets, heavy bolted mounting plates, and matte black powder coat that is chalky and stone-chipped at the leading edges — black, not chrome, and clearly built by hand rather than bought. Custom lighting everywhere a driver puts it: small round amber marker lamps running the chassis rails, the mudguard edges and the skirt, roof lamps and two chrome air horns on the roof, and red tail lamps at the end of the chassis. The machine is blacked out end to end — cab, grille, bumper, mirrors and tanks — and the bright metal is the wheels: big polished multi-spoke alloy truck wheels on ten studs, a mirror-polished face of many slim tapered spokes, a deep dish behind them, chrome nuts standing proud, wide winter tyres with snow packed into the tread. Hand-laid pinstriping in rose-red and gold runs the flanks and scrolls round the door handle, a roadrunner bird is signwritten in rose-red on the cab door, a polished aluminium tank sits on two straps, a heat-stained vertical stack stands behind the cab, and nothing on her is a hybrid: no battery pack, no aero skirt, no electric badging — a working diesel painted honestly. The cab faces the way she is going, wipers on the raked screen, the glass dark with a deep red-rose light inside and no driver in it. She is moving: the spokes turning, slush and spray thrown up behind the rear wheels, spindrift streaming off the drifts, the wet road holding her amber lamps in trembling ribbons of gold — and no mirrored peak in the wet. The Mont Blanc massif standing high over the pass in the upper left, broad and snow-covered with rock ribs showing through it, under a violet sky with a thin cold band of rose at the horizon. The road is a real two-lane pass a loaded lorry drives, on a gentle climb and a long sweeping bend, with a steel crash barrier and its black-and-white chevron board on the outside of the bend, orange-and-white snow poles at the verge, and the snow ploughed and banked deep along both edges. No badge, no maker’s name and no engine lettering anywhere on the machine.';
