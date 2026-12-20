@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { book } from '@/components/roadrunner/bookStore';
+import { base44 } from '@/api/base44Client';
 import { ArchiveMark } from '@/components/roadrunner/RoadrunnerMarks';
 import ArchiveRecord from '@/components/roadrunner/ArchiveRecord';
 import RoadrunnerPageHead from '@/components/roadrunner/RoadrunnerPageHead';
@@ -34,6 +35,13 @@ export default function RoadrunnerArchive() {
   // A book put back from a file has to appear in the drawer without a reload, so the read
   // runs again when the restore says it has finished.
   const [reload, setReload] = useState(0);
+  // The keeper's own door. A driver has no business in the post, so this line is only
+  // drawn for somebody the platform already calls an admin — and it renders nothing at all
+  // while the answer is on its way, rather than flickering a door open and shut.
+  const [keeper, setKeeper] = useState(false);
+  useEffect(() => {
+    base44.auth.me().then((me) => setKeeper(me?.role === 'admin')).catch(() => setKeeper(false));
+  }, []);
 
   useEffect(() => {
     const load = async () => {
@@ -196,6 +204,31 @@ export default function RoadrunnerArchive() {
             ))}
           </div>
         )}
+
+        {/* The other end of the drawer: what drivers sent in from their own phones. Only
+            drawn for the keeper, because the table behind it is his alone. */}
+        {keeper ? (
+          <Link
+            to="/roadrunner/cases"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 8,
+              marginTop: 22,
+              fontFamily: condensed,
+              fontSize: 12,
+              fontWeight: 800,
+              letterSpacing: '0.16em',
+              textTransform: 'uppercase',
+              color: RR.ink,
+              borderBottom: `2px solid ${RR.birdEmber}`,
+              paddingBottom: 4,
+              textDecoration: 'none',
+            }}
+          >
+            {t('what drivers sent in')} <span aria-hidden="true">→</span>
+          </Link>
+        ) : null}
       </div>
     </div>
   );

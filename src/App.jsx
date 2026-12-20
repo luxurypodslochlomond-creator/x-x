@@ -220,6 +220,11 @@ const RoadrunnerJobsPage = React.lazy(() => import('./pages/RoadrunnerJobs'));
 // The readings: Sam's third note, built with no feed and no tracker — the driver types the
 // numbers he owns and the book does the sums.
 const RoadrunnerReadingsPage = React.lazy(() => import('./pages/RoadrunnerReadings'));
+// ── THE READING END OF THE DRIVERS' PAGE ────────────────────────────────────
+// A case could be sent in from a phone and it landed in a private table that nothing ever
+// opened. This is the keeper's side: what came in, in the driver's words, with the book's
+// reading beside it. Behind the admin door, because the table behind it is.
+const AdminRoadrunnerCasesPage = React.lazy(() => import('./pages/AdminRoadrunnerCases'));
 
 // ── THE FILING, IN ONE PLACE ──
 // The reminder that arrived on 20 November named a date and a penalty, and nothing about
@@ -877,6 +882,12 @@ const AuthenticatedApp = () => {
       {/* The readings live in the same room as the sheet for the same reason: they are the
           book's own work, not a sixth door on a rail that only fits five in a handset. */}
       <Route path="/roadrunner/readings" element={<RoadrunnerShell current="readings"><RoadrunnerReadingsPage /></RoadrunnerShell>} />
+      {/* ── WHAT CAME IN ────────────────────────────────────────────────────────
+          The drivers' page could send a case and nothing ever read it back. This is the
+          keeper's side of that conversation, behind the admin door because the table behind
+          it is admin-only. Not on the rail: a driver has no business in the keeper's post,
+          and a door that opens onto "Admins only" is worse than no door at all. */}
+      <Route path="/roadrunner/cases" element={<RoadrunnerShell current="archive"><AdminOnly><AdminRoadrunnerCasesPage /></AdminOnly></RoadrunnerShell>} />
       <Route path="/roadrunner/terms" element={<Navigate to="/RoadrunnerTerms" replace />} />
       <Route path="/AdminSponsorRoute" element={<Navigate to="/" replace />} />
       <Route path="/Uf51Road" element={<LayoutWrapper currentPageName="Uf51Road"><AdminOnly><Uf51RoadPage /></AdminOnly></LayoutWrapper>} />
