@@ -42,15 +42,6 @@ export default function HazardsPlate() {
       <div className="rrf-hazards-head">
         <h2 className="rrf-hazards-title">{t('the hazards')}</h2>
         <p className="rrf-hazards-line">{t(HAZARD_HEAD)}</p>
-        {/* ── SAID BEFORE IT IS SHOWN ────────────────────────────────────────────
-            Which book was read, and when, so the numbers under each hazard cannot be mistaken
-            for a general claim about the law. They are a reading of his own paperwork, taken
-            just now, on this phone — and the plate says out loud that it went nowhere. */}
-        <p className="rrf-hazards-book">
-          {view.loads
-            ? t('read against {n} loads in this book, on this phone, just now. Nothing sent.', { n: view.loads })
-            : t('no loads in the book yet — the plate stands on its own.')}
-        </p>
       </div>
 
       <ul className="rrf-hazards-list">
@@ -89,6 +80,18 @@ export default function HazardsPlate() {
         })}
       </ul>
 
+      {/* ── SAID AFTER IT, NOT BEFORE ────────────────────────────────────────────
+          Which book was read, and when, so the numbers under each hazard cannot be mistaken
+          for a general claim about the law: a reading of his own paperwork, taken just now, on
+          this phone, and nothing sent. It used to open the plate, which meant the first thing
+          a man read on the front page was a note about data. It belongs at the foot, where the
+          man who wants to know how the numbers were made will find it, and the man who just
+          wants the answer never has to. */}
+      <p className="rrf-hazards-book">
+        {view.loads
+          ? t('read against {n} loads in this book, on this phone, just now. Nothing sent.', { n: view.loads })
+          : t('no loads in the book yet — the plate stands on its own.')}
+      </p>
       <p className="rrf-hazards-keep">{t(HAZARD_KEEP)}</p>
       <p className="rrf-hazards-foot">{t(HAZARD_CLOSE)}</p>
     </section>

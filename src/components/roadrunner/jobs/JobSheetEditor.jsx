@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { RR } from '@/components/roadrunner/roadrunnerBrand';
 import { condensed, field, label, mono } from '@/components/roadrunner/roadrunnerUi';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
@@ -21,10 +21,40 @@ const FIELDS = [
   { key: 'custom_requirements', label: 'custom requirements', hint: 'what this customer always wants', area: true },
 ];
 
+// ── THE THREE A JOB CANNOT EXIST WITHOUT ─────────────────────────────────────
+// Everything else on the sheet is real and still saved; it simply waits to be asked for.
+const CORE = ['customer', 'from', 'to'];
+
 export default function JobSheetEditor({ draft, onChange, onSave, onBack, onDelete, saving, notice }) {
   const { t } = useRoadrunnerLanguage();
   const stage = jobStage(draft);
   const set = (key, value) => onChange({ ...draft, [key]: value });
+  const [more, setMore] = useState(false);
+  const coreFields = FIELDS.filter((item) => CORE.includes(item.key));
+  const extraFields = FIELDS.filter((item) => !CORE.includes(item.key));
+
+  const renderField = (item) => (
+    <label key={item.key} style={{ display: 'block' }}>
+      <span style={{ ...label, display: 'block', marginBottom: 5 }}>{t(item.label)}</span>
+      {item.area ? (
+        <textarea
+          rows={2}
+          value={draft[item.key] || ''}
+          placeholder={t(item.hint)}
+          onChange={(event) => set(item.key, event.target.value)}
+          style={{ ...field, resize: 'vertical', minHeight: 54, lineHeight: 1.5 }}
+        />
+      ) : (
+        <input
+          type="text"
+          value={draft[item.key] || ''}
+          placeholder={t(item.hint)}
+          onChange={(event) => set(item.key, event.target.value)}
+          style={field}
+        />
+      )}
+    </label>
+  );
 
   return (
     <div>
@@ -54,38 +84,48 @@ export default function JobSheetEditor({ draft, onChange, onSave, onBack, onDele
       ) : null}
 
       <div style={{ display: 'grid', gap: 16 }}>
-        <label style={{ display: 'block' }}>
-          <span style={{ ...label, display: 'block', marginBottom: 5 }}>{t('date accepted')}</span>
-          <input
-            type="date"
-            value={draft.date_accepted || ''}
-            onChange={(event) => set('date_accepted', event.target.value)}
-            style={{ ...field, colorScheme: 'dark' }}
-          />
-        </label>
+        {coreFields.map(renderField)}
 
-        {FIELDS.map((item) => (
-          <label key={item.key} style={{ display: 'block' }}>
-            <span style={{ ...label, display: 'block', marginBottom: 5 }}>{t(item.label)}</span>
-            {item.area ? (
-              <textarea
-                rows={2}
-                value={draft[item.key] || ''}
-                placeholder={t(item.hint)}
-                onChange={(event) => set(item.key, event.target.value)}
-                style={{ ...field, resize: 'vertical', minHeight: 54, lineHeight: 1.5 }}
-              />
-            ) : (
+        {/* ── THE REST WAITS UNTIL IT IS ASKED FOR ────────────────────────────────
+            Brian, 20 December: a long form frightens a driver, and he is right. A man at the
+            back of a trailer with one hand on the phone does not want seven boxes to write
+            down one job. The three a job cannot exist without are on the sheet — who it is
+            for, where it comes from, where it goes. Everything else is still saved and still
+            there: it has not been taken off the sheet, it has been put down. */}
+        <button
+          type="button"
+          onClick={() => setMore(!more)}
+          style={{
+            justifySelf: 'start',
+            background: 'transparent',
+            border: 'none',
+            padding: '2px 0',
+            cursor: 'pointer',
+            fontFamily: condensed,
+            fontWeight: 800,
+            fontSize: 10.5,
+            letterSpacing: '0.14em',
+            textTransform: 'uppercase',
+            color: more ? 'rgba(245,242,234,0.42)' : RR.amber,
+          }}
+        >
+          {more ? `− ${t('hide the rest')}` : `+ ${t('anything else — via, instructions, the date')}`}
+        </button>
+
+        {more ? (
+          <>
+            <label style={{ display: 'block' }}>
+              <span style={{ ...label, display: 'block', marginBottom: 5 }}>{t('date accepted')}</span>
               <input
-                type="text"
-                value={draft[item.key] || ''}
-                placeholder={t(item.hint)}
-                onChange={(event) => set(item.key, event.target.value)}
-                style={field}
+                type="date"
+                value={draft.date_accepted || ''}
+                onChange={(event) => set('date_accepted', event.target.value)}
+                style={{ ...field, colorScheme: 'dark' }}
               />
-            )}
-          </label>
-        ))}
+            </label>
+            {extraFields.map(renderField)}
+          </>
+        ) : null}
 
         {/* ── THE THREE TICKS, AS LAMPS ──
             The same three columns he draws by hand. Tapping one is the whole of the update, so
