@@ -5,6 +5,7 @@ import { ArchiveMark } from '@/components/roadrunner/RoadrunnerMarks';
 import ArchiveRecord from '@/components/roadrunner/ArchiveRecord';
 import RoadrunnerPageHead from '@/components/roadrunner/RoadrunnerPageHead';
 import BookBackup from '@/components/roadrunner/BookBackup';
+import CrossingPapers from '@/components/roadrunner/CrossingPapers';
 import useNarrow from '@/components/roadrunner/useNarrow';
 import { RR } from '@/components/roadrunner/roadrunnerBrand';
 import { condensed, fieldPaper, mono } from '@/components/roadrunner/roadrunnerUi';
@@ -87,6 +88,13 @@ export default function RoadrunnerArchive() {
           title="the papers"
           standfirst="Every ticket, every paper, every version, exactly as it stood. Nothing is tidied up and nothing is thrown away."
         />
+
+        {/* ── THE SET A BORDER ASKS FOR ────────────────────────────────────────────
+            The drawer holds a man's own papers. It said nothing at all about the set a
+            border asks for, which is a longer list and a different one — so it sits at
+            the top of the room, before the drawer, where a man filling an empty book
+            still gets something worth reading. */}
+        <CrossingPapers />
 
         {/* ── NOTHING IS COUNTED UNTIL THERE IS SOMETHING TO COUNT ──────────────────
             Brian, 15 December: "in papers rules your say it look dead and not working".
