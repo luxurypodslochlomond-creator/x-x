@@ -144,12 +144,16 @@ export default function SayConversation() {
 
           <div className="rrf-say-tools">
             <button type="button" className="rrf-say-photo" onClick={() => shots.current?.click()}>
-              {kept ? t('{n} kept with it — add more', { n: kept }) : t('keep the pictures with it')}
+              {kept ? t('{n} kept with it — add more', { n: kept }) : t('keep the pictures and the papers with it')}
             </button>
+            {/* Pictures and papers both: a photograph of a signature, and the PDF of a
+                weighbridge ticket are the same thing to a case — evidence. A PDF is stored
+                whole and never shrunk, because a shrunk document is a document that can be
+                argued with. Both stay in the phone's own store, in the case they belong to. */}
             <input
               ref={shots}
               type="file"
-              accept="image/*"
+              accept="image/*,application/pdf"
               capture="environment"
               multiple
               hidden

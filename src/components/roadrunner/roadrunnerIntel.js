@@ -190,6 +190,73 @@ export const INTEL = [
     hold: false,
     holdWhy: 'This one is answered with paper, not with money held back.',
   },
+  {
+    // ── THE RUN OUT, BECAUSE THESE WAGONS GO OVER THE WATER ───────────────────
+    // Brian, 20 December: "they travel Europe a lot from UK and back". A book that only knows
+    // the UK is a book for half the work these men do, so the continent is in the table and it
+    // is in it honestly: three things stop a wagon over there, and not one of them is the
+    // border itself.
+    key: 'europe',
+    ask: 'the run out through Europe',
+    words: ['europe', 'france', 'belgium', 'germany', 'spain', 'holland', 'netherlands', 'italy', 'poland', 'vignette', 'toll', 'maut', 'péage', 'peage', 'abroad', 'rotterdam', 'antwerp', 'dunkerque', 'lyon', 'cabotage'],
+    scope: 'Europe, from the UK',
+    title: 'the run out through Europe',
+    now:
+      'Three things get a wagon stopped on the continent, and none of them is the border: a vignette or a toll that was never bought, a low-emission zone entered without a sticker, and a load declared for one country and delivered in another. Buy the vignette before the port, check the zone on the actual route, and match the declaration to where the load really ends. Cabotage is the fourth: three operations inside a country in seven days, and the fourth is the one that gets the wagon parked.',
+    keep: [
+      'the vignette or the toll receipt, photographed the day it was bought',
+      'the zone sticker or the city registration for every place on the route',
+      'the declaration and the country of destination exactly as written',
+      'the fuel and ferry receipts that show where the wagon actually was',
+    ],
+    hold: true,
+    holdWhy:
+      'A fine in a zone lands on the operator weeks later, in a language nobody in the office reads, and it is deducted from the run that caused it. Hold the line until every receipt and every notice for that run is in the case, so the week is priced once and priced right.',
+  },
+  {
+    // ── THE WAY HOME IS THE CROSSING THAT CATCHES PEOPLE ──────────────────────
+    // Every driver knows the way out. The way back in is where the paperwork has to be right
+    // before the wheels are on the ramp, and it is the half of the job that gets no attention.
+    key: 'home',
+    ask: 'coming back into the UK',
+    words: ['back to uk', 'coming back', 'return', 'import', 'gvmr', 'gvms', 'kent', 'folkestone', 'entry summary', 'safety and security', 'import declaration', 'home load'],
+    scope: 'UK, on the way home',
+    title: 'coming back in',
+    now:
+      'The way home is the crossing that catches people, not the way out. A goods movement reference has to exist before the wagon presents at the port, the import declaration has to describe what is actually on the trailer, and the last hundred miles are under their own rules. A reference that was made for a different load is the same as no reference at all.',
+    keep: [
+      'the goods movement reference, and the declaration behind it',
+      'the CMR and the seal number as they crossed, not as they were booked',
+      'the time the wagon presented at the port',
+      'photographs of the load and the seal at the port, before the ramp',
+    ],
+    hold: true,
+    holdWhy:
+      'A load that has not cleared has not been delivered, and the standing time is not the customer’s to argue about if it is written down. Hold the line until the reference and the crossing time are in the case.',
+  },
+  {
+    // ── THE WAGON ITSELF ──────────────────────────────────────────────────────
+    // "Mind they know engines and arbours in their trucks" — Brian, 20 December. These men know
+    // their machine better than the office does, and a book that talks only about paper is a
+    // book written by somebody who has never heard a turbo let go on a hill. This one is for
+    // them, in their words, and it is the one entry where the money is not the point.
+    key: 'wagon',
+    ask: 'the wagon itself',
+    words: ['engine', 'gearbox', 'gear box', 'turbo', 'limp', 'warning light', 'fault', 'breakdown', 'broke down', 'clutch', 'overheat', 'overheating', 'coolant', 'adblue', 'brakes', 'air leak', 'differential', 'prop', 'egr', 'dpf', 'regeneration'],
+    scope: 'Anywhere the wagon is',
+    title: 'the wagon itself',
+    now:
+      'Limp mode is a decision, not a fault: the engine is protecting itself, and driving through it turns a sensor into a cylinder head. Read the code before you touch the throttle, photograph the dash while the ignition is still on, and put in writing what it was doing when it did it — loaded, empty, on a hill, cold. A fitter can work with that; nobody can work with "it went funny".',
+    keep: [
+      'a photograph of the dashboard with the warning lit, before the key goes off',
+      'the fault code exactly as it is written, not as it is remembered',
+      'the mileage and the time it started',
+      'the fitter’s report, or the recovery note if it was recovered',
+    ],
+    hold: false,
+    holdWhy:
+      'This one is answered with a fitter, not with money held back — but the photograph of the dash is the difference between a fault and an accusation, so take it before anything is switched off.',
+  },
 ];
 
 // What the book says when it cannot place the words at all. It never guesses at a requirement
@@ -238,7 +305,11 @@ export function holdLine(answer) {
 
 // The openers are the six things that actually stop a wagon, in the words a driver would use.
 // They are doors into the same answer as typing, so a man in a hurry never has to spell.
-export const OPENERS = ['gate', 'pod', 'customs', 'hours', 'tunnel', 'usa'];
+// Europe sits beside the UK doors rather than behind them: these wagons cross and come back,
+// and the way home is the crossing that catches people. The wagon itself is on the board too,
+// because the men using this know their engines and their gearboxes and a book that never
+// mentions the machine reads like it was written by somebody who has never been in one.
+export const OPENERS = ['gate', 'pod', 'customs', 'home', 'europe', 'tunnel', 'hours', 'adr', 'wagon', 'usa'];
 
 export const SAY_CLOSE =
   'This is the yard’s reading of the requirements, not a ruling. Your clearing agent, your transport manager and the officer in front of you decide — not this page, and not us.';
