@@ -6,7 +6,6 @@ import RoadrunnerLanguage from '@/components/roadrunner/RoadrunnerLanguage';
 import RoadrunnerLanguageStatus from '@/components/roadrunner/RoadrunnerLanguageStatus';
 import RoadrunnerPaintedHeader from '@/components/roadrunner/RoadrunnerPaintedHeader';
 import RoadrunnerPaintedFooter from '@/components/roadrunner/RoadrunnerPaintedFooter';
-import BookDeskStrip from './BookDeskStrip';
 import '@/components/roadrunner/roadrunner-painted.css';
 
 // Roadrunner's own shop. Its own masthead, its own marks, its own foot, and a way
@@ -42,9 +41,11 @@ export default function RoadrunnerShell({ current, children }) {
           drivers' page, the dark cab for the working screens. */}
       <RoadrunnerPaintedHeader title={current === 'front'} current={current} />
       <RoadrunnerLanguageStatus />
-      {/* The book's own desk, so the job sheet and the readings are reachable from the room
-          they belong to instead of being addresses only their author knew. */}
-      {current === 'book' ? <BookDeskStrip /> : null}
+      {/* ── THERE IS NO SECOND MENU ANY MORE ────────────────────────────────────
+          The job sheet and the readings used to live on a little strip that only appeared
+          inside the book, which meant two menus and one of them hidden inside a room. Both
+          are doors on the one rail now (see roadrunnerDoors.js), so this is the only
+          navigation the product has, on every page, in the same order. */}
 
       {children}
 

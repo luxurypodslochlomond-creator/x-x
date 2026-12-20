@@ -873,10 +873,10 @@ const AuthenticatedApp = () => {
           Sam's jobs are written before they are priced, so the sheet is a second room of the
           book rather than a sixth door on the rail: it wears the book's dark cab and lights
           the book's door, and the book points at it. Five doors still fit a handset. */}
-      <Route path="/roadrunner/jobs" element={<RoadrunnerShell current="book"><RoadrunnerJobsPage /></RoadrunnerShell>} />
+      <Route path="/roadrunner/jobs" element={<RoadrunnerShell current="jobs"><RoadrunnerJobsPage /></RoadrunnerShell>} />
       {/* The readings live in the same room as the sheet for the same reason: they are the
           book's own work, not a sixth door on a rail that only fits five in a handset. */}
-      <Route path="/roadrunner/readings" element={<RoadrunnerShell current="book"><RoadrunnerReadingsPage /></RoadrunnerShell>} />
+      <Route path="/roadrunner/readings" element={<RoadrunnerShell current="readings"><RoadrunnerReadingsPage /></RoadrunnerShell>} />
       <Route path="/roadrunner/terms" element={<Navigate to="/RoadrunnerTerms" replace />} />
       <Route path="/AdminSponsorRoute" element={<Navigate to="/" replace />} />
       <Route path="/Uf51Road" element={<LayoutWrapper currentPageName="Uf51Road"><AdminOnly><Uf51RoadPage /></AdminOnly></LayoutWrapper>} />

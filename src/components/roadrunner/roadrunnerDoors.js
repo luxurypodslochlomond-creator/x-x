@@ -1,35 +1,36 @@
-import { BookMark, ArchiveMark, LockMark, MicMark, RoadMark } from '@/components/roadrunner/RoadrunnerMarks';
+import { BookMark, ArchiveMark, LockMark, MicMark, LoadMark, PlateMark } from '@/components/roadrunner/RoadrunnerMarks';
 
-// ── THE FIVE DOORS, IN ONE PLACE ──────────────────────────────────────────────
+// ── ONE RAIL, AND EVERY ROOM ON IT ────────────────────────────────────────────
 // Brian, 15 December: "why nav not quite right bro... and when click on other pages
-// something don't feel like us". He was feeling a real fault, and it was this: the yard
-// had six doors on its rail and the working pages had three different ones on a dark
-// masthead, so the product changed its own menu when a man walked through a door. Two
-// lists of doors is two products wearing one name.
+// something don't feel like us". Then again on 20 December, about the same rail: the pages
+// still felt old, and there was no proper wiring between them.
 //
-// So there is one list. Every page of Roadrunner draws the same doors in the same order,
-// from this file, and the only thing that changes from page to page is which one is lit.
-// Adding a room means adding it here once.
+// He was right both times, and the second fault was the worse one. The rail carried five
+// doors, and two of the rooms a driver actually uses — the job sheet and the readings —
+// were not on it. They were reached by a second little strip that appeared only inside the
+// book, so the product had two menus again, one of them hidden inside a room. A man could
+// not get to his own job sheet from anywhere except the book, and from the front page he
+// could not get to it at all. Finished work nobody can find is the same as not built.
 //
-// ── AND THE WAY OUT CAME OFF IT ───────────────────────────────────────────────
-// The sixth door was the way out, back to UF51. Brian, an hour later: "top nav not have
-// way out not useful for this". He is right. On his own front page a man does not need a
-// door back to the yard he is already standing in, and the one door on the rail that led
-// off the product was the one nobody pressed. What is left is the work, in the order a
-// haulier meets it: what this is, the book, the papers behind it, the conditions, and the
-// page that asks what the job costs him. Five doors also means five widths on a handset,
-// so each name can be read at a glance instead of being squeezed into a sliver.
+// So the second strip is gone and everything is on the one rail. Six doors, in the order a
+// haulier meets the work: the load comes in on the sheet, it is priced in the book, the
+// papers go behind it, the readings say what will stop the wagon, the rules say what the
+// book will and will not do, and the last door is his to talk back through.
+//
+// ── WHY THE YARD IS NOT ON IT ANY MORE ────────────────────────────────────────
+// The yard was the first door and it was the page you were already standing on. The bird and
+// the name above the rail are the way home — they always were — so a door back to the yard
+// was a door into the room you were in. Standing in the yard now lights no door at all,
+// which is the truth of it: the yard is the sign, not a room behind it.
+//
+// Six names, each short enough to stand on one line on the narrowest glass anybody carries,
+// so nothing breaks in half and nothing has to be swiped sideways to be found. The pages
+// behind them keep their full titles; this is the word painted on the door.
 export const YARD_DOORS = [
-  { key: 'front', label: 'the yard', gloss: 'what it is', to: '/roadrunner', Mark: RoadMark },
+  { key: 'jobs', label: 'the job', gloss: 'one load', to: '/roadrunner/jobs', Mark: LoadMark },
   { key: 'book', label: 'the book', gloss: 'every ticket', to: '/roadrunner/book', Mark: BookMark },
   { key: 'archive', label: 'the papers', gloss: 'PODs, CMRs', to: '/RoadrunnerArchive', Mark: ArchiveMark },
-  // ── TWO NAMES, SHORTENED SO NO DOOR EVER BREAKS IN HALF ─────────────────────
-  // Brian, 15 December: "navigation copy on two lines in places". He was looking at
-  // "THE CONDITIONS" and "TELL IT STRAIGHT", which needed more width than a fifth of a
-  // phone has, so they broke onto a second line and the rail went ragged. A door's name
-  // is a sign, and a sign that wraps is a sign nobody painted properly. The pages behind
-  // them keep their full titles — this is the word on the door, and it is short enough to
-  // stand on one line on the narrowest glass anybody carries.
+  { key: 'readings', label: 'readings', gloss: 'what stops you', to: '/roadrunner/readings', Mark: PlateMark },
   { key: 'rules', label: 'the rules', gloss: 'plain lines', to: '/RoadrunnerTerms', Mark: LockMark },
   { key: 'word', label: 'your say', gloss: 'no name needed', to: '/roadrunner/what-it-costs', Mark: MicMark },
 ];

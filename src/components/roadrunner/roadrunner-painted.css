@@ -108,12 +108,18 @@
     rgb(var(--rr-cream) / .5);
   box-shadow: 0 1px 2px rgb(var(--rr-umber) / .12), 0 0 0 1px rgb(var(--rr-umber) / .16) inset; }
 .rrf-yard-rail::-webkit-scrollbar { display: none; }
-.rrf-yard-rail a { position: relative; flex: 1 1 3.4rem; scroll-snap-align: start; min-width: 3.4rem; display: grid; justify-items: center; align-content: center; gap: .3rem; min-height: 60px; padding: .55rem .1rem .6rem; border-radius: 2px; color: rgb(var(--rr-umber)); text-decoration: none; text-align: center; transition: background-color .18s ease, color .18s ease, transform .12s ease; }
+.rrf-yard-rail a { position: relative; flex: 1 1 3.1rem; scroll-snap-align: start; min-width: 3.1rem; display: grid; justify-items: center; align-content: center; gap: .3rem; min-height: 60px; padding: .55rem .1rem .6rem; border-radius: 2px; color: rgb(var(--rr-umber)); text-decoration: none; text-align: center; transition: background-color .18s ease, color .18s ease, transform .12s ease; }
 .rrf-yard-rail a:active { transform: scale(.97); }
 .rrf-yard-rail svg { color: rgb(var(--rr-ember)); transition: color .18s ease; }
 /* A door's name never breaks. It is a sign, and a sign that wraps is a sign nobody
    painted properly — so the names stay on one line at every width (see roadrunnerDoors.js). */
-.rrf-yard-label { font-size: .66rem; font-weight: 700; line-height: 1.1; letter-spacing: .01em; white-space: nowrap; }
+/* ── SIX DOORS, AND NOT ONE OF THEM HIDING OFF THE EDGE ──────────────────────
+   The rail used to carry five doors and it still had to be swiped on a small handset, which
+   meant the last door was a door a man had to guess at. Six names fit one row of a phone if
+   the name gives way with the glass rather than sitting at a fixed size, so it does: the
+   label shrinks a hair on a narrow screen and holds full size on a wide one. Nothing wraps,
+   nothing is cut, and nothing needs a sideways swipe to be found. */
+.rrf-yard-label { font-size: clamp(.58rem, 2.55vw, .66rem); font-weight: 700; line-height: 1.1; letter-spacing: .01em; white-space: nowrap; }
 /* The one line behind each door is a desk luxury: on a phone the five doors need the width
    for their names. */
 .rrf-yard-gloss { display: none; font-size: .5rem; line-height: 1.15; letter-spacing: .01em; color: rgb(var(--rr-umber) / .6); }
