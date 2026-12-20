@@ -8,7 +8,7 @@ import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguag
 
 const head = {
   fontFamily: mono,
-  fontSize: 9,
+  fontSize: 11,
   letterSpacing: '0.16em',
   textTransform: 'uppercase',
   color: RR.amberDim,
@@ -18,7 +18,7 @@ const head = {
 const tinyLabel = {
   display: 'block',
   fontFamily: mono,
-  fontSize: 9,
+  fontSize: 11,
   letterSpacing: '0.14em',
   textTransform: 'uppercase',
   color: RR.amberDim,

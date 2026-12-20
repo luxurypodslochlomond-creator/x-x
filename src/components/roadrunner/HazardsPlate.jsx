@@ -6,35 +6,43 @@ import { readTheBook } from '@/components/roadrunner/hazardBook';
 import HazardOnTheBook from '@/components/roadrunner/HazardOnTheBook';
 import '@/components/roadrunner/roadrunner-hazards.css';
 
-// ── ONE TAP, ONE ANSWER ──────────────────────────────────────────────────────
-// No form, no field, no account: a man next to a wagon holds the phone in one hand, so every
-// hazard is a single tap that opens the paragraph underneath it. One open at a time, because
-// four open paragraphs on a phone is a wall of words and the point is that he can find the one
-// he needs. Everything here goes through the yard's own translator, so the plate reads in
-// whichever tongue the gantry is set to.
+// ── FIVE TILES, NOT FIVE ROWS ─────────────────────────────────────────────────
+// Brian, 20 December: "think hazards should be on a tile format and be most custom coloured
+// etc bro for right reasons... and when click bro have some coolasfuck intel for all scenarios".
+//
+// He was right, and the reason is not decoration. Five rows of grey read as a manual, and a
+// man standing next to a wagon does not read a manual: he looks for the one thing that is
+// about to stop him. A tile with its own colour and its own mark is found by eye in about a
+// second, which is the only budget there is when the gate is open and the load is waiting.
+//
+// So the plate is a board now. Each hazard is a tile in its own colour. Press one and a sheet
+// opens underneath with three things and no more: what it is, what to have in the cab, and the
+// next hazard it drags in with it. One sheet at a time, because four open sheets on a phone is
+// the wall of words this was built to avoid.
+//
+// Nothing about the data changed. Same five, same words, same reading of his own book, same
+// translator — this is the plate's shape, and the intel that was always in it is now reachable
+// in one tap instead of two.
 export default function HazardsPlate() {
   const { t } = useRoadrunnerLanguage();
   const [open, setOpen] = useState(null);
 
-  // ── READ ONCE, ON THE PHONE, FROM HIS OWN BOOK ──────────────────────────────
-  // One read when the plate appears: localStorage only, no request, no signal needed, and no
-  // second read while he is standing there looking at it. Memoised on nothing because there is
-  // nothing to depend on — the book cannot change while this page is the page he is on.
+  // One read when the plate appears: localStorage only, no request, no signal needed.
   const view = useMemo(() => readTheBook(), []);
 
-  // ── THE THREAD IS A WIRE, AND IT IS LIVE ────────────────────────────────────
-  // The line under an open hazard names the next one it drags in with it, so the line is the
-  // way to it: press it and that hazard opens, with the focus following so a phone reader is
-  // looking at the right paragraph and a keyboard reader lands on the right button. The ring
-  // closes — the hours lead back to the T1 — and it can be walked round in either direction.
-  const rows = useRef({});
+  // The thread is a wire and it is live: pressing it opens the hazard it names and puts the
+  // focus on that tile, so a phone reader is looking at the right words and a keyboard reader
+  // lands on the right button.
+  const tiles = useRef({});
   const follow = (hazard) => {
     const next = (hazard.ties || [])[0];
     if (!next) return;
     setOpen(next);
-    const node = rows.current[next];
+    const node = tiles.current[next];
     if (node) node.focus();
   };
+
+  const openHazard = HAZARDS.find((h) => h.key === open) || null;
 
   return (
     <section className="rrf-hazards" aria-label={t('the hazards')}>
@@ -44,49 +52,57 @@ export default function HazardsPlate() {
         <p className="rrf-hazards-line">{t(HAZARD_HEAD)}</p>
       </div>
 
-      <ul className="rrf-hazards-list">
+      <ul className="rrf-hazards-grid">
         {HAZARDS.map((hazard) => {
           const isOpen = open === hazard.key;
           const Mark = HAZARD_MARKS[hazard.mark];
-          const openHazard = HAZARDS.find((h) => h.key === open);
           const isTied = Boolean(openHazard) && openHazard.key !== hazard.key && (openHazard.ties || []).includes(hazard.key);
           return (
             <li key={hazard.key}>
               <button
                 type="button"
-                ref={(node) => { rows.current[hazard.key] = node; }}
-                className={isTied ? 'rrf-hazard is-tied' : 'rrf-hazard'}
+                ref={(node) => { tiles.current[hazard.key] = node; }}
+                className={isTied ? 'rrf-hazard-tile is-tied' : 'rrf-hazard-tile'}
+                style={{ '--hazard': hazard.hue, background: `${hazard.hue}12` }}
                 aria-expanded={isOpen}
+                aria-controls="rrf-hazard-sheet"
                 onClick={() => setOpen(isOpen ? null : hazard.key)}
               >
-                <span className="rrf-hazard-mark" aria-hidden="true"><Mark /></span>
-                <span className="rrf-hazard-words">
-                  <span className="rrf-hazard-title">{t(hazard.title)}</span>
-                  <span className="rrf-hazard-short">{t(hazard.short)}</span>
-                  <HazardOnTheBook row={view.rows[hazard.key] || null} />
-                </span>
-                <span className="rrf-hazard-open" aria-hidden="true">{isOpen ? '−' : '+'}</span>
+                <span className="rrf-hazard-tile-mark" aria-hidden="true"><Mark /></span>
+                <span className="rrf-hazard-tile-title">{t(hazard.title)}</span>
+                <span className="rrf-hazard-tile-short">{t(hazard.short)}</span>
+                <HazardOnTheBook row={view.rows[hazard.key] || null} />
               </button>
-              {isOpen ? (
-                <>
-                  <p className="rrf-hazard-said">{t(hazard.line)}</p>
-                  <button type="button" className="rrf-hazard-thread" onClick={() => follow(hazard)}>
-                    {t(hazard.thread)}
-                  </button>
-                </>
-              ) : null}
             </li>
           );
         })}
       </ul>
 
-      {/* ── SAID AFTER IT, NOT BEFORE ────────────────────────────────────────────
-          Which book was read, and when, so the numbers under each hazard cannot be mistaken
-          for a general claim about the law: a reading of his own paperwork, taken just now, on
-          this phone, and nothing sent. It used to open the plate, which meant the first thing
-          a man read on the front page was a note about data. It belongs at the foot, where the
-          man who wants to know how the numbers were made will find it, and the man who just
-          wants the answer never has to. */}
+      {/* ── THE INTEL, IN ONE SHEET ─────────────────────────────────────────────
+          The colour of the tile carries into the sheet, so a man is never in doubt which of
+          the five he just opened. Three lines only: what it is, what to carry, what it pulls
+          in next. */}
+      {openHazard ? (
+        <div
+          id="rrf-hazard-sheet"
+          className="rrf-hazard-sheet"
+          style={{ '--hazard': openHazard.hue, background: `${openHazard.hue}0D` }}
+        >
+          <div className="rrf-hazard-sheet-title">{t(openHazard.title)}</div>
+          <p className="rrf-hazard-said">{t(openHazard.line)}</p>
+          <p className="rrf-hazard-carry">
+            <span className="rrf-hazard-carry-label">{t('in the cab')}</span>
+            {t(openHazard.carry)}
+          </p>
+          <button type="button" className="rrf-hazard-thread" onClick={() => follow(openHazard)}>
+            {t(openHazard.thread)}
+          </button>
+        </div>
+      ) : null}
+
+      {/* Which book was read, and when, so the numbers on the tiles cannot be mistaken for a
+          general claim about the law: a reading of his own paperwork, taken just now, on this
+          phone, and nothing sent. */}
       <p className="rrf-hazards-book">
         {view.loads
           ? t('read against {n} loads in this book, on this phone, just now. Nothing sent.', { n: view.loads })

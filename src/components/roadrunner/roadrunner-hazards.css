@@ -237,6 +237,118 @@
    narrow strip lost in the middle of the page. Two columns, a little wider, and the
    four hazards are read at a glance instead of scrolled past. The phone keeps the
    single column, because that is the shape a phone is. */
+/* ── THE BOARD OF TILES ───────────────────────────────────────────────────────
+   Brian, 20 December: tiles, in their own colours, with the intel one tap away. Each tile
+   carries its hazard's own hue in a custom property, and that single value is used for the
+   rule across its top, its mark, its ring when it is open, and the sheet underneath — so a
+   colour never means one thing on the tile and another in the words. The wash behind it is
+   the same hue at seven per cent, which is a tint a reader feels and cannot read, and the
+   words stay in ink so nothing is ever asked to carry contrast on a colour. */
+.rrf-hazards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rrf-hazard-tile {
+  display: grid;
+  gap: 0.18rem;
+  width: 100%;
+  height: 100%;
+  padding: 0.75rem 0.75rem 0.85rem;
+  border: 1px solid rgb(var(--record-ink) / 0.14);
+  border-top: 3px solid var(--hazard);
+  border-radius: 3px;
+  text-align: start;
+  font-family: inherit;
+  color: rgb(var(--record-ink));
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: box-shadow 140ms ease, transform 140ms ease;
+}
+
+.rrf-hazard-tile:active { transform: translateY(1px); }
+.rrf-hazard-tile:focus-visible { outline: 2px solid var(--hazard); outline-offset: 2px; }
+.rrf-hazard-tile[aria-expanded="true"] { box-shadow: inset 0 0 0 2px var(--hazard); }
+.rrf-hazard-tile.is-tied { box-shadow: inset 0 0 0 1px var(--hazard); }
+
+.rrf-hazard-tile-mark { color: var(--hazard); line-height: 0; }
+.rrf-hazard-tile-mark svg { width: 26px; height: 26px; }
+
+.rrf-hazard-tile-title {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+}
+
+.rrf-hazard-tile-short {
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: rgb(var(--record-ink) / 0.72);
+}
+
+/* ── THE SHEET THE TILE OPENS ─────────────────────────────────────────────── */
+.rrf-hazard-sheet {
+  margin-top: 0.7rem;
+  padding: 0.9rem 0.95rem 1rem;
+  border: 1px solid rgb(var(--record-ink) / 0.14);
+  border-left: 4px solid var(--hazard);
+  border-radius: 3px;
+}
+
+.rrf-hazard-sheet-title {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--hazard);
+}
+
+.rrf-hazard-sheet .rrf-hazard-said {
+  margin: 0.55rem 0 0;
+  padding-inline-start: 0;
+  border: 0;
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+.rrf-hazard-carry {
+  margin: 0.8rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgb(var(--record-ink) / 0.86);
+}
+
+.rrf-hazard-carry-label {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgb(var(--record-muted));
+}
+
+.rrf-hazard-sheet .rrf-hazard-thread {
+  margin: 0.9rem 0 0;
+  padding: 0 0 0 0.7rem;
+  border-inline-start: 2px solid var(--hazard);
+  font-size: 0.9rem;
+  color: rgb(var(--record-ink) / 0.84);
+}
+
+/* Five across on a desk, because a board with a hole in it is not a board. */
+@media (min-width: 900px) {
+  .rrf-hazards-grid { grid-template-columns: repeat(5, 1fr); }
+  .rrf-hazard-tile-title { font-size: 0.95rem; }
+}
+
 @media (min-width: 900px) {
   .rrf-hazards {
     max-width: 900px;

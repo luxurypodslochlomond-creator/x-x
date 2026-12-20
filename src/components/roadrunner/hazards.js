@@ -28,6 +28,14 @@ export const HAZARDS = [
   {
     key: 't1',
     mark: 'gate',
+    // ── EVERY HAZARD WEARS ITS OWN COLOUR ────────────────────────────────────
+    // Brian, 20 December: "think hazards should be on a tile format and be most custom
+    // coloured". Five identical rows of grey were a list; a tile is a thing on a wall, and
+    // five different colours means a man looking for the tunnel finds the tunnel and not
+    // the fourth paragraph down. The colour is the hazard's own and never a decoration:
+    // it is the same colour on the tile, on the sheet that opens, and on the thread.
+    hue: '#E2602A',
+    carry: 'In the folder: the declaration, its MRN, an EORI for each end, and the port reference. All four before you reach the barrier, never after.',
     title: 'the T1',
     short: 'no declaration, no crossing',
     line:
@@ -39,6 +47,8 @@ export const HAZARDS = [
   {
     key: 'cmr',
     mark: 'note',
+    hue: '#0B4F8A',
+    carry: 'In the folder: three copies, signed at collection, with the customer’s own reference written on them, and the signed copy that comes back at delivery.',
     title: 'the CMR',
     short: 'the note that proves the load',
     line:
@@ -50,6 +60,8 @@ export const HAZARDS = [
   {
     key: 'adr',
     mark: 'plate',
+    hue: '#B3261E',
+    carry: 'In the cab: the ADR vocational certificate, the orange plates on the wagon, and the instruction in writing for whatever is actually on board.',
     title: 'the ADR',
     short: 'if it is classed, it is checked',
     line:
@@ -70,6 +82,8 @@ export const HAZARDS = [
     // different control rooms.
     key: 'tunnel',
     mark: 'tunnel',
+    hue: '#5FB894',
+    carry: 'Before the mouth: the class of the load, the convoy hour the tunnel keeps, and the booking. A tunnel holds you at the gate, and there is nothing at the barrier to argue with.',
     title: 'the tunnel',
     short: 'the checkpoint with no border post in it',
     line:
@@ -81,6 +95,8 @@ export const HAZARDS = [
   {
     key: 'hours',
     mark: 'dial',
+    hue: '#9B6F28',
+    carry: 'On the card: the day’s driving, the printout for the day you crossed, and the manual entries nobody remembers until a roadside asks for them.',
     title: 'the hours',
     short: 'the one they check at the roadside',
     line:

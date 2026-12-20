@@ -20,7 +20,7 @@ const slab = '#F1ECE0';
 
 const cap = {
   fontFamily: condensed,
-  fontSize: 9,
+  fontSize: 10.5,
   fontWeight: 800,
   letterSpacing: '0.22em',
   textTransform: 'uppercase',

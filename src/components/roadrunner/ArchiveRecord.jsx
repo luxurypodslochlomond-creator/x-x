@@ -79,8 +79,8 @@ export default function ArchiveRecord({ invoice, revisions, narrow }) {
             <span
               style={{
                 fontFamily: mono,
-                fontSize: 9,
-                letterSpacing: '0.16em',
+                fontSize: 11,
+                letterSpacing: '0.14em',
                 textTransform: 'uppercase',
                 color: RR.cab,
                 background: statusTone[invoice.status] || statusTone.draft,

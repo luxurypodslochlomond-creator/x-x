@@ -51,7 +51,7 @@ const smallLink = {
   padding: 0,
   cursor: 'pointer',
   fontFamily: mono,
-  fontSize: 9.5,
+  fontSize: 11,
   letterSpacing: '0.1em',
   textTransform: 'uppercase',
   color: RR.muted,

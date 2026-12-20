@@ -52,8 +52,8 @@ export default function BookSummary({ invoices, narrow }) {
           <div
             style={{
               fontFamily: mono,
-              fontSize: 9,
-              letterSpacing: '0.2em',
+              fontSize: 11,
+              letterSpacing: '0.18em',
               textTransform: 'uppercase',
               color: RR.faint,
               overflow: 'hidden',
