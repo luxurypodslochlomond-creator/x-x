@@ -31,6 +31,13 @@ export const YARD_DOORS = [
   { key: 'book', label: 'the book', gloss: 'every ticket', to: '/roadrunner/book', Mark: BookMark },
   { key: 'archive', label: 'the papers', gloss: 'PODs, CMRs', to: '/RoadrunnerArchive', Mark: ArchiveMark },
   { key: 'readings', label: 'readings', gloss: 'what stops you', to: '/roadrunner/readings', Mark: PlateMark },
-  { key: 'rules', label: 'the rules', gloss: 'plain lines', to: '/RoadrunnerTerms', Mark: LockMark },
+  // ── "THE RULES" WAS THE WRONG WORD ─────────────────────────────────────────
+  // Brian, 20 December: "why are rules so long? is rules right word?" It is not. A man's
+  // own book does not rule him, and a page called the rules invites the one thing this
+  // product must never look like: somebody else's terms. What the page actually carries is
+  // what the book will do for him and what it will not pretend to do — so the door says
+  // "our word", which is a thing a haulier gives you and then keeps, and it is the same
+  // word Gene Autry's code uses two doors further down the page.
+  { key: 'rules', label: 'our word', gloss: 'what it will do', to: '/RoadrunnerTerms', Mark: LockMark },
   { key: 'word', label: 'your say', gloss: 'no name needed', to: '/roadrunner/what-it-costs', Mark: MicMark },
 ];

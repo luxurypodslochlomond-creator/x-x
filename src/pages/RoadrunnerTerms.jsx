@@ -6,8 +6,7 @@ import { RR } from '@/components/roadrunner/roadrunnerBrand';
 import { condensed, mono } from '@/components/roadrunner/roadrunnerUi';
 import {
   BookMark, LockMark, PaperMark, PencilMark, PercentMark,
-  ArchiveMark, RoadMark, PlateMark, LoadMark, CrackMark,
-  ClipMark, OfficeMark, GateMark, CameraMark,
+  ArchiveMark, RoadMark, CameraMark,
 } from '@/components/roadrunner/RoadrunnerMarks';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
@@ -16,77 +15,55 @@ import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguag
 // a number only says where you are.
 // Kept in step with the rules below: the mark for a line is the picture of what it says —
 // a kept version is a drawer, a change is a pencil, a statement is a load on one sheet.
-const MARKS = [BookMark, LockMark, PaperMark, PlateMark, ArchiveMark, PencilMark, LoadMark, PercentMark, ClipMark, CameraMark, RoadMark, OfficeMark, GateMark, CrackMark];
+const MARKS = [BookMark, LockMark, PaperMark, PencilMark, ArchiveMark, CameraMark, PercentMark, RoadMark];
 
 // The rules of the book, written the way we'd say them down the phone rather than
 // the way a lawyer would bury them. Every line is something that actually matters
 // when money and paperwork are involved — and nothing here is trying to catch
 // anybody out, which is the only reason it can be this short.
+// ── EIGHT LINES, NOT FOURTEEN ────────────────────────────────────────────────
+// Brian, 20 December: "why are rules so long?" Because every line that was true got written
+// down, and a page that says everything true says nothing a man remembers. Fourteen
+// paragraphs is a terms page wearing a works notice's clothes — the very thing this page was
+// built not to be.
+//
+// So the list is what he would actually say if you asked him in a lay-by: what this is not,
+// whose the figures are, what prints, say when you reprice, nothing is lost, the POD stays on
+// the phone, the money is still yours to chase, and the lot comes out with you. Eight lines,
+// each one sentence or two. Nothing true has been dropped — the long version of each of these
+// lives on the page it belongs to, in the room where it matters.
 const rules = [
   {
-    // The head above now says what the book is, once, in the same words on every page —
-    // so this rule stops repeating it and says the thing a man actually wants to know:
-    // what it is not.
     title: 'What this is not',
     body: 'It is not a marketplace, it will not find you work, and it takes not one penny of what you earn.',
   },
   {
-    title: 'Your figures are your own',
-    body: 'Your rates, your customers, your money. That is your business — not ours, and not anybody else\'s. Only the admin account on this book can open it. Nobody is looking over your shoulder.',
+    title: 'Your figures and your papers are your own',
+    body: 'Your rates, your customers, your money, every POD you attach. Only the admin account on this book can open any of it.',
   },
   {
     title: 'What you type is what prints',
-    body: 'The ticket says exactly what you put in it, down to the penny, so have a look at the rate, the quantity and the customer\'s name before it goes. Then download the PDF and send it the way you have always sent things — email it, message it, print it and hand it over.',
+    body: 'The ticket says exactly what you put in it, down to the penny. Have a look at the rate, the quantity and the customer before it goes.',
   },
   {
     title: 'If you change a rate, say so',
-    body: 'There is a box for it on every invoice, and what you write there prints on the ticket itself. Use it. A customer who finds a different number to the one they were quoted stops believing every other number on the page — and they are right to.',
+    body: 'There is a box for it on every invoice, and what you write there prints on the ticket. A customer who finds a different number stops believing every other one on the page — and he is right to.',
   },
   {
-    // The book keeps the version it replaced before every save, so this line is not a
-    // promise about our intentions: it is a description of the drawer that already exists.
     title: 'Nothing you change is lost',
-    body: 'Save a change to a ticket that is already on the book and the version you replaced is kept whole first — the same jobs, the same rates, the same VAT, the same total. The ticket you first sent can always be produced, and the change is stated as a figure: what it was, what it is now, and the difference in between. Nobody has to take your word for what it said.',
+    body: 'Save a change to a ticket already on the book and the version you replaced is kept whole first: same jobs, same rates, same VAT, same total. The ticket you first sent can always be produced.',
   },
   {
-    title: 'Change it, or write a new one from it',
-    body: 'Both are allowed, and both are honest. Edit in place and the customer gets one ticket with the change stated on it. Or carry those changes into a brand new ticket with its own number and leave the old one exactly as it stood, so the two can be read side by side.',
-  },
-  {
-    title: 'One sheet per customer',
-    body: 'Every ticket a customer has had, on one sheet, with what is out, what has landed and what is late. Put any two tickets beside each other, or print the lot as a statement, before you ring anybody about the money.',
-  },
-  {
-    title: 'VAT is yours to get right',
-    body: 'The book adds whatever percentage you give it. Whether that percentage is right for that job and that customer is your call. We would not pretend to know your trade better than you do.',
-  },
-  {
-    title: 'The papers you attach stay private',
-    body: 'PODs, CMRs, weighbridge tickets, delivery notes — they go into private storage. Not published, not indexed, not readable by anybody but the admin account on this book.',
-  },
-  {
-    // The POD is the one paper this book handles that belongs to somebody else as much as to
-    // the driver: it carries a customer's signature. So it is not merely private, it is not
-    // collected at all — the photograph stays on the handset that took it, and the honest cost
-    // of that is written into the same line rather than buried under it.
     title: 'The picture of the POD stays on your phone',
-    body: 'Photograph a signed POD on the job sheet and it is kept on this handset, not sent to us. No upload, no bucket, no link anybody could open: the signature on that paper belongs to the man who signed it and to the customer he signed it for. The trade, said plainly — clearing this browser or losing the phone loses the picture with it, so keep the paper too.',
+    body: 'Photograph a signed POD and it is kept on this handset, never sent to us. Clearing the browser or losing the phone loses the picture, so keep the paper too.',
   },
   {
     title: 'We cannot promise the customer pays',
-    body: 'No software can, and anybody who tells you different is selling something. The book shows you what is out there and what has landed. The chasing is still yours, and it always will be.',
-  },
-  {
-    title: 'Put your own name on your own invoices',
-    body: 'The badge at the top of this page was drawn for this book. Scania\'s griffin, Volvo\'s iron mark and the rest belong to the people who build those lorries. Your own trading name on your own paperwork — that is the one that holds up.',
+    body: 'No software can. The book shows you what is out there and what has landed; the chasing is still yours, and it always will be.',
   },
   {
     title: 'If you leave, you take the lot',
-    body: 'Every ticket downloads as a PDF, and the whole book comes out as one file — every ticket, every paper, every version — that you can keep on a laptop, a card or a message to yourself, and put back if this phone dies. Putting one back only ever adds; it never overwrites a ticket that is already here. Nothing of yours is kept hostage, and it never will be.',
-  },
-  {
-    title: 'The book can break',
-    body: 'It is software, and software breaks. It also lives on your own phone rather than on a server of ours, so a dropped handset or a cleared browser takes it with it unless the file has been saved. That is what the save in the drawer is for. If a figure looks wrong, do not send it — check it against your own paperwork and fix it in the book. If it is properly broken, tell us and we will sort it.',
+    body: 'Every ticket comes out as a PDF and the whole book as one file you can put back if a phone dies. Nothing of yours is kept hostage, and it never will be.',
   },
 ];
 
@@ -131,8 +108,8 @@ export default function RoadrunnerTerms() {
       <RoadrunnerPageHead
         tone="paper"
         Mark={LockMark}
-        title="the rules"
-        standfirst="Fourteen lines, none of them a trap. Written the way we would say it down the phone, not the way a lawyer would bury it. If a line here does not sit right with you, say so and we will change it."
+        title="our word"
+        standfirst="Eight lines, none of them a trap. This is what the book will do for you and what it will not pretend to do — said the way we would say it down the phone. If a line does not sit right with you, say so and we will change it."
       />
 
       <div style={{ height: 1, background: RR.birdEmber, opacity: 0.5, marginBottom: narrow ? 20 : 26 }} />
