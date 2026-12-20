@@ -3,6 +3,7 @@ import { base44 } from '@/api/base44Client';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import { INTEL, OPENERS, SAY_CLOSE, holdLine, readIt } from '@/components/roadrunner/roadrunnerIntel';
 import { savePod, shrinkPhoto } from '@/components/roadrunner/podStore';
+import { CameraMark, GateMark, LockMark, PercentMark } from '@/components/roadrunner/RoadrunnerMarks';
 import '@/components/roadrunner/say-conversation.css';
 
 // ── HAVE YOUR SAY, AS A CONVERSATION RATHER THAN A FORM ───────────────────────
@@ -124,12 +125,12 @@ export default function SayConversation() {
           <h3 className="rrf-say-title">{t(answer.title)}</h3>
 
           <div className="rrf-say-turn rrf-say-book rrf-say-inside">
-            <span className="rrf-say-who">{t('at the slot')}</span>
+            <span className="rrf-say-who"><GateMark size={17} tone="currentColor" />{t('at the slot')}</span>
             <p>{t(answer.now)}</p>
           </div>
 
           <div className="rrf-say-keep">
-            <span className="rrf-say-who">{t('keep, before anything moves')}</span>
+            <span className="rrf-say-who"><CameraMark size={17} tone="currentColor" />{t('keep, before anything moves')}</span>
             <ul>
               {answer.keep.map((line) => (
                 <li key={line}>{t(line)}</li>
@@ -138,7 +139,10 @@ export default function SayConversation() {
           </div>
 
           <p className={answer.hold ? 'rrf-say-money is-hold' : 'rrf-say-money'}>
-            {answer.hold ? t('the money: hold it') : t('the money: it can go out')}
+            <span className="rrf-say-moneyline">
+              {answer.hold ? <LockMark size={18} tone="currentColor" /> : <PercentMark size={18} tone="currentColor" />}
+              {answer.hold ? t('the money: hold it') : t('the money: it can go out')}
+            </span>
             <em>{t(answer.holdWhy)}</em>
           </p>
 

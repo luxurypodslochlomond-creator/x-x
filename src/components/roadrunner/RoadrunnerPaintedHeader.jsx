@@ -104,7 +104,14 @@ export default function RoadrunnerPaintedHeader({ title = false, current }) {
           const here = current ? current === key : pathname === to;
           return (
             <Link key={key} to={to} className={here ? 'is-here' : undefined} aria-current={here ? 'page' : undefined}>
-              <Mark size={21} tone="currentColor" />
+              {/* ── THE MARKS ARE THE MENU, AND THEY ARE BIG ENOUGH TO BE ────────
+                  Brian, 20 December: "how do we connect with the coolasfuck custom
+                  roadrunner19 icons... order and coolasfuck size." Twenty-one pixels is a
+                  glyph; these are drawn marks and they are the only pictures in the product
+                  that belong to it. At twenty-six a man reads the door before he reads the
+                  word under it, which is what an instrument cluster does — the lamp tells
+                  you first, the label confirms it. */}
+              <Mark size={26} tone="currentColor" />
               <span className="rrf-yard-label">{t(label)}</span>
               <span className="rrf-yard-gloss">{t(gloss)}</span>
             </Link>

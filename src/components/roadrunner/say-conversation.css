@@ -21,7 +21,9 @@
 }
 
 .rrf-say-who {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
   margin-bottom: 0.3rem;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 11px;
@@ -165,6 +167,8 @@
   line-height: 1.4;
   color: rgb(var(--record-ink));
 }
+
+.rrf-say-moneyline { display: inline-flex; align-items: center; gap: 0.45rem; }
 
 .rrf-say-money em {
   display: block;
