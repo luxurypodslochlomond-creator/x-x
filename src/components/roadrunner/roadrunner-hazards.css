@@ -21,10 +21,18 @@
   padding: 0.9rem 0 0.75rem;
 }
 
+/* ── THE PLATE HAS TO BE READABLE IN A CAB, NOT JUST ON A DESK ───────────────
+   Brian, 20 December: "pages feel like old forms still and can't see stuff bro". He was
+   right, and the fault was the type. The plate was set between ten and twelve pixels on a
+   phone — the size of small print on a hire agreement — so a man reading it one-handed in
+   daylight was squinting at his own page. Everything on this plate has come up: the small
+   meta to twelve and a half, the body to fifteen. Nothing has been added and nothing has
+   moved; it is the same plate, printed larger, because a page you cannot read is a page
+   that is not there. The desktop sizes further down are untouched. */
 .rrf-hazards-title {
   margin: 0;
   font-family: var(--font-record-ui);
-  font-size: 0.62rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.2em;
   line-height: 1;
@@ -34,7 +42,7 @@
 
 .rrf-hazards-line {
   margin: 0.4rem 0 0;
-  font-size: 0.82rem;
+  font-size: 0.92rem;
   line-height: 1.5;
   color: rgb(var(--record-muted));
 }
@@ -96,10 +104,10 @@
   border-inline-start: 1px dashed rgb(var(--rr-ember) / 0.6);
   background: transparent;
   font-family: inherit;
-  font-size: 0.78rem;
+  font-size: 0.9rem;
   line-height: 1.55;
   text-align: start;
-  color: rgb(var(--record-ink) / 0.72);
+  color: rgb(var(--record-ink) / 0.8);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
@@ -129,13 +137,13 @@
 }
 
 .rrf-hazard-title {
-  font-size: 0.92rem;
+  font-size: 1rem;
   font-weight: 700;
   letter-spacing: -0.005em;
 }
 
 .rrf-hazard-short {
-  font-size: 0.74rem;
+  font-size: 0.86rem;
   line-height: 1.35;
   color: rgb(var(--record-muted));
 }
@@ -157,7 +165,7 @@
   align-items: center;
   gap: 0.34rem;
   margin-top: 0.18rem;
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   line-height: 1.35;
   color: rgb(var(--rr-ember));
 }
@@ -183,7 +191,7 @@
    yard's amber. Amber is the yard's voice; red is what it says when it means stop. */
 .rrf-hazard-gap {
   margin-top: 0.12rem;
-  font-size: 0.7rem;
+  font-size: 0.82rem;
   line-height: 1.4;
   color: rgb(var(--record-red));
 }
@@ -191,23 +199,23 @@
 /* Which book was read, and when. Quiet, because it is a receipt and not a claim. */
 .rrf-hazards-book {
   margin: 0.5rem 0 0;
-  font-size: 0.7rem;
+  font-size: 0.78rem;
   line-height: 1.5;
-  color: rgb(var(--record-ink) / 0.55);
+  color: rgb(var(--record-ink) / 0.7);
 }
 
 .rrf-hazard-said {
   margin: 0 0 0.85rem 1.9rem;
   padding-inline-start: 0.7rem;
   border-inline-start: 2px solid rgb(var(--rr-ember) / 0.5);
-  font-size: 0.84rem;
+  font-size: 0.95rem;
   line-height: 1.62;
   color: rgb(var(--record-ink) / 0.84);
 }
 
 .rrf-hazards-foot {
   margin: 0.95rem 0 0;
-  font-size: 0.72rem;
+  font-size: 0.86rem;
   line-height: 1.58;
   color: rgb(var(--record-muted));
 }
@@ -219,9 +227,9 @@
   margin: 1rem 0 0;
   padding-top: 0.85rem;
   border-top: 1px solid rgb(var(--rr-umber) / 0.16);
-  font-size: 0.72rem;
+  font-size: 0.84rem;
   line-height: 1.58;
-  color: rgb(var(--record-ink) / 0.7);
+  color: rgb(var(--record-ink) / 0.8);
 }
 
 /* ── ON A DESKTOP IT IS A BOARD, NOT A COLUMN ─────────────────────────────────

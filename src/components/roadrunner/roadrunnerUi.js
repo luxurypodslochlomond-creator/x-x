@@ -6,9 +6,11 @@ export const mono = 'ui-monospace, SFMono-Regular, Menlo, monospace';
 // letter, and it is set the way freight paperwork has always been set.
 export const condensed = '"Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif';
 
+// Eleven, not ten. A ten-pixel label in a cabin is a label a man leans in to read, and the
+// whole point of the book is that it is read at a glance and not studied.
 export const label = {
   fontFamily: mono,
-  fontSize: 10,
+  fontSize: 11,
   letterSpacing: '0.18em',
   textTransform: 'uppercase',
   color: RR.amberDim,
