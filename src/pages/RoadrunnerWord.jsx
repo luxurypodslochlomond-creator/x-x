@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import WordForm from '@/components/roadrunner/WordForm';
+import SayConversation from '@/components/roadrunner/SayConversation';
 import RoadrunnerPageHead from '@/components/roadrunner/RoadrunnerPageHead';
 import { MicMark } from '@/components/roadrunner/RoadrunnerMarks';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
@@ -18,6 +19,13 @@ export default function RoadrunnerWord() {
       <p className="rrf-word-said">
         {t('No account, no sign-in, no name if you would rather not. Nothing written here is published — it comes to the two of us, it gets read, and if you leave an address we answer you.')}
       </p>
+      {/* ── THE CONVERSATION COMES FIRST ──────────────────────────────────────────
+          Brian, 20 December: "make conversation within have your say so can sort out any issue
+          in the slot". A driver at a barrier does not want a seven-field form; he wants the
+          answer. So the conversation is the front door, and the page in full stays underneath
+          it for a man with a morning and a grievance. */}
+      <SayConversation />
+      <h2 className="rrf-word-ask">{t('or write the page in full')}</h2>
       {sent ? (
         <div className="rrf-word-kept" role="status">
           <h2>{t('That is in. Thank you.')}</h2>

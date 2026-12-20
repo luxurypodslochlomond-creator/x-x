@@ -1,0 +1,226 @@
+/* ── HAVE YOUR SAY, AS A CONVERSATION ─────────────────────────────────────────
+   The yard's own furniture: bone paper, ink words, ember for the thing that is about to stop
+   you. Square edges and a pinstriped rule, because a rounded app pill is the one shape that
+   makes a freight ticket look like a phone game.
+
+   Every size here is set at eleven pixels or more on a handset. A driver reads this at a
+   barrier in the rain, sometimes with gloves on, and the smallest type on a working page is a
+   decision about whether the page is used or squinted at. */
+.rrf-say {
+  display: grid;
+  gap: 0.9rem;
+  margin: 1.2rem 0 1.8rem;
+}
+
+.rrf-say-turn {
+  padding: 0.85rem 0.9rem 0.9rem;
+  border: 1px solid rgb(var(--record-ink) / 0.14);
+  border-left: 3px solid rgb(var(--rr-ember, 226 96 42));
+  border-radius: 3px;
+  background: #fff;
+}
+
+.rrf-say-who {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgb(var(--rr-ember, 226 96 42));
+}
+
+.rrf-say-book p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgb(var(--record-ink));
+}
+
+.rrf-say-openers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.rrf-say-opener {
+  padding: 0.7rem 0.65rem;
+  border: 1px solid rgb(var(--record-ink) / 0.22);
+  border-radius: 2px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: start;
+  color: rgb(var(--record-ink));
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 120ms ease, border-color 120ms ease;
+}
+
+.rrf-say-opener:active { transform: translateY(1px); }
+.rrf-say-opener:focus-visible { outline: 2px solid rgb(var(--rr-ember, 226 96 42)); outline-offset: 2px; }
+
+.rrf-say-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.rrf-say-field > span {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(var(--record-muted));
+}
+
+.rrf-say-field textarea {
+  width: 100%;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid rgb(var(--record-ink) / 0.2);
+  border-radius: 2px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: rgb(var(--record-ink));
+  resize: vertical;
+}
+
+.rrf-say-tell,
+.rrf-say-photo,
+.rrf-say-send {
+  min-height: 44px;
+  padding: 0.7rem 1rem;
+  border: 1px solid rgb(var(--record-ink) / 0.22);
+  border-radius: 2px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rrf-say-tell {
+  justify-self: start;
+  border-color: rgb(var(--rr-ember, 226 96 42));
+  background: rgb(var(--rr-ember, 226 96 42));
+  color: #fff;
+}
+
+.rrf-say-tell:disabled,
+.rrf-say-send:disabled { opacity: 0.55; cursor: default; }
+
+.rrf-say-answer {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.9rem 0.9rem 1rem;
+  border: 1px solid rgb(var(--record-ink) / 0.18);
+  border-radius: 3px;
+  background: rgb(var(--record-bone));
+}
+
+.rrf-say-scope {
+  justify-self: start;
+  padding: 0.2rem 0.5rem;
+  border-radius: 2px;
+  background: rgb(var(--record-ink));
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(var(--record-paper));
+}
+
+.rrf-say-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: rgb(var(--record-ink));
+}
+
+.rrf-say-keep ul {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0.4rem 0 0;
+  padding-inline-start: 1.1rem;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: rgb(var(--record-ink));
+}
+
+.rrf-say-keep .rrf-say-who { color: rgb(var(--record-muted)); }
+
+.rrf-say-money {
+  margin: 0;
+  padding: 0.7rem 0.8rem;
+  border: 1px dashed rgb(var(--record-ink) / 0.35);
+  border-radius: 2px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: rgb(var(--record-ink));
+}
+
+.rrf-say-money em {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.95rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.55;
+  color: rgb(var(--record-ink) / 0.78);
+}
+
+.rrf-say-money.is-hold {
+  border-color: rgb(var(--record-red));
+  border-style: solid;
+  color: rgb(var(--record-red));
+}
+
+.rrf-say-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.rrf-say-photo { background: #fff; color: rgb(var(--record-ink)); }
+
+.rrf-say-send {
+  border-color: rgb(var(--record-ink));
+  background: rgb(var(--record-ink));
+  color: rgb(var(--record-paper));
+}
+
+.rrf-say-kept,
+.rrf-say-error,
+.rrf-say-close {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.rrf-say-kept { color: rgb(var(--record-ink) / 0.8); }
+.rrf-say-error { color: rgb(var(--record-red)); font-weight: 700; }
+.rrf-say-close { color: rgb(var(--record-muted)); }
+
+/* The page in full still lives under the conversation, marked with a pinstripe so a man can
+   see where the answering stops and the writing starts. */
+.rrf-word-ask {
+  margin: 2.2rem 0 0.9rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgb(var(--record-ink) / 0.16);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: rgb(var(--record-ink));
+}
+
+@media (min-width: 900px) {
+  .rrf-say-openers { grid-template-columns: repeat(3, 1fr); }
+  .rrf-say-answer { padding: 1.1rem 1.2rem 1.2rem; }
+}

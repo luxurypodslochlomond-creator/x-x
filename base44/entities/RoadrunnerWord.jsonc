@@ -21,11 +21,19 @@
     },
     "problem": {
       "type": "string",
-      "description": "The thing that costs him most, in his own words: the hours, the waiting, the money that never lands, the thing at the gate that wastes a morning. Required, because this is the page. Nothing is tidied, corrected or summarised on the way in."
+      "description": "The thing that costs him most, in his own words: the hours, the waiting, the money that never lands, the thing at the gate that wastes a morning. Required, because this is the page. Nothing is tidied, corrected or summarised on the way in \u2014 including when the page arrives from the conversation, which never edits his words to fit the book's reading of them."
     },
     "first_fix": {
       "type": "string",
       "description": "What he would put right first, if somebody actually asked him. Often the shortest line on the page and the most useful one."
+    },
+    "intel": {
+      "type": "string",
+      "description": "What the book made of the page, written by the book and kept apart from the driver's own words: the requirement it touches, what to do at the slot, what to keep, and whether the money should be held until it is sorted. Kept in its own field on purpose \u2014 a machine's reading set beside a man's account is two things, and a record that blended them would have neither. Empty on a page written in full by hand, which is most of them."
+    },
+    "evidence_count": {
+      "type": "number",
+      "description": "How many photographs he chose to keep with the case when he sent it in. The pictures themselves never come here: they stay on the phone that took them, and this only records that they exist and how many, so nobody later believes a case came with evidence it did not have."
     },
     "email": {
       "type": "string",
