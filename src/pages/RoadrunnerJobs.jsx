@@ -3,11 +3,12 @@ import RoadrunnerPageHead from '@/components/roadrunner/RoadrunnerPageHead';
 import SignButton from '@/components/roadrunner/SignButton';
 import useNarrow from '@/components/roadrunner/useNarrow';
 import { RR } from '@/components/roadrunner/roadrunnerBrand';
-import { condensed, label, mono } from '@/components/roadrunner/roadrunnerUi';
+import { condensed, label } from '@/components/roadrunner/roadrunnerUi';
 import { LoadMark } from '@/components/roadrunner/RoadrunnerMarks';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import { book } from '@/components/roadrunner/bookStore';
-import { countStages, nextJobNumber, LAMP } from '@/components/roadrunner/jobs/jobTraffic';
+import { countStages, nextJobNumber } from '@/components/roadrunner/jobs/jobTraffic';
+import CabLamps from '@/components/roadrunner/jobs/CabLamps';
 import JobRow from '@/components/roadrunner/jobs/JobRow';
 import JobSheetEditor from '@/components/roadrunner/jobs/JobSheetEditor';
 
@@ -23,12 +24,6 @@ import JobSheetEditor from '@/components/roadrunner/jobs/JobSheetEditor';
 //
 // It lives on the device with the rest of the book (see bookStore.js): no sign-in, and it opens
 // at a gate with no signal, which is where a job actually gets written down.
-const LIGHTS = [
-  { key: 'red', word: 'POD outstanding' },
-  { key: 'amber', word: 'work in hand' },
-  { key: 'green', word: 'paid' },
-];
-
 export default function RoadrunnerJobs() {
   const { t } = useRoadrunnerLanguage();
   const narrow = useNarrow(760);
@@ -178,40 +173,8 @@ export default function RoadrunnerJobs() {
           </>
         ) : (
           <>
-            {/* ── THE LIGHTS, COUNTED ──
-                The list's traffic light, added up: how many jobs are still owed a POD, how many
-                are in hand, how many are paid. Three numbers and three lamps, no chart. */}
-            <div style={{ display: 'flex', gap: narrow ? 8 : 14, flexWrap: 'wrap', marginBottom: 18 }}>
-              {LIGHTS.map((light) => (
-                <div
-                  key={light.key}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 8,
-                    padding: '9px 12px',
-                    border: `1px solid ${RR.steel}`,
-                    borderRadius: 3,
-                    background: RR.panel,
-                  }}
-                >
-                  <span
-                    aria-hidden
-                    style={{
-                      width: 8,
-                      height: 8,
-                      borderRadius: '50%',
-                      background: LAMP[light.key],
-                      boxShadow: `0 0 8px ${LAMP[light.key]}`,
-                    }}
-                  />
-                  <span style={{ fontFamily: mono, fontSize: 15, fontWeight: 800, color: RR.bone }}>{counts[light.key]}</span>
-                  <span style={{ fontFamily: mono, fontSize: 8.5, letterSpacing: '0.13em', textTransform: 'uppercase', color: RR.faint }}>
-                    {t(light.word)}
-                  </span>
-                </div>
-              ))}
-            </div>
+            {/* The week's state, read off the dash before a single line of the sheet. */}
+            <CabLamps counts={counts} narrow={narrow} />
 
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10 }}>
               <span style={{ ...label, flex: 1 }}>{t('the sheet')}</span>
