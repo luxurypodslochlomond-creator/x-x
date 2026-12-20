@@ -42,10 +42,10 @@ export default function WordForm({ onSent }) {
   return (
     <form className="rrf-word-form" onSubmit={send}>
       <Line label={t('Your name')} hint={t('or leave it blank')} value={form.name} onChange={set('name')} />
-      <Line label={t('What you drive')} hint={t('a unit, a rigid, a van — and what you mostly carry')} value={form.trade} onChange={set('trade')} />
-      <Line label={t('How long')} hint={t('years on the road')} value={form.years} onChange={set('years')} />
+      <Line label={t('What you drive, or what you run')} hint={t('a unit, a rigid, a van — or the yard you run them from, and what you carry')} value={form.trade} onChange={set('trade')} />
+      <Line label={t('How long')} hint={t('years on the road, or years running it')} value={form.years} onChange={set('years')} />
       <Line label={t('Where you run')} hint={t('the towns, the counties, the runs abroad')} value={form.place} onChange={set('place')} />
-      <Line label={t('The thing that costs you most')} hint={t('write it how you would say it in the cab')} value={form.problem} onChange={set('problem')} multiline />
+      <Line label={t('The thing that costs you most')} hint={t('write it how you would say it — in the cab, or across the desk')} value={form.problem} onChange={set('problem')} multiline />
       <Line label={t('What you would put right first')} value={form.first_fix} onChange={set('first_fix')} />
       <Line label={t('An email, only if you want an answer')} hint={t('nothing else is ever sent to it')} value={form.email} onChange={set('email')} />
       {error ? <p className="rrf-word-error" role="alert">{error}</p> : null}
