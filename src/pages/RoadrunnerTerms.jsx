@@ -246,7 +246,7 @@ export default function RoadrunnerTerms() {
             maxWidth: '56ch',
           }}
         >
-          {t('Not a code we invented for a product page. Gene Autry said these on his radio show and his estate still prints them, and they were written for children — which is why not one of them needs a lawyer.')}
+          {t('Said on his radio show, written for children, still printed by his estate. Quoted exactly and in his order — a code you edit is no longer a code.')}
         </p>
 
         <ol style={{ listStyle: 'none', margin: '16px 0 0', padding: 0, borderTop: `1px solid ${RR.hair}` }}>
