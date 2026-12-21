@@ -220,11 +220,6 @@ const RoadrunnerJobsPage = React.lazy(() => import('./pages/RoadrunnerJobs'));
 // The readings: Sam's third note, built with no feed and no tracker — the driver types the
 // numbers he owns and the book does the sums.
 const RoadrunnerReadingsPage = React.lazy(() => import('./pages/RoadrunnerReadings'));
-// ── THE SHEET THAT CAME IN ON THE 15TH, ANSWERED ────────────────────────────
-// A man who has run wagons for years sent one page of handwriting: the columns he keeps and
-// five notes under them. This is it read back to him in his own order — the chassis, his five,
-// and the four things the book will not do. Not behind the admin door: it is a page to send him.
-const RoadrunnerSamPage = React.lazy(() => import('./pages/RoadrunnerSam'));
 // ── THE READING END OF THE DRIVERS' PAGE ────────────────────────────────────
 // A case could be sent in from a phone and it landed in a private table that nothing ever
 // opened. This is the keeper's side: what came in, in the driver's words, with the book's
@@ -887,12 +882,6 @@ const AuthenticatedApp = () => {
       {/* The readings live in the same room as the sheet for the same reason: they are the
           book's own work, not a sixth door on a rail that only fits five in a handset. */}
       <Route path="/roadrunner/readings" element={<RoadrunnerShell current="readings"><RoadrunnerReadingsPage /></RoadrunnerShell>} />
-      {/* ── HIS PAGE, AND A SHORT DOOR TO IT ────────────────────────────────────
-          /sam is the address that gets pasted into a message to him. No door lights on the
-          rail for it: it is not one of the six rooms a driver works in, it is the page you
-          send a man who asked a question. */}
-      <Route path="/roadrunner/sam" element={<RoadrunnerShell current="sam"><RoadrunnerSamPage /></RoadrunnerShell>} />
-      <Route path="/sam" element={<Navigate to="/roadrunner/sam" replace />} />
       {/* ── WHAT CAME IN ────────────────────────────────────────────────────────
           The drivers' page could send a case and nothing ever read it back. This is the
           keeper's side of that conversation, behind the admin door because the table behind
