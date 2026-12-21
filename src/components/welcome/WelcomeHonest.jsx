@@ -42,7 +42,15 @@ export default function WelcomeHonest() {
               apologising for its size. */}
           <p className="text-[#1a1612] font-bold font-mono">MADE IN SCOTLAND FROM PHOTONS · zero extraction ♾️</p>
           <div className="flex gap-3 pt-2 flex-wrap">
-            <Link to={createPageUrl('Whitepaper')} className="text-[#b3261e] hover:text-[#1a1612] font-mono text-xs underline">Technical Whitepaper</Link>
+            {/* ── THE PAPER BRIAN KEPT LOSING ─────────────────────────────────────────
+                Brian, 21 December: "we created litter picking… 1kg of litter… we started a
+                whitepaper and I can't find it." It was never missing. The door on it said
+                "Technical Whitepaper" in small print at the foot of an open panel, which is
+                the name of the thing rather than a description of what is inside it — so the
+                one man who wrote it could not find it, and the one reader he wanted to send
+                it to had nothing to go on. The label is now the paper's own claim, and the
+                address /proof opens it too. */}
+            <Link to={createPageUrl('Whitepaper')} className="text-[#b3261e] hover:text-[#1a1612] font-mono text-xs underline">Proof of Impact — 1kg of litter, one receipt</Link>
             <Link to="/ClimateMethod" className="text-[#b3261e] hover:text-[#1a1612] font-mono text-xs underline">How the record is made</Link>
             <Link to={createPageUrl('Terms')} className="text-[#b3261e] hover:text-[#1a1612] font-mono text-xs underline">Terms</Link>
           </div>

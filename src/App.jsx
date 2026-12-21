@@ -1013,6 +1013,13 @@ const AuthenticatedApp = () => {
       <Route path="/fellows" element={<Navigate to="/ClimateFellows" replace />} />
       <Route path="/witness" element={<Navigate to="/ClimateFellows" replace />} />
       <Route path="/support" element={<Navigate to="/ClimateSupport" replace />} />
+      {/* ── THE PAPER, SAYABLE ───────────────────────────────────────────────────────
+          The Proof-of-Impact whitepaper lived only at /Whitepaper, so the man who wrote it
+          could not find it and the reader he wanted to send it to had no address to type.
+          /proof is the short door: cb51.io/proof, said down a phone to Alina at CEEW, and
+          the whole paper — 1kg of litter, one receipt, the before-and-after photographs and
+          the Rosalind Franklin naming — opens. /Whitepaper keeps working exactly as it did. */}
+      <Route path="/proof" element={<Navigate to="/Whitepaper" replace />} />
       <Route path="/print" element={<Navigate to="/ClimateCartoons/Print" replace />} />
       <Route path="/thread" element={<Navigate to="/ClimateCartoons/Thread" replace />} />
       <Route path="/present" element={<Navigate to="/ClimateCartoons/Present" replace />} />
