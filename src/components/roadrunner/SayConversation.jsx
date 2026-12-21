@@ -3,6 +3,7 @@ import { base44 } from '@/api/base44Client';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import { INTEL, OPENERS, SAY_CLOSE, holdLine, readIt } from '@/components/roadrunner/roadrunnerIntel';
 import { savePod, shrinkPhoto } from '@/components/roadrunner/podStore';
+import { flushCases, isSent, keepCase } from '@/components/roadrunner/caseOutbox';
 import { CameraMark, GateMark, LockMark, PercentMark } from '@/components/roadrunner/RoadrunnerMarks';
 import '@/components/roadrunner/say-conversation.css';
 
@@ -63,28 +64,33 @@ export default function SayConversation() {
     if (shots.current) shots.current.value = '';
   };
 
+  // ── THE CASE GOES IN THE OUTBOX BEFORE IT IS OFFERED UP ────────────────────
+  // A conversation at a barrier is the likeliest place on the whole product to lose a case:
+  // one bar of signal, a gate opening, a phone going in a pocket. So the case is written to
+  // the phone first, and only marked sent when a record id comes back. If it cannot go, it is
+  // still here, and it goes by itself next time the page opens.
   const sendIt = async () => {
     if (!answer || !text.trim()) return;
     setSending(true);
     setError('');
+    const intel = [
+      `what it touches: ${answer.title} (${answer.scope})`,
+      `at the slot: ${answer.now}`,
+      `keep: ${answer.keep.join('; ')}`,
+      holdLine(answer),
+    ].join('\n');
+    const record = keepCase({ problem: text.trim(), intel, evidence_count: kept });
     try {
-      const intel = [
-        `what it touches: ${answer.title} (${answer.scope})`,
-        `at the slot: ${answer.now}`,
-        `keep: ${answer.keep.join('; ')}`,
-        holdLine(answer),
-      ].join('\n');
-      await base44.entities.RoadrunnerWord.create({
-        problem: text.trim(),
-        intel,
-        evidence_count: kept,
-      });
-      setSent(true);
+      await flushCases();
     } catch {
-      setError(t('That did not go through. Try it once more.'));
-    } finally {
-      setSending(false);
+      /* the case is still in the outbox; the line below says so */
     }
+    setSending(false);
+    if (isSent(record.id)) {
+      setSent(true);
+      return;
+    }
+    setError(t('It is kept on this phone — nothing has been lost. It will go by itself the moment there is a signal.'));
   };
 
   return (

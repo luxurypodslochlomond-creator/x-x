@@ -1,6 +1,13 @@
-import React, { useState } from 'react';
-import { base44 } from '@/api/base44Client';
+import React, { useEffect, useState } from 'react';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
+import {
+  clearDraft,
+  flushCases,
+  isSent,
+  keepCase,
+  readDraft,
+  saveDraft,
+} from '@/components/roadrunner/caseOutbox';
 
 const empty = { name: '', trade: '', years: '', place: '', problem: '', first_fix: '', email: '' };
 
@@ -15,28 +22,68 @@ function Line({ label, hint, value, onChange, multiline }) {
   );
 }
 
+// ── THE PAGE IN FULL, AND IT CANNOT BE LOST ──────────────────────────────────
+// Brian, 21 December: "Jane sends in cases, we miss anything, zero loss bro." So the page is
+// written to the phone as it is typed, and handed into the outbox before it is offered to the
+// server. If the signal is not there, the case is still there — on the phone, waiting, with the
+// reason printed under the button — and it goes by itself the next time the page opens.
+//
+// The success screen only appears when a record id has actually come back. Anything else would
+// be the product telling a man his words are safe when they are not.
 export default function WordForm({ onSent }) {
   const { t } = useRoadrunnerLanguage();
-  const [form, setForm] = useState(empty);
+  const [form, setForm] = useState(() => ({ ...empty, ...(readDraft() || {}) }));
   const [sending, setSending] = useState(false);
+  const [held, setHeld] = useState(null);
   const [error, setError] = useState('');
-  const set = (key) => (value) => setForm((f) => ({ ...f, [key]: value }));
+
+  // Anything left waiting from an earlier visit goes now, quietly, without being asked.
+  useEffect(() => {
+    flushCases().catch(() => {});
+  }, []);
+
+  const set = (key) => (value) =>
+    setForm((current) => {
+      const next = { ...current, [key]: value };
+      saveDraft(next);
+      return next;
+    });
+
+  const attempt = async (id) => {
+    setSending(true);
+    setError('');
+    try {
+      await flushCases();
+    } catch {
+      /* the case is still in the outbox; the message below says so */
+    }
+    setSending(false);
+    if (isSent(id)) {
+      clearDraft();
+      setHeld(null);
+      onSent();
+      return;
+    }
+    setHeld(id);
+    setError(t('It is kept on this phone — nothing has been lost. It will go by itself the moment there is a signal.'));
+  };
 
   const send = async (event) => {
     event.preventDefault();
+    // ── A SECOND PRESS IS A RETRY, NOT A SECOND CASE ──
+    // If the page is already in the outbox, pressing again must not write another copy of it:
+    // it offers the same case up once more. A duplicate can be deleted; a man's page written
+    // out twice and sent twice is just noise in the post.
+    if (held) {
+      await attempt(held);
+      return;
+    }
     if (!form.problem.trim()) {
       setError(t('The one thing we need is the thing that costs you most.'));
       return;
     }
-    setSending(true);
-    setError('');
-    try {
-      await base44.entities.RoadrunnerWord.create({ ...form, problem: form.problem.trim() });
-      onSent();
-    } catch {
-      setError(t('That did not go through. Try it once more.'));
-      setSending(false);
-    }
+    const record = keepCase({ ...form, problem: form.problem.trim() });
+    await attempt(record.id);
   };
 
   return (
@@ -50,9 +97,19 @@ export default function WordForm({ onSent }) {
       <Line label={t('An email, only if you want an answer')} hint={t('nothing else is ever sent to it')} value={form.email} onChange={set('email')} />
       {error ? <p className="rrf-word-error" role="alert">{error}</p> : null}
       <button type="submit" className="rrf-word-send" disabled={sending}>
-        <span>{sending ? t('sending it…') : t('send it in')}</span>
+        <span>{sending ? t('sending it…') : held ? t('try it again now') : t('send it in')}</span>
         <span aria-hidden="true">↗</span>
       </button>
+      {held ? (
+        <button
+          type="button"
+          className="rrf-word-again"
+          onClick={() => { clearDraft(); setHeld(null); setError(''); onSent(); }}
+          style={{ marginTop: 10 }}
+        >
+          {t('it is kept — close this and get on')}
+        </button>
+      ) : null}
     </form>
   );
 }
