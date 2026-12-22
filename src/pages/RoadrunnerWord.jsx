@@ -28,10 +28,10 @@ export default function RoadrunnerWord() {
         tone="paper"
         Mark={MicMark}
         title="your say"
-        standfirst="A driver, an owner, a body in the traffic office — anyone in it who can speak. The people who build this sort of thing have never sat in a cab at four in the morning, so this is the asking: what does the job actually cost you?"
+        standfirst="Driver, owner, traffic office — anyone in it who can speak. What does the job actually cost you?"
       />
       <p className="rrf-word-said">
-        {t('No account, no sign-in, no name if you would rather not. Nothing written here is published — it comes to the two of us, it gets read, and if you leave an address we answer you.')}
+        {t('No account, no name if you would rather not. Nothing here is published: it comes to us, it gets read, and if you leave an address we answer you.')}
       </p>
       {waiting > 0 ? (
         <p className="rrf-word-said" role="status">

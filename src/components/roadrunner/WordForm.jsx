@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from 'react';
+import { RR } from '@/components/roadrunner/roadrunnerBrand';
+import { condensed, field, label } from '@/components/roadrunner/roadrunnerUi';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import {
   clearDraft,
@@ -11,28 +13,43 @@ import {
 
 const empty = { name: '', trade: '', years: '', place: '', problem: '', first_fix: '', email: '' };
 
-function Line({ label, hint, value, onChange, multiline }) {
+// ── FOUR SCREENS, NOT SEVEN BOXES ────────────────────────────────────────────
+// Brian, 22 December: "lots of words... not native app feel." He was right, and the worst of it
+// was here: a stack of seven labelled boxes is a form, and a form on a handset is a thing a man
+// puts off until he is at a desk he does not have.
+//
+// So the page is asked the way he would be asked in the yard — one thing at a time, the big one
+// first, and the optional ones only once the important thing is down. Nothing has been dropped:
+// every field on the old page is still asked for, in the same words. It is just no longer all
+// on the screen at once, which is the whole of the difference between a form and an app.
+const STEPS = [
+  { key: 'problem', title: 'what costs you most' },
+  { key: 'vehicle', title: 'what you run' },
+  { key: 'fix', title: 'what you would put right' },
+  { key: 'you', title: 'you' },
+];
+
+function Ask({ label: text, hint, value, onChange, multiline, type = 'text', placeholder }) {
   const Field = multiline ? 'textarea' : 'input';
   return (
-    <label className="rrf-word-field">
-      <span>{label}</span>
-      {hint ? <em>{hint}</em> : null}
-      <Field value={value} onChange={(e) => onChange(e.target.value)} rows={multiline ? 7 : undefined} />
+    <label style={{ display: 'block' }}>
+      <span style={{ ...label, display: 'block', marginBottom: 6 }}>{text}</span>
+      <Field
+        type={multiline ? undefined : type}
+        value={value}
+        rows={multiline ? 6 : undefined}
+        placeholder={placeholder || hint}
+        onChange={(event) => onChange(event.target.value)}
+        style={{ ...field, fontSize: 16, padding: '14px 13px', lineHeight: 1.5, resize: multiline ? 'vertical' : undefined }}
+      />
     </label>
   );
 }
 
-// ── THE PAGE IN FULL, AND IT CANNOT BE LOST ──────────────────────────────────
-// Brian, 21 December: "Jane sends in cases, we miss anything, zero loss bro." So the page is
-// written to the phone as it is typed, and handed into the outbox before it is offered to the
-// server. If the signal is not there, the case is still there — on the phone, waiting, with the
-// reason printed under the button — and it goes by itself the next time the page opens.
-//
-// The success screen only appears when a record id has actually come back. Anything else would
-// be the product telling a man his words are safe when they are not.
 export default function WordForm({ onSent }) {
   const { t } = useRoadrunnerLanguage();
   const [form, setForm] = useState(() => ({ ...empty, ...(readDraft() || {}) }));
+  const [step, setStep] = useState(0);
   const [sending, setSending] = useState(false);
   const [held, setHeld] = useState(null);
   const [error, setError] = useState('');
@@ -42,6 +59,7 @@ export default function WordForm({ onSent }) {
     flushCases().catch(() => {});
   }, []);
 
+  // Every keystroke is written to the phone, so a flat battery does not cost a man his page.
   const set = (key) => (value) =>
     setForm((current) => {
       const next = { ...current, [key]: value };
@@ -68,17 +86,14 @@ export default function WordForm({ onSent }) {
     setError(t('It is kept on this phone — nothing has been lost. It will go by itself the moment there is a signal.'));
   };
 
-  const send = async (event) => {
-    event.preventDefault();
-    // ── A SECOND PRESS IS A RETRY, NOT A SECOND CASE ──
-    // If the page is already in the outbox, pressing again must not write another copy of it:
-    // it offers the same case up once more. A duplicate can be deleted; a man's page written
-    // out twice and sent twice is just noise in the post.
+  const send = async () => {
+    // A second press is a retry, not a second case.
     if (held) {
       await attempt(held);
       return;
     }
     if (!form.problem.trim()) {
+      setStep(0);
       setError(t('The one thing we need is the thing that costs you most.'));
       return;
     }
@@ -86,20 +101,117 @@ export default function WordForm({ onSent }) {
     await attempt(record.id);
   };
 
+  const last = step === STEPS.length - 1;
+  const ready = step > 0 || form.problem.trim().length > 0;
+
   return (
-    <form className="rrf-word-form" onSubmit={send}>
-      <Line label={t('Your name')} hint={t('or leave it blank')} value={form.name} onChange={set('name')} />
-      <Line label={t('What you drive, or what you run')} hint={t('a unit, a rigid, a van — or the yard you run them from, and what you carry')} value={form.trade} onChange={set('trade')} />
-      <Line label={t('How long')} hint={t('years on the road, or years running it')} value={form.years} onChange={set('years')} />
-      <Line label={t('Where you run')} hint={t('the towns, the counties, the runs abroad')} value={form.place} onChange={set('place')} />
-      <Line label={t('The thing that costs you most')} hint={t('write it how you would say it — in the cab, or across the desk')} value={form.problem} onChange={set('problem')} multiline />
-      <Line label={t('What you would put right first')} value={form.first_fix} onChange={set('first_fix')} />
-      <Line label={t('An email, only if you want an answer')} hint={t('nothing else is ever sent to it')} value={form.email} onChange={set('email')} />
-      {error ? <p className="rrf-word-error" role="alert">{error}</p> : null}
-      <button type="submit" className="rrf-word-send" disabled={sending}>
-        <span>{sending ? t('sending it…') : held ? t('try it again now') : t('send it in')}</span>
-        <span aria-hidden="true">↗</span>
-      </button>
+    <div>
+      {/* ── WHERE YOU ARE, IN FOUR MARKS ────────────────────────────────────────
+          Not a percentage and not a spinner: four dashes that fill as the page is written, so a
+          man can see the end of it from the first question. */}
+      <div style={{ display: 'flex', gap: 5, marginBottom: 16 }}>
+        {STEPS.map((item, i) => (
+          <span
+            key={item.key}
+            style={{
+              flex: 1,
+              height: 3,
+              borderRadius: 2,
+              background: i <= step ? RR.birdEmber : 'rgba(18,19,15,0.16)',
+            }}
+          />
+        ))}
+      </div>
+
+      <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginBottom: 14 }}>
+        <span style={{ fontFamily: condensed, fontSize: 11, fontWeight: 800, letterSpacing: '0.16em', textTransform: 'uppercase', color: RR.muted }}>
+          {step + 1} / {STEPS.length}
+        </span>
+        <h2 style={{ margin: 0, fontFamily: condensed, fontSize: 20, fontWeight: 800, letterSpacing: '0.01em', lineHeight: 1.2, color: RR.ink }}>
+          {t(STEPS[step].title)}
+        </h2>
+      </div>
+
+      <div style={{ display: 'grid', gap: 16 }}>
+        {step === 0 ? (
+          <Ask
+            label={t('the thing that costs you most')}
+            hint={t('write it how you would say it — at the barrier, in the cab, across the desk')}
+            value={form.problem}
+            onChange={set('problem')}
+            multiline
+          />
+        ) : null}
+
+        {step === 1 ? (
+          <>
+            <Ask label={t('what you drive, or what you run')} hint={t('a unit, a rigid, a van — or the yard you run them from')} value={form.trade} onChange={set('trade')} />
+            <Ask label={t('how long')} hint={t('eleven years, since I was nineteen')} value={form.years} onChange={set('years')} />
+            <Ask label={t('where you run')} hint={t('the towns, the counties, the runs abroad')} value={form.place} onChange={set('place')} />
+          </>
+        ) : null}
+
+        {step === 2 ? (
+          <Ask
+            label={t('what you would put right first')}
+            hint={t('the one thing, if somebody actually asked you')}
+            value={form.first_fix}
+            onChange={set('first_fix')}
+            multiline
+          />
+        ) : null}
+
+        {step === 3 ? (
+          <>
+            <Ask label={t('your name')} hint={t('or leave it blank')} value={form.name} onChange={set('name')} />
+            <Ask
+              label={t('an email, only if you want an answer')}
+              hint={t('nothing else is ever sent to it')}
+              value={form.email}
+              onChange={set('email')}
+              type="email"
+            />
+          </>
+        ) : null}
+      </div>
+
+      {error ? <p className="rrf-word-error" role="alert" style={{ marginTop: 14 }}>{error}</p> : null}
+
+      <div style={{ display: 'flex', gap: 10, alignItems: 'center', marginTop: 22 }}>
+        {step > 0 ? (
+          <button
+            type="button"
+            onClick={() => setStep(step - 1)}
+            style={{
+              fontFamily: condensed,
+              fontSize: 12,
+              fontWeight: 800,
+              letterSpacing: '0.14em',
+              textTransform: 'uppercase',
+              color: 'rgba(18,19,15,0.55)',
+              background: 'transparent',
+              border: `1px solid ${RR.hair}`,
+              borderRadius: 8,
+              padding: '15px 18px',
+              cursor: 'pointer',
+            }}
+          >
+            {t('back')}
+          </button>
+        ) : null}
+
+        <button
+          type="button"
+          onClick={() => (last ? send() : setStep(step + 1))}
+          disabled={sending || (!last && !ready)}
+          className="rrf-word-send"
+          style={{ flex: 1, opacity: sending || (!last && !ready) ? 0.45 : 1 }}
+        >
+          <span>{sending ? t('sending it…') : last ? (held ? t('try it again now') : t('send it in')) : t('next')}</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+
       {held ? (
         <button
           type="button"
@@ -110,6 +222,6 @@ export default function WordForm({ onSent }) {
           {t('it is kept — close this and get on')}
         </button>
       ) : null}
-    </form>
+    </div>
   );
 }
