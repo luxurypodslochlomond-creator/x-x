@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ChevronRight } from 'lucide-react';
 import RoadrunnerPageHead from '@/components/roadrunner/RoadrunnerPageHead';
-import useNarrow from '@/components/roadrunner/useNarrow';
 import { RR } from '@/components/roadrunner/roadrunnerBrand';
 import { condensed, mono } from '@/components/roadrunner/roadrunnerUi';
 import {
@@ -9,29 +9,15 @@ import {
   ArchiveMark, RoadMark, CameraMark,
 } from '@/components/roadrunner/RoadrunnerMarks';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
+import RuleSheet from '@/components/roadrunner/rules/RuleSheet';
 
 // One drawn mark per rule, in the order the rules are written below — a picture of the
-// thing being said instead of a numeral counting off a list. A sign says what it means;
-// a number only says where you are.
-// Kept in step with the rules below: the mark for a line is the picture of what it says —
-// a kept version is a drawer, a change is a pencil, a statement is a load on one sheet.
+// thing being said instead of a numeral counting off a list. Kept in step with the rules.
 const MARKS = [BookMark, LockMark, PaperMark, PencilMark, ArchiveMark, CameraMark, PercentMark, RoadMark];
 
-// The rules of the book, written the way we'd say them down the phone rather than
-// the way a lawyer would bury them. Every line is something that actually matters
-// when money and paperwork are involved — and nothing here is trying to catch
-// anybody out, which is the only reason it can be this short.
 // ── EIGHT LINES, NOT FOURTEEN ────────────────────────────────────────────────
-// Brian, 20 December: "why are rules so long?" Because every line that was true got written
-// down, and a page that says everything true says nothing a man remembers. Fourteen
-// paragraphs is a terms page wearing a works notice's clothes — the very thing this page was
-// built not to be.
-//
-// So the list is what he would actually say if you asked him in a lay-by: what this is not,
-// whose the figures are, what prints, say when you reprice, nothing is lost, the POD stays on
-// the phone, the money is still yours to chase, and the lot comes out with you. Eight lines,
-// each one sentence or two. Nothing true has been dropped — the long version of each of these
-// lives on the page it belongs to, in the room where it matters.
+// Every line that was true got written down, and a page that says everything true says
+// nothing a man remembers. These are the eight he would actually say in a lay-by.
 const rules = [
   {
     title: 'What this is not',
@@ -68,12 +54,9 @@ const rules = [
 ];
 
 // ── THE CODE IT CAME FROM ────────────────────────────────────────────────────
-// Brian, 19 December: "researched cowboy protocols". A book that talks like a cowboy and does
-// not know the code is wearing the hat and nothing else. So here is the one that was actually
-// written down — Gene Autry's Cowboy Code, said on his Melody Ranch radio show from 1947 and
-// still printed by his estate — quoted in his own words, numbered as he numbered it, with where
-// it comes from printed underneath it. Nothing of it is ours, and that is the point: it is older
-// than the product and better than anything we would have written for a product page.
+// A book that talks like a cowboy and does not know the code is wearing the hat and nothing
+// else. Gene Autry's Cowboy Code, said on his Melody Ranch show from 1947, quoted in his own
+// words and numbered as he numbered it.
 const COWBOY_CODE = [
   'The Cowboy must never shoot first, hit a smaller man, or take unfair advantage.',
   'He must never go back on his word, or a trust confided in him.',
@@ -87,177 +70,130 @@ const COWBOY_CODE = [
   'The Cowboy is a patriot.',
 ];
 
-// ── A NOTICE, NOT A TERMS PAGE ───────────────────────────────────────────────
-// This was a box with a picture of a road in it, a subtitle in letterspaced capitals,
-// and then ten paragraphs of grey on grey — which is what every terms page on the
-// internet looks like, and it read like one. But these are not terms. They are thirteen
-// lines said out loud by somebody who wants you to trust him with his money, and they
-// deserve to be set like a notice nailed to the wall of the yard: one mark, one line,
-// and no small print anywhere near it.
+// ── A PAGE YOU TAP, NOT A PAGE YOU READ ─────────────────────────────────────
+// Brian, 22 December: "lots of words and not coolasfuck custom, not native app feel, feels not
+// useful to me." He was on this page. Eight two-sentence rules plus a borrowed ten-line code is
+// a thousand words on a handset — which is not a terms page, it is a wall.
 //
-// So there is no card, no picture, and no grey-on-grey. Each rule carries a drawn mark,
-// the titles are stamped, the body is at a size you can read standing up, and the whole
-// list hangs off one amber rule down the left, the way a works notice hangs off a nail.
+// So the page is now eight rows you can read at a glance, each one opening from the bottom of
+// the screen with the whole line in it. Nothing has been cut, softened or reworded: the same
+// eight promises are all still here, one tap away, and the borrowed code is a row of its own
+// rather than thirty lines of small print under our own.
+const row = {
+  display: 'flex',
+  width: '100%',
+  alignItems: 'center',
+  gap: 12,
+  padding: '17px 4px',
+  background: 'none',
+  border: 'none',
+  borderBottom: '1px solid rgba(18,19,15,0.10)',
+  textAlign: 'left',
+  cursor: 'pointer',
+};
+
+const rowTitle = {
+  flex: 1,
+  minWidth: 0,
+  fontFamily: condensed,
+  fontSize: 15,
+  fontWeight: 800,
+  letterSpacing: '0.04em',
+  textTransform: 'uppercase',
+  lineHeight: 1.25,
+  color: RR.ink,
+};
+
 export default function RoadrunnerTerms() {
-  const narrow = useNarrow(760);
   const { t } = useRoadrunnerLanguage();
+  const [open, setOpen] = useState(null);
+  const rule = open?.kind === 'rule' ? rules[open.index] : null;
 
   return (
-    <div style={{ maxWidth: 720, margin: '0 auto', padding: narrow ? '20px 15px 44px' : '34px 18px 70px', color: RR.ink }}>
-      {/* ── THE HEAD ── */}
+    <div style={{ maxWidth: 640, margin: '0 auto', padding: '16px 16px 44px', color: RR.ink }}>
       <RoadrunnerPageHead
         tone="paper"
         Mark={LockMark}
         title="our word"
-        standfirst="Eight lines, none of them a trap. This is what the book will do for you and what it will not pretend to do — said the way we would say it down the phone. If a line does not sit right with you, say so and we will change it."
+        standfirst="Eight lines, none of them a trap. Tap the one you want — what the book will do for you, and what it will not pretend to do."
       />
 
-      <div style={{ height: 1, background: RR.birdEmber, opacity: 0.5, marginBottom: narrow ? 20 : 26 }} />
+      <div style={{ marginTop: 18, borderTop: '1px solid rgba(18,19,15,0.10)' }}>
+        {rules.map((item, i) => {
+          const Mark = MARKS[i] || BookMark;
+          return (
+            <button key={item.title} type="button" onClick={() => setOpen({ kind: 'rule', index: i })} style={row}>
+              <Mark size={20} tone={RR.birdEmber} />
+              <span style={rowTitle}>{t(item.title)}</span>
+              <ChevronRight size={17} color="rgba(18,19,15,0.32)" />
+            </button>
+          );
+        })}
 
-      {/* ── THE TEN, ON ONE RULE ── */}
-      <div style={{ borderLeft: `2px solid ${RR.hair}`, paddingLeft: narrow ? 14 : 22 }}>
-        {rules.map((rule, i) => (
-          <div
-            key={rule.title}
-            style={{
-              paddingTop: i === 0 ? 0 : narrow ? 22 : 26,
-              paddingBottom: i === rules.length - 1 ? 0 : narrow ? 22 : 26,
-              borderBottom: i === rules.length - 1 ? 'none' : `1px solid rgba(18,19,15,0.10)`,
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'flex-start', gap: narrow ? 9 : 13 }}>
-              <span
-                style={{
-                  flexShrink: 0,
-                  display: 'inline-flex',
-                  marginTop: 1,
-                }}
-              >
-                {React.createElement(MARKS[i] || BookMark, { size: narrow ? 17 : 19, tone: RR.birdEmber })}
-              </span>
-              <span
-                style={{
-                  fontFamily: condensed,
-                  fontSize: narrow ? 15.5 : 17,
-                  fontWeight: 800,
-                  letterSpacing: '0.04em',
-                  textTransform: 'uppercase',
-                  lineHeight: 1.25,
-                  color: RR.ink,
-                }}
-              >
-                {t(rule.title)}
-              </span>
-            </div>
-            <div
-              style={{
-                fontSize: narrow ? 14 : 14.5,
-                lineHeight: 1.68,
-                color: 'rgba(18,19,15,0.76)',
-                marginTop: 8,
-                marginLeft: narrow ? 22 : 28,
-                maxWidth: '54ch',
-              }}
-            >
-              {t(rule.body)}
-            </div>
-          </div>
-        ))}
+        <button
+          type="button"
+          onClick={() => setOpen({ kind: 'code' })}
+          style={{ ...row, borderBottom: 'none' }}
+        >
+          <BookMark size={20} tone={RR.muted} />
+          <span style={{ ...rowTitle, color: 'rgba(18,19,15,0.66)' }}>{t('the code it came from')}</span>
+          <ChevronRight size={17} color="rgba(18,19,15,0.32)" />
+        </button>
       </div>
 
-      {/* ── THE CLOSE ── */}
-      <div
+      <p style={{ margin: '18px 0 0', fontSize: 14.5, lineHeight: 1.65, color: 'rgba(18,19,15,0.7)' }}>
+        {t('That is the whole of it. If a line does not sit right with you, say so and we will change it.')}
+      </p>
+
+      <Link
+        to="/roadrunner"
         style={{
-          marginTop: 32,
-          border: `1px solid ${RR.hair}`,
-          borderLeft: `3px solid ${RR.birdEmber}`,
-          borderRadius: 3,
-          background: 'rgba(255,255,255,0.7)',
-          padding: narrow ? '14px 14px' : '18px 20px',
-          fontSize: narrow ? 14 : 14.5,
-          lineHeight: 1.7,
-          color: 'rgba(18,19,15,0.84)',
+          display: 'inline-flex',
+          alignItems: 'center',
+          marginTop: 22,
+          fontFamily: condensed,
+          fontSize: 12,
+          letterSpacing: '0.18em',
+          textTransform: 'uppercase',
+          color: '#FFF0C9',
+          background: RR.cab,
+          border: '1px solid rgba(233,220,192,0.24)',
+          borderRadius: 8,
+          padding: '14px 20px',
+          textDecoration: 'none',
+          fontWeight: 800,
+          boxShadow: '0 12px 26px -16px rgba(11,9,16,0.85)',
         }}
       >
-        {t('That is the whole of it. No small print hiding behind the small print. If we have missed something that matters to you, say so — we would rather change the page than have you sign something you do not agree with.')}
-      </div>
+        {t('← back to the book')}
+      </Link>
 
-      {/* ── THE CODE ────────────────────────────────────────────────────────────
-          Set apart from our own lines on purpose, and numbered, because a number here says
-          "this is somebody else's list and we are quoting it" — which is the honest thing for
-          a borrowed code to do. Our own rules above carry drawn marks and no numbers at all. */}
-      <section style={{ marginTop: narrow ? 34 : 42 }}>
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
-          <h2
-            style={{
-              margin: 0,
-              fontFamily: condensed,
-              fontSize: narrow ? 18 : 20,
-              fontWeight: 800,
-              letterSpacing: '0.06em',
-              textTransform: 'uppercase',
-              color: RR.ink,
-            }}
-          >
-            {t('the code')}
-          </h2>
-          <span
-            style={{
-              fontFamily: mono,
-              fontSize: 9,
-              letterSpacing: '0.12em',
-              textTransform: 'uppercase',
-              color: RR.muted,
-            }}
-          >
-            {t('gene autry · 1947')}
-          </span>
-        </div>
+      <RuleSheet
+        open={!!rule}
+        onClose={() => setOpen(null)}
+        title={rule ? t(rule.title) : ''}
+        Mark={rule ? MARKS[open.index] || BookMark : null}
+      >
+        {rule ? t(rule.body) : null}
+      </RuleSheet>
 
-        <p
-          style={{
-            margin: '9px 0 0',
-            fontSize: narrow ? 13.5 : 14,
-            lineHeight: 1.68,
-            color: 'rgba(18,19,15,0.74)',
-            maxWidth: '56ch',
-          }}
-        >
-          {t('Said on his radio show, written for children, still printed by his estate. Quoted exactly and in his order — a code you edit is no longer a code.')}
-        </p>
-
-        <ol style={{ listStyle: 'none', margin: '16px 0 0', padding: 0, borderTop: `1px solid ${RR.hair}` }}>
+      <RuleSheet
+        open={open?.kind === 'code'}
+        onClose={() => setOpen(null)}
+        title={t('the code it came from')}
+        Mark={BookMark}
+      >
+        <ol style={{ margin: 0, paddingLeft: 0, listStyle: 'none', display: 'grid', gap: 10 }}>
           {COWBOY_CODE.map((line, i) => (
-            <li
-              key={line}
-              style={{
-                display: 'flex',
-                alignItems: 'flex-start',
-                gap: narrow ? 10 : 14,
-                padding: '9px 0',
-                borderBottom: '1px solid rgba(18,19,15,0.08)',
-              }}
-            >
-              <span
-                style={{
-                  flexShrink: 0,
-                  fontFamily: mono,
-                  fontSize: 10,
-                  letterSpacing: '0.08em',
-                  color: RR.birdEmber,
-                  paddingTop: 3,
-                }}
-              >
+            <li key={line} style={{ display: 'flex', gap: 10 }}>
+              <span style={{ flexShrink: 0, fontFamily: mono, fontSize: 10, letterSpacing: '0.08em', color: RR.birdEmber, paddingTop: 4 }}>
                 {String(i + 1).padStart(2, '0')}
               </span>
-              <span style={{ fontSize: narrow ? 13.5 : 14, lineHeight: 1.62, color: 'rgba(18,19,15,0.86)' }}>
-                {t(line)}
-              </span>
+              <span>{t(line)}</span>
             </li>
           ))}
         </ol>
-
-        <p style={{ margin: '12px 0 0', fontSize: 11.5, lineHeight: 1.65, color: RR.muted }}>
+        <p style={{ margin: '14px 0 0', fontSize: 11.5, lineHeight: 1.65, color: RR.muted }}>
           {t('Quoted from')}{' '}
           <a
             href="https://www.geneautry.com/geneautry/geneautry_cowboycode.php"
@@ -270,30 +206,7 @@ export default function RoadrunnerTerms() {
           {', '}
           {t('© Autry Qualified Interest Trust.')}
         </p>
-      </section>
-
-      <Link
-        to="/roadrunner"
-        style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          marginTop: 26,
-          fontFamily: condensed,
-          fontSize: 12,
-          letterSpacing: '0.18em',
-          textTransform: 'uppercase',
-          color: '#FFF0C9',
-          background: RR.cab,
-          border: '1px solid rgba(233,220,192,0.24)',
-          borderRadius: 3,
-          padding: '12px 20px',
-          textDecoration: 'none',
-          fontWeight: 800,
-          boxShadow: '0 12px 26px -16px rgba(11,9,16,0.85)',
-        }}
-      >
-        {t('← back to the book')}
-      </Link>
+      </RuleSheet>
     </div>
   );
 }
