@@ -99,9 +99,15 @@ function Counter({ value, ink, lit }) {
   );
 }
 
-export default function CabLamps({ counts = {}, narrow = false }) {
+export default function CabLamps({ counts = {}, drivers = [], narrow = false }) {
   const { t } = useRoadrunnerLanguage();
   const alarm = Number(counts.red) > 0;
+  // ── ONE LINE PER HAND, ONLY WHEN THERE IS MORE THAN ONE HAND ────────────────
+  // The crew strip appears the moment a name is typed on a job, and never before. A man with
+  // one truck keeps the dash he has always had, unchanged, with nothing to learn and nothing
+  // to switch off — which is the whole reason this is a reading of the sheet and not a fleet
+  // screen. The unnamed row is the book's own work, kept last.
+  const crew = drivers.some((row) => row.name) ? drivers : [];
 
   return (
     <section
@@ -193,6 +199,60 @@ export default function CabLamps({ counts = {}, narrow = false }) {
             );
           })}
         </div>
+
+        {crew.length ? (
+          <div
+            style={{
+              marginTop: 12,
+              paddingTop: 9,
+              borderTop: '1px solid rgba(255,255,255,0.07)',
+              display: 'grid',
+              gap: 7,
+            }}
+          >
+            {crew.map((row) => (
+              <div key={row.name || 'unnamed'} style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
+                <span
+                  style={{
+                    flex: 1,
+                    minWidth: 0,
+                    fontFamily: condensed,
+                    fontSize: narrow ? 10 : 11,
+                    fontWeight: 800,
+                    letterSpacing: '0.12em',
+                    textTransform: 'uppercase',
+                    color: row.name ? 'rgba(245,242,234,0.80)' : 'rgba(245,242,234,0.38)',
+                    textShadow: '0 1px 0 rgba(0,0,0,0.9)',
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  {row.name || t('unnamed')}
+                </span>
+                {TELLTALES.map((telltale) => {
+                  const lit = Number(row.counts[telltale.key]) > 0;
+                  return (
+                    <span key={telltale.key} style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                      <Telltale ink={telltale.ink} core={telltale.core} lit={lit} size={narrow ? 12 : 14} />
+                      <span
+                        style={{
+                          fontFamily: mono,
+                          fontSize: 10.5,
+                          fontWeight: 800,
+                          color: lit ? telltale.ink : 'rgba(245,242,234,0.24)',
+                          textShadow: lit ? `0 0 8px ${telltale.ink}66` : 'none',
+                        }}
+                      >
+                        {row.counts[telltale.key]}
+                      </span>
+                    </span>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
+        ) : null}
       </div>
     </section>
   );

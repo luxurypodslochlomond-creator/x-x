@@ -7,7 +7,7 @@ import { condensed, label } from '@/components/roadrunner/roadrunnerUi';
 import { LoadMark } from '@/components/roadrunner/RoadrunnerMarks';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import { book } from '@/components/roadrunner/bookStore';
-import { countStages, nextJobNumber } from '@/components/roadrunner/jobs/jobTraffic';
+import { byDriver, countStages, nextJobNumber } from '@/components/roadrunner/jobs/jobTraffic';
 import CabLamps from '@/components/roadrunner/jobs/CabLamps';
 import JobRow from '@/components/roadrunner/jobs/JobRow';
 import JobSheetEditor from '@/components/roadrunner/jobs/JobSheetEditor';
@@ -67,17 +67,23 @@ export default function RoadrunnerJobs() {
     setDraft(job);
   };
 
-  const save = async () => {
-    if (!String(draft.from || '').trim() || !String(draft.to || '').trim()) {
+  // ── SAVED WITHOUT BEING ASKED ────────────────────────────────────────────────
+  // A photograph of the POD is the moment the job is finished, so the sheet is written at that
+  // moment rather than waiting for a thumb to find a button afterwards. The button still works
+  // and still writes exactly what is on the sheet; the override is only there so the editor can
+  // hand over the job as it stands after the picture, before the screen has caught up.
+  const save = async (override) => {
+    const job = override || draft;
+    if (!String(job.from || '').trim() || !String(job.to || '').trim()) {
       setNotice('Where from, and where to? Those two are the job.');
       return;
     }
     setNotice('');
     setSaving(true);
     try {
-      const record = draft.id
-        ? await book.RoadrunnerJob.update(draft.id, draft)
-        : await book.RoadrunnerJob.create(draft);
+      const record = job.id
+        ? await book.RoadrunnerJob.update(job.id, job)
+        : await book.RoadrunnerJob.create(job);
       // Saved, and left open: a man who has just written a job usually has the next one to
       // write, and the number for it is one plate away.
       setDraft(record);
@@ -174,7 +180,7 @@ export default function RoadrunnerJobs() {
         ) : (
           <>
             {/* The week's state, read off the dash before a single line of the sheet. */}
-            <CabLamps counts={counts} narrow={narrow} />
+            <CabLamps counts={counts} drivers={byDriver(jobs)} narrow={narrow} />
 
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10 }}>
               <span style={{ ...label, flex: 1 }}>{t('the sheet')}</span>

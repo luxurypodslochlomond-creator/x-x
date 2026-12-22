@@ -36,6 +36,22 @@ export default function JobRow({ job, onOpen }) {
         <span style={{ fontFamily: mono, fontSize: 9.5, letterSpacing: '0.12em', color: RR.faint }}>
           {dayOf(job.date_accepted)}
         </span>
+        {/* Whose job it is, when it is not the hand holding the phone. Left off a book with
+            one driver, so nothing appears on the sheet that was not already there. */}
+        {job.driver ? (
+          <span
+            style={{
+              fontFamily: condensed,
+              fontSize: 9.5,
+              fontWeight: 800,
+              letterSpacing: '0.12em',
+              textTransform: 'uppercase',
+              color: RR.amberDim,
+            }}
+          >
+            {job.driver}
+          </span>
+        ) : null}
         <span style={{ flex: 1, minWidth: 0 }} />
         <Lamp lamp={stage.lamp} size={9} />
         <span style={{ fontFamily: mono, fontSize: 9, letterSpacing: '0.13em', textTransform: 'uppercase', color: LAMP[stage.lamp] }}>

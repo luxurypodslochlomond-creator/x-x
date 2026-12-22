@@ -45,6 +45,35 @@ export const countStages = (jobs = []) =>
     { red: 0, amber: 0, green: 0 }
   );
 
+// ── MORE THAN ONE HAND ON THE ROAD ───────────────────────────────────────────
+// A job carries a name when somebody else is driving it. Blank means the man holding the
+// phone, which is most books, and that must keep working exactly as it did — a book with no
+// names in it is not a book with a hole in it.
+//
+// The dash then reads the same three lamps per name, because "one POD outstanding" means
+// something different when three trucks are out and none of them is yours. Nothing new is
+// stored: a name is on the job, and the crew line is a reading of the sheet, like the lamps.
+export const driverOf = (job = {}) => String(job.driver || '').trim();
+
+export const byDriver = (jobs = []) => {
+  const groups = new Map();
+  jobs.forEach((job) => {
+    const name = driverOf(job);
+    if (!groups.has(name)) {
+      groups.set(name, { name, counts: { red: 0, amber: 0, green: 0 }, total: 0 });
+    }
+    const group = groups.get(name);
+    group.counts[jobStage(job).lamp] += 1;
+    group.total += 1;
+  });
+  // The hand with the most on goes first, because that is the one to look at; the book's own
+  // unnamed work sits last, where it belongs, since it is nobody else's.
+  return [...groups.values()].sort((a, b) => {
+    if (!a.name !== !b.name) return a.name ? -1 : 1;
+    return b.total - a.total;
+  });
+};
+
 // ── THE NUMBER ALLOCATES ITSELF ──────────────────────────────────────────────
 // J-2026-0001, and it never goes backwards: the highest number on the sheet, plus one, so a
 // job taken off the sheet does not hand its number to the next one. The year is in it because

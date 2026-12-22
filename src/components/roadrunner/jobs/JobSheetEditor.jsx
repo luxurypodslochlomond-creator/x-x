@@ -14,6 +14,12 @@ import { jobStage, LAMP } from '@/components/roadrunner/jobs/jobTraffic';
 // job), and the day it was accepted as a real date rather than a written one.
 const FIELDS = [
   { key: 'customer', label: 'who it is for', hint: 'the customer on the paperwork' },
+  // ── THE NAME, WHEN IT IS NOT YOURS ──────────────────────────────────────────
+  // One word, and it is the whole of what a book with more than one truck needed: the dash
+  // can then read each hand's work separately instead of adding three men's PODs into one
+  // alarming number. Left blank on a one-man book, which is most of them, and nothing about
+  // the sheet changes.
+  { key: 'driver', label: 'who is driving it', hint: 'leave it blank if it is only you' },
   { key: 'from', label: 'from', hint: 'collection' },
   { key: 'to', label: 'to', hint: 'delivery' },
   { key: 'via', label: 'via', hint: 'anywhere in between, or the route' },
@@ -109,7 +115,7 @@ export default function JobSheetEditor({ draft, onChange, onSave, onBack, onDele
             color: more ? 'rgba(245,242,234,0.42)' : RR.amber,
           }}
         >
-          {more ? `− ${t('hide the rest')}` : `+ ${t('anything else — via, instructions, the date')}`}
+          {more ? `− ${t('hide the rest')}` : `+ ${t('anything else — who is driving, via, instructions, the date')}`}
         </button>
 
         {more ? (
@@ -143,13 +149,20 @@ export default function JobSheetEditor({ draft, onChange, onSave, onBack, onDele
         <PodCapture
           jobId={draft.id}
           pod={draft.pod}
-          onCaptured={(pod) => onChange({ ...draft, pod, pod_returned: true })}
+          onCaptured={(pod) => {
+            const next = { ...draft, pod, pod_returned: true };
+            onChange(next);
+            // The picture IS the finished job, so the sheet is written on that tap. A man at
+            // the back of a trailer should not have to find a save button with a phone in one
+            // hand — he photographs the note and walks away, and the book already knows.
+            onSave(next);
+          }}
           onCleared={() => onChange({ ...draft, pod: null, pod_returned: false })}
         />
       </div>
 
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center', marginTop: 22 }}>
-        <SignButton tone="lit" onClick={onSave} disabled={saving}>
+        <SignButton tone="lit" onClick={() => onSave()} disabled={saving}>
           {saving ? t('saving…') : t('save the job')}
         </SignButton>
         <SignButton tone="quiet" onClick={onBack}>
