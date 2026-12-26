@@ -18,7 +18,7 @@
 // moved.
 const KEY = 'roadrunner:book:v1';
 
-const blank = () => ({ invoices: [], revisions: [], jobs: [] });
+const blank = () => ({ invoices: [], revisions: [], jobs: [], vehicles: [] });
 
 const read = () => {
   try {
@@ -32,6 +32,10 @@ const read = () => {
       // fault to repair: it gets an empty sheet and every invoice it already held stays put.
       jobs: Array.isArray(held.jobs) ? held.jobs : [],
       readings: held.readings && typeof held.readings === 'object' ? held.readings : null,
+      // ── THE WAGONS SIT ON THE SAME SHELF ──
+      // A book kept before the wagon's page existed has no vehicles key, and that is not a
+      // fault to repair: it gets an empty yard and every ticket it already held stays put.
+      vehicles: Array.isArray(held.vehicles) ? held.vehicles : [],
     };
   } catch {
     // A book that cannot be read is not a book that should be wiped: the caller gets an
@@ -180,6 +184,44 @@ export const bookReadings = {
   },
 };
 
+// ── THE WAGON'S OWN SHELF ────────────────────────────────────────────────────
+// James's third note, 15 December: the motor has a life no job owns — tests, inspections,
+// calibrations, papers, insurance. It sits here beside the jobs because it is the same book
+// and the same phone, and because a wagon's dates are nobody else's business.
+//
+// One record is one wagon. Its lines are kept inside it rather than in a table of their own,
+// so a wagon is written or read in one move and a phone on a bad signal cannot end up with a
+// line belonging to a wagon it has never heard of.
+export const bookVehicles = {
+  list: (options = {}) => withLimit(ordered(read().vehicles, options.sort), options.limit),
+
+  get: (id) => read().vehicles.find((vehicle) => vehicle.id === id) || null,
+
+  create: (data) => {
+    const state = read();
+    const record = { ...data, lines: data.lines || [], id: newId(), created_date: stamp(), updated_date: stamp() };
+    state.vehicles = [record, ...state.vehicles];
+    write(state);
+    return record;
+  },
+
+  update: (id, data) => {
+    const state = read();
+    const index = state.vehicles.findIndex((vehicle) => vehicle.id === id);
+    if (index === -1) throw new Error('That wagon is not on this phone’s book any more.');
+    const record = { ...state.vehicles[index], ...data, id, updated_date: stamp() };
+    state.vehicles[index] = record;
+    write(state);
+    return record;
+  },
+
+  delete: (id) => {
+    const state = read();
+    state.vehicles = state.vehicles.filter((vehicle) => vehicle.id !== id);
+    write(state);
+  },
+};
+
 // One name for the shelf, so a page can say which book it means without importing two
 // things and remembering which is which.
 export const book = {
@@ -187,4 +229,5 @@ export const book = {
   RoadrunnerRevision: bookRevisions,
   RoadrunnerJob: bookJobs,
   RoadrunnerReadings: bookReadings,
+  RoadrunnerVehicle: bookVehicles,
 };

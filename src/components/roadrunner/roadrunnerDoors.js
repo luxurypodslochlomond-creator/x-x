@@ -1,4 +1,4 @@
-import { BookMark, ArchiveMark, LockMark, MicMark, LoadMark, PlateMark } from '@/components/roadrunner/RoadrunnerMarks';
+import { BookMark, ArchiveMark, LockMark, MicMark, LoadMark, PlateMark, GateMark } from '@/components/roadrunner/RoadrunnerMarks';
 
 // ── ONE RAIL, AND EVERY ROOM ON IT ────────────────────────────────────────────
 // Brian, 15 December: "why nav not quite right bro... and when click on other pages
@@ -30,6 +30,13 @@ export const YARD_DOORS = [
   { key: 'jobs', label: 'the job', gloss: 'one load', to: '/roadrunner/jobs', Mark: LoadMark },
   { key: 'book', label: 'the book', gloss: 'every ticket', to: '/roadrunner/book', Mark: BookMark },
   { key: 'archive', label: 'the papers', gloss: 'PODs, CMRs', to: '/RoadrunnerArchive', Mark: ArchiveMark },
+  // ── THE MOTOR HAS ITS OWN DOOR NOW ──────────────────────────────────────────
+  // James, 15 December, third note: tachograph records, truck and trailer maintenance,
+  // compliance documents. That is not a job and it is not a ticket, so it is not hidden
+  // inside either of them: a calibration date and an inspection are the things that take the
+  // licence away, and a man should not have to go looking for them behind his paperwork.
+  // Seven doors, and the names are still short enough to stand on one line of a handset.
+  { key: 'trucks', label: 'the wagon', gloss: 'tacho, tests', to: '/roadrunner/trucks', Mark: GateMark },
   { key: 'readings', label: 'readings', gloss: 'what stops you', to: '/roadrunner/readings', Mark: PlateMark },
   // ── "THE RULES" WAS THE WRONG WORD ─────────────────────────────────────────
   // Brian, 20 December: "why are rules so long? is rules right word?" It is not. A man's

@@ -217,6 +217,11 @@ const RoadrunnerWordPage = React.lazy(() => import('./pages/RoadrunnerWord'));
 // The job sheet: Sam Garner's page of handwriting, 15 December — a job with its own number and
 // a lamp that says how far along it is, before it is ever priced.
 const RoadrunnerJobsPage = React.lazy(() => import('./pages/RoadrunnerJobs'));
+// ── THE MOTORS THEMSELVES ──
+// James's third note, 15 December — tacho calibration, truck and trailer maintenance, the
+// compliance papers — called by the man who owns the trucks the chassis everything grows from.
+// A wagon is not a load, so it has a room of its own rather than a corner of the sheet.
+const RoadrunnerTrucksPage = React.lazy(() => import('./pages/RoadrunnerTrucks'));
 // The readings: Sam's third note, built with no feed and no tracker — the driver types the
 // numbers he owns and the book does the sums.
 const RoadrunnerReadingsPage = React.lazy(() => import('./pages/RoadrunnerReadings'));
@@ -879,6 +884,8 @@ const AuthenticatedApp = () => {
           book rather than a sixth door on the rail: it wears the book's dark cab and lights
           the book's door, and the book points at it. Five doors still fit a handset. */}
       <Route path="/roadrunner/jobs" element={<RoadrunnerShell current="jobs"><RoadrunnerJobsPage /></RoadrunnerShell>} />
+      {/* The wagon's own page: every date that keeps a motor legal, worst first, with a lamp. */}
+      <Route path="/roadrunner/trucks" element={<RoadrunnerShell current="trucks"><RoadrunnerTrucksPage /></RoadrunnerShell>} />
       {/* The readings live in the same room as the sheet for the same reason: they are the
           book's own work, not a sixth door on a rail that only fits five in a handset. */}
       <Route path="/roadrunner/readings" element={<RoadrunnerShell current="readings"><RoadrunnerReadingsPage /></RoadrunnerShell>} />

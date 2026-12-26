@@ -19,9 +19,10 @@ import TakeInJob from '@/components/roadrunner/jobs/TakeInJob';
 // morning feels like: a job allocates its own number the moment it is written, and the list
 // carries a lamp so a man can see at a glance what is still owed a POD and what has been paid.
 //
-// Notes three, four and five — tachograph and maintenance records, the best way for a driver to
-// send a POD in, and PODs finding their own job — are not guessed at here. They need a decision
-// about where that data comes from, and a guess dressed as a feature is worse than a blank.
+// Notes three, four and five have since been built, each where it belongs rather than crammed in
+// here: the motor's own dates — tests, inspections, calibration, papers — live on the wagon's own
+// page (/roadrunner/trucks), and the way a driver sends a POD in is the hand-off: one file, out of
+// the share sheet he already uses, taken in on this sheet and landing on the job it belongs to.
 //
 // It lives on the device with the rest of the book (see bookStore.js): no sign-in, and it opens
 // at a gate with no signal, which is where a job actually gets written down.
