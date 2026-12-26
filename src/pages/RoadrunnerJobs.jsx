@@ -11,6 +11,7 @@ import { byDriver, countStages, nextJobNumber } from '@/components/roadrunner/jo
 import CabLamps from '@/components/roadrunner/jobs/CabLamps';
 import JobRow from '@/components/roadrunner/jobs/JobRow';
 import JobSheetEditor from '@/components/roadrunner/jobs/JobSheetEditor';
+import TakeInJob from '@/components/roadrunner/jobs/TakeInJob';
 
 // ── THE JOB SHEET ────────────────────────────────────────────────────────────
 // Sam Garner sent a page of handwriting on 15 December: the columns he keeps by hand, and five
@@ -103,6 +104,13 @@ export default function RoadrunnerJobs() {
     await load();
   };
 
+  // A job handed over from a driver's phone lands on the sheet and opens, so the man who has to
+  // price it is looking at the POD the moment it arrives rather than hunting for what is new.
+  const tookIn = async (record) => {
+    await load();
+    setDraft(record);
+  };
+
   const counts = countStages(jobs);
 
   return (
@@ -171,10 +179,12 @@ export default function RoadrunnerJobs() {
             <div style={{ fontSize: 13.5, lineHeight: 1.65, color: RR.dim, marginTop: 9, maxWidth: '34ch' }}>
               {t('the first one takes its own number the moment you write it.')}
             </div>
-            <div style={{ marginTop: 18 }}>
+            <div style={{ marginTop: 18, display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
               <SignButton tone="lit" onClick={startNew}>
                 {t('new job')}
               </SignButton>
+              {/* A driver's finished job can arrive before a man has written one himself. */}
+              <TakeInJob onTaken={tookIn} />
             </div>
           </>
         ) : (
@@ -184,6 +194,7 @@ export default function RoadrunnerJobs() {
 
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10 }}>
               <span style={{ ...label, flex: 1 }}>{t('the sheet')}</span>
+              <TakeInJob onTaken={tookIn} />
               <SignButton size="sm" tone="lit" onClick={startNew}>
                 {t('new job')}
               </SignButton>

@@ -5,6 +5,7 @@ import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguag
 import SignButton from '@/components/roadrunner/SignButton';
 import JobLamps from '@/components/roadrunner/jobs/JobLamps';
 import PodCapture from '@/components/roadrunner/PodCapture';
+import SendJobOn from '@/components/roadrunner/jobs/SendJobOn';
 import { jobStage, LAMP } from '@/components/roadrunner/jobs/jobTraffic';
 
 // ── ONE JOB, IN SAM'S OWN ORDER ──────────────────────────────────────────────
@@ -159,6 +160,9 @@ export default function JobSheetEditor({ draft, onChange, onSave, onBack, onDele
           }}
           onCleared={() => onChange({ ...draft, pod: null, pod_returned: false })}
         />
+        {/* The picture is worth nothing until the office has it, so the way to hand it over
+            sits directly underneath it rather than in a menu three taps away. */}
+        <SendJobOn job={draft} />
       </div>
 
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center', marginTop: 22 }}>
