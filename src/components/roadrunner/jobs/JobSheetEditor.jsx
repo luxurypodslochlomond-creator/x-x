@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { RR } from '@/components/roadrunner/roadrunnerBrand';
+import { RR, statusInk } from '@/components/roadrunner/roadrunnerSurface';
 import { condensed, field, label, mono } from '@/components/roadrunner/roadrunnerUi';
 import { book } from '@/components/roadrunner/bookStore';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
@@ -7,7 +7,7 @@ import SignButton from '@/components/roadrunner/SignButton';
 import JobLamps from '@/components/roadrunner/jobs/JobLamps';
 import PodCapture from '@/components/roadrunner/PodCapture';
 import SendJobOn from '@/components/roadrunner/jobs/SendJobOn';
-import { jobStage, LAMP } from '@/components/roadrunner/jobs/jobTraffic';
+import { jobStage } from '@/components/roadrunner/jobs/jobTraffic';
 
 // ── ONE JOB, IN SAM'S OWN ORDER ──────────────────────────────────────────────
 // The fields are the columns on the page he sent, in the order he wrote them, because a sheet
@@ -98,13 +98,13 @@ export default function JobSheetEditor({ draft, onChange, onSave, onBack, onDele
         <span style={{ fontFamily: mono, fontWeight: 800, fontSize: 15, letterSpacing: '0.03em', color: RR.amber }}>
           {draft.job_no || '—'}
         </span>
-        <span style={{ fontFamily: mono, fontSize: 9, letterSpacing: '0.13em', textTransform: 'uppercase', color: LAMP[stage.lamp] }}>
+        <span style={{ fontFamily: mono, fontSize: 9, letterSpacing: '0.13em', textTransform: 'uppercase', color: statusInk[stage.lamp] }}>
           {t(stage.word)}
         </span>
       </div>
 
       {notice ? (
-        <div style={{ borderLeft: `2px solid ${RR.amber}`, paddingLeft: 11, fontSize: 13, lineHeight: 1.55, marginBottom: 16, color: 'rgba(245,242,234,0.82)' }}>
+        <div style={{ borderLeft: `2px solid ${RR.amber}`, paddingLeft: 11, fontSize: 13, lineHeight: 1.55, marginBottom: 16, color: RR.dim }}>
           {t(notice)}
         </div>
       ) : null}
@@ -158,7 +158,7 @@ export default function JobSheetEditor({ draft, onChange, onSave, onBack, onDele
             fontSize: 10.5,
             letterSpacing: '0.14em',
             textTransform: 'uppercase',
-            color: more ? 'rgba(245,242,234,0.42)' : RR.amber,
+            color: more ? RR.faint : RR.amber,
           }}
         >
           {more ? `− ${t('hide the rest')}` : `+ ${t('anything else — who is driving, via, instructions, the date')}`}
@@ -225,7 +225,7 @@ export default function JobSheetEditor({ draft, onChange, onSave, onBack, onDele
               marginLeft: 'auto',
               background: 'transparent',
               border: 'none',
-              color: 'rgba(245,242,234,0.42)',
+              color: RR.faint,
               fontFamily: condensed,
               fontSize: 11,
               letterSpacing: '0.14em',

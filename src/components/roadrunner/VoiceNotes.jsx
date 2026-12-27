@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { RR } from '@/components/roadrunner/roadrunnerBrand';
+import { RR } from '@/components/roadrunner/roadrunnerSurface';
 import { condensed, mono } from '@/components/roadrunner/roadrunnerUi';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import { MicMark } from '@/components/roadrunner/RoadrunnerMarks';
@@ -164,7 +164,7 @@ export default function VoiceNotes() {
                 alignItems: 'center',
                 gap: 10,
                 padding: '9px 0',
-                borderBottom: `1px solid rgba(245,242,234,0.07)`,
+                borderBottom: `1px solid ${RR.steel}`,
               }}
             >
               <button
@@ -193,7 +193,7 @@ export default function VoiceNotes() {
                 style={{
                   border: 'none',
                   background: 'transparent',
-                  color: 'rgba(245,242,234,0.4)',
+                  color: RR.faint,
                   fontFamily: mono,
                   fontSize: 10,
                   letterSpacing: '0.1em',

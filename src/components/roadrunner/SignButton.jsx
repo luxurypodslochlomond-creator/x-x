@@ -77,6 +77,8 @@ export default function SignButton({ tone = 'plate', size = 'md', disabled, styl
       type="button"
       {...rest}
       disabled={disabled}
+      className={`rrf-sign-button${rest.className ? ` ${rest.className}` : ''}`}
+      data-tone={tone}
       style={{
         position: 'relative',
         display: 'inline-flex',

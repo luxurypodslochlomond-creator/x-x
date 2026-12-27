@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import RoadrunnerPageHead from '@/components/roadrunner/RoadrunnerPageHead';
 import useNarrow from '@/components/roadrunner/useNarrow';
-import { RR } from '@/components/roadrunner/roadrunnerBrand';
+import { RR } from '@/components/roadrunner/roadrunnerSurface';
 import { condensed, label } from '@/components/roadrunner/roadrunnerUi';
 import { PlateMark } from '@/components/roadrunner/RoadrunnerMarks';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
@@ -52,7 +52,7 @@ export default function RoadrunnerReadings() {
   };
 
   return (
-    <div style={{ padding: narrow ? '14px 14px 96px' : '26px 18px 40px', color: RR.bone }}>
+    <div style={{ padding: narrow ? '20px 16px 28px' : '26px 18px 40px', color: RR.bone }}>
       <div style={{ maxWidth: 760, margin: '0 auto' }}>
         <RoadrunnerPageHead
           Mark={PlateMark}

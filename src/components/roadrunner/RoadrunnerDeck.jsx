@@ -1,4 +1,5 @@
 import React from 'react';
+import BookMobileActions from '@/components/roadrunner/BookMobileActions';
 import SignButton from './SignButton';
 import { RR } from './roadrunnerBrand';
 import { mono } from './roadrunnerUi';
@@ -18,6 +19,7 @@ import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguag
 export default function RoadrunnerDeck({ narrow, editing, busy, saving, total, onNew, onBack, onDownload, onSave, onShare }) {
   const { t } = useRoadrunnerLanguage();
   const wide = { flex: 1, justifyContent: 'center', whiteSpace: 'normal', textAlign: 'center', lineHeight: 1.25 };
+  if (narrow) return <BookMobileActions {...{ editing, busy, saving, total, onNew, onBack, onDownload, onSave, onShare }} />;
 
   return (
     <div

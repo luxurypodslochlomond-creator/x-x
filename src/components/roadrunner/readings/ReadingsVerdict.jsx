@@ -1,5 +1,5 @@
 import React from 'react';
-import { RR } from '@/components/roadrunner/roadrunnerBrand';
+import { RR } from '@/components/roadrunner/roadrunnerSurface';
 import { condensed, label, mono } from '@/components/roadrunner/roadrunnerUi';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import { asClock, drivingLines, tightest, wagonNext, jobsOnOrAfter, paperBehind } from '@/components/roadrunner/readings/readingsMaths';
@@ -82,7 +82,7 @@ export default function ReadingsVerdict({ readings, jobs, narrow }) {
                   </span>
                 </span>
               </div>
-              <div style={{ height: 3, marginTop: 8, borderRadius: 2, background: 'rgba(245,242,234,0.12)' }}>
+              <div style={{ height: 3, marginTop: 8, borderRadius: 2, background: RR.steel }}>
                 <div style={{ height: 3, borderRadius: 2, width: `${fill}%`, background: colour, boxShadow: `0 0 8px ${colour}` }} />
               </div>
               <div style={{ fontFamily: mono, fontSize: 8.5, letterSpacing: '0.1em', lineHeight: 1.6, textTransform: 'uppercase', color: RR.faint, marginTop: 7 }}>
@@ -109,7 +109,7 @@ export default function ReadingsVerdict({ readings, jobs, narrow }) {
             {wagonLine}
           </div>
           {atRisk.length ? (
-            <div style={{ marginTop: 9, paddingLeft: 11, borderLeft: `2px solid ${RR.amber}`, fontSize: 12.5, lineHeight: 1.6, color: 'rgba(245,242,234,0.8)' }}>
+            <div style={{ marginTop: 9, paddingLeft: 11, borderLeft: `2px solid ${RR.amber}`, fontSize: 12.5, lineHeight: 1.6, color: RR.dim }}>
               {t('{count} on the sheet are dated on or after that day — if the wagon is off the road, those are the ones to look at.', { count: atRisk.length })}
             </div>
           ) : null}

@@ -88,7 +88,7 @@ export default function RoadrunnerArchive() {
   ];
 
   return (
-    <div style={{ padding: narrow ? '16px 14px 40px' : '26px 18px 34px', color: RR.ink }}>
+    <div style={{ padding: narrow ? '20px 16px 28px' : '26px 18px 34px', color: RR.ink }}>
       <div style={{ maxWidth: 1160, margin: '0 auto' }}>
         <RoadrunnerPageHead
           tone="paper"

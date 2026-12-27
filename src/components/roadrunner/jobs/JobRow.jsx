@@ -1,8 +1,8 @@
 import React from 'react';
-import { RR } from '@/components/roadrunner/roadrunnerBrand';
+import { RR, statusInk } from '@/components/roadrunner/roadrunnerSurface';
 import { condensed, mono } from '@/components/roadrunner/roadrunnerUi';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
-import { jobStage, dayOf, LAMP } from '@/components/roadrunner/jobs/jobTraffic';
+import { jobStage, dayOf } from '@/components/roadrunner/jobs/jobTraffic';
 import JobLamps, { Lamp } from '@/components/roadrunner/jobs/JobLamps';
 
 // ── ONE JOB ON THE SHEET ─────────────────────────────────────────────────────
@@ -62,7 +62,7 @@ export default function JobRow({ job, onOpen }) {
         ) : null}
         <span style={{ flex: 1, minWidth: 0 }} />
         <Lamp lamp={stage.lamp} size={9} />
-        <span style={{ fontFamily: mono, fontSize: 9, letterSpacing: '0.13em', textTransform: 'uppercase', color: LAMP[stage.lamp] }}>
+        <span style={{ fontFamily: mono, fontSize: 9, letterSpacing: '0.13em', textTransform: 'uppercase', color: statusInk[stage.lamp] }}>
           {t(stage.word)}
         </span>
       </div>

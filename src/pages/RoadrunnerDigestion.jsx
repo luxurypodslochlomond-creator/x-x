@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { book } from '@/components/roadrunner/bookStore';
 import { listPodIds } from '@/components/roadrunner/podStore';
-import { RR } from '@/components/roadrunner/roadrunnerBrand';
+import { RR } from '@/components/roadrunner/roadrunnerSurface';
 import { condensed, mono } from '@/components/roadrunner/roadrunnerUi';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import { LAMP } from '@/components/roadrunner/jobs/jobTraffic';
@@ -32,7 +32,7 @@ import useNarrow from '@/components/roadrunner/useNarrow';
 const TONE = {
   red: LAMP.red,
   amber: LAMP.amber,
-  quiet: 'rgba(245,242,234,0.42)',
+  quiet: RR.faint,
 };
 
 const unwrap = (page) => (Array.isArray(page) ? page : page?.items || []);
@@ -67,7 +67,7 @@ export default function RoadrunnerDigestion() {
   }, []);
 
   return (
-    <div style={{ padding: narrow ? '14px 14px 96px' : '26px 18px 40px', color: RR.bone }}>
+    <div style={{ padding: narrow ? '20px 16px 28px' : '26px 18px 40px', color: RR.bone }}>
       <div style={{ maxWidth: 760, margin: '0 auto' }}>
         <RoadrunnerPageHead
           Mark={PlateMark}
@@ -77,7 +77,7 @@ export default function RoadrunnerDigestion() {
         />
 
         {!reading ? (
-          <div style={{ ...mono, fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'rgba(245,242,234,0.45)' }}>
+          <div style={{ ...mono, fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: RR.faint }}>
             {t('reading the book…')}
           </div>
         ) : (
@@ -91,7 +91,7 @@ export default function RoadrunnerDigestion() {
                 fontSize: 9,
                 letterSpacing: '0.14em',
                 textTransform: 'uppercase',
-                color: 'rgba(245,242,234,0.4)',
+                color: RR.faint,
                 marginBottom: 14,
                 lineHeight: 1.9,
               }}
@@ -156,14 +156,14 @@ export default function RoadrunnerDigestion() {
                       alignItems: 'flex-start',
                       gap: 10,
                       padding: '11px 0',
-                      borderBottom: `1px solid rgba(245,242,234,0.07)`,
+                      borderBottom: `1px solid ${RR.steel}`,
                       textDecoration: 'none',
                     }}
                   >
                     <span style={{ width: 6, height: 6, borderRadius: 99, background: TONE[entry.tone], flexShrink: 0, marginTop: 7 }} />
                     <span style={{ flex: 1, minWidth: 0 }}>
                       <span style={{ display: 'block', fontSize: 14, lineHeight: 1.4, color: RR.bone, fontWeight: 600 }}>{t(entry.what)}</span>
-                      <span style={{ display: 'block', fontSize: 12.5, lineHeight: 1.5, color: 'rgba(245,242,234,0.55)', marginTop: 3 }}>
+                      <span style={{ display: 'block', fontSize: 12.5, lineHeight: 1.5, color: RR.dim, marginTop: 3 }}>
                         {t(entry.detail)}
                       </span>
                     </span>
@@ -196,7 +196,7 @@ export default function RoadrunnerDigestion() {
                 letterSpacing: '0.12em',
                 lineHeight: 1.9,
                 textTransform: 'uppercase',
-                color: 'rgba(245,242,234,0.32)',
+                color: RR.faint,
                 borderTop: `1px solid ${RR.steel}`,
                 paddingTop: 11,
               }}

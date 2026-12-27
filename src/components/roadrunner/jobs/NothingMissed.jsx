@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { RR } from '@/components/roadrunner/roadrunnerBrand';
+import { RR } from '@/components/roadrunner/roadrunnerSurface';
 import { condensed, mono } from '@/components/roadrunner/roadrunnerUi';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import { papersStopped, STOP_LAMP, STOP_WORDS } from '@/components/roadrunner/jobs/nothingMissed';
@@ -49,7 +49,7 @@ export default function NothingMissed({ jobs = [], podIds, onOpen, narrow }) {
       }}
     >
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, marginBottom: stopped.length ? 6 : 8 }}>
-        <span style={{ ...mono, flex: 1, fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'rgba(245,242,234,0.45)' }}>
+        <span style={{ ...mono, flex: 1, fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase', color: RR.faint }}>
           {t('nothing missed')}
         </span>
         <span
@@ -68,7 +68,7 @@ export default function NothingMissed({ jobs = [], podIds, onOpen, narrow }) {
       {stopped.length === 0 ? (
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '2px 0 8px' }}>
           <span style={{ width: 6, height: 6, borderRadius: 99, background: '#5FB894', flexShrink: 0 }} />
-          <span style={{ fontSize: 12.5, lineHeight: 1.5, color: 'rgba(245,242,234,0.7)' }}>
+          <span style={{ fontSize: 12.5, lineHeight: 1.5, color: RR.dim }}>
             {t('every paper on the sheet is where it should be.')}
           </span>
         </div>
@@ -87,7 +87,7 @@ export default function NothingMissed({ jobs = [], podIds, onOpen, narrow }) {
                 padding: '7px 0',
                 background: 'transparent',
                 border: 'none',
-                borderTop: `1px solid rgba(245,242,234,0.07)`,
+                borderTop: `1px solid ${RR.steel}`,
                 textAlign: 'left',
                 cursor: 'pointer',
               }}
@@ -112,12 +112,12 @@ export default function NothingMissed({ jobs = [], podIds, onOpen, narrow }) {
                   {job.customer ? ` · ${job.customer}` : ''}
                   {job.vehicle_reg ? ` · ${job.vehicle_reg}` : ''}
                 </span>
-                <span style={{ display: 'block', fontSize: 12.5, lineHeight: 1.45, color: 'rgba(245,242,234,0.62)', marginTop: 2 }}>
+                <span style={{ display: 'block', fontSize: 12.5, lineHeight: 1.45, color: RR.dim, marginTop: 2 }}>
                   {t(STOP_WORDS[key])}
                 </span>
               </span>
               {days !== null ? (
-                <span style={{ ...mono, fontSize: 10, letterSpacing: '0.06em', color: 'rgba(245,242,234,0.4)', flexShrink: 0, marginTop: 3 }}>
+                <span style={{ ...mono, fontSize: 10, letterSpacing: '0.06em', color: RR.faint, flexShrink: 0, marginTop: 3 }}>
                   {days > 0 ? `${days}d` : t('today')}
                 </span>
               ) : null}
@@ -134,7 +134,7 @@ export default function NothingMissed({ jobs = [], podIds, onOpen, narrow }) {
                 padding: '8px 0 9px',
                 background: 'transparent',
                 border: 'none',
-                borderTop: `1px solid rgba(245,242,234,0.07)`,
+                borderTop: `1px solid ${RR.steel}`,
                 textAlign: 'left',
                 cursor: 'pointer',
                 ...mono,
@@ -164,11 +164,11 @@ export default function NothingMissed({ jobs = [], podIds, onOpen, narrow }) {
           ...mono,
           display: 'block',
           padding: '8px 0 9px',
-          borderTop: `1px solid rgba(245,242,234,0.07)`,
+          borderTop: `1px solid ${RR.steel}`,
           fontSize: 9.5,
           letterSpacing: '0.14em',
           textTransform: 'uppercase',
-          color: 'rgba(245,242,234,0.45)',
+          color: RR.faint,
           textDecoration: 'none',
         }}
       >

@@ -1,6 +1,6 @@
 import React from 'react';
 import useNarrow from '@/components/roadrunner/useNarrow';
-import { RR } from '@/components/roadrunner/roadrunnerBrand';
+import { RR } from '@/components/roadrunner/roadrunnerSurface';
 import { condensed, mono } from '@/components/roadrunner/roadrunnerUi';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
@@ -26,7 +26,7 @@ export default function RoadrunnerPageHead({ Mark, title, standfirst, tone = 'ca
   const { t } = useRoadrunnerLanguage();
   const ink = INKS[tone] || INKS.cab;
   return (
-    <header style={{ display: 'flex', gap: narrow ? 11 : 14, marginBottom: narrow ? 18 : 26 }}>
+    <header className="rrf-room-heading" style={{ display: 'flex', gap: narrow ? 11 : 14, marginBottom: narrow ? 18 : 26 }}>
       <div aria-hidden style={{ width: 3, flexShrink: 0, borderRadius: 2, background: ink.rule, boxShadow: ink.glow }} />
       <div style={{ minWidth: 0 }}>
         <h1 style={{ display: 'flex', alignItems: 'center', gap: 9, margin: 0 }}>
@@ -49,11 +49,11 @@ export default function RoadrunnerPageHead({ Mark, title, standfirst, tone = 'ca
             Not a slogan and not a feature list: the plainest true sentence about the
             thing, printed under the title of every page so a man who lands in the middle
             of the product knows what he is standing in without going back to the yard. */}
-        <div style={{ fontFamily: mono, fontSize: 9, letterSpacing: '0.14em', lineHeight: 1.7, textTransform: 'uppercase', color: ink.line, marginTop: 8 }}>
+        <div className="rrf-room-caption" style={{ fontFamily: mono, fontSize: 9, letterSpacing: '0.14em', lineHeight: 1.7, textTransform: 'uppercase', color: ink.line, marginTop: 8 }}>
           {t('a book for keeping your own jobs, and turning them into invoices')}
         </div>
         {standfirst ? (
-          <p style={{ margin: '11px 0 0', fontFamily: condensed, fontSize: narrow ? 15.5 : 17, lineHeight: 1.6, color: ink.body, maxWidth: '52ch' }}>
+          <p className="rrf-room-standfirst" style={{ margin: '11px 0 0', fontFamily: condensed, fontSize: narrow ? 15.5 : 17, lineHeight: 1.6, color: ink.body, maxWidth: '52ch' }}>
             {t(standfirst)}
           </p>
         ) : null}

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { RR } from './roadrunnerBrand';
+import { RR } from '@/components/roadrunner/roadrunnerSurface';
 import { condensed, mono, label } from './roadrunnerUi';
 import { money } from './invoiceTotals';
 import { customerTotals } from './customerTotals';
@@ -130,7 +130,7 @@ export default function StatementDesk({ invoices, narrow }) {
             position: 'fixed',
             inset: 0,
             zIndex: 60,
-            background: 'rgba(8,7,12,0.94)',
+            background: RR.slate,
             overflowY: 'auto',
             padding: 'max(10px, env(safe-area-inset-top)) 10px 24px',
           }}

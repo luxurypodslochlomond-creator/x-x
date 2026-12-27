@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { X, Check } from 'lucide-react';
 import SignButton from './SignButton';
-import { RR } from './roadrunnerBrand';
+import { RR } from '@/components/roadrunner/roadrunnerSurface';
 import { mono, label } from './roadrunnerUi';
 import { drawRoadrunnerCard, SHARE_TEXT } from './roadrunnerShareCard';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
@@ -82,7 +82,7 @@ export default function RoadrunnerShare({ open, onClose, painted = false }) {
         padding: '14px 14px calc(26px + env(safe-area-inset-bottom))',
       }}
     >
-      <div className={painted ? 'rr-painted-share-sheet' : undefined} style={{ maxWidth: 460, margin: '0 auto' }}>
+      <div className={`rrf-share-surface${painted ? ' rr-painted-share-sheet' : ''}`} style={{ maxWidth: 460, margin: '0 auto' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
           <span style={label}>{t('the card')}</span>
           <button

@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { base44 } from '@/api/base44Client';
 import { X } from 'lucide-react';
-import { RR } from './roadrunnerBrand';
+import { RR } from '@/components/roadrunner/roadrunnerSurface';
 import { condensed, mono } from './roadrunnerUi';
 import { CameraMark, ClipMark, LoadMark, OfficeMark, PaperMark } from './RoadrunnerMarks';
 import SignButton from './SignButton';
@@ -134,7 +134,7 @@ export default function InvoiceDocuments({ documents, onChange, invoice, jobs = 
   };
 
   return (
-    <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: 16 }}>
+    <div style={{ borderTop: `1px solid ${RR.steel}`, paddingTop: 16 }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 12 }}>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, fontFamily: mono, fontSize: 9, letterSpacing: '0.16em', textTransform: 'uppercase', color: RR.amberDim }}>
           <ClipMark size={14} tone={RR.amberDim} />
@@ -230,7 +230,7 @@ export default function InvoiceDocuments({ documents, onChange, invoice, jobs = 
             <div key={doc.file_uri || doc.name}>
               <div
                 style={{
-                  background: RR.bone,
+                  background: RR.paper,
                   color: RR.ink,
                   borderLeft: `3px solid ${RR.amber}`,
                   borderRadius: 2,

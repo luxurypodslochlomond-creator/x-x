@@ -4,7 +4,7 @@ import InvoiceDocuments from './InvoiceDocuments';
 import AskTheBook from './AskTheBook';
 import { addPapers } from './papers';
 import { field, label as labelStyle } from './roadrunnerUi';
-import { RR } from './roadrunnerBrand';
+import { RR } from '@/components/roadrunner/roadrunnerSurface';
 import { totalsOf, money } from './invoiceTotals';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
@@ -71,7 +71,7 @@ export default function InvoiceEditor({ draft, onChange, narrow, onNewTicket }) 
       {(draft.documents || []).length ? <AskTheBook draft={draft} onChange={onChange} opening={asked} onNewTicket={onNewTicket} /> : null}
 
       {/* Then the work the paper proves. */}
-      <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: 16 }}>
+      <div style={{ borderTop: `1px solid ${RR.steel}`, paddingTop: 16 }}>
         <JobRows
           jobs={draft.jobs || []}
           onChange={(jobs) => set({ jobs })}
@@ -81,7 +81,7 @@ export default function InvoiceEditor({ draft, onChange, narrow, onNewTicket }) 
       </div>
 
       {/* Then the ticket itself. */}
-      <div style={{ display: 'grid', gap: 16, borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: 16 }}>
+      <div style={{ display: 'grid', gap: 16, borderTop: `1px solid ${RR.steel}`, paddingTop: 16 }}>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12 }}>
           <Field name="invoice number" value={draft.invoice_number} onChange={(v) => set({ invoice_number: v })} />
           <Field name="their ref" value={draft.customer_ref} onChange={(v) => set({ customer_ref: v })} placeholder="PO or job no." />
@@ -120,7 +120,7 @@ export default function InvoiceEditor({ draft, onChange, narrow, onNewTicket }) 
 
       {/* The money lands at the foot of the sheet, where a man reads it last — it used to sit
           halfway down, with two more boxes underneath it. */}
-      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: narrow ? 12 : 22, fontFamily: 'ui-monospace, monospace', fontSize: 13, borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: 14 }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: narrow ? 12 : 22, fontFamily: 'ui-monospace, monospace', fontSize: 13, borderTop: `1px solid ${RR.steel}`, paddingTop: 14 }}>
         <span style={{ color: RR.dim }}>{t('subtotal')} {money(totals.subtotal)}</span>
         <span style={{ color: RR.dim }}>{t('vat')} {money(totals.vat_amount)}</span>
         <span style={{ color: RR.amber, fontWeight: 800 }}>{t('total')} {money(totals.total)}</span>

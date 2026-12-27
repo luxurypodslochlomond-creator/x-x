@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 import { base44 } from '@/api/base44Client';
-import { RR } from './roadrunnerBrand';
+import { RR } from '@/components/roadrunner/roadrunnerSurface';
 import { condensed, mono, field } from './roadrunnerUi';
 import { LoadMark, MicMark } from './RoadrunnerMarks';
 import SignButton from './SignButton';
@@ -433,10 +433,10 @@ export default function AskTheBook({ draft, onChange, opening, onNewTicket }) {
             padding: '0 10px',
             lineHeight: 0,
             cursor: busy || listening ? 'default' : 'pointer',
-            color: listening ? RR.bone : RR.amber,
+            color: listening ? RR.onAccent : RR.amber,
           }}
         >
-          <MicMark size={15} tone={listening ? RR.bone : RR.amber} />
+          <MicMark size={15} tone={listening ? RR.onAccent : RR.amber} />
         </button>
         <button
           type="button"
@@ -444,7 +444,7 @@ export default function AskTheBook({ draft, onChange, opening, onNewTicket }) {
           disabled={busy || !question.trim()}
           style={{
             background: question.trim() && !busy ? RR.amber : 'rgba(255,255,255,0.12)',
-            color: RR.ink,
+            color: question.trim() && !busy ? RR.onAccent : RR.dim,
             border: 'none',
             borderRadius: 2,
             padding: '0 14px',
@@ -489,7 +489,7 @@ export default function AskTheBook({ draft, onChange, opening, onNewTicket }) {
               const move = wasIs(draft, change);
               if (!move) return null;
               return (
-                <div key={`${change.line}-${change.field}-${index}`} style={{ background: RR.bone, color: RR.ink, borderRadius: 2, borderLeft: `3px solid ${RR.signRed}`, padding: '8px 9px' }}>
+                <div key={`${change.line}-${change.field}-${index}`} style={{ background: RR.paper, color: RR.ink, borderRadius: 2, borderLeft: `3px solid ${RR.signRed}`, padding: '8px 9px' }}>
                   <div style={{ fontFamily: mono, fontSize: 9, letterSpacing: '0.14em', textTransform: 'uppercase', color: RR.muted }}>
                     {change.line ? `${t('line')} ${change.line} · ` : ''}{t(FIELD_WORD[change.field] || change.field)}
                   </div>

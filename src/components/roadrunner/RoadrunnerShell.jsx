@@ -1,4 +1,7 @@
-import React from 'react';
+import React, { Suspense, useLayoutEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+import useNarrow from '@/components/roadrunner/useNarrow';
+import RoadrunnerNavigation from '@/components/roadrunner/RoadrunnerNavigation';
 import RoadrunnerInstall from './RoadrunnerInstall';
 import { SiteLanguageProvider } from '@/components/shared/SiteLanguage';
 import { RR } from './roadrunnerBrand';
@@ -7,6 +10,7 @@ import RoadrunnerLanguageStatus from '@/components/roadrunner/RoadrunnerLanguage
 import RoadrunnerPaintedHeader from '@/components/roadrunner/RoadrunnerPaintedHeader';
 import RoadrunnerPaintedFooter from '@/components/roadrunner/RoadrunnerPaintedFooter';
 import '@/components/roadrunner/roadrunner-painted.css';
+import '@/components/roadrunner/roadrunner-mobile.css';
 
 // Roadrunner's own shop. Its own masthead, its own marks, its own foot, and a way
 // back out that is one tap — so a haulier never has to find his book inside another
@@ -25,14 +29,19 @@ export default function RoadrunnerShell({ current, children }) {
   // keeps the dark cab, and it keeps it on purpose — the book is the instrument, the place
   // figures are read at four in the morning, and a lit panel is the right ground for a
   // reading. Everything else is a page of the same book, and now it looks like one.
-  const painted = current !== 'book';
+  const narrow = useNarrow(760);
+  const painted = narrow || current !== 'book';
+  const { pathname } = useLocation();
+  useLayoutEffect(() => {
+    if (narrow) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [pathname, narrow]);
 
   return (
     // The tongue door in the gantry reads and writes the platform's one language choice.
     // Without this provider it would save nothing at all — a door painted on a wall.
     <SiteLanguageProvider>
     <RoadrunnerLanguage>
-    <div data-roadrunner="" className={painted ? 'rrf-painted-shell' : undefined} style={painted ? undefined : { background: RR.slate, minHeight: '100vh', color: RR.bone }}>
+    <div data-roadrunner="" className={`rrf-product-shell${painted ? ' rrf-painted-shell' : ''}`} style={painted ? undefined : { background: RR.slate, minHeight: '100vh', color: RR.bone }}>
       {/* ── ONE SIGN, EVERY PAGE ────────────────────────────────────────────────
           The book, the papers and the conditions used to wear a different masthead with a
           different set of doors, so the product changed its own menu halfway through and
@@ -47,7 +56,11 @@ export default function RoadrunnerShell({ current, children }) {
           are doors on the one rail now (see roadrunnerDoors.js), so this is the only
           navigation the product has, on every page, in the same order. */}
 
-      {children}
+      <div className="rrf-room">
+        <Suspense fallback={<div className="rrf-room-loading" role="status">…</div>}>
+          {children}
+        </Suspense>
+      </div>
 
       {/* ── THE OFFER GOES LAST, NOT FIRST ──────────────────────────────────────
           The book can be saved to the phone as its own app — its own amber icon, its own
@@ -65,6 +78,7 @@ export default function RoadrunnerShell({ current, children }) {
           ends on the same painted lid, and only the yard gets the extra plate on it, because
           the yard is the thing you send. */}
       <RoadrunnerPaintedFooter card={current === 'front'} />
+      <RoadrunnerNavigation current={current} placement="mobile" />
     </div>
     </RoadrunnerLanguage>
     </SiteLanguageProvider>

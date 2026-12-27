@@ -384,7 +384,8 @@ const AuthenticatedApp = () => {
     // Do not rasterise the record's long pages, fine navigation and fixed artwork
     // into a whole-page transition bitmap. Render the actual text and image instead.
     const isRecordPage = isRecordPath(location.pathname);
-    if (isRecordPage) {
+    const isRoadrunnerMobile = window.matchMedia('(max-width: 759px)').matches && /^\/(?:roadrunner(?:\/|$)|RoadrunnerArchive$|RoadrunnerTerms$|AdminRoadrunnerInvoices$|AdminRoadrunnerCases$|digest$|crossing$)/i.test(location.pathname);
+    if (isRecordPage || isRoadrunnerMobile) {
       document.documentElement.style.viewTransitionName = '';
       setIsTransitioning(false);
       return;

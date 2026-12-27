@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import RoadrunnerPageHead from '@/components/roadrunner/RoadrunnerPageHead';
 import SignButton from '@/components/roadrunner/SignButton';
 import useNarrow from '@/components/roadrunner/useNarrow';
-import { RR } from '@/components/roadrunner/roadrunnerBrand';
+import { RR } from '@/components/roadrunner/roadrunnerSurface';
 import { condensed, label } from '@/components/roadrunner/roadrunnerUi';
 import { LoadMark } from '@/components/roadrunner/RoadrunnerMarks';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
@@ -136,7 +136,7 @@ export default function RoadrunnerJobs() {
   const counts = countStages(jobs);
 
   return (
-    <div style={{ padding: narrow ? '14px 14px 96px' : '26px 18px 40px', color: RR.bone }}>
+    <div style={{ padding: narrow ? '20px 16px 28px' : '26px 18px 40px', color: RR.bone }}>
       <div style={{ maxWidth: 900, margin: '0 auto' }}>
         <RoadrunnerPageHead
           Mark={LoadMark}
@@ -167,7 +167,7 @@ export default function RoadrunnerJobs() {
               borderRadius: 3,
             }}
           >
-            <span style={{ flex: '1 1 190px', minWidth: 0, fontSize: 13, lineHeight: 1.55, color: 'rgba(245,242,234,0.82)' }}>
+            <span style={{ flex: '1 1 190px', minWidth: 0, fontSize: 13, lineHeight: 1.55, color: RR.dim }}>
               {t('take {number} off the sheet?', { number: draft?.job_no || t('this job') })}
             </span>
             <SignButton size="sm" tone="stop" onClick={remove}>
@@ -180,7 +180,7 @@ export default function RoadrunnerJobs() {
         ) : null}
 
         {notice && !draft ? (
-          <div style={{ borderLeft: `2px solid ${RR.amber}`, paddingLeft: 11, fontSize: 13, lineHeight: 1.55, marginBottom: 18, color: 'rgba(245,242,234,0.82)' }}>
+          <div style={{ borderLeft: `2px solid ${RR.amber}`, paddingLeft: 11, fontSize: 13, lineHeight: 1.55, marginBottom: 18, color: RR.dim }}>
             {t(notice)}
           </div>
         ) : null}

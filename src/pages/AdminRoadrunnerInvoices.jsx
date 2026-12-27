@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import BookDoorLink from '@/components/roadrunner/BookDoorLink';
 import { SkipMark } from '@/components/roadrunner/RoadrunnerMarks';
 import RoadrunnerDeck from '@/components/roadrunner/RoadrunnerDeck';
+import BookMobileActions from '@/components/roadrunner/BookMobileActions';
 import BookSummary from '@/components/roadrunner/BookSummary';
 // The sheet's lamps, lit on the book's own tickets: one light for the whole product, so a man
 // reads a row the same way in both rooms.
@@ -15,7 +16,7 @@ import downloadInvoicePdf from '@/components/roadrunner/downloadInvoicePdf';
 import useNarrow from '@/components/roadrunner/useNarrow';
 import { money, totalsOf } from '@/components/roadrunner/invoiceTotals';
 import { dateOf } from '@/components/roadrunner/InvoiceSheet';
-import { RR } from '@/components/roadrunner/roadrunnerBrand';
+import { RR } from '@/components/roadrunner/roadrunnerSurface';
 import { mono, label } from '@/components/roadrunner/roadrunnerUi';
 import SignButton from '@/components/roadrunner/SignButton';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
@@ -293,7 +294,7 @@ export default function AdminRoadrunnerInvoices() {
   });
 
   return (
-    <div style={{ padding: narrow ? '14px 14px 112px' : '26px 18px 34px', color: RR.bone }}>
+    <div style={{ padding: narrow ? '20px 16px 28px' : '26px 18px 34px', color: RR.bone }}>
       <div style={{ maxWidth: 1160, margin: '0 auto' }}>
         {/* ── THE TICKET HE WAS ON WHEN THE PHONE WENT ──
             Offered, never opened for him: one line saying what it is, and two plates —
@@ -314,7 +315,7 @@ export default function AdminRoadrunnerInvoices() {
               borderRadius: 3,
             }}
           >
-            <span style={{ flex: '1 1 190px', minWidth: 0, fontSize: 13, lineHeight: 1.55, color: 'rgba(245,242,234,0.82)' }}>
+            <span style={{ flex: '1 1 190px', minWidth: 0, fontSize: 13, lineHeight: 1.55, color: RR.dim }}>
               {t('{number} was still open on this phone. It never reached the book.', {
                 number: kept.draft.invoice_number || t('a ticket'),
               })}
@@ -344,7 +345,7 @@ export default function AdminRoadrunnerInvoices() {
         ) : null}
 
         {notice ? (
-          <div style={{ borderLeft: `2px solid ${RR.amber}`, paddingLeft: 11, fontSize: 13, lineHeight: 1.55, marginBottom: 18, color: 'rgba(245,242,234,0.82)' }}>
+          <div style={{ borderLeft: `2px solid ${RR.amber}`, paddingLeft: 11, fontSize: 13, lineHeight: 1.55, marginBottom: 18, color: RR.dim }}>
             {t(notice)}
           </div>
         ) : null}
@@ -359,13 +360,14 @@ export default function AdminRoadrunnerInvoices() {
             So the book points at the sheet from its own front, in the same plate the rest of
             the book uses, rather than the sheet hiding at an address nobody was told. */}
         {draft || loading ? null : (
-          <div style={{ display: 'flex', gap: 9, flexWrap: 'wrap', marginBottom: 16 }}>
+          <div className="rrf-book-shortcuts" style={{ display: 'flex', gap: 9, flexWrap: 'wrap', marginBottom: 16 }}>
             <BookDoorLink to="/roadrunner/jobs">{t('the job sheet')}</BookDoorLink>
             <BookDoorLink to="/roadrunner/readings">{t('the readings')}</BookDoorLink>
           </div>
         )}
 
         {draft || loading ? null : <BookLead narrow={narrow} />}
+        {narrow && !draft && !loading ? <BookMobileActions editing={false} onNew={startNew} onShare={() => setSharing(true)} /> : null}
 
         {draft ? (
           <>
@@ -498,9 +500,9 @@ export default function AdminRoadrunnerInvoices() {
 
       {/* The deck is fixed to the bottom of a phone, so the last field on the sheet — the line
           that says a rate moved — was sitting behind it. Room is made for the deck instead. */}
-      {narrow && draft ? <div style={{ height: 118 }} aria-hidden="true" /> : null}
 
-      <RoadrunnerDeck
+
+      {!narrow || draft ? <RoadrunnerDeck
         narrow={narrow}
         editing={Boolean(draft)}
         total={draft ? totalsOf(draft).total : null}
@@ -511,7 +513,7 @@ export default function AdminRoadrunnerInvoices() {
         onDownload={download}
         onSave={save}
         onShare={() => setSharing(true)}
-      />
+      /> : null}
 
       <RoadrunnerShare open={sharing} onClose={() => setSharing(false)} />
     </div>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { RR } from './roadrunnerBrand';
+import { RR } from '@/components/roadrunner/roadrunnerSurface';
 import { mono } from './roadrunnerUi';
 
 // ── A DOOR INSIDE THE BOOK ───────────────────────────────────────────────────

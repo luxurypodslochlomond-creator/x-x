@@ -1,5 +1,6 @@
 import React from 'react';
 import { RR } from '@/components/roadrunner/roadrunnerBrand';
+import { RR as screen } from '@/components/roadrunner/roadrunnerSurface';
 import { condensed, mono } from '@/components/roadrunner/roadrunnerUi';
 import { LAMP } from '@/components/roadrunner/jobs/jobTraffic';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
@@ -47,7 +48,7 @@ export default function JobLamps({ job = {}, onToggle }) {
                 fontSize: 8.5,
                 letterSpacing: '0.13em',
                 textTransform: 'uppercase',
-                color: job[flag.key] ? RR.dim : 'rgba(245,242,234,0.34)',
+                color: job[flag.key] ? screen.dim : screen.faint,
               }}
             >
               {t(flag.word)}
@@ -75,9 +76,10 @@ export default function JobLamps({ job = {}, onToggle }) {
               padding: '8px 12px',
               borderRadius: 3,
               cursor: 'pointer',
-              border: `2px solid ${on ? flag.lamp : 'rgba(245,242,234,0.2)'}`,
+              minHeight: 44,
+              border: `2px solid ${on ? flag.lamp : screen.steel}`,
               background: on ? 'rgba(255,176,32,0.08)' : 'transparent',
-              color: on ? RR.bone : RR.faint,
+              color: on ? screen.bone : screen.faint,
               fontFamily: condensed,
               fontWeight: 800,
               fontSize: 11.5,

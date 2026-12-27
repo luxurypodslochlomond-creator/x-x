@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { RR } from '@/components/roadrunner/roadrunnerBrand';
+import { RR } from '@/components/roadrunner/roadrunnerSurface';
 import { label, mono } from '@/components/roadrunner/roadrunnerUi';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import SignButton from '@/components/roadrunner/SignButton';
@@ -160,7 +160,7 @@ export default function PodCapture({ jobId, pod, onCaptured, onCleared }) {
       )}
 
       {error ? (
-        <p role="alert" style={{ margin: '8px 0 0', fontSize: 12.5, lineHeight: 1.6, color: '#F08A84' }}>
+        <p role="alert" style={{ margin: '8px 0 0', fontSize: 12.5, lineHeight: 1.6, color: RR.signRed }}>
           {error}
         </p>
       ) : null}

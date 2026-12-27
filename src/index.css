@@ -243,6 +243,19 @@ button:focus-visible {
 
 @layer base {
   :root {
+    --rr-ui-ink: 245 242 234;
+    --rr-ui-bg: 16 14 23;
+    --rr-ui-cab: 8 7 12;
+    --rr-ui-panel: 25 22 36;
+    --rr-ui-rule: 51 46 69;
+    --rr-ui-accent: 255 176 32;
+    --rr-ui-label: 201 144 47;
+    --rr-ui-good: 140 240 194;
+    --rr-ui-good-muted: 95 184 148;
+    --rr-ui-blue: 127 176 232;
+    --rr-ui-stop: 255 90 78;
+    --rr-ui-warning: 255 176 32;
+    --rr-ui-on-accent: 18 19 15;
     --font-roadrunner-display: 'Roadrunner Western', Rockwell, Georgia, serif;
     --font-cartoon-display: 'Bangers', 'Comic Neue', system-ui, sans-serif;
     --font-cartoon-reading: 'Kalam', 'Comic Neue', 'Record UI', system-ui, sans-serif;
@@ -413,6 +426,19 @@ button:focus-visible {
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
   .dark {
+    --rr-ui-ink: 245 242 234;
+    --rr-ui-bg: 16 14 23;
+    --rr-ui-cab: 8 7 12;
+    --rr-ui-panel: 25 22 36;
+    --rr-ui-rule: 51 46 69;
+    --rr-ui-accent: 255 176 32;
+    --rr-ui-label: 201 144 47;
+    --rr-ui-good: 140 240 194;
+    --rr-ui-good-muted: 95 184 148;
+    --rr-ui-blue: 127 176 232;
+    --rr-ui-stop: 255 90 78;
+    --rr-ui-warning: 255 176 32;
+    --rr-ui-on-accent: 18 19 15;
     --font-roadrunner-display: 'Roadrunner Western', Rockwell, Georgia, serif;
     --font-cartoon-display: 'Bangers', 'Comic Neue', system-ui, sans-serif;
     --font-cartoon-reading: 'Kalam', 'Comic Neue', 'Record UI', system-ui, sans-serif;
@@ -803,6 +829,25 @@ html[data-tongue]:not([data-tongue="en"]) .truncate {
   overflow: visible;
   text-overflow: clip;
   white-space: normal;
+}
+
+/* Screen-only Roadrunner palette. Printed invoices and painted assets are unchanged. */
+@media (max-width: 759px) {
+  [data-roadrunner] {
+    --rr-ui-ink: var(--record-ink);
+    --rr-ui-bg: var(--record-paper);
+    --rr-ui-cab: var(--record-bone);
+    --rr-ui-panel: 255 255 255;
+    --rr-ui-rule: 222 216 201;
+    --rr-ui-accent: 179 36 36;
+    --rr-ui-label: var(--record-muted);
+    --rr-ui-good: 51 107 56;
+    --rr-ui-good-muted: 51 107 56;
+    --rr-ui-blue: 11 79 138;
+    --rr-ui-stop: var(--record-red);
+    --rr-ui-warning: 140 90 30;
+    --rr-ui-on-accent: 255 255 255;
+  }
 }
 
 /* ── REST FOR THOSE WHO ASK FOR IT ──

@@ -109,6 +109,21 @@ const HUBS = {
   uf51token: () => import('@/pages/UF51Token'),
   uf51threadjournal: () => import('@/pages/UF51ThreadJournal'),
 
+  // Roadrunner destinations warm only on a deliberate press or focus.
+  roadrunner: () => import('@/pages/RoadrunnerFront'),
+  'roadrunner/jobs': () => import('@/pages/RoadrunnerJobs'),
+  'roadrunner/book': () => import('@/pages/AdminRoadrunnerInvoices'),
+  'roadrunner/trucks': () => import('@/pages/RoadrunnerTrucks'),
+  'roadrunner/readings': () => import('@/pages/RoadrunnerReadings'),
+  'roadrunner/digestion': () => import('@/pages/RoadrunnerDigestion'),
+  'roadrunner/crossing': () => import('@/pages/RoadrunnerCrossing'),
+  'roadrunner/what-it-costs': () => import('@/pages/RoadrunnerWord'),
+  roadrunnerarchive: () => import('@/pages/RoadrunnerArchive'),
+  roadrunnerterms: () => import('@/pages/RoadrunnerTerms'),
+  adminroadrunnerinvoices: () => import('@/pages/AdminRoadrunnerInvoices'),
+  digest: () => import('@/pages/RoadrunnerDigestion'),
+  crossing: () => import('@/pages/RoadrunnerCrossing'),
+
   // SORTED — its own shell, its own doors
   sorted: () => import('@/pages/SortedHome'),
   sortedabout: () => import('@/pages/SortedAbout'),
@@ -122,7 +137,7 @@ const started = new Set();
 export function prefetchPath(pathname) {
   const parts = resolveRecordPath(pathname).toLowerCase().split('/').filter(Boolean);
   // A BASE 1 visit must fetch BASE 1, not the entire unrelated Wall page.
-  const name = parts[0] === 'climatecartoons' && parts[1] ? parts.slice(0, 2).join('/') : parts[0];
+  const name = ['climatecartoons', 'roadrunner'].includes(parts[0]) && parts[1] ? parts.slice(0, 2).join('/') : parts[0];
   if (!name || started.has(name)) return;
   const load = HUBS[name];
   if (!load) return;

@@ -1,11 +1,11 @@
 import React, { Suspense, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import useV8Audio from '@/hooks/useV8Audio';
 import { ShareMark } from '@/components/roadrunner/RoadrunnerMarks';
 import RoadrunnerShare from '@/components/roadrunner/RoadrunnerShare';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import RoadrunnerBird, { birdViewBox } from '@/components/roadrunner/RoadrunnerBird';
-import { YARD_DOORS } from '@/components/roadrunner/roadrunnerDoors';
+import RoadrunnerNavigation from '@/components/roadrunner/RoadrunnerNavigation';
 const LanguageButton = React.lazy(() => import('@/components/shared/LanguageButton'));
 
 // The yard's own sign. The bird and the name are up top where a man looks for them,
@@ -23,7 +23,6 @@ const LanguageButton = React.lazy(() => import('@/components/shared/LanguageButt
 export default function RoadrunnerPaintedHeader({ title = false, current }) {
   const { t } = useRoadrunnerLanguage();
   const beep = useV8Audio();
-  const { pathname } = useLocation();
   const [shareOpen, setShareOpen] = useState(false);
   const [soundError, setSoundError] = useState('');
   const playSound = async (play) => {
@@ -99,25 +98,7 @@ export default function RoadrunnerPaintedHeader({ title = false, current }) {
         </div>
       </div>
       {soundError ? <p role="alert" className="px-4 pb-2 text-sm text-record-red">{soundError}</p> : null}
-      <nav className="rrf-yard-rail" aria-label={t('the yard')}>
-        {YARD_DOORS.map(({ key, label, gloss, to, Mark }) => {
-          const here = current ? current === key : pathname === to;
-          return (
-            <Link key={key} to={to} className={here ? 'is-here' : undefined} aria-current={here ? 'page' : undefined}>
-              {/* ── THE MARKS ARE THE MENU, AND THEY ARE BIG ENOUGH TO BE ────────
-                  Brian, 20 December: "how do we connect with the coolasfuck custom
-                  roadrunner19 icons... order and coolasfuck size." Twenty-one pixels is a
-                  glyph; these are drawn marks and they are the only pictures in the product
-                  that belong to it. At twenty-six a man reads the door before he reads the
-                  word under it, which is what an instrument cluster does — the lamp tells
-                  you first, the label confirms it. */}
-              <Mark size={26} tone="currentColor" />
-              <span className="rrf-yard-label">{t(label)}</span>
-              <span className="rrf-yard-gloss">{t(gloss)}</span>
-            </Link>
-          );
-        })}
-      </nav>
+      <RoadrunnerNavigation current={current} placement="desktop" />
 
       {title ? <RoadrunnerShare open={shareOpen} onClose={() => setShareOpen(false)} painted /> : null}
     </header>

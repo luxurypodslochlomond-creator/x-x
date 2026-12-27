@@ -1,4 +1,4 @@
-import { RR } from './roadrunnerBrand';
+import { RR } from '@/components/roadrunner/roadrunnerSurface';
 
 export const mono = 'ui-monospace, SFMono-Regular, Menlo, monospace';
 
@@ -32,7 +32,7 @@ export const field = {
   width: '100%',
   background: 'transparent',
   border: 'none',
-  borderBottom: `1px solid rgba(255,176,32,0.42)`,
+  borderBottom: `1px solid rgb(var(--rr-ui-accent) / .42)`,
   borderRadius: 0,
   padding: '7px 2px',
   color: RR.bone,
@@ -40,7 +40,7 @@ export const field = {
   fontSize: 16,
   letterSpacing: '0.04em',
   outline: 'none',
-  boxShadow: 'inset 0 -10px 14px -14px rgba(255,176,32,0.55)',
+  boxShadow: 'inset 0 -10px 14px -14px rgb(var(--rr-ui-accent) / .2)',
 };
 
 // The same ruled line, cut for the record's paper: ink on a warm sheet, an ember rule
@@ -82,4 +82,4 @@ export const btn = {
 
 export const btnAmber = { ...btn, background: RR.amber, borderColor: RR.amber, color: RR.cab };
 
-export const btnQuiet = { ...btn, border: '1px solid rgba(255,255,255,0.18)', color: RR.dim };
+export const btnQuiet = { ...btn, border: `1px solid ${RR.steel}`, color: RR.dim };

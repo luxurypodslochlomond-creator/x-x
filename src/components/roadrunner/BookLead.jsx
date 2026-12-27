@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { RR } from './roadrunnerBrand';
+import { RR } from '@/components/roadrunner/roadrunnerSurface';
 import { condensed, mono } from './roadrunnerUi';
 import { ArchiveMark } from './RoadrunnerMarks';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
@@ -29,25 +29,13 @@ export default function BookLead({ narrow }) {
   // line on a handset — what this is — and then it gets out of the way.
   if (narrow) {
     return (
-      <div style={{ display: 'flex', gap: 9, alignItems: 'stretch', marginBottom: 16 }}>
-        <div
-          aria-hidden
-          style={{ width: 3, flexShrink: 0, borderRadius: 2, background: RR.neon, boxShadow: `0 0 10px ${RR.glow}` }}
-        />
-        <div
-          style={{
-            fontFamily: condensed,
-            fontSize: 12,
-            fontWeight: 800,
-            letterSpacing: '0.12em',
-            lineHeight: 1.4,
-            textTransform: 'uppercase',
-            color: RR.amberDim,
-          }}
-        >
-          {t('every load you drove, priced — out as a pdf')}
+      <header className="rrf-room-heading" style={{ display: 'flex', gap: 11, marginBottom: 18 }}>
+        <div aria-hidden style={{ width: 2, flexShrink: 0, background: RR.amber }} />
+        <div>
+          <h1 style={{ margin: 0 }}><span style={{ fontSize: 23, color: RR.bone }}>{t('the book')}</span></h1>
+          <p className="rrf-room-standfirst" style={{ color: RR.dim }}>{t('every load you drove, priced — out as a pdf')}</p>
         </div>
-      </div>
+      </header>
     );
   }
 
