@@ -19,13 +19,52 @@
 #x-equals-x .covenant-collective p { color: rgb(var(--record-ink) / .9); }
 #x-equals-x .covenant-collective .covenant-collective-inner { max-width: 64rem; }
 #x-equals-x .covenant-collective h2 {
-  /* Under a thumb the line was set at 40px in capitals at 800 weight, which on a 393px
-     screen is three words to a line and a page raising its voice at somebody who came
-     here to read. It still leads the band; it just no longer fills the glass. */
-  font-size: clamp(2.15rem, 4.5vw, 4.5rem) !important; line-height: 1.03 !important;
-  font-weight: 800 !important; text-transform: uppercase; letter-spacing: -.035em !important;
+  /* ── NOT A POSTER OVER A PARAGRAPH ──────────────────────────────────────────────
+     This was 40px, uppercase, 800 weight — the voice of a gig flyer. On a 393px phone it
+     put three words on a line and made the one band that talks about the climate the
+     loudest thing on the page, which is what "clunky" was describing: a poster stapled
+     above a sentence. The band leads with a sentence now, in the record's own reading
+     face, at a size a person can hear without being shouted at. */
+  font-family: var(--font-display); font-size: clamp(1.6rem, 5.4vw, 2.5rem) !important;
+  line-height: 1.14 !important; font-weight: 700 !important;
+  text-transform: none; letter-spacing: -.01em !important;
 }
 #x-equals-x .covenant-collective-call { padding-top: 1rem; border-top: 2px solid rgb(var(--record-red)); }
+
+/* ── THE TALLY ────────────────────────────────────────────────────────────────
+   Three rooms, counted, on the one band that talks about the world. Set as a ledger strip:
+   a heavy rule above, a hairline below, each room in its own cell with its own mark, the
+   figure in the display face at tabular width so the three line up as figures and not as
+   words, and the name in the machine's small capitals underneath.
+   The ink follows the record's existing language — a crisis is the red, a solution the
+   green of goal 13, an action the ocean — so the tally teaches the same colours the rooms
+   use and nothing here invents a fourth. */
+#x-equals-x .covenant-tally {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 1.5rem; border-top: 3px solid rgb(var(--record-ink)); border-bottom: 1px solid rgb(var(--record-ink) / .18);
+}
+#x-equals-x .covenant-tally-cell {
+  display: flex; flex-direction: column; gap: .2rem; align-items: flex-start;
+  padding: .8rem .4rem .85rem .1rem; text-decoration: none; color: inherit;
+  border-right: 1px solid rgb(var(--record-ink) / .14); transition: background-color 120ms linear;
+}
+#x-equals-x .covenant-tally-cell:last-child { border-right: 0; }
+#x-equals-x .covenant-tally-cell:hover { background: rgb(var(--record-ink) / .05); }
+#x-equals-x .covenant-tally-mark { color: rgb(var(--record-red)); line-height: 0; }
+#x-equals-x .covenant-tally-cell[data-record-kind="solution"] .covenant-tally-mark { color: rgb(var(--record-botanical)); }
+#x-equals-x .covenant-tally-cell[data-record-kind="action"] .covenant-tally-mark { color: rgb(var(--record-action)); }
+#x-equals-x .covenant-tally-count {
+  font-family: var(--font-display); font-size: clamp(1.5rem, 7vw, 2rem); font-weight: 700;
+  line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums;
+}
+#x-equals-x .covenant-tally-name {
+  font-family: ui-monospace, monospace; font-size: .56rem; text-transform: uppercase;
+  letter-spacing: .12em; color: rgb(var(--record-muted));
+}
+#x-equals-x .covenant-tally-say {
+  margin-top: .7rem; font-family: ui-monospace, monospace; font-size: .6rem;
+  text-transform: uppercase; letter-spacing: .1em; color: rgb(var(--record-muted));
+}
 #x-equals-x .covenant-collective :is(a, button):focus-visible { outline-color: rgb(var(--record-mark)); }
 
 /* Three doors, said plainly, and whose job the platform is. */
