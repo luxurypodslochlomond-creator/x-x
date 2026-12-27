@@ -1,6 +1,7 @@
 import React from 'react';
 import { LAMP_INK, LAMP_WORD, lampFor, dayWords } from '@/components/roadrunner/trucks/vehicleLamps';
 import { mono } from '@/components/roadrunner/roadrunnerUi';
+import LampLens from '@/components/roadrunner/LampLens';
 
 // ── A LAMP, DRAWN AS A LAMP ───────────────────────────────────────────────────
 // Brian, more than once, about the dashboard: it shows coloured dots and words where it should
@@ -8,29 +9,15 @@ import { mono } from '@/components/roadrunner/roadrunnerUi';
 // and a man reads it without being taught — which is why the wagon's page carries these and
 // not a status chip.
 //
-// It is drawn rather than filled: a dark rim, a lit face with a soft halo inside the glass, and
-// a small pale centre so it reads as something burning rather than a circle of colour. Nothing
-// animates. A lamp on a parked wagon does not flash, and one that did would be a phone asking
-// for attention rather than a wagon telling a man something.
+// The drawing itself now lives in LampLens, because the dash was drawing its own version of
+// the same idea and two drawings of one thing is how a product stops feeling like one
+// product. This file is the state and the word; the lens is the lamp.
 export default function VehicleLamp({ state = 'unset', size = 13, days = null, showWords = false }) {
   const ink = LAMP_INK[state] || LAMP_INK.unset;
   const lit = state !== 'unset';
   return (
     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, flexShrink: 0 }}>
-      <span
-        aria-hidden
-        style={{
-          width: size,
-          height: size,
-          borderRadius: '50%',
-          flexShrink: 0,
-          background: lit
-            ? `radial-gradient(circle at 38% 32%, rgba(255,255,255,0.85) 0%, ${ink.lit} 42%, ${ink.lit} 72%, rgba(0,0,0,0.32) 100%)`
-            : `radial-gradient(circle at 38% 32%, rgba(255,255,255,0.9) 0%, rgba(18,19,15,0.14) 60%, rgba(18,19,15,0.28) 100%)`,
-          border: `1px solid ${lit ? 'rgba(18,19,15,0.42)' : 'rgba(18,19,15,0.22)'}`,
-          boxShadow: lit ? `0 0 0 2px ${ink.halo}, 0 0 9px ${ink.halo}` : 'none',
-        }}
-      />
+      <LampLens ink={ink.lit} core={ink.core} halo={ink.halo} lit={lit} size={size} />
       {showWords ? (
         <span
           style={{

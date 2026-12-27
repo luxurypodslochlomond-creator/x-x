@@ -2,6 +2,7 @@ import React from 'react';
 import { RR } from '@/components/roadrunner/roadrunnerBrand';
 import { condensed, mono } from '@/components/roadrunner/roadrunnerUi';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
+import LampLens from '@/components/roadrunner/LampLens';
 
 // ── THE TELL-TALES, IN THE CAB ───────────────────────────────────────────────
 // The strip that used to sit here was three 8px dots in a grey box: correct, and dead. It
@@ -23,43 +24,12 @@ const TELLTALES = [
   { key: 'green', word: 'paid', ink: '#3FBF8F', core: '#DFFFF3' },
 ];
 
-// The housing and the lens. Two rings: the moulding the lamp is sunk into, and the glass.
+// ── THE TELL-TALE IS THE SAME LENS AS EVERY OTHER LAMP ────────────────────────
+// It used to be a second drawing of the same idea, which is why a tell-tale on the dash and
+// a lamp in a list did not look like they came off the same vehicle. One lens now, larger,
+// with the light spilling further onto the moulding because that is what a dash does.
 function Telltale({ ink, core, lit, size }) {
-  const lens = Math.round(size * 0.52);
-  return (
-    <span
-      aria-hidden
-      style={{
-        position: 'relative',
-        display: 'inline-flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        width: size,
-        height: size,
-        borderRadius: '50%',
-        flexShrink: 0,
-        background: 'radial-gradient(circle at 50% 16%, #2A2436 0%, #17131F 58%, #0B0910 100%)',
-        border: '1px solid rgba(0,0,0,0.7)',
-        boxShadow: lit
-          ? `inset 0 1px 0 rgba(255,255,255,0.16), inset 0 -2px 4px rgba(0,0,0,0.92), 0 0 16px ${ink}55`
-          : 'inset 0 1px 0 rgba(255,255,255,0.09), inset 0 -2px 4px rgba(0,0,0,0.92)',
-      }}
-    >
-      <span
-        style={{
-          width: lens,
-          height: lens,
-          borderRadius: '50%',
-          background: lit
-            ? `radial-gradient(circle at 50% 34%, ${core} 0%, ${ink} 48%, ${ink} 100%)`
-            : 'radial-gradient(circle at 50% 34%, #2B2333 0%, #14101A 70%, #0A0810 100%)',
-          boxShadow: lit
-            ? `0 0 6px ${ink}, 0 0 20px ${ink}AA, inset 0 -1px 2px rgba(0,0,0,0.35)`
-            : 'inset 0 1px 2px rgba(0,0,0,0.88)',
-        }}
-      />
-    </span>
-  );
+  return <LampLens ink={ink} core={core} lit={lit} size={size} halo={`${ink}55`} />;
 }
 
 // The drum behind the window: one slot per figure, a seam between the slots.

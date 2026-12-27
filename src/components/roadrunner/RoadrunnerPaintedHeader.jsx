@@ -98,6 +98,15 @@ export default function RoadrunnerPaintedHeader({ title = false, current }) {
         </div>
       </div>
       {soundError ? <p role="alert" className="px-4 pb-2 text-sm text-record-red">{soundError}</p> : null}
+      {/* ── THE DOORS ARE UNDER THE SIGN, ON EVERY GLASS ────────────────────────
+          Brian, 27 December: "custom of nav at top of screen and make sure order is right".
+          The order was wrong, and it was wrong in the plainest way: on a handset the sign
+          sat at the top and the doors sat at the bottom, so reading the screen top to
+          bottom a man got the name, then the page, then the menu — the menu of the thing he
+          was already inside. The doors belong under the sign, in the order a day runs, and
+          then the work. One pane, top to bottom: who this is, where you can go, what you are
+          reading. Both navs live here now; the CSS decides which one a given glass shows. */}
+      <RoadrunnerNavigation current={current} placement="mobile" />
       <RoadrunnerNavigation current={current} placement="desktop" />
 
       {title ? <RoadrunnerShare open={shareOpen} onClose={() => setShareOpen(false)} painted /> : null}

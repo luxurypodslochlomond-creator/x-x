@@ -3,6 +3,7 @@ import { RR } from '@/components/roadrunner/roadrunnerBrand';
 import { RR as screen } from '@/components/roadrunner/roadrunnerSurface';
 import { condensed, mono } from '@/components/roadrunner/roadrunnerUi';
 import { LAMP } from '@/components/roadrunner/jobs/jobTraffic';
+import LampLens from '@/components/roadrunner/LampLens';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
 // ── THREE LAMPS, THE WAY THE SHEET HAS THREE TICKS ───────────────────────────
@@ -15,20 +16,19 @@ const FLAGS = [
   { key: 'invoice_paid', lamp: '#5FB894', word: 'paid' },
 ];
 
+// The pale centre of each face. One map, so a lamp in a list burns exactly the way the same
+// lamp burns on the dash — see LampLens for why that matters.
+const CORE = { amber: '#FFF3D2', green: '#DFFFF3', red: '#FFD9CE', off: '#F5F2EA' };
+
 export function Lamp({ lamp = 'off', size = 8, glow = true }) {
   const colour = LAMP[lamp] || LAMP.off;
   return (
-    <span
-      aria-hidden
-      style={{
-        display: 'inline-block',
-        width: size,
-        height: size,
-        borderRadius: '50%',
-        background: colour,
-        boxShadow: glow && lamp !== 'off' ? `0 0 8px ${colour}, 0 0 16px ${colour}55` : 'none',
-        flexShrink: 0,
-      }}
+    <LampLens
+      ink={colour}
+      core={CORE[lamp] || CORE.off}
+      lit={lamp !== 'off' && glow !== false}
+      size={size}
+      halo={`${colour}44`}
     />
   );
 }

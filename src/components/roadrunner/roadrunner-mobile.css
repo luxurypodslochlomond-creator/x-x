@@ -1,36 +1,34 @@
-/* The mobile dock is a shell sibling, never a child of the sticky masthead. */
+/* The handset's doors live inside the sign, under the name — the sign is sticky, so they
+   stay one thumb away at the top of the glass. The wide rail is the other glass's business. */
 .rrf-navigation-mobile { display: none; }
 @media (max-width: 759px) {
-  .rrf-product-shell { display: flex; flex-direction: column; min-height: 100dvh; padding-bottom: calc(104px + env(safe-area-inset-bottom)); background: rgb(var(--record-paper)); color: rgb(var(--record-ink)); color-scheme: light; }
+  .rrf-product-shell { display: flex; flex-direction: column; min-height: 100dvh; background: rgb(var(--record-paper)); color: rgb(var(--record-ink)); color-scheme: light; }
   .rrf-room { flex: 1; min-width: 0; animation: rrf-room-in 320ms cubic-bezier(.22, 1, .36, 1) both; }
   .rrf-room-loading { padding: 2rem 1rem; color: rgb(var(--record-muted)); font-size: .875rem; }
   .rrf-navigation-desktop { display: none; }
 
   /* ── THE PANE ───────────────────────────────────────────────────────────────
-     A pane of warm glass, held off the page by two fingers' width and rounded the way
-     a phone's own dock is rounded. The page carries on underneath it, so the tool reads
-     as laid over the work instead of welded to the bottom of the window. One element
-     with a blur, nothing nested, so a handset has one layer to composite and no more. */
+     A pane of warm glass, set inside the sign and rounded the way a phone's own dock is
+     rounded. It sat at the bottom of the window for one turn and that was the fault he
+     named: the name at the top, the page in the middle, the menu of the thing you were
+     already inside at the bottom. The order is the sign, then the doors, then the work.
+     One element with a blur, nothing nested, so a handset has one layer to composite. */
   .rrf-navigation-mobile {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 0;
-    position: fixed;
-    inset-inline: .55rem;
-    bottom: calc(.55rem + env(safe-area-inset-bottom));
-    z-index: 50;
+    position: relative;
+    margin: .05rem .5rem .42rem;
+    padding: .26rem;
     min-height: 0;
-    margin: 0;
-    padding: .3rem;
-    border: 1px solid rgb(var(--rr-umber) / .16);
-    border-radius: 22px;
-    background: rgb(255 253 248 / .74);
-    -webkit-backdrop-filter: blur(22px) saturate(180%);
-    backdrop-filter: blur(22px) saturate(180%);
+    border: 1px solid rgb(var(--rr-umber) / .15);
+    border-radius: 18px;
+    background: rgb(255 253 248 / .78);
+    -webkit-backdrop-filter: blur(18px) saturate(170%);
+    backdrop-filter: blur(18px) saturate(170%);
     box-shadow:
       0 1px 0 rgb(255 255 255 / .9) inset,
-      0 18px 40px -18px rgb(var(--rr-umber) / .6),
-      0 2px 8px -4px rgb(var(--rr-umber) / .28);
+      0 10px 22px -20px rgb(var(--rr-umber) / .85);
     overflow: visible;
   }
 
@@ -41,10 +39,10 @@
      reloaded. Nothing is measured in script. */
   .rrf-dock-light {
     position: absolute;
-    top: .3rem;
-    bottom: .3rem;
-    left: .3rem;
-    width: calc((100% - .6rem) / 6);
+    top: .26rem;
+    bottom: .26rem;
+    left: .26rem;
+    width: calc((100% - .52rem) / 6);
     border-radius: 17px;
     background: rgb(var(--rr-umber) / .085);
     border: 1px solid rgb(var(--rr-umber) / .1);
@@ -58,9 +56,9 @@
     position: relative;
     z-index: 1;
     min-width: 0;
-    min-height: 60px;
-    padding: .35rem .05rem .3rem;
-    gap: .26rem;
+    min-height: 50px;
+    padding: .28rem .05rem .24rem;
+    gap: .16rem;
     border-radius: 17px;
     background: none;
     box-shadow: none;
@@ -69,7 +67,7 @@
   }
   .rrf-navigation-mobile a:active { transform: scale(.93); }
   .rrf-door-mark { position: relative; display: grid; place-items: center; }
-  .rrf-navigation-mobile svg { width: 26px; height: 26px; color: inherit; transition: transform 300ms cubic-bezier(.22, 1, .36, 1); }
+  .rrf-navigation-mobile svg { width: 23px; height: 23px; color: inherit; transition: transform 300ms cubic-bezier(.22, 1, .36, 1); }
   .rrf-navigation-mobile .rrf-yard-label { font-size: .62rem; font-weight: 600; letter-spacing: .005em; color: inherit; transition: font-weight 200ms ease; }
   .rrf-navigation-mobile a.is-here { background: none; color: rgb(var(--rr-cab-red)); box-shadow: none; }
   .rrf-navigation-mobile a.is-here svg { transform: translateY(-1px) scale(1.06); }

@@ -1,7 +1,6 @@
 import React, { Suspense, useLayoutEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import useNarrow from '@/components/roadrunner/useNarrow';
-import RoadrunnerNavigation from '@/components/roadrunner/RoadrunnerNavigation';
 import RoadrunnerInstall from './RoadrunnerInstall';
 import { SiteLanguageProvider } from '@/components/shared/SiteLanguage';
 import { RR } from './roadrunnerBrand';
@@ -78,7 +77,6 @@ export default function RoadrunnerShell({ current, children }) {
           ends on the same painted lid, and only the yard gets the extra plate on it, because
           the yard is the thing you send. */}
       <RoadrunnerPaintedFooter card={current === 'front'} />
-      <RoadrunnerNavigation current={current} placement="mobile" />
     </div>
     </RoadrunnerLanguage>
     </SiteLanguageProvider>

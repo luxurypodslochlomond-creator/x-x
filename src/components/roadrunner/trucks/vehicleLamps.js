@@ -39,11 +39,14 @@ export const daysUntil = (value) => {
 
 // Four states, and each one means one thing. "no date" is deliberately its own state: a line
 // with nothing on it is not clear, it is unknown, and painting it green would be a lie.
+// `core` is the pale centre of the burning face — the bit that reads as white-hot through
+// the glass. It is here rather than in the lamp so every lamp in the product burns the same
+// way: one drawing, three inks.
 export const LAMP_INK = {
-  now: { lit: '#B3261E', halo: 'rgba(179,38,30,0.22)' },
-  soon: { lit: '#A96A00', halo: 'rgba(169,106,0,0.22)' },
-  clear: { lit: '#1E7A46', halo: 'rgba(30,122,70,0.20)' },
-  unset: { lit: 'rgba(18,19,15,0.26)', halo: 'rgba(18,19,15,0.06)' },
+  now: { lit: '#B3261E', core: '#FFD9D2', halo: 'rgba(179,38,30,0.26)' },
+  soon: { lit: '#A96A00', core: '#FFEFC9', halo: 'rgba(169,106,0,0.26)' },
+  clear: { lit: '#1E7A46', core: '#D8FFEA', halo: 'rgba(30,122,70,0.24)' },
+  unset: { lit: 'rgba(18,19,15,0.26)', core: '#F5F2EA', halo: 'rgba(18,19,15,0.06)' },
 };
 
 export const LAMP_WORD = { now: 'now', soon: 'soon', clear: 'clear', unset: 'no date' };
