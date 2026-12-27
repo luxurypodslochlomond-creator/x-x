@@ -67,7 +67,7 @@ export default function ClimatePrivacy() {
           </h2>
           <div className="bg-[#1e3a2b] text-[#efe7d6] border border-[#141210] p-4">
             <ul className="space-y-2 text-[12px] font-mono leading-relaxed">
-              <li>— Your IP address. Never stored.</li>
+              <li>— Your IP address. Never stored. A turnstile in front of the doors that cost money keeps a ten-minute count against a one-way hash of it, which cannot be read back into an address.</li>
               <li>— Your name, unless you put it on your submission.</li>
               <li>— Your precise location. Country only.</li>
               <li>— Tracking cookies or ad profiles.</li>

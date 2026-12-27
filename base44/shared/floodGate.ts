@@ -24,9 +24,50 @@ function callerOf(req: Request) {
   return forwarded || req.headers.get('x-real-ip') || 'unknown';
 }
 
+// ── THE TURNSTILE DOES NOT KEEP THE ADDRESS ───────────────────────────────────
+// This function used to write the caller's address into the key, in plain text, in a
+// table. The record's own privacy page says, in the record's own voice, "Your IP address.
+// Never stored." Both could not be true, and the page is the promise: the code was the
+// thing that was wrong.
+//
+// So the address is put through a keyed hash and only the hash is kept. Two callers from
+// the same address still land on the same key, so the turnstile works exactly as it did;
+// nothing in the table can be read back into an address, so the page is now true.
+//
+// The key is not optional politeness. An IPv4 address is one of four billion values, which
+// is a few seconds of work to hash through — an unsalted hash of an address is not a
+// secret, it is a delay. The salt comes from a secret the app already holds, so the hashes
+// in this table cannot be reversed by anybody who does not have it.
+function salt(): string {
+  try {
+    return Deno.env.get('ACTOR_TOKEN_SECRET') || 'record-turnstile';
+  } catch {
+    return 'record-turnstile';
+  }
+}
+
+async function keyFor(req: Request, door: string): Promise<string> {
+  const encoder = new TextEncoder();
+  try {
+    const key = await crypto.subtle.importKey(
+      'raw',
+      encoder.encode(salt()),
+      { name: 'HMAC', hash: 'SHA-256' },
+      false,
+      ['sign'],
+    );
+    const signed = await crypto.subtle.sign('HMAC', key, encoder.encode(callerOf(req)));
+    const hex = [...new Uint8Array(signed)].map((b) => b.toString(16).padStart(2, '0')).join('');
+    return `${door}::${hex.slice(0, 32)}`;
+  } catch {
+    // Fails open, like everything else here: the door opens rather than jamming.
+    return `${door}::unkeyed`;
+  }
+}
+
 export async function allowRequest(base44: any, req: Request, door: string, limit: number): Promise<boolean> {
   try {
-    const key = `${door}::${callerOf(req)}`;
+    const key = await keyFor(req, door);
     const found = await base44.asServiceRole.entities.FloodGate.filter(
       { key },
       { sort: '-created_date', limit: 1 },
