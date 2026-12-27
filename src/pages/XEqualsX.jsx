@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { MarkRecord } from '@/components/climate/RecordFootMarks';
 import { InkArrow } from '@/components/climate/cartoons/CartoonInkIcons';
 import XEqualsXOpening from '@/components/climate/XEqualsXOpening';
+import XEqualsXTheSituation from '@/components/climate/XEqualsXTheSituation';
 import XEqualsXNaming from '@/components/climate/XEqualsXNaming';
 import XEqualsXMorseLine from '@/components/climate/XEqualsXMorseLine';
 import XEqualsXCollective from '@/components/climate/XEqualsXCollective';
@@ -26,6 +27,15 @@ export default function XEqualsX() {
     <div id="x-equals-x" className="covenant-page" data-record-technical>
       {/* What it is, and whose sentence it follows. */}
       <XEqualsXOpening />
+      {/* ── THE WORLD, BEFORE US ────────────────────────────────────────────────
+          Brian, 27 December: "why does it feel like we're trying to exclaim… why aren't we
+          radical for all right reasons… why sections not connected… why feel missing
+          something." He was reading a page that never once mentioned the climate. Every
+          section was a claim about itself, which is what makes a page shout and what makes
+          its sections sit beside each other instead of following on.
+          The world now stands directly under the opening, in four short lines, before the
+          page says anything about what it is. Every section after it answers a line in it. */}
+      <XEqualsXTheSituation />
       {/* What we are: the Commons, the Record they fill, and the mark that holds them equal. */}
       <XEqualsXNaming />
       {/* ── THE THREE ROOMS ARE NOT DRAWN HERE, AND THAT IS THE FIX ─────────────
