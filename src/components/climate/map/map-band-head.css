@@ -93,6 +93,27 @@
   color: rgb(var(--record-ink) / .76);
 }
 
+/* ── THE SECOND CHAPTER OPENS ON THE PAINTING ────────────────────────────────────
+   The bands below the plate were all printed on the same warm paper, one after another,
+   for four screens — so the half of the page that carries the reach had no room in it at
+   all, and a reader scrolling it felt the record turn into a document. This is the one
+   break in that stretch, and it opens on the record's painting: the signal rule across
+   the top, the words in paper on the ink, exactly as the wire and the founder's page
+   open. The words are the ones that were already here.
+   Inside the desk the band runs the full width of the desk rather than sitting inset on
+   it, because a painted band with paper margins either side reads as a picture mounted on
+   a sheet, and this is a room, not a picture. */
+.record-unified-map .record-map-reach-band { border-top: 3px solid rgb(var(--record-signal)); }
+.record-unified-map .record-map-reach-band .record-map-bandhead {
+  padding-block: 1.75rem 1.6rem; border-top: 0; background: transparent;
+}
+.record-unified-map .record-map-reach-band .record-map-bandhead-eyebrow { color: rgb(var(--record-signal)); }
+.record-unified-map .record-map-reach-band .record-map-bandhead h2 { color: rgb(var(--record-paper)); }
+.record-unified-map .record-map-reach-band .record-map-bandhead-standfirst { color: rgb(var(--record-paper) / .84); }
+@media screen and (min-width: 1024px) {
+  .record-unified-map .record-map-desk .record-map-reach-band { margin-inline: -2rem; }
+}
+
 /* ── THE FOOT: A COLOPHON, NOT A DISCLAIMER ──────────────────────────────────────
    What the plate does not claim belongs at the foot of the plate, in the record's own
    red rule and its reading voice — the same weight the opening gives it, so a reader

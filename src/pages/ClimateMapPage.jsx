@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import RecordBackBar from '@/components/climate/RecordBackBar';
 import RecordWorldMap from '@/components/climate/RecordWorldMap';
+import RecordPaintedBand from '@/components/climate/RecordPaintedBand';
 import NextActionNear from '@/components/climate/NextActionNear';
 import ImpactSignal from '@/components/climate/ImpactSignal';
 import WhyThisPlate from '@/components/climate/map/WhyThisPlate';
@@ -123,13 +124,24 @@ export default function ClimateMapPage() {
       <section id="reach-details" aria-labelledby="map-reach-title" className="scroll-mt-36">
         {/* The second observation, given the same head as the first: a rule, the name of
             the band at plate scale, and the sentence that says what it can and cannot prove. */}
-        <MapBandHead
-          eyebrow="The second observation"
-          title="The reach, in the open"
-          standfirst="The places, the entries being opened and the actions coming up. Readership is not proof that the climate has improved."
-          titleId="map-reach-title"
-          red
-        />
+        {/* ── THE CHAPTER BREAK OPENS ON THE PAINTING ─────────────────────────────
+            Brian, 27 December: "why when scroll down on map page feel boring". He was
+            scrolling the half of the page that has no world on it, and he was right: from
+            the plate down, every band was the same warm paper at the same weight, and the
+            record's own painting — the thing that makes a room a room — did not appear
+            once. The page opened on it and then forgot it.
+            So the break where the plate stops and the reach begins opens on the painting,
+            the way the wire and the founder's page already open. Same words, same order,
+            right ground. Nothing is added and nothing is cut. */}
+        <RecordPaintedBand className="record-map-reach-band">
+          <MapBandHead
+            eyebrow="The second observation"
+            title="The reach, in the open"
+            standfirst="The places, the entries being opened and the actions coming up. Readership is not proof that the climate has improved."
+            titleId="map-reach-title"
+            red
+          />
+        </RecordPaintedBand>
         <ClimateImpact embedded />
       </section>
 

@@ -72,20 +72,25 @@ export default function RecordWorldMap({ lights = [], alive = false, tone = 'pap
 
 
 
-  const marks = useMemo(() => {
-    const placed = entries
-      .filter((e) => !only || e.type === only)
-      .map((e) => {
-        const base = resolveCoords(e.country, e.region);
-        return base ? { ...e, lat: base[0], lng: base[1] } : null;
-      })
-      .filter(Boolean);
-
-    return placed.map((entry) => ({
+  // ── THE PLATE'S CONTENTS, AND WHAT THE READER HAS CHOSEN TO SEE ────────────────
+  // These are two different things and they were one. `placed` is everything the plate
+  // honestly holds; `marks` is the part of it the reader has asked for. Keeping them apart
+  // is what stops a filter from moving the world — see the clusters below.
+  const placedMarks = useMemo(() => entries
+    .map((e) => {
+      const base = resolveCoords(e.country, e.region);
+      return base ? { ...e, lat: base[0], lng: base[1] } : null;
+    })
+    .filter(Boolean)
+    .map((entry) => ({
       ...entry, tone: entry.type,
       aria: `${entry.country || entry.region}: ${entry.title}`,
-    }));
-  }, [entries, only]);
+    })), [entries]);
+
+  const marks = useMemo(
+    () => (only ? placedMarks.filter((m) => m.type === only) : placedMarks),
+    [placedMarks, only],
+  );
 
   // ── ONE MARK FOR EACH KIND, IN EACH PLACE ──────────────────────────────────────
   // This grouped every entry in a country into a single mark, coloured by whichever entry
@@ -98,9 +103,21 @@ export default function RecordWorldMap({ lights = [], alive = false, tone = 'pap
   // same nudge the reach lights already use, so a country's whole contents are visible at
   // once. Pressing any of them still opens every entry standing there, because the reading
   // panel lists the place and not the kind.
-  const clusters = useMemo(() => {
+  // ── A FILTER MUST NOT MOVE THE WORLD ───────────────────────────────────────────
+  // Brian, 27 December: "when press crisis etc get a judder on map bro". He was right and
+  // it was not a rendering hiccup — it was arithmetic. The spread of marks inside a place
+  // is worked out from each mark's position in the list, and that list used to be the
+  // *filtered* one. So pressing "Crises" renumbered every remaining mark, and the
+  // solutions, actions and drawings standing beside it jumped to new pixels on the plate.
+  // The dots did not flicker; they moved, which is exactly what a judder is.
+  //
+  // The spread is now worked out once, from everything the plate holds, and the filter
+  // only decides which of those marks are drawn. A mark that survives a filter keeps the
+  // exact place it had, and its transmission keeps its own place in its cycle instead of
+  // restarting. Nothing about the plate moves except what the reader asked to change.
+  const allClusters = useMemo(() => {
     const groups = new Map();
-    marks.forEach((mark) => {
+    placedMarks.forEach((mark) => {
       const key = `${mark.lat},${mark.lng},${mark.type}`;
       if (!groups.has(key)) groups.set(key, []);
       groups.get(key).push(mark);
@@ -117,7 +134,12 @@ export default function RecordWorldMap({ lights = [], alive = false, tone = 'pap
       const name = mark.country || mark.region;
       return { ...mark, dx, dy, count: group.length, aria: `${name}: ${many}`, title: group.length > 1 ? `${name} · ${many}` : mark.title };
     });
-  }, [marks, picked?.id]);
+  }, [placedMarks, picked?.id]);
+
+  const clusters = useMemo(
+    () => (only ? allClusters.filter((c) => c.tone === only) : allClusters),
+    [allClusters, only],
+  );
 
   const counts = useMemo(() => {
     const c = { crisis: 0, solution: 0, action: 0, wire: 0, cartoon: 0 };
