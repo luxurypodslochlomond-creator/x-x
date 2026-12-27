@@ -17,17 +17,10 @@ import { base44 } from '@/api/base44Client';
 // `key` is the record's own name for the kind, because the signature is written by the
 // record's own function rather than by this screen. One rule, in one place, so the desk and
 // the custodian's room can never disagree about who may sign what.
-const TYPES = [
-  {
-    key: 'solution',
-    entity: 'ClimateSolution',
-    label: (r) => (r.entry_type === 'climate_crisis' ? 'Crisis' : 'Solution'),
-    title: (r) => r.title,
-    claim: (r) => r.summary,
-  },
-  { key: 'action', entity: 'ClimateAction', label: () => 'Action', title: (r) => r.title, claim: (r) => r.summary },
-  { key: 'news', entity: 'ClimateNews', label: () => 'Wire', title: (r) => r.headline, claim: (r) => r.what_changed },
-];
+// What is waiting comes from the record's own function, already narrowed to the entries that
+// carry no name. This screen used to download every published entry and sort them out in the
+// browser, which on a phone at a workshop meant hundreds of rows to find a few dozen — work
+// nobody is paid for, spent before a single entry has been read.
 
 export default function SignUnsignedEntries({ onSigned }) {
   const [queue, setQueue] = useState(null);
@@ -35,18 +28,27 @@ export default function SignUnsignedEntries({ onSigned }) {
   const [busy, setBusy] = useState(false);
   const [signed, setSigned] = useState(0);
   const [left, setLeft] = useState(0);
+  // Set only when the record refuses a signature because somebody else's is already on the
+  // entry — said out loud, because a tap that quietly does nothing is the worst answer.
+  const [already, setAlready] = useState('');
+  const [failed, setFailed] = useState(false);
 
   const load = async () => {
-    const found = [];
-    for (const t of TYPES) {
-      const page = await base44.entities[t.entity].filter({ status: 'published' }, { limit: 200, sort: '-created_date' });
-      for (const r of page.items || []) {
-        if (!(r.editor || '').trim()) found.push({ type: t, rec: r });
-      }
+    try {
+      const { data } = await base44.functions.invoke('climateKeeperRoom', { action: 'unsigned' });
+      if (!data || data.error) throw new Error(data?.error || 'The list did not come back');
+      setQueue(data.rows || []);
+      setFailed(false);
+    } catch {
+      // A list that could not be fetched is not a list that is finished. Saying "every entry
+      // carries a name" here would be the one lie this screen can tell, and the easiest to
+      // believe.
+      setQueue([]);
+      setFailed(true);
     }
-    setQueue(found);
     setSigned(0);
     setLeft(0);
+    setAlready('');
   };
 
   useEffect(() => {
@@ -73,17 +75,20 @@ export default function SignUnsignedEntries({ onSigned }) {
   const put = async (write) => {
     if (!current) return;
     setBusy(true);
+    setAlready('');
     try {
       if (write) {
         // Signed by the record, in the signer's own name — the same door the custodian's room
         // uses, so the name written here is the name on their line, not one typed into a box.
-        await base44.functions.invoke('climateKeeperRoom', {
+        // The record answers whether it took the name: if somebody's is already on the entry,
+        // it is left exactly as it was and this screen says whose it is.
+        const { data } = await base44.functions.invoke('climateKeeperRoom', {
           action: 'sign',
-          type: current.type.key,
-          id: current.rec.id,
-          isMine: true,
+          type: current.type,
+          id: current.id,
         });
-        setSigned((n) => n + 1);
+        if (data?.success) setSigned((n) => n + 1);
+        else if (data?.already) setAlready(data.already);
       } else {
         setLeft((n) => n + 1);
       }
@@ -103,9 +108,11 @@ export default function SignUnsignedEntries({ onSigned }) {
           Signing · done for now
         </p>
         <p className="text-[11px] font-mono leading-relaxed text-[#5a5246]">
-          {signed + left === 0
-            ? 'Every published entry carries a name. Nothing to sign.'
-            : `You signed ${signed} and left ${left} unsigned. What you left carries no name, and says so on the record.`}
+          {failed
+            ? 'The list of unsigned entries could not be fetched just now. Nothing was signed and nothing has changed — open the room again in a moment.'
+            : signed + left === 0
+              ? 'Every published entry carries a name. Nothing to sign.'
+              : `You signed ${signed} and left ${left} unsigned. What you left carries no name, and says so on the record.`}
         </p>
       </div>
     );
@@ -124,24 +131,24 @@ export default function SignUnsignedEntries({ onSigned }) {
 
       <div className="px-4 py-4">
         <p className="text-[9px] font-black font-mono uppercase tracking-[0.16em] text-[#8a8375]">
-          {current.type.label(current.rec)}
+          {current.label}
         </p>
         <p className="text-[15px] font-black leading-snug text-[#141210] mt-1" style={{ fontFamily: 'var(--font-display)' }}>
-          {current.type.title(current.rec)}
+          {current.title}
         </p>
-        <p className="text-[11.5px] font-mono leading-relaxed text-[#141210] mt-2">{current.type.claim(current.rec)}</p>
+        <p className="text-[11.5px] font-mono leading-relaxed text-[#141210] mt-2">{current.claim}</p>
 
         {/* The origin, right here, so the thing being signed can be opened before it is
             signed. A signature given without looking is the failure this whole screen exists
             to stop. */}
         <div className="mt-3 pt-3 border-t border-[#141210]/20">
           <p className="text-[9px] font-black font-mono uppercase tracking-[0.16em] text-[#8a8375]">
-            {current.rec.source_name || 'No origin named'}
-            {current.rec.verification ? ` · ${String(current.rec.verification).replace(/_/g, ' ')}` : ''}
+            {current.source_name || 'No origin named'}
+            {current.verification ? ` · ${String(current.verification).replace(/_/g, ' ')}` : ''}
           </p>
-          {current.rec.source_url ? (
+          {current.source_url ? (
             <a
-              href={current.rec.source_url}
+              href={current.source_url}
               target="_blank"
               rel="noopener noreferrer"
               className="text-[10px] font-mono text-[#b3261e] underline decoration-2 underline-offset-2 break-all"
@@ -177,6 +184,13 @@ export default function SignUnsignedEntries({ onSigned }) {
             Not mine · leave it
           </button>
         </div>
+
+        {already && (
+          <p className="mt-3 text-[10px] font-mono leading-relaxed text-[#b3261e]">
+            {already} had already put their name on this one. It was left exactly as it was, and
+            nothing of theirs was changed.
+          </p>
+        )}
       </div>
     </div>
   );

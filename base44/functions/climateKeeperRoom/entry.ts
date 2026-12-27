@@ -379,8 +379,37 @@ export default async function (req) {
       return Response.json({ isKeeper: true, name: who.name, rows });
     }
 
+    // ── ONLY WHAT IS WAITING, ASKED FOR ONCE ───────────────────────────────────────
+    // The signing screen used to pull every published entry into the custodian's phone and
+    // throw the signed ones away in the browser: hundreds of rows, over a workshop's wifi, to
+    // find thirty-four. It asks here instead and gets back only the unsigned ones — one call,
+    // and nothing on her handset that she is not being asked to look at.
+    if (action === 'unsigned') {
+      const pages = await Promise.all(SIGNABLE.map((type) =>
+        base44.asServiceRole.entities[KIND[type].entity].filter(
+          { status: 'published' },
+          { sort: '-created_date', limit: 200 }
+        )
+      ));
+      const rows = SIGNABLE.flatMap((type, i) =>
+        (pages[i]?.items || [])
+          .filter((r) => !String(r.editor || '').trim())
+          .map((r) => ({
+            type,
+            id: r.id,
+            label: type === 'news' ? 'Wire' : type === 'action' ? 'Action' : (r.entry_type === 'climate_crisis' ? 'Crisis' : 'Solution'),
+            title: TITLE(r),
+            claim: BODY(r),
+            source_name: r.source_name || '',
+            source_url: r.source_url || '',
+            verification: r.verification || '',
+          }))
+      );
+      return Response.json({ rows, count: rows.length });
+    }
+
     if (action === 'sign') {
-      const { type, id, isMine } = body;
+      const { type, id } = body;
       if (!SIGNABLE.includes(type) || !id) {
         return Response.json({ error: 'Missing type or id' }, { status: 400 });
       }
@@ -392,7 +421,19 @@ export default async function (req) {
       }
       if (!entry) return Response.json({ error: 'That entry is no longer here' }, { status: 404 });
 
-      const name = isMine ? who.name : '';
+      // ── A NAME IS NEVER TAKEN OFF AN ENTRY ──────────────────────────────────────
+      // This used to write whatever arrived, which meant a second custodian tapping sign on
+      // an entry that already carried a name took that name off it — two people in one room
+      // and the first of them silently un-signed. A name is only ever added to an entry that
+      // has none, and when one is already there the function says whose, rather than guessing
+      // or replacing. Nothing is cleared here: taking a signature off is an edit by hand, in
+      // daylight, and not something one tap can do to somebody else's work.
+      const onIt = String(entry.editor || '').trim();
+      if (onIt) return Response.json({ success: false, already: onIt });
+
+      const name = String(who.name || '').trim();
+      if (!name) return Response.json({ error: 'The record has no name for you to sign with' }, { status: 400 });
+
       await base44.asServiceRole.entities[KIND[type].entity].update(id, { editor: name });
       return Response.json({ success: true, editor: name });
     }

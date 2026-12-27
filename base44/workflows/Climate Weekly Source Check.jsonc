@@ -34,15 +34,29 @@
               "log": true
             }
           },
-          "then": "end",
+          "then": "open_the_links",
           "x-base44": {
             "title": "Check every source",
             "description": "Proposes origins \u00b7 never writes one"
+          }
+        }
+      },
+      {
+        "open_the_links": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "climateCheckLinks",
+            "args": {}
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Open every link",
+            "description": "Finds the dead ones \u00b7 reports, never replaces"
           }
         }
       }
     ]
   },
   "name": "Climate Weekly Source Check",
-  "description": "Once a week the record reads itself: every published entry is checked for a link to its origin, the machine goes looking for the ones that have none, and the finding is written into the keeper's log. It proposes and never writes a source, and it never changes an entry."
+  "description": "Once a week the record reads itself twice. First every published entry is checked for a link to its origin, and the machine goes looking for the ones which have none. Then every address the record prints is actually opened, and what came back is written down \u2014 so a source that has gone is found by us before a reader finds it. It proposes and never writes a source, it reports a dead link and never replaces it, and it never changes an entry."
 }
