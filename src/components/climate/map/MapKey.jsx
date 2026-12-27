@@ -1,12 +1,27 @@
 import React from 'react';
 import MapSignalMark from '@/components/climate/MapSignalMark';
 
+/* ── SIX FILTERS, AND TWO THINGS THAT ARE NOT FILTERS ────────────────────────────
+   Brian, 27 December: "you sure crisis solution action should be only ones need the rest
+   bro what am I missing?" He was feeling a real fault, and the fault was not the number of
+   filters.
+
+   Only 24 of the plate's 64 marks are the three doors — 11 crises, 10 solutions, 3 actions.
+   31 are drawings and nine are lines on the wire. So the drawings and the wire earn their
+   place: drop them and a reader stands in front of 64 marks with a way to sort 24 of them,
+   and half the plate has no door at all.
+
+   What did not belong in that row was the last two. A filter narrows the plate; "where it
+   was opened" and "where the harm is counted" replace it. One row carrying both was a row a
+   reader could not read, because two of the eight things in it were not the same kind of
+   thing as the other six. They stand on their own line now, named for what they are, and
+   the row above is only ever filters. */
 const KINDS = [
-  ['crisis', 'Crises'],
-  ['solution', 'Solutions'],
-  ['action', 'Actions'],
-  ['wire', 'Wire'],
-  ['cartoon', 'Cartoons'],
+  ['crisis', 'Crises', 'crises'],
+  ['solution', 'Solutions', 'solutions'],
+  ['action', 'Actions', 'actions'],
+  ['wire', 'Wire', 'wire entries'],
+  ['cartoon', 'Drawings', 'drawings'],
 ];
 
 /* ── TWO BUTTONS WERE WEARING THE SAME RED DOT ───────────────────────────────────
@@ -21,10 +36,6 @@ const KINDS = [
 function CountMark() {
   return (
     <svg aria-hidden="true" data-kind="crisis" viewBox="0 0 20 20" className="record-map-symbol" focusable="false">
-      {/* A ring and a pip, drawn in paper rather than in the crisis red: the tile beneath it
-          floods red when it is chosen, and a red ring on a red tile is no mark at all. Paper
-          reads on the black key at rest and on its own red when pressed, so the counted
-          figure stays a counted figure in both states. */}
       <circle cx="10" cy="10" r="7.2" fill="none" stroke="rgb(var(--record-paper))" strokeWidth="2" />
       <circle cx="10" cy="10" r="1.6" fill="rgb(var(--record-paper))" />
     </svg>
@@ -68,6 +79,7 @@ function AllMark() {
    has to say what the marks mean. */
 export default function MapKey({ mode, onMode, only, onOnly, counts, placed, total, lights, loading, isError, newestArrival, harmCountries }) {
   const showing = counts.crisis + counts.solution + counts.action + counts.wire + counts.cartoon;
+  const onlyWords = KINDS.find(([key]) => key === only)?.[2];
   const sentence = mode === 'harm'
     ? `${harmCountries} ${harmCountries === 1 ? 'country' : 'countries'} where the founder’s page counts a figure`
     : isError
@@ -77,7 +89,7 @@ export default function MapKey({ mode, onMode, only, onOnly, counts, placed, tot
       : mode === 'readership'
         ? `${lights.length} ${lights.length === 1 ? 'place' : 'places'} where an entry was opened`
         : only
-          ? `${placed} of ${showing} placed · ${only === 'cartoon' ? 'drawings' : only}`
+          ? `${placed} of ${showing} placed · ${onlyWords}`
           : showing < total
             ? `${placed} of ${total} entries placed`
             : `${placed} ${placed === 1 ? 'entry' : 'entries'} placed`;
@@ -101,7 +113,7 @@ export default function MapKey({ mode, onMode, only, onOnly, counts, placed, tot
           className="record-map-key-mode"
         >
           <AllMark />
-          <span className="record-map-key-word">Entries</span>
+          <span className="record-map-key-word">Every entry</span>
         </button>
         {KINDS.map(([key, label]) => (
           <button
@@ -118,6 +130,20 @@ export default function MapKey({ mode, onMode, only, onOnly, counts, placed, tot
             <span className="record-map-key-word">{label}</span>
           </button>
         ))}
+      </div>
+
+      {/* ── ANOTHER READING, ON ITS OWN LINE ────────────────────────────────────────
+          These two are not filters and the design now says so. Both replace the plate
+          rather than narrowing it, so neither can sit in a row of filters without teaching
+          a reader that the row means one thing when it means two. */}
+      <div className="record-map-key-readings" role="group" aria-label="Another reading of the same world">
+        <span className="record-map-key-readings-label">Another reading</span>
+        {/* ── "READINGS" WAS THE LAST TAROT WORD ON THE RECORD ────────────────────
+            Brian, 27 November: "in map etc 'readings' does that sound a bit tarot card to
+            you bro?" It does. A reading is what a fortune-teller gives you; this is a count
+            of times an entry was opened, and the plate says so plainly underneath. The
+            stored value and the mode's own name are untouched — only the word a reader
+            sees has changed. */}
         <button
           type="button"
           data-kind="reader"
@@ -125,22 +151,9 @@ export default function MapKey({ mode, onMode, only, onOnly, counts, placed, tot
           aria-label="Where it was opened"
           title="Where it was opened"
           onClick={() => { onMode(mode === 'readership' ? 'entries' : 'readership'); onOnly(null); }}
-          className="record-map-key-kind record-map-key-reader"
         >
           <LampMark />
-          <span className="record-map-key-word">Where it was opened</span>
-          {/* ── "READINGS" WAS THE LAST TAROT WORD ON THE RECORD ────────────────────
-              Brian, 27 November: "in map etc 'readings' does that sound a bit tarot card to
-              you bro?" It does. A reading is what a fortune-teller gives you; this is a count
-              of times an entry was opened, and the plate says so plainly underneath. The
-              stored value and the mode's own name are untouched — only the word a reader
-              sees has changed. */}
-          {/* ── AND "TIMES OPENED" STILL SOUNDED LIKE A SCOREBOARD ──────────────────
-              Brian, 27 November, one line later: "sure times opened right bro sounds like
-              counting and social media extraction". Right again, and it is the same fault
-              one layer down: a heading built round a number reads as a metric, and a metric
-              is what a platform takes off people. The subject of this layer was never the
-              number — it is the place. So the place leads now, and the count follows it. */}
+          Where it was opened
         </button>
         {/* ── THE THIRD READING, ON THE SAME PLATE ────────────────────────────────
             The founder's figures had a world of their own under this one, which made the
@@ -154,10 +167,9 @@ export default function MapKey({ mode, onMode, only, onOnly, counts, placed, tot
           aria-label="Where the harm is counted"
           title="Where the harm is counted"
           onClick={() => { onMode(mode === 'harm' ? 'entries' : 'harm'); onOnly(null); }}
-          className="record-map-key-kind record-map-key-reader"
         >
           <CountMark />
-          <span className="record-map-key-word">Where the harm is counted</span>
+          Where the harm is counted
         </button>
       </div>
     </div>

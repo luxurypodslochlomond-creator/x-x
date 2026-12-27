@@ -237,7 +237,7 @@ export default function WorldPlate({ marks = [], lights = [], selectedId, onSele
           happened, slowly and out of step with its neighbours, so the plate reads as a
           record talking rather than a pinboard being looked at. Rings on the compositor
           only: nothing here re-renders, and nothing here is a claim. */}
-      {marks.map((m, i) => {
+      {marks.map((m) => {
         const { left, top } = projectPct(m.lat, m.lng);
         const t = MARKS[m.tone] || MARKS.solution;
         const fill = (tone === 'ink' && MARKS_ON_PAINT[m.tone]) || t.fill;
@@ -254,7 +254,10 @@ export default function WorldPlate({ marks = [], lights = [], selectedId, onSele
           >
             <span
               className="record-transmit"
-              style={{ borderColor: fill, animationDelay: `${(i % 11) * -1.3}s` }}
+              /* The phase is stamped on the mark, never taken from its place in the list
+                 being drawn: a filtered list would renumber every survivor and set every
+                 ring off at once. See the note where it is set, in RecordWorldMap. */
+              style={{ borderColor: fill, animationDelay: `${((m.phase ?? 0) % 11) * -1.3}s` }}
             />
           </span>
         );

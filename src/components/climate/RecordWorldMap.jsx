@@ -82,8 +82,16 @@ export default function RecordWorldMap({ lights = [], alive = false, tone = 'pap
       return base ? { ...e, lat: base[0], lng: base[1] } : null;
     })
     .filter(Boolean)
-    .map((entry) => ({
+    .map((entry, i) => ({
       ...entry, tone: entry.type,
+      // ── EVERY MARK KEEPS ITS OWN PLACE IN THE CYCLE ───────────────────────────
+      // The transmissions are rings that pulse out of step with each other, and the step
+      // was worked out from a mark's position in the list that had already been filtered.
+      // So pressing "Crises" renumbered every survivor, every ring jumped to a different
+      // point in its pulse at once, and the plate flickered — which is half of what the
+      // judder was. The number is stamped on the mark here, once, from the whole plate,
+      // and a filter can no longer renumber anything.
+      phase: i,
       aria: `${entry.country || entry.region}: ${entry.title}`,
     })), [entries]);
 
@@ -124,7 +132,14 @@ export default function RecordWorldMap({ lights = [], alive = false, tone = 'pap
     });
     const at = new Map();
     return [...groups.values()].map((group) => {
-      const mark = group.find((entry) => entry.id === picked?.id) || group[0];
+      // ── AND PRESSING A MARK NO LONGER REBUILDS THE WORLD ──────────────────────
+      // This used to pick whichever entry in the group was selected as the group's
+      // representative, which put `picked` in the dependencies of the whole plate — so
+      // every press of a mark rebuilt all sixty-four of them. The representative is the
+      // first entry now, which changes nothing a reader sees: a group is one kind in one
+      // place, so its colour and its position were already fixed, and the line that opens
+      // when a mark is pressed reads the pressed entry itself, not this label.
+      const mark = group[0];
       const place = `${mark.lat},${mark.lng}`;
       const index = at.get(place) || 0;
       at.set(place, index + 1);
@@ -134,7 +149,7 @@ export default function RecordWorldMap({ lights = [], alive = false, tone = 'pap
       const name = mark.country || mark.region;
       return { ...mark, dx, dy, count: group.length, aria: `${name}: ${many}`, title: group.length > 1 ? `${name} · ${many}` : mark.title };
     });
-  }, [placedMarks, picked?.id]);
+  }, [placedMarks]);
 
   const clusters = useMemo(
     () => (only ? allClusters.filter((c) => c.tone === only) : allClusters),

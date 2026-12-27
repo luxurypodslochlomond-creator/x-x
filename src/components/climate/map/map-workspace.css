@@ -76,7 +76,38 @@
 .record-unified-map .record-map-key .record-map-key-kind[aria-pressed="true"] { opacity: 1; color: var(--map-signal); box-shadow: inset 0 -2px var(--map-signal); }
 .record-unified-map .record-map-key .record-map-key-mode[aria-pressed="true"] { box-shadow: inset 0 -2px rgb(var(--record-paper)); }
 .record-unified-map .record-map-key [data-kind="reader"] { --map-signal: rgb(var(--record-map-reader-lit)); }
-.record-unified-map .record-map-key .record-map-key-reader { border-left: 1px solid rgb(var(--record-paper) / .25); margin-left: .35rem; padding-left: .7rem; }
+/* ── ONE ROW WAS CARRYING TWO DIFFERENT QUESTIONS ────────────────────────────────
+   Brian, 27 December: "the bar feels old on mobile... you sure crisis solution action
+   should be only ones need the rest bro what am I missing?" Two faults in one sentence,
+   and only one of them is about size.
+
+   The size one: eight identical boxes in a row is the grammar of a segmented control, and
+   two of those eight were not filters at all. A filter narrows the plate; "where it was
+   opened" and "where the harm is counted" replace it. So a reader could not read the row
+   at a glance, because two of its eight things were not the same kind of thing as the
+   other six — which is why it felt like an old toolbar rather than a legend.
+
+   They stand on their own line now, under a rule, named for what they are. Nothing is
+   hidden and nothing is demoted into a menu: the plate still holds all three readings. */
+.record-unified-map .record-map-key-readings {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .6rem;
+  margin-top: .45rem; padding-top: .45rem;
+  border-top: 1px solid rgb(var(--record-paper) / .18);
+}
+.record-unified-map .record-map-key-readings-label {
+  font-family: var(--font-record-ui); font-size: .75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .14em; color: rgb(var(--record-paper) / .55);
+}
+.record-unified-map .record-map-key-readings button {
+  display: inline-flex; align-items: center; gap: .4rem; min-height: 40px; padding: 0;
+  border: 0; border-bottom: 1px solid rgb(var(--record-paper) / .3); background: transparent;
+  font-family: var(--font-record-ui); font-size: .8125rem; font-weight: 600;
+  letter-spacing: 0; text-transform: none;
+  color: rgb(var(--record-paper) / .8); cursor: pointer;
+}
+.record-unified-map .record-map-key-readings button[aria-pressed="true"] {
+  color: var(--map-signal); border-bottom-color: var(--map-signal);
+}
 .record-unified-map .record-map-key :is(.record-map-key-symbol, .record-map-symbol--lamp) { width: 18px; height: 18px; flex: none; }
 
 /* ── THE CAPTION UNDER THE PLATE ─────────────────────────────────────────────────
@@ -263,60 +294,51 @@
   .record-unified-map .record-map-key-keys::-webkit-scrollbar { display: none; }
   .record-unified-map .record-map-key :is(.record-map-key-mode, .record-map-key-kind) { flex: 0 0 auto; }
 
-  /* ── THE BAR OF MARKS ────────────────────────────────────────────────────────
-     Brian, 27 December: "on a coolasfuck bar with custom mark bro so no need for judder
-     and waste of space?" Yes — and the reason is better than the space. In the hand the
-     words were doing the work and the marks were decoration beside them, so eight filters
-     needed eight words, and eight words need more width than a palm has: half the plate's
-     readings sat past the edge of the scroller where nobody would find them.
+  /* ── WORDS, NOT TILES ────────────────────────────────────────────────────────
+     The tiles were the old part, and the reason is not taste. At 22px a red disc, a green
+     disc, a blue diamond, a paper page and a ring are five shapes a thumb cannot tell
+     apart, so the row had to be learned before it could be used. A word at thirteen pixels
+     is read. That is the whole of the argument.
 
-     On a phone the marks lead now. Each filter is a tile of its own size, the record's own
-     drawing in the record's own pigment, all eight visible at once with nothing to scroll
-     for. The words are not gone — each tile still carries its name for a screen reader and
-     as its title — and a desk still prints them, because a desk has the room to teach the
-     marks and a legend belongs where it can be read. What a thumb loses is a label beside
-     a drawing it already meets on the plate, in the same colour, meaning the same thing.
+     What keeps it the record's own hand rather than a menu: every word is set in its own
+     pigment, and the chosen one is flooded with that pigment and set in ink. The palette
+     does the telling, and nothing is explained.
 
-     The tile is a fixed forty-four pixels, so the bar cannot change height and the plate
-     cannot move under a press.
+     Two smaller rules, both learned from the judder. The weight never changes between
+     states, because a heavier word is a wider word, and a row that re-wraps on a press is
+     the same fault in a smaller place. And the row wraps instead of sliding, so no filter
+     sits past the edge of the screen where a thumb would never find it — which is what the
+     sliced-off tile at the right of the old bar actually was.
 
-     And the bar is a paintbox, not a set of buttons. Every tile carries its pigment as a
-     faint chip and every mark carries its own light, the way the marks do on the plate
-     underneath — so the row reads as the same hand at the same scale. The chosen tile is
-     then flooded with its whole colour: press Crises and that corner of the bar burns red,
-     press the drawings and it goes to paper. Nothing is written and nothing is explained;
-     the reader sees the plate's own ink arrive under their thumb, which is the one thing a
-     ring drawn inside a tile can never say. */
+     The caption above holds the height of two lines in every state, because the plate is
+     underneath it: a sentence that loses a line lifts the world by twenty pixels, and that
+     is the other half of what "judder" meant. */
   .record-unified-map .record-map-key .record-map-key-mode { --map-signal: rgb(var(--record-paper)); }
-  .record-unified-map .record-map-key-keys { gap: .12rem; }
-  .record-unified-map .record-map-key :is(.record-map-key-mode, .record-map-key-kind) {
-    width: 44px; min-width: 44px; height: 44px; min-height: 44px;
-    justify-content: center; gap: 0; padding-inline: 0;
+  .record-unified-map .record-map-key .record-map-key-count { min-height: 2.7rem; }
+  .record-unified-map .record-map-key-keys {
+    flex-wrap: wrap; overflow: visible;
+    width: auto; margin-inline: 0; padding-inline: 0;
+    gap: .1rem .55rem;
   }
-  .record-unified-map .record-map-key .record-map-key-word { display: none; }
-  .record-unified-map .record-map-key :is(.record-map-key-mode, .record-map-key-kind) :is(.record-map-symbol, .record-map-key-symbol, .record-map-symbol--lamp) {
-    width: 22px; height: 22px;
-  }
-  /* A tile at rest: outlined in its own pigment, its mark lit from inside. An outline rather
-     than a chip, because the base rule holds an unpressed tile at three-fifths strength and a
-     six-per-cent wash at three-fifths is nothing at all on black. An outline keeps its edge
-     and still reads as a swatch waiting to be filled. */
   .record-unified-map .record-map-key :is(.record-map-key-mode, .record-map-key-kind) {
-    box-shadow: inset 0 0 0 1px var(--map-signal);
+    flex: 0 0 auto; min-height: 36px; padding: 0 .5rem; border-radius: 2px;
+    justify-content: center; gap: 0;
+    color: var(--map-signal); opacity: .8; box-shadow: none;
   }
   .record-unified-map .record-map-key :is(.record-map-key-mode, .record-map-key-kind) :is(.record-map-symbol, .record-map-key-symbol, .record-map-symbol--lamp) {
-    filter: drop-shadow(0 0 6px var(--map-signal));
+    display: none;
   }
-  /* The chosen tile: the whole pigment, the mark at rest inside it, a printed edge. */
   .record-unified-map .record-map-key :is(.record-map-key-mode, .record-map-key-kind)[aria-pressed="true"] {
-    opacity: 1;
-    background: var(--map-signal);
-    box-shadow: 0 0 0 1px rgb(var(--record-ink) / .45);
+    opacity: 1; color: rgb(var(--record-ink)); background: var(--map-signal); box-shadow: none;
   }
-  .record-unified-map .record-map-key :is(.record-map-key-mode, .record-map-key-kind)[aria-pressed="true"] :is(.record-map-symbol, .record-map-key-symbol, .record-map-symbol--lamp) {
-    filter: none;
+  .record-unified-map .record-map-key-readings button { min-height: 36px; }
+  /* In the hand the two readings are words as well, for the same reason: their colour is
+     the cue, and a ring at eighteen pixels beside a sentence is one more small shape to
+     work out. A desk keeps the marks, because a desk has the room to teach them. */
+  .record-unified-map .record-map-key-readings button :is(.record-map-symbol, .record-map-key-symbol, .record-map-symbol--lamp) {
+    display: none;
   }
-  .record-unified-map .record-map-key .record-map-key-reader { border-left: 0; margin-left: 0; padding-left: 0; }
+  .record-unified-map .record-map-key { padding-bottom: .5rem; }
 }
 
 @media print { .record-map-artwork-door, .record-map-artwork { display: none !important; } }
