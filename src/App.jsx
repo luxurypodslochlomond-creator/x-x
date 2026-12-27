@@ -225,6 +225,10 @@ const RoadrunnerTrucksPage = React.lazy(() => import('./pages/RoadrunnerTrucks')
 // The readings: Sam's third note, built with no feed and no tracker — the driver types the
 // numbers he owns and the book does the sums.
 const RoadrunnerReadingsPage = React.lazy(() => import('./pages/RoadrunnerReadings'));
+// ── THE DIGESTION ──
+// The one room that reads the sheet, the book, the wagon and the readings together. No model, no
+// guess: arithmetic on what he already wrote, with the working printed above the answer.
+const RoadrunnerDigestionPage = React.lazy(() => import('./pages/RoadrunnerDigestion'));
 // ── THE READING END OF THE DRIVERS' PAGE ────────────────────────────────────
 // A case could be sent in from a phone and it landed in a private table that nothing ever
 // opened. This is the keeper's side: what came in, in the driver's words, with the book's
@@ -889,6 +893,11 @@ const AuthenticatedApp = () => {
       {/* The readings live in the same room as the sheet for the same reason: they are the
           book's own work, not a sixth door on a rail that only fits five in a handset. */}
       <Route path="/roadrunner/readings" element={<RoadrunnerShell current="readings"><RoadrunnerReadingsPage /></RoadrunnerShell>} />
+      {/* ── THE WHOLE BOOK, READ TOGETHER ───────────────────────────────────────
+          Reached from the band on the sheet and from its own address. Not a door on the rail:
+          the rail is seven rooms a man works in, and this is the reading of all of them. */}
+      <Route path="/roadrunner/digestion" element={<RoadrunnerShell current="digestion"><RoadrunnerDigestionPage /></RoadrunnerShell>} />
+      <Route path="/digest" element={<Navigate to="/roadrunner/digestion" replace />} />
       {/* ── WHAT CAME IN ────────────────────────────────────────────────────────
           The drivers' page could send a case and nothing ever read it back. This is the
           keeper's side of that conversation, behind the admin door because the table behind

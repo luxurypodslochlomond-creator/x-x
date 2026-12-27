@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { RR } from '@/components/roadrunner/roadrunnerBrand';
 import { condensed, mono } from '@/components/roadrunner/roadrunnerUi';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
@@ -149,6 +150,29 @@ export default function NothingMissed({ jobs = [], podIds, onOpen, narrow }) {
           )}
         </>
       )}
+
+      {/* ── AND THE WHOLE BOOK, READ TOGETHER ────────────────────────────────
+          This band sees the sheet and nothing else, which is exactly as far as it should go: a
+          paper that has stopped is a fact about a job. The money it is holding up, the date that
+          will take the motor off the road and the customer who owes on three tickets at once are
+          facts about the whole book, and they are read in one room. One line, so the door is
+          found without the band turning into a menu. */}
+      <Link
+        to="/roadrunner/digestion"
+        style={{
+          ...mono,
+          display: 'block',
+          padding: '8px 0 9px',
+          borderTop: `1px solid rgba(245,242,234,0.07)`,
+          fontSize: 9.5,
+          letterSpacing: '0.14em',
+          textTransform: 'uppercase',
+          color: 'rgba(245,242,234,0.45)',
+          textDecoration: 'none',
+        }}
+      >
+        {t('the digestion')} →
+      </Link>
     </div>
   );
 }
