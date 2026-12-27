@@ -1,4 +1,6 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { readCounts, ROOMS } from '@/components/climate/RecordRoomsBand';
 
 // ── THE WORLD, BEFORE US ───────────────────────────────────────────────────────
 // The page was a row of claims about itself: we are the Commons, we are connected, we are
@@ -12,9 +14,37 @@ import React from 'react';
 // of joining the page up — every section after it is an answer to a line in it: who keeps
 // it, how it connects, how it is checked, and what it refuses to take.
 //
-// Kept short on purpose. Three sentences and a list of four refusals will hold a reader;
-// a paragraph explaining why the paragraph is important will not.
+// ── AND THEN IT HANDS YOU THE THING ITSELF ─────────────────────────────────────
+// Brian, 27 December, at two in the morning: "still doesn't feel like focusing on crisis
+// and actions and solutions and still feels like too much to me."
+// He was right, and it was not a styling fault. A visitor read a thousand words about a
+// record of crises, solutions and actions and was never shown one, and never given a way
+// in except the nav above them. So the last thing in this band is not a claim, it is the
+// three rooms with their real counts, each one a door. The figures are read by the same
+// function the record's own room band reads, so this line can never disagree with the page
+// it opens.
+//
+// The numbers are never shown as a guess: until the counts arrive the rooms are named
+// without them. A page about honesty does not print "0 crises" while it is still asking.
+function RoomLink({ room, count }) {
+  return (
+    <Link to={room.to}>
+      {count != null ? `${count} ${room.label.toLowerCase()}` : `the ${room.label.toLowerCase()}`}
+    </Link>
+  );
+}
+
 export default function XEqualsXTheSituation() {
+  const [counts, setCounts] = useState({});
+
+  useEffect(() => {
+    let live = true;
+    readCounts().then((value) => { if (live) setCounts(value || {}); });
+    return () => { live = false; };
+  }, []);
+
+  const [crisis, solution, actions] = ROOMS;
+
   return (
     <section id="the-situation" className="covenant-collective" aria-labelledby="the-situation-heading">
       <div className="covenant-collective-inner">
@@ -25,6 +55,12 @@ export default function XEqualsXTheSituation() {
           <p>The ice is going. The water is rising. The heat is killing people.</p>
           <p>Some of what is being done about it works, and can be copied. Some of it is being held back by people who profit from the delay.</p>
           <p className="covenant-collective-call"><strong>All of it is kept here.</strong> The harm, the fixes, the people already doing them. Dated, sourced, signed by a person. Nothing for sale. Nothing ranked.</p>
+          <p>
+            <strong>
+              <RoomLink room={crisis} count={counts.climate_crisis} /> · <RoomLink room={solution} count={counts.solution} /> · <RoomLink room={actions} count={counts.actions} />
+            </strong>{' '}
+            Open any of them.
+          </p>
         </div>
       </div>
     </section>

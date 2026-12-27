@@ -17,16 +17,21 @@ import '@/components/climate/record-rooms-band.css';
 // which turned the record's backbone into three website tabs with subtitles — the "hints all
 // over place" of 10 December. The mark says what the room holds; the ink says which room it
 // is. A reader who wants the sentence gets it on the room itself, where there is room for it.
-const ROOMS = [
-  { key: 'climate_crisis', kind: 'crisis', label: 'Crises', Mark: RoomMarkCrisis },
-  { key: 'solution', kind: 'solution', label: 'Solutions', Mark: RoomMarkSolution },
-  { key: 'actions', kind: 'action', label: 'Actions', Mark: RoomMarkAction },
+// The room is selected by the query the Commons already reads, then the page is walked to
+// the room itself. Without the query the door only scrolled: the room was never chosen, so
+// the record opened on "all" and the door named a room it had not opened.
+// The address lives on the room rather than being built inside the render, so the one line
+// on x = x that offers the three rooms opens exactly the doors this band opens.
+export const ROOMS = [
+  { key: 'climate_crisis', kind: 'crisis', label: 'Crises', Mark: RoomMarkCrisis, to: '/TogetherChangeClimate?room=climate_crisis#record-room-climate_crisis' },
+  { key: 'solution', kind: 'solution', label: 'Solutions', Mark: RoomMarkSolution, to: '/TogetherChangeClimate?room=solution#record-room-solution' },
+  { key: 'actions', kind: 'action', label: 'Actions', Mark: RoomMarkAction, to: '/TogetherChangeClimate?room=actions#record-room-actions' },
 ];
 
 // One read per visit, shared by every page: the counts are the record's own, taken the way
 // the front page takes them, so the band can never disagree with the page it points at.
 let countsRequest = null;
-function readCounts() {
+export function readCounts() {
   if (!countsRequest) {
     const count = (entity, query) => base44.entities[entity].count(query).catch(() => null);
     countsRequest = Promise.all([
@@ -85,12 +90,7 @@ export default function RecordRoomsBand() {
 
   return (
     <nav aria-label="The three rooms of the record" className="record-rooms-band">
-      {ROOMS.map(({ key, kind, label, Mark }) => {
-        // The room is selected by the query the Commons already reads, then the page is
-        // walked to the room itself. Without the query the door only scrolled: the room was
-        // never chosen, so the record opened on "all" and the door named a room it had not
-        // opened.
-        const to = `/TogetherChangeClimate?room=${key}#record-room-${key}`;
+      {ROOMS.map(({ key, kind, label, Mark, to }) => {
         return (
           <Link key={key} to={to} {...door(to)} className="record-rooms-room" data-record-kind={kind}>
             {/* ── THE ROOM'S OWN MASS, ON A PHONE TOO ──────────────────────────────
