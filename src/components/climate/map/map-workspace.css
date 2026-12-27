@@ -342,6 +342,14 @@
   .record-unified-map .record-map-key :is(.record-map-key-mode, .record-map-key-kind)[aria-pressed="true"] {
     opacity: 1; background: transparent; box-shadow: inset 0 -3px var(--map-signal);
   }
+  /* ── THE LABEL WAS LABELLING ONE BUTTON ──────────────────────────────────────
+     "ANOTHER READING" sat inline with the first of the two, so on a phone it read as a
+     name for that one thing rather than a heading over both — and it pushed the second
+     onto a line of its own, which made two readings look like a list of three. On the
+     hand the heading takes its own line; underneath it the two phrases fit side by side
+     with room to spare, which is the pair they always were. */
+  .record-unified-map .record-map-key-readings { gap: .1rem .6rem; }
+  .record-unified-map .record-map-key-readings-label { flex: 0 0 100%; }
   .record-unified-map .record-map-key-readings button { min-height: 36px; }
   /* In the hand the two readings are words as well, for the same reason: their colour is
      the cue, and a ring at eighteen pixels beside a sentence is one more small shape to
