@@ -4,6 +4,13 @@ import { useSearchParams } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import ClimateRecordShell from '@/components/climate/ClimateRecordShell';
 const DecideQueue = lazy(() => import('@/components/climate/DecideQueue'));
+// ── THE SIGNATURES BELONG IN THIS ROOM, NOT IN THE BUILDING'S ─────────────────
+// The queue that writes a name onto an unsigned entry existed, and its only door was the
+// app's own admin screen — so a custodian holding the record's keys, but not the building's,
+// could not sign the entries she is the custodian of. It asks the record who you are
+// (`climateKeeperRoom` → whoami) and signs in that name; it was always built for this room
+// and was simply never carried into it.
+const SignUnsignedEntries = lazy(() => import('@/components/admin/SignUnsignedEntries'));
 const ClimateChecking = lazy(() => import('@/pages/ClimateChecking'));
 const GuestList = lazy(() => import('@/components/climate/keeper/GuestList'));
 // The wall's join lives in the room now, not on an address of its own.
@@ -211,6 +218,10 @@ export default function ClimateKeeperRoom() {
               as finished by the page that chose not to draw it. */}
           <div className="room-work-panel mt-3" key={refreshIndex}>
             <Suspense fallback={<p role="status" className="py-6 text-sm text-record-muted">Opening this part of the console…</p>}>
+            {/* Signing comes first: it is the one job in this room that finishes the record
+                rather than deciding what goes into it, and thirty-four entries carrying no
+                name is the largest thing standing between this record and a host. */}
+            {activeView === 'decide' && who.isKeeper && <SignUnsignedEntries onSigned={count} />}
             {activeView === 'decide' && who.isKeeper && <DecideQueue plain onChange={count} />}
             {activeView === 'check' && <ClimateChecking plain onChange={count} />}
             {activeView === 'people' && who.isKeeper && <GuestList onChange={count} />}
