@@ -186,7 +186,7 @@ export default function SubjectPickerSheet({ open, onClose, subjects = [], total
         </div>
         {plate}
         <p className="border-t border-record-ink/20 pt-2 text-[11px] leading-snug text-record-muted">
-          {items.length} subjects on the record · press a mark to read why it is on the record
+          {subjects.length} {subjects.length === 1 ? 'subject' : 'subjects'} on the record · press a mark to read why it is on the record
         </p>
       </section>
     );
@@ -224,7 +224,7 @@ export default function SubjectPickerSheet({ open, onClose, subjects = [], total
           {plate}
 
           <p className="shrink-0 border-t border-record-ink/20 pt-2 text-[11px] leading-snug text-record-muted">
-            {items.length} subjects on the record · press a mark to read why it is on the record
+            {subjects.length} {subjects.length === 1 ? 'subject' : 'subjects'} on the record · press a mark to read why it is on the record
           </p>
         </div>
       </div>
