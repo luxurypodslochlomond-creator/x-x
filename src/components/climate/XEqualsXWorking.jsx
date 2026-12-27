@@ -10,7 +10,8 @@ import XEqualsXDiscovery from '@/components/climate/XEqualsXDiscovery';
 import XEqualsXSignalBand from '@/components/climate/XEqualsXSignalBand';
 import XEqualsXCheck from '@/components/climate/XEqualsXCheck';
 import XEqualsXLimits from '@/components/climate/XEqualsXLimits';
-import XEqualsXTheMaths from '@/components/climate/XEqualsXTheMaths';
+// The maths moved out of this fold on 27 December: a worked example of what a repeated cut
+// does belongs in the reading order, not behind a summary a reader has to choose to open.
 
 export default function XEqualsXWorking() {
   const working = useRef(null);
@@ -35,7 +36,6 @@ export default function XEqualsXWorking() {
           <div className="covenant-hold-body">
             <XEqualsXOnRecord />
             <XEqualsXStand />
-            <XEqualsXTheMaths />
             <XEqualsXPromises />
             {/* ── THE THREE COMMITMENTS WERE PRINTED NOWHERE ──────────────────────────
                 Brian, 10 December: "you sure unified coolasfuck nothing missed bro".
