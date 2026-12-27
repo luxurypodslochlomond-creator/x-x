@@ -88,6 +88,14 @@ export default function RoadrunnerJobs() {
       setNotice('Where from, and where to? Those two are the job.');
       return;
     }
+    // A job with nobody on it has nobody to invoice, and the sheet says so at the moment it is
+    // written rather than at the end of the week when the ticket cannot be raised. Not applied
+    // when the sheet is written by the photograph itself: a picture taken at a gate must never be
+    // refused, or the man walks away believing the paper is in the book when it is not.
+    if (!override && !String(job.customer || '').trim()) {
+      setNotice('Who is it for? A job with nobody on it cannot be invoiced.');
+      return;
+    }
     setNotice('');
     setSaving(true);
     try {

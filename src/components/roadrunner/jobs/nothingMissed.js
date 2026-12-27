@@ -37,6 +37,14 @@ const daysSince = (value) => {
 // and has not moved; the quiet grey is money out and waiting, which is not the same as a fault.
 export const STOP_LAMP = {
   nothing: LAMP.red,
+  // ── THE TICK WITH NOTHING BEHIND IT ─────────────────────────────────────────
+  // A man can light POD on the sheet without a photograph ever being taken — a thumb on the way
+  // past, a paper he means to photograph later. Until now the register believed the tick, called
+  // the paper in, and told him the money was ready to ask for. That is the one lie this book
+  // cannot tell: a tick is a promise, and a promise with no picture behind it is the thing that
+  // costs a week's money when the customer asks to see the signature. Red, because it is the
+  // paper that does not exist.
+  bare: LAMP.red,
   held: LAMP.amber,
   owed: LAMP.amber,
   chasing: 'rgba(245,242,234,0.4)',
@@ -45,6 +53,7 @@ export const STOP_LAMP = {
 // What a man does about each one, in his own words — the sentence under the job number.
 export const STOP_WORDS = {
   nothing: 'no picture on this phone — the paper was never taken',
+  bare: 'marked in, and there is no picture on this phone to back it',
   held: 'the picture is here, and nothing has marked it in',
   owed: 'POD in, and no invoice has gone out',
   chasing: 'invoice out, and the money has not come',
@@ -52,14 +61,20 @@ export const STOP_WORDS = {
 
 // Oldest first, because the question a man asks at the end of a week is not "what is wrong" but
 // "what has been wrong longest", and the oldest stopped paper is the one costing him most.
-export const papersStopped = (jobs = [], podIds = new Set()) =>
-  jobs
+// `podIds` may arrive as null when the browser refused the photograph store altogether, and the
+// old line asked a null for its contents — which took the whole sheet down on any handset in
+// private mode. A register that cannot see the store now says what the ticks say and nothing
+// more, rather than crashing or accusing a man of not taking a paper he took.
+export const papersStopped = (jobs = [], podIds = null) => {
+  const known = podIds instanceof Set ? podIds : null;
+  return jobs
     .filter((job) => !job.invoice_paid)
     .map((job) => {
-      const picture = podIds.has(job.id);
+      const picture = known ? known.has(job.id) : null;
       const days = daysSince(job.date_accepted || job.created_date);
       let key = 'chasing';
-      if (!job.pod_returned) key = picture ? 'held' : 'nothing';
+      if (job.pod_returned && picture === false) key = 'bare';
+      else if (!job.pod_returned) key = picture === true ? 'held' : 'nothing';
       else if (!job.invoice_sent) key = 'owed';
       return { job, key, days };
     })
@@ -68,6 +83,7 @@ export const papersStopped = (jobs = [], podIds = new Set()) =>
       const right = b.days === null ? -1 : b.days;
       return right - left;
     });
+};
 
 export const stopCounts = (stopped = []) =>
   stopped.reduce(
@@ -75,5 +91,5 @@ export const stopCounts = (stopped = []) =>
       counts[item.key] = (counts[item.key] || 0) + 1;
       return counts;
     },
-    { nothing: 0, held: 0, owed: 0, chasing: 0 }
+    { nothing: 0, bare: 0, held: 0, owed: 0, chasing: 0 }
   );
