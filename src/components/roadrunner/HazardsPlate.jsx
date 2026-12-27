@@ -1,6 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
-import { HAZARDS, HAZARD_CLOSE, HAZARD_HEAD, HAZARD_KEEP } from '@/components/roadrunner/hazards';
+import { HAZARDS, HAZARD_CLOSE, HAZARD_HEAD } from '@/components/roadrunner/hazards';
 import { HAZARD_MARKS } from '@/components/roadrunner/HazardMarks';
 import { readTheBook } from '@/components/roadrunner/hazardBook';
 import HazardOnTheBook from '@/components/roadrunner/HazardOnTheBook';
@@ -70,7 +70,6 @@ export default function HazardsPlate() {
               >
                 <span className="rrf-hazard-tile-mark" aria-hidden="true"><Mark /></span>
                 <span className="rrf-hazard-tile-title">{t(hazard.title)}</span>
-                <span className="rrf-hazard-tile-short">{t(hazard.short)}</span>
                 <HazardOnTheBook row={view.rows[hazard.key] || null} />
               </button>
             </li>
@@ -100,16 +99,17 @@ export default function HazardsPlate() {
         </div>
       ) : null}
 
-      {/* Which book was read, and when, so the numbers on the tiles cannot be mistaken for a
-          general claim about the law: a reading of his own paperwork, taken just now, on this
-          phone, and nothing sent. */}
-      <p className="rrf-hazards-book">
-        {view.loads
-          ? t('read against {n} loads in this book, on this phone, just now. Nothing sent.', { n: view.loads })
-          : t('no loads in the book yet — the plate stands on its own.')}
+      {/* ── ONE LINE, NOT THREE ─────────────────────────────────────────────────
+          Brian, 27 December: "seems like lots of word to me still... simple bri simple mind
+          traffic lights". Three paragraphs of small print under a board of five tiles was the
+          last place on the yard still shaped like a manual. The count of loads stays, because
+          that is what makes this a reading of his own book rather than a poster; the honest
+          line about whose reading it is stays, because it is the one that matters. The rest
+          was the plate explaining itself, and the plate does not need to. */}
+      <p className="rrf-hazards-foot">
+        {view.loads ? `${t('read against {n} loads in this book, on this phone', { n: view.loads })}. ` : ''}
+        {t(HAZARD_CLOSE)}
       </p>
-      <p className="rrf-hazards-keep">{t(HAZARD_KEEP)}</p>
-      <p className="rrf-hazards-foot">{t(HAZARD_CLOSE)}</p>
     </section>
   );
 }

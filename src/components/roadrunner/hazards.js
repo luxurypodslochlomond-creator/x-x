@@ -112,7 +112,7 @@ export const HAZARDS = [
 // voice rather than in a legal footer nobody reads. A yard that tells a man the rules must
 // also tell him which of the two of them is signing, and it is not the yard.
 export const HAZARD_CLOSE =
-  'This is the yard’s reading of the rules, not a customs ruling. Your clearing agent signs it, not us. If we have one of these wrong, tell us and it gets changed.';
+  'Read from your own book on this phone: nothing typed in, nothing sent. Not a customs ruling — your clearing agent signs it, not us.';
 
 export const HAZARD_HEAD = 'what actually stops a wagon at a border, in plain words';
 

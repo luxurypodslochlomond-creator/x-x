@@ -240,6 +240,8 @@ const words = [
   'what gets asked for, not legal advice — the rules move. settle the set with whoever files your declarations.',
   'Every paper a border asks for, a lamp against each. Tap it when it is in the cab.',
   'the crossing',
+  'read against {n} loads in this book, on this phone',
+  'Read from your own book on this phone: nothing typed in, nothing sent. Not a customs ruling — your clearing agent signs it, not us.',
   'CMR note', 'three copies, signed twice',
   'MRN + declaration', 'the number the port reads',
   'T1 transit', 'going past the first country',
