@@ -146,7 +146,7 @@ export default function RoadrunnerTerms() {
       </p>
 
       <Link
-        to="/roadrunner"
+        to="/roadrunner/book"
         style={{
           display: 'inline-flex',
           alignItems: 'center',

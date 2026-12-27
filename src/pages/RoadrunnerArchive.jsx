@@ -93,7 +93,7 @@ export default function RoadrunnerArchive() {
         <RoadrunnerPageHead
           tone="paper"
           Mark={ArchiveMark}
-          title="the papers"
+          title="papers"
           standfirst="Every ticket, every paper, every version, exactly as it stood. Nothing is tidied up and nothing is thrown away."
         />
 
@@ -165,7 +165,7 @@ export default function RoadrunnerArchive() {
               {t('Every ticket you save lands here by itself, with the PODs clipped to it and every version it has been through. There is nothing to file twice.')}
             </p>
             <Link
-              to="/AdminRoadrunnerInvoices"
+              to="/roadrunner/book?new=1"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',

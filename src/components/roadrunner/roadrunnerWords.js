@@ -274,5 +274,14 @@ const words = [
   'Attestation', 'France, Germany, Austria, Italy',
   'ADR card', 'only if the load is classed',
   'Passport', 'the only thing at passport control',
+  'Roadrunner navigation', 'about Roadrunner', 'terms',
+  'jobs', 'invoices', 'wagons', 'overview',
+  'all your jobs', 'draft, sent, paid', 'tests and dates', 'what needs attention',
+  'Every job, its paperwork and progress.', 'no jobs yet',
+  'Add a job, or import one sent from another device.', 'import a job',
+  'Jobs, invoices, wagon dates and driving hours, read together. Every figure comes from your own records.',
+  'Add your first job to start seeing what needs attention.', 'open jobs',
+  'add a wagon in wagons', 'open this invoice',
+  'That job is not on this phone.', 'That invoice is not in this phone’s book.',
 ];
 export default words;

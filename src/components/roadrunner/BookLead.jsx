@@ -32,7 +32,7 @@ export default function BookLead({ narrow }) {
       <header className="rrf-room-heading" style={{ display: 'flex', gap: 11, marginBottom: 18 }}>
         <div aria-hidden style={{ width: 2, flexShrink: 0, background: RR.amber }} />
         <div>
-          <h1 style={{ margin: 0 }}><span style={{ fontSize: 23, color: RR.bone }}>{t('the book')}</span></h1>
+          <h1 style={{ margin: 0 }}><span style={{ fontSize: 23, color: RR.bone }}>{t('invoices')}</span></h1>
           <p className="rrf-room-standfirst" style={{ color: RR.dim }}>{t('every load you drove, priced — out as a pdf')}</p>
         </div>
       </header>

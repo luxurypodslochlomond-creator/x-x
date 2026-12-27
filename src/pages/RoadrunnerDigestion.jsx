@@ -72,8 +72,8 @@ export default function RoadrunnerDigestion() {
         <RoadrunnerPageHead
           Mark={PlateMark}
           tone="cab"
-          title="the digestion"
-          standfirst="Everything the book holds, read together, and the one thing to do first. No guesses — every line is arithmetic on what you already wrote."
+          title="overview"
+          standfirst="Jobs, invoices, wagon dates and driving hours, read together. Every figure comes from your own records."
         />
 
         {!reading ? (
@@ -180,8 +180,13 @@ export default function RoadrunnerDigestion() {
                 <div style={{ fontSize: 13, lineHeight: 1.6, color: RR.dim, marginTop: 5 }}>
                   {reading.read.jobs || reading.read.tickets
                     ? t('nothing is stuck: every ticket has been asked for and every paper has moved.')
-                    : t('write a job on the sheet and this page will start having something to say.')}
+                    : t('Add your first job to start seeing what needs attention.')}
                 </div>
+                {!reading.read.jobs && !reading.read.tickets ? (
+                  <Link to="/roadrunner/jobs" style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, color: RR.amber, fontSize: 14, fontWeight: 700 }}>
+                    {t('open jobs')} →
+                  </Link>
+                ) : null}
               </div>
             ) : null}
 

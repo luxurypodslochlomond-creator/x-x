@@ -30,7 +30,7 @@ export default function RoadrunnerNavigation({ current, placement }) {
   const here = YARD_DOORS.reduce((found, door, i) => (indexOf(door, i) > -1 ? i : found), -1);
 
   return (
-    <nav className={`rrf-yard-rail rrf-navigation-${placement}`} aria-label={t('the yard')} style={here > -1 ? { '--rr-door': here } : undefined}>
+    <nav className={`rrf-yard-rail rrf-navigation-${placement}`} aria-label={t('Roadrunner navigation')} style={here > -1 ? { '--rr-door': here } : undefined}>
       {placement === 'mobile' ? (
         <span className="rrf-dock-light" aria-hidden="true" style={here > -1 ? undefined : { opacity: 0 }} />
       ) : null}

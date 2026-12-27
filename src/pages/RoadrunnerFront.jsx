@@ -1,13 +1,11 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+
 import RoadrunnerPaintedCover from '@/components/roadrunner/RoadrunnerPaintedCover';
 import YardNext from '@/components/roadrunner/YardNext';
 import HazardsPlate from '@/components/roadrunner/HazardsPlate';
 import CrossingBand from '@/components/roadrunner/papers/CrossingBand';
 import RoadrunnerWave from '@/components/roadrunner/RoadrunnerWave';
-import { RR } from '@/components/roadrunner/roadrunnerBrand';
-import { mono } from '@/components/roadrunner/roadrunnerUi';
-import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
+
 
 // The yard is the painting, the reading of his own book, the papers, the hazards and the wave.
 //
@@ -18,7 +16,6 @@ import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguag
 // shows its working. A man who opens this in a layby gets told what to do before he is asked
 // to do anything.
 export default function RoadrunnerFront() {
-  const { t } = useRoadrunnerLanguage();
   return (
     <main className="rrf-painted-front">
       <RoadrunnerPaintedCover />
@@ -39,31 +36,6 @@ export default function RoadrunnerFront() {
           because it is the smallest thing in the product and the only part of it that
           leaves the screen — printed, stuck in a windscreen, waved at. */}
       <RoadrunnerWave />
-      {/* ── THE TWO PAGES THAT ARE ABOUT THE BOOK, NOT ABOUT THE WORK ──────────
-          The rail carries six rooms a man works in and nothing else, so the two pages where the
-          book talks about itself live here, at the foot of the yard — the page that gets sent to
-          somebody who has never seen any of this. Two words, one line, no menu. */}
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'center',
-          gap: 9,
-          padding: '0 16px 30px',
-          fontFamily: mono,
-          fontSize: 10,
-          letterSpacing: '0.16em',
-          textTransform: 'uppercase',
-        }}
-      >
-        <Link to="/RoadrunnerTerms" style={{ color: RR.muted, textDecoration: 'none' }}>
-          {t('our word')}
-        </Link>
-        <span style={{ color: RR.hair }} aria-hidden="true">·</span>
-        <Link to="/roadrunner/what-it-costs" style={{ color: RR.muted, textDecoration: 'none' }}>
-          {t('your say')}
-        </Link>
-      </div>
     </main>
   );
 }

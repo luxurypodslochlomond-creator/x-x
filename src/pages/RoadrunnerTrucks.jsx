@@ -71,7 +71,7 @@ export default function RoadrunnerTrucks() {
         <RoadrunnerPageHead
           tone="paper"
           Mark={GateMark}
-          title="the wagon"
+          title="wagons"
           standfirst="Every date that keeps a motor legal and earning — the test, the inspection, the calibration — with a lamp that goes amber at a month and red at a fortnight."
         />
 

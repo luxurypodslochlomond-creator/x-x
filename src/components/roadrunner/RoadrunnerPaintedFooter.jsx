@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
 // ── THE LID IS A LID ────────────────────────────────────────────────────────────
@@ -17,6 +18,10 @@ export default function RoadrunnerPaintedFooter({ card = false }) {
 
   return (
     <footer className="rrf-native-footer">
+      <nav className="rrf-footer-links" aria-label={t('about Roadrunner')}>
+        <Link to="/RoadrunnerTerms">{t('terms')}</Link>
+        <Link to="/roadrunner/what-it-costs">{t('your say')}</Link>
+      </nav>
       {card ? <p className="rrf-foot-private">{t('private to the haulier whose book it is')}</p> : null}
 
       {/* The name, lettered, with no bird beside it. A lid that says nothing at all reads as

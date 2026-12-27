@@ -39,7 +39,7 @@ export default function TakeInJob({ onTaken, tone = 'quiet' }) {
   return (
     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 9, flexWrap: 'wrap' }}>
       <SignButton size="sm" tone={tone} onClick={() => input.current?.click()} disabled={busy}>
-        {busy ? t('taking it in…') : t('take one in')}
+        {busy ? t('taking it in…') : t('import a job')}
       </SignButton>
       <input
         ref={input}

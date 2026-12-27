@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import RoadrunnerPageHead from '@/components/roadrunner/RoadrunnerPageHead';
 import SignButton from '@/components/roadrunner/SignButton';
 import useNarrow from '@/components/roadrunner/useNarrow';
@@ -32,6 +33,8 @@ import VoiceNotes from '@/components/roadrunner/VoiceNotes';
 export default function RoadrunnerJobs() {
   const { t } = useRoadrunnerLanguage();
   const narrow = useNarrow(760);
+  const { search } = useLocation();
+  const navigate = useNavigate();
   const [jobs, setJobs] = useState([]);
   // Which jobs actually have a photograph sitting on this handset. `null` means the browser
   // refused the store, and the register then says nothing at all rather than accusing a man of
@@ -51,8 +54,18 @@ export default function RoadrunnerJobs() {
   };
 
   useEffect(() => {
-    load().finally(() => setLoading(false));
-  }, []);
+    let active = true;
+    setLoading(true);
+    load().then(() => {
+      if (!active) return;
+      const id = new URLSearchParams(search).get('job');
+      if (!id) { setDraft(null); return; }
+      const [record] = book.RoadrunnerJob.filter({ id });
+      setDraft(record || null);
+      setNotice(record ? '' : 'That job is not on this phone.');
+    }).finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, [search]);
 
   const startNew = () => {
     setNotice('');
@@ -141,8 +154,8 @@ export default function RoadrunnerJobs() {
         <RoadrunnerPageHead
           Mark={LoadMark}
           tone="cab"
-          title="the job sheet"
-          standfirst="Every job accepted, on one sheet, with its own number and a lamp that says how far along it is."
+          title="jobs"
+          standfirst="Every job, its paperwork and progress."
         />
 
         {/* ── THE EASIEST WAY IN ──────────────────────────────────────────────
@@ -193,6 +206,7 @@ export default function RoadrunnerJobs() {
             onBack={() => {
               setDraft(null);
               setConfirming(false);
+              if (search) navigate('/roadrunner/jobs', { replace: true });
             }}
             onDelete={() => setConfirming(true)}
             saving={saving}
@@ -203,10 +217,10 @@ export default function RoadrunnerJobs() {
         ) : jobs.length === 0 ? (
           <>
             <div style={{ fontFamily: condensed, fontSize: narrow ? 23 : 20, fontWeight: 800, lineHeight: 1.25, letterSpacing: '-0.01em', maxWidth: '22ch' }}>
-              {t('no jobs on the sheet yet')}
+              {t('no jobs yet')}
             </div>
             <div style={{ fontSize: 13.5, lineHeight: 1.65, color: RR.dim, marginTop: 9, maxWidth: '34ch' }}>
-              {t('the first one takes its own number the moment you write it.')}
+              {t('Add a job, or import one sent from another device.')}
             </div>
             <div style={{ marginTop: 18, display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
               <SignButton tone="lit" onClick={startNew}>

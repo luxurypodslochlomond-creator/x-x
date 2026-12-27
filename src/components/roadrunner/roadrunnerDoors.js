@@ -43,17 +43,17 @@ import { BookMark, ArchiveMark, CrackMark, LoadMark, PlateMark, GateMark } from 
 // The names are one word each, because a door on a handset is a word and a mark, and a word a
 // man can read at a glance from the cab is worth more than a title that explains itself.
 export const YARD_DOORS = [
-  { key: 'jobs', label: 'today', gloss: 'what is on', to: '/roadrunner/jobs', Mark: LoadMark },
-  { key: 'book', label: 'book', gloss: 'what is owed', to: '/roadrunner/book', Mark: BookMark },
+  { key: 'jobs', label: 'jobs', gloss: 'all your jobs', to: '/roadrunner/jobs', Mark: LoadMark },
+  { key: 'book', label: 'invoices', gloss: 'draft, sent, paid', to: '/roadrunner/book', Mark: BookMark },
   { key: 'archive', label: 'papers', gloss: 'PODs, CMRs', to: '/RoadrunnerArchive', Mark: ArchiveMark },
   // ── THE MOTOR HAS ITS OWN DOOR NOW ──────────────────────────────────────────
   // James, 15 December, third note: tachograph records, truck and trailer maintenance,
   // compliance documents. That is not a job and it is not a ticket, so it is not hidden
   // inside either of them: a calibration date and an inspection are the things that take the
   // licence away, and a man should not have to go looking for them behind his paperwork.
-  { key: 'trucks', label: 'wagon', gloss: 'tacho, tests', to: '/roadrunner/trucks', Mark: GateMark },
+  { key: 'trucks', label: 'wagons', gloss: 'tests and dates', to: '/roadrunner/trucks', Mark: GateMark },
   { key: 'readings', label: 'hours', gloss: 'what stops you', to: '/roadrunner/readings', Mark: PlateMark },
-  { key: 'digestion', label: 'digest', gloss: 'the one thing', to: '/roadrunner/digestion', Mark: CrackMark },
+  { key: 'digestion', label: 'overview', gloss: 'what needs attention', to: '/roadrunner/digestion', Mark: CrackMark },
   // ── "THE RULES" AND "YOUR SAY" LEFT THE RAIL ────────────────────────────────
   // They were the book explaining itself, and a working rail does not carry a product's own
   // terms any more than a dashboard carries its manual. Both pages still stand — the terms at

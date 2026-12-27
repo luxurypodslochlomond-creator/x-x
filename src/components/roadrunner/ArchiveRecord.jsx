@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
 import { RR } from './roadrunnerBrand';
 import { condensed, mono } from './roadrunnerUi';
@@ -111,6 +112,9 @@ export default function ArchiveRecord({ invoice, revisions, narrow }) {
 
       {open ? (
         <div style={{ paddingBottom: 16 }}>
+          <Link to={`/roadrunner/book?invoice=${encodeURIComponent(invoice.id)}`} style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, marginBottom: 10, color: RR.birdEmber, fontSize: 13, fontWeight: 700 }}>
+            {t('open this invoice')} →
+          </Link>
           {jobs.length ? (
             <div style={{ marginBottom: 14 }}>
               <div style={{ fontFamily: mono, fontSize: 9, letterSpacing: '0.16em', textTransform: 'uppercase', color: labelInk, marginBottom: 7 }}>

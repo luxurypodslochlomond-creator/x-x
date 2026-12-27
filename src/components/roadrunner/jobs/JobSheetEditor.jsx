@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { RR, statusInk } from '@/components/roadrunner/roadrunnerSurface';
 import { condensed, field, label, mono } from '@/components/roadrunner/roadrunnerUi';
 import { book } from '@/components/roadrunner/bookStore';
@@ -133,7 +134,7 @@ export default function JobSheetEditor({ draft, onChange, onSave, onBack, onDele
           </select>
           {wagons.length === 0 ? (
             <span style={{ display: 'block', fontSize: 11.5, lineHeight: 1.5, color: RR.faint, marginTop: 5 }}>
-              {t('add a wagon on the yard page and it will be here')}
+              <Link to="/roadrunner/trucks" style={{ color: RR.amber, textDecoration: 'underline' }}>{t('add a wagon in wagons')}</Link>
             </span>
           ) : null}
         </label>

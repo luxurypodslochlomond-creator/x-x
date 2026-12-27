@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import BookDoorLink from '@/components/roadrunner/BookDoorLink';
 import { SkipMark } from '@/components/roadrunner/RoadrunnerMarks';
 import RoadrunnerDeck from '@/components/roadrunner/RoadrunnerDeck';
@@ -78,6 +79,8 @@ const keepVersion = async (before) => {
 
 export default function AdminRoadrunnerInvoices() {
   const { t } = useRoadrunnerLanguage();
+  const { search } = useLocation();
+  const navigate = useNavigate();
   const [invoices, setInvoices] = useState([]);
   const [loading, setLoading] = useState(true);
   const [draft, setDraft] = useState(null);
@@ -163,6 +166,22 @@ export default function AdminRoadrunnerInvoices() {
     });
   };
 
+  useEffect(() => {
+    if (loading) return;
+    const params = new URLSearchParams(search);
+    const id = params.get('invoice');
+    if (id) {
+      const [record] = book.RoadrunnerInvoice.filter({ id });
+      setDraft(record || null);
+      setNotice(record ? '' : 'That invoice is not in this phone’s book.');
+      if (record) loadRevisions(record.id);
+    } else if (params.get('new') === '1') {
+      startNew();
+    } else {
+      setDraft(null);
+    }
+  }, [loading, search]);
+
   const open = (invoice) => {
     setNotice('');
     setConfirming(null);
@@ -193,7 +212,7 @@ export default function AdminRoadrunnerInvoices() {
       // live record moves, the one it is moving away from is copied whole — so the
       // original can always be produced, and a changed rate can be shown as a figure
       // instead of described in words.
-      const before = draft.id ? invoices.find((inv) => inv.id === draft.id) : null;
+      const before = draft.id ? book.RoadrunnerInvoice.filter({ id: draft.id })[0] : null;
       const replaced = Boolean(before) && fingerprint(before) !== fingerprint(payload);
       if (replaced) await keepVersion(before);
 
@@ -509,7 +528,10 @@ export default function AdminRoadrunnerInvoices() {
         busy={busy}
         saving={saving}
         onNew={startNew}
-        onBack={() => setDraft(null)}
+        onBack={() => {
+          setDraft(null);
+          if (search) navigate('/roadrunner/book', { replace: true });
+        }}
         onDownload={download}
         onSave={save}
         onShare={() => setSharing(true)}

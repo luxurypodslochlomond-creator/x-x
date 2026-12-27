@@ -57,7 +57,7 @@ export default function RoadrunnerReadings() {
         <RoadrunnerPageHead
           Mark={PlateMark}
           tone="cab"
-          title="the readings"
+          title="hours"
           standfirst="The numbers off your tacho and the two dates off your wagon, added up, so you can see what will stop you first."
         />
 
