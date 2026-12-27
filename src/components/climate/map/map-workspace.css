@@ -3,9 +3,32 @@
    the key one voice at every width, and holds the reading panel beside the plate on a
    desk so a press never opens an answer out of sight. */
 
-/* The painting is not a projection. The atlas gets its own ground, so the coastlines
-   and the marks are read rather than squinted at through a photograph. */
-.record-unified-map .record-world-atlas { background: rgb(var(--record-ink) / .96); }
+/* ── HEAT ON EARTH ────────────────────────────────────────────────────────────────
+   Brian, 27 December: "why not make heat on earth bri… coolasfuck not boring in places
+   but for the right reasons".
+
+   He is right about the one flat thing on this page, and it was the ground itself. Every
+   mark, the key, the panel and the colophon had been argued over a dozen times; the world
+   they stood on was a single near-black rectangle. A planet printed on a black fill is a
+   screenshot of a planet, and no amount of correct colour on top of it makes it alive.
+
+   So the ground is warm now, and the warmth is light rather than data. Heat rises from
+   below the world and a thin sun sits above it — two static gradients in the record's own
+   ember and signal, the same two pigments the plate already uses for a lamp and a figure.
+   Nothing here is a temperature: a real heat map would need a sourced dataset, and this
+   record does not paint a claim it cannot cite. What it can honestly do is stop pretending
+   the planet is cold.
+
+   Both gradients are gone by the middle band of the plate, where almost every mark stands,
+   so every mark keeps the ink it was measured against. Nothing animates, nothing repaints,
+   and there is no image to fetch: this is two gradients, on every device, including the
+   slowest phone in the room. */
+.record-unified-map .record-world-atlas {
+  background-color: rgb(var(--record-ink) / .96);
+  background-image:
+    radial-gradient(140% 62% at 50% 104%, rgb(226 96 42 / .26), rgb(226 96 42 / 0) 68%),
+    radial-gradient(90% 46% at 50% -8%, rgb(255 212 71 / .10), rgb(255 212 71 / 0) 70%);
+}
 
 /* ── ONE LAMP, NOT A SIXTH COLOUR ────────────────────────────────────────────────
    Readership was wearing the same amber as an action. A light is not a category of
@@ -217,6 +240,28 @@
   @media (prefers-reduced-motion: reduce) {
     .record-unified-map .record-map-reading[data-open="true"] { animation: none; }
   }
+}
+
+/* ── ONE LINE OF MARKS, NOT THREE ROWS OF THEM ───────────────────────────────────
+   In the hand, eight filters wrapped over three or four rows directly above the plate, so
+   the first thing a reader met on this page was a bank of small buttons and the world
+   started below the fold. The plate is the one picture this page exists for, and it was
+   being pushed down by its own legend.
+
+   On a phone the filters are one line now, slid with a thumb, in the same way the record's
+   own nav rail already moves. Every button is still there, still at forty-four pixels, still
+   pressable — nothing is hidden behind a menu and nothing is dropped. The count keeps its
+   own line above, because that sentence is the plate's caption and a caption is read, not
+   scrolled. A desk is untouched. */
+@media screen and (max-width: 639px) {
+  .record-unified-map .record-map-key { padding: .55rem .8rem .15rem; }
+  .record-unified-map .record-map-key-keys {
+    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+    width: calc(100% + 1.6rem); margin-inline: -.8rem; padding-inline: .8rem;
+    -webkit-overflow-scrolling: touch;
+  }
+  .record-unified-map .record-map-key-keys::-webkit-scrollbar { display: none; }
+  .record-unified-map .record-map-key :is(.record-map-key-mode, .record-map-key-kind) { flex: 0 0 auto; }
 }
 
 @media print { .record-map-artwork-door, .record-map-artwork { display: none !important; } }
