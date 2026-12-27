@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronRight } from 'lucide-react';
+
 import RoadrunnerPageHead from '@/components/roadrunner/RoadrunnerPageHead';
 import { RR } from '@/components/roadrunner/roadrunnerBrand';
 import { condensed, mono } from '@/components/roadrunner/roadrunnerUi';
 import {
   BookMark, LockMark, PaperMark, PencilMark, PercentMark,
-  ArchiveMark, RoadMark, CameraMark,
+  ArchiveMark, RoadMark, CameraMark, WayMark,
 } from '@/components/roadrunner/RoadrunnerMarks';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import RuleSheet from '@/components/roadrunner/rules/RuleSheet';
@@ -125,7 +125,7 @@ export default function RoadrunnerTerms() {
             <button key={item.title} type="button" onClick={() => setOpen({ kind: 'rule', index: i })} style={row}>
               <Mark size={20} tone={RR.birdEmber} />
               <span style={rowTitle}>{t(item.title)}</span>
-              <ChevronRight size={17} color="rgba(18,19,15,0.32)" />
+              <WayMark size={17} tone="rgba(18,19,15,0.34)" />
             </button>
           );
         })}
@@ -137,7 +137,7 @@ export default function RoadrunnerTerms() {
         >
           <BookMark size={20} tone={RR.muted} />
           <span style={{ ...rowTitle, color: 'rgba(18,19,15,0.66)' }}>{t('the code it came from')}</span>
-          <ChevronRight size={17} color="rgba(18,19,15,0.32)" />
+          <WayMark size={17} tone="rgba(18,19,15,0.34)" />
         </button>
       </div>
 

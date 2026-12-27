@@ -4,6 +4,7 @@ import { mono, condensed } from './roadrunnerUi';
 import { money, lineAmount, totalsOf, lineVatRate, ratesOn } from './invoiceTotals';
 import { weeklyBlocks, dayOf } from './subbieWeeks';
 import RoadrunnerMark from './RoadrunnerMark';
+import { RoadMark } from './RoadrunnerMarks';
 
 // ── THE ROAD TICKET ───────────────────────────────────────────────────────────
 // Built off the tickets that actually go out of a haulage yard: quantity, the job
@@ -312,16 +313,37 @@ const InvoiceSheet = forwardRef(function InvoiceSheet({ invoice }, ref) {
         </div>
       ) : null}
 
-      {/* the tear line, and the mark it tears off at */}
-      <div style={{ marginTop: 20, borderTop: `1px dashed ${RR.muted}`, padding: '9px 24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <span style={{ ...quiet, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-          <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true">
-            <rect width="12" height="12" fill={RR.saltire} />
-            <path d="M0 0 L12 12 M12 0 L0 12" stroke="#ffffff" strokeWidth="2.6" />
-          </svg>
-          scotland
+      {/* ── THE TEAR LINE, AND THE NAME IT TEARS OFF AT ──────────────────────
+          The foot of the ticket used to be a saltire in a box and the word scotland, with
+          the product's name set in the same nine-pixel capitals as the column headings. So
+          the last thing a customer saw was a flag and a filing label — the ticket ended the
+          way a photocopier ends one.
+
+          It ends the way a ticket is printed now: the book's own road mark, drawn in the
+          ticket's ink, and the name lettered in the same hand it is lettered on the cab. It
+          is the only place on the paper where the product signs itself, which is exactly
+          what a maker's line at the foot of a document is for. The scotland line stays,
+          smaller and to the right, because it is a fact about the operator and not a logo. */}
+      <div
+        style={{
+          marginTop: 22,
+          borderTop: `1px dashed ${RR.muted}`,
+          padding: '12px 24px 13px',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: 14,
+        }}
+      >
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 9, minWidth: 0 }}>
+          <RoadMark size={16} tone={ink} />
+          <span className="rrf-western" style={{ fontSize: 19, lineHeight: 1, color: ink, letterSpacing: '0.01em' }}>
+            roadrunner
+          </span>
         </span>
-        <span style={{ ...quiet, letterSpacing: '0.26em' }}>roadrunner · road ticket</span>
+        <span style={{ ...quiet, letterSpacing: '0.24em', fontSize: 8.5, textAlign: 'right' }}>
+          road ticket · scotland
+        </span>
       </div>
     </div>
   );

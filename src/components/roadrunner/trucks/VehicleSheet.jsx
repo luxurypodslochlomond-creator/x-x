@@ -4,6 +4,7 @@ import { condensed, fieldPaper, mono } from '@/components/roadrunner/roadrunnerU
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import SignButton from '@/components/roadrunner/SignButton';
 import VehicleLamp from '@/components/roadrunner/trucks/VehicleLamp';
+import { UnitMark, TrailerMark } from '@/components/roadrunner/RoadrunnerMarks';
 import {
   STARTERS,
   dateWords,
@@ -42,7 +43,7 @@ export default function VehicleSheet({ vehicle, onSave, onBack, onDelete }) {
   const lines = sortedLines(draft.lines || []);
   const lit = worstLamp(draft.lines || []);
 
-  const startAdding = () => setForm({ label: '', due_on: '', repeat: 'none', every: 1 });
+  const startAdding = (label = '') => setForm({ label, due_on: '', repeat: 'none', every: 1 });
 
   const addLine = () => {
     const label = (form?.label || '').trim();
@@ -107,16 +108,38 @@ export default function VehicleSheet({ vehicle, onSave, onBack, onDelete }) {
       </label>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: 9, marginTop: 12, flexWrap: 'wrap' }}>
-        {['unit', 'trailer'].map((kind) => (
-          <SignButton
-            key={kind}
-            size="sm"
-            tone={draft.kind === kind ? 'paperLit' : 'paper'}
-            onClick={() => push({ ...draft, kind })}
-          >
-            {t(kind)}
-          </SignButton>
-        ))}
+        {['unit', 'trailer'].map((kind) => {
+          const Mark = kind === 'unit' ? UnitMark : TrailerMark;
+          const chosen = draft.kind === kind;
+          return (
+            <button
+              key={kind}
+              type="button"
+              onClick={() => push({ ...draft, kind })}
+              aria-pressed={chosen}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 7,
+                minHeight: 42,
+                padding: '0 12px',
+                borderRadius: 2,
+                border: `1px solid ${chosen ? RR.birdEmber : 'rgba(18,19,15,0.24)'}`,
+                background: chosen ? 'rgba(210,69,30,0.08)' : 'rgba(255,255,255,0.6)',
+                color: chosen ? '#8A2A0E' : RR.muted,
+                fontFamily: condensed,
+                fontSize: 12,
+                fontWeight: 800,
+                letterSpacing: '0.12em',
+                textTransform: 'uppercase',
+                cursor: 'pointer',
+              }}
+            >
+              <Mark size={18} tone="currentColor" />
+              {t(kind)}
+            </button>
+          );
+        })}
         <input
           value={draft.make || ''}
           onChange={(event) => push({ ...draft, make: event.target.value })}
@@ -220,7 +243,7 @@ export default function VehicleSheet({ vehicle, onSave, onBack, onDelete }) {
             onChange={(event) => setForm({ ...form, label: event.target.value })}
             placeholder={t('what it is — MOT, inspection…')}
             style={{ ...fieldPaper, fontSize: 16 }}
-            autoFocus
+            autoFocus={!form.label}
           />
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
             {STARTERS.map((name) => (
@@ -255,6 +278,7 @@ export default function VehicleSheet({ vehicle, onSave, onBack, onDelete }) {
                 value={form.due_on}
                 onChange={(event) => setForm({ ...form, due_on: event.target.value })}
                 style={{ ...fieldPaper, marginTop: 4, fontSize: 15 }}
+                autoFocus={Boolean(form.label)}
               />
             </label>
             <label style={{ flex: '1 1 120px', minWidth: 0 }}>
@@ -299,13 +323,64 @@ export default function VehicleSheet({ vehicle, onSave, onBack, onDelete }) {
           </div>
         </div>
       ) : (
-        <div style={{ marginTop: 16, display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-          <SignButton size="sm" tone="paperLit" onClick={startAdding}>
-            {t('+ a date')}
-          </SignButton>
-          <span style={{ fontFamily: mono, fontSize: 9, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(18,19,15,0.45)', flex: '1 1 150px', minWidth: 0, lineHeight: 1.7 }}>
+        <div style={{ marginTop: 16 }}>
+          {/* ── THE DATES A MOTOR ACTUALLY RUNS OUT OF ────────────────────────────
+              This was one plate — "+ a date" — which opened a form with an empty name, and
+              the name a man wanted was sitting in a row of chips underneath it. So the chips
+              are the way in now: tap MOT and the date field is already waiting. One tap to
+              say what it is, one to say when, and the interval stays his. */}
+          <div style={{ ...mono, fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8C5A1E', marginBottom: 8 }}>
+            {t('put a date on it')}
+          </div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+            {STARTERS.map((name) => (
+              <button
+                key={name}
+                type="button"
+                onClick={() => startAdding(name)}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  minHeight: 40,
+                  border: '1px solid rgba(18,19,15,0.2)',
+                  background: 'rgba(255,255,255,0.72)',
+                  color: '#6E4A2E',
+                  borderRadius: 999,
+                  padding: '6px 13px',
+                  fontFamily: condensed,
+                  fontSize: 13,
+                  fontWeight: 700,
+                  letterSpacing: '0.03em',
+                  cursor: 'pointer',
+                }}
+              >
+                {t(name)}
+              </button>
+            ))}
+            <button
+              type="button"
+              onClick={() => startAdding('')}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                minHeight: 40,
+                border: `1px dashed rgba(18,19,15,0.26)`,
+                background: 'transparent',
+                color: 'rgba(18,19,15,0.55)',
+                borderRadius: 999,
+                padding: '6px 13px',
+                fontFamily: condensed,
+                fontSize: 13,
+                letterSpacing: '0.03em',
+                cursor: 'pointer',
+              }}
+            >
+              {t('+ something else')}
+            </button>
+          </div>
+          <p style={{ fontFamily: mono, fontSize: 9, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(18,19,15,0.45)', margin: '9px 0 0', lineHeight: 1.7 }}>
             {t('the interval is yours — the book never sets one')}
-          </span>
+          </p>
         </div>
       )}
 

@@ -214,3 +214,44 @@ export function ShareMark({ size = 18, tone = '#FFB020' }) {
     </svg>
   );
 }
+
+// ── THE MOTOR, AND THE THING IT PULLS ─────────────────────────────────────────
+// The wagon page was a list of plates with a borrowed chevron on every row — a settings
+// menu with a lorry painted on the masthead. These are the two shapes a man already knows
+// from the yard: a unit is a cab on a chassis, a trailer is a box on a pin. Same hand as
+// every other mark here — one weight, round ends, nothing filled in.
+export function UnitMark({ size = 18, tone = '#FFB020' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" {...base} stroke={tone} aria-hidden="true">
+      <path d="M2.5 6.5h9v8h-9z" />
+      <path d="M11.5 9h3.2l2.3 3v2.5h-5.5z" />
+      <path d="M2.5 14.5h15" />
+      <circle cx="6" cy="17.5" r="2" />
+      <circle cx="15" cy="17.5" r="2" />
+    </svg>
+  );
+}
+
+export function TrailerMark({ size = 18, tone = '#FFB020' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" {...base} stroke={tone} aria-hidden="true">
+      <path d="M3.5 6.5h15v8h-15z" />
+      <path d="M18.5 10.5h2v4" />
+      <path d="M6.5 14.5v2.5M15.5 14.5v2.5" />
+      <circle cx="9" cy="17.5" r="1.7" />
+      <circle cx="13" cy="17.5" r="1.7" />
+    </svg>
+  );
+}
+
+// The way on. A road going up and to the right, drawn rather than a chevron borrowed from
+// a settings menu — because every row that opens something in this book should open it in
+// the book's own hand.
+export function WayMark({ size = 18, tone = '#FFB020' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" {...base} stroke={tone} aria-hidden="true">
+      <path d="M4 19.5c5-1.5 7-5 7.5-9.5" />
+      <path d="M8.5 7.5L11.5 4l3 3.5" />
+    </svg>
+  );
+}

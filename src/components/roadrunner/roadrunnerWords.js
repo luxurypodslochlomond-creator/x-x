@@ -283,5 +283,28 @@ const words = [
   'Add your first job to start seeing what needs attention.', 'open jobs',
   'add a wagon in wagons', 'open this invoice',
   'That job is not on this phone.', 'That invoice is not in this phone’s book.',
+  'put a wagon on the book', 'on the book', 'a plate, and it is on the book.',
+  'no motors on the book yet',
+  'Type the plate. That is the whole of it — the motor is on, and its first date takes one tap.',
+  'put a date on it', '+ something else',
+  // ── THE WAGONS PAGE, WHICH WAS NEVER ON THIS LIST AT ALL ────────────────────
+  // Found on 27 December by reading every t() call on the wagon's page against this file:
+  // not one of them was here. So the page that carries a motor's test, its inspection and
+  // its calibration was English in every tongue — the one room where a date being read
+  // correctly decides whether a wagon goes out. Every word on it is here now, including
+  // the names a haulier keeps, because the man at the barrier may not read English either.
+  'the plate', 'the motors', 'trailer', 'a wagon with no plate',
+  'no wagons on the book yet', 'no motors on the book yet',
+  'what keeps it on the road', 'what it is', 'what it is — MOT, inspection…',
+  'nothing on it yet. put the first date on and it will light up on its own.',
+  'the interval is yours — the book never sets one',
+  'put a date on it', '+ something else', 'put it on', 'leave it',
+  'due', 'comes round', 'once', 'weeks', 'months', 'years', 'every', 'no date set', 'done',
+  'MOT', 'safety inspection', 'tacho calibration', 'insurance', 'O-licence',
+  'driver CPC', 'trailer test', 'waste carrier',
+  'SV70 ABC', '← the wagons', 'take this wagon off',
+  'take {reg} off the book, and every date with it?', 'this wagon',
+  'no dates on it yet', 'a date set', 'put a motor on and give it its first date. the lamp does the rest, and nothing is ever sent anywhere.',
+  'the book keeps the dates you give it and never invents an interval — your own undertaking and your maintenance provider decide those. it also cannot read a tachograph: what goes here is the calibration date, not the card.',
 ];
 export default words;

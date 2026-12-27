@@ -1,11 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { ChevronRight } from 'lucide-react';
 import RoadrunnerPageHead from '@/components/roadrunner/RoadrunnerPageHead';
-import SignButton from '@/components/roadrunner/SignButton';
 import useNarrow from '@/components/roadrunner/useNarrow';
 import { RR } from '@/components/roadrunner/roadrunnerBrand';
 import { condensed, mono } from '@/components/roadrunner/roadrunnerUi';
-import { GateMark } from '@/components/roadrunner/RoadrunnerMarks';
+import { GateMark, WayMark } from '@/components/roadrunner/RoadrunnerMarks';
+import QuickWagon from '@/components/roadrunner/trucks/QuickWagon';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import { book } from '@/components/roadrunner/bookStore';
 import VehicleLamp from '@/components/roadrunner/trucks/VehicleLamp';
@@ -45,8 +44,11 @@ export default function RoadrunnerTrucks() {
     load();
   }, []);
 
-  const add = (kind) => {
-    const record = book.RoadrunnerVehicle.create({ reg: '', kind, make: '', notes: '', lines: [] });
+  // ── THE PLATE IS THE WAY IN ──────────────────────────────────────────────────
+  // A wagon is written the moment its plate is known, and its own page opens so the first
+  // date can go on it there and then. No empty record, no form to fill in first.
+  const putOn = ({ reg, kind }) => {
+    const record = book.RoadrunnerVehicle.create({ reg, kind, make: '', notes: '', lines: [] });
     load();
     setDraft(record);
   };
@@ -86,32 +88,26 @@ export default function RoadrunnerTrucks() {
         ) : shown.length === 0 ? (
           <>
             <div style={{ fontFamily: condensed, fontSize: narrow ? 23 : 20, fontWeight: 800, lineHeight: 1.25, letterSpacing: '-0.01em', maxWidth: '24ch' }}>
-              {t('no wagons on the book yet')}
+              {t('no motors on the book yet')}
             </div>
-            <div style={{ fontSize: 14, lineHeight: 1.65, color: 'rgba(18,19,15,0.7)', marginTop: 9, maxWidth: '38ch' }}>
-              {t('put a motor on and give it its first date. the lamp does the rest, and nothing is ever sent anywhere.')}
+            <div style={{ fontSize: 14, lineHeight: 1.65, color: 'rgba(18,19,15,0.7)', marginTop: 9, maxWidth: '40ch' }}>
+              {t('Type the plate. That is the whole of it — the motor is on, and its first date takes one tap.')}
             </div>
-            <div style={{ marginTop: 18, display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-              <SignButton tone="paperLit" onClick={() => add('unit')}>
-                {t('+ a unit')}
-              </SignButton>
-              <SignButton tone="paper" onClick={() => add('trailer')}>
-                {t('+ a trailer')}
-              </SignButton>
+            <div style={{ marginTop: 18 }}>
+              <QuickWagon onPut={putOn} />
             </div>
           </>
         ) : (
           <>
+            <QuickWagon onPut={putOn} />
+
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10 }}>
               <span style={{ fontFamily: mono, fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#8C5A1E', flex: 1 }}>
                 {t('the motors')}
               </span>
-              <SignButton size="sm" tone="paper" onClick={() => add('trailer')}>
-                {t('+ trailer')}
-              </SignButton>
-              <SignButton size="sm" tone="paperLit" onClick={() => add('unit')}>
-                {t('+ unit')}
-              </SignButton>
+              <span style={{ fontFamily: mono, fontSize: 10, letterSpacing: '0.12em', color: 'rgba(18,19,15,0.45)' }}>
+                {shown.length}
+              </span>
             </div>
 
             <div style={{ borderTop: '1px solid rgba(18,19,15,0.12)' }}>
@@ -168,7 +164,7 @@ export default function RoadrunnerTrucks() {
                         {near ? ` · ${t(near.label)} ${near.due_on ? dayWords(days) : t('no date set')}` : ` · ${t('no dates on it yet')}`}
                       </span>
                     </span>
-                    <ChevronRight size={17} color="rgba(18,19,15,0.32)" />
+                    <WayMark size={17} tone="rgba(18,19,15,0.34)" />
                   </button>
                 );
               })}
