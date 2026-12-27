@@ -7,8 +7,10 @@ import { condensed, label } from '@/components/roadrunner/roadrunnerUi';
 import { LoadMark } from '@/components/roadrunner/RoadrunnerMarks';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import { book } from '@/components/roadrunner/bookStore';
+import { listPodIds } from '@/components/roadrunner/podStore';
 import { byDriver, countStages, nextJobNumber } from '@/components/roadrunner/jobs/jobTraffic';
 import CabLamps from '@/components/roadrunner/jobs/CabLamps';
+import NothingMissed from '@/components/roadrunner/jobs/NothingMissed';
 import JobRow from '@/components/roadrunner/jobs/JobRow';
 import JobSheetEditor from '@/components/roadrunner/jobs/JobSheetEditor';
 import TakeInJob from '@/components/roadrunner/jobs/TakeInJob';
@@ -30,6 +32,10 @@ export default function RoadrunnerJobs() {
   const { t } = useRoadrunnerLanguage();
   const narrow = useNarrow(760);
   const [jobs, setJobs] = useState([]);
+  // Which jobs actually have a photograph sitting on this handset. `null` means the browser
+  // refused the store, and the register then says nothing at all rather than accusing a man of
+  // not taking a paper he took.
+  const [podIds, setPodIds] = useState(null);
   const [loading, setLoading] = useState(true);
   const [draft, setDraft] = useState(null);
   const [saving, setSaving] = useState(false);
@@ -39,6 +45,8 @@ export default function RoadrunnerJobs() {
   const load = async () => {
     const page = await book.RoadrunnerJob.list({ sort: '-created_date', limit: 300 });
     setJobs(Array.isArray(page) ? page : page.items || []);
+    // Keys only — never a signature, never the pixels. See listPodIds() in podStore.js.
+    setPodIds(await listPodIds().catch(() => null));
   };
 
   useEffect(() => {
@@ -192,6 +200,10 @@ export default function RoadrunnerJobs() {
           <>
             {/* The week's state, read off the dash before a single line of the sheet. */}
             <CabLamps counts={counts} drivers={byDriver(jobs)} narrow={narrow} />
+
+            {/* Where every unpaid paper has stopped, and for how long. Read off the ticks
+                above and the photographs on this phone — it holds no facts of its own. */}
+            {podIds ? <NothingMissed jobs={jobs} podIds={podIds} onOpen={open} narrow={narrow} /> : null}
 
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10 }}>
               <span style={{ ...label, flex: 1 }}>{t('the sheet')}</span>

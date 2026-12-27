@@ -83,6 +83,25 @@ export async function getPod(jobId) {
   }
 }
 
+// ── WHICH JOBS HAVE A PICTURE, WITHOUT OPENING ONE ───────────────────────────
+// The "nothing missed" register has to know, for every job on the sheet, whether a photograph
+// is actually sitting on this phone. Asking with getPod() would pull a two-megabyte JPEG off
+// the disk for each job and throw the pixels away; this asks for the keys only, in one
+// transaction, so a sheet of three hundred jobs costs one read and never touches a signature.
+export async function listPodIds() {
+  const db = await open();
+  try {
+    const keys = await new Promise((resolve, reject) => {
+      const request = db.transaction(STORE, 'readonly').objectStore(STORE).getAllKeys();
+      request.onsuccess = () => resolve(request.result || []);
+      request.onerror = () => reject(request.error);
+    });
+    return new Set(keys);
+  } finally {
+    db.close();
+  }
+}
+
 export async function deletePod(jobId) {
   const db = await open();
   try {
