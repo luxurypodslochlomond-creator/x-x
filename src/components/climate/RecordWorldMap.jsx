@@ -3,6 +3,7 @@ import { resolveCoords } from './countryCentroids';
 import useRecordViewState from '@/components/climate/useRecordViewState';
 import useMapEntries from '@/components/climate/map/useMapEntries';
 import MapEntryDetail from '@/components/climate/map/MapEntryDetail';
+import MapHelpMarks from '@/components/climate/map/MapHelpMarks';
 import MapReadingDetail from '@/components/climate/map/MapReadingDetail';
 import MapKey from '@/components/climate/map/MapKey';
 import MapFigures from '@/components/climate/map/MapFigures';
@@ -262,7 +263,9 @@ export default function RecordWorldMap({ lights = [], alive = false, tone = 'pap
             : harmPicked ? <FounderFigureReading place={founderOn.find((p) => p.place === harmPicked)} onClose={closeDetail} />
             : readingPlace ? <MapReadingDetail place={readingPlace} onClose={closeDetail} />
               : picked ? <MapEntryDetail entry={picked} here={here} onPick={pick} onClose={closeDetail} category={catLabel} />
-                : <p className="record-map-help text-sm leading-relaxed text-record-muted">{harmMode ? 'Choose a country to read the figure counted there, what it measures and who published it. These are not entries: they are the reason the record is written.' : loading ? 'Setting the entries in their places…' : readingMode ? 'Select a lit place to read its count. A light is entry openings, never people.' : marks.length ? 'Choose a mark or a place below. Its entry opens here, beside the map. A ring around a mark means several entries share an approximate place. A cartoon is a page hung on the plate. A lamp with an amber halo is a place reading the record.' : 'No entries in this selection have a stated place. Nothing is guessed onto the map.'}</p>}
+                : marks.length && !loading && !harmMode && !readingMode
+                  ? <div className="record-map-help"><MapHelpMarks /></div>
+                  : <p className="record-map-help text-sm leading-relaxed text-record-muted">{harmMode ? 'Choose a country to read the figure counted there, what it measures and who published it. These are not entries: they are the reason the record is written.' : loading ? 'Setting the entries in their places…' : readingMode ? 'Select a lit place to read its count. A light is entry openings, never people.' : 'No entries in this selection have a stated place. Nothing is guessed onto the map.'}</p>}
         </div>
       </aside>
       </div>

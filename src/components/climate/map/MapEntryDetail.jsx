@@ -33,6 +33,28 @@ export default function MapEntryDetail({ entry, here, onPick, onClose, category 
           the wall — everything except the drawing. On a plate made of drawings, that was the
           one thing missing: you could see where a picture was made and not the picture. It
           stands here now, whole and uncropped, and tapping it opens it on the wall. */}
+      {/* ── A CRISIS, A SOLUTION AND AN ACTION GET THEIR PICTURE TOO ────────────────
+          Brian, 27 December: "you sure crisis action solution all wired up properly even
+          for multiple images bro… can blow minds". He was right: a drawing opened on the
+          map with the drawing, and the three things the record exists for opened with a
+          title and a paragraph. The picture was on the entry; the map never asked for it.
+          It stands here now, whole and uncropped, with the credit printed under it and
+          never separated from it — the record's own rule for every photograph it shows.
+          The entry page carries the rest of an entry's pictures; the plate shows the one
+          the entry leads with, because a mark is a place, not a gallery. */}
+      {entry.type !== 'cartoon' && entry.image_url && (
+        <figure className="mt-3 border border-record-ink/20 bg-record-bone p-1">
+          <img
+            src={entry.image_url}
+            alt=""
+            loading="lazy"
+            className="mx-auto block max-h-[38vh] w-auto max-w-full object-contain"
+          />
+          {entry.image_credit && (
+            <figcaption className="record-meta px-1 pb-1 pt-1.5 text-record-muted">{entry.image_credit}</figcaption>
+          )}
+        </figure>
+      )}
       {entry.type === 'cartoon' && entry.display_image_url && (
         <Link
           to={href}

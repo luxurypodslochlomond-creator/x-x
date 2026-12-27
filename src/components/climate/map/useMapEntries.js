@@ -5,10 +5,19 @@ import recordKindOf from '@/components/climate/recordKinds';
 
 const common = ['country', 'source_url', 'created_date'];
 const verified = ['category', 'verification', 'corroborating_source'];
+/* ── THE PICTURE COMES WITH EVERY KIND, NOT ONLY WITH THE DRAWINGS ────────────────
+   Brian, 27 December: "you sure crisis action solution all wired up properly even for
+   multiple images bro". He was right to ask. A crisis, a solution and an action were the
+   three things a reader most wants to see on a plate of the world, and they opened with a
+   title and a paragraph while a drawing opened with the drawing. The picture was on the
+   entry all along; the map simply never asked for it.
+   So every kind brings its lead picture and the credit that travels with it. The credit is
+   asked for in the same breath on purpose: the record never shows a picture without the
+   hand that made it. */
 const sources = [
-  ['ClimateSolution', ['title', 'summary', 'entry_type', 'region_rough', 'source_name']],
-  ['ClimateAction', ['title', 'description', 'region_rough']],
-  ['ClimateNews', ['headline', 'what_changed', 'where_label', 'source_name']],
+  ['ClimateSolution', ['title', 'summary', 'entry_type', 'region_rough', 'source_name', 'image_url', 'image_credit']],
+  ['ClimateAction', ['title', 'description', 'region_rough', 'image_url', 'image_credit']],
+  ['ClimateNews', ['headline', 'what_changed', 'where_label', 'source_name', 'image_url', 'image_credit']],
   // The picture comes with the record: a plate of a wall of drawings that shows no drawing
   // is a chart of something nobody can see.
   ['ClimateCartoon', ['title', 'artist_name', 'for_line', 'origin', 'credit', 'image_url']],
