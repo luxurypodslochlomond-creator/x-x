@@ -9,6 +9,7 @@ import XEqualsXMachine from '@/components/climate/XEqualsXMachine';
 import XEqualsXDiscovery from '@/components/climate/XEqualsXDiscovery';
 import XEqualsXSignalBand from '@/components/climate/XEqualsXSignalBand';
 import XEqualsXCheck from '@/components/climate/XEqualsXCheck';
+import XEqualsXLimits from '@/components/climate/XEqualsXLimits';
 import XEqualsXTheMaths from '@/components/climate/XEqualsXTheMaths';
 
 export default function XEqualsXWorking() {
@@ -51,6 +52,16 @@ export default function XEqualsXWorking() {
             <XEqualsXDiscovery />
             <XEqualsXSignalBand />
             <XEqualsXCheck />
+            {/* ── THE LIMITS THE SUMMARY PROMISED ────────────────────────────────────
+                The fold is headed "Read the evidence and the limits", and every section
+                behind it was mounted but one: the plain band that says this is a growing
+                record, not the whole story of the planet, that BASE 1 can get things wrong,
+                and that a seal compares words with a saved copy rather than proving them
+                true. It was written and never imported — so the one line a host reads before
+                deciding whether to carry any of this was the line missing from the page that
+                argues for it. Last inside the fold, because a reader who has just been shown
+                the working should be told what the working does not cover. */}
+            <XEqualsXLimits />
           </div>
         </details>
       </div>
