@@ -267,9 +267,36 @@ html[data-tongue="th"] #root .record-pages :is(p, blockquote, li) {
   letter-spacing: 0.08em !important;
   line-height: 1.5 !important;
 }
+/* ── THE FLOOR WAS A PROMISE THE CODE DID NOT KEEP ───────────────────────────────
+   The note above has claimed, since it was written, that "every label on the record sits
+   at twelve pixels or above". Measured on 27 December, it did not. Two hundred and
+   twenty-five labels were still printed at ten-and-a-half and eleven pixels, because the
+   rule matched four exact strings and knew nothing of the sizes between them — the same
+   way eight-and-a-half slipped through the time before, which is the very reason that
+   note exists.
+
+   A rule that promises a floor it does not hold is worse than no rule at all, because the
+   next person reads the promise and stops looking. So the match is by family now: a class
+   beginning "text-[10." or "text-[11" is a label, and a label is twelve pixels.
+
+   This is the whole of the pass, in one place. A public record spends a reader's attention
+   in order to say something; a line printed below the size a phone can resolve spends the
+   same attention and returns nothing. That is noise with a price on it. Everything the
+   record says is now above the threshold at which it can be read — and the machine's own
+   marks stay small, because a date is a stamp and not a sentence. */
 .record-pages [class*="text-[10px]"]:not(dialog *):not([role="dialog"] *) {
   font-size: 0.75rem !important;
   letter-spacing: 0.08em !important;
+}
+/* ── THE SIZES THAT FELL BETWEEN THE STRINGS ─────────────────────────────────────
+   Ten-and-a-half and eleven pixels were never in the list, so two hundred and twenty-five
+   labels sat below the floor the note above promises. Size only: the wide tracking a stamp
+   is set in is the record's own voice, and it is left exactly as it was. */
+.record-pages :is(
+  [class*="text-[10."],
+  [class*="text-[11"]
+):not(dialog *):not([role="dialog"] *) {
+  font-size: 0.75rem !important;
 }
 
 /* ── THE PAINTING ARRIVES, IT DOES NOT BLOCK ─────────────────────────────────────
