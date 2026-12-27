@@ -114,7 +114,7 @@ export default function NextActionNear() {
             onChange={(e) => setTyped(e.target.value)}
             placeholder="Town, coast or country"
             aria-label="Add a place"
-            className="flex-1 min-w-0 min-h-[46px] px-3 bg-[#efe7d6] border border-[#141210]/30 text-[14px] text-[#141210] placeholder:text-[#5a5246]/70 focus:outline-none focus:border-[#141210]"
+            className="flex-1 min-w-0 min-h-[46px] px-3 bg-[#efe7d6] border border-[#141210]/30 text-[14px] text-[#141210] placeholder:text-[#5a5246] focus:outline-none focus:border-[#141210]"
             style={{ fontFamily: 'var(--font-reading)' }}
           />
           <button

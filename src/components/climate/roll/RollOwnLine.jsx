@@ -46,7 +46,7 @@ export default function RollOwnLine({ me, onSaved }) {
         rows={3}
         maxLength={280}
         placeholder="Two lines about who you are and what you read for."
-        className="mt-3 w-full px-3 py-2.5 text-[14px] leading-[1.55] bg-[#faf6ec] border border-[#141210]/25 text-[#141210] placeholder:text-[#8a7f70]"
+        className="mt-3 w-full px-3 py-2.5 text-[14px] leading-[1.55] bg-[#faf6ec] border border-[#141210]/25 text-[#141210] placeholder:text-[#6b6258]"
         style={{ fontFamily: 'var(--font-reading)' }}
       />
 

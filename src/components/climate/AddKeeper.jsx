@@ -62,7 +62,7 @@ export default function AddKeeper({ onAdded }) {
     }
   };
 
-  const field = 'w-full min-h-[46px] px-3 mb-2 text-[14px] bg-[#faf6ec] border border-[#141210]/25 text-[#141210] placeholder:text-[#8a7f70]';
+  const field = 'w-full min-h-[46px] px-3 mb-2 text-[14px] bg-[#faf6ec] border border-[#141210]/25 text-[#141210] placeholder:text-[#6b6258]';
   const reading = { fontFamily: 'var(--font-reading)' };
 
   return (

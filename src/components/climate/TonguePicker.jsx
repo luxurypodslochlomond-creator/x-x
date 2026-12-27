@@ -102,7 +102,7 @@ export default function TonguePicker({ lang, detected, onChange, tone = 'paper',
   // they are painted in.
   const field = ink
     ? 'border-[#efe7d6]/25 bg-transparent text-[#efe7d6]'
-    : 'border-[#efe7d6]/30 bg-[#141210] text-[#efe7d6] placeholder:text-[#efe7d6]/45';
+    : 'border-[#efe7d6]/30 bg-[#141210] text-[#efe7d6] placeholder:text-[#efe7d6]/70';
 
   const chosen = lang === 'auto' ? detected : lang;
 

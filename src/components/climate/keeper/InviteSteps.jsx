@@ -110,7 +110,7 @@ export default function InviteSteps() {
         value={name}
         onChange={(e) => setName(e.target.value)}
         placeholder="their first name, for the greeting and the card (optional)"
-        className="w-full min-h-[46px] px-3 mb-2 text-[14px] bg-[#faf6ec] border border-[#141210]/25 text-[#141210] placeholder:text-[#8a7f70]"
+        className="w-full min-h-[46px] px-3 mb-2 text-[14px] bg-[#faf6ec] border border-[#141210]/25 text-[#141210] placeholder:text-[#6b6258]"
       />
 
       <button
