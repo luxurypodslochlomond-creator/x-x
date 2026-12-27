@@ -101,12 +101,18 @@
    run across it above and below the doors, the way a signwriter rules a panel before he
    letters it. The doors sit on it as flat plates. No bevel, no glass, no shadow under a thumb
    — just paper, ink and one drawn line. */
-.rrf-yard-rail { position: relative; display: flex; align-items: stretch; gap: .25rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin: .1rem .7rem .7rem; padding: .34rem; border-radius: 3px;
-  background:
-    linear-gradient(rgb(var(--rr-ember) / .45), rgb(var(--rr-ember) / .45)) center .3rem / calc(100% - 1.1rem) 1px no-repeat,
-    linear-gradient(rgb(var(--rr-ember) / .45), rgb(var(--rr-ember) / .45)) center calc(100% - .3rem) / calc(100% - 1.1rem) 1px no-repeat,
-    rgb(var(--rr-cream) / .5);
-  box-shadow: 0 1px 2px rgb(var(--rr-umber) / .12), 0 0 0 1px rgb(var(--rr-umber) / .16) inset; }
+/* ── THE SIGNBOARD, ON A DESK ────────────────────────────────────────────────
+   The rail was a plate with two ember pinstripes ruled across it, which is a switch panel
+   from a 1970s dash: right for a cab, wrong for the one piece of this product a man touches
+   on every page. It is the same pane as the phone's dock now — warm glass, one hairline,
+   soft light underneath — so the navigation is one object at every size instead of a
+   different machine depending on the glass it lands on. */
+.rrf-yard-rail { position: relative; display: flex; align-items: stretch; gap: .25rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin: .1rem .7rem .7rem; padding: .3rem; border-radius: 18px;
+  background: rgb(255 253 248 / .74);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+  border: 1px solid rgb(var(--rr-umber) / .14);
+  box-shadow: 0 1px 0 rgb(255 255 255 / .85) inset, 0 10px 26px -20px rgb(var(--rr-umber) / .7); }
 .rrf-yard-rail::-webkit-scrollbar { display: none; }
 /* ── A SEVENTH DOOR, AND STILL ONE ROW ───────────────────────────────────────
    The wagon's page joined the rail on 26 December, and seven doors at the old width would have
@@ -171,16 +177,18 @@
   /* Room to breathe under the last line of a page, so no door ever sits on a job row. */
   .rrf-painted-shell { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
 }
-.rrf-yard-rail a.is-here { background: rgb(var(--rr-cab)); color: rgb(var(--rr-cream)); box-shadow: 0 2px 10px -4px rgb(var(--rr-cab) / .8); }
+.rrf-yard-rail a.is-here { background: rgb(var(--rr-umber) / .09); color: rgb(var(--rr-cab-red)); box-shadow: 0 1px 0 rgb(255 255 255 / .7) inset, 0 0 0 1px rgb(var(--rr-umber) / .1) inset; }
 /* ── THE DOOR YOU ARE STANDING IN IS UNDERLINED, NOT LIT UP ───────────────────
    A lit panel says "pressed". What a signwriter does to say "this is the one" is lay a stroke
    under the word, and that is what happens here: one ember rule, hand-set at a slight angle,
    under the name of the door the page belongs to. The mark above it turns amber at the same
    time. Nothing glows, nothing blinks, nothing loops — the plate stays a plate. */
-.rrf-yard-rail a.is-here::after { content: ''; position: absolute; left: 24%; right: 24%; bottom: 5px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, rgb(var(--rr-ember)), rgb(var(--rr-umber)) 72%, rgb(var(--rr-ember) / .25)); transform: skewX(-18deg); }
-.rrf-yard-rail a.is-here svg { color: #FFC24A; }
-.rrf-yard-rail a.is-here .rrf-yard-label { color: rgb(var(--rr-cream)); }
-.rrf-yard-rail a.is-here .rrf-yard-gloss { color: rgb(var(--rr-cream) / .62); }
+/* The wash is the whole mark now. An underline under a lit plate said the same thing twice,
+   and an underline is what a link does — which is exactly the old-web reading he named. */
+.rrf-yard-rail a.is-here::after { display: none; }
+.rrf-yard-rail a.is-here svg { color: rgb(var(--rr-cab-red)); }
+.rrf-yard-rail a.is-here .rrf-yard-label { color: rgb(var(--rr-cab-red)); font-weight: 800; }
+.rrf-yard-rail a.is-here .rrf-yard-gloss { color: rgb(var(--rr-umber) / .62); }
 .rrf-header-controls { display: flex; gap: .5rem; align-items: center; flex: 0 0 auto; }
 .rrf-horn, .rrf-head-share { display: grid; place-items: center; min-width: 44px; min-height: 44px; border: 0; background: transparent; color: rgb(var(--rr-ember)); cursor: pointer; }
 .rrf-language-space { display: block; width: 44px; height: 44px; }

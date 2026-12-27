@@ -56,7 +56,7 @@ export default function RoadrunnerShell({ current, children }) {
           are doors on the one rail now (see roadrunnerDoors.js), so this is the only
           navigation the product has, on every page, in the same order. */}
 
-      <div className="rrf-room">
+      <div className="rrf-room" key={pathname}>
         <Suspense fallback={<div className="rrf-room-loading" role="status">…</div>}>
           {children}
         </Suspense>

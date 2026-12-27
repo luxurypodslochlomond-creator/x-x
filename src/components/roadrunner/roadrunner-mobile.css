@@ -1,20 +1,101 @@
 /* The mobile dock is a shell sibling, never a child of the sticky masthead. */
 .rrf-navigation-mobile { display: none; }
 @media (max-width: 759px) {
-  .rrf-product-shell { display: flex; flex-direction: column; min-height: 100dvh; padding-bottom: calc(76px + env(safe-area-inset-bottom)); background: rgb(var(--record-paper)); color: rgb(var(--record-ink)); }
-  .rrf-room { flex: 1; min-width: 0; }
+  .rrf-product-shell { display: flex; flex-direction: column; min-height: 100dvh; padding-bottom: calc(104px + env(safe-area-inset-bottom)); background: rgb(var(--record-paper)); color: rgb(var(--record-ink)); color-scheme: light; }
+  .rrf-room { flex: 1; min-width: 0; animation: rrf-room-in 320ms cubic-bezier(.22, 1, .36, 1) both; }
   .rrf-room-loading { padding: 2rem 1rem; color: rgb(var(--record-muted)); font-size: .875rem; }
   .rrf-navigation-desktop { display: none; }
-  .rrf-navigation-mobile { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; position: fixed; inset-inline: 0; bottom: 0; z-index: 50; min-height: calc(76px + env(safe-area-inset-bottom)); margin: 0; padding: .35rem .4rem calc(.4rem + env(safe-area-inset-bottom)); background: rgb(var(--record-paper)); border: 0; border-top: 1px solid rgb(var(--rr-ui-rule)); border-radius: 0; box-shadow: none; overflow: visible; }
-  .rrf-navigation-mobile a { min-width: 0; min-height: 62px; padding: .35rem 0; gap: .28rem; border-radius: 0; background: none; box-shadow: none; color: rgb(var(--record-muted)); transition: color 100ms ease; }
-  .rrf-navigation-mobile svg { width: 27px; height: 27px; color: inherit; }
-  .rrf-navigation-mobile .rrf-yard-label { font-size: .68rem; font-weight: 600; color: inherit; }
+
+  /* ── THE PANE ───────────────────────────────────────────────────────────────
+     A pane of warm glass, held off the page by two fingers' width and rounded the way
+     a phone's own dock is rounded. The page carries on underneath it, so the tool reads
+     as laid over the work instead of welded to the bottom of the window. One element
+     with a blur, nothing nested, so a handset has one layer to composite and no more. */
+  .rrf-navigation-mobile {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0;
+    position: fixed;
+    inset-inline: .55rem;
+    bottom: calc(.55rem + env(safe-area-inset-bottom));
+    z-index: 50;
+    min-height: 0;
+    margin: 0;
+    padding: .3rem;
+    border: 1px solid rgb(var(--rr-umber) / .16);
+    border-radius: 22px;
+    background: rgb(255 253 248 / .74);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    backdrop-filter: blur(22px) saturate(180%);
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / .9) inset,
+      0 18px 40px -18px rgb(var(--rr-umber) / .6),
+      0 2px 8px -4px rgb(var(--rr-umber) / .28);
+    overflow: visible;
+  }
+
+  /* ── THE LIGHT TRAVELS ──────────────────────────────────────────────────────
+     One sixth of the pane, moved by one variable, eased the way a physical object
+     settles. It is the difference between "you are here" being underlined and being
+     lit: the eye follows it across the glass and the product feels turned rather than
+     reloaded. Nothing is measured in script. */
+  .rrf-dock-light {
+    position: absolute;
+    top: .3rem;
+    bottom: .3rem;
+    left: .3rem;
+    width: calc((100% - .6rem) / 6);
+    border-radius: 17px;
+    background: rgb(var(--rr-umber) / .085);
+    border: 1px solid rgb(var(--rr-umber) / .1);
+    box-shadow: 0 1px 0 rgb(255 255 255 / .7) inset;
+    transform: translateX(calc(var(--rr-door, 0) * 100%));
+    transition: transform 460ms cubic-bezier(.22, 1, .36, 1), opacity 220ms ease;
+    pointer-events: none;
+  }
+
+  .rrf-navigation-mobile a {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+    min-height: 60px;
+    padding: .35rem .05rem .3rem;
+    gap: .26rem;
+    border-radius: 17px;
+    background: none;
+    box-shadow: none;
+    color: rgb(var(--record-muted));
+    transition: color 240ms ease, transform 160ms cubic-bezier(.22, 1, .36, 1);
+  }
+  .rrf-navigation-mobile a:active { transform: scale(.93); }
+  .rrf-door-mark { position: relative; display: grid; place-items: center; }
+  .rrf-navigation-mobile svg { width: 26px; height: 26px; color: inherit; transition: transform 300ms cubic-bezier(.22, 1, .36, 1); }
+  .rrf-navigation-mobile .rrf-yard-label { font-size: .62rem; font-weight: 600; letter-spacing: .005em; color: inherit; transition: font-weight 200ms ease; }
   .rrf-navigation-mobile a.is-here { background: none; color: rgb(var(--rr-cab-red)); box-shadow: none; }
-  .rrf-navigation-mobile a.is-here svg, .rrf-navigation-mobile a.is-here .rrf-yard-label { color: inherit; }
-  .rrf-navigation-mobile a.is-here::after { left: 32%; right: 32%; bottom: .12rem; background: rgb(var(--rr-cab-red)); transform: none; height: 2px; }
+  .rrf-navigation-mobile a.is-here svg { transform: translateY(-1px) scale(1.06); }
+  .rrf-navigation-mobile a.is-here .rrf-yard-label { font-weight: 800; }
+  .rrf-navigation-mobile a.is-here::after { display: none; }
   .rrf-navigation-mobile a:focus-visible { outline: 2px solid rgb(var(--rr-cab-red)); outline-offset: -3px; }
-  .rrf-yard-head { flex: none; }
-  .rrf-yard-head::after { height: 1px; background: rgb(var(--rr-ui-rule)); }
+
+  /* ── ONE LAMP, AND ONLY WHEN IT IS TRUE ─────────────────────────────────────
+     The digest door is the room that reads the whole book. It wears a lamp only while
+     the book actually has something in it that needs him, so a lit door means something
+     every single time. When the book is clear the lamp goes out, and the dock is quiet. */
+  .rrf-dock-signal {
+    position: absolute;
+    top: -3px;
+    right: -5px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgb(var(--record-red));
+    box-shadow: 0 0 0 2px rgb(255 253 248 / .92), 0 0 10px rgb(var(--record-red) / .75);
+    animation: rrf-dock-signal 2.6s ease-in-out infinite;
+  }
+
+  /* ── THE SIGN IS GLASS TOO ─────────────────────────────────────────────────── */
+  .rrf-yard-head { flex: none; background: rgb(var(--record-paper) / .82); -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%); }
+  .rrf-yard-head::after { height: 1px; background: rgb(var(--rr-umber) / .14); }
   .rrf-book-shortcuts { display: none !important; }
   .rrf-book-actions { margin: 1.25rem 0; padding-top: .75rem; border-top: 1px solid rgb(var(--rr-ui-rule)); }
   .rrf-book-total { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-bottom: .6rem; color: rgb(var(--record-muted)); font-size: .8rem; }
@@ -42,4 +123,23 @@
   .rrf-share-surface { padding: 1rem; border-radius: 6px; background: rgb(var(--record-paper)); color: rgb(var(--record-ink)); }
   #root .rrf-share-surface .rrf-sign-button { min-height: 44px; background: transparent !important; color: rgb(var(--record-ink)) !important; border: 1px solid rgb(var(--rr-ui-rule)) !important; box-shadow: none !important; font-size: .81rem !important; letter-spacing: 0 !important; text-transform: none !important; }
   #root .rrf-share-surface .rrf-sign-button[data-tone="lit"] { color: rgb(var(--rr-cab-red)) !important; border-color: currentColor !important; }
+}
+
+/* ── A ROOM ARRIVES, IT DOES NOT APPEAR ─────────────────────────────────────────
+   A hard cut between two rooms is what made the product read as pages loading. Six
+   pixels of rise and a fade, on the compositor only, so the change of room feels like
+   the same object turning over. Nothing else on the page is touched. */
+@keyframes rrf-room-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes rrf-dock-signal {
+  0%, 100% { opacity: .55; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rrf-room { animation: none; }
+  .rrf-dock-light { transition: none; }
+  .rrf-dock-signal { animation: none; opacity: 1; }
 }
