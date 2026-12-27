@@ -13,6 +13,8 @@ export default function useRecordEntryMedia(entry) {
     ...artwork,
     alt: drawing.title || `A drawing by ${drawing.artist_name}`,
     mediaType: 'drawing',
+    // The hand, on its own, for the cards that print it under the drawing rather than over it.
+    drawnBy: drawing.artist_name || '',
     credit: `Drawing about this entry · ${drawing.artist_name}${drawing.credit ? ` · ${drawing.credit}` : ''}`,
   };
   return photograph;

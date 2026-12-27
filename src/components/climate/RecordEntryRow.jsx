@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import useRecordImage from '@/components/climate/useRecordImage';
+import useRecordEntryMedia from '@/components/climate/useRecordEntryMedia';
 import RecordEntryPicture from '@/components/climate/RecordEntryPicture';
 import RecordDrawnPlate from '@/components/climate/RecordDrawnPlate';
 import RecordEntryKind from '@/components/climate/RecordEntryKind';
@@ -17,7 +17,14 @@ export default function RecordEntryRow({ item, index = 0, lead = false }) {
   // photograph, or a drawing a hand made about it, and where it has neither it is drawn from
   // what it does know — its subject, its place, how well the claim stands. Every card is then
   // a different picture, because every entry is about a different thing.
-  const image = useRecordImage(item, { entryOnly: true });
+  // ── AND A DRAWING MADE ABOUT IT COUNTS AS ITS PICTURE ─────────────────────────
+  // Brian, 27 December: the drawings were coming through on an entry's own page and not
+  // here, so eight solutions and two actions a hand had actually drawn about sat on the
+  // record below wearing a drawn plate instead — the join existed and the card could not
+  // see it. The card now asks the same question the entry page asks: this entry's own
+  // photograph, or a drawing made about it, credited to the hand. Where there is neither,
+  // the drawn plate still stands, because a hole is not a picture either.
+  const image = useRecordEntryMedia(item);
   return (
     <Link
       to={`/ClimateDetail/${item.entry_type}/${item.id}`}

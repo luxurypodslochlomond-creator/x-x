@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import useRecordImage from '@/components/climate/useRecordImage';
+import useRecordEntryMedia from '@/components/climate/useRecordEntryMedia';
 import SubjectMark from '@/components/climate/SubjectMark';
 import RecordKindStamp from '@/components/climate/RecordKindStamp';
 import recordKindOf from '@/components/climate/recordKinds';
@@ -33,7 +33,13 @@ export default function SolutionCard({ item, lead = false }) {
   // The handset answers the same question as the desk and as the entry's own page, so a
   // reader who reads on a phone and then on a laptop is not shown two different records.
   // A stand-in is always named in the credit under it. See RecordEntryRow for the whole note.
-  const image = useRecordImage(item);
+  // ── A DRAWING IS THE BEST PICTURE A SOLUTION CAN HAVE ─────────────────────────
+  // Brian, 27 December: "be great to see same for solutions." He was right, and the fault
+  // was here: this card only ever looked for a photograph, so a solution a hand had drawn
+  // about showed a drawn plate on the record below while the very same solution opened onto
+  // its drawing one tap later. The card now reads the same join the entry page reads, and
+  // the drawing carries the hand's name in the credit, so a reader knows whose picture it is.
+  const image = useRecordEntryMedia(item);
   // ── HOW MANY HANDS ANSWERED THIS ONE ─────────────────────────────────────────
   // Brian, 3 December: "if we have more than one image that represents an entry we could
   // show more than one." The entry's own page prints every drawing made about it, one to a
@@ -64,7 +70,13 @@ export default function SolutionCard({ item, lead = false }) {
         {/* Whole, never cropped: the picture keeps its own proportions and the bone takes
             the room that is left. Same rule as every other picture on the record. */}
         <img src={image.src} alt="" loading={lead ? 'eager' : 'lazy'} decoding="async" className="absolute inset-0 h-full w-full object-contain" onError={image.onError} />
-        {image.credit && (
+        {/* ── A PHOTOGRAPH GETS A SCRIM; A DRAWING DOES NOT ─────────────────────────
+            The dark band under a picture is there because a photograph's own credit is
+            unreadable on it. A drawing has no such problem, and laying a dark band across a
+            hand's work to print a name on it is how a drawing ends up looking like stock
+            imagery. So the band is for photographs only, and the hand is named underneath,
+            in the record's own type, where nothing is covered. */}
+        {image.credit && image.mediaType !== 'drawing' && (
           <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-record-ink via-record-ink/70 to-transparent px-2 pb-1.5 pt-7 font-mono text-[9px] uppercase leading-[1.4] tracking-[0.12em] text-record-paper/90">
             {image.credit}
           </span>
@@ -107,6 +119,12 @@ export default function SolutionCard({ item, lead = false }) {
         {drawings.length > 1 && (
           <span className="mt-1 block font-mono text-[9px] uppercase leading-[1.5] tracking-[0.14em] text-record-red">
             {drawings.length} drawings about this entry
+          </span>
+        )}
+        {/* Whose picture this is, said under it rather than printed over it. */}
+        {image.mediaType === 'drawing' && image.drawnBy && (
+          <span className="mt-1 block font-mono text-[9px] uppercase leading-[1.5] tracking-[0.14em] text-record-muted">
+            Drawn about this by {image.drawnBy}
           </span>
         )}
       </div>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import useRecordImage from '@/components/climate/useRecordImage';
+import useRecordEntryMedia from '@/components/climate/useRecordEntryMedia';
 import RecordDrawnPlate from '@/components/climate/RecordDrawnPlate';
 import RecordEntryKind from '@/components/climate/RecordEntryKind';
 import recordKindOf from '@/components/climate/recordKinds';
@@ -33,7 +33,9 @@ import { verificationOf } from '@/components/climate/verification';
 // Nothing an entry carried has gone: the number, the kind and subject marks, the title, the
 // summary, the source, the country, the picture and who signed it are all still on the line.
 function LedgerPicture({ item, lead }) {
-  const image = useRecordImage(item, { entryOnly: true });
+  // The ledger's own picture follows the same rule as every other card on the record: the
+  // entry's photograph, or a drawing made about it, or the plate drawn from what it knows.
+  const image = useRecordEntryMedia(item);
   return (
     <span className="hidden lg:block" aria-hidden="true">
       {image.src ? (

@@ -1,11 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import useRecordImage from '@/components/climate/useRecordImage';
+import useRecordEntryMedia from '@/components/climate/useRecordEntryMedia';
 import RecordEntryPicture from '@/components/climate/RecordEntryPicture';
 import RecordEntryKind from '@/components/climate/RecordEntryKind';
 
 export default function RecordHoldingItem({ item, ratio = '16/10', plain = false }) {
-  const image = useRecordImage(item, { entryOnly: true });
+  // A drawing made about this entry is its picture; the drawn plate stands where there is
+  // neither a photograph nor a drawing. See the note in RecordEntryRow.
+  const image = useRecordEntryMedia(item);
   return (
     <Link
       to={`/ClimateDetail/${item.entry_type}/${item.id}`}
