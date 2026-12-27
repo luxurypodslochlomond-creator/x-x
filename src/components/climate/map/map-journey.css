@@ -1,19 +1,5 @@
 /* One reading path: purpose, place, entry, next act. The map's coordinates are unchanged. */
 .record-map-intro { padding: 1rem 1rem 1.1rem; background: rgb(var(--record-paper)); }
-.record-map-kicker { margin: 0 0 .35rem !important; font-family: var(--font-record-ui); font-size: .68rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: rgb(var(--record-red)) !important; }
-
-/* ── THE WORLD OPENS THE PAGE IN THE HAND ─────────────────────────────────────
-   The planet is the one picture this room exists for, and it was standing under a key,
-   a caption and two rows of readings — so a reader met their own map's furniture before
-   the map. On a phone the plate comes first and the key becomes what it always was: the
-   caption underneath the plate. A desk has the room to keep both in view, so nothing
-   changes there. */
-@media (max-width: 1023px) {
-  .record-unified-map .record-map-instrument { display: flex; flex-direction: column; }
-  .record-unified-map .record-map-instrument > .record-map-stage { order: -1; }
-  /* Under the plate the key is a caption, so its rule belongs on top of it. */
-  .record-unified-map .record-map-instrument > .record-map-key { border-top: 3px solid rgb(var(--record-red)); border-bottom: 0; }
-}
 .record-map-intro h1 { margin: 0; max-width: 24ch; font-size: clamp(1.65rem, 4vw, 2.75rem); line-height: 1.12; letter-spacing: -.025em; }
 .record-map-intro p { margin: .55rem 0 0; max-width: 56ch; font-size: 1rem; line-height: 1.5; color: rgb(var(--record-muted)); }
 .record-map-fold { background: rgb(var(--record-paper)); border-top: 1px solid rgb(var(--record-ink) / .3); }
