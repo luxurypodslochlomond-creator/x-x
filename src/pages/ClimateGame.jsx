@@ -25,6 +25,16 @@ export default function ClimateGame() {
       <p className="mt-3 max-w-[44ch] text-[16px] leading-relaxed text-record-ink/80">
         Somebody drew a picture. Behind one of these doors is what it is. Open one and see.
       </p>
+      {/* ── THE DOOR FOR THE ADULT IN THE ROOM ──────────────────────────────────────
+          A finished game with no way in for a teacher is a room with the light off. This
+          line is the only thing the playroom was missing: one link, written for the person
+          who can put thirty children through it in a Monday morning lesson. */}
+      <Link
+        to="/ClimateTeachers"
+        className="mt-3 inline-flex items-center font-mono text-[10px] uppercase tracking-[0.18em] text-record-muted underline-offset-4 hover:text-record-ink hover:underline"
+      >
+        Bringing a class? The ten-minute sheet
+      </Link>
 
       {/* ── THE DOORS YOU HAVE OPENED ──────────────────────────────────────────────
           A row of eight little doors, filled in as they open. It is not a score and it

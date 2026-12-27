@@ -276,6 +276,9 @@ const ClimateHostSheetPage = React.lazy(() => import('./pages/ClimateHostSheet')
 // The page Janine sends to a volunteer on their first day — what counts, the one rule and
 // what happens after they send it. One address, so it can be pasted into a message.
 const ClimateAddingPage = React.lazy(() => import('./pages/ClimateAdding'));
+// The sheet a teacher is handed: the playroom was whole and had no way in for the one person
+// who can put a class through it. Its own address, because it gets sent to a school.
+const ClimateTeachersPage = React.lazy(() => import('./pages/ClimateTeachers'));
 // ── THE TEACHING GAME ──
 // Janine, 1 December: tie climate in with teaching games, on the platform. It deals real
 // entries from the record, so it has no content of its own to go stale.
@@ -645,6 +648,12 @@ const AuthenticatedApp = () => {
           send it. /add is the short door, because it gets typed into a message by hand. */}
       <Route path="/ClimateAdding" element={<ClimateLayout currentPage="ClimateAdding"><ClimateAddingPage /></ClimateLayout>} />
       <Route path="/add" element={<Navigate to="/ClimateAdding" replace />} />
+      {/* ── THE ROOM A CLASS WALKS INTO ──
+          Janine asked for the children's end to be finished and for the record to lean on
+          crises, solutions and actions. The game is whole; this is the sheet that gets a
+          teacher through the door, and /teachers is the word a person actually says. */}
+      <Route path="/ClimateTeachers" element={<ClimateLayout currentPage="ClimateTeachers"><ClimateTeachersPage /></ClimateLayout>} />
+      <Route path="/teachers" element={<Navigate to="/ClimateTeachers" replace />} />
       {/* ── THREE DOORS — the teaching game ──
           /play is the address a child is given: sayable, typeable, and short enough to read
           out in a classroom. It wears the record's shell, because the game is the record's. */}
