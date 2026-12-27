@@ -25,9 +25,11 @@ export default function XEqualsXTakeNothing() {
         </header>
         <XEqualsXMathsRows />
         <p className="covenant-maths-scope">
-          x = x has no numbers in it. This does, because a claim about extraction has to survive
-          arithmetic before it is worth anybody’s trust. Move the toll to zero and the two lines
-          meet — which is the whole of what the record asks of anybody.
+          Four passes at a tenth leaves 65.61 of the original hundred. No finite number of cuts
+          ever reaches exactly zero, and none of this measures anybody’s worth — it is arithmetic
+          about a fixed amount. x = x has no numbers in it at all. This does, because a claim
+          about extraction should survive being counted. Move the toll to zero and the two lines
+          meet, which is the whole of what the record asks of anybody.
         </p>
       </div>
     </section>
