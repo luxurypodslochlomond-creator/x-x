@@ -356,6 +356,12 @@ const WhatWeBuiltPage = React.lazy(() => import('./pages/WhatWeBuilt'));
 const ClimateRollPage = React.lazy(() => import('./pages/ClimateRoll'));
 const ClimateYaleBriefPage = React.lazy(() => import('./pages/ClimateYaleBrief'));
 const ClimateSealsPage = React.lazy(() => import('./pages/ClimateSeals'));
+// ── THE DOOR THAT MAKES IT A COMMONS ──
+// A record you may read but not keep is a lending library: its survival depends on a
+// subscription, a server and a company that has not been founded yet. This is the page
+// that hands the whole published record to anybody who asks, with the seals in the file
+// so a copy can be proved identical to what the record signed.
+const ClimateTakeAwayPage = React.lazy(() => import('./pages/ClimateTakeAway'));
 const ClimateKeeperRoomPage = React.lazy(() => import('./pages/ClimateKeeperRoom'));
 // THE STUDIO — its own room, with its own masthead, so ZAPP and the logo room open
 // inside a place that still has context around them instead of dropping a child onto a
@@ -786,6 +792,11 @@ const AuthenticatedApp = () => {
           browser rather than on our server. The one page that lets a sceptic verify
           the record without trusting anybody who built it. */}
       <Route path="/ClimateSeals" element={<ClimateLayout currentPage="ClimateSeals"><ClimateSealsPage /></ClimateLayout>} />
+      {/* ── AND THE DOOR THAT LETS IT OUT ──
+          /take is the word a person actually says, and the one that fits on a printed card:
+          "cb51.io/take". The long address stays, because it is the one the foot prints. */}
+      <Route path="/ClimateTakeAway" element={<ClimateLayout currentPage="ClimateTakeAway"><ClimateTakeAwayPage /></ClimateLayout>} />
+      <Route path="/take" element={<Navigate to="/ClimateTakeAway" replace />} />
       {/* The keeper's own room: where the founder says yes or not yet. Deliberately NOT
           behind the app's admin door — the record checks her against its own guest list on
           the server, so she holds the record's keys and none of the building's. */}

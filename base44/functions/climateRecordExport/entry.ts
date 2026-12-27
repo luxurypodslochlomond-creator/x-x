@@ -36,6 +36,23 @@ const ENTITIES = [
   'ClimateWorkLog',
 ];
 
+// ── THE SEAL TRAVELS WITH THE COPY ────────────────────────────────────────────
+// A copy nobody can check is a rumour with a date on it. Each entry's fingerprint is
+// already kept in a public table and recomputed in a reader's own browser on the seals
+// page, so it belongs in the file: a person who takes the record away can prove their
+// copy is the same words the record sealed, without asking us for anything.
+const ENTITIES_AND_SEALS = [...ENTITIES, 'ClimateSeal'];
+
+// ── WHAT A STRANGER MAY TAKE, AND WHAT WAITS FOR A KEEPER ─────────────────────
+// Two of these tables are readable only by a custodian: the kept copy of what each
+// source said (ClimateSourceArchive) and the record's own diary (ClimateWorkLog). That
+// is a decision the record has already made about those two, and this door does not get
+// to overturn it quietly. So the public copy carries everything the record publishes,
+// the seals, and a plain statement of the two things it leaves behind and why — a file
+// that hides its own edges is worse than a smaller file that names them.
+const KEEPER_ONLY = ['ClimateSourceArchive', 'ClimateWorkLog'];
+const PUBLIC_ENTITIES = ENTITIES_AND_SEALS.filter((name) => !KEEPER_ONLY.includes(name));
+
 const ALWAYS_DROP = ['submitter_email', 'author_email', 'email', 'created_by_id', 'ai_assessment', 'flagged'];
 
 function strip(record) {
@@ -62,14 +79,29 @@ async function readAll(base44, name) {
 export default async function (req) {
   try {
     const base44 = createClientFromRequest(req);
-    const user = await base44.auth.me().catch((e) => (e.status === 401 ? null : Promise.reject(e)));
-    if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
-    if (user.role !== 'admin') return Response.json({ error: 'Forbidden' }, { status: 403 });
+    // Any failure to identify the caller means the same thing here: a stranger asking for
+    // the record. It is not an error to be turned away from a public door, so nothing is
+    // rethrown — an anonymous reader gets the smaller, safer copy rather than a 500.
+    const user = await base44.auth.me().catch(() => null);
+    const keeper = user?.role === 'admin';
 
-    const results = await Promise.allSettled(ENTITIES.map(name => readAll(base44, name)));
+    // ── ANYBODY MAY CARRY IT OUT ──────────────────────────────────────────────
+    // This door used to open only for an admin, which made the record a thing you
+    // could read but not keep: a lending library rather than a commons, and the copy
+    // is the only part of it that outlives the server it sits on. A record that says
+    // it belongs to everybody has to be able to leave in anybody's hands, without an
+    // account, without asking, and without a custodian being awake.
+    //
+    // Nothing private was ever in the file: addresses were already dropped, drafts
+    // were already left behind, and the two keeper-only tables are now named and
+    // excluded rather than quietly included. A stranger and a custodian get the same
+    // published record — the custodian's copy simply carries the two extra tables.
+    const doors = keeper ? ENTITIES_AND_SEALS : PUBLIC_ENTITIES;
+
+    const results = await Promise.allSettled(doors.map(name => readAll(base44, name)));
     const record = {};
     results.forEach((result, index) => {
-      if (result.status === 'fulfilled') record[ENTITIES[index]] = result.value;
+      if (result.status === 'fulfilled') record[doors[index]] = result.value;
     });
     if (!results.some(r => r.status === 'fulfilled')) {
       return Response.json({ error: 'Nothing could be read from the record.' }, { status: 500 });
@@ -77,8 +109,14 @@ export default async function (req) {
 
     const counts = Object.fromEntries(Object.entries(record).map(([k, v]) => [k, v.length]));
     return Response.json({
-      what_this_is: 'Together We Can Change Climate — a whole copy of the record. Every entry carries its source, its signer, how well it is known, and any correction made in daylight. ClimateSourceArchive holds the kept copy of what each source said, with the date it was taken and the fingerprint of the exact words, so a quote can be checked after the link has died. ClimateWorkLog holds the decisions, the feedback and the open gaps. No contact addresses are included.',
+      what_this_is: keeper
+        ? 'Together We Can Change Climate — a whole copy of the record. Every entry carries its source, its signer, how well it is known, and any correction made in daylight. ClimateSourceArchive holds the kept copy of what each source said, with the date it was taken and the fingerprint of the exact words, so a quote can be checked after the link has died. ClimateWorkLog holds the decisions, the feedback and the open gaps. No contact addresses are included.'
+        : 'Together We Can Change Climate — a whole copy of the record. Every entry carries its source, its signer, how well it is known, and any correction made in daylight. ClimateSeal holds the fingerprint of every entry, so this copy can be proved identical to the words the record sealed. No contact addresses are included.',
+      how_to_check: 'Nothing here asks you to trust the people who made it. Open one entry\'s seal in ClimateSeal, hash that entry as it stands in this file with SHA-256, and compare the two. If they match, the words have not moved since they were sealed. If they do not, the record has edited something after signing it, and that is worth knowing.',
       exported_at: new Date().toISOString(),
+      ...(keeper ? {} : {
+        not_included: 'Two tables are left out of a copy taken without signing in, because the record has decided they are for its custodians: ClimateSourceArchive (the kept copy of what each source said on the day it was cited) and ClimateWorkLog (the record\'s own diary of decisions). Nothing a reader sees on the record is missing from this file. Every entry still carries the link to its origin.',
+      }),
       counts,
       record,
     });

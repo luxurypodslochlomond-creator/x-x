@@ -394,6 +394,13 @@ export const ELSEWHERE_NAV = [
   // its own mark, and it is not repeated here, because a foot that repeats the head teaches
   // the reader that neither one matters.
   { label: 'Seals', to: '/ClimateSeals', what: 'Check that an entry’s words have not moved since it went on.' },
+  // ── THE DOOR A LIBRARY NEEDS AND A WEBSITE DOESN'T ──────────────────────────
+  // It sits beside the seals because the two questions are one: can I check it, and can I
+  // keep it. A reader who has just proved an entry's words have not moved is the reader
+  // most likely to want the whole thing in their own hands, and an institution deciding
+  // whether to carry this record looks for exactly this line before it looks at anything
+  // else. No account, no email, nothing asked for in return.
+  { label: 'Take it away', to: '/ClimateTakeAway', what: 'The whole record, one file, no account — yours to keep, host or copy on.' },
   // Reach came off this list when it went onto the rail: one door, one place. A foot that
   // repeats the masthead teaches a reader that neither one matters.
   { label: 'The founder', to: '/ClimateFounder', what: 'Janine M. H. Selendy, and the record she asked for.' },
