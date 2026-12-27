@@ -6,7 +6,6 @@ import XEqualsXOpening from '@/components/climate/XEqualsXOpening';
 import XEqualsXNaming from '@/components/climate/XEqualsXNaming';
 import XEqualsXMorseLine from '@/components/climate/XEqualsXMorseLine';
 import XEqualsXCollective from '@/components/climate/XEqualsXCollective';
-import XEqualsXRooms from '@/components/climate/XEqualsXRooms';
 import XEqualsXTakeNothing from '@/components/climate/XEqualsXTakeNothing';
 import XEqualsXJanineStory from '@/components/climate/XEqualsXJanineStory';
 import XEqualsXWorking from '@/components/climate/XEqualsXWorking';
@@ -29,27 +28,30 @@ export default function XEqualsX() {
       <XEqualsXOpening />
       {/* What we are: the Commons, the Record they fill, and the mark that holds them equal. */}
       <XEqualsXNaming />
-      {/* ── THE THREE ROOMS, BEFORE THE ARGUMENT ────────────────────────────────
-          Janine keeps bringing the conversation back to crises, solutions and actions, and
-          she is right. A page that argues for a record and never points at what the record
-          holds is asking a reader to take the argument on trust. The three rooms now sit
-          directly under the mark, wearing the same band the record's own front page uses,
-          so somebody arriving from a message can go straight to the world's score. */}
-      <XEqualsXRooms />
-      {/* ── ONE BAND OF ARITHMETIC, NOT TWO ─────────────────────────────────────
-          Yesterday this page carried the worked example and the plot side by side: the same
-          argument twice, in two shapes, which is a pair and reads as clutter. The plot stays,
-          because a reader moving the number themselves is worth more than a reader being
-          shown it. The worked example goes, and the honesty that lived in its footnotes —
-          that cuts approach zero and never reach it, and that none of this measures a person
-          — is now said inside the band itself, in one paragraph instead of two sections. */}
-      <XEqualsXTakeNothing />
+      {/* ── THE THREE ROOMS ARE NOT DRAWN HERE, AND THAT IS THE FIX ─────────────
+          I mounted a band of the three rooms under the mark on 27 December, to answer
+          Janine's "crises, actions and solutions". The shell around this page was already
+          drawing them, two inches above, and opens the room it names — so the page carried
+          the same three rooms twice on one screen, in two different treatments. That is the
+          pair that felt wrong. The band that works is the one above; this one is gone, and
+          the rooms are still one tap away from the top of the page.
+          What is left in the reading order is the argument: what it is, what we are, who is
+          connected, why it exists, how it is checked, and then what it refuses to do. */}
       {/* What is on the record, and the doors out of this page. */}
       <XEqualsXCollective />
       {/* Why it exists, in her own work. */}
       <XEqualsXJanineStory />
       {/* How an entry is checked, and what the page will not claim. */}
       <XEqualsXWorking />
+      {/* ── THE ARITHMETIC, AS THE LAST ARGUMENT ────────────────────────────────
+          It was sitting between the mark and "connected by the work", which put a chart in
+          the middle of the page's introduction. A promise about what will not be taken from
+          you lands hardest at the end, once the reader knows what is being promised and how
+          it is checked. So the toll comes after the working and immediately before the
+          closing — the economic half of the same sentence the working just made.
+          One band, not two: the worked example went, and the honesty that lived in its
+          footnotes is now said inside this band instead of in a section of its own. */}
+      <XEqualsXTakeNothing />
       {/* ── THE SPECTROSCOPE CAME OFF THIS PAGE, SAME DAY ────────────────────────
           It is good work and it is the wrong room. A page about what a record will not do
           had a physics instrument in it, which made the whole thing feel like a demonstration
