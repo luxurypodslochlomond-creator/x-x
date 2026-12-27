@@ -294,42 +294,53 @@
   .record-unified-map .record-map-key-keys::-webkit-scrollbar { display: none; }
   .record-unified-map .record-map-key :is(.record-map-key-mode, .record-map-key-kind) { flex: 0 0 auto; }
 
-  /* ── WORDS, NOT TILES ────────────────────────────────────────────────────────
-     The tiles were the old part, and the reason is not taste. At 22px a red disc, a green
-     disc, a blue diamond, a paper page and a ring are five shapes a thumb cannot tell
-     apart, so the row had to be learned before it could be used. A word at thirteen pixels
-     is read. That is the whole of the argument.
+  /* ── OUR OWN MARKS, EDGE TO EDGE ─────────────────────────────────────────────
+     Brian, 27 December: "the map bar with words is clingy — can't we have our colour and
+     icons for crisis / solution and action etc, ours custom, and make the bar fill a fuck
+     up."
 
-     What keeps it the record's own hand rather than a menu: every word is set in its own
-     pigment, and the chosen one is flooded with that pigment and set in ink. The palette
-     does the telling, and nothing is explained.
+     He is right about both halves, and the second one is the reason the first one was
+     wrong. A row of words is a menu. This is a legend, and the record already draws every
+     one of these marks in the room it belongs to: the red eye, the tick, the diamond, the
+     dash, the folded page. So the hand shows the marks and nothing else — six of them,
+     edge to edge, no side padding, no gaps, no dividers — and the strip fills the glass
+     the way the plate does, with no sliced-off tile at the right edge for a thumb to miss.
 
-     Two smaller rules, both learned from the judder. The weight never changes between
-     states, because a heavier word is a wider word, and a row that re-wraps on a press is
-     the same fault in a smaller place. And the row wraps instead of sliding, so no filter
-     sits past the edge of the screen where a thumb would never find it — which is what the
-     sliced-off tile at the right of the old bar actually was.
+     Colour does the telling, because each mark is drawn in its own pigment. The chosen one
+     keeps its full colour and wears a bar of that pigment along its foot; the rest rest at
+     a little under four fifths, so the choice reads without any mark going grey.
+
+     Nothing is flooded on a press, and that is deliberate: the crisis mark is a red disc,
+     and a red disc on a red ground is a mark that vanishes at the exact moment it is
+     chosen.
+
+     The word is not lost, it is carried where a word is worth carrying — the button's own
+     label, which a screen reader says and a long press shows. The sentence above the strip
+     still counts in words, and the two readings below it are still words, because those
+     two are not marks at all.
 
      The caption above holds the height of two lines in every state, because the plate is
      underneath it: a sentence that loses a line lifts the world by twenty pixels, and that
-     is the other half of what "judder" meant. */
+     is half of what "judder" meant. */
   .record-unified-map .record-map-key .record-map-key-mode { --map-signal: rgb(var(--record-paper)); }
   .record-unified-map .record-map-key .record-map-key-count { min-height: 2.7rem; }
   .record-unified-map .record-map-key-keys {
-    flex-wrap: wrap; overflow: visible;
-    width: auto; margin-inline: 0; padding-inline: 0;
-    gap: .1rem .55rem;
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0;
+    width: calc(100% + 1.6rem); margin: 0 -.8rem; padding: 0; overflow: visible;
   }
   .record-unified-map .record-map-key :is(.record-map-key-mode, .record-map-key-kind) {
-    flex: 0 0 auto; min-height: 36px; padding: 0 .5rem; border-radius: 2px;
-    justify-content: center; gap: 0;
-    color: var(--map-signal); opacity: .8; box-shadow: none;
+    min-width: 0; min-height: 56px; padding: 0; gap: 0;
+    justify-content: center; border-radius: 0;
+    background: transparent; box-shadow: none; opacity: .78;
   }
-  .record-unified-map .record-map-key :is(.record-map-key-mode, .record-map-key-kind) :is(.record-map-symbol, .record-map-key-symbol, .record-map-symbol--lamp) {
+  .record-unified-map .record-map-key :is(.record-map-key-mode, .record-map-key-kind) .record-map-key-word {
     display: none;
   }
+  .record-unified-map .record-map-key-keys :is(.record-map-symbol, .record-map-key-symbol) {
+    width: 26px; height: 26px;
+  }
   .record-unified-map .record-map-key :is(.record-map-key-mode, .record-map-key-kind)[aria-pressed="true"] {
-    opacity: 1; color: rgb(var(--record-ink)); background: var(--map-signal); box-shadow: none;
+    opacity: 1; background: transparent; box-shadow: inset 0 -3px var(--map-signal);
   }
   .record-unified-map .record-map-key-readings button { min-height: 36px; }
   /* In the hand the two readings are words as well, for the same reason: their colour is
