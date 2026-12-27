@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { RR } from '@/components/roadrunner/roadrunnerBrand';
 import { condensed, field, label, mono } from '@/components/roadrunner/roadrunnerUi';
+import { book } from '@/components/roadrunner/bookStore';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import SignButton from '@/components/roadrunner/SignButton';
 import JobLamps from '@/components/roadrunner/jobs/JobLamps';
@@ -37,6 +38,24 @@ export default function JobSheetEditor({ draft, onChange, onSave, onBack, onDele
   const stage = jobStage(draft);
   const set = (key, value) => onChange({ ...draft, [key]: value });
   const [more, setMore] = useState(false);
+  // ── WHICH WAGON RAN IT ──────────────────────────────────────────────────────
+  // The join that makes a five-truck book readable. Until a job names the unit that ran it, every
+  // figure on the book is the whole yard's: the money, the papers, the dates. One field turns that
+  // into five answers, and it is the same word a man already says in the yard — "that was on the
+  // Scania". Read from the book on this phone, so it works with no signal, and left blank on a
+  // one-wagon book where it means nothing.
+  const [wagons, setWagons] = useState([]);
+  useEffect(() => {
+    setWagons(book.RoadrunnerVehicle.list({ sort: 'reg' }) || []);
+  }, []);
+
+  const chooseWagon = (id) => {
+    const wagon = wagons.find((item) => item.id === id);
+    // The registration is copied onto the job as well as the id: a wagon renamed or taken off the
+    // book in a year must not leave last month's tickets unable to say which motor they were on.
+    onChange({ ...draft, vehicle_id: id || '', vehicle_reg: wagon ? wagon.reg || wagon.name || '' : '' });
+  };
+
   const coreFields = FIELDS.filter((item) => CORE.includes(item.key));
   const extraFields = FIELDS.filter((item) => !CORE.includes(item.key));
 
@@ -92,6 +111,32 @@ export default function JobSheetEditor({ draft, onChange, onSave, onBack, onDele
 
       <div style={{ display: 'grid', gap: 16 }}>
         {coreFields.map(renderField)}
+
+        {/* ── THE MOTOR THAT RAN IT ────────────────────────────────────────────────
+            Kept out of "anything else" on purpose. It is one tap, it is the field that makes the
+            whole book readable per unit, and a man with five motors should not have to go looking
+            for it behind a plus sign. On a book with no wagons yet it says where they are added
+            rather than showing an empty box with nothing in it. */}
+        <label style={{ display: 'block' }}>
+          <span style={{ ...label, display: 'block', marginBottom: 5 }}>{t('which wagon ran it')}</span>
+          <select
+            value={draft.vehicle_id || ''}
+            onChange={(event) => chooseWagon(event.target.value)}
+            style={{ ...field, colorScheme: 'dark' }}
+          >
+            <option value="">{t('not said')}</option>
+            {wagons.map((wagon) => (
+              <option key={wagon.id} value={wagon.id}>
+                {wagon.reg || wagon.name || t('a wagon with no reg')}
+              </option>
+            ))}
+          </select>
+          {wagons.length === 0 ? (
+            <span style={{ display: 'block', fontSize: 11.5, lineHeight: 1.5, color: RR.faint, marginTop: 5 }}>
+              {t('add a wagon on the yard page and it will be here')}
+            </span>
+          ) : null}
+        </label>
 
         {/* ── THE REST WAITS UNTIL IT IS ASKED FOR ────────────────────────────────
             Brian, 20 December: a long form frightens a driver, and he is right. A man at the

@@ -110,6 +110,7 @@ export default function NothingMissed({ jobs = [], podIds, onOpen, narrow }) {
                 >
                   {job.job_no || t('a job with no number')}
                   {job.customer ? ` · ${job.customer}` : ''}
+                  {job.vehicle_reg ? ` · ${job.vehicle_reg}` : ''}
                 </span>
                 <span style={{ display: 'block', fontSize: 12.5, lineHeight: 1.45, color: 'rgba(245,242,234,0.62)', marginTop: 2 }}>
                   {t(STOP_WORDS[key])}

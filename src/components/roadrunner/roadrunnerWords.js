@@ -8,6 +8,8 @@ const words = [
   'Add the jobs, price them, download the PDF, send it.',
   'Who owes it? Put the customer name in before saving.',
   'Who is it for? A job with nobody on it cannot be invoiced.',
+  'which wagon ran it', 'not said', 'a wagon with no reg',
+  'add a wagon on the yard page and it will be here',
   'no picture on this phone — the paper was never taken',
   'marked in, and there is no picture on this phone to back it',
   'the picture is here, and nothing has marked it in',

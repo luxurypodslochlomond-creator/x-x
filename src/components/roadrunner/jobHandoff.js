@@ -57,6 +57,9 @@ export async function buildHandoff(job = {}) {
       job_no: job.job_no || '',
       date_accepted: job.date_accepted || '',
       driver: job.driver || '',
+      // The registration travels, not the id: a wagon's id belongs to the phone it was written on,
+      // and the office's book gives a wagon its own. The reg is the word both books can agree on.
+      vehicle_reg: job.vehicle_reg || '',
       customer: job.customer || '',
       from: job.from || '',
       to: job.to || '',
@@ -130,6 +133,11 @@ export async function takeInHandoff(handoff) {
     their_job_no: clash ? theirs : '',
     date_accepted: job.date_accepted || arrived.slice(0, 10),
     driver: String(job.driver || handoff?.from || '').trim(),
+    // The unit arrives as a registration and is kept as one. The office book's own wagon records
+    // are its own; a job that names the reg is enough to read the money against a motor, and it
+    // stays true even if the office calls that wagon something else.
+    vehicle_id: '',
+    vehicle_reg: String(job.vehicle_reg || '').trim(),
     customer: job.customer || '',
     from: job.from || '',
     to: job.to || '',

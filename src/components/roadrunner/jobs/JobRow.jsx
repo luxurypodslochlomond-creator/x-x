@@ -52,6 +52,14 @@ export default function JobRow({ job, onOpen }) {
             {job.driver}
           </span>
         ) : null}
+        {/* The motor, when one was named. Quiet and beside the hand that drove it, because on a
+            five-truck book the two words a man scans for are who and which. Nothing appears on a
+            one-wagon book where the field was never filled in. */}
+        {job.vehicle_reg ? (
+          <span style={{ fontFamily: mono, fontSize: 9, letterSpacing: '0.12em', textTransform: 'uppercase', color: RR.dim }}>
+            {job.vehicle_reg}
+          </span>
+        ) : null}
         <span style={{ flex: 1, minWidth: 0 }} />
         <Lamp lamp={stage.lamp} size={9} />
         <span style={{ fontFamily: mono, fontSize: 9, letterSpacing: '0.13em', textTransform: 'uppercase', color: LAMP[stage.lamp] }}>

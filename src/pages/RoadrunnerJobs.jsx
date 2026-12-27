@@ -60,6 +60,10 @@ export default function RoadrunnerJobs() {
       job_no: nextJobNumber(jobs),
       date_accepted: new Date().toISOString().slice(0, 10),
       customer: '',
+      // Left empty on a new job until the motor is named, so a one-wagon book writes exactly the
+      // job it always did and a fleet writes the one field that makes the book readable per unit.
+      vehicle_id: '',
+      vehicle_reg: '',
       from: '',
       to: '',
       via: '',

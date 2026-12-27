@@ -141,23 +141,59 @@ export const digestBook = ({ jobs = [], invoices = [], vehicles = [], readings =
   // ── THE WAGON ────────────────────────────────────────────────────────────
   // Straight off the dates he typed, using the same worst-first rule the wagon page uses, so this
   // page can never disagree with that one.
+  // A wagon keeps its dates in `lines`, which is the field the wagon page itself reads. This
+  // asked for `dates`, so the wagon line could never fire on any book — the one reading on the
+  // page that is about the motor was silent. Same field as the yard page, so the two can never
+  // disagree about which date comes first.
   const wagon = sortedByWorst(vehicles)
-    .map((vehicle) => ({ vehicle, worst: worstLine(vehicle.dates || []) }))
+    .map((vehicle) => ({ vehicle, worst: worstLine(vehicle.lines || []) }))
     .filter((entry) => entry.worst && entry.worst.due_on)
     .sort((a, b) => (daysUntil(a.worst.due_on) ?? 9999) - (daysUntil(b.worst.due_on) ?? 9999))[0];
   if (wagon) {
     const left = daysUntil(wagon.worst.due_on);
     const motor = wagon.vehicle.reg || wagon.vehicle.name || 'the wagon';
+    // ── THE MOTOR AND THE MONEY, IN ONE LINE ─────────────────────────────────
+    // Which date is nearest is one fact. How much unpaid work is sitting on that same unit is a
+    // different fact, and putting them together is the whole reason a fleet page is worth reading:
+    // a test due in nine days on a motor carrying four unpaid jobs is a different morning from a
+    // test due in nine days on a motor that is standing still. Both figures were already typed.
+    const reg = String(wagon.vehicle.reg || wagon.vehicle.name || '').trim();
+    const carried = reg
+      ? jobs.filter((job) => !job.invoice_paid && String(job.vehicle_reg || '').trim() === reg).length
+      : 0;
     lines.push(
       line(
         'wagon',
         4,
         left !== null && left <= 7 ? 'red' : 'amber',
         `${wagon.worst.label || 'a date'} on ${motor} is ${left !== null && left < 0 ? `${Math.abs(left)} days past` : left === 0 ? 'today' : `in ${left} days`}`,
-        'a date that takes the motor off the road takes the work with it',
+        carried
+          ? `a date that takes the motor off the road takes the work with it — ${carried} unpaid ${carried === 1 ? 'job is' : 'jobs are'} on this unit`
+          : 'a date that takes the motor off the road takes the work with it',
         '/roadrunner/trucks'
       )
     );
+  }
+
+  // ── WORK WITH NO MOTOR ON IT ──────────────────────────────────────────────
+  // Only said when the book has more than one wagon, because on a one-wagon book every job is on
+  // it whether the field was filled in or not, and the line would be noise. On a fleet it is the
+  // fault that makes every other per-wagon figure a guess: a job with no unit on it cannot be read
+  // against a motor, so nobody can say which truck is earning and which is standing.
+  if (vehicles.length > 1) {
+    const loose = jobs.filter((job) => !job.invoice_paid && !String(job.vehicle_reg || '').trim()).length;
+    if (loose) {
+      lines.push(
+        line(
+          'nowagon',
+          3.5,
+          'quiet',
+          `${loose} unpaid ${loose === 1 ? 'job has' : 'jobs have'} no wagon on ${loose === 1 ? 'it' : 'them'}`,
+          'with more than one motor, work with no unit on it cannot be read against one',
+          '/roadrunner/jobs'
+        )
+      );
+    }
   }
 
   // ── THE MAN'S OWN HOURS ──────────────────────────────────────────────────
