@@ -100,6 +100,48 @@
   color: rgb(var(--record-ink) / .76);
 }
 
+/* ── THE BAND ENDS ON AN ACT, NOT ON A SUMMARY ───────────────────────────────────
+   Three claims and a full stop is a lecture that has finished talking. The band's foot is
+   the one place on this page where a reader who has just been told something can do
+   something about it: the sentence that says what the record refuses, and the two doors
+   that are actually open. Both are printed as the record prints every other door — ink
+   rule under the words, forty-four pixels of it, no button, no box. */
+.record-map-why-closing {
+  margin: 1.35rem 0 0;
+  padding-top: 1rem;
+  max-width: 62ch;
+  border-top: 1px solid rgb(var(--record-ink) / .2);
+  font-family: var(--font-record-reading);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgb(var(--record-ink));
+}
+.record-map-why-doors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.25rem;
+  margin: .6rem 0 0;
+}
+.record-map-why-doors a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-record-ui);
+  font-size: .8125rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  color: rgb(var(--record-red));
+  text-decoration: none;
+  border-bottom: 1px solid rgb(var(--record-red) / .5);
+}
+.record-map-why-doors a:hover,
+.record-map-why-doors a:focus-visible {
+  color: rgb(var(--record-ink));
+  border-bottom-color: rgb(var(--record-ink));
+}
+
 /* ── THE SECOND CHAPTER OPENS ON THE PAINTING ────────────────────────────────────
    The bands below the plate were all printed on the same warm paper, one after another,
    for four screens — so the half of the page that carries the reach had no room in it at

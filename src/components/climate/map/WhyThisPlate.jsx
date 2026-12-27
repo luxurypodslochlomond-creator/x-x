@@ -1,30 +1,32 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import '@/components/climate/map/map-band-head.css';
 
 /* ── WHY THIS PLATE IS ON THE RECORD ────────────────────────────────────────────────
    The map page showed a world with marks on it and never said what it was for. A reader
-   arriving cold — or a cartoonist being shown it the night before a workshop — had to
-   work out the argument from the legend.
+   arriving cold had to work out the argument from the legend. So the page says it, in
+   three beats, in the record's own colours.
 
-   So the page says it, in three beats, in the record's own colours: the yellow plate, the
-   red rule, the ink and the paper. Each beat is a claim the plate itself can be checked
-   against, and none of them is a boast about reach.
+   ── A LECTURE IS A THING THAT HAPPENS TO SOMEBODY ───────────────────────────────
+   Brian, 27 December: "it feels a bit lecture like to me in places bro… needs to be
+   radical activism bro". He was right, and the fault was not the length. Three
+   declarative sentences in a row — this is so, this is so, this is so — put a reader in a
+   seat with their hands in their lap. A record that argues for the world and then hands
+   out conclusions has stopped being a tool and become a pamphlet.
 
-   ── THREE NUMBERS BECAME THREE MARKS ────────────────────────────────────────────
-   Brian, 27 December: "when read rest of page there's lots of copy and balance off and no
-   coolasfuck custom marks / symbols bro". He was looking at this band and he was right
-   twice over.
+   So each beat still makes its claim, and every beat now ends where the reader's hand can
+   go: open a mark and the origin is on the entry itself; the two observations are held
+   apart on purpose and the plate says so; an entry with no place is counted, and anyone
+   can say where one is. The band closes on the two things a reader can actually take —
+   the open door for a new entry, and the whole record, seals included, with no ranking
+   and nothing for sale. That is the radical part, and it is not a slogan: it is that
+   nothing on this page has to be believed, because every mark opens the thing it claims.
 
-   It was numbered 01, 02, 03 — a lecture's slides, not the record's hand — and each number
-   sat over twenty-five words of grey prose. Three paragraphs of similar weight stacked
-   under a world is what "lots of copy, balance off" means: nothing in the band could be
-   read at a glance, so all of it had to be read in full.
-
-   Every number is a drawn mark now, in the same ink, ring, dot, dash and tally the plate
-   above uses, and each mark carries its own claim without a caption: a world with one
-   place lit on it; two places held apart with the line broken between them; an empty ring
-   beside a tally. The claims are unchanged, the reasons are half the words, and the band
-   can be read in a glance or in full.
+   ── THE NUMBERS ARE MARKS ───────────────────────────────────────────────────────
+   It was numbered 01, 02, 03 — a lecture's slides — over three grey paragraphs. Each
+   number is a drawn mark now, in the same ink, ring, dot and tally the plate above uses:
+   a world with one place lit on it; two places held apart with the line broken between
+   them; an empty ring beside a tally. Nothing here is decoration and nothing is fetched.
 
    Kept as its own file because it is one thought, and because the numbers in the plate
    above it will change every week while this will not. */
@@ -67,17 +69,17 @@ const BEATS = [
   {
     mark: 'found',
     line: 'A record nobody can find is a rumour.',
-    body: 'Every published entry that names a place stands on this plate — the whole world the record is standing in, not one newsroom’s corner of it.',
+    body: 'Every published entry that names a place stands on this plate. Open a mark and the origin is printed on the entry itself — the body, the date, and the name of whoever signed it, or that nobody has.',
   },
   {
     mark: 'apart',
     line: 'Two observations, never one.',
-    body: 'Where it happened is not where it was read. Both are held; neither is joined, because a line between them would be an invention.',
+    body: 'Where it happened and where it was read are held apart, and the plate refuses to join them. Media draws that line every day; a line between a crisis and a reader’s town is an invention wearing a finding’s clothes.',
   },
   {
     mark: 'counted',
     line: 'What is not here is counted, not guessed.',
-    body: 'An entry with no place stays off the plate and stays counted. Nothing is dropped onto a likely country to make the world look fuller.',
+    body: 'An entry with no place stays off the plate and stays in the count. Nothing is dropped onto a likely country to make the world look fuller. If you know where one is, say so.',
   },
 ];
 
@@ -96,6 +98,14 @@ export default function WhyThisPlate() {
             <p className="record-map-why-body">{beat.body}</p>
           </div>
         ))}
+      </div>
+      <p className="record-map-why-closing">
+        No ranking, nothing for sale. Every mark here opens the thing it claims, and the
+        whole record can be taken and checked without asking us.
+      </p>
+      <div className="record-map-why-doors">
+        <Link to="/ClimateAdding">Send an entry in</Link>
+        <Link to="/ClimateTakeAway">Take the whole record</Link>
       </div>
     </section>
   );
