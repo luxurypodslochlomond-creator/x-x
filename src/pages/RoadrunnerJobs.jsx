@@ -14,6 +14,7 @@ import NothingMissed from '@/components/roadrunner/jobs/NothingMissed';
 import JobRow from '@/components/roadrunner/jobs/JobRow';
 import JobSheetEditor from '@/components/roadrunner/jobs/JobSheetEditor';
 import TakeInJob from '@/components/roadrunner/jobs/TakeInJob';
+import VoiceNotes from '@/components/roadrunner/VoiceNotes';
 
 // ── THE JOB SHEET ────────────────────────────────────────────────────────────
 // Sam Garner sent a page of handwriting on 15 December: the columns he keeps by hand, and five
@@ -143,6 +144,13 @@ export default function RoadrunnerJobs() {
           title="the job sheet"
           standfirst="Every job accepted, on one sheet, with its own number and a lamp that says how far along it is."
         />
+
+        {/* ── THE EASIEST WAY IN ──────────────────────────────────────────────
+            Brian, 27 December: "easiest way in world missing bro... vintage voice notes if
+            needed so boss or cowboy can remember". A form is not the way in; saying it out loud
+            in the cab is. One button, no title to invent, and the note stays on this phone with
+            the time it was made. */}
+        <VoiceNotes />
 
         {confirming ? (
           <div

@@ -1,4 +1,4 @@
-import { BookMark, ArchiveMark, LockMark, MicMark, LoadMark, PlateMark, GateMark } from '@/components/roadrunner/RoadrunnerMarks';
+import { BookMark, ArchiveMark, CrackMark, LoadMark, PlateMark, GateMark } from '@/components/roadrunner/RoadrunnerMarks';
 
 // ── ONE RAIL, AND EVERY ROOM ON IT ────────────────────────────────────────────
 // Brian, 15 December: "why nav not quite right bro... and when click on other pages
@@ -26,25 +26,37 @@ import { BookMark, ArchiveMark, LockMark, MicMark, LoadMark, PlateMark, GateMark
 // Six names, each short enough to stand on one line on the narrowest glass anybody carries,
 // so nothing breaks in half and nothing has to be swiped sideways to be found. The pages
 // behind them keep their full titles; this is the word painted on the door.
+// ── SIX DOORS, IN THE ORDER A DAY RUNS ───────────────────────────────────────
+// Brian, 27 December: "nav items and order don't make sense". They did not, and the fault was
+// that the rail was a list of the product's rooms rather than a list of a man's day: it began
+// with the job and then wandered, and two of its seven doors were not rooms of the work at all
+// but the book talking about itself. A man reading a menu of eight things to find his own sheet
+// is the treacle he described.
+//
+// So: six, and the order is the day. What is on (today), what is owed (the book), the papers
+// behind it, the motor that carries it, the hours that decide whether it goes, and the reading
+// of all of it (the digest) — which is the one door that answers "where is the intelligence".
+// "our word" and "your say" left the rail: they are the product explaining itself, and they now
+// sit at the foot of the yard, which is the page that gets sent to somebody who has never seen
+// any of this. Nothing is orphaned and nothing is guessed at.
+//
+// The names are one word each, because a door on a handset is a word and a mark, and a word a
+// man can read at a glance from the cab is worth more than a title that explains itself.
 export const YARD_DOORS = [
-  { key: 'jobs', label: 'the job', gloss: 'one load', to: '/roadrunner/jobs', Mark: LoadMark },
-  { key: 'book', label: 'the book', gloss: 'every ticket', to: '/roadrunner/book', Mark: BookMark },
-  { key: 'archive', label: 'the papers', gloss: 'PODs, CMRs', to: '/RoadrunnerArchive', Mark: ArchiveMark },
+  { key: 'jobs', label: 'today', gloss: 'what is on', to: '/roadrunner/jobs', Mark: LoadMark },
+  { key: 'book', label: 'book', gloss: 'what is owed', to: '/roadrunner/book', Mark: BookMark },
+  { key: 'archive', label: 'papers', gloss: 'PODs, CMRs', to: '/RoadrunnerArchive', Mark: ArchiveMark },
   // ── THE MOTOR HAS ITS OWN DOOR NOW ──────────────────────────────────────────
   // James, 15 December, third note: tachograph records, truck and trailer maintenance,
   // compliance documents. That is not a job and it is not a ticket, so it is not hidden
   // inside either of them: a calibration date and an inspection are the things that take the
   // licence away, and a man should not have to go looking for them behind his paperwork.
-  // Seven doors, and the names are still short enough to stand on one line of a handset.
-  { key: 'trucks', label: 'the wagon', gloss: 'tacho, tests', to: '/roadrunner/trucks', Mark: GateMark },
-  { key: 'readings', label: 'readings', gloss: 'what stops you', to: '/roadrunner/readings', Mark: PlateMark },
-  // ── "THE RULES" WAS THE WRONG WORD ─────────────────────────────────────────
-  // Brian, 20 December: "why are rules so long? is rules right word?" It is not. A man's
-  // own book does not rule him, and a page called the rules invites the one thing this
-  // product must never look like: somebody else's terms. What the page actually carries is
-  // what the book will do for him and what it will not pretend to do — so the door says
-  // "our word", which is a thing a haulier gives you and then keeps, and it is the same
-  // word Gene Autry's code uses two doors further down the page.
-  { key: 'rules', label: 'our word', gloss: 'what it will do', to: '/RoadrunnerTerms', Mark: LockMark },
-  { key: 'word', label: 'your say', gloss: 'no name needed', to: '/roadrunner/what-it-costs', Mark: MicMark },
+  { key: 'trucks', label: 'wagon', gloss: 'tacho, tests', to: '/roadrunner/trucks', Mark: GateMark },
+  { key: 'readings', label: 'hours', gloss: 'what stops you', to: '/roadrunner/readings', Mark: PlateMark },
+  { key: 'digestion', label: 'digest', gloss: 'the one thing', to: '/roadrunner/digestion', Mark: CrackMark },
+  // ── "THE RULES" AND "YOUR SAY" LEFT THE RAIL ────────────────────────────────
+  // They were the book explaining itself, and a working rail does not carry a product's own
+  // terms any more than a dashboard carries its manual. Both pages still stand — the terms at
+  // /RoadrunnerTerms, the drivers' page at /roadrunner/what-it-costs — and both are linked
+  // from the foot of the yard, which is the page a stranger is sent. Nothing is orphaned.
 ];
