@@ -2,6 +2,7 @@ import React, { Suspense, useLayoutEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import useNarrow from '@/components/roadrunner/useNarrow';
 import RoadrunnerInstall from './RoadrunnerInstall';
+import RoomBoundary from './RoomBoundary';
 import { SiteLanguageProvider } from '@/components/shared/SiteLanguage';
 import { RR } from './roadrunnerBrand';
 import RoadrunnerLanguage from '@/components/roadrunner/RoadrunnerLanguage';
@@ -55,10 +56,19 @@ export default function RoadrunnerShell({ current, children }) {
           are doors on the one rail now (see roadrunnerDoors.js), so this is the only
           navigation the product has, on every page, in the same order. */}
 
+      {/* ── ONE ROOM, ONE WALL ──────────────────────────────────────────────────
+          The book was the only product on the platform with no boundary around a page, so
+          one fault in a room replaced the whole product — sign, six doors and motor — with a
+          dead black screen, which is what Brian was looking at on 27 December. Now a room that
+          fails says so in its own place and the yard is still standing behind it. The key on
+          the wrapper means tapping another door opens a fresh room and this one is thrown
+          away, so the book can never be stuck on a broken page. */}
       <div className="rrf-room" key={pathname}>
-        <Suspense fallback={<div className="rrf-room-loading" role="status">…</div>}>
-          {children}
-        </Suspense>
+        <RoomBoundary>
+          <Suspense fallback={<div className="rrf-room-loading" role="status">…</div>}>
+            {children}
+          </Suspense>
+        </RoomBoundary>
       </div>
 
       {/* ── THE OFFER GOES LAST, NOT FIRST ──────────────────────────────────────

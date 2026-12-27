@@ -33,9 +33,20 @@ class RootErrorBoundary extends React.Component {
           <div style={{ fontSize: '48px' }}>⚡</div>
           <h1 style={{ color: '#06b6d4', fontSize: '24px', fontWeight: 900 }}>Something went wrong</h1>
           <p style={{ color: '#94a3b8', fontSize: '14px', maxWidth: '400px' }}>{this.state.error?.message || 'Unknown error'}</p>
-          <button onClick={() => window.location.reload()} style={{ background: '#06b6d4', color: '#000', border: 'none', padding: '12px 24px', fontWeight: 900, cursor: 'pointer', fontSize: '16px' }}>
-            RELOAD
-          </button>
+          {/* ── A DEAD END IS NOT A RECOVERY ───────────────────────────────────────
+              This screen had one door, and it was a reload. On a yard's signal that is the
+              worst thing to ask for, and it also left a man with no way back to the menu
+              without loading the whole thing again. Reload stays first, because a fresh
+              page is the honest repair; the menu is now a second door, so a broken screen
+              is never a place somebody is stuck in. */}
+          <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', justifyContent: 'center' }}>
+            <button onClick={() => window.location.reload()} style={{ background: '#06b6d4', color: '#000', border: 'none', padding: '12px 24px', fontWeight: 900, cursor: 'pointer', fontSize: '16px' }}>
+              RELOAD
+            </button>
+            <button onClick={() => { window.location.href = '/Welcome'; }} style={{ background: 'transparent', color: '#06b6d4', border: '1px solid #06b6d4', padding: '12px 24px', fontWeight: 900, cursor: 'pointer', fontSize: '16px' }}>
+              THE MENU
+            </button>
+          </div>
         </div>
       );
     }
