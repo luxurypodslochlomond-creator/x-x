@@ -3,6 +3,12 @@ import { Link } from 'react-router-dom';
 import { BalloonStar } from '@/components/climate/cartoons/CartoonInkIcons';
 import { cartoonSlug } from '@/components/climate/cartoons/cartoonSlug';
 import { useDrawingsForEntry } from '@/components/climate/cartoons/useDrawingForEntry';
+// ── AND WHICH GOALS THE RECORD READ THEM AGAINST ─────────────────────────────
+// Brian, 27 December: "goals colour right and connected coolasfuck". The reading already
+// existed in the room of cartoons; it now travels to the entry with the drawing that earned
+// it, in the goal's own colour. Nothing is claimed here that the record has not already
+// argued on the wall.
+import EntryGoalReadings from '@/components/climate/cartoons/EntryGoalReadings';
 
 // ── THE OTHER END OF THE LINK ─────────────────────────────────────────────────
 // Brian, 18 November: "can be linked to climate crises entries and platform bro". This is
@@ -96,6 +102,8 @@ export default function DrawingsAbout({ entryId, omitId = null }) {
           {many}
         </p>
       )}
+
+      <EntryGoalReadings drawings={drawings} />
 
       <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((drawing) => (
