@@ -28,16 +28,91 @@
 .record-map-coastline { display: inline; }
 .record-unified-map .record-page-plate { margin: 0; }
 .record-unified-map :is(#nations, #countries, #reader-place) { scroll-margin-top: 15rem; }
+/* ── THE LOWER PAGE KEEPS THE PAGE'S OWN SCALE ───────────────────────────────────
+   Brian, 27 December: "rest of map page can be better visually bro… push boundaries and
+   intelligence too, for the right reasons".
+
+   Here is the intelligence, and it is the opposite of a chart. The reach is a gazetteer
+   — a list of places and how many times each was opened — and the obvious ways to make a
+   gazetteer look exciting are all lies this record has already refused: a bar beside a
+   name ranks one place above another, a heat wash invents a figure the count does not
+   contain, and a leaderboard turns readers into a score. So none of that.
+
+   What was actually wrong was scale. The page opens with the world at full width and its
+   name at five rems, and then every band below it whispers: eighteen-pixel headings,
+   fourteen-pixel caveats, four screens of the same small grey voice. A page does not
+   become a document at the bottom. The chapters of the reach now stand at the size the
+   rest of the record gives a chapter — the same display face, the same measure, hung off
+   a three-pixel ink rule instead of a hairline — and the caveats are set in the reading
+   voice at a size a person reads rather than squints at. Same words, same order, same
+   honesty; the page simply stops shrinking.
+
+   The machine's own line — when the figures were read — keeps its small uppercase voice
+   on purpose. That one is a stamp, not a sentence. */
 .record-unified-map .record-reach-page > :is(#nations, #countries) {
-  padding-block: 1.25rem;
-  border-top: 1px solid rgb(var(--record-ink) / .15);
+  padding-block: 1.5rem 1.75rem;
+  border-top: 3px solid rgb(var(--record-ink));
 }
-.record-unified-map .record-reach-page :is(#nations, #countries) h2 { font-size: 18px; text-transform: none; }
-.record-unified-map .record-reach-page :is(#nations, #countries) p { font-size: 14px; line-height: 1.65; }
-.record-unified-map .record-reach-page > .record-page-plate:last-child p { font-size: 13px; line-height: 1.7; }
-.record-unified-map #reader-place p { font-size: 14px; line-height: 1.65; }
-.record-unified-map #reader-place :is(input, button) { min-height: 44px; font-size: 14px; }
-.record-unified-map #reader-place > div { padding-block: 1.5rem; }
+.record-unified-map .record-reach-page :is(#nations, #countries) h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 4.6vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -.02em;
+  text-transform: none;
+}
+.record-unified-map .record-reach-page :is(#nations, #countries) p:not(.uppercase) {
+  font-size: 15.5px;
+  line-height: 1.7;
+  letter-spacing: normal !important;
+}
+.record-unified-map .record-reach-page :is(#nations, #countries) li a > span:first-child {
+  font-size: 16.5px;
+  letter-spacing: normal;
+}
+.record-unified-map .record-reach-page > .record-page-plate:last-child p { font-size: 14px; line-height: 1.7; }
+
+/* ── THE ONE PLACE A READER SPEAKS, GIVEN THE POSTER ─────────────────────────────
+   Everything above this box is the record counting the world. This is the only place on
+   the page where the world answers back — "where are you reading from?" — and it was the
+   quietest thing on it: ten-pixel grey type, a grey field, a red heart borrowed from an
+   icon set, and a button the same colour as the paper behind it. The one human moment on
+   the map page was set smaller than the caveats.
+
+   It wears the record's signal now, which is the one colour this record keeps for the
+   thing a reader must not miss. Ink on signal is the strongest pairing on the page, the
+   question is set at the size of a question, and the field is a field you can see. No
+   new words, no new behaviour: the same box, in the only colour that was ever meant for
+   it. The page also stops ending in grey — it ends on the reader. */
+.record-unified-map #reader-place {
+  background: rgb(var(--record-signal));
+  border-block: 3px solid rgb(var(--record-ink));
+}
+.record-unified-map #reader-place > div { padding-block: 1.75rem; }
+.record-unified-map #reader-place p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgb(var(--record-ink) / .84);
+}
+/* The question is the first paragraph inside the heading block — not simply the first
+   paragraph in the box, or the thank-you line that appears after saving would be set at
+   the size of a question. */
+.record-unified-map #reader-place > div > div:first-of-type p:first-of-type {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 3.6vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -.015em;
+  color: rgb(var(--record-ink));
+}
+.record-unified-map #reader-place :is(input, button) { min-height: 48px; font-size: 15px; }
+.record-unified-map #reader-place input {
+  background: rgb(var(--record-paper));
+  border: 2px solid rgb(var(--record-ink));
+  font-family: var(--font-record-reading);
+  color: rgb(var(--record-ink));
+}
+.record-unified-map #reader-place input:focus { outline: 2px solid rgb(var(--record-ink) / .4); outline-offset: 1px; }
 
 /* ── THE MARKS ARE DRAWN AT EVERY WIDTH ──────────────────────────────────────────
    They used to be a desk's privilege. The drawn signals lived inside the 1024px block,
@@ -145,6 +220,24 @@
      their slow breath — that is the plate being alive — and the waves stand still,
      which is what made the map feel slow to scroll. */
   #root .record-unified-map .record-transmit { animation: none; opacity: 0; }
+}
+
+/* ── THE KEY MUST NOT CHANGE HEIGHT, OR THE PLATE MOVES ──────────────────────────
+   Brian, 27 December: "when click where it was opened get a judder". He pressed the
+   button that shows where the record was opened, and the world jumped under his thumb.
+
+   Nothing was wrong with the plate. The caption above it lost a line: the sentence
+   saying when the newest entry arrived is printed only in the entries view, so choosing
+   the reach removed it, the key grew a line shorter, and everything under it — the
+   plate, the reading line, the index — moved up by one line of type at the exact moment
+   of the press. The same thing happened on the founder's figures, whose caption wraps to
+   two lines where the others take one.
+
+   The caption holds the height of its tallest honest state in every view now. Nothing is
+   printed that is not true, and nothing is hidden: the space is simply reserved, so the
+   world stands still while a reader changes what it shows. */
+@media screen and (max-width: 1023px) {
+  .record-unified-map .record-map-key .record-map-key-count { min-height: 3rem; }
 }
 
 @media screen and (min-width: 1024px) {
