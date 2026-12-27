@@ -134,6 +134,43 @@
   .rrf-yard-rail a { flex: 1 1 0; min-width: 0; padding: .6rem .2rem .45rem; }
   .rrf-yard-gloss { display: block; }
 }
+/* ── THE DOORS GO UNDER THE THUMB ────────────────────────────────────────────
+   Brian, 27 December: "navigation feels like loads of text... click pages hit nothing
+   works... why feel old website and not custom coolasfuck." He was describing the last
+   piece of this product that was still a web page. Seven doors across the top of a
+   handset is seven doors of about forty-five pixels, each with a nine-pixel word under a
+   mark: a row of tiny writing to be read before a man can go anywhere, and the last door
+   close enough to the edge that a thumb goes past it and lands on nothing.
+
+   A phone puts its doors along the bottom, where the hand already is — one drawn mark and
+   one word each, the same width for all of them, and the sign left up top where a sign
+   belongs. That is what this does below a tablet's width: the rail leaves the header, sits
+   on the bottom edge with the safe area respected, and every door gets a target a thumb
+   cannot miss. Nothing hides behind a sideways swipe. The glosses stay off, because on a
+   handset the door is the word and the mark, and the line under it belongs on a desk.
+   The desktop keeps the rail under the sign, glosses and all: there it is a signboard, and
+   a signboard belongs at the top of the wall. */
+@media (max-width: 759px) {
+  .rrf-yard-rail {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 40;
+    margin: 0;
+    border-radius: 0;
+    padding: .3rem .3rem calc(.3rem + env(safe-area-inset-bottom));
+    overflow: visible;
+    scroll-snap-type: none;
+    background: rgb(var(--record-paper));
+    border-top: 1px solid rgb(var(--rr-umber) / .2);
+    box-shadow: 0 -12px 26px -20px rgb(var(--rr-umber) / .9);
+  }
+  .rrf-yard-rail a { flex: 1 1 0; min-width: 0; min-height: 54px; gap: .18rem; padding: .4rem .05rem .35rem; }
+  .rrf-yard-rail svg { width: 23px; height: 23px; }
+  .rrf-yard-label { font-size: .625rem; letter-spacing: 0; }
+  /* Room to breathe under the last line of a page, so no door ever sits on a job row. */
+  .rrf-painted-shell { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+}
 .rrf-yard-rail a.is-here { background: rgb(var(--rr-cab)); color: rgb(var(--rr-cream)); box-shadow: 0 2px 10px -4px rgb(var(--rr-cab) / .8); }
 /* ── THE DOOR YOU ARE STANDING IN IS UNDERLINED, NOT LIT UP ───────────────────
    A lit panel says "pressed". What a signwriter does to say "this is the one" is lay a stroke
