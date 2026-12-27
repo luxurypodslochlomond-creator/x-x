@@ -136,8 +136,8 @@ export default function RecordPhoneEquation({ copy, counts = {}, selected, onSel
           </p>
           {score?.total > 0 && (
             <Link to="/ClimateForReview" className="record-eq-open-line">
-              Still open: {score.total} of the entries here — {score.single} known from one origin only,{' '}
-              {score.unsigned} with no name →
+              Still open: {score.total} of the {items.length} entries here — {score.single} known from one origin only,{' '}
+              {score.unsigned} with no name (some both) →
             </Link>
           )}
           <ClimateImpactBar />

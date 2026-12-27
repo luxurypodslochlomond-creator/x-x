@@ -451,9 +451,19 @@ export default function TogetherChangeClimate() {
   // the page can honestly charge itself for.
   const score = useMemo(() => {
     const live = items.filter(i => (i.status || 'published') === 'published');
-    const single = live.filter(i => (i.verification || 'single_source') === 'single_source').length;
-    const unsigned = live.filter(i => !String(i.editor || '').trim()).length;
-    return { single, unsigned, total: single + unsigned };
+    const isSingle = i => (i.verification || 'single_source') === 'single_source';
+    const isUnsigned = i => !String(i.editor || '').trim();
+    const single = live.filter(isSingle).length;
+    const unsigned = live.filter(isUnsigned).length;
+    // ── AN ENTRY IS COUNTED ONCE ────────────────────────────────────────────────
+    // total was single + unsigned, which added two overlapping sets. On 27 December the page
+    // printed "33 of the entries here" directly above a line saying the record holds 24,
+    // because 20 entries rested on one origin and 13 carried no name and most were both. A
+    // number that can exceed the number of entries is the exact fault this record exists to
+    // refuse, so total is the count of entries carrying at least one of the two faults. The
+    // two sub-counts stay true on their own and are printed as facts, not as a split.
+    const total = live.filter(i => isSingle(i) || isUnsigned(i)).length;
+    return { single, unsigned, total };
   }, [items]);
 
   // ── THE SUBJECT INDEX ───────────────────────────────────────────────────────────
@@ -716,7 +726,7 @@ export default function TogetherChangeClimate() {
               Still open
             </span>
             <span className="text-right text-[11px] font-mono leading-snug tracking-[0.04em] text-record-paper/80">
-              {score.total} of the entries here — {score.single} known from one origin only, {score.unsigned} with no name
+              {score.total} of the {items.length} entries here — {score.single} known from one origin only, {score.unsigned} with no name (some both)
             </span>
           </Link>
         )}
