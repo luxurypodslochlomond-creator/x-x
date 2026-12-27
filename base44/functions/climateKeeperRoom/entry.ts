@@ -168,6 +168,17 @@ export default async function (req) {
         ...empty.map((sign_in_sent_at) => ({ joined_at, sign_in_sent_at })),
         { joined_at, sign_in_error: { $regex: '.+' } },
       ]);
+      // ── A SIGNATURE IS WORK, SO IT IS COUNTED AS WORK ──────────────────────────
+      // The queue that writes a name onto an unsigned entry now stands inside the Decide
+      // door. If the number over that door counted only drafts, a custodian would open the
+      // room, read "0 to decide", and never find the thirty-four entries waiting behind it.
+      // Counted from the entries themselves, never typed, never rounded down.
+      const unsignedPages = await Promise.all(SIGNABLE.map((type) =>
+        base44.asServiceRole.entities[KIND[type].entity].filter({ status: 'published' }, { limit: 500 })
+      ));
+      const unsigned = unsignedPages.reduce((sum, page) =>
+        sum + (page.items || []).filter((row) => !String(row.editor || '').trim()).length, 0);
+
       const [keeperPage, checkers, invitations, approvals] = await Promise.all([
         base44.asServiceRole.entities.ClimateChecker.filter({ active: true, is_keeper: true }, { sort: 'created_date', limit: 100 }),
         base44.asServiceRole.entities.ClimateChecker.count({ active: true, is_keeper: false }),
@@ -175,7 +186,8 @@ export default async function (req) {
         base44.asServiceRole.entities.ClimateAccessChange.count({ status: 'waiting' }),
       ]);
       return Response.json({
-        decide: numbers.reduce((sum, value) => sum + value, 0),
+        decide: numbers.reduce((sum, value) => sum + value, 0) + unsigned,
+        unsigned,
         people: approvals + invitations, approvals, invitations, checkers,
         keeper_names: keeperPage.items.map((row) => row.name || row.email),
         counted_at: new Date().toISOString(),
