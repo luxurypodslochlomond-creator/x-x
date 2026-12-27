@@ -375,4 +375,20 @@
   .record-unified-map .record-map-key { padding-bottom: .5rem; }
 }
 
+/* ── FEWER WORDS BEFORE THE WORLD ────────────────────────────────────────────────
+   Brian, 27 December: "feels like lots of words on map page". He is right about the
+   volume, and none of the words he is looking at is a lie — which is the trap. Cutting
+   the count sentence or the two readings would buy tidiness with the record's honesty,
+   and that is not a trade this page gets to make.
+
+   What goes is the two things that say nothing a reader can act on in the hand: the
+   eyebrow, which repeats the back bar standing directly above it, and the sentence
+   about when the newest entry arrived, which is a fact about the record's housekeeping
+   sitting in the place where the world should be. The count stays, the readings stay,
+   the plate comes up a hundred pixels sooner. */
+@media (max-width: 759px) {
+  .record-map-eyebrow { display: none; }
+  .record-map-key-newest { display: none; }
+}
+
 @media print { .record-map-artwork-door, .record-map-artwork { display: none !important; } }

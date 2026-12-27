@@ -51,7 +51,14 @@ export default function ClimateMapPage() {
 
       <section className="record-map-opening">
         <div className="relative z-10 mx-auto max-w-[1100px] px-4 py-9 lg:px-10 lg:py-8">
-          <p className="font-record-ui text-[11px] font-extrabold uppercase tracking-[0.2em] text-record-red">
+          {/* ── ONE LABEL FOR THE ROOM, NOT TWO ──────────────────────────────────────
+              Brian, 27 December: "feels like lots of words on map page". The back bar
+              directly above this already says which room the reader is standing in, and
+              this line said it again in different words — so on a phone the first thing a
+              person met was two labels for one place. It keeps its voice on a wide screen,
+              where there is air for it, and stands down on a phone, where the earth should
+              be the next thing after the room's name. */}
+          <p className="record-map-eyebrow font-record-ui text-[11px] font-extrabold uppercase tracking-[0.2em] text-record-red">
             Where it stands · where it is read
           </p>
           {/* The name of the room is set by the record's own rule in unified-map.css, at the
