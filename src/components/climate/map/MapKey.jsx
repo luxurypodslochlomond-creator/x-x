@@ -89,10 +89,10 @@ export default function MapKey({ mode, onMode, only, onOnly, counts, placed, tot
       : mode === 'readership'
         ? `${lights.length} ${lights.length === 1 ? 'place' : 'places'} where an entry was opened`
         : only
-          ? `${placed} of ${showing} placed · ${onlyWords}`
+          ? `${placed} ${onlyWords} on the map`
           : showing < total
-            ? `${placed} of ${total} entries placed`
-            : `${placed} ${placed === 1 ? 'entry' : 'entries'} placed`;
+            ? `All entries · ${placed} of ${total} mapped`
+            : `All entries · ${placed} mapped`;
 
   return (
     <div className="record-map-key">

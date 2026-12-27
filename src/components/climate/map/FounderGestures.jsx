@@ -20,11 +20,10 @@ export default function FounderGestures() {
     >
       <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#b3261e]">Where everyone starts</p>
       <h2 id="founder-gestures" className="mt-2 text-[18px] font-bold leading-tight text-[#141210] lg:text-[21px]">
-        The numbers are the reason. This is the size a person can start.
+        Start with something you can do.
       </h2>
       <p className="mt-2 max-w-[64ch] text-[13px] leading-relaxed text-[#3a342c]">
-        Janine’s own five, in her words. Each one opens a practical first step on the record,
-        with a guide from the organisation that published it.
+        Each step opens its guide and the organisation behind it.
       </p>
       <div className="mt-3 flex flex-wrap gap-2">
         {doors.map(({ label, to }) => (

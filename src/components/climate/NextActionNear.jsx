@@ -81,7 +81,7 @@ export default function NextActionNear() {
       const where = norm(`${a.region_rough || ''} ${a.country || ''}`);
       const hit = places.find((p) => {
         const q = norm(p);
-        return q.length >= 2 && (where.includes(q) || (where.length > 2 && q.includes(norm(a.country))));
+        return q.length >= 2 && (where.includes(q) || (where.length > 2 && (norm(a.country).length >= 2 && q.includes(norm(a.country)))));
       });
       if (hit) out.push({ ...a, _place: hit });
     });
@@ -101,11 +101,10 @@ export default function NextActionNear() {
           <p className="text-[9px] font-black font-mono uppercase tracking-[0.18em] text-[#5a5246]">Near you</p>
         </div>
         <p className="text-[#141210] font-semibold mb-1" style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(21px, 5vw, 26px)', lineHeight: 1.15, letterSpacing: '-0.01em' }}>
-          What is actually happening near you, and when.
+          Find an action near a place you choose.
         </p>
         <p className="text-[13.5px] leading-[1.65] text-[#3a342c] mb-3" style={{ fontFamily: 'var(--font-reading)' }}>
-          Add up to {LIMIT} places — the one you are in, the one you are going to, the one you still belong to.
-          No location prompt, nothing saved, nothing about you kept once you close the page. A region is enough.
+          Choose up to {LIMIT} places. No GPS. Your choices stay in this tab only.
         </p>
 
         <form onSubmit={(e) => { e.preventDefault(); toggle(typed); }} className="flex items-stretch gap-2 mb-3">
@@ -219,10 +218,9 @@ export default function NextActionNear() {
 
         {near.length === 0 && quiet.length > 0 && (
           <p className="text-[13.5px] leading-[1.65] text-[#3a342c]" style={{ fontFamily: 'var(--font-reading)' }}>
-            Nothing is on the record near {quiet.join(' or ')} yet. It says so rather than sending you somewhere
-            else — and it fills the moment somebody there puts one on.{' '}
-            <Link to="/TogetherChangeClimate" className="text-[#b3261e] underline decoration-dotted underline-offset-2">
-              Put one on the record
+            No upcoming or undated actions on the record match {quiet.join(' or ')}.{' '}
+            <Link to="/ClimateAdding" className="text-[#b3261e] underline decoration-dotted underline-offset-2">
+              Send an action in
             </Link>
             .
           </p>

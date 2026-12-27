@@ -25,10 +25,9 @@ export default function MapFigures({ figures, loading, isError }) {
 
   return (
     <p className="record-map-figures">
-      {placed} {placed === 1 ? 'entry stands' : 'entries stand'} where their sources place {placed === 1 ? 'it' : 'them'},
-      {' '}in {countries} {countries === 1 ? 'country' : 'countries'}.
-      {drawings > 0 && ` ${drawings} ${drawings === 1 ? 'of them is a cartoon' : 'of them are cartoons'}.`}
-      {second > 0 && ` ${second} ${second === 1 ? 'is known' : 'are known'} twice over, a second origin named.`}
+      {placed} mapped {placed === 1 ? 'entry' : 'entries'} across {countries} named {countries === 1 ? 'place' : 'places'}.
+      {drawings > 0 && ` ${drawings} are drawings, placed where they were made.`}
+      {second > 0 && ` ${second} name a second, independent source.`}
     </p>
   );
 }

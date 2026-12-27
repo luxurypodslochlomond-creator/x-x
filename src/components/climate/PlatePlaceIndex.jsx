@@ -17,7 +17,7 @@ import '@/components/climate/map/plate-place-index.css';
 
    Nothing is listed that has no mark, and no place is named that the record cannot
    honestly put on its plate: this is the plate's own contents, read out. */
-export default function PlatePlaceIndex({ marks = [], selectedId, onPick }) {
+export default function PlatePlaceIndex({ marks = [], selectedId, onPick, collapsible = false }) {
   const places = useMemo(() => {
     const by = new Map();
     marks.forEach((m) => {
@@ -33,7 +33,7 @@ export default function PlatePlaceIndex({ marks = [], selectedId, onPick }) {
 
   const openPlace = marks.find((m) => m.id === selectedId)?.country;
 
-  return (
+  const index = (
     <div className="record-map-gazetteer">
       <p className="record-map-gazetteer-head">
         <strong>Where the marks stand</strong>
@@ -59,4 +59,5 @@ export default function PlatePlaceIndex({ marks = [], selectedId, onPick }) {
       </ul>
     </div>
   );
+  return collapsible ? <details className="record-map-fold"><summary>Browse places · {places.length}</summary>{index}</details> : index;
 }

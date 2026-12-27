@@ -1,0 +1,21 @@
+/* One reading path: purpose, place, entry, next act. The map's coordinates are unchanged. */
+.record-map-intro { padding: 1rem 1rem 1.1rem; background: rgb(var(--record-paper)); }
+.record-map-intro h1 { margin: 0; max-width: 24ch; font-size: clamp(1.65rem, 4vw, 2.75rem); line-height: 1.12; letter-spacing: -.025em; }
+.record-map-intro p { margin: .55rem 0 0; max-width: 56ch; font-size: 1rem; line-height: 1.5; color: rgb(var(--record-muted)); }
+.record-map-fold { background: rgb(var(--record-paper)); border-top: 1px solid rgb(var(--record-ink) / .3); }
+.record-map-fold > summary { padding: .9rem 1rem; min-height: 48px; font-size: 1rem; font-weight: 700; line-height: 1.45; cursor: pointer; color: rgb(var(--record-ink)); }
+.record-map-fold > summary:focus-visible { outline: 2px solid rgb(var(--record-red)); outline-offset: -3px; }
+.record-map-tools { padding: 1.25rem 1rem 1.5rem; background: rgb(var(--record-paper)); border-top: 3px solid rgb(var(--record-signal)); }
+.record-map-tools nav > a { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; font-weight: 700; }
+.record-map-tools a { color: rgb(var(--record-red)); text-decoration: underline; text-underline-offset: .25em; }
+.record-map-offplate { padding: 0 1rem 1rem; }
+.record-map-offplate button { display: flex; align-items: flex-start; gap: .6rem; width: 100%; min-height: 44px; padding: .8rem 0; text-align: start; border-bottom: 1px solid rgb(var(--record-ink) / .2); }
+.record-map-offplate small { display: block; margin-top: .25rem; font-size: .8rem; color: rgb(var(--record-muted)); }
+.record-entry-picture-rail { scrollbar-width: none; }
+.record-entry-picture-rail::-webkit-scrollbar { display: none; }
+@media (max-width: 759px) {
+  .record-unified-map .record-map-key .record-map-key-newest { display: none; }
+  .record-unified-map .record-map-key .record-map-key-count { display: flex; align-items: center; min-height: 2.7rem; }
+  .record-unified-map .record-map-help { padding: .65rem 1rem; }
+  .record-unified-map .record-map-geography-credit { font-size: .75rem; }
+}

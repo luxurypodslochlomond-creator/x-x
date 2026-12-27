@@ -5,7 +5,7 @@ import ClimatePhotoCredit from '@/components/climate/ClimatePhotoCredit';
 import ClimatePhotoControls from '@/components/climate/ClimatePhotoControls';
 import useClimatePhotoDialog from '@/components/climate/useClimatePhotoDialog';
 
-export default function ClimatePhotoViewer({ photos, startIndex, onClose }) {
+export default function ClimatePhotoViewer({ photos, startIndex, onClose, label = 'Full-size photographs' }) {
   const { index, zoom, dialogRef, go, gestures } = useClimatePhotoDialog(startIndex, photos.length);
   const photo = photos[index];
   const onKeyDown = event => {
@@ -19,7 +19,7 @@ export default function ClimatePhotoViewer({ photos, startIndex, onClose }) {
     <dialog
       ref={dialogRef}
       dir="ltr"
-      aria-label="Full-size photographs"
+      aria-label={label}
       onCancel={event => { event.preventDefault(); onClose(); }}
       onKeyDown={onKeyDown}
       className="climate-photo-dialog"
@@ -39,7 +39,7 @@ export default function ClimatePhotoViewer({ photos, startIndex, onClose }) {
             type="button"
             autoFocus
             onClick={onClose}
-            aria-label="Close photographs and return to the record"
+            aria-label="Close images and return to the record"
             className="flex min-h-11 min-w-11 items-center justify-center border border-record-paper/40 bg-record-ink/70 text-record-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-record-signal"
           >
             <X className="h-5 w-5" />

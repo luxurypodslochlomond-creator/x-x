@@ -41,7 +41,7 @@ function LampMark() {
 export default function MapHelpMarks() {
   return (
     <div className="record-map-help-marks">
-      <p className="record-map-help-act">Tap a mark. Its entry opens here.</p>
+      <p className="record-map-help-act">Tap a mark, or browse the places.</p>
       <ul className="record-map-legend">
         <li>
           <RingMark />
@@ -51,10 +51,7 @@ export default function MapHelpMarks() {
           <MapSignalMark kind="cartoon" />
           <span>A page: a drawing, stood where it was made</span>
         </li>
-        <li>
-          <LampMark />
-          <span>A lamp: a place that opened the record</span>
-        </li>
+
       </ul>
     </div>
   );

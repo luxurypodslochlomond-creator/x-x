@@ -15,12 +15,12 @@ const verified = ['category', 'verification', 'corroborating_source'];
    asked for in the same breath on purpose: the record never shows a picture without the
    hand that made it. */
 const sources = [
-  ['ClimateSolution', ['title', 'summary', 'entry_type', 'region_rough', 'source_name', 'image_url', 'image_credit']],
-  ['ClimateAction', ['title', 'description', 'region_rough', 'image_url', 'image_credit']],
-  ['ClimateNews', ['headline', 'what_changed', 'where_label', 'source_name', 'image_url', 'image_credit']],
+  ['ClimateSolution', ['title', 'summary', 'entry_type', 'region_rough', 'source_name', 'source_date', 'editor', 'image_url', 'image_credit']],
+  ['ClimateAction', ['title', 'description', 'date', 'contact_link', 'region_rough', 'editor', 'image_url', 'image_credit']],
+  ['ClimateNews', ['headline', 'what_changed', 'where_label', 'source_name', 'image_url', 'image_credit', 'about_entry_id', 'about_entry_title', 'about_entry_type']],
   // The picture comes with the record: a plate of a wall of drawings that shows no drawing
   // is a chart of something nobody can see.
-  ['ClimateCartoon', ['title', 'artist_name', 'for_line', 'origin', 'credit', 'image_url']],
+  ['ClimateCartoon', ['title', 'artist_name', 'for_line', 'origin', 'credit', 'image_url', 'crisis_id', 'crisis_title', 'crisis_type']],
 ];
 const types = ['solution', 'action', 'wire', 'cartoon'];
 
