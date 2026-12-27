@@ -1,6 +1,7 @@
 import React from 'react';
 import RoadrunnerPaintedCover from '@/components/roadrunner/RoadrunnerPaintedCover';
 import HazardsPlate from '@/components/roadrunner/HazardsPlate';
+import CrossingBand from '@/components/roadrunner/papers/CrossingBand';
 import RoadrunnerWave from '@/components/roadrunner/RoadrunnerWave';
 
 // The yard is the painting and the foot, and nothing else. The explanation that used to sit
@@ -10,6 +11,12 @@ export default function RoadrunnerFront() {
   return (
     <main className="rrf-painted-front">
       <RoadrunnerPaintedCover />
+      {/* ── THE PAPERS, BEFORE ANYTHING ELSE THAT IS NOT THE MOTOR ────────────
+          Brian, 27 December: the crossing set was a wall of words inside the drawer, and he
+          wanted it simple and on the first screen. One lamp, one count, one tap — directly
+          under the painting, so a man going over the water sees how much of the set he has
+          before he reads anything else. */}
+      <CrossingBand />
       {/* ── WHAT STOPS THE WAGON, UNDER THE WAGON ──────────────────────────────
           Gill's point, 16 December: crossing a border begets legal, customs and red tape. It
           sits directly under the painting rather than on a page of its own, because it is not

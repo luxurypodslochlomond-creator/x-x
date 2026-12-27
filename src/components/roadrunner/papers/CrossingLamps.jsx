@@ -1,0 +1,226 @@
+import React, { useMemo, useState } from 'react';
+import { RR } from '@/components/roadrunner/roadrunnerBrand';
+import { condensed, fieldPaper, mono } from '@/components/roadrunner/roadrunnerUi';
+import VehicleLamp from '@/components/roadrunner/trucks/VehicleLamp';
+import PaperViewer from '@/components/roadrunner/PaperViewer';
+import useNarrow from '@/components/roadrunner/useNarrow';
+import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
+import {
+  ALL_PAPERS,
+  CROSSING_COUNT,
+  CROSSING_GROUPS,
+  loadsAndPapers,
+  readHeld,
+  writeHeld,
+} from '@/components/roadrunner/papers/crossingSet';
+
+// ── THE CROSSING, IN LAMPS ────────────────────────────────────────────────────
+// One big lamp at the top for the whole crossing, one small lamp for every paper, and one for
+// every load in his book. Tap a paper and its lamp goes green. Nothing else on the page: no
+// paragraphs, no groups to open, no second screen. A man can read this at a barrier in about
+// the time it takes to look at a set of traffic lights, which is the only budget there is.
+//
+// The ask line at the top is how anything is found. Type "cmr" and the list is the CMR and the
+// loads with a CMR behind them; type a customer or a job number and the list is that load. It is
+// a filter over what is already on the phone, not a search that goes anywhere — so it works in a
+// lay-by with no signal, and it cannot come back with something that is not there.
+const head = {
+  fontFamily: condensed,
+  fontSize: 12,
+  fontWeight: 800,
+  letterSpacing: '0.18em',
+  textTransform: 'uppercase',
+  color: RR.ink,
+  margin: '20px 0 4px',
+};
+
+export default function CrossingLamps() {
+  const { t } = useRoadrunnerLanguage();
+  const narrow = useNarrow(760);
+  const [held, setHeld] = useState(readHeld);
+  const [ask, setAsk] = useState('');
+  const [open, setOpen] = useState(null);
+
+  // Read once when the room opens: the book is on this phone, so there is nothing to wait for.
+  const loads = useMemo(() => loadsAndPapers(8), []);
+
+  const count = ALL_PAPERS.filter((paper) => held[paper.key]).length;
+  const every = count === ALL_PAPERS.length;
+
+  const tick = (key) => {
+    const next = { ...held };
+    if (next[key]) delete next[key];
+    else next[key] = true;
+    writeHeld(next);
+    setHeld(next);
+  };
+
+  const search = ask.trim().toLowerCase();
+  const shows = (paper) => !search || `${paper.name} ${paper.said}`.toLowerCase().includes(search);
+  const groups = CROSSING_GROUPS
+    .map((group) => ({ ...group, items: group.items.filter(shows) }))
+    .filter((group) => group.items.length);
+
+  const loadShows = ({ job }) =>
+    !search ||
+    `${job.job_no || ''} ${job.customer || ''} ${job.from || ''} ${job.to || ''} ${job.vehicle_reg || ''}`
+      .toLowerCase()
+      .includes(search);
+  const shownLoads = loads.filter(loadShows);
+  const found = groups.length > 0 || shownLoads.length > 0;
+
+  return (
+    <section
+      aria-label={t('over the water')}
+      style={{
+        border: `1px solid ${RR.hair}`,
+        borderTop: `3px solid ${RR.birdEmber}`,
+        borderRadius: 3,
+        background: 'rgba(255,255,255,0.72)',
+        padding: narrow ? '13px 13px 15px' : '17px 20px 20px',
+      }}
+    >
+      {/* ── THE WHOLE CROSSING, IN ONE LAMP ─────────────────────────────────── */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: 11 }}>
+        <VehicleLamp state={every ? 'clear' : 'now'} size={narrow ? 20 : 24} />
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div style={{ fontFamily: mono, fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', color: RR.birdEmber, fontWeight: 700 }}>
+            {t('over the water')}
+          </div>
+          <div style={{ fontFamily: condensed, fontSize: narrow ? 17 : 19, fontWeight: 800, letterSpacing: '0.02em', color: RR.ink, marginTop: 2 }}>
+            {every ? t('all {n} held', { n: CROSSING_COUNT }) : t('{n} of {m} held', { n: count, m: CROSSING_COUNT })}
+          </div>
+        </div>
+        {count > 0 ? (
+          <button
+            type="button"
+            onClick={() => {
+              writeHeld({});
+              setHeld({});
+            }}
+            style={{
+              background: 'transparent',
+              border: 'none',
+              padding: 0,
+              fontFamily: mono,
+              fontSize: 9.5,
+              letterSpacing: '0.14em',
+              textTransform: 'uppercase',
+              color: RR.muted,
+              textDecoration: 'underline',
+              textUnderlineOffset: 3,
+              cursor: 'pointer',
+            }}
+          >
+            {t('start again')}
+          </button>
+        ) : null}
+      </div>
+
+      {/* ── ASK, AND THE LIST IS THE ANSWER ─────────────────────────────────── */}
+      <input
+        value={ask}
+        onChange={(event) => setAsk(event.target.value)}
+        placeholder={t('find a paper, a load, a customer')}
+        aria-label={t('find a paper, a load, a customer')}
+        style={{ ...fieldPaper, marginTop: 12 }}
+      />
+
+      {/* ── HIS LOADS, AND WHICH OF THEM IS NAKED ───────────────────────────── */}
+      {shownLoads.length ? (
+        <>
+          <div style={head}>{t('your loads')}</div>
+          {shownLoads.map(({ job, papers }) => (
+            <button
+              key={job.id}
+              type="button"
+              onClick={() => (papers.length ? setOpen(papers[0]) : null)}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 9,
+                width: '100%',
+                textAlign: 'left',
+                background: 'transparent',
+                border: 'none',
+                borderBottom: `1px solid ${RR.hair}`,
+                padding: '9px 2px',
+                cursor: papers.length ? 'pointer' : 'default',
+                color: RR.ink,
+              }}
+            >
+              <VehicleLamp state={papers.length ? 'clear' : 'soon'} size={11} />
+              <span style={{ fontFamily: mono, fontSize: 10.5, letterSpacing: '0.06em', color: RR.ink, flexShrink: 0 }}>
+                {job.job_no || t('a job with no number')}
+              </span>
+              <span style={{ flex: 1, minWidth: 0, fontFamily: condensed, fontSize: 13, color: 'rgba(18,19,15,0.72)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                {job.from || '—'} → {job.to || '—'}
+              </span>
+              <span style={{ fontFamily: mono, fontSize: 9, letterSpacing: '0.12em', textTransform: 'uppercase', color: papers.length ? '#1E7A46' : 'rgba(169,106,0,0.9)', flexShrink: 0 }}>
+                {papers.length ? t('{n} on it', { n: papers.length }) : t('no paper')}
+              </span>
+            </button>
+          ))}
+        </>
+      ) : null}
+
+      {/* ── THE SET ITSELF, THREE GROUPS, ONE LAMP A LINE ───────────────────── */}
+      {groups.map((group) => (
+        <div key={group.key}>
+          <div style={head}>{t(group.name)}</div>
+          {group.items.map((paper) => {
+            const on = Boolean(held[paper.key]);
+            return (
+              <button
+                key={paper.key}
+                type="button"
+                aria-pressed={on}
+                onClick={() => tick(paper.key)}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 9,
+                  width: '100%',
+                  textAlign: 'left',
+                  background: on ? 'rgba(30,122,70,0.06)' : 'transparent',
+                  border: 'none',
+                  borderBottom: `1px solid ${RR.hair}`,
+                  padding: '9px 2px',
+                  cursor: 'pointer',
+                  color: RR.ink,
+                }}
+              >
+                <VehicleLamp state={on ? 'clear' : 'soon'} size={11} />
+                <span style={{ flex: 1, minWidth: 0 }}>
+                  <span style={{ display: 'block', fontFamily: condensed, fontSize: 14.5, fontWeight: 800, letterSpacing: '0.02em', lineHeight: 1.25 }}>
+                    {t(paper.name)}
+                  </span>
+                  <span style={{ display: 'block', fontFamily: mono, fontSize: 9, letterSpacing: '0.09em', textTransform: 'uppercase', color: RR.muted, marginTop: 2 }}>
+                    {t(paper.said)}
+                  </span>
+                </span>
+                <span style={{ fontFamily: mono, fontSize: 9, letterSpacing: '0.13em', textTransform: 'uppercase', color: on ? '#1E7A46' : 'rgba(169,106,0,0.9)', flexShrink: 0 }}>
+                  {on ? t('held') : t('to get')}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      ))}
+
+      {!found ? (
+        <p style={{ margin: '16px 0 0', fontFamily: condensed, fontSize: 14, color: RR.ink }}>
+          {t('nothing here by that name.')}
+        </p>
+      ) : null}
+
+      {/* One line, and the only words on the page that are not a name: the rules move, and the
+          person who settles them is the one who files his declarations. */}
+      <p style={{ margin: '14px 0 0', paddingTop: 11, borderTop: `1px solid ${RR.hair}`, fontFamily: mono, fontSize: 9.5, lineHeight: 1.7, letterSpacing: '0.06em', textTransform: 'uppercase', color: RR.muted }}>
+        {t('what gets asked for, not legal advice — the rules move. settle the set with whoever files your declarations.')}
+      </p>
+
+      {open ? <PaperViewer doc={open.doc} invoice={open.invoice} onClose={() => setOpen(null)} /> : null}
+    </section>
+  );
+}

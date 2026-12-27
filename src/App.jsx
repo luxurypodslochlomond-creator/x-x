@@ -211,6 +211,9 @@ const RoadrunnerFrontPage = React.lazy(() => import('./pages/RoadrunnerFront'));
 // The drawer: every ticket, every paper and every version the book has kept, for the day
 // a customer, an insurer or a border asks to see one of them.
 const RoadrunnerArchivePage = React.lazy(() => import('./pages/RoadrunnerArchive'));
+// The crossing, with its own address: one word to say, one lamp a paper, and the yard points
+// at it from the first screen.
+const RoadrunnerCrossingPage = React.lazy(() => import('./pages/RoadrunnerCrossing'));
 // The page a driver writes: what the job actually costs him, in his own words. Its own
 // open address, because it gets sent to men who have never heard of any of this.
 const RoadrunnerWordPage = React.lazy(() => import('./pages/RoadrunnerWord'));
@@ -869,6 +872,13 @@ const AuthenticatedApp = () => {
       <Route path="/RoadrunnerTerms" element={<RoadrunnerShell current="rules"><RoadrunnerTermsPage /></RoadrunnerShell>} />
       <Route path="/RoadrunnerArchive" element={<RoadrunnerShell current="archive"><RoadrunnerArchivePage /></RoadrunnerShell>} />
       <Route path="/roadrunner/archive" element={<Navigate to="/RoadrunnerArchive" replace />} />
+      {/* ── THE PAPERS A BORDER ASKS FOR ────────────────────────────────────────
+          It used to be a wall of nineteen paragraphs inside the drawer, which is the one
+          place nobody looks for it at a port. It is a list of lamps now, with its own short
+          address, and it lights the papers door on the rail because that is the room it
+          belongs to. */}
+      <Route path="/roadrunner/crossing" element={<RoadrunnerShell current="archive"><RoadrunnerCrossingPage /></RoadrunnerShell>} />
+      <Route path="/crossing" element={<Navigate to="/roadrunner/crossing" replace />} />
       {/* ── THE SHORT DOOR IS NOW THE FRONT DOOR ─────────────────────────────────
           /roadrunner used to jump straight into the book, so every card sent to a man
           who is not the haulier landed him on "Admins only". It is the front of the yard

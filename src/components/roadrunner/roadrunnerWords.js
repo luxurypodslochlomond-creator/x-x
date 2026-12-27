@@ -230,5 +230,34 @@ const words = [
   'It is a community. It just has no membership card — the mark on the door is the card.',
   'Print the mark',
   'Stick it in the windscreen. Then the hand goes up when you pass one of ours.',
+  // ── THE CROSSING, IN LAMPS ──
+  // The set a border asks for, kept to names. Every one of these is read by a man who may not
+  // read English, standing at a barrier, so the names are in the catalog and not left as English
+  // furniture on a translated page.
+  'over the water', 'the load', 'the man', 'your loads', 'held', 'to get', 'no paper', 'start again',
+  'all {n} held', '{n} of {m} held', '{n} on it', '{n} papers, one list',
+  'find a paper, a load, a customer', 'nothing here by that name.',
+  'what gets asked for, not legal advice — the rules move. settle the set with whoever files your declarations.',
+  'Every paper a border asks for, a lamp against each. Tap it when it is in the cab.',
+  'the crossing',
+  'CMR note', 'three copies, signed twice',
+  'MRN + declaration', 'the number the port reads',
+  'T1 transit', 'going past the first country',
+  'Port reference', 'no reference, no sailing',
+  'EORI, both ends', 'commonest reason for turning round',
+  'Invoice + packing list', 'the value comes off this',
+  'Papers the goods need', 'licence, health, ADR instruction',
+  'Community licence', 'certified copy in the cab',
+  'V5C', 'or a certified copy',
+  'Insurance + green card', 'some countries still ask',
+  'Test certificate', 'wagon and trailer',
+  'Tolls + vignettes', 'bought before the barrier',
+  'Ferry booking', 'first thing asked at check-in',
+  'Licence + CPC', 'both in date, on you',
+  'Tacho card + printout', 'with the crossing in it',
+  'Posting declaration', 'done before you sail',
+  'Attestation', 'France, Germany, Austria, Italy',
+  'ADR card', 'only if the load is classed',
+  'Passport', 'the only thing at passport control',
 ];
 export default words;
