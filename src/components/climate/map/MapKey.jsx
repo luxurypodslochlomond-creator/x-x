@@ -40,6 +40,20 @@ function LampMark() {
   );
 }
 
+/* The tile for the whole plate. The plate is not a sixth kind of entry — it is every kind
+   at once — so it takes no sixth pigment and no fifth shape: four marks together, which is
+   the same crowd the record already uses when it means many hands. */
+function AllMark() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 20 20" className="record-map-symbol" focusable="false">
+      <circle cx="6.4" cy="6.4" r="2.1" fill="rgb(var(--record-paper))" />
+      <circle cx="13.6" cy="6.4" r="2.1" fill="rgb(var(--record-paper))" />
+      <circle cx="6.4" cy="13.6" r="2.1" fill="rgb(var(--record-paper))" />
+      <circle cx="13.6" cy="13.6" r="2.1" fill="rgb(var(--record-paper))" />
+    </svg>
+  );
+}
+
 /* ── THE KEY IS A LEGEND, NOT A TOOLBAR ─────────────────────────────────────────
    Each mark used to carry a tally beside its name — Crises 3, Solutions 4 — which turned
    one line of legend into a row of counters, and made the plate underneath look like a
@@ -75,10 +89,13 @@ export default function MapKey({ mode, onMode, only, onOnly, counts, placed, tot
         <button
           type="button"
           aria-pressed={mode === 'entries' && !only}
+          aria-label="Every entry on the plate"
+          title="Every entry on the plate"
           onClick={() => { onMode('entries'); onOnly(null); }}
           className="record-map-key-mode"
         >
-          Entries
+          <AllMark />
+          <span className="record-map-key-word">Entries</span>
         </button>
         {KINDS.map(([key, label]) => (
           <button
@@ -86,21 +103,26 @@ export default function MapKey({ mode, onMode, only, onOnly, counts, placed, tot
             type="button"
             data-kind={key}
             aria-pressed={mode === 'entries' && only === key}
+            aria-label={label}
+            title={label}
             onClick={() => { onMode('entries'); onOnly(only === key ? null : key); }}
             className="record-map-key-kind"
           >
             <MapSignalMark kind={key} className="record-map-key-symbol" />
-            {label}
+            <span className="record-map-key-word">{label}</span>
           </button>
         ))}
         <button
           type="button"
           data-kind="reader"
           aria-pressed={mode === 'readership'}
+          aria-label="Where it was opened"
+          title="Where it was opened"
           onClick={() => { onMode(mode === 'readership' ? 'entries' : 'readership'); onOnly(null); }}
           className="record-map-key-kind record-map-key-reader"
         >
           <LampMark />
+          <span className="record-map-key-word">Where it was opened</span>
           {/* ── "READINGS" WAS THE LAST TAROT WORD ON THE RECORD ────────────────────
               Brian, 27 November: "in map etc 'readings' does that sound a bit tarot card to
               you bro?" It does. A reading is what a fortune-teller gives you; this is a count
@@ -113,7 +135,6 @@ export default function MapKey({ mode, onMode, only, onOnly, counts, placed, tot
               one layer down: a heading built round a number reads as a metric, and a metric
               is what a platform takes off people. The subject of this layer was never the
               number — it is the place. So the place leads now, and the count follows it. */}
-          Where it was opened
         </button>
         {/* ── THE THIRD READING, ON THE SAME PLATE ────────────────────────────────
             The founder's figures had a world of their own under this one, which made the
@@ -124,11 +145,13 @@ export default function MapKey({ mode, onMode, only, onOnly, counts, placed, tot
           type="button"
           data-kind="crisis"
           aria-pressed={mode === 'harm'}
+          aria-label="Where the harm is counted"
+          title="Where the harm is counted"
           onClick={() => { onMode(mode === 'harm' ? 'entries' : 'harm'); onOnly(null); }}
           className="record-map-key-kind record-map-key-reader"
         >
           <CountMark />
-          Where the harm is counted
+          <span className="record-map-key-word">Where the harm is counted</span>
         </button>
       </div>
     </div>
