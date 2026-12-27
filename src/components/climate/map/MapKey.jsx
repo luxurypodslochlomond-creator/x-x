@@ -89,10 +89,10 @@ export default function MapKey({ mode, onMode, only, onOnly, counts, placed, tot
       : mode === 'readership'
         ? `${lights.length} ${lights.length === 1 ? 'place' : 'places'} where an entry was opened`
         : only
-          ? `${placed} ${onlyWords} on the map`
+          ? `${placed} ${onlyWords} standing on the map`
           : showing < total
-            ? `All entries · ${placed} of ${total} mapped`
-            : `All entries · ${placed} mapped`;
+            ? `${placed} of the record’s ${total} entries stand on the map`
+            : `${placed} ${placed === 1 ? 'entry stands' : 'entries stand'} on the map`;
 
   return (
     <div className="record-map-key">
@@ -137,7 +137,7 @@ export default function MapKey({ mode, onMode, only, onOnly, counts, placed, tot
           rather than narrowing it, so neither can sit in a row of filters without teaching
           a reader that the row means one thing when it means two. */}
       <div className="record-map-key-readings" role="group" aria-label="Another reading of the same world">
-        <span className="record-map-key-readings-label">Also on this map</span>
+        <span className="record-map-key-readings-label">The same world, counted</span>
         {/* ── "READINGS" WAS THE LAST TAROT WORD ON THE RECORD ────────────────────
             Brian, 27 November: "in map etc 'readings' does that sound a bit tarot card to
             you bro?" It does. A reading is what a fortune-teller gives you; this is a count
