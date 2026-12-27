@@ -278,8 +278,15 @@
      a drawing it already meets on the plate, in the same colour, meaning the same thing.
 
      The tile is a fixed forty-four pixels, so the bar cannot change height and the plate
-     cannot move under a press. The selected tile is a painted block — a wash of paper and
-     a ring in the tile's own pigment — rather than a two-pixel rule under a word. */
+     cannot move under a press.
+
+     And the bar is a paintbox, not a set of buttons. Every tile carries its pigment as a
+     faint chip and every mark carries its own light, the way the marks do on the plate
+     underneath — so the row reads as the same hand at the same scale. The chosen tile is
+     then flooded with its whole colour: press Crises and that corner of the bar burns red,
+     press the drawings and it goes to paper. Nothing is written and nothing is explained;
+     the reader sees the plate's own ink arrive under their thumb, which is the one thing a
+     ring drawn inside a tile can never say. */
   .record-unified-map .record-map-key .record-map-key-mode { --map-signal: rgb(var(--record-paper)); }
   .record-unified-map .record-map-key-keys { gap: .12rem; }
   .record-unified-map .record-map-key :is(.record-map-key-mode, .record-map-key-kind) {
@@ -290,10 +297,24 @@
   .record-unified-map .record-map-key :is(.record-map-key-mode, .record-map-key-kind) :is(.record-map-symbol, .record-map-key-symbol, .record-map-symbol--lamp) {
     width: 22px; height: 22px;
   }
+  /* A tile at rest: outlined in its own pigment, its mark lit from inside. An outline rather
+     than a chip, because the base rule holds an unpressed tile at three-fifths strength and a
+     six-per-cent wash at three-fifths is nothing at all on black. An outline keeps its edge
+     and still reads as a swatch waiting to be filled. */
+  .record-unified-map .record-map-key :is(.record-map-key-mode, .record-map-key-kind) {
+    box-shadow: inset 0 0 0 1px var(--map-signal);
+  }
+  .record-unified-map .record-map-key :is(.record-map-key-mode, .record-map-key-kind) :is(.record-map-symbol, .record-map-key-symbol, .record-map-symbol--lamp) {
+    filter: drop-shadow(0 0 6px var(--map-signal));
+  }
+  /* The chosen tile: the whole pigment, the mark at rest inside it, a printed edge. */
   .record-unified-map .record-map-key :is(.record-map-key-mode, .record-map-key-kind)[aria-pressed="true"] {
     opacity: 1;
-    background: rgb(var(--record-paper) / .12);
-    box-shadow: inset 0 0 0 2px var(--map-signal);
+    background: var(--map-signal);
+    box-shadow: 0 0 0 1px rgb(var(--record-ink) / .45);
+  }
+  .record-unified-map .record-map-key :is(.record-map-key-mode, .record-map-key-kind)[aria-pressed="true"] :is(.record-map-symbol, .record-map-key-symbol, .record-map-symbol--lamp) {
+    filter: none;
   }
   .record-unified-map .record-map-key .record-map-key-reader { border-left: 0; margin-left: 0; padding-left: 0; }
 }

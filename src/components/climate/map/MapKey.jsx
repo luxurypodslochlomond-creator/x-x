@@ -21,8 +21,12 @@ const KINDS = [
 function CountMark() {
   return (
     <svg aria-hidden="true" data-kind="crisis" viewBox="0 0 20 20" className="record-map-symbol" focusable="false">
-      <circle cx="10" cy="10" r="7.2" fill="none" stroke="var(--map-signal, rgb(var(--record-map-crisis)))" strokeWidth="2" />
-      <circle cx="10" cy="10" r="1.6" fill="var(--map-signal, rgb(var(--record-map-crisis)))" />
+      {/* A ring and a pip, drawn in paper rather than in the crisis red: the tile beneath it
+          floods red when it is chosen, and a red ring on a red tile is no mark at all. Paper
+          reads on the black key at rest and on its own red when pressed, so the counted
+          figure stays a counted figure in both states. */}
+      <circle cx="10" cy="10" r="7.2" fill="none" stroke="rgb(var(--record-paper))" strokeWidth="2" />
+      <circle cx="10" cy="10" r="1.6" fill="rgb(var(--record-paper))" />
     </svg>
   );
 }
@@ -46,10 +50,12 @@ function LampMark() {
 function AllMark() {
   return (
     <svg aria-hidden="true" viewBox="0 0 20 20" className="record-map-symbol" focusable="false">
-      <circle cx="6.4" cy="6.4" r="2.1" fill="rgb(var(--record-paper))" />
-      <circle cx="13.6" cy="6.4" r="2.1" fill="rgb(var(--record-paper))" />
-      <circle cx="6.4" cy="13.6" r="2.1" fill="rgb(var(--record-paper))" />
-      <circle cx="13.6" cy="13.6" r="2.1" fill="rgb(var(--record-paper))" />
+      {/* Paper dots with an ink edge, so the crowd still reads when the tile beneath it is
+          flooded to paper — the one ground where a paper mark would otherwise vanish. */}
+      <circle cx="6.4" cy="6.4" r="2.1" fill="rgb(var(--record-paper))" stroke="rgb(var(--record-ink))" strokeWidth="0.8" />
+      <circle cx="13.6" cy="6.4" r="2.1" fill="rgb(var(--record-paper))" stroke="rgb(var(--record-ink))" strokeWidth="0.8" />
+      <circle cx="6.4" cy="13.6" r="2.1" fill="rgb(var(--record-paper))" stroke="rgb(var(--record-ink))" strokeWidth="0.8" />
+      <circle cx="13.6" cy="13.6" r="2.1" fill="rgb(var(--record-paper))" stroke="rgb(var(--record-ink))" strokeWidth="0.8" />
     </svg>
   );
 }
