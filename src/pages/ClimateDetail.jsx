@@ -8,7 +8,7 @@ import ActionTypeMark from '@/components/climate/ActionTypeMark';
 import RelatedTriangle from '@/components/climate/RelatedTriangle';
 import WorkingGroupLine from '@/components/climate/WorkingGroupLine';
 import ClimateCommentSection from '@/components/climate/ClimateCommentSection';
-import DrawingsAbout from '@/components/climate/cartoons/DrawingsAbout';
+import EntryPictures from '@/components/climate/EntryPictures';
 import StoriesAbout from '@/components/climate/wire/StoriesAbout';
 import { useEntryTranslation } from '@/hooks/useEntryTranslation';
 import { useSiteLanguage } from '@/components/shared/SiteLanguage';
@@ -29,7 +29,6 @@ import { verificationNoteOf } from '@/components/climate/verification';
 import VerificationControl from '@/components/admin/VerificationControl';
 import useRecordImage from '@/components/climate/useRecordImage';
 import RecordEntryOpening from '@/components/climate/RecordEntryOpening';
-import useDrawingForEntry from '@/components/climate/cartoons/useDrawingForEntry';
 import TapToPlayFilm from '@/components/climate/TapToPlayFilm';
 import recordKindOf from '@/components/climate/recordKinds';
 import EntryMarkdownButton from '@/components/climate/EntryMarkdownButton';
@@ -158,10 +157,6 @@ export default function ClimateDetail({ type: typeProp, id: idProp }) {
   // photograph, or a drawing a hand made about this entry; and where neither exists the
   // page draws the entry itself (RecordEntryHeroPlate) rather than showing somebody else's.
   const image = useRecordImage(record, { entryOnly: true });
-  // The drawings made about this entry, read from the same one request the block at the foot
-  // of the page uses — so the top of the page and the foot of it can never disagree about
-  // which hands have answered this entry.
-  const drawing = useDrawingForEntry(record?.id);
 
   if (loading) {
     return (
@@ -230,6 +225,7 @@ export default function ClimateDetail({ type: typeProp, id: idProp }) {
           )}
 
           <EntryLanguageStatus translation={tr} />
+          <div className="mt-5"><EntryPictures entry={record} /></div>
           <p data-no-translate className="text-[15.5px] lg:text-[17px] text-[#141210] leading-[1.7] lg:leading-[1.75] mt-5" style={{ fontFamily: 'var(--font-reading)' }}>{tr.field('description')}</p>
 
           {record.source_url && (
@@ -267,6 +263,7 @@ export default function ClimateDetail({ type: typeProp, id: idProp }) {
           )}
 
           <VerificationControl entry={record} entityName="ClimateAction" onSaved={setRecord} />
+          <div className="mt-5"><SignedBy name={record.editor} /></div>
 
           <SourceBlock
             sourceName={record.source_name}
@@ -332,8 +329,6 @@ export default function ClimateDetail({ type: typeProp, id: idProp }) {
           under the drawing says what it is and whose hand made it. */}
       <RecordEntryOpening
         record={record}
-        image={image}
-        drawing={drawing}
         isSolution={isSolution}
         back={back}
         backLabel={backLabel}
@@ -403,17 +398,7 @@ export default function ClimateDetail({ type: typeProp, id: idProp }) {
           </div>
         )}
 
-        {/* ── THE DRAWING SITS BESIDE THE ENTRY ──────────────────────────────────
-            Brian, 3 December: "when click coral bleaching etc why no cartoons or images?"
-            Where a drawing answers an entry it was already printed — at the very foot of the
-            page, behind the source block, the citation, the share card and the triangle, so
-            a reader had to scroll past everything to find the one picture made about the
-            thing they had just read. It is here now, while the entry is still in front of
-            them. A drawing is the entry's other face, not an appendix to it. */}
-        {/* Omitted only when the opening above is actually showing it: where the entry has a
-            photograph of its own, the first drawing is not at the top and belongs down here
-            with the rest. */}
-        <DrawingsAbout entryId={record.id} omitId={image?.src ? null : drawing?.id} />
+
 
         {/* The other half of the thread: what the world has reported about this entry, opening
             the story's own page. Prints nothing at all where nothing has been reported. */}
@@ -428,10 +413,9 @@ export default function ClimateDetail({ type: typeProp, id: idProp }) {
         )}
 
         {/* Attribution — Janine's spec: credit the image source and the contributor */}
-        {(image.credit || record.submitter_name) && (
+        {record.submitter_name && (
           <div className="mt-5 pt-4 border-t border-[#141210]/15 text-[10px] font-mono text-[#5a5246] leading-relaxed">
-            {image.credit && <p>Image: {image.credit}</p>}
-            {record.submitter_name && <p>Submitted by {record.submitter_name}</p>}
+            <p>Submitted by {record.submitter_name}</p>
           </div>
         )}
 

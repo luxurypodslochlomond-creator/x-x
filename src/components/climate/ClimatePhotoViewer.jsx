@@ -46,7 +46,7 @@ export default function ClimatePhotoViewer({ photos, startIndex, onClose, label 
           </button>
         </div>
       </div>
-      <ClimatePhotoCredit photo={photo} hint="Swipe for the next · double-tap to zoom in" />
+      <ClimatePhotoCredit photo={photo} hint={photos.length > 1 ? 'Swipe for the next · double-tap to zoom in' : 'Double-tap to zoom in'} />
       <div className="climate-photo-viewer-bottom shrink-0">
         <ClimatePhotoControls index={index} total={photos.length} onPrevious={() => go(-1)} onNext={() => go(1)} />
       </div>

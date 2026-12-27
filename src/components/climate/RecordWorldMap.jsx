@@ -6,7 +6,7 @@ import MapEntryDetail from '@/components/climate/map/MapEntryDetail';
 import MapHelpMarks from '@/components/climate/map/MapHelpMarks';
 import MapReadingDetail from '@/components/climate/map/MapReadingDetail';
 import MapKey from '@/components/climate/map/MapKey';
-import MapFigures from '@/components/climate/map/MapFigures';
+import MapCoverage from '@/components/climate/map/MapCoverage';
 import FounderFigureReading from '@/components/climate/map/FounderFigureReading';
 import { founderMarks, founderPlaces } from '@/components/climate/map/founderPlaces';
 import { nudge } from './worldPlate';
@@ -100,6 +100,7 @@ export default function RecordWorldMap({ lights = [], alive = false, tone = 'pap
     () => (only ? placedMarks.filter((m) => m.type === only) : placedMarks),
     [placedMarks, only],
   );
+  const unplaced = useMemo(() => entries.filter(entry => !resolveCoords(entry.country, entry.region)), [entries]);
 
   // ── ONE MARK FOR EACH KIND, IN EACH PLACE ──────────────────────────────────────
   // This grouped every entry in a country into a single mark, coloured by whichever entry
@@ -174,7 +175,7 @@ export default function RecordWorldMap({ lights = [], alive = false, tone = 'pap
       placed: placedRows.length,
       countries: countries.size,
       drawings: placedRows.filter((e) => e.type === 'cartoon').length,
-      second: placedRows.filter((e) => e.verification === 'corroborated' || e.verification === 'official_record').length,
+      second: placedRows.filter((e) => e.verification === 'corroborated' && e.corroborating_source?.trim()).length,
     };
   }, [entries]);
 
@@ -188,7 +189,8 @@ export default function RecordWorldMap({ lights = [], alive = false, tone = 'pap
 
   // One press opens, a second press on the same thing puts it down — the same act whether
   // it came from a mark on the plate or a name in the index under it.
-  const pick = (mark) => { setPicked(marks.find((entry) => entry.id === mark.id) || mark); setReadingPlace(null); };
+  const pick = (mark) => { setPicked(entries.find((entry) => entry.id === mark.id) || mark); setReadingPlace(null); };
+  const selectedEntry = picked ? entries.find(entry => entry.id === picked.id) || picked : null;
   const closeDetail = () => { setPicked(null); setReadingPlace(null); setHarmPicked(null); };
 
   // ── THE LINE OPENS WHERE THE MARK IS, AND THE WORLD STAYS PUT ───────────────────
@@ -204,14 +206,15 @@ export default function RecordWorldMap({ lights = [], alive = false, tone = 'pap
   useEffect(() => {
     if (!selectionReady.current) { selectionReady.current = true; return; }
     const el = detailRef.current;
-    if ((!picked && !readingPlace) || !el) return;
+    if ((!picked && !readingPlace && !harmPicked) || !el) return;
     el.scrollTop = 0;
-  }, [picked, readingPlace]);
+  }, [picked, readingPlace, harmPicked]);
 
   // Everything standing in the same place as what was pressed. A place with three entries
   // would otherwise show only the first and hide the other two behind a dot nobody
   // happens to hit twice, which is the map keeping something back.
-  const here = picked ? marks.filter((m) => (m.country || '') === (picked.country || '')) : [];
+  const placeOf = entry => String(entry.country || entry.region || '').trim().toLowerCase();
+  const here = selectedEntry ? entries.filter(entry => placeOf(selectedEntry) ? placeOf(entry) === placeOf(selectedEntry) : entry.id === selectedEntry.id) : [];
 
 
   return (
@@ -242,7 +245,7 @@ export default function RecordWorldMap({ lights = [], alive = false, tone = 'pap
       <div className="record-map-stage">
       <WorldPlate
         marks={harmMode ? harmMarks : readingMode ? [] : clusters}
-        lights={harmMode ? [] : lights}
+        lights={readingMode ? lights : []}
         alive={alive}
         selectedId={harmMode ? harmPicked : picked?.id}
         onSelect={harmMode ? (m) => setHarmPicked(harmPicked === m.id ? null : m.id) : pick}
@@ -259,10 +262,10 @@ export default function RecordWorldMap({ lights = [], alive = false, tone = 'pap
       />
       <aside ref={detailRef} className="record-map-reading" data-open={picked || readingPlace || harmPicked ? 'true' : 'false'} aria-label="Selected place" data-record-layout="compact">
         <div className="record-map-detail" aria-live="polite">
-          {isError && !readingMode ? <div className="record-map-picked" role="alert"><p>The entries could not be loaded. The map is not empty.</p><button type="button" onClick={() => refetch()} className="record-map-open">Try again</button></div>
+          {isError && !readingMode && !harmMode ? <div className="record-map-picked" role="alert"><p>The entries could not be loaded. The map is not empty.</p><button type="button" onClick={() => refetch()} className="record-map-open">Try again</button></div>
             : harmPicked ? <FounderFigureReading place={founderOn.find((p) => p.place === harmPicked)} onClose={closeDetail} />
             : readingPlace ? <MapReadingDetail place={readingPlace} onClose={closeDetail} />
-              : picked ? <MapEntryDetail entry={picked} here={here} onPick={pick} onClose={closeDetail} category={catLabel} />
+              : selectedEntry ? <MapEntryDetail key={selectedEntry.id} entry={selectedEntry} entries={entries} here={here} onPick={pick} onClose={closeDetail} category={catLabel} />
                 : marks.length && !loading && !harmMode && !readingMode
                   ? <div className="record-map-help"><MapHelpMarks /></div>
                   : <p className="record-map-help text-sm leading-relaxed text-record-muted">{harmMode ? 'Choose a country to read the figure counted there, what it measures and who published it. These are not entries: they are the reason the record is written.' : loading ? 'Setting the entries in their places…' : readingMode ? 'Select a lit place to read its count. A light is entry openings, never people.' : 'No entries in this selection have a stated place. Nothing is guessed onto the map.'}</p>}
@@ -270,12 +273,10 @@ export default function RecordWorldMap({ lights = [], alive = false, tone = 'pap
       </aside>
       </div>
 
-      {!harmMode && <MapFigures figures={figures} loading={loading} isError={isError} />}
-
-      {/* The plate read out: the places it actually holds, so a reader never has to hunt
-          for a mark to find out where the record is standing. It comes after the line a
-          press opens, never before it. */}
-      {!readingMode && !harmMode && <PlatePlaceIndex marks={marks} selectedId={picked?.id} onPick={pick} />}
+      {!readingMode && !harmMode && <>
+        <PlatePlaceIndex marks={marks} selectedId={picked?.id} onPick={pick} collapsible />
+        <MapCoverage unplaced={unplaced} figures={figures} loading={loading} isError={isError} onPick={pick} />
+      </>}
 
       {tone === 'ink' && alive && (
         <p className="record-map-geography-credit bg-record-bone px-3 py-2 font-mono text-xs text-record-muted">

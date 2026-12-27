@@ -137,7 +137,7 @@ export default function MapKey({ mode, onMode, only, onOnly, counts, placed, tot
           rather than narrowing it, so neither can sit in a row of filters without teaching
           a reader that the row means one thing when it means two. */}
       <div className="record-map-key-readings" role="group" aria-label="Another reading of the same world">
-        <span className="record-map-key-readings-label">Another reading</span>
+        <span className="record-map-key-readings-label">Also on this map</span>
         {/* ── "READINGS" WAS THE LAST TAROT WORD ON THE RECORD ────────────────────
             Brian, 27 November: "in map etc 'readings' does that sound a bit tarot card to
             you bro?" It does. A reading is what a fortune-teller gives you; this is a count
