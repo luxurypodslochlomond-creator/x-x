@@ -2,6 +2,7 @@ import React from 'react';
 
 import RoadrunnerPaintedCover from '@/components/roadrunner/RoadrunnerPaintedCover';
 import YardNext from '@/components/roadrunner/YardNext';
+import RoadrunnerTruths from '@/components/roadrunner/RoadrunnerTruths';
 import HazardsPlate from '@/components/roadrunner/HazardsPlate';
 import CrossingBand from '@/components/roadrunner/papers/CrossingBand';
 import RoadrunnerWave from '@/components/roadrunner/RoadrunnerWave';
@@ -20,6 +21,13 @@ export default function RoadrunnerFront() {
     <main className="rrf-painted-front">
       <RoadrunnerPaintedCover />
       <YardNext />
+      {/* ── WHAT THE BOOK CAN PROVE, BEFORE WHAT IT HAS DONE ──────────────────────
+          Brian, 28 December: the figures on the yard should be moral rather than
+          flattering. They are counted off his own book on this handset: nothing sent,
+          nothing guessed, every repriced ticket said in the open, every paper kept with
+          the work it belongs to. A dashboard tells a man how well he is doing; this tells
+          him what the thing in his hand will not do to him. */}
+      <RoadrunnerTruths />
       {/* ── THE PAPERS, BEFORE ANYTHING ELSE THAT IS NOT THE MOTOR ────────────
           Brian, 27 December: the crossing set was a wall of words inside the drawer, and he
           wanted it simple and on the first screen. One lamp, one count, one tap — directly
