@@ -1,0 +1,257 @@
+/* ── THE WINDSCREEN ───────────────────────────────────────────────────────────
+   One road, one pair of mirrors, one dash — and nothing pinned around the glass. The
+   surfaces are the cab's own (unlit violet-black, hairline steel, amber lamps), so the
+   room still reads as the inside of a motor rather than a dashboard wearing a truck hat.
+
+   The only decoration on the whole page is the road's centre line, and it earns its
+   place by doing a job: it is the thing the lines hang off, in the order they will be
+   met. Nothing pulses, nothing glows, nothing moves on its own. */
+
+.rrws-glass {
+  position: relative;
+  padding: 15px 15px 20px;
+  margin-bottom: 14px;
+  border: 1px solid #332e45;
+  border-radius: 4px;
+  background:
+    linear-gradient(180deg, rgba(8, 7, 12, 0.94) 0%, rgba(16, 14, 23, 0.96) 62%, rgba(10, 9, 14, 1) 100%);
+  overflow: hidden;
+}
+
+.rrws-glass-kicker {
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #6d6478;
+}
+
+/* ── THE THING IN THE ROAD ── */
+.rrws-now,
+.rrws-clear {
+  position: relative;
+  padding: 10px 0 14px 15px;
+  margin-top: 6px;
+}
+
+.rrws-now-lamp,
+.rrws-clear-lamp {
+  position: absolute;
+  left: 0;
+  top: 17px;
+  width: 5px;
+  height: 26px;
+  border-radius: 1px;
+  background: #ffb020;
+}
+
+.rrws-now[data-tone="red"] .rrws-now-lamp { background: #ff5a4e; }
+.rrws-now[data-tone="quiet"] .rrws-now-lamp { background: #4c4658; }
+.rrws-clear-lamp { background: #5fb894; }
+
+.rrws-now-what {
+  margin: 0;
+  font-family: "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: #f5f2ea;
+  text-wrap: balance;
+}
+
+.rrws-now-detail {
+  margin: 7px 0 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #b3aabb;
+  max-width: 46ch;
+}
+
+.rrws-now-door {
+  display: inline-block;
+  margin-top: 11px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #ffb020;
+  text-decoration: none;
+}
+
+.rrws-now-door:hover { text-decoration: underline; }
+
+/* ── DOWN THE ROAD ── */
+.rrws-road {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0 0 0 15px;
+  position: relative;
+}
+
+.rrws-road::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  bottom: 14px;
+  width: 1px;
+  background: repeating-linear-gradient(180deg, #4a4358 0 7px, transparent 7px 15px);
+}
+
+.rrws-road-item { border-bottom: 1px solid rgba(51, 46, 69, 0.75); }
+.rrws-road-item:last-child { border-bottom: 0; }
+
+.rrws-road-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 0;
+  text-decoration: none;
+}
+
+.rrws-road-lamp {
+  width: 6px;
+  height: 6px;
+  border-radius: 99px;
+  margin-top: 6px;
+  flex-shrink: 0;
+  background: #ffb020;
+}
+
+.rrws-road-item[data-tone="red"] .rrws-road-lamp { background: #ff5a4e; }
+.rrws-road-item[data-tone="quiet"] .rrws-road-lamp { background: #4c4658; }
+
+.rrws-road-text { min-width: 0; }
+
+.rrws-road-what {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #e8e2d6;
+}
+
+.rrws-road-detail {
+  display: block;
+  margin-top: 3px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #8f8699;
+}
+
+/* The horizon: the only bright rule on the page, and it is the edge of the glass. */
+.rrws-horizon {
+  display: block;
+  height: 1px;
+  margin-top: 16px;
+  background: linear-gradient(90deg, rgba(255, 176, 32, 0) 0%, rgba(255, 176, 32, 0.5) 45%, rgba(255, 176, 32, 0) 100%);
+}
+
+/* ── THE MIRRORS ── */
+.rrws-mirrors {
+  padding: 13px 15px 14px;
+  margin-bottom: 14px;
+  border: 1px solid #332e45;
+  border-radius: 4px;
+  background: rgba(25, 22, 36, 0.72);
+}
+
+.rrws-mirrors-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0;
+  margin-top: 9px;
+}
+
+.rrws-mirror {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 12px 9px 0;
+  border-right: 1px solid rgba(51, 46, 69, 0.8);
+  text-decoration: none;
+}
+
+.rrws-mirror:last-child { border-right: 0; }
+.rrws-mirror:not(:first-child) { padding-left: 12px; }
+
+.rrws-mirror-figure {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  color: #8cf0c2;
+  font-variant-numeric: tabular-nums;
+}
+
+.rrws-mirror-label {
+  font-family: "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #f5f2ea;
+}
+
+.rrws-mirror-note {
+  font-size: 11px;
+  line-height: 1.4;
+  color: #8f8699;
+}
+
+.rrws-mirror-empty {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #8f8699;
+}
+
+/* ── THE DASH ── */
+.rrws-dash {
+  padding: 13px 15px 14px;
+  margin-bottom: 16px;
+  border: 1px solid #332e45;
+  border-radius: 4px;
+  background: rgba(8, 7, 12, 0.6);
+}
+
+.rrws-dash-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin-top: 9px;
+}
+
+.rrws-dial {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 14px 6px 0;
+  min-width: 74px;
+}
+
+.rrws-dial-figure {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #f5f2ea;
+  font-variant-numeric: tabular-nums;
+}
+
+.rrws-dial-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 8.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6d6478;
+}
+
+@media (min-width: 700px) {
+  .rrws-glass { padding: 18px 20px 24px; }
+  .rrws-now-what { font-size: 31px; }
+  .rrws-now-detail { font-size: 14px; }
+}
