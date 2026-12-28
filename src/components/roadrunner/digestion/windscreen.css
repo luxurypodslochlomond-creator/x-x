@@ -1,20 +1,28 @@
-/* ── THE WINDSCREEN ───────────────────────────────────────────────────────────
-   One road, one pair of mirrors, one dash — and nothing pinned around the glass. The
-   surfaces are the cab's own (unlit violet-black, hairline steel, amber lamps), so the
-   room still reads as the inside of a motor rather than a dashboard wearing a truck hat.
+/* ── THE WINDSCREEN, ON THE BOOK'S OWN PAPER ─────────────────────────────────
+   One road, one pair of mirrors, one dash — and nothing pinned around the glass.
 
-   The only decoration on the whole page is the road's centre line, and it earns its
-   place by doing a job: it is the thing the lines hang off, in the order they will be
-   met. Nothing pulses, nothing glows, nothing moves on its own. */
+   ── WHY THIS IS NOT A DARK CAB ANY MORE ─────────────────────────────────────
+   It was, and it was unreadable: the shell stands every page of this product on the
+   record's paper (see RoadrunnerShell — "same ground, same ink, same rule under the sign,
+   so walking through a door changes the page and nothing else"), and this room inked
+   itself in the dark cab's cream. Cream on cream is not a dark room, it is an empty one,
+   which is exactly what a man opening this at a desk saw.
+
+   So the glass is drawn in the inks the page is actually printed in: bone for the glass,
+   ink for what is in the road, the record's red for what is burning and the ochre for what
+   is waiting. Same windscreen, same order, same arithmetic — only now it can be read.
+
+   The only decoration on the whole page is the road's centre line, and it earns its place
+   by doing a job: it is the thing the lines hang off, in the order they will be met.
+   Nothing pulses, nothing glows, nothing moves on its own. */
 
 .rrws-glass {
   position: relative;
   padding: 15px 15px 20px;
   margin-bottom: 14px;
-  border: 1px solid #332e45;
+  border: 1px solid rgb(var(--record-ink) / .14);
   border-radius: 4px;
-  background:
-    linear-gradient(180deg, rgba(8, 7, 12, 0.94) 0%, rgba(16, 14, 23, 0.96) 62%, rgba(10, 9, 14, 1) 100%);
+  background: rgb(var(--record-bone));
   overflow: hidden;
 }
 
@@ -25,7 +33,7 @@
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #6d6478;
+  color: rgb(var(--record-muted));
 }
 
 /* ── THE THING IN THE ROAD ── */
@@ -44,12 +52,12 @@
   width: 5px;
   height: 26px;
   border-radius: 1px;
-  background: #ffb020;
+  background: rgb(var(--record-ochre));
 }
 
-.rrws-now[data-tone="red"] .rrws-now-lamp { background: #ff5a4e; }
-.rrws-now[data-tone="quiet"] .rrws-now-lamp { background: #4c4658; }
-.rrws-clear-lamp { background: #5fb894; }
+.rrws-now[data-tone="red"] .rrws-now-lamp { background: rgb(var(--record-red)); }
+.rrws-now[data-tone="quiet"] .rrws-now-lamp { background: rgb(var(--record-ink) / .32); }
+.rrws-clear-lamp { background: rgb(var(--record-botanical)); }
 
 .rrws-now-what {
   margin: 0;
@@ -58,7 +66,7 @@
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.01em;
-  color: #f5f2ea;
+  color: rgb(var(--record-ink));
   text-wrap: balance;
 }
 
@@ -66,7 +74,7 @@
   margin: 7px 0 0;
   font-size: 13.5px;
   line-height: 1.55;
-  color: #b3aabb;
+  color: rgb(var(--record-muted));
   max-width: 46ch;
 }
 
@@ -78,7 +86,7 @@
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #ffb020;
+  color: rgb(var(--record-red));
   text-decoration: none;
 }
 
@@ -99,10 +107,10 @@
   top: 2px;
   bottom: 14px;
   width: 1px;
-  background: repeating-linear-gradient(180deg, #4a4358 0 7px, transparent 7px 15px);
+  background: repeating-linear-gradient(180deg, rgb(var(--record-ink) / .26) 0 7px, transparent 7px 15px);
 }
 
-.rrws-road-item { border-bottom: 1px solid rgba(51, 46, 69, 0.75); }
+.rrws-road-item { border-bottom: 1px solid rgb(var(--record-ink) / .1); }
 .rrws-road-item:last-child { border-bottom: 0; }
 
 .rrws-road-link {
@@ -119,11 +127,11 @@
   border-radius: 99px;
   margin-top: 6px;
   flex-shrink: 0;
-  background: #ffb020;
+  background: rgb(var(--record-ochre));
 }
 
-.rrws-road-item[data-tone="red"] .rrws-road-lamp { background: #ff5a4e; }
-.rrws-road-item[data-tone="quiet"] .rrws-road-lamp { background: #4c4658; }
+.rrws-road-item[data-tone="red"] .rrws-road-lamp { background: rgb(var(--record-red)); }
+.rrws-road-item[data-tone="quiet"] .rrws-road-lamp { background: rgb(var(--record-ink) / .32); }
 
 .rrws-road-text { min-width: 0; }
 
@@ -132,7 +140,7 @@
   font-size: 14.5px;
   font-weight: 600;
   line-height: 1.35;
-  color: #e8e2d6;
+  color: rgb(var(--record-ink));
 }
 
 .rrws-road-detail {
@@ -140,24 +148,24 @@
   margin-top: 3px;
   font-size: 12.5px;
   line-height: 1.45;
-  color: #8f8699;
+  color: rgb(var(--record-muted));
 }
 
-/* The horizon: the only bright rule on the page, and it is the edge of the glass. */
+/* The horizon: the edge of the glass, and the only rule on the page that is a signal. */
 .rrws-horizon {
   display: block;
   height: 1px;
   margin-top: 16px;
-  background: linear-gradient(90deg, rgba(255, 176, 32, 0) 0%, rgba(255, 176, 32, 0.5) 45%, rgba(255, 176, 32, 0) 100%);
+  background: linear-gradient(90deg, rgb(var(--record-red) / 0) 0%, rgb(var(--record-red) / .55) 45%, rgb(var(--record-red) / 0) 100%);
 }
 
 /* ── THE MIRRORS ── */
 .rrws-mirrors {
   padding: 13px 15px 14px;
   margin-bottom: 14px;
-  border: 1px solid #332e45;
+  border: 1px solid rgb(var(--record-ink) / .14);
   border-radius: 4px;
-  background: rgba(25, 22, 36, 0.72);
+  background: rgb(var(--record-paper));
 }
 
 .rrws-mirrors-row {
@@ -172,7 +180,7 @@
   flex-direction: column;
   gap: 2px;
   padding: 9px 12px 9px 0;
-  border-right: 1px solid rgba(51, 46, 69, 0.8);
+  border-right: 1px solid rgb(var(--record-ink) / .12);
   text-decoration: none;
 }
 
@@ -184,7 +192,7 @@
   font-size: 20px;
   font-weight: 700;
   line-height: 1;
-  color: #8cf0c2;
+  color: rgb(var(--record-botanical));
   font-variant-numeric: tabular-nums;
 }
 
@@ -193,29 +201,29 @@
   font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.02em;
-  color: #f5f2ea;
+  color: rgb(var(--record-ink));
 }
 
 .rrws-mirror-note {
   font-size: 11px;
   line-height: 1.4;
-  color: #8f8699;
+  color: rgb(var(--record-muted));
 }
 
 .rrws-mirror-empty {
   margin: 8px 0 0;
   font-size: 12.5px;
   line-height: 1.5;
-  color: #8f8699;
+  color: rgb(var(--record-muted));
 }
 
 /* ── THE DASH ── */
 .rrws-dash {
   padding: 13px 15px 14px;
   margin-bottom: 16px;
-  border: 1px solid #332e45;
+  border: 1px solid rgb(var(--record-ink) / .14);
   border-radius: 4px;
-  background: rgba(8, 7, 12, 0.6);
+  background: rgb(var(--record-bone) / .55);
 }
 
 .rrws-dash-row {
@@ -238,7 +246,7 @@
   font-size: 15px;
   font-weight: 700;
   line-height: 1.1;
-  color: #f5f2ea;
+  color: rgb(var(--record-ink));
   font-variant-numeric: tabular-nums;
 }
 
@@ -247,7 +255,7 @@
   font-size: 8.5px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #6d6478;
+  color: rgb(var(--record-muted));
 }
 
 @media (min-width: 700px) {

@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { book } from '@/components/roadrunner/bookStore';
 import { listPodIds } from '@/components/roadrunner/podStore';
-import { RR } from '@/components/roadrunner/roadrunnerSurface';
 import { mono } from '@/components/roadrunner/roadrunnerUi';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import { digestBook } from '@/components/roadrunner/digestion/digestBook';
@@ -82,17 +81,17 @@ export default function RoadrunnerDigestion() {
   const empty = reading && !reading.read.jobs && !reading.read.tickets;
 
   return (
-    <div style={{ padding: narrow ? '20px 16px 28px' : '26px 18px 40px', color: RR.bone }}>
+    <div style={{ padding: narrow ? '20px 16px 28px' : '26px 18px 40px', color: 'rgb(var(--record-ink))' }}>
       <div style={{ maxWidth: 760, margin: '0 auto' }}>
         <RoadrunnerPageHead
           Mark={PlateMark}
-          tone="cab"
+          tone="paper"
           title="overview"
           standfirst="Jobs, invoices, wagon dates and driving hours, read together. Every figure comes from your own records."
         />
 
         {!reading ? (
-          <div style={{ ...mono, fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: RR.faint }}>
+          <div style={{ ...mono, fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'rgb(var(--record-muted))' }}>
             {t('reading the book…')}
           </div>
         ) : (
@@ -122,8 +121,8 @@ export default function RoadrunnerDigestion() {
                 letterSpacing: '0.12em',
                 lineHeight: 1.9,
                 textTransform: 'uppercase',
-                color: RR.faint,
-                borderTop: `1px solid ${RR.steel}`,
+                color: 'rgb(var(--record-muted))',
+                borderTop: '1px solid rgb(var(--record-ink) / .14)',
                 paddingTop: 11,
               }}
             >
