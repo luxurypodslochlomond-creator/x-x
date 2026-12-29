@@ -140,7 +140,15 @@ import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguag
 // five, and the painter signed the corner again. The signature the frame crops (see
 // roadrunner-hero.css); the fifth lamp is a note for the next pass, not a reason to repaint a
 // picture that finally got the cab right.
-const ART = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/b6fb4e49f6434e231babc728c02cded2_generated_image.png';
+// ── THE EIGHTH PASS: HEAVY DUTY, FROM THE ROAD UP ───────────────────────────
+// Brian, 29 December: "why not heavy duty coolasfuck bri?" He was looking at a painting
+// where the machine sat level and polite in the middle of the frame at a comfortable
+// distance — the stance of a photograph taken from a car window. Weight is not a matter of
+// more detail; it is a matter of the camera being lower than the bumper. So the same brief
+// is painted from the tarmac: three-quarter front, low enough that the cab leans over the
+// viewer, twin rear drive axles under it, thick sidewalls, a stone-chipped fabricated bar,
+// and the whole mass of it filling the glass rather than floating in it.
+const ART = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/cb00eab615d677e8fe601ae4bf252714_generated_image.png';
 
 export default function FrontPainting() {
   const { t } = useRoadrunnerLanguage();
@@ -150,7 +158,7 @@ export default function FrontPainting() {
       src={ART}
       number="RR 003"
       medium="night study"
-      alt={t('A night study: a flat-fronted V8 unit with a five-bar grille and a swaged step ring, its trailer lettered ROADRUNNER 19 along the upper flank, on an empty motorway under a full moon and one pale mountain range, five amber lamps on the roof visor, amber lamps on a fabricated steel bull bar, markers down both flanks, the cab lit signal red and empty with one steering wheel and the driver\u2019s seat left for whoever takes it, the wet road returning amber and red.')}
+      alt={t('A night study, seen from low at road level: a heavy flat-fronted unit with a highline roof, five amber lamps across the visor and a brow of amber markers above the screen, a stone-chipped fabricated steel bull bar carrying amber spot lamps, twin rear drive axles on thick tyres, markers down both flanks, its trailer lettered ROADRUNNER 19 along the upper flank, on an empty motorway under a full moon and one pale mountain range, the cab lit signal red and empty with the driver\u2019s seat left for whoever takes it, the wet road returning amber and red.')}
     />
   );
 }

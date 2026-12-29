@@ -56,4 +56,11 @@
     transform: none;
   }
   .rr-hero-plate-foot { padding-inline: 1.125rem; }
+  /* ── THE MACHINE MEETS THE EDGES OF THE GLASS ────────────────────────────────
+     The record's column has an inset, and a painting inside that inset read as a picture
+     pinned on a sheet — one more thing on a page of things. A machine the size of a house
+     does not sit in a margin. The plate bleeds to both edges on a phone, and only the
+     works plate underneath keeps the column. */
+  .rr-record-front > .rr-hero-plate { margin-inline: -1.125rem; }
+  .rr-record-front > .rr-hero-plate .rr-hero-plate-foot { padding-inline: 1.125rem; }
 }
