@@ -4,6 +4,7 @@ import { RR } from '@/components/roadrunner/roadrunnerSurface';
 import { field, btnQuiet, mono } from './roadrunnerUi';
 import { lineAmount, money } from './invoiceTotals';
 import SheetImport from './SheetImport';
+import RateShelf from './invoice/RateShelf';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
 const head = {
@@ -87,6 +88,11 @@ export default function JobRows({ jobs, onChange, narrow, onKeepSheet }) {
           onKeepSheet={onKeepSheet}
         />
       ) : null}
+
+      {/* ── THE RATES HE ALREADY AGREED ──
+          Above the lines, because it is the fastest way onto the sheet: a week of regular
+          runs is a handful of taps rather than a handful of rates remembered. */}
+      <RateShelf jobs={jobs} onChange={onChange} narrow={narrow} />
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
         <div style={head}>{t('the work — one load a line')}</div>
