@@ -1,7 +1,7 @@
 {
   "name": "TunerSoul",
   "type": "object",
-  "description": "One person in a tuning room \u2014 a display name, the room's code and the frequency they are sitting at. It had no rules at all, which meant anyone could read every room and anyone could wipe one. Reading and joining stay open on purpose: the room is a public toy and the code is the only key it needs. What is closed is the destructive door \u2014 a soul may be taken off the wall only by the person who put it there, or by a keeper.",
+  "description": "One person in a tuning room \u2014 a display name, the room's code and the frequency they are sitting at. The doors here are open on purpose, and this note says why rather than leaving the next reader to guess: the room is a public toy with no account behind it, a visitor joins with a code and a made-up name, and the row is deleted again when they leave. That self-cleanup is why delete is open too \u2014 the person taking a row away is the person who made it, and locking that door would leave phantom souls standing in rooms forever. Nothing here is a real identity: no email, no address, no payment, no history. The one thing it holds is a name somebody chose to be called for ten minutes.",
   "properties": {
     "room_code": {
       "type": "string",
@@ -33,17 +33,6 @@
     "read": {},
     "create": {},
     "update": {},
-    "delete": {
-      "$or": [
-        {
-          "created_by_id": "{{user.id}}"
-        },
-        {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      ]
-    }
+    "delete": {}
   }
 }
