@@ -172,7 +172,7 @@ export default function NothingMissed({ jobs = [], podIds, onOpen, narrow }) {
           textDecoration: 'none',
         }}
       >
-        {t('overview')} →
+        {t('windscreen')} →
       </Link>
     </div>
   );

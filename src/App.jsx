@@ -928,6 +928,9 @@ const AuthenticatedApp = () => {
           Reached from the band on the sheet and from its own address. Not a door on the rail:
           the rail is seven rooms a man works in, and this is the reading of all of them. */}
       <Route path="/roadrunner/digestion" element={<RoadrunnerShell current="digestion"><RoadrunnerDigestionPage /></RoadrunnerShell>} />
+      {/* The word on the door works in the address bar too, because a man says the word
+          before he types it. Same room, same shell, nothing moved. */}
+      <Route path="/roadrunner/windscreen" element={<RoadrunnerShell current="digestion"><RoadrunnerDigestionPage /></RoadrunnerShell>} />
       <Route path="/digest" element={<Navigate to="/roadrunner/digestion" replace />} />
       {/* ── WHAT CAME IN ────────────────────────────────────────────────────────
           The drivers' page could send a case and nothing ever read it back. This is the

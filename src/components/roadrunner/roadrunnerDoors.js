@@ -53,7 +53,17 @@ export const YARD_DOORS = [
   // licence away, and a man should not have to go looking for them behind his paperwork.
   { key: 'trucks', label: 'wagons', gloss: 'tests and dates', to: '/roadrunner/trucks', Mark: GateMark },
   { key: 'readings', label: 'hours', gloss: 'what stops you', to: '/roadrunner/readings', Mark: PlateMark },
-  { key: 'digestion', label: 'overview', gloss: 'what needs attention', to: '/roadrunner/digestion', Mark: CrackMark },
+  // ── THE LAST DOOR IS THE ONE HE SITS BEHIND ────────────────────────────────
+  // Brian, 29 December: "you sure using tight terminology bro for cowboys without cheese?
+  // overview sounds old". It did, because it was not a cowboy's word at all — it was a
+  // software word, the one a dashboard puts at the top of a list. No man in a cab has ever
+  // said "let me have an overview".
+  //
+  // The room is not an overview and never was: it is what is in the road ahead, what is
+  // behind in the mirrors, and what the dials say underneath. That is a windscreen, and
+  // every driver already knows what one is for. One word, no costume, and it names the
+  // order the page is actually built in.
+  { key: 'digestion', label: 'windscreen', gloss: 'what’s ahead', to: '/roadrunner/digestion', Mark: CrackMark },
   // ── "THE RULES" AND "YOUR SAY" LEFT THE RAIL ────────────────────────────────
   // They were the book explaining itself, and a working rail does not carry a product's own
   // terms any more than a dashboard carries its manual. Both pages still stand — the terms at
