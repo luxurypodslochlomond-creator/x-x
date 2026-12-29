@@ -9,7 +9,7 @@ import { book } from '@/components/roadrunner/bookStore';
 import ReadingsForm from '@/components/roadrunner/readings/ReadingsForm';
 import ReadingsVerdict from '@/components/roadrunner/readings/ReadingsVerdict';
 import DriversOnTheHours from '@/components/roadrunner/readings/DriversOnTheHours';
-import { fortnightHours, hasLog, logOf, todayKey, weekHours } from '@/components/roadrunner/readings/hoursLog';
+import { fortnightHours, hasLog, hoursOf, logOf, todayKey, weekHours } from '@/components/roadrunner/readings/hoursLog';
 
 // ── THE READINGS ─────────────────────────────────────────────────────────────
 // James's third note, built the only way this book can build it: no tacho feed, no tracker, no
@@ -83,7 +83,7 @@ export default function RoadrunnerReadings() {
   const summed = hasLog(log);
   const shown = {
     ...readings,
-    today_h: log[todayKey()] ?? readings.today_h ?? '',
+    today_h: hoursOf(log[todayKey()]) || readings.today_h || '',
     week_h: summed ? weekHours(log) : readings.week_h,
     fortnight_h: summed ? fortnightHours(log) : readings.fortnight_h,
     inspection_on: fleet.inspection || readings.inspection_on || '',

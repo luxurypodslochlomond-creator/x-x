@@ -4,7 +4,10 @@ import { RR } from '@/components/roadrunner/roadrunnerSurface';
 import { condensed, field, label, mono } from '@/components/roadrunner/roadrunnerUi';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import SignButton from '@/components/roadrunner/SignButton';
-import { fortnightHours, todayKey, weekHours } from '@/components/roadrunner/readings/hoursLog';
+import { SOURCES, fortnightHours, fortnightSources, hoursOf, sourceOf, todayKey, weekHours } from '@/components/roadrunner/readings/hoursLog';
+
+// The words a man says, not the words a form uses.
+const SOURCE_WORDS = { tacho: 'off the printout', card: 'off the card', memory: 'from memory' };
 import { asClock } from '@/components/roadrunner/readings/readingsMaths';
 import { dateWords } from '@/components/roadrunner/trucks/vehicleLamps';
 
@@ -22,6 +25,17 @@ const ROW = { display: 'flex', alignItems: 'baseline', gap: 10, padding: '9px 0'
 export default function ReadingsForm({ readings, log, onLog, onSave, saving, narrow }) {
   const { t } = useRoadrunnerLanguage();
   const key = todayKey();
+  const made = fortnightSources(log);
+
+  // Writing a day is the only thing this form does to the log, and it never writes an empty
+  // day as though it were a reading: a figure with no hours in it is removed rather than
+  // left behind looking like one.
+  const setToday = (hours, src) => {
+    const next = { ...log };
+    if (hours === '' && !src) delete next[key];
+    else next[key] = { h: hours, src };
+    onLog(next);
+  };
 
   const sums = [
     { key: 'week', word: t('this week'), note: t('the last seven days'), hours: weekHours(log) },
@@ -48,11 +62,40 @@ export default function ReadingsForm({ readings, log, onLog, onSave, saving, nar
           step="0.25"
           min="0"
           placeholder="0"
-          value={log[key] ?? ''}
-          onChange={(event) => onLog({ ...log, [key]: event.target.value })}
+          value={hoursOf(log[key]) || ''}
+          onChange={(event) => setToday(event.target.value, sourceOf(log[key]))}
           style={{ ...field, fontSize: 22, fontFamily: condensed, fontWeight: 800 }}
         />
       </label>
+
+      {/* ── WHAT KIND OF NUMBER IT IS ──────────────────────────────────────────
+          Kelvin's line was that a measurement is a number and the thing that produced it,
+          and this log held only the number — so a day off a printout and a day guessed in a
+          lay-by were the same character in the same field, and a fortnight could not say
+          what it was standing on. One tap says it. Nothing here is required, because a man
+          with a printout in his hand is not stopped at a gate to describe it. */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 10, flexWrap: 'wrap' }}>
+        <span style={{ ...label, marginRight: 2 }}>{t('where that came from')}</span>
+        {SOURCES.map((src) => {
+          const on = sourceOf(log[key]) === src;
+          return (
+            <button
+              key={src}
+              type="button"
+              onClick={() => setToday(hoursOf(log[key]) || '', on ? '' : src)}
+              style={{
+                fontFamily: mono, fontSize: 9, letterSpacing: '0.1em', textTransform: 'uppercase',
+                padding: '5px 9px', borderRadius: 2, cursor: 'pointer',
+                color: on ? RR.onAccent : RR.dim,
+                background: on ? RR.amber : 'transparent',
+                border: `1px solid ${on ? RR.amber : 'rgba(255,255,255,0.22)'}`,
+              }}
+            >
+              {t(SOURCE_WORDS[src])}
+            </button>
+          );
+        })}
+      </div>
 
       {/* ── THE TWO SUMS ──
           Not fields. Figures the book has worked out from the days already in the log, with
@@ -69,6 +112,22 @@ export default function ReadingsForm({ readings, log, onLog, onSave, saving, nar
           </div>
         ))}
       </div>
+
+      {/* ── WHAT THE TOTAL IS STANDING ON ──────────────────────────────────────
+          The sum is exact, and the sum is not the whole story: fourteen days of printouts
+          and fourteen days of guesses add up to the same figure, and only one of those
+          fortnights survives a roadside. This line is the difference, printed rather than
+          assumed. It is the one place the book admits which of its own numbers it would
+          not want to be asked about. */}
+      {made.days > 0 && (
+        <div style={{ marginTop: 10, fontFamily: mono, fontSize: 9, letterSpacing: '0.1em', textTransform: 'uppercase', lineHeight: 1.8, color: RR.faint }}>
+          {t('what that fortnight is made of')} · {made.days} {t('days')}
+          {made.tacho ? ` · ${made.tacho} ${t('off the printout')}` : ''}
+          {made.card ? ` · ${made.card} ${t('off the card')}` : ''}
+          {made.memory ? <span style={{ color: RR.amber }}>{` · ${made.memory} ${t('from memory')}`}</span> : null}
+          {made.unstated ? ` · ${made.unstated} ${t('not said')}` : ''}
+        </div>
+      )}
 
       {/* ── THE WAGON'S DATES, READ OFF THE WAGON ── */}
       <div style={{ marginTop: 22 }}>
