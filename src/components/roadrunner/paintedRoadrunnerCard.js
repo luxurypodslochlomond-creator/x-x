@@ -9,7 +9,7 @@ const loadPainting = () => new Promise((resolve, reject) => {
 });
 
 export default async function drawPaintedRoadrunnerCard(t) {
-  const [painting] = await Promise.all([loadPainting(), document.fonts.load('104px "Roadrunner Western"')]);
+  const [painting] = await Promise.all([loadPainting(), document.fonts.load('700 104px "Barlow Condensed"')]);
   const canvas = document.createElement('canvas');
   canvas.width = 1080;
   canvas.height = 1600;
@@ -23,7 +23,9 @@ export default async function drawPaintedRoadrunnerCard(t) {
   ctx.drawImage(painting, 0, 0, 1080, 1440);
   ctx.fillStyle = red;
   ctx.textAlign = 'center';
-  ctx.font = '150px "Roadrunner Western", Georgia, serif';
+  // The card carries the same stamped plate the sign over the doors does, so a picture
+  // sent into a chat and the page it opens are visibly the same company.
+  ctx.font = '700 168px "Barlow Condensed", "Arial Narrow", sans-serif';
   ctx.fillText('ROAD', 540, 192, 930);
   ctx.fillText('RUNNER', 540, 352, 930);
   ctx.fillStyle = ink;

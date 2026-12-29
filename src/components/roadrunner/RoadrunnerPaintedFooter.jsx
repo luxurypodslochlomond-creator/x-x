@@ -29,8 +29,14 @@ export default function RoadrunnerPaintedFooter({ card = false }) {
           name at the foot is the signature. */}
       <span className="rrf-foot-name rrf-western">{t('Roadrunner')}</span>
 
+      {/* ── THE FOOT SAYS WHAT IS TRUE, NOT WHAT SOUNDS WILD ────────────────────────
+          Brian, 29 December: "how do we become legendary bro for right reasons". The old
+          line here — a cowboy production company — was doing more of the costume work than
+          the typeface ever was, and it was the only claim on the product that was neither
+          checkable nor true. What is true is smaller and better: this was made by hand, and
+          the book stays on the phone it was written on. */}
       <span className="rrf-production">
-        <span aria-hidden="true">©</span> Coolasfuck Cowboy Production<span aria-hidden="true">™</span>
+        {t('made by hand · kept on this phone')}
       </span>
     </footer>
   );

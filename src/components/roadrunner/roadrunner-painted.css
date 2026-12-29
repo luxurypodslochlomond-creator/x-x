@@ -80,7 +80,7 @@
    signwriter finishes a name on a door. It sits under the letters rather than beside
    them, so the mark reads as one painted thing and not as a font with a rule on it. */
 .rrf-wordmark { position: relative; display: inline-block; color: rgb(var(--rr-cab-red)); }
-.rrf-wordmark::after { content: ''; position: absolute; left: -.05em; right: -.08em; bottom: -.14em; height: .09em; min-height: 2px; border-radius: 2px; background: linear-gradient(90deg, rgb(var(--rr-ember)), rgb(var(--rr-umber)) 76%, rgb(var(--rr-ember) / .25)); transform: rotate(-.7deg) skewX(-18deg); }
+.rrf-wordmark::after { content: ''; position: absolute; left: -.05em; right: -.08em; bottom: -.06em; height: .09em; min-height: 2px; border-radius: 2px; background: linear-gradient(90deg, rgb(var(--rr-ember)), rgb(var(--rr-umber)) 76%, rgb(var(--rr-ember) / .25)); transform: rotate(-.7deg) skewX(-18deg); }
 .rrf-identity .rrf-western { margin: 0; font-size: clamp(1.14rem, 5vw, 1.5rem); line-height: 1; letter-spacing: -.005em; white-space: nowrap; padding-right: .05em; color: rgb(var(--rr-cab-red)); }
 /* ── THE TAP BAR ──────────────────────────────────────────────────────────────
    Brian, 15 December: "the home screen tap bar is very clunky old as well bro,
@@ -229,7 +229,17 @@
    has gone with them. */
 .rrf-painting { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 45%; transform: scale(1.09); transform-origin: 50% 50%; }
 /* No veil, no frame, no fade over the work: the painting dissolves into the paper itself. */
-#root .rrf-western { font-family: var(--font-roadrunner-display) !important; font-weight: 400 !important; font-synthesis: none; }
+/* ── THE NAME IS STAMPED ON, NOT LETTERED IN A COSTUME ─────────────────────────
+   Brian, 29 December: "roadrunner19 looks too cowboy to me". The face was a wanted-poster
+   revival and it was the only borrowed thing in the product. It is the condensed grotesque
+   the figures are set in now, heavy, in capitals, with a hair of tracking — which is how a
+   maker's plate is stamped rather than how a saloon is painted. No synthesised weight: the
+   real 700 is requested, because a faked bold in a condensed face is a smudge. */
+#root .rrf-western { font-family: var(--font-roadrunner-display) !important; font-weight: 700 !important; font-synthesis: none; text-transform: uppercase; letter-spacing: .045em; }
+/* ── THE WORKS NUMBER ──────────────────────────────────────────────────────────
+   The 19 is not part of a username, it is the works number, so it is carried small and
+   set back the way a stamped plate carries one beside the name it belongs to. */
+.rrf-works-no { display: inline-block; margin-left: .22em; font-size: .6em; font-weight: 600; letter-spacing: .02em; opacity: .74; }
 /* ── NOTHING BETWEEN THE WORK AND THE LID ────────────────────────────────────
    There was a caption here — "the book's own painting · 2026" — with a gallery margin under
    it, and the two together held the foot of the page about two lines off the bottom. Both
