@@ -6,6 +6,7 @@ import TicketGaps from './invoice/TicketGaps';
 import InvoiceJobLinks from '@/components/roadrunner/invoice/InvoiceJobLinks';
 import PaymentPack from '@/components/roadrunner/papers/PaymentPack';
 import AskTheBook from './AskTheBook';
+import RememberedCustomers from './invoice/RememberedCustomers';
 import { addPapers } from './papers';
 import { field, label as labelStyle } from './roadrunnerUi';
 import { RR } from '@/components/roadrunner/roadrunnerSurface';
@@ -103,6 +104,9 @@ export default function InvoiceEditor({ draft, onChange, narrow, onNewTicket }) 
 
       {/* Then the ticket itself. */}
       <div style={{ display: 'grid', gap: 16, borderTop: `1px solid ${RR.steel}`, paddingTop: 16 }}>
+        {/* The names already on the book, before the box that asks for one. Tapping fills
+            the blank lines only — the same rule the paper reader keeps. */}
+        <RememberedCustomers draft={draft} onChange={onChange} />
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12 }}>
           <Field name="invoice number" value={draft.invoice_number} onChange={(v) => set({ invoice_number: v })} />
           <Field name="their ref" value={draft.customer_ref} onChange={(v) => set({ customer_ref: v })} placeholder="PO or job no." />
