@@ -66,11 +66,31 @@ import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguag
 // The cab stays lit signal red — it was the one thing on the last pass nobody argued with —
 // and every lamp still burns amber, because amber is the book's own ink.
 //
-// ONE THING TO CHECK WITH A DRIVER'S EYE, and it is written here rather than promised: the
-// wheels. The last pass had the bespoke deep-dish forged truck wheels and a man noticed the
-// car-style ones in a single look before that. A repaint risks them. A wheel is the first
-// thing a man checks, so it gets checked by him and not by me.
-const ART = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/47932cb48bfeb9f8d65880d059899a0f_generated_image.png';
+// ── THE FIFTH PASS: THE HAT AND THE V8 WERE THE THING MAKING IT OLD ─────────
+// Brian, 29 December, twenty minutes after the hat went on: "why feel old cowboy and old scan
+// v8 etc bro why not top of range and coolasfuck bro?"
+//
+// He found the fault faster than I did, and it was two objects, not the drawing. The hat made
+// it a costume, and the V8 grille made it a heritage poster: a 1960s engine architecture and a
+// frontier hat are both things people are nostalgic about, and nostalgia is the exact opposite
+// of the brief this picture has been failing at since the first pass. Stack them and no amount
+// of amber light will save the frame — the eye reads "calendar in a waiting room" before it
+// reads anything else.
+//
+// So both are gone, and what is left is the machine that is actually top of the range now: a
+// smooth electric-era flat front with no grille and no badge at all, a full-width amber light
+// signature where a radiator used to be, camera-mirror stalks instead of glass, side skirts
+// down the chassis, and no exhaust stack. The bar stays because he loves it, but it is the
+// modern fabricated one — gusseted, slotted, four spots on the rail — not chrome tube.
+//
+// And the man stays, without the costume: short hair, plain dark work jacket, alone, one hand
+// on the wheel, red behind him. A working driver at two in the morning is the coolest thing in
+// the frame and he never needed a hat to be it.
+//
+// The wheels are the one thing to keep a driver's eye on, as always. A wheel is the first thing
+// a man checks, and this frame has dark forged hubs rather than the deep-dish bright ones two
+// passes ago. If they read as car wheels to him, the wheels go back and the rest stays.
+const ART = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/0771553fcc956946c0e95022252efea1_generated_image.png';
 
 export default function FrontPainting() {
   const { t } = useRoadrunnerLanguage();
@@ -80,7 +100,7 @@ export default function FrontPainting() {
       src={ART}
       number="RR 003"
       medium="night study"
-      alt={t('A night study: a flat-fronted unit coupled to a tall trailer on an empty motorway, a hand-fabricated welded steel bull bar across the front with four amber spots bolted to its top rail, every other lamp on the machine burning amber, the cab lit signal red with one man alone behind the glass in a worn felt cowboy hat, the wet road returning amber and red.')}
+      alt={t('A night study: a smooth flat-fronted electric-era unit with no grille and no badge, coupled to a low-drag trailer on an empty motorway, a full-width amber light signature across the front above a hand-fabricated steel bull bar carrying four amber spots, camera-mirror stalks instead of glass, every other lamp burning amber, the cab lit signal red with one man alone behind the glass, the wet road returning amber and red.')}
     />
   );
 }
