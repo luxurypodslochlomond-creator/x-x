@@ -5,6 +5,7 @@ import RoadrunnerDeck from '@/components/roadrunner/RoadrunnerDeck';
 import BookMobileActions from '@/components/roadrunner/BookMobileActions';
 import BookSummary from '@/components/roadrunner/BookSummary';
 import BookTickets from '@/components/roadrunner/book/BookTickets';
+import TicketsWaiting from '@/components/roadrunner/book/TicketsWaiting';
 import BookLead from '@/components/roadrunner/BookLead';
 import InvoicePreview from '@/components/roadrunner/InvoicePreview';
 import InvoiceEditor from '@/components/roadrunner/InvoiceEditor';
@@ -461,6 +462,10 @@ export default function AdminRoadrunnerInvoices() {
         ) : (
           <>
             <BookSummary invoices={invoices} narrow={narrow} />
+            {/* ── WHAT IS MISSING, ACROSS THE WHOLE BOOK ──
+                Brian, 29 December: paperwork gets lost. One list of every ticket that cannot
+                go out yet, worst first, so a gap is found here rather than by the customer. */}
+            <TicketsWaiting invoices={invoices} onOpen={open} />
             <BookTickets
               invoices={invoices}
               narrow={narrow}
