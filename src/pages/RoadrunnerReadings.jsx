@@ -9,13 +9,18 @@ import { book } from '@/components/roadrunner/bookStore';
 import ReadingsForm from '@/components/roadrunner/readings/ReadingsForm';
 import ReadingsVerdict from '@/components/roadrunner/readings/ReadingsVerdict';
 import DriversOnTheHours from '@/components/roadrunner/readings/DriversOnTheHours';
+import { fortnightHours, hasLog, logOf, todayKey, weekHours } from '@/components/roadrunner/readings/hoursLog';
 
 // ── THE READINGS ─────────────────────────────────────────────────────────────
 // James's third note, built the only way this book can build it: no tacho feed, no tracker, no
-// location, no office. The man types the three figures off his own tacho and the two dates off
-// his own wagon, and the book does the sums he should not be doing at the wheel — which of the
-// three limits is tightest, what will stop the wagon first, and which jobs on the sheet would be
-// caught if it did.
+// location, no office. The man types one figure — today's driving hours, off his own tacho — and
+// the book does the sums he should not be doing at the wheel: the week and the fortnight added up
+// from the days he has already typed, which of the three limits is tightest, what will stop the
+// wagon first, and which jobs on the sheet would be caught if it did.
+//
+// It used to ask for three figures and two dates, and Brian said on 29 December that it felt
+// cumbersome. It did, because it was asking twice for things it already knew: a week is a sum of
+// days, and the MOT date was already on the wagon in the fleet room.
 //
 // That is surveillance turned on its head and it is not a slogan: every other system pointed at
 // a driver tells somebody else what he has been doing. This one takes his numbers, hands him the
@@ -24,12 +29,30 @@ import DriversOnTheHours from '@/components/roadrunner/readings/DriversOnTheHour
 const typed = (readings) =>
   Boolean(readings && ['today_h', 'week_h', 'fortnight_h', 'inspection_on', 'mot_on'].some((key) => String(readings[key] ?? '').trim()));
 
+// ── THE TWO DATES, READ OFF THE WAGONS ──────────────────────────────────────
+// The inspection and the MOT were fields on this form, so a man kept the same MOT date in
+// two places and had to remember to change both. They live on the wagon now, where the rest
+// of its dates live, and this reads the earliest of each across the fleet — the one that
+// will stop something first.
+const datesOffTheWagons = (vehicles = []) => {
+  const pick = (pattern) =>
+    vehicles
+      .flatMap((vehicle) =>
+        (vehicle.lines || [])
+          .filter((line) => pattern.test(String(line.label || '')) && line.due_on)
+          .map((line) => line.due_on)
+      )
+      .sort()[0] || '';
+  return { inspection: pick(/inspect/i), mot: pick(/\bmot\b/i) };
+};
+
 export default function RoadrunnerReadings() {
   const { t } = useRoadrunnerLanguage();
   const narrow = useNarrow(760);
   const [readings, setReadings] = useState({});
   const [jobs, setJobs] = useState([]);
   const [drivers, setDrivers] = useState([]);
+  const [vehicles, setVehicles] = useState([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState('');
@@ -44,13 +67,34 @@ export default function RoadrunnerReadings() {
     // driver's dates from the fleet room underneath. Nothing is fetched to do it.
     const men = book.RoadrunnerDriver.list({ sort: '-created_date', limit: 200 });
     setDrivers(Array.isArray(men) ? men : men.items || []);
+    // The wagons, for the two dates this room used to ask for twice.
+    const wagons = book.RoadrunnerVehicle.list({ sort: 'reg' });
+    setVehicles(Array.isArray(wagons) ? wagons : wagons.items || []);
     setLoading(false);
   }, []);
+
+  // ── WHAT THE PAGE ACTUALLY READS ────────────────────────────────────────────
+  // One typed figure a day, and everything else worked out: the week and the fortnight are
+  // sums of the days in the log, and the two wagon dates come off the wagons. The verdict
+  // underneath is handed the same five keys it always was, so nothing about the reading
+  // changed — only how much of it a man has to type.
+  const log = logOf(readings);
+  const fleet = datesOffTheWagons(vehicles);
+  const summed = hasLog(log);
+  const shown = {
+    ...readings,
+    today_h: log[todayKey()] ?? readings.today_h ?? '',
+    week_h: summed ? weekHours(log) : readings.week_h,
+    fortnight_h: summed ? fortnightHours(log) : readings.fortnight_h,
+    inspection_on: fleet.inspection || readings.inspection_on || '',
+    mot_on: fleet.mot || readings.mot_on || '',
+  };
 
   const save = async () => {
     setSaving(true);
     try {
-      setReadings(book.RoadrunnerReadings.save(readings));
+      const kept = book.RoadrunnerReadings.save({ ...readings, log, today_h: shown.today_h });
+      setReadings(kept);
       setNotice('kept on this phone, and nowhere else.');
     } finally {
       setSaving(false);
@@ -64,21 +108,21 @@ export default function RoadrunnerReadings() {
           Mark={PlateMark}
           tone="cab"
           title="hours"
-          standfirst="The numbers off your tacho, the dates off your wagon and your drivers' dates, added up, so you can see what will stop you first."
+          standfirst="Today's hours, the dates off your wagons and your drivers' dates, added up, so you can see what will stop you first."
         />
 
         {loading ? (
           <div style={{ ...label, padding: '40px 0' }}>{t('loading the readings…')}</div>
         ) : (
           <>
-            {typed(readings) ? (
+            {typed(shown) ? (
               <div style={{ marginBottom: 26 }}>
-                <ReadingsVerdict readings={readings} jobs={jobs} narrow={narrow} />
+                <ReadingsVerdict readings={shown} jobs={jobs} narrow={narrow} />
               </div>
             ) : (
               <div style={{ marginBottom: 26 }}>
-                <div style={{ fontFamily: condensed, fontSize: narrow ? 20 : 22, fontWeight: 800, lineHeight: 1.3, maxWidth: '24ch' }}>
-                  {t('the book cannot read a tacho. type the numbers and it will do the rest.')}
+                <div style={{ fontFamily: condensed, fontSize: narrow ? 20 : 22, fontWeight: 800, lineHeight: 1.3, maxWidth: '26ch' }}>
+                  {t('the book cannot read a tacho. type today, and the week adds itself up.')}
                 </div>
               </div>
             )}
@@ -89,7 +133,14 @@ export default function RoadrunnerReadings() {
               </div>
             ) : null}
 
-            <ReadingsForm readings={readings} onChange={setReadings} onSave={save} saving={saving} />
+            <ReadingsForm
+              readings={shown}
+              log={log}
+              onLog={(next) => setReadings({ ...readings, log: next })}
+              onSave={save}
+              saving={saving}
+              narrow={narrow}
+            />
 
             <DriversOnTheHours drivers={drivers} />
           </>
