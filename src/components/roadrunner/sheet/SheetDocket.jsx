@@ -9,7 +9,7 @@ import { dayOf, jobStage } from '@/components/roadrunner/jobs/jobTraffic';
 // disagree with the list underneath it.
 const FILL = { running: 0, pod: 34, invoiced: 67, paid: 100 };
 
-export default function SheetDocket({ job, onOpen }) {
+export default function SheetDocket({ job, onOpen, invoice }) {
   const { t } = useRoadrunnerLanguage();
   const stage = jobStage(job);
 
@@ -42,6 +42,11 @@ export default function SheetDocket({ job, onOpen }) {
         <span className="rr-docket-fill" style={{ width: `${FILL[stage.key] ?? 0}%` }} />
       </span>
       <span className="rr-docket-state">{t(stage.word)}</span>
+      {/* The ticket that bills this job, where one has been raised. The job knows which
+          invoice it went out on, so nobody has to go looking through the book for it. */}
+      {invoice ? (
+        <span className="rr-docket-invoice">{t('on {number}', { number: invoice.invoice_number })}</span>
+      ) : null}
     </button>
   );
 }

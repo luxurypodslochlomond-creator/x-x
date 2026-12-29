@@ -2,12 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import SheetHead from '@/components/roadrunner/sheet/SheetHead';
 import SheetDocket from '@/components/roadrunner/sheet/SheetDocket';
-import SheetCounts from '@/components/roadrunner/sheet/SheetCounts';
-import SheetStopped from '@/components/roadrunner/sheet/SheetStopped';
+import SheetBlock from '@/components/roadrunner/sheet/SheetBlock';
+import { invoiceByJob } from '@/components/roadrunner/sheet/whatsBlocking';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import { book } from '@/components/roadrunner/bookStore';
 import { listPodIds } from '@/components/roadrunner/podStore';
-import { byDriver, countStages, nextJobNumber } from '@/components/roadrunner/jobs/jobTraffic';
+import { nextJobNumber } from '@/components/roadrunner/jobs/jobTraffic';
 import JobSheetEditor from '@/components/roadrunner/jobs/JobSheetEditor';
 import TakeInJob from '@/components/roadrunner/jobs/TakeInJob';
 import VoiceNotes from '@/components/roadrunner/VoiceNotes';
@@ -48,12 +48,21 @@ export default function RoadrunnerJobs() {
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState('');
   const [confirming, setConfirming] = useState(false);
+  // The other shelves on the same phone: the tickets that bill the work, the wagons and the
+  // men. Read here so the sheet can join a job to all three without anything being typed
+  // twice — see whatsBlocking.js for what the join is and is not allowed to say.
+  const [shelves, setShelves] = useState({ invoices: [], vehicles: [], drivers: [] });
 
   const load = async () => {
     const page = await book.RoadrunnerJob.list({ sort: '-created_date', limit: 300 });
     setJobs(Array.isArray(page) ? page : page.items || []);
     // Keys only — never a signature, never the pixels. See listPodIds() in podStore.js.
     setPodIds(await listPodIds().catch(() => null));
+    setShelves({
+      invoices: book.RoadrunnerInvoice.list(),
+      vehicles: book.RoadrunnerVehicle.list(),
+      drivers: book.RoadrunnerDriver.list(),
+    });
   };
 
   useEffect(() => {
@@ -155,11 +164,9 @@ export default function RoadrunnerJobs() {
     if (search) navigate('/roadrunner/jobs', { replace: true });
   };
 
-  const counts = countStages(jobs);
-  const hands = byDriver(jobs);
-  // One line per hand, only when a name has actually been typed on a job. A one-truck book
-  // keeps the three figures it has always had and nothing else appears.
-  const crew = hands.some((row) => row.name) ? hands : [];
+  // The ticket that bills each job, found by the job number its own lines carry. It is the one
+  // join between the sheet and the book, and it needs nothing typed twice.
+  const carried = invoiceByJob(shelves.invoices);
 
   return (
     <div className="rr-sheet">
@@ -225,27 +232,48 @@ export default function RoadrunnerJobs() {
 
             {loading ? (
               <div className="rr-sheet-sub"><span>{t('loading the sheet…')}</span></div>
-            ) : jobs.length ? (
+            ) : (
               <>
-                <SheetCounts counts={counts} crew={crew} />
+                {/* ── ONE READING, NOT TWO ────────────────────────────────────────
+                    There were three figures in a row and then a list of the stopped
+                    papers underneath: a count, and then the names. Two blocks saying
+                    one thing in two languages, which is why the light read as a
+                    dashboard and the list read as a complaint.
 
-                {/* Where every unpaid paper has stopped, and for how long. Read off the
-                    ticks above and the photographs on this phone — it holds no facts of
-                    its own. */}
-                {podIds ? <SheetStopped jobs={jobs} podIds={podIds} onOpen={open} /> : null}
+                    There is one queue now, and the light is the order it is read in —
+                    no paper at all first, money out and waiting last. Every line is
+                    joined to the wagon, the hand, the days it has been stuck and the
+                    ticket that bills it, all read off this phone and nothing invented. */}
+                <SheetBlock
+                  jobs={jobs}
+                  podIds={podIds}
+                  invoices={shelves.invoices}
+                  vehicles={shelves.vehicles}
+                  drivers={shelves.drivers}
+                  onOpen={open}
+                />
 
-                <div className="rr-sheet-sub">
-                  <span>{t('the sheet')}</span>
-                  <span>{jobs.length}</span>
-                </div>
+                {jobs.length ? (
+                  <>
+                    <div className="rr-sheet-sub">
+                      <span>{t('the sheet')}</span>
+                      <span>{jobs.length}</span>
+                    </div>
 
-                <div className="rr-dockets">
-                  {jobs.map((job) => (
-                    <SheetDocket key={job.id} job={job} onOpen={open} />
-                  ))}
-                </div>
+                    <div className="rr-dockets">
+                      {jobs.map((job) => (
+                        <SheetDocket
+                          key={job.id}
+                          job={job}
+                          invoice={carried.get(String(job.job_no || '').trim()) || null}
+                          onOpen={open}
+                        />
+                      ))}
+                    </div>
+                  </>
+                ) : null}
               </>
-            ) : null}
+            )}
           </>
         )}
       </div>

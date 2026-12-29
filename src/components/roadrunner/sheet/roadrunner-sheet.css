@@ -171,6 +171,28 @@
 .rr-index-foot { display: flex; align-items: center; flex-wrap: wrap; gap: .2rem 1.3rem; padding-top: .9rem; }
 .rr-index-foot a { display: inline-flex; align-items: center; min-height: 44px; color: rgb(var(--record-ink) / .7); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .58rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
 
+/* ── THE QUEUE ───────────────────────────────────────────────────────────────
+   What is holding the money, in the order it is costing it, with every line joined to
+   the wagon, the hand and the ticket that bills it. One reading instead of a tally and
+   a list. The bar down the left is the state; the group heading is the same state said
+   in words. Nothing glows, because a light that glows is a dashboard, and this is a
+   list of jobs a man is going to fix before breakfast. */
+.rr-queue { margin: 1.15rem 0 1.5rem; }
+.rr-queue-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-bottom: .45rem; border-bottom: 2px solid rgb(var(--record-ink)); }
+.rr-queue-head span { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .58rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: rgb(var(--record-ink) / .55); }
+.rr-queue-clear { display: flex; align-items: stretch; gap: .7rem; padding: .7rem 0 .2rem; }
+.rr-queue-clear > span:last-child { font-size: .88rem; line-height: 1.5; color: rgb(var(--record-ink) / .7); }
+.rr-queue-group { margin-top: .95rem; }
+.rr-queue-group-head { display: flex; align-items: baseline; justify-content: space-between; gap: .8rem; padding-bottom: .3rem; border-bottom: 1px solid rgb(var(--record-ink) / .16); }
+.rr-queue-group-head span:first-child { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .56rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.rr-queue-group-head span:last-child { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .58rem; font-weight: 700; color: rgb(var(--record-ink) / .45); }
+.rr-queue-row { display: grid; grid-template-columns: 3px minmax(0, 1fr) auto; gap: .75rem; align-items: stretch; width: 100%; padding: .6rem 0; border: 0; border-bottom: 1px solid rgb(var(--record-ink) / .1); border-radius: 0; background: none; text-align: left; color: inherit; cursor: pointer; font-family: inherit; }
+.rr-queue-row:active { background: rgb(var(--record-ink) / .04); }
+.rr-queue-bar { width: 3px; background: currentColor; }
+.rr-queue-chain { display: block; margin-top: .3rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .56rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgb(var(--record-ink) / .45); }
+.rr-queue-invoice { display: block; margin-top: .15rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .56rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgb(var(--record-ink) / .72); }
+.rr-docket-invoice { display: block; margin-top: .25rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .56rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgb(var(--record-ink) / .68); }
+
 @keyframes rr-index-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
