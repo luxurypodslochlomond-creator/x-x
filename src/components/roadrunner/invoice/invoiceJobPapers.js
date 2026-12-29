@@ -11,5 +11,5 @@ export async function copyJobPod(job) {
   const file = new File([held.blob], name, { type: held.blob.type || 'application/octet-stream' });
   const { file_uri } = await base44.integrations.Core.UploadPrivateFile({ file });
   if (!file_uri) throw new Error('The private copy did not finish. Please try again.');
-  return { name, file_uri, kind: 'POD', source_job_id: job.id, job_no: job.job_no || '', source_saved_at: held.saved_at || '', taken_on: held.saved_at || '', added_on: new Date().toISOString() };
+  return { name, file_uri, kind: 'POD', source_job_id: job.id, job_no: job.job_no || '', source_saved_at: held.saved_at || '', taken_on: held.saved_at || '', added_on: new Date().toISOString(), signed_by: job.pod_signed_by || '' };
 }

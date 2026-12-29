@@ -84,12 +84,22 @@ export async function pictureFaults(file) {
 
 // ── AND THE FIELDS THAT MAKE A PAPER EVIDENCE ───────────────────────────────
 // A signature with no load number on it is a photograph of a signature: the office cannot
-// match it to a ticket, and the customer cannot match it to a job. These are the two things
-// on the job itself that the paper has to name, and the driver is told before he leaves the
+// match it to a ticket, and the customer cannot match it to a job. These are the things on
+// the job itself that the paper has to name, and the driver is told before he leaves the
 // gate rather than after the invoice comes back.
+//
+// ── AND THE TWO THAT WERE QUIETLY MISSING ───────────────────────────────────
+// Brian, 29 December: "some info on POD etc sometimes missing so need to make sure it's all
+// there". He was right, and the two that went missing were the two that get argued about:
+// where the load actually went, and the name of the man who signed for it. A signature with
+// no name beside it is a scrawl, and a paper with no place on it cannot be shown to be for
+// that drop — so both are named here, at the gate, while the man who took it is still there.
+// Nothing is blocked: a fault is a sentence he can read, not a door that shuts.
 export const jobPaperFaults = (job) => {
   const faults = [];
   if (!String(job?.job_no || '').trim()) faults.push('no job number on this load — the paper cannot be matched to it');
   if (!String(job?.customer || '').trim()) faults.push('no customer named on this load — nobody to bill the paper to');
+  if (!String(job?.to || '').trim()) faults.push('no place on this load — the paper does not say where it went');
+  if (!String(job?.pod_signed_by || '').trim()) faults.push('no name of who signed for it — write the name that is on the paper');
   return faults;
 };

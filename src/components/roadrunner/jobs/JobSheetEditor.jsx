@@ -260,6 +260,7 @@ export default function JobSheetEditor({ draft, onChange, onSave, onBack, onDele
           onChange(next);
           if (!await onSave(next)) throw new Error('The picture is kept, but the job did not save. Save the job again.');
         }}
+        onSigned={(name) => set('pod_signed_by', name)}
         onCleared={async () => {
           // ── A PAPER TAKEN OFF IS STILL A FACT ────────────────────────────────
           // This used to wipe the pod and the tick and leave nothing behind, so a job that had

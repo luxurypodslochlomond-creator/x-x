@@ -20,7 +20,7 @@ import { pictureFaults, jobPaperFaults } from '@/components/roadrunner/pod/pictu
 // Taking the picture ticks "POD returned" on the job, because that is what has happened. Taking
 // it off unticks it, because a lamp that says POD is in when the POD is not there is worse
 // than no lamp at all.
-export default function PodCapture({ jobId, job, pod, onCaptured, onCleared }) {
+export default function PodCapture({ jobId, job, pod, onCaptured, onCleared, onSigned }) {
   const { t } = useRoadrunnerLanguage();
   const inputRef = useRef(null);
   const [thumb, setThumb] = useState('');
@@ -135,6 +135,33 @@ export default function PodCapture({ jobId, job, pod, onCaptured, onCleared }) {
               ))}
             </div>
           ) : null}
+
+          {/* ── WHO SIGNED FOR IT ─────────────────────────────────────────────────
+              The one fact on a POD that a picture cannot supply and a machine cannot read:
+              the name of the hand that signed. It went missing because nothing ever asked,
+              and a scrawl with no name beside it is a paper a customer can shrug at. It is
+              typed here, at the gate, beside the photograph — and the check underneath says
+              so plainly while it is still empty. */}
+          <label style={{ display: 'block', marginTop: 12 }}>
+            <span style={{ ...label, display: 'block', marginBottom: 6 }}>{t('who signed for it')}</span>
+            <input
+              type="text"
+              value={job?.pod_signed_by || ''}
+              onChange={(event) => onSigned?.(event.target.value)}
+              placeholder={t('the name on the paper')}
+              autoComplete="off"
+              style={{
+                width: '100%',
+                background: 'transparent',
+                border: 'none',
+                borderBottom: `1px solid ${RR.steel}`,
+                padding: '7px 2px',
+                color: RR.bone,
+                fontSize: 16,
+                outline: 'none',
+              }}
+            />
+          </label>
 
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: thumb ? 10 : 0 }}>
             <SignButton tone="lit" onClick={() => inputRef.current?.click()} disabled={busy}>

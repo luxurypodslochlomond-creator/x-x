@@ -331,6 +331,22 @@ export default function InvoiceDocuments({ documents, onChange, invoice, jobs = 
                       {shortDate(doc.taken_on || doc.added_on)}
                     </span>
                   ) : null}
+                  {/* ── WHO SIGNED IT, ON THE ROW ─────────────────────────────────
+                      The name travels with the paper from the gate, so the office can see
+                      who took the load in without opening the picture — and a paper that
+                      came across with no name on it says so, in the record's own red, rather
+                      than looking as complete as the one beside it. */}
+                  {doc.kind === 'POD' ? (
+                    doc.signed_by ? (
+                      <span style={{ fontFamily: mono, fontSize: 9.5, letterSpacing: '0.1em', textTransform: 'uppercase', color: RR.muted }}>
+                        {t('signed')} · {doc.signed_by}
+                      </span>
+                    ) : (
+                      <span style={{ fontFamily: mono, fontSize: 9.5, letterSpacing: '0.1em', textTransform: 'uppercase', color: RR.signRed }}>
+                        {t('no name on it')}
+                      </span>
+                    )
+                  ) : null}
                   <button
                     type="button"
                     onClick={() => setHelpFor(helpFor === doc ? null : doc)}

@@ -39,6 +39,15 @@ const words = [
   // filled in by the rail; these are the words around it.
   '{count} open jobs', '{count} tickets not paid', '{count} papers owed', '{count} dates due',
   '{count} things need you',
+  // ── WHAT A PAPER HAS TO CARRY ──
+  // The facts on the POD that a photograph cannot supply. Said at the gate, in the driver's
+  // own words, while the man who signed it is still standing there.
+  'who signed for it', 'the name on the paper',
+  'no job number on this load — the paper cannot be matched to it',
+  'no customer named on this load — nobody to bill the paper to',
+  'no place on this load — the paper does not say where it went',
+  'no name of who signed for it — write the name that is on the paper',
+  'signed', 'no name on it',
   'From jobs and invoices on this phone. Tap a stage to open its records.',
   'No work recorded on this phone yet.', 'Open jobs to begin',
   'Ask your book.', 'Speak', 'Listening…', 'Reading the book…', 'Reading…', 'Example questions',
