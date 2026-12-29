@@ -102,6 +102,7 @@ export default function RoadrunnerDigestion() {
             <WindscreenAhead
               next={reading.next}
               rest={reading.lines.slice(1)}
+              rule={reading.rule}
               clear={{
                 headline: reading.headline,
                 detail: empty

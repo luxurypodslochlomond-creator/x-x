@@ -151,6 +151,15 @@
   color: rgb(var(--record-muted));
 }
 
+/* Why the top line is the top line: the room's own order, printed rather than felt. */
+.rrws-rule {
+  margin: 14px 0 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: rgb(var(--record-muted));
+  max-width: 52ch;
+}
+
 /* The horizon: the edge of the glass, and the only rule on the page that is a signal. */
 .rrws-horizon {
   display: block;

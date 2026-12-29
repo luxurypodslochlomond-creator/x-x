@@ -1,46 +1,33 @@
 import React from 'react';
-import { RR } from '@/components/roadrunner/roadrunnerBrand';
-import { LAMP, jobStage } from '@/components/roadrunner/jobs/jobTraffic';
-import LampLens from '@/components/roadrunner/LampLens';
+import { jobStage } from '@/components/roadrunner/jobs/jobTraffic';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
-// ── THREE LAMPS, THE WAY THE SHEET HAS THREE TICKS ───────────────────────────
-// POD RETURNED · INVOICE SENT · INVOICE PAID. On the list they are small and read-only; in the
-// editor they are tapped, because a driver finishing a job is standing at the back of a trailer
-// with one hand free, and a tick he can light with a thumb is the whole of what this needs.
+// ── THREE TICKS, WRITTEN AS TICKS ────────────────────────────────────────────
+// POD RETURNED · INVOICE SENT · INVOICE PAID. They used to be drawn as three lenses lit in
+// three colours, which is a traffic light on every job in the book — somebody else's verdict
+// on a man's own paperwork. A tick is what the sheet has always had, so a tick is what this is
+// now: three boxes a thumb can hit, and the state of the job said in one plain sentence.
 const FLAGS = [
-  { key: 'pod_returned', lamp: RR.amber, word: 'POD' },
-  { key: 'invoice_sent', lamp: RR.amber, word: 'invoice' },
-  { key: 'invoice_paid', lamp: '#5FB894', word: 'paid' },
+  { key: 'pod_returned', word: 'POD returned' },
+  { key: 'invoice_sent', word: 'Invoice sent' },
+  { key: 'invoice_paid', word: 'Payment received' },
 ];
-
-// The pale centre of each face. One map, so a lamp in a list burns exactly the way the same
-// lamp burns on the dash — see LampLens for why that matters.
-const CORE = { amber: '#FFF3D2', green: '#DFFFF3', red: '#FFD9CE', off: '#F5F2EA' };
-
-export function Lamp({ lamp = 'off', size = 8, glow = true }) {
-  const colour = LAMP[lamp] || LAMP.off;
-  return (
-    <LampLens
-      ink={colour}
-      core={CORE[lamp] || CORE.off}
-      lit={lamp !== 'off' && glow !== false}
-      size={size}
-      halo={`${colour}44`}
-    />
-  );
-}
 
 export default function JobLamps({ job = {}, onToggle }) {
   const { t } = useRoadrunnerLanguage();
+
   if (!onToggle) return <span className="rr-job-state">{t(jobStage(job).word)}</span>;
-  const wording = { pod_returned: 'POD returned', invoice_sent: 'Invoice sent', invoice_paid: 'Payment received' };
+
   return (
     <div className="rr-job-checks">
-      {FLAGS.map(({ key }) => (
+      {FLAGS.map(({ key, word }) => (
         <label className="rr-job-check" key={key}>
-          <input type="checkbox" checked={Boolean(job[key])} onChange={(event) => onToggle(key, event.target.checked)} />
-          <span>{t(wording[key])}</span>
+          <input
+            type="checkbox"
+            checked={Boolean(job[key])}
+            onChange={(event) => onToggle(key, event.target.checked)}
+          />
+          <span>{t(word)}</span>
         </label>
       ))}
     </div>

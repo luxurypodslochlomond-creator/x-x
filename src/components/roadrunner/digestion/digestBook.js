@@ -2,6 +2,7 @@ import { papersStopped, STOP_WORDS } from '@/components/roadrunner/jobs/nothingM
 import { dateWords, dayWords } from '@/components/roadrunner/trucks/vehicleLamps';
 import { licenceSoon } from '@/components/roadrunner/sheet/whatsBlocking';
 import { drivingLines, tightest } from '@/components/roadrunner/readings/readingsMaths';
+import digestChecks from '@/components/roadrunner/digestion/digestChecks';
 
 // ── THE DIGESTION ────────────────────────────────────────────────────────────
 // Brian, 27 December: "make more coolasfuck intelligent for right reasons, no fucking about, no
@@ -195,6 +196,14 @@ export const digestBook = ({ jobs = [], invoices = [], vehicles = [], drivers = 
     );
   }
 
+  // ── THE TRICKS IT WAS STILL MISSING ──────────────────────────────────────
+  // Money past its date, a sheet and a book that disagree, a ticket with nothing to pay
+  // against, a motor or a man with no dates at all, hours typed a fortnight ago. Same rule as
+  // everything above: arithmetic on records that already exist, with the working printed.
+  digestChecks({ jobs, invoices, vehicles, drivers, readings }).forEach((entry) => {
+    lines.push(line(entry.key, entry.weight, entry.tone, entry.what, entry.detail, entry.to));
+  });
+
   const sorted = lines.sort((a, b) => a.weight - b.weight);
 
   // ── THE ONE NEXT THING ───────────────────────────────────────────────────
@@ -218,6 +227,9 @@ export const digestBook = ({ jobs = [], invoices = [], vehicles = [], drivers = 
     lines: sorted,
     next,
     read,
+    // The order is a rule, not a feeling, and the page prints it so a man can see why the top
+    // line is the top line.
+    rule: 'money past its date comes first, then money out, then a paper that has stopped, then a date that takes a motor or a man off the road, then the hours.',
     square: sorted.length === 0,
     headline: sorted.length
       ? sorted[0].what

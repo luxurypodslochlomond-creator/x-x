@@ -16,7 +16,7 @@ import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguag
    the book somebody else is waiting for). This does not second-guess that rule. It just
    stops the whole reading looking like a list of equal paragraphs, which is what made a
    page of true things read like a page of nothing. */
-export default function WindscreenAhead({ next, rest = [], clear = null }) {
+export default function WindscreenAhead({ next, rest = [], clear = null, rule = '' }) {
   const { t } = useRoadrunnerLanguage();
 
   return (
@@ -58,6 +58,7 @@ export default function WindscreenAhead({ next, rest = [], clear = null }) {
         </ol>
       ) : null}
 
+      {rule ? <p className="rrws-rule">{t('In this order:')} {t(rule)}</p> : null}
       <span className="rrws-horizon" aria-hidden="true" />
     </section>
   );
