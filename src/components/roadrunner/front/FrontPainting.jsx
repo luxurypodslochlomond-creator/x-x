@@ -148,7 +148,26 @@ import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguag
 // is painted from the tarmac: three-quarter front, low enough that the cab leans over the
 // viewer, twin rear drive axles under it, thick sidewalls, a stone-chipped fabricated bar,
 // and the whole mass of it filling the glass rather than floating in it.
-const ART = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/cb00eab615d677e8fe601ae4bf252714_generated_image.png';
+// ── THE NINTH PASS: THE MACHINE COMES AT YOU, NOT ACROSS YOU ────────────────
+// Brian, 29 December: "roadrunner front page the truck side ways bro and is shit… it was better
+// last night bro". He was right, and the fault was the angle rather than the paint. The eighth
+// pass was painted from low at road level but the machine ended up broadside in the frame — cab
+// to one side, trailer trailing away — so the front door of a haulage book opened on a lorry
+// going past it rather than one arriving. A three-quarter that drifts becomes a side view, and a
+// side view of a tractor unit is a photograph in a depot brochure.
+//
+// So the machine is dead ahead now: head-on, slightly from below, filling the centre of the
+// frame and coming at the reader down the empty motorway. It is also a wider canvas (16:9
+// against the last pass's 3:2), which matters because the plate is a wide window — the old one
+// was being cropped top and bottom to fit and losing a quarter of itself on the way.
+//
+// Two things were painted out on the way and must not come back. The maker's badge: the painter
+// put DAF and XF on the grille, and roadrunnerPainting.js has the rule in his own words — a
+// maker's name on the metal is somebody else's property the moment this is sold. And the
+// signature in the corner: this record cannot print a false credit on its own wall. The grille
+// is blank, the corner is road, and the only lettering in the frame is his own name on his own
+// trailer, ROADRUNNER 19.
+const ART = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/260f23e582abbc8e91b77025c409f1a5_generated_image.png';
 
 export default function FrontPainting() {
   const { t } = useRoadrunnerLanguage();
@@ -158,7 +177,7 @@ export default function FrontPainting() {
       src={ART}
       number="RR 003"
       medium="night study"
-      alt={t('A night study, seen from low at road level: a heavy flat-fronted unit with a highline roof, five amber lamps across the visor and a brow of amber markers above the screen, a stone-chipped fabricated steel bull bar carrying amber spot lamps, twin rear drive axles on thick tyres, markers down both flanks, its trailer lettered ROADRUNNER 19 along the upper flank, on an empty motorway under a full moon and one pale mountain range, the cab lit signal red and empty with the driver\u2019s seat left for whoever takes it, the wet road returning amber and red.')}
+      alt={t('A night study, seen head-on from road level: a heavy flat-fronted unit with a highline roof coming straight towards the reader down an empty motorway, amber lamps across the visor and a brow of amber markers above the screen, a stone-chipped fabricated steel bull bar carrying amber spot lamps, a blank grille with no badge, its trailer lettered ROADRUNNER 19 along the upper flank, a full moon and one pale mountain range behind it, the cab lit signal red and empty with the driver\u2019s seat left for whoever takes it, the wet road returning amber and red.')}
     />
   );
 }

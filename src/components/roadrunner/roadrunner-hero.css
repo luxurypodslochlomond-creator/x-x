@@ -25,12 +25,16 @@
      centre in the painting, so the window is pulled down towards it. */
   object-position: center 58%;
   /* ── THE PAINTER SIGNS HIS WORK, AND THE FRAME CROPS IT ──────────────────────
-     The night study comes back from the painter with a small signature in the bottom right
-     corner, every time it is painted. This record cannot print a false credit on its own
-     wall — the same rule the yard painting already lives under (roadrunner-painted.css) —
-     and painting it out is a lie with a brush. So the frame crops it: a hair of scale, clipped
-     by the frame that was already overflow:hidden, and the mark falls outside the window.
-     Six per cent is invisible on a painting and enough to lose a corner. */
+     The night study used to come back from the painter with a small signature in the bottom
+     right corner, every time it was painted. This record cannot print a false credit on its own
+     wall — the same rule the yard painting already lives under (roadrunner-painted.css) — and
+     painting it out is a lie with a brush. So the frame crops it: a hair of scale, clipped by
+     the frame that was already overflow:hidden, and the mark falls outside the window. Six per
+     cent is invisible on a painting and enough to lose a corner.
+     The ninth pass was painted without a signature in the corner at all, so there is nothing
+     left to hide; the scale stays because the next repaint may bring the mark back, and a
+     frame that has to be re-argued every time is worse than a frame that is simply a hair
+     tight. */
   transform: scale(1.06);
   transform-origin: center 58%;
 }
