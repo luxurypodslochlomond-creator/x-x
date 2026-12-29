@@ -464,3 +464,15 @@
   .rrw-head { color: #000; font-size: 20pt; }
   .rrw-line { color: #000; font-size: 10pt; }
 }
+/* ── THE ONE THING THAT MOVES ─────────────────────────────────────────────────
+   The rail on a job has three segments and exactly one of them breathes: the one that is
+   waiting on him. That is the whole animation policy of this product — if something is not
+   owed, nothing moves — and it is why the last segment stops dead the moment the money
+   lands. Opacity only, on a 3px bar, so the compositor does the work and no page repaints.
+   Anyone who has told their device that movement makes them ill already gets a still rail
+   from the global reduced-motion rule in index.css. */
+@keyframes rr-trace-wait {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.75; }
+}
+.rr-trace-wait { animation: rr-trace-wait 3.6s ease-in-out infinite; }

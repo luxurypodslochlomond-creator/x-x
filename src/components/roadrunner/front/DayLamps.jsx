@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import useWorkRecord from '@/components/roadrunner/front/useWorkRecord';
 import { RR } from '@/components/roadrunner/roadrunnerSurface';
 import { condensed, mono } from '@/components/roadrunner/roadrunnerUi';
+import QueueTally from '@/components/roadrunner/front/QueueTally';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
 // ── THREE LAMPS, AND EVERY ONE OF THEM IS HIS OWN ─────────────────────────────
@@ -24,9 +25,9 @@ export default function DayLamps() {
   const read = useWorkRecord();
 
   const rows = [
-    { key: 'paper', to: '/roadrunner/jobs', lamp: RR.signRed, label: t('waiting on a paper') },
-    { key: 'price', to: '/roadrunner/book', lamp: RR.amber, label: t('waiting on a price') },
-    { key: 'money', to: '/roadrunner/book', lamp: '#5FB894', label: t('waiting on the money') },
+    { key: 'paper', to: '/roadrunner/jobs', tone: 'red', label: t('waiting on a paper') },
+    { key: 'price', to: '/roadrunner/book', tone: 'amber', label: t('waiting on a price') },
+    { key: 'money', to: '/roadrunner/book', tone: 'green', label: t('waiting on the money') },
   ];
 
   return (
@@ -48,18 +49,7 @@ export default function DayLamps() {
               color: RR.ink,
             }}
           >
-            <span
-              aria-hidden="true"
-              style={{
-                width: 9,
-                height: 9,
-                borderRadius: '50%',
-                flexShrink: 0,
-                background: count === null ? 'transparent' : count ? row.lamp : 'rgba(20,18,16,0.14)',
-                border: `1px solid ${count ? row.lamp : RR.hair}`,
-                boxShadow: count ? `0 0 0 3px ${row.lamp}1f` : 'none',
-              }}
-            />
+            <QueueTally count={count} tone={row.tone} />
             <span style={{ flex: 1, minWidth: 0 }}>
               <span style={{ display: 'block', fontFamily: condensed, fontSize: 17, fontWeight: 800, letterSpacing: '0.01em', textTransform: 'uppercase' }}>
                 {row.label}

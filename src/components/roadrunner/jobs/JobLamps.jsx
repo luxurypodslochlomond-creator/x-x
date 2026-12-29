@@ -2,8 +2,9 @@ import React from 'react';
 import { RR } from '@/components/roadrunner/roadrunnerBrand';
 import { RR as screen } from '@/components/roadrunner/roadrunnerSurface';
 import { condensed, mono } from '@/components/roadrunner/roadrunnerUi';
-import { LAMP } from '@/components/roadrunner/jobs/jobTraffic';
+import { LAMP, jobStage } from '@/components/roadrunner/jobs/jobTraffic';
 import LampLens from '@/components/roadrunner/LampLens';
+import StageTrace from '@/components/roadrunner/StageTrace';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
 // ── THREE LAMPS, THE WAY THE SHEET HAS THREE TICKS ───────────────────────────
@@ -36,25 +37,24 @@ export function Lamp({ lamp = 'off', size = 8, glow = true }) {
 export default function JobLamps({ job = {}, onToggle }) {
   const { t } = useRoadrunnerLanguage();
 
+  // Read-only: the rail, and the one word for the stage it has reached. Three bulbs and
+  // three words per row was a traffic light bolted to every job on the sheet.
   if (!onToggle) {
+    const stage = jobStage(job);
     return (
-      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 9, flexWrap: 'wrap' }}>
-        {FLAGS.map((flag) => (
-          <span key={flag.key} style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-            <Lamp lamp={job[flag.key] ? (flag.key === 'invoice_paid' ? 'green' : 'amber') : 'off'} size={6} />
-            <span
-              style={{
-                fontFamily: mono,
-                fontSize: 8.5,
-                letterSpacing: '0.13em',
-                textTransform: 'uppercase',
-                color: job[flag.key] ? screen.dim : screen.faint,
-              }}
-            >
-              {t(flag.word)}
-            </span>
-          </span>
-        ))}
+      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+        <StageTrace stage={stage.key} width={30} height={2.5} />
+        <span
+          style={{
+            fontFamily: mono,
+            fontSize: 8.5,
+            letterSpacing: '0.13em',
+            textTransform: 'uppercase',
+            color: screen.faint,
+          }}
+        >
+          {t(stage.word)}
+        </span>
       </span>
     );
   }
@@ -89,7 +89,19 @@ export default function JobLamps({ job = {}, onToggle }) {
               boxShadow: on ? `0 0 12px ${flag.lamp}44` : 'none',
             }}
           >
-            <Lamp lamp={on ? (flag.key === 'invoice_paid' ? 'green' : 'amber') : 'off'} size={9} />
+            {/* A notch, not a bulb: the same mark the rail is made of, so a tick a thumb
+                lights and a segment on a row are recognisably the same material. */}
+            <span
+              aria-hidden="true"
+              style={{
+                width: 9,
+                height: 9,
+                borderRadius: 2,
+                flexShrink: 0,
+                background: on ? flag.lamp : 'transparent',
+                border: `1.5px solid ${on ? flag.lamp : screen.steel}`,
+              }}
+            />
             {t(flag.word)}
           </button>
         );

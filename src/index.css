@@ -254,6 +254,14 @@ button:focus-visible {
     --rr-ui-good-muted: 95 184 148;
     --rr-ui-blue: 127 176 232;
     --rr-ui-stop: 255 90 78;
+    /* ── THE RAIL'S THREE INKS ────────────────────────────────────────────────────
+       A job is read as a length of road now, not as three bulbs in a box, so the colour
+       sits on a segment rather than in a lens. Declared here with the rest of the product's
+       screen palette so the paper handset gets its own darker set below: a 3px line in
+       #FFB020 on cream is decoration, and this is a signal. */
+    --rr-trace-red: 255 90 78;
+    --rr-trace-amber: 255 176 32;
+    --rr-trace-green: 95 184 148;
     --rr-ui-warning: 255 176 32;
     --rr-ui-on-accent: 18 19 15;
     --font-roadrunner-display: 'Roadrunner Western', Rockwell, Georgia, serif;
@@ -438,6 +446,14 @@ button:focus-visible {
     --rr-ui-good-muted: 95 184 148;
     --rr-ui-blue: 127 176 232;
     --rr-ui-stop: 255 90 78;
+    /* ── THE RAIL'S THREE INKS ────────────────────────────────────────────────────
+       A job is read as a length of road now, not as three bulbs in a box, so the colour
+       sits on a segment rather than in a lens. Declared here with the rest of the product's
+       screen palette so the paper handset gets its own darker set below: a 3px line in
+       #FFB020 on cream is decoration, and this is a signal. */
+    --rr-trace-red: 255 90 78;
+    --rr-trace-amber: 255 176 32;
+    --rr-trace-green: 95 184 148;
     --rr-ui-warning: 255 176 32;
     --rr-ui-on-accent: 18 19 15;
     --font-roadrunner-display: 'Roadrunner Western', Rockwell, Georgia, serif;
@@ -847,6 +863,11 @@ html[data-tongue]:not([data-tongue="en"]) .truncate {
     --rr-ui-good-muted: 51 107 56;
     --rr-ui-blue: 11 79 138;
     --rr-ui-stop: var(--record-red);
+    /* The rail, taken down for paper: the same three meanings, dark enough to read as a
+       line on cream instead of glowing like a bulb. */
+    --rr-trace-red: 179 38 30;
+    --rr-trace-amber: 140 90 30;
+    --rr-trace-green: 51 107 56;
     --rr-ui-warning: 140 90 30;
     --rr-ui-on-accent: 255 255 255;
   }

@@ -3,7 +3,7 @@ import { RR, statusInk } from '@/components/roadrunner/roadrunnerSurface';
 import { condensed, mono } from '@/components/roadrunner/roadrunnerUi';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import { jobStage, dayOf } from '@/components/roadrunner/jobs/jobTraffic';
-import JobLamps, { Lamp } from '@/components/roadrunner/jobs/JobLamps';
+import StageTrace from '@/components/roadrunner/StageTrace';
 
 // ── ONE JOB ON THE SHEET ─────────────────────────────────────────────────────
 // Read left to right the way the paper is read: the number, the day it came in, the run, then
@@ -61,7 +61,7 @@ export default function JobRow({ job, onOpen }) {
           </span>
         ) : null}
         <span style={{ flex: 1, minWidth: 0 }} />
-        <Lamp lamp={stage.lamp} size={9} />
+        <StageTrace stage={stage.key} width={34} />
         <span style={{ fontFamily: mono, fontSize: 9, letterSpacing: '0.13em', textTransform: 'uppercase', color: statusInk[stage.lamp] }}>
           {t(stage.word)}
         </span>
@@ -77,14 +77,18 @@ export default function JobRow({ job, onOpen }) {
         </div>
       ) : null}
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginTop: 9 }}>
-        {job.customer ? (
+      {/* ── THE THREE WORDS CAME OFF EVERY ROW ──────────────────────────────────
+          POD · INVOICE · PAID was printed on every line of the sheet, dim, identical, row
+          after row — three labels a man reads once and then has to skip, on the one screen
+          where his thumb is doing the work. The rail above says the same thing and says it
+          differently on every job, so the row keeps the customer's name and nothing else. */}
+      {job.customer ? (
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginTop: 9 }}>
           <span style={{ fontFamily: mono, fontSize: 9.5, letterSpacing: '0.1em', textTransform: 'uppercase', color: RR.dim }}>
             {job.customer}
           </span>
-        ) : null}
-        <JobLamps job={job} />
-      </div>
+        </div>
+      ) : null}
     </button>
   );
 }

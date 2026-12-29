@@ -35,6 +35,15 @@ export const invoiceLamp = (invoice = {}, late = false) => {
   return 'off';
 };
 
+// The same reading, in the shape the rail on the sheet draws it: how far this ticket has
+// got, and which ink the segment waiting on it should wear. One function so a row in the
+// book and a row on the sheet cannot disagree about what "sent" looks like.
+export const invoiceTrace = (invoice = {}, late = false) => {
+  if (invoice.status === 'paid') return { done: 3, tone: 'green' };
+  if (invoice.status === 'sent') return { done: 2, tone: late ? 'red' : 'amber' };
+  return { done: 0, tone: 'off' };
+};
+
 export const countStages = (jobs = []) =>
   jobs.reduce(
     (counts, job) => {
