@@ -172,9 +172,9 @@ export default function AskTheYard() {
   return (
     <section
       aria-label={t('ask the yard')}
+      className="bg-record-paper"
       style={{
         margin: '0 14px 16px',
-        background: `linear-gradient(180deg, ${RR.paper}, ${RR.bone})`,
         border: `1px solid ${RR.ink}`,
         borderTop: 'none',
         boxShadow: '0 10px 24px rgba(20,18,16,0.10)',

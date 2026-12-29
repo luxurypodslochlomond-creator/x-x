@@ -78,11 +78,11 @@ export default function FrontPlate() {
 
       {/* ── THE COACHBUILDER'S PLATE ────────────────────────────────────────── */}
       <figcaption
+        className="bg-record-bone"
         style={{
           position: 'relative',
           marginTop: -1,
           padding: '11px 13px 12px',
-          background: `linear-gradient(180deg, ${RR.paper}, ${RR.bone})`,
           borderTop: `1px solid ${RR.ink}`,
           borderBottom: `1px solid ${RR.hair}`,
           boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.7), inset 0 -2px 6px rgba(20,18,16,0.07)',
