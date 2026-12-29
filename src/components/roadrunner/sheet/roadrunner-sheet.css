@@ -340,6 +340,40 @@ textarea.rr-write-input { min-height: 3.2rem; line-height: 1.45; font-weight: 50
 
 .rr-write-block { display: grid; gap: .5rem; padding-top: .1rem; }
 
+/* ── WHAT IS WRONG WITH THIS JOB ────────────────────────────────────────────────
+   One line, in the colour of the fault, with the tap that clears it at the end of it.
+   It is a line rather than a panel on purpose: a job with nothing wrong says nothing at
+   all, and a job with something wrong says one thing, so the eye never has to sort a
+   list of warnings on a page it is trying to write. */
+.rr-write-spot {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  margin: 0 0 .9rem;
+  padding: .6rem .7rem .6rem .6rem;
+  border-left: 3px solid rgb(var(--record-red));
+  background: rgb(var(--record-ink) / .04);
+}
+.rr-write-spot-words { display: flex; align-items: baseline; gap: .45rem; flex: 1 1 auto; min-width: 0; font-size: .84rem; line-height: 1.4; color: rgb(var(--record-ink) / .8); }
+.rr-write-spot-lamp { width: 6px; height: 6px; border-radius: 99px; flex-shrink: 0; }
+.rr-write-spot-fix {
+  flex-shrink: 0;
+  min-height: 40px;
+  padding: .45rem .75rem;
+  border: 1px solid rgb(var(--record-ink));
+  border-radius: 0;
+  background: rgb(var(--record-ink));
+  color: rgb(var(--record-paper));
+  font-family: var(--font-roadrunner-work);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .01em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.rr-write-spot-fix:active { background: rgb(var(--record-ink) / .84); }
+.rr-write-spot-fix:disabled { opacity: .5; cursor: default; }
+
 .rr-write-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; padding-top: .3rem; }
 .rr-write-save { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex: 1 1 15rem; min-height: 60px; padding: .9rem 1.05rem; border: 0; border-radius: 0; background: rgb(var(--record-ink)); color: rgb(var(--record-paper)); font-family: var(--font-roadrunner-work); font-size: 1.02rem; font-weight: 700; letter-spacing: -.015em; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .rr-write-save span:last-child { font-size: 1.35rem; font-weight: 400; line-height: 1; color: rgb(var(--record-signal)); }

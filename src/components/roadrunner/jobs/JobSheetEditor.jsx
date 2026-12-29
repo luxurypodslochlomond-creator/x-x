@@ -9,6 +9,7 @@ import MoneyPath from '@/components/roadrunner/jobs/MoneyPath';
 import JobWriteLine from '@/components/roadrunner/jobs/JobWriteLine';
 import PodCapture from '@/components/roadrunner/PodCapture';
 import SendJobOn from '@/components/roadrunner/jobs/SendJobOn';
+import OnTheSpot from '@/components/roadrunner/jobs/OnTheSpot';
 import { jobStage } from '@/components/roadrunner/jobs/jobTraffic';
 
 // ── ONE JOB, IN SAM'S OWN ORDER ──────────────────────────────────────────────
@@ -104,6 +105,11 @@ export default function JobSheetEditor({ draft, onChange, onSave, onBack, onDele
       </div>
 
       {notice ? <p className="rr-sheet-notice">{t(notice)}</p> : null}
+
+      {/* ── WHAT IS WRONG WITH THIS JOB, AND THE ONE TAP THAT CLEARS IT ──
+          Brian, 29 December: anomalies sorted on the spot. It sits above the money strip
+          because it is the reason the money is not moving. */}
+      <OnTheSpot job={draft} onChange={onChange} onSave={onSave} saving={saving} />
 
       {/* ── WHERE THE MONEY IS ──
           Under the number and the state, before the fields, because a man opening a job he ran
@@ -243,7 +249,9 @@ export default function JobSheetEditor({ draft, onChange, onSave, onBack, onDele
       <div className="rr-write-block">
         <span className="rr-write-label">{t('how far along')}</span>
         <JobLamps job={draft} onToggle={(key, value) => set(key, value)} />
-        <JobInvoiceLink job={draft} />
+        <div id="rr-ticket">
+          <JobInvoiceLink job={draft} />
+        </div>
       </div>
 
       {/* ── THE POD, PHOTOGRAPHED WHERE IT IS SIGNED ──
@@ -251,6 +259,9 @@ export default function JobSheetEditor({ draft, onChange, onSave, onBack, onDele
           the job's lamp ticks itself because the POD arriving is the tick. Nothing is sent
           anywhere — see podStore.js for what that costs and why it is still the right way
           round for a man's own paperwork. */}
+      {/* The scroll target for "photograph it": the fault line at the top of the sheet
+          lands a man on the shutter rather than telling him to go and find it. */}
+      <div id="rr-pod" aria-hidden="true" />
       <PodCapture
         jobId={draft.id}
         job={draft}

@@ -96,6 +96,7 @@ const words = [
   'goods & customs — steel coil · T1 MRN…', 'qty', 'unit', 'rate', 'loads',
   'papers — POD, CMR, weighbridge', 'putting it up…', 'never mind', 'add a paper',
   'photograph it', 'the file from the office', 'ask about it', 'open', 'Take this paper off',
+  'photograph it again', 'mark it returned', 'raise the ticket', 'mark it paid',
   'Nothing on here yet. A POD photographed at the gate is worth more than a memory of it three weeks later.',
   'That one did not go up. Try it again.', '{names} already on here.',
   'Reading the sheet…', 'Read the sheet', 'Put these on the book', 'Add them to the rest', 'Leave it',
