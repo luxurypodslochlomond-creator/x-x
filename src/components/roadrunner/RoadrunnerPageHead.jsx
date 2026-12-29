@@ -1,5 +1,5 @@
 import React from 'react';
-import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
+import SheetHead from '@/components/roadrunner/sheet/SheetHead';
 
 // ── ONE HEAD, AND IT IS THE SHEET'S OWN HEAD ──────────────────────────────────
 // Brian, 29 December: "why font in pages look differing pages and why balance and sizing
@@ -13,16 +13,5 @@ import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguag
 // and one honest line under it. The tone prop is kept so no page has to change, but the
 // ink is the record's own and the type is the product's, not a second voice's.
 export default function RoadrunnerPageHead({ Mark, title, standfirst }) {
-  const { t } = useRoadrunnerLanguage();
-  return (
-    <header className="rr-sheet-head rrf-room-heading">
-      {Mark ? (
-        <span className="rr-sheet-mark" aria-hidden="true">
-          <Mark size={30} tone="currentColor" />
-        </span>
-      ) : null}
-      <h1 className="rr-sheet-title">{t(title)}</h1>
-      {standfirst ? <p className="rr-sheet-line">{t(standfirst)}</p> : null}
-    </header>
-  );
+  return <SheetHead Mark={Mark} title={title} line={standfirst} />;
 }

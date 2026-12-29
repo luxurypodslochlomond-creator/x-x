@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import FleetJobs from '@/components/roadrunner/fleet/FleetJobs';
 import RoadrunnerPageHead from '@/components/roadrunner/RoadrunnerPageHead';
 import useNarrow from '@/components/roadrunner/useNarrow';
 import { RR } from '@/components/roadrunner/roadrunnerBrand';
@@ -38,10 +40,13 @@ import DriverSheet from '@/components/roadrunner/fleet/DriverSheet';
 export default function RoadrunnerTrucks() {
   const { t } = useRoadrunnerLanguage();
   const narrow = useNarrow(760);
+  const { search } = useLocation();
+  const navigate = useNavigate();
   const [vehicles, setVehicles] = useState([]);
   const [draft, setDraft] = useState(null);
   const [drivers, setDrivers] = useState([]);
   const [man, setMan] = useState(null);
+  const [missingRecord, setMissingRecord] = useState(false);
 
   const load = () => {
     setVehicles(book.RoadrunnerVehicle.list({ sort: 'reg' }));
@@ -50,7 +55,19 @@ export default function RoadrunnerTrucks() {
 
   useEffect(() => {
     load();
-  }, []);
+    const params = new URLSearchParams(search);
+    const vehicle = params.get('vehicle') ? book.RoadrunnerVehicle.get(params.get('vehicle')) : null;
+    const driver = params.get('driver') ? book.RoadrunnerDriver.get(params.get('driver')) : null;
+    setDraft(vehicle);
+    setMan(driver);
+    setMissingRecord(Boolean((params.get('vehicle') || params.get('driver')) && !vehicle && !driver));
+  }, [search]);
+
+  const closeRecord = () => {
+    setDraft(null);
+    setMan(null);
+    if (search) navigate('/roadrunner/trucks', { replace: true });
+  };
 
   // ── THE PLATE IS THE WAY IN ──────────────────────────────────────────────────
   // A wagon is written the moment its plate is known, and its own page opens so the first
@@ -69,7 +86,7 @@ export default function RoadrunnerTrucks() {
   const remove = () => {
     if (!draft?.id) return;
     book.RoadrunnerVehicle.delete(draft.id);
-    setDraft(null);
+    closeRecord();
     load();
   };
 
@@ -85,12 +102,12 @@ export default function RoadrunnerTrucks() {
   const saveMan = (next) => {
     book.RoadrunnerDriver.update(next.id, next);
     load();
-    setMan(null);
+    closeRecord();
   };
 
   const removeMan = () => {
     if (man?.id) book.RoadrunnerDriver.delete(man.id);
-    setMan(null);
+    closeRecord();
     load();
   };
 
@@ -102,26 +119,21 @@ export default function RoadrunnerTrucks() {
         <RoadrunnerPageHead
           tone="paper"
           Mark={GateMark}
-          title="wagons and drivers"
-          standfirst="Every date that keeps a motor legal and earning, and every date that keeps a driver earning — with a lamp that goes amber at a month and red at a fortnight."
+          title="fleet"
+          standfirst="Your vehicles and drivers, their recorded dates and linked jobs."
         />
 
+        {missingRecord ? <p className="rr-sheet-notice" role="status">{t('That driver or vehicle is not on this phone.')}</p> : null}
         {draft ? (
-          <VehicleSheet
-            key={draft.id}
-            vehicle={draft}
-            onSave={save}
-            onBack={() => setDraft(null)}
-            onDelete={remove}
-          />
+          <>
+            <VehicleSheet key={draft.id} vehicle={draft} onSave={save} onBack={closeRecord} onDelete={remove} />
+            <FleetJobs key={`jobs-${draft.id}`} recordId={draft.id} kind="vehicle" />
+          </>
         ) : man ? (
-          <DriverSheet
-            key={man.id}
-            driver={man}
-            onSave={saveMan}
-            onBack={() => setMan(null)}
-            onDelete={removeMan}
-          />
+          <>
+            <DriverSheet key={man.id} driver={man} onSave={saveMan} onBack={closeRecord} onDelete={removeMan} />
+            <FleetJobs key={`jobs-${man.id}`} recordId={man.id} kind="driver" />
+          </>
         ) : (
           <>
             {/* ── THE DASHBOARD, IN THE ROOM THAT FEEDS IT ────────────────────────

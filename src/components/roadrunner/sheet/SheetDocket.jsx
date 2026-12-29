@@ -7,8 +7,6 @@ import { dayOf, jobStage } from '@/components/roadrunner/jobs/jobTraffic';
 // when the POD is in, two thirds when the invoice is out, the whole way when it is
 // paid. Read off the same three ticks the sheet has always kept, so the rule can never
 // disagree with the list underneath it.
-const FILL = { running: 0, pod: 34, invoiced: 67, paid: 100 };
-
 export default function SheetDocket({ job, onOpen, invoice }) {
   const { t } = useRoadrunnerLanguage();
   const stage = jobStage(job);
@@ -38,9 +36,6 @@ export default function SheetDocket({ job, onOpen, invoice }) {
         </span>
       ) : null}
 
-      <span className="rr-docket-track" aria-hidden="true">
-        <span className="rr-docket-fill" style={{ width: `${FILL[stage.key] ?? 0}%` }} />
-      </span>
       <span className="rr-docket-state">{t(stage.word)}</span>
       {/* The ticket that bills this job, where one has been raised. The job knows which
           invoice it went out on, so nobody has to go looking through the book for it. */}

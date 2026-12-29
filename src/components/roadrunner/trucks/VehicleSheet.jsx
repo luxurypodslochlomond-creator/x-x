@@ -329,7 +329,7 @@ export default function VehicleSheet({ vehicle, onSave, onBack, onDelete }) {
               the name a man wanted was sitting in a row of chips underneath it. So the chips
               are the way in now: tap MOT and the date field is already waiting. One tap to
               say what it is, one to say when, and the interval stays his. */}
-          <div style={{ ...mono, fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8C5A1E', marginBottom: 8 }}>
+          <div style={{ fontFamily: mono, fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8C5A1E', marginBottom: 8 }}>
             {t('put a date on it')}
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>

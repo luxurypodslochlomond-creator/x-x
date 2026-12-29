@@ -47,11 +47,12 @@ export default function RoadrunnerDigestion() {
   useEffect(() => {
     let active = true;
     (async () => {
-      const [jobs, invoices, vehicles, revisions] = await Promise.all([
+      const [jobs, invoices, vehicles, revisions, drivers] = await Promise.all([
         book.RoadrunnerJob.list({ sort: '-created_date', limit: 500 }),
         book.RoadrunnerInvoice.list({ sort: '-created_date', limit: 500 }),
         book.RoadrunnerVehicle.list({ limit: 200 }),
         book.RoadrunnerRevision.list({ limit: 500 }),
+        book.RoadrunnerDriver.list({ limit: 200 }),
       ]);
       if (!active) return;
       const sheet = unwrap(jobs);
@@ -68,6 +69,7 @@ export default function RoadrunnerDigestion() {
           jobs: sheet,
           invoices: tickets,
           vehicles: unwrap(vehicles),
+          drivers: unwrap(drivers),
           readings: book.RoadrunnerReadings.get(),
           podIds: await listPodIds().catch(() => null),
         })
@@ -87,11 +89,12 @@ export default function RoadrunnerDigestion() {
           Mark={WayMark}
           tone="paper"
           title="next"
-          standfirst="Jobs, invoices, wagon dates and driving hours, read together — what needs you first, and why. Every figure comes from your own records."
+          standfirst="What needs attention, linked to its job, driver or vehicle."
         />
+        <p className="rr-next-scope">{t('This browser only. Driver-to-office sync is not connected.')}</p>
 
         {!reading ? (
-          <div style={{ ...mono, fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'rgb(var(--record-muted))' }}>
+          <div style={{ fontFamily: mono, fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'rgb(var(--record-muted))' }}>
             {t('reading the book…')}
           </div>
         ) : (
@@ -116,17 +119,16 @@ export default function RoadrunnerDigestion() {
                 it is the reason a man can act on it. */}
             <div
               style={{
-                ...mono,
-                fontSize: 9,
-                letterSpacing: '0.12em',
-                lineHeight: 1.9,
-                textTransform: 'uppercase',
+                fontFamily: mono,
+                fontSize: 12,
+                letterSpacing: 0,
+                lineHeight: 1.6,
                 color: 'rgb(var(--record-muted))',
                 borderTop: '1px solid rgb(var(--record-ink) / .14)',
                 paddingTop: 11,
               }}
             >
-              {t('arithmetic on this handset only · nothing sent · nothing guessed')}
+              {t('Checkable rules on entered records, not an AI verdict. Missing records are not checked.')}
             </div>
           </>
         )}

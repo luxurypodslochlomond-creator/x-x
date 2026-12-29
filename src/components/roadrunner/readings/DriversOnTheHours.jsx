@@ -61,7 +61,7 @@ export default function DriversOnTheHours({ drivers = [] }) {
           return (
             <Link
               key={driver.id}
-              to="/roadrunner/trucks"
+              to={`/roadrunner/trucks?driver=${encodeURIComponent(driver.id)}`}
               style={{
                 display: 'flex',
                 alignItems: 'baseline',
@@ -76,7 +76,7 @@ export default function DriversOnTheHours({ drivers = [] }) {
                 {driver.name || t('a driver with no name')}
               </span>
               <span style={{ fontFamily: mono, fontSize: 9.5, letterSpacing: '0.1em', textTransform: 'uppercase', color: INK[lamp.key], textAlign: 'right' }}>
-                {line ? `${t(line.name || 'date')} · ${t(dayWords(lamp.days))}` : t('no dates on him yet')}
+                {line ? `${t(line.label || line.name || 'date')} · ${t(dayWords(lamp.days) || 'no date')}` : t('no dates on him yet')}
               </span>
             </Link>
           );

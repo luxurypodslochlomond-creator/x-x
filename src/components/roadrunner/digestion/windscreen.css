@@ -258,8 +258,33 @@
   color: rgb(var(--record-muted));
 }
 
+.rrws-road-number { flex: none; min-width: 1.6rem; font-size: .8rem; font-weight: 700; line-height: 1.6; color: rgb(var(--record-muted)); }
+.rrws-road::before { display: none; }
+
 @media (min-width: 700px) {
   .rrws-glass { padding: 18px 20px 24px; }
   .rrws-now-what { font-size: 31px; }
   .rrws-now-detail { font-size: 14px; }
+}
+
+@media (max-width: 759px) {
+  .rrws-glass { padding: 0; border: 0; border-radius: 0; background: transparent; margin-bottom: 1.5rem; }
+  .rrws-glass-kicker { font-size: .75rem; line-height: 1.4; letter-spacing: .02em; text-transform: none; }
+  .rrws-now, .rrws-clear { padding: .75rem 0 1rem; margin-top: .25rem; }
+  .rrws-now-what { font-size: 1.5rem; line-height: 1.2; text-wrap: initial; }
+  .rrws-now-detail { font-size: .9rem; line-height: 1.55; }
+  .rrws-now-door { display: inline-flex; align-items: center; min-height: 44px; margin-top: .35rem; font-size: .85rem; letter-spacing: 0; text-transform: none; }
+  .rrws-road { padding-left: 0; }
+  .rrws-road-link { padding-block: .9rem; }
+  .rrws-road-what { font-size: .95rem; line-height: 1.4; }
+  .rrws-road-detail { font-size: .85rem; line-height: 1.5; }
+  .rrws-horizon { display: none; }
+  .rrws-mirrors, .rrws-dash { padding: 1rem 0; border: 0; border-top: 1px solid rgb(var(--record-ink) / .2); border-radius: 0; background: transparent; }
+  .rrws-mirrors-row { grid-template-columns: 1fr; }
+  .rrws-mirror, .rrws-mirror:not(:first-child) { padding: .75rem 0; border-right: 0; border-bottom: 1px solid rgb(var(--record-ink) / .12); }
+  .rrws-mirror-figure { color: rgb(var(--record-ink)); }
+  .rrws-mirror-label, .rrws-mirror-note, .rrws-mirror-empty { font-size: .85rem; line-height: 1.5; }
+  .rrws-dash-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .rrws-dial { min-width: 0; padding: .3rem 0; }
+  .rrws-dial-label { font-size: .75rem; line-height: 1.4; letter-spacing: 0; text-transform: none; }
 }

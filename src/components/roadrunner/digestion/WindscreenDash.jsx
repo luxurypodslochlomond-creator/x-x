@@ -13,6 +13,7 @@ export default function WindscreenDash({ read }) {
     { key: 'jobs', figure: read.jobs, label: t('jobs') },
     { key: 'tickets', figure: read.tickets, label: t('tickets') },
     { key: 'wagons', figure: read.wagons, label: t('wagons') },
+    { key: 'drivers', figure: read.drivers, label: t('the drivers') },
     { key: 'papers', figure: read.papers, label: t('papers') },
     { key: 'hours', figure: read.readings, label: t('readings') },
   ];

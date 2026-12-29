@@ -48,7 +48,7 @@ export default function DriverSheet({ driver, onSave, onBack, onDelete }) {
       <button
         type="button"
         onClick={onBack}
-        style={{ ...mono, fontSize: 9.5, letterSpacing: '0.16em', textTransform: 'uppercase', color: RR.muted, background: 'none', border: 'none', padding: '0 0 14px', cursor: 'pointer' }}
+        style={{ fontFamily: mono, fontSize: 9.5, letterSpacing: '0.16em', textTransform: 'uppercase', color: RR.muted, background: 'none', border: 'none', padding: '0 0 14px', cursor: 'pointer' }}
       >
         ← {t('the fleet')}
       </button>
@@ -59,21 +59,21 @@ export default function DriverSheet({ driver, onSave, onBack, onDelete }) {
 
       <div style={{ display: 'grid', gap: 10, marginBottom: 18 }}>
         <label style={{ display: 'block' }}>
-          <span style={{ ...mono, display: 'block', fontSize: 9, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#8C5A1E', marginBottom: 5 }}>
+          <span style={{ fontFamily: mono, display: 'block', fontSize: 9, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#8C5A1E', marginBottom: 5 }}>
             {t('his name')}
           </span>
           <input value={name} onChange={(event) => setName(event.target.value)} style={{ ...FIELD, fontFamily: condensed, fontSize: 17, fontWeight: 800 }} />
         </label>
 
         <label style={{ display: 'block' }}>
-          <span style={{ ...mono, display: 'block', fontSize: 9, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#8C5A1E', marginBottom: 5 }}>
+          <span style={{ fontFamily: mono, display: 'block', fontSize: 9, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#8C5A1E', marginBottom: 5 }}>
             {t('his number')}
           </span>
           <input value={phone} onChange={(event) => setPhone(event.target.value)} inputMode="tel" placeholder={t('07…')} style={FIELD} />
         </label>
 
         <label style={{ display: 'block' }}>
-          <span style={{ ...mono, display: 'block', fontSize: 9, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#8C5A1E', marginBottom: 5 }}>
+          <span style={{ fontFamily: mono, display: 'block', fontSize: 9, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#8C5A1E', marginBottom: 5 }}>
             {t('anything worth knowing')}
           </span>
           <textarea value={notes} onChange={(event) => setNotes(event.target.value)} rows={2} style={{ ...FIELD, resize: 'vertical', lineHeight: 1.5 }} />
@@ -82,7 +82,7 @@ export default function DriverSheet({ driver, onSave, onBack, onDelete }) {
 
       {/* ── HIS DATES ── */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8 }}>
-        <span style={{ ...mono, fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#8C5A1E', flex: 1 }}>
+        <span style={{ fontFamily: mono, fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#8C5A1E', flex: 1 }}>
           {t('the dates that stop him')}
         </span>
       </div>
@@ -112,7 +112,7 @@ export default function DriverSheet({ driver, onSave, onBack, onDelete }) {
                 aria-label={t('the date')}
                 style={{ ...FIELD, flex: '0 0 150px', fontFamily: mono, fontSize: 12 }}
               />
-              <span style={{ ...mono, fontSize: 9, letterSpacing: '0.1em', textTransform: 'uppercase', minWidth: 64, color: key === 'now' ? '#B3261E' : key === 'soon' ? '#8C5A1E' : 'rgba(18,19,15,0.45)' }}>
+              <span style={{ fontFamily: mono, fontSize: 9, letterSpacing: '0.1em', textTransform: 'uppercase', minWidth: 64, color: key === 'now' ? '#B3261E' : key === 'soon' ? '#8C5A1E' : 'rgba(18,19,15,0.45)' }}>
                 {line.due_on ? dayWords(days) : t('no date')}
               </span>
               <button
@@ -135,7 +135,7 @@ export default function DriverSheet({ driver, onSave, onBack, onDelete }) {
             type="button"
             onClick={() => setLines((held) => [...held, { name: starter, due_on: '' }])}
             style={{
-              ...mono,
+              fontFamily: mono,
               fontSize: 9.5,
               letterSpacing: '0.1em',
               textTransform: 'uppercase',
@@ -159,7 +159,7 @@ export default function DriverSheet({ driver, onSave, onBack, onDelete }) {
         <button
           type="button"
           onClick={onDelete}
-          style={{ ...mono, fontSize: 9.5, letterSpacing: '0.14em', textTransform: 'uppercase', background: 'none', border: 'none', color: '#B3261E', cursor: 'pointer', padding: 0 }}
+          style={{ fontFamily: mono, fontSize: 9.5, letterSpacing: '0.14em', textTransform: 'uppercase', background: 'none', border: 'none', color: '#B3261E', cursor: 'pointer', padding: 0 }}
         >
           {t('take him off the book')}
         </button>

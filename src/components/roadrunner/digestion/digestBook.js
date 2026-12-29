@@ -1,5 +1,6 @@
 import { papersStopped, STOP_WORDS } from '@/components/roadrunner/jobs/nothingMissed';
-import { sortedByWorst, worstLine, daysUntil } from '@/components/roadrunner/trucks/vehicleLamps';
+import { dateWords, dayWords } from '@/components/roadrunner/trucks/vehicleLamps';
+import { licenceSoon } from '@/components/roadrunner/sheet/whatsBlocking';
 import { drivingLines, tightest } from '@/components/roadrunner/readings/readingsMaths';
 
 // ── THE DIGESTION ────────────────────────────────────────────────────────────
@@ -50,7 +51,7 @@ const age = (days) => {
 // the man's own hours. It is the order a haulier would say them in, not the order they were computed.
 const line = (key, weight, tone, what, detail, to) => ({ key, weight, tone, what, detail, to });
 
-export const digestBook = ({ jobs = [], invoices = [], vehicles = [], readings = null, podIds = new Set() }) => {
+export const digestBook = ({ jobs = [], invoices = [], vehicles = [], drivers = [], readings = null, podIds = new Set() }) => {
   const lines = [];
 
   // ── MONEY THAT IS OUT AND NOT IN ─────────────────────────────────────────
@@ -145,35 +146,18 @@ export const digestBook = ({ jobs = [], invoices = [], vehicles = [], readings =
   // asked for `dates`, so the wagon line could never fire on any book — the one reading on the
   // page that is about the motor was silent. Same field as the yard page, so the two can never
   // disagree about which date comes first.
-  const wagon = sortedByWorst(vehicles)
-    .map((vehicle) => ({ vehicle, worst: worstLine(vehicle.lines || []) }))
-    .filter((entry) => entry.worst && entry.worst.due_on)
-    .sort((a, b) => (daysUntil(a.worst.due_on) ?? 9999) - (daysUntil(b.worst.due_on) ?? 9999))[0];
-  if (wagon) {
-    const left = daysUntil(wagon.worst.due_on);
-    const motor = wagon.vehicle.reg || wagon.vehicle.name || 'the wagon';
-    // ── THE MOTOR AND THE MONEY, IN ONE LINE ─────────────────────────────────
-    // Which date is nearest is one fact. How much unpaid work is sitting on that same unit is a
-    // different fact, and putting them together is the whole reason a fleet page is worth reading:
-    // a test due in nine days on a motor carrying four unpaid jobs is a different morning from a
-    // test due in nine days on a motor that is standing still. Both figures were already typed.
-    const reg = String(wagon.vehicle.reg || wagon.vehicle.name || '').trim();
-    const carried = reg
-      ? jobs.filter((job) => !job.invoice_paid && String(job.vehicle_reg || '').trim() === reg).length
-      : 0;
-    lines.push(
-      line(
-        'wagon',
-        4,
-        left !== null && left <= 7 ? 'red' : 'amber',
-        `${wagon.worst.label || 'a date'} on ${motor} is ${left !== null && left < 0 ? `${Math.abs(left)} days past` : left === 0 ? 'today' : `in ${left} days`}`,
-        carried
-          ? `a date that takes the motor off the road takes the work with it — ${carried} unpaid ${carried === 1 ? 'job is' : 'jobs are'} on this unit`
-          : 'a date that takes the motor off the road takes the work with it',
-        '/roadrunner/trucks'
-      )
-    );
-  }
+  licenceSoon({ vehicles, drivers }).forEach((entry) => {
+    const field = entry.kind === 'wagon' ? 'vehicle_id' : 'driver_id';
+    const linked = jobs.filter((job) => !job.invoice_paid && job[field] === entry.record_id).length;
+    lines.push(line(
+      entry.id,
+      entry.days <= 0 ? -2 : entry.days <= 7 ? -1 : 4,
+      entry.days <= 7 ? 'red' : 'quiet',
+      `${entry.line.label || entry.line.name || 'date'} · ${entry.name}`,
+      `${dateWords(entry.line.due_on)} · ${dayWords(entry.days)}${linked ? ` · ${linked} unpaid ${linked === 1 ? 'job' : 'jobs'} linked` : ''}`,
+      entry.to
+    ));
+  });
 
   // ── WORK WITH NO MOTOR ON IT ──────────────────────────────────────────────
   // Only said when the book has more than one wagon, because on a one-wagon book every job is on
@@ -225,6 +209,7 @@ export const digestBook = ({ jobs = [], invoices = [], vehicles = [], readings =
     tickets: invoices.length,
     sent: sent.length,
     wagons: vehicles.length,
+    drivers: drivers.length,
     readings: readings ? 'on the book' : 'not filled in',
     papers: podIds ? `${podIds.size} on this phone` : 'store refused',
   };

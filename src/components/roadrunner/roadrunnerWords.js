@@ -3,6 +3,13 @@ import paymentPackWords from '@/components/roadrunner/papers/paymentPackWords';
 // Interface wording only. Customer details, job descriptions and invoice PDFs never enter this catalog.
 const words = [
   ...paymentPackWords,
+  'POD returned', 'Invoice sent', 'Payment received', 'Needs attention', 'Upcoming', 'Recorded', 'Not recorded',
+  'Linked jobs', 'No jobs explicitly linked to this record yet.', 'Show more jobs',
+  'That driver or vehicle is not on this phone.',
+  'Your vehicles and drivers, their recorded dates and linked jobs.',
+  'What needs attention, linked to its job, driver or vehicle.',
+  'This browser only. Driver-to-office sync is not connected.',
+  'Checkable rules on entered records, not an AI verdict. Missing records are not checked.',
   'Work record', 'on this phone', 'fleet',
   'PODs to collect', 'Invoices to send', 'Awaiting payment', 'None waiting',
   'From jobs and invoices on this phone. Tap a stage to open its records.',

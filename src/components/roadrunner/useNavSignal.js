@@ -24,10 +24,11 @@ export default function useNavSignal(pathname) {
   useEffect(() => {
     let alive = true;
     (async () => {
-      const [jobs, invoices, vehicles] = await Promise.all([
+      const [jobs, invoices, vehicles, drivers] = await Promise.all([
         book.RoadrunnerJob.list({ sort: '-created_date', limit: 300 }),
         book.RoadrunnerInvoice.list({ sort: '-created_date', limit: 300 }),
         book.RoadrunnerVehicle.list({ limit: 200 }),
+        book.RoadrunnerDriver.list({ limit: 200 }),
       ]);
       // The photograph store is deliberately not opened here: this runs on every change of
       // room, and a lamp is not worth a trip to IndexedDB six times a minute. Everything the
@@ -36,6 +37,7 @@ export default function useNavSignal(pathname) {
         jobs: unwrap(jobs),
         invoices: unwrap(invoices),
         vehicles: unwrap(vehicles),
+        drivers: unwrap(drivers),
         readings: book.RoadrunnerReadings.get(),
         podIds: null,
       });

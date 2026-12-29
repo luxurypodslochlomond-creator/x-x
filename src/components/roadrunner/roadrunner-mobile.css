@@ -2,7 +2,7 @@
    stay one thumb away at the top of the glass. The wide rail is the other glass's business. */
 .rrf-navigation-mobile { display: none; }
 @media (max-width: 759px) {
-  .rrf-product-shell { display: flex; flex-direction: column; min-height: 100dvh; background: rgb(var(--record-paper)); color: rgb(var(--record-ink)); color-scheme: light; }
+  .rrf-product-shell { --font-record-ui: var(--font-roadrunner-work); display: flex; flex-direction: column; min-height: 100dvh; background: rgb(var(--record-paper)); color: rgb(var(--record-ink)); color-scheme: light; }
   .rrf-room { flex: 1; min-width: 0; animation: rrf-room-in 320ms cubic-bezier(.22, 1, .36, 1) both; }
   .rrf-room-loading { padding: 2rem 1rem; color: rgb(var(--record-muted)); font-size: .875rem; }
   .rrf-navigation-desktop { display: none; }

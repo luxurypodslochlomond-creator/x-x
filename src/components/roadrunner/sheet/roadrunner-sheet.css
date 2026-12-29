@@ -201,3 +201,22 @@
 @media (prefers-reduced-motion: reduce) {
   .rr-index-sheet { animation: none; }
 }
+
+/* One reading scale and gutter for the mobile working pages. */
+@media (max-width: 759px) {
+  .rr-sheet-inner { padding: 20px 16px 28px; }
+  .rr-sheet-head { margin-bottom: 1.25rem; }
+  .rr-sheet-title-row { align-items: center; gap: .65rem; }
+  .rr-sheet-title { font-size: 2rem; line-height: 1.05; letter-spacing: -.04em; }
+  .rr-sheet-mark { padding-bottom: 0; }
+  .rr-sheet-line { max-width: none; margin-top: .6rem; font-size: .9rem; line-height: 1.55; }
+  .rr-sheet-kicker, .rr-sheet-sub span, .rr-queue-head span,
+  .rr-queue-group-head span, .rr-stopped-job, .rr-stopped-days,
+  .rr-queue-chain, .rr-queue-invoice, .rr-docket-invoice,
+  .rr-docket-state { font-size: .75rem; line-height: 1.45; letter-spacing: .015em; text-transform: none; }
+  .rr-docket-top { flex-wrap: wrap; font-size: .75rem; letter-spacing: .015em; text-transform: none; }
+  .rr-docket-who { max-width: 100%; }
+  .rr-docket-state { margin-top: .55rem; color: rgb(var(--record-ink)); font-weight: 600; }
+  .rr-docket.is-stop .rr-docket-state { color: rgb(var(--record-ink)); }
+  .rr-queue-row { text-decoration: none; }
+}

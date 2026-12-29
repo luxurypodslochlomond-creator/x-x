@@ -20,19 +20,17 @@ export default function WindscreenAhead({ next, rest = [], clear = null }) {
   const { t } = useRoadrunnerLanguage();
 
   return (
-    <section className="rrws-glass" aria-label={t('through the glass')}>
-      <span className="rrws-glass-kicker">{t('through the glass')}</span>
+    <section className="rrws-glass" aria-label={t('Needs attention')}>
+      <span className="rrws-glass-kicker">{t('Needs attention')}</span>
 
       {next ? (
         <div className="rrws-now" data-tone={next.tone}>
-          <span className="rrws-now-lamp" aria-hidden="true" />
           <h2 className="rrws-now-what">{t(next.what)}</h2>
           <p className="rrws-now-detail">{t(next.detail)}</p>
           <Link to={next.to} className="rrws-now-door">{t('open it')} →</Link>
         </div>
       ) : (
         <div className="rrws-clear">
-          <span className="rrws-clear-lamp" aria-hidden="true" />
           <h2 className="rrws-now-what">{t(clear?.headline || 'the road is clear')}</h2>
           {clear?.detail ? <p className="rrws-now-detail">{t(clear.detail)}</p> : null}
           {clear?.href ? <Link to={clear.href} className="rrws-now-door">{t('open jobs')} →</Link> : null}
@@ -46,10 +44,10 @@ export default function WindscreenAhead({ next, rest = [], clear = null }) {
           who has dealt with the bumper should be able to walk down the road. */}
       {rest.length ? (
         <ol className="rrws-road">
-          {rest.map((entry) => (
+          {rest.map((entry, index) => (
             <li key={entry.key} className="rrws-road-item" data-tone={entry.tone}>
               <Link to={entry.to} className="rrws-road-link">
-                <span className="rrws-road-lamp" aria-hidden="true" />
+                <span className="rrws-road-number" aria-hidden="true">{String(index + 2).padStart(2, '0')}</span>
                 <span className="rrws-road-text">
                   <span className="rrws-road-what">{t(entry.what)}</span>
                   <span className="rrws-road-detail">{t(entry.detail)}</span>

@@ -5,10 +5,6 @@ import { SkipMark } from '@/components/roadrunner/RoadrunnerMarks';
 import RoadrunnerDeck from '@/components/roadrunner/RoadrunnerDeck';
 import BookMobileActions from '@/components/roadrunner/BookMobileActions';
 import BookSummary from '@/components/roadrunner/BookSummary';
-// The sheet's lamps, lit on the book's own tickets: one light for the whole product, so a man
-// reads a row the same way in both rooms.
-import StageTrace from '@/components/roadrunner/StageTrace';
-import { invoiceTrace } from '@/components/roadrunner/jobs/jobTraffic';
 import BookLead from '@/components/roadrunner/BookLead';
 import InvoicePreview from '@/components/roadrunner/InvoicePreview';
 import InvoiceEditor from '@/components/roadrunner/InvoiceEditor';
@@ -305,13 +301,13 @@ export default function AdminRoadrunnerInvoices() {
 
   const chip = (status) => ({
     fontFamily: mono,
-    fontSize: 9,
-    letterSpacing: '0.16em',
-    textTransform: 'uppercase',
-    color: '#08070C',
-    background: statusTone[status] || statusTone.draft,
-    borderRadius: 2,
-    padding: '3px 7px',
+    fontSize: narrow ? 12 : 9,
+    letterSpacing: narrow ? 0 : '0.16em',
+    textTransform: narrow ? 'none' : 'uppercase',
+    color: narrow ? (status === 'late' ? 'rgb(var(--rr-ui-stop))' : RR.bone) : '#08070C',
+    background: narrow ? 'transparent' : statusTone[status] || statusTone.draft,
+    borderRadius: narrow ? 0 : 2,
+    padding: narrow ? '3px 0' : '3px 7px',
   });
 
   return (
@@ -401,7 +397,6 @@ export default function AdminRoadrunnerInvoices() {
               <span style={{ fontFamily: mono, fontWeight: 800, fontSize: narrow ? 15 : 17, letterSpacing: '0.02em', color: RR.amber }}>
                 {draft.invoice_number || '—'}
               </span>
-              <StageTrace {...invoiceTrace(draft)} width={26} height={2.5} />
               <span style={chip(draft.status)}>{t(draft.status || 'draft')}</span>
               <span style={{ flex: 1, minWidth: 0, fontSize: 13.5, color: RR.dim, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 {draft.customer_name || t('No customer yet')}
@@ -454,11 +449,6 @@ export default function AdminRoadrunnerInvoices() {
                       <span style={{ fontFamily: mono, fontWeight: 800, fontSize: 13, color: RR.amber }}>
                         {invoice.invoice_number}
                       </span>
-                      <StageTrace
-                        {...invoiceTrace(invoice, invoice.status === 'sent' && isLate(invoice))}
-                        width={24}
-                        height={2}
-                      />
                       <span style={chip(invoice.status)}>{t(invoice.status || 'draft')}</span>
                       {/* ── THE ONE THING A MAN OPENS THE BOOK TO FIND OUT ──
                           The book said what a ticket was worth and when it was issued, and

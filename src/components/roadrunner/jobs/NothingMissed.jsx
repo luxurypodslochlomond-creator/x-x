@@ -49,12 +49,12 @@ export default function NothingMissed({ jobs = [], podIds, onOpen, narrow }) {
       }}
     >
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, marginBottom: stopped.length ? 6 : 8 }}>
-        <span style={{ ...mono, flex: 1, fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase', color: RR.faint }}>
+        <span style={{ fontFamily: mono, flex: 1, fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase', color: RR.faint }}>
           {t('nothing missed')}
         </span>
         <span
           style={{
-            ...mono,
+            fontFamily: mono,
             fontSize: 9,
             letterSpacing: '0.14em',
             textTransform: 'uppercase',
@@ -117,7 +117,7 @@ export default function NothingMissed({ jobs = [], podIds, onOpen, narrow }) {
                 </span>
               </span>
               {days !== null ? (
-                <span style={{ ...mono, fontSize: 10, letterSpacing: '0.06em', color: RR.faint, flexShrink: 0, marginTop: 3 }}>
+                <span style={{ fontFamily: mono, fontSize: 10, letterSpacing: '0.06em', color: RR.faint, flexShrink: 0, marginTop: 3 }}>
                   {days > 0 ? `${days}d` : t('today')}
                 </span>
               ) : null}
@@ -137,7 +137,7 @@ export default function NothingMissed({ jobs = [], podIds, onOpen, narrow }) {
                 borderTop: `1px solid ${RR.steel}`,
                 textAlign: 'left',
                 cursor: 'pointer',
-                ...mono,
+                fontFamily: mono,
                 fontSize: 9.5,
                 letterSpacing: '0.14em',
                 textTransform: 'uppercase',
@@ -161,7 +161,7 @@ export default function NothingMissed({ jobs = [], podIds, onOpen, narrow }) {
       <Link
         to="/roadrunner/digestion"
         style={{
-          ...mono,
+          fontFamily: mono,
           display: 'block',
           padding: '8px 0 9px',
           borderTop: `1px solid ${RR.steel}`,

@@ -1,10 +1,7 @@
 import React from 'react';
 import { RR } from '@/components/roadrunner/roadrunnerBrand';
-import { RR as screen } from '@/components/roadrunner/roadrunnerSurface';
-import { condensed, mono } from '@/components/roadrunner/roadrunnerUi';
 import { LAMP, jobStage } from '@/components/roadrunner/jobs/jobTraffic';
 import LampLens from '@/components/roadrunner/LampLens';
-import StageTrace from '@/components/roadrunner/StageTrace';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
 // ── THREE LAMPS, THE WAY THE SHEET HAS THREE TICKS ───────────────────────────
@@ -36,76 +33,16 @@ export function Lamp({ lamp = 'off', size = 8, glow = true }) {
 
 export default function JobLamps({ job = {}, onToggle }) {
   const { t } = useRoadrunnerLanguage();
-
-  // Read-only: the rail, and the one word for the stage it has reached. Three bulbs and
-  // three words per row was a traffic light bolted to every job on the sheet.
-  if (!onToggle) {
-    const stage = jobStage(job);
-    return (
-      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-        <StageTrace stage={stage.key} width={30} height={2.5} />
-        <span
-          style={{
-            fontFamily: mono,
-            fontSize: 8.5,
-            letterSpacing: '0.13em',
-            textTransform: 'uppercase',
-            color: screen.faint,
-          }}
-        >
-          {t(stage.word)}
-        </span>
-      </span>
-    );
-  }
-
+  if (!onToggle) return <span className="rr-job-state">{t(jobStage(job).word)}</span>;
+  const wording = { pod_returned: 'POD returned', invoice_sent: 'Invoice sent', invoice_paid: 'Payment received' };
   return (
-    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-      {FLAGS.map((flag) => {
-        const on = Boolean(job[flag.key]);
-        return (
-          <button
-            key={flag.key}
-            type="button"
-            aria-pressed={on}
-            onClick={() => onToggle(flag.key, !on)}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 7,
-              padding: '8px 12px',
-              borderRadius: 3,
-              cursor: 'pointer',
-              minHeight: 44,
-              border: `2px solid ${on ? flag.lamp : screen.steel}`,
-              background: on ? 'rgba(255,176,32,0.08)' : 'transparent',
-              color: on ? screen.bone : screen.faint,
-              fontFamily: condensed,
-              fontWeight: 800,
-              fontSize: 11.5,
-              letterSpacing: '0.14em',
-              textTransform: 'uppercase',
-              lineHeight: 1,
-              boxShadow: on ? `0 0 12px ${flag.lamp}44` : 'none',
-            }}
-          >
-            {/* A notch, not a bulb: the same mark the rail is made of, so a tick a thumb
-                lights and a segment on a row are recognisably the same material. */}
-            <span
-              aria-hidden="true"
-              style={{
-                width: 9,
-                height: 9,
-                borderRadius: 2,
-                flexShrink: 0,
-                background: on ? flag.lamp : 'transparent',
-                border: `1.5px solid ${on ? flag.lamp : screen.steel}`,
-              }}
-            />
-            {t(flag.word)}
-          </button>
-        );
-      })}
+    <div className="rr-job-checks">
+      {FLAGS.map(({ key }) => (
+        <label className="rr-job-check" key={key}>
+          <input type="checkbox" checked={Boolean(job[key])} onChange={(event) => onToggle(key, event.target.checked)} />
+          <span>{t(wording[key])}</span>
+        </label>
+      ))}
     </div>
   );
 }

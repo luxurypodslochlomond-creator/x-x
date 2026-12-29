@@ -84,6 +84,8 @@ export const licenceSoon = ({ vehicles = [], drivers = [] } = {}) => {
     rows.push({
       kind,
       id: `${kind}-${record.id || record.reg || record.name}`,
+      record_id: record.id,
+      to: `/roadrunner/trucks?${kind === 'wagon' ? 'vehicle' : 'driver'}=${encodeURIComponent(record.id)}`,
       name: record.reg || record.name || (kind === 'wagon' ? 'a wagon' : 'a driver'),
       line,
       days: lamp.days,

@@ -20,11 +20,11 @@ export default function DriversOnTheBook({ drivers, onOpen, onPut }) {
   return (
     <section style={{ marginTop: 26 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10 }}>
-        <span style={{ ...mono, fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#8C5A1E', flex: 1 }}>
+        <span style={{ fontFamily: mono, fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#8C5A1E', flex: 1 }}>
           {t('the drivers')}
         </span>
         {shown.length ? (
-          <span style={{ ...mono, fontSize: 10, letterSpacing: '0.12em', color: 'rgba(18,19,15,0.45)' }}>
+          <span style={{ fontFamily: mono, fontSize: 10, letterSpacing: '0.12em', color: 'rgba(18,19,15,0.45)' }}>
             {shown.length}
           </span>
         ) : null}

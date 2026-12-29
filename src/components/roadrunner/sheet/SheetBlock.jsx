@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import { STOP_WORDS } from '@/components/roadrunner/jobs/nothingMissed';
 import { dayWords } from '@/components/roadrunner/trucks/vehicleLamps';
@@ -88,7 +89,7 @@ export default function SheetBlock({ jobs = [], podIds = null, invoices = [], ve
           </div>
 
           {soon.map((row) => (
-            <div key={row.id} className="rr-queue-row" style={{ gridTemplateColumns: '3px minmax(0, 1fr) auto', cursor: 'default' }}>
+            <Link key={row.id} to={row.to} className="rr-queue-row" style={{ color: 'inherit', textDecoration: 'none' }}>
               <span
                 className="rr-queue-bar"
                 style={{ background: row.days <= 14 ? 'rgb(var(--record-red))' : '#8C5A1E' }}
@@ -96,10 +97,10 @@ export default function SheetBlock({ jobs = [], podIds = null, invoices = [], ve
               />
               <span style={{ minWidth: 0 }}>
                 <span className="rr-stopped-job">{row.name}</span>
-                <span className="rr-stopped-word">{row.line.name}</span>
+                <span className="rr-stopped-word">{row.line.label || row.line.name}</span>
               </span>
               <span className="rr-stopped-days">{dayWords(row.days)}</span>
-            </div>
+            </Link>
           ))}
         </div>
       ) : null}

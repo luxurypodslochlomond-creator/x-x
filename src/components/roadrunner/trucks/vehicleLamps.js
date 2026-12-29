@@ -69,7 +69,11 @@ export const worstLamp = (lines = []) => {
 // The nearest thing to a problem first, then the undated, then the clear ones. A page that
 // lists dates in the order they were typed is a page a man has to read; this one he can see.
 export const sortedLines = (lines = []) =>
-  [...lines].sort((a, b) => ORDER[lampFor(a.due_on).key] - ORDER[lampFor(b.due_on).key]);
+  [...lines].sort((a, b) => {
+    const left = lampFor(a.due_on);
+    const right = lampFor(b.due_on);
+    return ORDER[left.key] - ORDER[right.key] || (left.days ?? Infinity) - (right.days ?? Infinity);
+  });
 
 // The one line that decides where a wagon sits on the page: the nearest thing to a problem.
 export const worstLine = (lines = []) => sortedLines(lines)[0] || null;

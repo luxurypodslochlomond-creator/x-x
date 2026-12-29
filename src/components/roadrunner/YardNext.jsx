@@ -37,10 +37,11 @@ export default function YardNext() {
   useEffect(() => {
     let active = true;
     (async () => {
-      const [jobs, invoices, vehicles] = await Promise.all([
+      const [jobs, invoices, vehicles, drivers] = await Promise.all([
         book.RoadrunnerJob.list({ sort: '-created_date', limit: 500 }),
         book.RoadrunnerInvoice.list({ sort: '-created_date', limit: 500 }),
         book.RoadrunnerVehicle.list({ limit: 200 }),
+        book.RoadrunnerDriver.list({ limit: 200 }),
       ]);
       if (!active) return;
       setRead(
@@ -48,6 +49,7 @@ export default function YardNext() {
           jobs: unwrap(jobs),
           invoices: unwrap(invoices),
           vehicles: unwrap(vehicles),
+          drivers: unwrap(drivers),
           readings: book.RoadrunnerReadings.get(),
           podIds: await listPodIds().catch(() => null),
         })

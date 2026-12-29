@@ -24,7 +24,7 @@ export default function QuickDriver({ onPut }) {
 
   return (
     <div style={{ marginBottom: 16 }}>
-      <div style={{ ...mono, fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8C5A1E', marginBottom: 7 }}>
+      <div style={{ fontFamily: mono, fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8C5A1E', marginBottom: 7 }}>
         {t('put a driver on the book')}
       </div>
 
