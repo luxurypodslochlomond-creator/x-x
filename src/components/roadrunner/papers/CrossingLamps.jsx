@@ -6,12 +6,16 @@ import PaperViewer from '@/components/roadrunner/PaperViewer';
 import useNarrow from '@/components/roadrunner/useNarrow';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import {
-  ALL_PAPERS,
+  CAB_PAPERS,
   CROSSING_COUNT,
   CROSSING_GROUPS,
+  LOAD_GROUP_KEY,
+  LOAD_PAPER_KEYS,
   loadsAndPapers,
   readHeld,
+  readLoadHeld,
   writeHeld,
+  writeLoadHeld,
 } from '@/components/roadrunner/papers/crossingSet';
 import { getPaperPhoto, listPaperKeys, savePaperPhoto } from '@/components/roadrunner/papers/crossingPapers';
 
@@ -39,6 +43,10 @@ export default function CrossingLamps({ reload = 0 }) {
   const { t } = useRoadrunnerLanguage();
   const narrow = useNarrow(760);
   const [held, setHeld] = useState(readHeld);
+  // Which crossing the load's papers are being marked against. Empty until he says, because a
+  // CMR marked against the wrong load is worse than an unmarked one: it looks like an answer.
+  const [jobId, setJobId] = useState('');
+  const [loadHeld, setLoadHeld] = useState({});
   const [ask, setAsk] = useState('');
   const [open, setOpen] = useState(null);
   const [limit, setLimit] = useState(8);
@@ -50,7 +58,7 @@ export default function CrossingLamps({ reload = 0 }) {
   // paper's own line so the two facts are never separated: what he has, and the thing itself.
   const shootRef = useRef(null);
   const [photos, setPhotos] = useState(new Set());
-  const [shooting, setShooting] = useState('');
+  const [shooting, setShooting] = useState(null);
   const [viewing, setViewing] = useState(null);
 
   useEffect(() => {
@@ -66,6 +74,12 @@ export default function CrossingLamps({ reload = 0 }) {
       live = false;
     };
   }, [reload]);
+
+  // The load's own ticks, read the moment he picks the load. Off the phone, so there is nothing
+  // to wait for and nothing that can fail in a lay-by.
+  useEffect(() => {
+    setLoadHeld(jobId ? readLoadHeld(jobId) : {});
+  }, [jobId]);
 
   const look = async (key) => {
     if (viewing?.key === key) {
@@ -83,23 +97,23 @@ export default function CrossingLamps({ reload = 0 }) {
     }
   };
 
-  const shoot = (key) => {
-    setShooting(key);
+  const shoot = (pkey, paperKey) => {
+    setShooting({ pkey, paperKey });
     shootRef.current?.click();
   };
 
   const took = async (files) => {
     const file = Array.from(files || [])[0];
-    const key = shooting;
+    const { pkey, paperKey } = shooting || {};
     if (shootRef.current) shootRef.current.value = '';
-    setShooting('');
-    if (!file || !key) return;
+    setShooting(null);
+    if (!file || !pkey) return;
     try {
-      await savePaperPhoto(key, file, { taken_on: new Date().toISOString() });
-      setPhotos((was) => new Set(was).add(key));
+      await savePaperPhoto(pkey, file, { taken_on: new Date().toISOString() });
+      setPhotos((was) => new Set(was).add(pkey));
       // A photograph is not a verification — it can be the wrong paper in the wrong wallet —
       // but a man who has just shot it does have it, so the lamp goes on with the picture.
-      if (!held[key]) tick(key);
+      if (paperKey && !isHeld(paperKey)) tick(paperKey);
     } catch {
       /* The phone would not keep it. The tick is still his to make by hand. */
     }
@@ -108,14 +122,35 @@ export default function CrossingLamps({ reload = 0 }) {
   // Read once when the room opens: the book is on this phone, so there is nothing to wait for.
   const loads = useMemo(() => loadsAndPapers(Infinity), [reload]);
 
-  const count = ALL_PAPERS.filter((paper) => held[paper.key]).length;
+  // ── WHICH SET A PAPER BELONGS TO ────────────────────────────────────────────
+  // A cab paper is marked on the phone, because there is one wagon and one man. A load paper is
+  // marked against the load he picked, because there can be three crossings on at once and one
+  // tick cannot honestly stand for all of them.
+  const isHeld = (key) => Boolean((LOAD_PAPER_KEYS.has(key) ? loadHeld : held)[key]);
+
+  // A load paper's photograph belongs to that load too, so its key carries the job. Two CMRs for
+  // two crossings, two pictures, and neither one pretending to be the other.
+  const photoKey = (key) => (LOAD_PAPER_KEYS.has(key) && jobId ? `${jobId}:${key}` : key);
+
+  const cabHeld = CAB_PAPERS.filter((paper) => held[paper.key]).length;
+  const loadTicks = jobId ? [...LOAD_PAPER_KEYS].filter((key) => loadHeld[key]).length : 0;
+  const count = cabHeld + loadTicks;
 
   const tick = (key) => {
-    const next = { ...held };
+    const onLoad = LOAD_PAPER_KEYS.has(key);
+    // Nothing to mark it against yet. The line says so in words rather than quietly doing it.
+    if (onLoad && !jobId) return;
+    const current = onLoad ? loadHeld : held;
+    const next = { ...current };
     if (next[key]) delete next[key];
     else next[key] = true;
-    writeHeld(next);
-    setHeld(next);
+    if (onLoad) {
+      writeLoadHeld(jobId, next);
+      setLoadHeld(next);
+    } else {
+      writeHeld(next);
+      setHeld(next);
+    }
   };
 
   const search = ask.trim().toLowerCase();
@@ -158,8 +193,14 @@ export default function CrossingLamps({ reload = 0 }) {
           <button
             type="button"
             onClick={() => {
+              // Only what is on screen is cleared: the cab's set, and the one load he has open.
+              // Wiping the ticks of loads he is not looking at would be a press he did not mean.
               writeHeld({});
               setHeld({});
+              if (jobId) {
+                writeLoadHeld(jobId, {});
+                setLoadHeld({});
+              }
             }}
             style={{
               background: 'transparent',
@@ -232,16 +273,46 @@ export default function CrossingLamps({ reload = 0 }) {
       {groups.map((group) => (
         <div key={group.key}>
           <div style={head}>{t(group.name)}</div>
+
+          {/* ── WHICH LOAD, BEFORE ITS PAPERS ─────────────────────────────────
+              The load's papers are marked against one crossing, so the crossing is chosen first
+              and the list underneath belongs to it. A native picker on purpose: it is the one
+              control a thumb already knows, and it costs nothing on a bad signal. */}
+          {group.key === LOAD_GROUP_KEY && loads.length ? (
+            <div style={{ margin: '0 0 8px' }}>
+              <select
+                value={jobId}
+                onChange={(event) => setJobId(event.target.value)}
+                aria-label={t('which load')}
+                style={{ ...fieldPaper, marginTop: 2 }}
+              >
+                <option value="">{t('which load?')}</option>
+                {loads.map(({ job }) => (
+                  <option key={job.id} value={job.id}>
+                    {`${job.job_no || t('a job with no number')} · ${job.from || '—'} → ${job.to || '—'}`}
+                  </option>
+                ))}
+              </select>
+              {!jobId ? (
+                <div style={{ fontFamily: mono, fontSize: 9, letterSpacing: '0.09em', textTransform: 'uppercase', color: RR.muted, marginTop: 6, lineHeight: 1.6 }}>
+                  {t('pick the load, and its papers are marked against it')}
+                </div>
+              ) : null}
+            </div>
+          ) : null}
+
           {group.items.map((paper) => {
-            const on = Boolean(held[paper.key]);
-            const shot = photos.has(paper.key);
-            const showing = viewing?.key === paper.key;
+            const pkey = photoKey(paper.key);
+            const lit = isHeld(paper.key);
+            const needsLoad = LOAD_PAPER_KEYS.has(paper.key) && !jobId;
+            const shot = photos.has(pkey);
+            const showing = viewing?.key === pkey;
             return (
               <div key={paper.key} style={{ borderBottom: `1px solid ${RR.hair}` }}>
                 <div style={{ display: 'flex', alignItems: 'center' }}>
                   <button
                     type="button"
-                    aria-pressed={on}
+                    aria-pressed={lit}
                     onClick={() => tick(paper.key)}
                     style={{
                       flex: 1,
@@ -257,7 +328,7 @@ export default function CrossingLamps({ reload = 0 }) {
                       color: RR.ink,
                     }}
                   >
-                    <span className="rr-crossing-tick" aria-hidden="true">{on ? '✓' : '−'}</span>
+                    <span className="rr-crossing-tick" aria-hidden="true">{lit ? '✓' : '−'}</span>
                     <span style={{ flex: 1, minWidth: 0 }}>
                       <span style={{ display: 'block', fontFamily: condensed, fontSize: 14.5, fontWeight: 800, letterSpacing: '0.02em', lineHeight: 1.25 }}>
                         {t(paper.name)}
@@ -267,7 +338,7 @@ export default function CrossingLamps({ reload = 0 }) {
                       </span>
                     </span>
                     <span className="rr-crossing-fact">
-                      {on ? t('Marked held') : t('Not marked')}
+                      {needsLoad ? t('pick the load') : lit ? t('Marked held') : t('Not marked')}
                     </span>
                   </button>
 
@@ -277,7 +348,7 @@ export default function CrossingLamps({ reload = 0 }) {
                       photograph nobody finds at a barrier. */}
                   <button
                     type="button"
-                    onClick={() => (shot ? look(paper.key) : shoot(paper.key))}
+                    onClick={() => (shot ? look(pkey) : shoot(pkey, paper.key))}
                     aria-label={shot ? t('look at the paper') : t('photograph the paper')}
                     style={{
                       minHeight: 44,

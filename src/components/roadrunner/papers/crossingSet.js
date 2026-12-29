@@ -62,6 +62,30 @@ export const CROSSING_GROUPS = [
 export const ALL_PAPERS = CROSSING_GROUPS.flatMap((group) => group.items);
 export const CROSSING_COUNT = ALL_PAPERS.length;
 
+// ── NOT ALL OF THEM BELONG TO THE SAME THING ──────────────────────────────────
+// Brian, 29 December: "seems wrong one tick covers every crossing bro". He was reading a real
+// fault, not a preference: one CMR tick was standing for every load he had on, so a man with two
+// crossings running at once had one answer covering both. At a barrier that is the worst kind of
+// wrong — it is confidently wrong.
+//
+// The set was always two sets, and it should have said so:
+//
+//   THE CAB — the wagon and the man. One wagon, one man, one wallet in the door pocket, so one
+//   tick each is the plain truth. These stay exactly where they were, on the same key, so every
+//   tick he has already made is still his.
+//
+//   THE LOAD — the CMR, the MRN, the T1, the port reference, the EORI, the commercial invoice,
+//   the goods papers. These belong to a crossing and not to a phone, so each is marked against
+//   the load it is for. Two loads on, two CMRs, two answers, no lying to himself at a gate.
+export const LOAD_GROUP_KEY = 'load';
+export const LOAD_PAPER_KEYS = new Set(
+  CROSSING_GROUPS.filter((group) => group.key === LOAD_GROUP_KEY)
+    .flatMap((group) => group.items.map((item) => item.key))
+);
+export const CAB_PAPERS = ALL_PAPERS.filter((paper) => !LOAD_PAPER_KEYS.has(paper.key));
+export const CAB_COUNT = CAB_PAPERS.length;
+export const LOAD_COUNT = LOAD_PAPER_KEYS.size;
+
 // ── THE TICKS LIVE ON THE PHONE ───────────────────────────────────────────────
 // Not on a server, and not in the book's own records: a tick is "it is in the cab today", and
 // today is the phone in his hand. It is also the only honest place for it — a green lamp that
@@ -82,6 +106,34 @@ export const writeHeld = (held) => {
     localStorage.setItem(HELD_KEY, JSON.stringify(held || {}));
   } catch {
     /* A full phone still keeps the list on screen; the ticks are a convenience, not the record. */
+  }
+};
+
+// ── AND THE LOAD'S OWN TICKS, ONE SET A LOAD ──────────────────────────────────
+// Under its own key rather than folded into the cab's, for one reason that matters: a book kept
+// before this existed keeps every tick it already had, and nothing has to be migrated to make the
+// change safe. A man's marks are his marks, and a fix is not allowed to cost him one.
+const LOADS_KEY = 'roadrunner:crossing:loads:v1';
+
+const readAllLoads = () => {
+  try {
+    const held = JSON.parse(localStorage.getItem(LOADS_KEY) || '{}');
+    return held && typeof held === 'object' ? held : {};
+  } catch {
+    return {};
+  }
+};
+
+export const readLoadHeld = (jobId) => (jobId ? readAllLoads()[jobId] || {} : {});
+
+export const writeLoadHeld = (jobId, held) => {
+  if (!jobId) return;
+  try {
+    const all = readAllLoads();
+    all[jobId] = held || {};
+    localStorage.setItem(LOADS_KEY, JSON.stringify(all));
+  } catch {
+    /* A full phone still shows the list; the ticks are a convenience, not the record. */
   }
 };
 

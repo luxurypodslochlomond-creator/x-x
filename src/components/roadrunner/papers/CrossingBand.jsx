@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { RR } from '@/components/roadrunner/roadrunnerBrand';
 import { condensed, mono } from '@/components/roadrunner/roadrunnerUi';
 import VehicleLamp from '@/components/roadrunner/trucks/VehicleLamp';
-import { ALL_PAPERS, CROSSING_COUNT, readHeld } from '@/components/roadrunner/papers/crossingSet';
+import { CAB_COUNT, CAB_PAPERS, LOAD_COUNT, readHeld } from '@/components/roadrunner/papers/crossingSet';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
 // ── ON THE FIRST SCREEN, UNDER THE MOTOR ─────────────────────────────────────
@@ -17,9 +17,14 @@ import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguag
 // started yet, and it says nothing true about anything.
 export default function CrossingBand() {
   const { t } = useRoadrunnerLanguage();
+  // ── THE CAB ONLY, AND SAID SO ──────────────────────────────────────────────
+  // The load's papers belong to a load, and no load has been chosen on the front screen — so
+  // counting them here would be counting marks that are not about anything yet. This lamp is
+  // the wallet in the door pocket: the wagon and the man, which is what a man has on him before
+  // he has even looked at the next job.
   const held = readHeld();
-  const count = ALL_PAPERS.filter((paper) => held[paper.key]).length;
-  const every = count === CROSSING_COUNT;
+  const count = CAB_PAPERS.filter((paper) => held[paper.key]).length;
+  const every = count === CAB_COUNT;
 
   return (
     <section style={{ maxWidth: 580, margin: '0 auto', padding: '0 1.1rem 0.6rem' }}>
@@ -44,7 +49,7 @@ export default function CrossingBand() {
             {t('over the water')}
           </span>
           <span style={{ display: 'block', fontFamily: condensed, fontSize: 15, fontWeight: 800, letterSpacing: '0.02em', marginTop: 2 }}>
-            {count ? t('{n} of {m} held', { n: count, m: CROSSING_COUNT }) : t('{n} papers, one list', { n: CROSSING_COUNT })}
+            {count ? t('{n} of {m} in the cab', { n: count, m: CAB_COUNT }) : t('{n} in the cab, {m} a load', { n: CAB_COUNT, m: LOAD_COUNT })}
           </span>
         </span>
         <span aria-hidden style={{ fontFamily: condensed, fontSize: 15, fontWeight: 800, color: RR.birdEmber }}>→</span>
