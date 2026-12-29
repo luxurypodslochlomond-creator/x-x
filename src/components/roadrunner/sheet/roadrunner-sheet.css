@@ -1,0 +1,178 @@
+/* ── THE SHEET ──────────────────────────────────────────────────────────────────
+   Brian, 29 December: "these are standard designs tonight we could be coolasfuck for
+   right reasons bri and beyond any standard nonsens". He had just been shown four
+   layouts of the same app: a rail of six marks, a card, a button, a list. Every one of
+   them was the shape of software. None of them was the shape of the thing a haulier
+   actually works on, which is a sheet of paper with his day written down it.
+
+   So this is not a restyle of the app. It is the app with the app taken out of it:
+
+   No cards. No panels. No rounded corners. No shadows. No glowing lamps. Nothing on
+   this page is a "component". The structure is a hairline rule and the size of the
+   letters, the way it is on a printed docket, and the only ink laid flat is the one
+   action a man came here to take.
+
+   Two things carry the whole design, and both are arguments rather than decoration:
+
+   THE FILLING RULE. Under every job, a two-pixel rule that fills left to right as the
+   paper moves: nothing when the POD is outstanding, a third when it is in, two thirds
+   when the invoice is out, the whole way when the money has landed. Three coloured
+   chips say the same thing in three pieces; one rule says it in one glance, and it is
+   how a gauge works, not how a website works.
+
+   THE CONTENTS PAGE. There is no tab bar on a handset any more — no pill of glass, no
+   ink plate, no six icons in a row. Those are all the same borrowed object. A book
+   has a contents page, and so does this one: one word in the sign, and the rooms
+   listed as numbered lines you can hit with a glove on.
+
+   ── WHY THE PAPER PALETTE IS DECLARED HERE AND NOT ONLY ON A HANDSET ─────────
+   The product's colours flip to paper inside a phone-width media query, which meant a
+   working screen on a laptop was cream lettering on cream paper — invisible. The sheet
+   is a paper surface at every width, so it carries the paper palette at every width,
+   in one place. Everything inside it — the editor, the note recorder, the plates —
+   reads those tokens and comes out legible on any glass. */
+
+.rr-sheet {
+  --rr-ui-ink: var(--record-ink);
+  --rr-ui-bg: var(--record-paper);
+  --rr-ui-cab: var(--record-bone);
+  --rr-ui-panel: 255 255 255;
+  --rr-ui-rule: 214 208 193;
+  --rr-ui-accent: 179 36 36;
+  --rr-ui-label: var(--record-muted);
+  --rr-ui-good: 51 107 56;
+  --rr-ui-good-muted: 51 107 56;
+  --rr-ui-blue: 11 79 138;
+  --rr-ui-stop: var(--record-red);
+  --rr-ui-warning: 140 90 30;
+  --rr-ui-on-accent: 255 255 255;
+  background: rgb(var(--record-paper));
+  color: rgb(var(--record-ink));
+  font-family: var(--font-roadrunner-work);
+  min-height: 100%;
+}
+
+.rr-sheet-inner { max-width: 40rem; margin-inline: auto; padding: 1.15rem 1.15rem 2.5rem; }
+
+/* ── THE HEAD OF THE SHEET ────────────────────────────────────────────────────
+   One kicker, one very large word, one sentence. The title is set tight and heavy and
+   takes the top third of the first screen, because on a phone the first thing a man
+   should meet is the name of the work, not a menu or a picture. */
+.rr-sheet-head { margin: 0 0 .85rem; }
+.rr-sheet-kicker { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .6rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: rgb(var(--record-ink) / .55); }
+.rr-sheet-title { margin: .3rem 0 0; font-size: clamp(2.7rem, 13vw, 3.4rem); font-weight: 700; line-height: .88; letter-spacing: -.055em; }
+.rr-sheet-line { margin: .8rem 0 0; font-size: .95rem; line-height: 1.5; color: rgb(var(--record-ink) / .7); max-width: 34ch; }
+
+/* ── THE ONE FLAT INK ON THE PAGE ────────────────────────────────────────────
+   The way in is a band of ink across the sheet, not a button floating over it. It is
+   the only filled shape here, so a man never has to work out which of six things is
+   the one to press. */
+.rr-sheet-new { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 62px; margin: .35rem 0 0; padding: .95rem 1.05rem; border: 0; border-radius: 0; background: rgb(var(--record-ink)); color: rgb(var(--record-paper)); font-size: 1.05rem; font-weight: 700; letter-spacing: -.015em; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.rr-sheet-new span:last-child { font-size: 1.4rem; font-weight: 400; color: rgb(var(--record-signal)); }
+.rr-sheet-new:active { background: rgb(var(--record-ink) / .84); }
+
+.rr-sheet-tools { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem .95rem; padding: .6rem 0 .85rem; border-bottom: 1px solid rgb(var(--record-ink) / .16); margin-bottom: 1.1rem; }
+
+.rr-sheet-empty { padding: 0 0 .35rem; }
+.rr-sheet-empty-title { margin: 0; font-size: 1.55rem; font-weight: 700; line-height: 1.1; letter-spacing: -.035em; }
+.rr-sheet-empty-line { margin: .45rem 0 0; font-size: .95rem; line-height: 1.55; color: rgb(var(--record-ink) / .7); max-width: 34ch; }
+
+.rr-sheet-notice { margin: 0 0 .9rem; padding-left: .7rem; border-left: 2px solid rgb(var(--record-red)); font-size: .86rem; line-height: 1.5; color: rgb(var(--record-ink) / .75); }
+
+.rr-sheet-sub { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin: 1.3rem 0 .35rem; }
+.rr-sheet-sub span { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .58rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: rgb(var(--record-ink) / .55); }
+
+.rr-sheet-back { display: inline-flex; align-items: center; min-height: 44px; margin: 0 0 .5rem; padding: 0; border: 0; background: none; color: rgb(var(--record-ink) / .65); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .6rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; cursor: pointer; }
+
+.rr-sheet-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding: .75rem .85rem; margin-bottom: 1rem; border-left: 3px solid rgb(var(--record-red)); background: rgb(var(--record-ink) / .045); font-size: .86rem; line-height: 1.5; }
+.rr-sheet-confirm > span { flex: 1 1 12rem; min-width: 0; }
+.rr-sheet-danger { min-height: 42px; padding: .55rem .85rem; border: 1px solid rgb(var(--record-red)); border-radius: 0; background: transparent; color: rgb(var(--record-red)); font-size: .78rem; font-weight: 700; letter-spacing: .04em; cursor: pointer; }
+.rr-sheet-quiet { min-height: 42px; padding: .55rem .85rem; border: 1px solid rgb(var(--record-ink) / .25); border-radius: 0; background: transparent; color: rgb(var(--record-ink)); font-size: .78rem; font-weight: 600; letter-spacing: .04em; cursor: pointer; }
+
+/* ── THE TALLY ───────────────────────────────────────────────────────────────
+   Three figures across the top of the work, set the way a counter is set: the number
+   large, the words small and tracked underneath. No dial, no moulding, no glow — the
+   lamps were a black dashboard bolted inside a paper page, which is the exact seam
+   that made the product look like two things stapled together. */
+.rr-counts { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid rgb(var(--record-ink)); border-bottom: 1px solid rgb(var(--record-ink) / .16); margin: 0 0 .2rem; }
+.rr-count { display: grid; gap: .2rem; padding: .7rem .1rem .75rem; }
+.rr-count + .rr-count { border-left: 1px solid rgb(var(--record-ink) / .12); padding-left: .7rem; }
+.rr-count-n { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.75rem; font-weight: 700; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.rr-count-w { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .55rem; font-weight: 700; line-height: 1.3; letter-spacing: .13em; text-transform: uppercase; color: rgb(var(--record-ink) / .55); }
+.rr-count.is-stop .rr-count-n, .rr-count.is-stop .rr-count-w { color: rgb(var(--record-red)); }
+
+.rr-crew { padding: .35rem 0 .15rem; border-bottom: 1px solid rgb(var(--record-ink) / .16); }
+.rr-crew-row { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; padding: .3rem 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .6rem; letter-spacing: .1em; text-transform: uppercase; }
+.rr-crew-name { font-weight: 700; color: rgb(var(--record-ink) / .8); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rr-crew-n { flex: none; color: rgb(var(--record-ink) / .55); }
+
+/* ── WHERE A PAPER HAS STOPPED ───────────────────────────────────────────────
+   A line per stopped paper: a rule in its own colour down the left, the job and the
+   sentence under it, the age at the right. It used to be a bordered card with a
+   header, which is a dashboard; this is a list of things that are costing money. */
+.rr-stopped { margin: 1.15rem 0 1.4rem; }
+.rr-stopped-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-bottom: .4rem; border-bottom: 1px solid rgb(var(--record-ink) / .16); }
+.rr-stopped-head span { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .58rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: rgb(var(--record-ink) / .55); }
+.rr-stopped-row { display: grid; grid-template-columns: 3px minmax(0, 1fr) auto; gap: .75rem; align-items: stretch; width: 100%; padding: .55rem 0; border: 0; border-bottom: 1px solid rgb(var(--record-ink) / .1); background: none; text-align: left; color: inherit; cursor: pointer; font-family: inherit; }
+.rr-stopped-bar { width: 3px; background: currentColor; }
+.rr-stopped-job { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .64rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgb(var(--record-ink) / .85); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rr-stopped-word { display: block; margin-top: .15rem; font-size: .8rem; line-height: 1.4; color: rgb(var(--record-ink) / .68); }
+.rr-stopped-days { align-self: start; padding-top: .1rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .6rem; letter-spacing: .06em; color: rgb(var(--record-ink) / .5); }
+.rr-stopped-more { display: block; width: 100%; min-height: 40px; padding: .55rem 0; border: 0; border-bottom: 1px solid rgb(var(--record-ink) / .1); background: none; text-align: left; cursor: pointer; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .58rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgb(var(--record-red)); }
+
+/* ── A JOB, AS A DOCKET ──────────────────────────────────────────────────────
+   Number and day at the top in the machine's own hand, the run large, the customer
+   quiet, and then the filling rule. Read top to bottom it answers the three questions
+   in the order they are asked: which job, where to, and how far along is my money. */
+.rr-dockets { border-top: 2px solid rgb(var(--record-ink)); }
+.rr-docket { display: block; width: 100%; padding: .85rem 0 .9rem; border: 0; border-bottom: 1px solid rgb(var(--record-ink) / .14); border-radius: 0; background: none; text-align: left; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.rr-docket:active { background: rgb(var(--record-ink) / .045); }
+.rr-docket-top { display: flex; align-items: baseline; gap: .6rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .6rem; letter-spacing: .11em; text-transform: uppercase; color: rgb(var(--record-ink) / .52); }
+.rr-docket-no { font-weight: 700; color: rgb(var(--record-ink) / .88); }
+.rr-docket-who { margin-left: auto; max-width: 46%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rr-docket-route { display: block; margin: .4rem 0 0; font-size: 1.24rem; font-weight: 700; line-height: 1.2; letter-spacing: -.035em; }
+.rr-docket-route em { font-style: normal; padding: 0 .18em; color: rgb(var(--record-ink) / .32); }
+.rr-docket-meta { display: block; margin-top: .22rem; font-size: .78rem; line-height: 1.4; color: rgb(var(--record-ink) / .6); }
+.rr-docket-track { position: relative; display: block; height: 2px; margin: .75rem 0 .4rem; background: rgb(var(--record-ink) / .13); }
+.rr-docket-fill { position: absolute; top: 0; bottom: 0; left: 0; background: rgb(var(--record-ink)); }
+.rr-docket.is-paid .rr-docket-fill { background: rgb(var(--record-botanical)); }
+.rr-docket-state { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .56rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgb(var(--record-ink) / .55); }
+.rr-docket.is-stop .rr-docket-state { color: rgb(var(--record-red)); }
+
+/* ── THE CONTENTS PAGE ───────────────────────────────────────────────────────
+   The one control in the sign on a handset, and the room it opens. No icons, no pill,
+   no plate: a numbered list of the rooms in the order a day runs, each one a line you
+   can hit without looking, and the room you are standing in laid in ink. */
+.rr-index-button { position: relative; display: none; align-items: center; gap: .4rem; min-height: 44px; padding: 0 .15rem; border: 0; background: none; color: rgb(var(--rr-umber, 110 74 46)); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+@media (max-width: 759px) { .rr-index-button { display: inline-flex; } }
+.rr-index-button:active { opacity: .6; }
+.rr-index-rule { display: grid; gap: 3px; width: 17px; }
+.rr-index-rule i { display: block; height: 2px; background: currentColor; }
+.rr-index-rule i:nth-child(2) { width: 71%; }
+.rr-index-rule i:nth-child(3) { width: 43%; }
+.rr-index-word { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .53rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.rr-index-dot { position: absolute; top: 7px; right: -1px; width: 6px; height: 6px; border-radius: 50%; background: rgb(var(--record-red)); }
+
+.rr-index-sheet { position: fixed; inset: 0; z-index: 80; overflow-y: auto; overscroll-behavior: contain; padding: max(.9rem, env(safe-area-inset-top)) 0 max(1.5rem, env(safe-area-inset-bottom)); background: rgb(var(--record-paper)); color: rgb(var(--record-ink)); font-family: var(--font-roadrunner-work); animation: rr-index-in 220ms cubic-bezier(.22, 1, .36, 1) both; }
+.rr-index-inner { max-width: 34rem; margin-inline: auto; padding: 0 1.15rem; }
+.rr-index-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: .6rem; border-bottom: 2px solid rgb(var(--record-ink)); }
+.rr-index-kicker { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .6rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: rgb(var(--record-ink) / .55); }
+.rr-index-close { min-height: 44px; padding: 0; border: 0; background: none; color: rgb(var(--record-ink)); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .6rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; cursor: pointer; }
+.rr-index-list { list-style: none; margin: 0; padding: 0; }
+.rr-index-list li { border-bottom: 1px solid rgb(var(--record-ink) / .14); }
+.rr-index-list a { display: flex; align-items: baseline; gap: .9rem; min-height: 70px; padding: .9rem .1rem; color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.rr-index-no { flex: none; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .62rem; font-weight: 700; letter-spacing: .1em; color: rgb(var(--record-ink) / .38); }
+.rr-index-words { display: grid; gap: .18rem; min-width: 0; }
+.rr-index-name { font-size: 1.5rem; font-weight: 700; line-height: 1; letter-spacing: -.04em; }
+.rr-index-gloss { font-size: .8rem; line-height: 1.35; color: rgb(var(--record-ink) / .6); }
+.rr-index-list li.is-here { background: rgb(var(--record-ink)); }
+.rr-index-list li.is-here a { padding-inline: .7rem; color: rgb(var(--record-paper)); }
+.rr-index-list li.is-here .rr-index-no, .rr-index-list li.is-here .rr-index-gloss { color: rgb(var(--record-paper) / .62); }
+.rr-index-foot { display: flex; align-items: center; flex-wrap: wrap; gap: .2rem 1.3rem; padding-top: .9rem; }
+.rr-index-foot a { display: inline-flex; align-items: center; min-height: 44px; color: rgb(var(--record-ink) / .7); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .58rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
+
+@keyframes rr-index-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .rr-index-sheet { animation: none; }
+}

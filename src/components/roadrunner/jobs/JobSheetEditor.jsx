@@ -123,7 +123,7 @@ export default function JobSheetEditor({ draft, onChange, onSave, onBack, onDele
           <select
             value={draft.vehicle_id || ''}
             onChange={(event) => chooseWagon(event.target.value)}
-            style={{ ...field, colorScheme: 'dark' }}
+            style={{ ...field, colorScheme: 'light' }}
           >
             <option value="">{t('not said')}</option>
             {wagons.map((wagon) => (
@@ -173,7 +173,7 @@ export default function JobSheetEditor({ draft, onChange, onSave, onBack, onDele
                 type="date"
                 value={draft.date_accepted || ''}
                 onChange={(event) => set('date_accepted', event.target.value)}
-                style={{ ...field, colorScheme: 'dark' }}
+                style={{ ...field, colorScheme: 'light' }}
               />
             </label>
             {extraFields.map(renderField)}

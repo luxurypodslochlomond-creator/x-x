@@ -1,18 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import RoadrunnerPageHead from '@/components/roadrunner/RoadrunnerPageHead';
-import SignButton from '@/components/roadrunner/SignButton';
-import useNarrow from '@/components/roadrunner/useNarrow';
-import { RR } from '@/components/roadrunner/roadrunnerSurface';
-import { condensed, label } from '@/components/roadrunner/roadrunnerUi';
-import { LoadMark } from '@/components/roadrunner/RoadrunnerMarks';
+import SheetHead from '@/components/roadrunner/sheet/SheetHead';
+import SheetDocket from '@/components/roadrunner/sheet/SheetDocket';
+import SheetCounts from '@/components/roadrunner/sheet/SheetCounts';
+import SheetStopped from '@/components/roadrunner/sheet/SheetStopped';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import { book } from '@/components/roadrunner/bookStore';
 import { listPodIds } from '@/components/roadrunner/podStore';
 import { byDriver, countStages, nextJobNumber } from '@/components/roadrunner/jobs/jobTraffic';
-import CabLamps from '@/components/roadrunner/jobs/CabLamps';
-import NothingMissed from '@/components/roadrunner/jobs/NothingMissed';
-import JobRow from '@/components/roadrunner/jobs/JobRow';
 import JobSheetEditor from '@/components/roadrunner/jobs/JobSheetEditor';
 import TakeInJob from '@/components/roadrunner/jobs/TakeInJob';
 import VoiceNotes from '@/components/roadrunner/VoiceNotes';
@@ -30,9 +25,17 @@ import VoiceNotes from '@/components/roadrunner/VoiceNotes';
 //
 // It lives on the device with the rest of the book (see bookStore.js): no sign-in, and it opens
 // at a gate with no signal, which is where a job actually gets written down.
+//
+// ── AND IT IS A SHEET NOW, NOT A SCREEN ──────────────────────────────────────
+// Brian, 29 December: "these are standard designs tonight we could be coolasfuck for right
+// reasons bri and beyond any standard nonsens". Everything here had been arranged the way
+// software is arranged — a card of lamps, a bordered panel of warnings, a list of rows, a
+// button in a corner — under a rail of six marks. All of that is gone. What is left is the
+// order the page is actually read in: the name of the work, the way in, the tally, what has
+// stopped, and the jobs one under another with a rule that fills as the money moves. No
+// logic changed — the same ticks, the same store, the same numbers. Only the shape.
 export default function RoadrunnerJobs() {
   const { t } = useRoadrunnerLanguage();
-  const narrow = useNarrow(760);
   const { search } = useLocation();
   const navigate = useNavigate();
   const [jobs, setJobs] = useState([]);
@@ -146,112 +149,103 @@ export default function RoadrunnerJobs() {
     setDraft(record);
   };
 
+  const back = () => {
+    setDraft(null);
+    setConfirming(false);
+    if (search) navigate('/roadrunner/jobs', { replace: true });
+  };
+
   const counts = countStages(jobs);
+  const hands = byDriver(jobs);
+  // One line per hand, only when a name has actually been typed on a job. A one-truck book
+  // keeps the three figures it has always had and nothing else appears.
+  const crew = hands.some((row) => row.name) ? hands : [];
 
   return (
-    <div style={{ padding: narrow ? '20px 16px 28px' : '26px 18px 40px', color: RR.bone }}>
-      <div style={{ maxWidth: 900, margin: '0 auto' }}>
-        <RoadrunnerPageHead
-          Mark={LoadMark}
-          tone="cab"
-          title="jobs"
-          standfirst="Every job, its paperwork and progress."
-        />
-
-        {/* ── THE EASIEST WAY IN ──────────────────────────────────────────────
-            Brian, 27 December: "easiest way in world missing bro... vintage voice notes if
-            needed so boss or cowboy can remember". A form is not the way in; saying it out loud
-            in the cab is. One button, no title to invent, and the note stays on this phone with
-            the time it was made. */}
-        <VoiceNotes />
-
-        {confirming ? (
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              gap: 10,
-              padding: '11px 12px',
-              marginBottom: 16,
-              background: RR.panel,
-              border: `1px solid ${RR.steel}`,
-              borderLeft: `3px solid ${RR.signRed}`,
-              borderRadius: 3,
-            }}
-          >
-            <span style={{ flex: '1 1 190px', minWidth: 0, fontSize: 13, lineHeight: 1.55, color: RR.dim }}>
-              {t('take {number} off the sheet?', { number: draft?.job_no || t('this job') })}
-            </span>
-            <SignButton size="sm" tone="stop" onClick={remove}>
-              {t('take it off')}
-            </SignButton>
-            <SignButton size="sm" tone="quiet" onClick={() => setConfirming(false)}>
-              {t('keep it')}
-            </SignButton>
-          </div>
-        ) : null}
-
-        {notice && !draft ? (
-          <div style={{ borderLeft: `2px solid ${RR.amber}`, paddingLeft: 11, fontSize: 13, lineHeight: 1.55, marginBottom: 18, color: RR.dim }}>
-            {t(notice)}
-          </div>
-        ) : null}
-
+    <div className="rr-sheet">
+      <div className="rr-sheet-inner">
         {draft ? (
-          <JobSheetEditor
-            draft={draft}
-            onChange={setDraft}
-            onSave={save}
-            onBack={() => {
-              setDraft(null);
-              setConfirming(false);
-              if (search) navigate('/roadrunner/jobs', { replace: true });
-            }}
-            onDelete={() => setConfirming(true)}
-            saving={saving}
-            notice={notice}
-          />
-        ) : loading ? (
-          <div style={{ ...label, padding: '40px 0' }}>{t('loading the sheet…')}</div>
-        ) : jobs.length === 0 ? (
           <>
-            <div style={{ fontFamily: condensed, fontSize: narrow ? 23 : 20, fontWeight: 800, lineHeight: 1.25, letterSpacing: '-0.01em', maxWidth: '22ch' }}>
-              {t('no jobs yet')}
-            </div>
-            <div style={{ fontSize: 13.5, lineHeight: 1.65, color: RR.dim, marginTop: 9, maxWidth: '34ch' }}>
-              {t('Add a job, or import one sent from another device.')}
-            </div>
-            <div style={{ marginTop: 18, display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
-              <SignButton tone="lit" onClick={startNew}>
-                {t('new job')}
-              </SignButton>
-              {/* A driver's finished job can arrive before a man has written one himself. */}
-              <TakeInJob onTaken={tookIn} />
-            </div>
+            <button type="button" className="rr-sheet-back" onClick={back}>
+              <span aria-hidden="true">←&nbsp;</span>{t('the sheet')}
+            </button>
+
+            {confirming ? (
+              <div className="rr-sheet-confirm">
+                <span>{t('take {number} off the sheet?', { number: draft?.job_no || t('this job') })}</span>
+                <button type="button" className="rr-sheet-danger" onClick={remove}>{t('take it off')}</button>
+                <button type="button" className="rr-sheet-quiet" onClick={() => setConfirming(false)}>{t('keep it')}</button>
+              </div>
+            ) : null}
+
+            <JobSheetEditor
+              draft={draft}
+              onChange={setDraft}
+              onSave={save}
+              onBack={back}
+              onDelete={() => setConfirming(true)}
+              saving={saving}
+              notice={notice}
+            />
           </>
         ) : (
           <>
-            {/* The week's state, read off the dash before a single line of the sheet. */}
-            <CabLamps counts={counts} drivers={byDriver(jobs)} narrow={narrow} />
+            <SheetHead
+              kicker={jobs.length ? t('{count} on the sheet', { count: jobs.length }) : t('the sheet')}
+              title="jobs"
+              line="Every job, its paperwork and progress."
+            />
 
-            {/* Where every unpaid paper has stopped, and for how long. Read off the ticks
-                above and the photographs on this phone — it holds no facts of its own. */}
-            {podIds ? <NothingMissed jobs={jobs} podIds={podIds} onOpen={open} narrow={narrow} /> : null}
+            {notice ? <p className="rr-sheet-notice">{t(notice)}</p> : null}
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10 }}>
-              <span style={{ ...label, flex: 1 }}>{t('the sheet')}</span>
-              <TakeInJob onTaken={tookIn} />
-              <SignButton size="sm" tone="lit" onClick={startNew}>
-                {t('new job')}
-              </SignButton>
+            {!loading && jobs.length === 0 ? (
+              <div className="rr-sheet-empty">
+                <p className="rr-sheet-empty-title">{t('no jobs yet')}</p>
+                <p className="rr-sheet-empty-line">{t('Add a job, or import one sent from another device.')}</p>
+              </div>
+            ) : null}
+
+            {/* ── THE ONE FLAT INK ON THE SHEET ────────────────────────────────
+                The way in is a band across the page, not a button in a corner: it is the
+                only filled shape here, so a man never has to work out which of six things
+                is the one to press. */}
+            <button type="button" className="rr-sheet-new" onClick={startNew}>
+              <span>{t('new job')}</span>
+              <span aria-hidden="true">→</span>
+            </button>
+
+            {/* ── THE EASIEST WAY IN ───────────────────────────────────────────
+                A form is not the way in; saying it out loud in the cab is. The note stays
+                on this phone with the time it was made. */}
+            <VoiceNotes />
+
+            <div className="rr-sheet-tools">
+              <TakeInJob onTaken={tookIn} tone="paper" />
             </div>
 
-            <div style={{ borderTop: `1px solid ${RR.steel}` }}>
-              {jobs.map((job) => (
-                <JobRow key={job.id} job={job} onOpen={open} />
-              ))}
-            </div>
+            {loading ? (
+              <div className="rr-sheet-sub"><span>{t('loading the sheet…')}</span></div>
+            ) : jobs.length ? (
+              <>
+                <SheetCounts counts={counts} crew={crew} />
+
+                {/* Where every unpaid paper has stopped, and for how long. Read off the
+                    ticks above and the photographs on this phone — it holds no facts of
+                    its own. */}
+                {podIds ? <SheetStopped jobs={jobs} podIds={podIds} onOpen={open} /> : null}
+
+                <div className="rr-sheet-sub">
+                  <span>{t('the sheet')}</span>
+                  <span>{jobs.length}</span>
+                </div>
+
+                <div className="rr-dockets">
+                  {jobs.map((job) => (
+                    <SheetDocket key={job.id} job={job} onOpen={open} />
+                  ))}
+                </div>
+              </>
+            ) : null}
           </>
         )}
       </div>
