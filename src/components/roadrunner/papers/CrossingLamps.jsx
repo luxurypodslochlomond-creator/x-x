@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { RR } from '@/components/roadrunner/roadrunnerBrand';
 import { condensed, fieldPaper, mono } from '@/components/roadrunner/roadrunnerUi';
 import { useNavigate } from 'react-router-dom';
@@ -13,6 +13,7 @@ import {
   readHeld,
   writeHeld,
 } from '@/components/roadrunner/papers/crossingSet';
+import { getPaperPhoto, listPaperKeys, savePaperPhoto } from '@/components/roadrunner/papers/crossingPapers';
 
 // ── THE CROSSING, IN LAMPS ────────────────────────────────────────────────────
 // One big lamp at the top for the whole crossing, one small lamp for every paper, and one for
@@ -42,6 +43,67 @@ export default function CrossingLamps({ reload = 0 }) {
   const [open, setOpen] = useState(null);
   const [limit, setLimit] = useState(8);
   const navigate = useNavigate();
+
+  // ── THE PHOTOGRAPH BEHIND THE TICK ──────────────────────────────────────────
+  // A tick says he believes the paper is in the cab. A photograph is the paper itself, and at
+  // a barrier that is the difference between an answer and a claim. The camera sits on the
+  // paper's own line so the two facts are never separated: what he has, and the thing itself.
+  const shootRef = useRef(null);
+  const [photos, setPhotos] = useState(new Set());
+  const [shooting, setShooting] = useState('');
+  const [viewing, setViewing] = useState(null);
+
+  useEffect(() => {
+    let live = true;
+    listPaperKeys()
+      .then((keys) => {
+        if (live) setPhotos(keys);
+      })
+      .catch(() => {
+        /* No store on this handset: the ticks still work, which is what they always did. */
+      });
+    return () => {
+      live = false;
+    };
+  }, [reload]);
+
+  const look = async (key) => {
+    if (viewing?.key === key) {
+      URL.revokeObjectURL(viewing.url);
+      setViewing(null);
+      return;
+    }
+    try {
+      const found = await getPaperPhoto(key);
+      if (!found?.blob) return;
+      if (viewing?.url) URL.revokeObjectURL(viewing.url);
+      setViewing({ key, url: URL.createObjectURL(found.blob) });
+    } catch {
+      /* The store refused. Nothing to show, and the tick still stands. */
+    }
+  };
+
+  const shoot = (key) => {
+    setShooting(key);
+    shootRef.current?.click();
+  };
+
+  const took = async (files) => {
+    const file = Array.from(files || [])[0];
+    const key = shooting;
+    if (shootRef.current) shootRef.current.value = '';
+    setShooting('');
+    if (!file || !key) return;
+    try {
+      await savePaperPhoto(key, file, { taken_on: new Date().toISOString() });
+      setPhotos((was) => new Set(was).add(key));
+      // A photograph is not a verification — it can be the wrong paper in the wrong wallet —
+      // but a man who has just shot it does have it, so the lamp goes on with the picture.
+      if (!held[key]) tick(key);
+    } catch {
+      /* The phone would not keep it. The tick is still his to make by hand. */
+    }
+  };
 
   // Read once when the room opens: the book is on this phone, so there is nothing to wait for.
   const loads = useMemo(() => loadsAndPapers(Infinity), [reload]);
@@ -172,39 +234,78 @@ export default function CrossingLamps({ reload = 0 }) {
           <div style={head}>{t(group.name)}</div>
           {group.items.map((paper) => {
             const on = Boolean(held[paper.key]);
+            const shot = photos.has(paper.key);
+            const showing = viewing?.key === paper.key;
             return (
-              <button
-                key={paper.key}
-                type="button"
-                aria-pressed={on}
-                onClick={() => tick(paper.key)}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 9,
-                  width: '100%',
-                  textAlign: 'left',
-                  background: 'transparent',
-                  border: 'none',
-                  borderBottom: `1px solid ${RR.hair}`,
-                  padding: '9px 2px',
-                  cursor: 'pointer',
-                  color: RR.ink,
-                }}
-              >
-                <span className="rr-crossing-tick" aria-hidden="true">{on ? '✓' : '−'}</span>
-                <span style={{ flex: 1, minWidth: 0 }}>
-                  <span style={{ display: 'block', fontFamily: condensed, fontSize: 14.5, fontWeight: 800, letterSpacing: '0.02em', lineHeight: 1.25 }}>
-                    {t(paper.name)}
-                  </span>
-                  <span style={{ display: 'block', fontFamily: mono, fontSize: 9, letterSpacing: '0.09em', textTransform: 'uppercase', color: RR.muted, marginTop: 2 }}>
-                    {t(paper.said)}
-                  </span>
-                </span>
-                <span className="rr-crossing-fact">
-                  {on ? t('Marked held') : t('Not marked')}
-                </span>
-              </button>
+              <div key={paper.key} style={{ borderBottom: `1px solid ${RR.hair}` }}>
+                <div style={{ display: 'flex', alignItems: 'center' }}>
+                  <button
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => tick(paper.key)}
+                    style={{
+                      flex: 1,
+                      minWidth: 0,
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 9,
+                      textAlign: 'left',
+                      background: 'transparent',
+                      border: 'none',
+                      padding: '9px 2px',
+                      cursor: 'pointer',
+                      color: RR.ink,
+                    }}
+                  >
+                    <span className="rr-crossing-tick" aria-hidden="true">{on ? '✓' : '−'}</span>
+                    <span style={{ flex: 1, minWidth: 0 }}>
+                      <span style={{ display: 'block', fontFamily: condensed, fontSize: 14.5, fontWeight: 800, letterSpacing: '0.02em', lineHeight: 1.25 }}>
+                        {t(paper.name)}
+                      </span>
+                      <span style={{ display: 'block', fontFamily: mono, fontSize: 9, letterSpacing: '0.09em', textTransform: 'uppercase', color: RR.muted, marginTop: 2 }}>
+                        {t(paper.said)}
+                      </span>
+                    </span>
+                    <span className="rr-crossing-fact">
+                      {on ? t('Marked held') : t('Not marked')}
+                    </span>
+                  </button>
+
+                  {/* ── THE PAPER ITSELF ──────────────────────────────────────
+                      One press to shoot it, one press to look at it again. It sits on the
+                      paper's own line, because a photograph filed somewhere else is a
+                      photograph nobody finds at a barrier. */}
+                  <button
+                    type="button"
+                    onClick={() => (shot ? look(paper.key) : shoot(paper.key))}
+                    aria-label={shot ? t('look at the paper') : t('photograph the paper')}
+                    style={{
+                      minHeight: 44,
+                      minWidth: 46,
+                      marginLeft: 6,
+                      padding: '0 8px',
+                      border: 'none',
+                      background: 'none',
+                      color: shot ? RR.birdEmber : RR.muted,
+                      fontFamily: mono,
+                      fontSize: 8.5,
+                      letterSpacing: '0.1em',
+                      textTransform: 'uppercase',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    {shot ? t('paper') : t('photo')}
+                  </button>
+                </div>
+
+                {showing ? (
+                  <img
+                    src={viewing.url}
+                    alt={t(paper.name)}
+                    style={{ display: 'block', width: '100%', height: 'auto', margin: '0 0 10px', border: `1px solid ${RR.hair}` }}
+                  />
+                ) : null}
+              </div>
             );
           })}
         </div>
@@ -223,6 +324,17 @@ export default function CrossingLamps({ reload = 0 }) {
       </p>
 
       {open ? <PaperViewer doc={open.doc} invoice={open.invoice} onClose={() => setOpen(null)} /> : null}
+
+      {/* One camera for the whole set, aimed at whichever paper was pressed. The photo goes
+          straight into the phone's own store and nowhere else. */}
+      <input
+        ref={shootRef}
+        type="file"
+        accept="image/*"
+        capture="environment"
+        onChange={(e) => took(e.target.files)}
+        style={{ position: 'absolute', width: 1, height: 1, opacity: 0, overflow: 'hidden', pointerEvents: 'none' }}
+      />
     </section>
   );
 }
