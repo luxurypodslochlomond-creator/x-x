@@ -1,0 +1,52 @@
+/* ── THE TICKETS, READ AS PAPERWORK ────────────────────────────────────────────
+   The book's list was a row of text with a filled status pill on it, which is the shape of
+   a dashboard. A haulier's book is a pile of stubs, and a stub is read from the money
+   backwards: what it is worth, who owes it, whether it has gone out. So the money is the
+   loudest thing on the line, the status is a plain word in its own ink rather than a pill,
+   and the row answers a hand — a hairline of amber down its edge when you point at it, and
+   the two doors coming up out of the quiet.
+
+   All of it is chrome. Nothing here decides anything; the arithmetic, the versions and the
+   payment rules are untouched. */
+
+.rr-ticket-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  border-bottom: 1px solid rgb(var(--rr-ui-rule));
+  border-left: 2px solid transparent;
+  margin-left: -2px;
+  padding-left: 12px;
+  transition: background 140ms ease, border-left-color 140ms ease;
+}
+
+.rr-ticket-row:hover,
+.rr-ticket-row:focus-within {
+  background: rgba(255, 176, 32, 0.05);
+  border-left-color: rgb(var(--rr-ui-accent));
+}
+
+/* The doors sit back until the row is under the hand — on a phone there is no hand hovering,
+   so they are simply always there. */
+.rr-ticket-doors {
+  opacity: 0.5;
+  transition: opacity 140ms ease;
+}
+
+.rr-ticket-row:hover .rr-ticket-doors,
+.rr-ticket-row:focus-within .rr-ticket-doors {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .rr-ticket-doors {
+    opacity: 1 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rr-ticket-row,
+  .rr-ticket-doors {
+    transition: none;
+  }
+}

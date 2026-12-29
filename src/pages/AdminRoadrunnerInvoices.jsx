@@ -1,10 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import BookDoorLink from '@/components/roadrunner/BookDoorLink';
-import { SkipMark } from '@/components/roadrunner/RoadrunnerMarks';
 import RoadrunnerDeck from '@/components/roadrunner/RoadrunnerDeck';
 import BookMobileActions from '@/components/roadrunner/BookMobileActions';
 import BookSummary from '@/components/roadrunner/BookSummary';
+import BookTickets from '@/components/roadrunner/book/BookTickets';
 import BookLead from '@/components/roadrunner/BookLead';
 import InvoicePreview from '@/components/roadrunner/InvoicePreview';
 import InvoiceEditor from '@/components/roadrunner/InvoiceEditor';
@@ -12,8 +12,7 @@ import InvoiceVersions from '@/components/roadrunner/InvoiceVersions';
 import downloadInvoicePdf from '@/components/roadrunner/downloadInvoicePdf';
 import downloadInvoiceWord from '@/components/roadrunner/downloadInvoiceWord';
 import useNarrow from '@/components/roadrunner/useNarrow';
-import { money, totalsOf } from '@/components/roadrunner/invoiceTotals';
-import { dateOf } from '@/components/roadrunner/InvoiceSheet';
+import { totalsOf } from '@/components/roadrunner/invoiceTotals';
 import { RR } from '@/components/roadrunner/roadrunnerSurface';
 import { mono, label } from '@/components/roadrunner/roadrunnerUi';
 import SignButton from '@/components/roadrunner/SignButton';
@@ -23,7 +22,6 @@ import { keepDraft, readDraft, dropDraft } from '@/components/roadrunner/draftKe
 // The book is kept on this device, not on a server behind a sign-in. See bookStore.js.
 import { book } from '@/components/roadrunner/bookStore';
 import StatementDesk from '@/components/roadrunner/StatementDesk';
-import { isLate, daysLate } from '@/components/roadrunner/customerTotals';
 import { draftJobLine, workLinks } from '@/components/roadrunner/workLinks';
 
 // 'late' is not a status — it is a ticket that has gone out and not come back. It wears
@@ -488,68 +486,14 @@ export default function AdminRoadrunnerInvoices() {
         ) : (
           <>
             <BookSummary invoices={invoices} narrow={narrow} />
-            <div style={{ borderTop: `1px solid ${RR.steel}` }}>
-              {invoices.map((invoice) => (
-                <div
-                  key={invoice.id}
-                  style={{ borderBottom: `1px solid ${RR.steel}`, padding: narrow ? '14px 0' : '15px 0', display: 'flex', flexWrap: 'wrap', gap: narrow ? 10 : 14, alignItems: 'center', justifyContent: 'space-between' }}
-                >
-                  <div style={{ flex: '1 1 190px', minWidth: 0 }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 9, flexWrap: 'wrap' }}>
-                      <span style={{ fontFamily: mono, fontWeight: 800, fontSize: 13, color: RR.amber }}>
-                        {invoice.invoice_number}
-                      </span>
-                      <span style={chip(invoice.status)}>{t(invoice.status || 'draft')}</span>
-                      {/* ── THE ONE THING A MAN OPENS THE BOOK TO FIND OUT ──
-                          The book said what a ticket was worth and when it was issued, and
-                          never said which of them had gone out and not come back. Only a
-                          ticket that has actually been sent can be late: a draft with an old
-                          date on it is unfinished, not owed. */}
-                      {invoice.status === 'sent' && isLate(invoice) ? (
-                        <span style={chip('late')}>
-                          {daysLate(invoice) === 1
-                            ? t('1 day late')
-                            : t('{count} days late', { count: daysLate(invoice) })}
-                        </span>
-                      ) : null}
-                    </div>
-                    <div style={{ fontSize: narrow ? 15 : 14.5, marginTop: 5, fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                      {invoice.customer_name || t('No customer yet')}
-                    </div>
-                    <div style={{ fontSize: 10.5, color: RR.faint, marginTop: 4, fontFamily: mono, letterSpacing: '0.05em' }}>
-                      {t('{count} jobs · issued {date}', { count: (invoice.jobs || []).length, date: dateOf(invoice.issued_on) })}
-                    </div>
-                  </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginLeft: 'auto' }}>
-                    <span style={{ fontFamily: mono, fontSize: narrow ? 17 : 16, fontWeight: 800, letterSpacing: '-0.02em' }}>{money(invoice.total)}</span>
-                    {confirming === invoice.id ? (
-                      <>
-                        <SignButton size="sm" tone="stop" onClick={() => remove(invoice)}>
-                          {t('Delete')}
-                        </SignButton>
-                        <SignButton size="sm" tone="quiet" onClick={() => setConfirming(null)}>
-                          {t('Keep')}
-                        </SignButton>
-                      </>
-                    ) : (
-                      <>
-                        <SignButton size="sm" tone="plate" onClick={() => open(invoice)}>
-                          {t('Edit')}
-                        </SignButton>
-                        <button
-                          onClick={() => setConfirming(invoice.id)}
-                          title={t('Delete')}
-                          aria-label={t('Delete')}
-                          style={{ background: 'transparent', border: 'none', color: RR.faint, cursor: 'pointer', padding: 4, lineHeight: 0 }}
-                        >
-                          <SkipMark size={15} tone="currentColor" />
-                        </button>
-                      </>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
+            <BookTickets
+              invoices={invoices}
+              narrow={narrow}
+              confirming={confirming}
+              onOpen={open}
+              onAskDelete={setConfirming}
+              onRemove={remove}
+            />
 
             {/* ── THE ACCOUNT, NOT JUST THE TICKETS ──
                 A pile of invoices cannot answer what a customer's accounts department
