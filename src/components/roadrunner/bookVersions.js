@@ -18,6 +18,11 @@ export const keepVersion = async (before) => {
     customer_ref: before.customer_ref || '',
     jobs: before.jobs || [],
     documents: before.documents || [],
+    // ── AND WHAT CAME OFF IT ────────────────────────────────────────────────────
+    // A kept version that held the papers but not the withdrawals would show a customer a
+    // cleaner ticket than the one that actually existed. It is the same record, so it travels
+    // with it — the whole point of a photograph of a document is that nothing was airbrushed.
+    papers_taken_off: before.papers_taken_off || [],
     payment_pack: before.payment_pack || null,
     vat_rate: before.vat_rate ?? 0,
     subtotal: before.subtotal ?? 0,

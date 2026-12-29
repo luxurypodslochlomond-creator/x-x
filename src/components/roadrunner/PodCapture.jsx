@@ -28,6 +28,10 @@ export default function PodCapture({ jobId, job, pod, onCaptured, onCleared }) {
   const [error, setError] = useState('');
   // What was wrong with the picture, measured on this phone the moment it was taken.
   const [faults, setFaults] = useState([]);
+  // How many earlier photographs are still on the phone underneath this one. A re-take never
+  // replaces the first shot — see savePod — and the driver is told so, because "is that the only
+  // copy?" is the question a man asks when a customer disputes a signature six weeks later.
+  const [keptBefore, setKeptBefore] = useState(0);
 
   // The photograph is read back out of the device's own store when the sheet opens, so a job
   // photographed in a yard opens with its POD on it a month later, with no signal and no fetch.
@@ -41,6 +45,7 @@ export default function PodCapture({ jobId, job, pod, onCaptured, onCleared }) {
         if (!live || !record?.blob) return;
         url = URL.createObjectURL(record.blob);
         setThumb(url);
+        setKeptBefore(record.earlier?.length || 0);
       })
       .catch(() => { if (live) setError(t('The POD store could not be opened. Its files have not been checked.')); });
     return () => {
@@ -63,8 +68,9 @@ export default function PodCapture({ jobId, job, pod, onCaptured, onCleared }) {
       // Nothing is thrown away because it scored badly — a picture taken at a gate is the only
       // copy there is.
       const found = await pictureFaults(file).catch(() => []);
-      await savePod(jobId, file, { name: file.name || 'POD', saved_at, original: true });
+      const saved = await savePod(jobId, file, { name: file.name || 'POD', saved_at, original: true });
       setFaults(found);
+      setKeptBefore(saved?.earlier?.length || 0);
       await onCaptured({ saved_at, name: file.name || 'POD', bytes: file.size, original: true, faults: found });
     } catch (failure) {
       setError(t(failure.message || 'That picture could not be kept. Try again, or take it with the camera.'));
@@ -80,6 +86,7 @@ export default function PodCapture({ jobId, job, pod, onCaptured, onCleared }) {
     try {
       await deletePod(jobId);
       setThumb('');
+      setKeptBefore(0);
       await onCleared();
     } catch (failure) {
       setError(t(failure.message || 'That picture could not be taken off. Try again.'));
@@ -176,6 +183,25 @@ export default function PodCapture({ jobId, job, pod, onCaptured, onCleared }) {
             >
               {t('taken')}{' '}
               {new Date(pod.saved_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: '2-digit' })}
+            </p>
+          ) : null}
+
+          {/* ── WHAT HAPPENED BEFORE THIS PICTURE ────────────────────────────────
+              Two facts the sheet used to keep quiet about, and both are the kind a customer
+              asks about in March. A re-take leaves the first photograph on the phone, so the
+              driver is told nothing was lost. And a POD that was taken off leaves a mark on
+              the job, so the sheet never looks like a load that was never proved — it says a
+              paper was here, and the day it came off. */}
+          {thumb && keptBefore ? (
+            <p style={{ margin: '4px 0 0', fontFamily: mono, fontSize: 9, letterSpacing: '0.1em', textTransform: 'uppercase', color: RR.faint, lineHeight: 1.7 }}>
+              {t('kept {n} before this one — nothing was thrown away', { n: keptBefore })}
+            </p>
+          ) : null}
+          {!thumb && job?.pod_cleared?.at ? (
+            <p style={{ margin: '6px 0 0', fontFamily: mono, fontSize: 9, letterSpacing: '0.1em', textTransform: 'uppercase', color: RR.amberDim, lineHeight: 1.7 }}>
+              {t('a POD was here and was taken off on {day} — the job keeps that on its record', {
+                day: new Date(job.pod_cleared.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }),
+              })}
             </p>
           ) : null}
         </>

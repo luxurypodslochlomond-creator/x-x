@@ -11,7 +11,7 @@ import { papersStopped } from '@/components/roadrunner/jobs/nothingMissed';
 //
 // So this is a reading, not a new record. Nothing is stored to make the fleet useful, and
 // nothing here can disagree with the sheet — it is the sheet, counted per wagon.
-const PAPER = ['nothing', 'bare', 'held'];
+const PAPER = ['nothing', 'bare', 'cleared', 'held'];
 
 export const workByVehicle = (jobs = [], podIds = null) => {
   const byVehicle = new Map();

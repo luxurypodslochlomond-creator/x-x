@@ -82,6 +82,7 @@ export default function InvoiceEditor({ draft, onChange, narrow, onNewTicket }) 
         jobs={draft.jobs || []}
         invoice={draft}
         onChange={(documents) => set({ documents })}
+        onTakenOff={(paper) => set({ papers_taken_off: [...(draft.papers_taken_off || []), paper] })}
         onNotes={(notes) => set({ notes })}
         onSort={(text) => setAsked({ text, at: Date.now() })}
       />

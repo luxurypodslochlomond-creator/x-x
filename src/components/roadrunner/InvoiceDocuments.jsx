@@ -57,7 +57,7 @@ const smallLink = {
   color: RR.muted,
 };
 
-export default function InvoiceDocuments({ documents, onChange, invoice, jobs = [], onNotes, onSort }) {
+export default function InvoiceDocuments({ documents, onChange, invoice, jobs = [], onNotes, onSort, onTakenOff }) {
   const { t } = useRoadrunnerLanguage();
   const fileRef = useRef(null);
   const cameraRef = useRef(null);
@@ -75,14 +75,46 @@ export default function InvoiceDocuments({ documents, onChange, invoice, jobs = 
     if (!chosen.length) return;
     setNote('');
 
-    // Camera filenames repeat. Keep distinct uploads even when their names are identical.
-    const keep = chosen;
+    // ── THE SAME PAPER IS NOT TWO PAPERS ────────────────────────────────────────
+    // The comment at the top of papers.js has always claimed this, and the code never did it:
+    // attaching one docket twice put two rows and two copies in storage on a ticket that goes to
+    // a customer. A name alone cannot decide it — a phone calls every photograph IMG_4821 — so the
+    // refusal is on the file itself: its name, its size and the moment it was taken. Two
+    // different photographs never agree on all three, and the same file always does.
+    const fingerprint = (file) => `${file.name || ''}|${file.size || 0}|${file.lastModified || 0}`;
+    const already = new Set(papers.map((doc) => doc.file_key).filter(Boolean));
+    const fresh = [];
+    for (const file of chosen) {
+      const key = fingerprint(file);
+      if (already.has(key)) continue;
+      already.add(key);
+      fresh.push(file);
+    }
+    if (!fresh.length) {
+      setNote('That paper is already on this ticket — it is the same file.');
+      if (fileRef.current) fileRef.current.value = '';
+      if (cameraRef.current) cameraRef.current.value = '';
+      return;
+    }
+
     setBusy(true);
     try {
       const added = [];
-      for (const file of keep) {
+      for (const file of fresh) {
         const { file_uri } = await base44.integrations.Core.UploadPrivateFile({ file });
-        added.push({ name: file.name, file_uri, added_on: new Date().toISOString() });
+        // ── WHEN THE PAPER IS, NOT WHEN IT WAS UPLOADED ─────────────────────────
+        // A POD photographed at the gate on Friday and put up on Monday is a Friday paper. The
+        // browser hands over the file's own moment, so the docket carries the day it was signed
+        // and the upload time is kept beside it rather than standing in for it.
+        const taken = file.lastModified ? new Date(file.lastModified).toISOString() : '';
+        added.push({
+          name: file.name,
+          file_uri,
+          added_on: new Date().toISOString(),
+          taken_on: taken,
+          bytes: file.size || 0,
+          file_key: fingerprint(file),
+        });
       }
       onChange(addPapers(papers, added).documents);
     } catch (e) {
@@ -101,7 +133,13 @@ export default function InvoiceDocuments({ documents, onChange, invoice, jobs = 
   const remove = (doc) => {
     if (helpFor === doc) setHelpFor(null);
     onChange(papers.filter((paper) => paper !== doc));
+    // ── TAKEN OFF IS NOT THE SAME AS NEVER THERE ────────────────────────────────
+    // The paper is gone from the pile, and the ticket says one was taken off and when. A docket
+    // that disappears without a word turns a proved load into an unproved one, and the man who
+    // took it off is the only person who ever knew why.
+    onTakenOff?.({ name: doc.name || '', kind: paperKind(doc), job_no: doc.job_no || '', removed_on: new Date().toISOString() });
   };
+  const takenOff = Array.isArray(invoice?.papers_taken_off) ? invoice.papers_taken_off : [];
 
   // ── WHICH LOAD THIS PAPER IS FOR ──────────────────────────────────────────────
   // A POD on a ticket with eight loads on it proves one load, and until now nothing on the
@@ -288,9 +326,9 @@ export default function InvoiceDocuments({ documents, onChange, invoice, jobs = 
                 </div>
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 6, paddingLeft: 54 }}>
-                  {shortDate(doc.added_on) ? (
+                  {shortDate(doc.taken_on || doc.added_on) ? (
                     <span style={{ fontFamily: mono, fontSize: 9.5, letterSpacing: '0.1em', textTransform: 'uppercase', color: RR.muted }}>
-                      {shortDate(doc.added_on)}
+                      {shortDate(doc.taken_on || doc.added_on)}
                     </span>
                   ) : null}
                   <button
@@ -338,6 +376,21 @@ export default function InvoiceDocuments({ documents, onChange, invoice, jobs = 
           ))}
         </div>
       )}
+
+      {/* ── WHAT CAME OFF THIS TICKET ──────────────────────────────────────────
+          Kept in the open at the foot of the pile rather than in a hidden log: a customer
+          reading the ticket in March can see that a paper was here and was withdrawn, and the
+          day it happened. Only the fact and the name are kept — the file itself is gone from
+          the book, which is what taking it off means. */}
+      {takenOff.length ? (
+        <p style={{ margin: '10px 0 0', fontFamily: mono, fontSize: 9, letterSpacing: '0.1em', textTransform: 'uppercase', color: RR.muted, lineHeight: 1.7 }}>
+          {t(takenOff.length === 1 ? '1 paper taken off' : '{n} papers taken off', { n: takenOff.length })}:{' '}
+          {takenOff
+            .slice(-3)
+            .map((paper) => `${paper.name || t('a paper')}${paper.removed_on ? ` (${shortDate(paper.removed_on)})` : ''}`)
+            .join(' · ')}
+        </p>
+      ) : null}
 
       {readOpen && papers.length ? (
         <PapersRead

@@ -45,6 +45,12 @@ export const STOP_LAMP = {
   // costs a week's money when the customer asks to see the signature. Red, because it is the
   // paper that does not exist.
   bare: LAMP.red,
+  // ── A PAPER THAT WAS HERE AND WAS TAKEN OFF ─────────────────────────────────
+  // Not the same as a paper that never existed, and it must not read as one: the sheet keeps
+  // the day a POD came off the job, so the register says that instead of telling a man nothing
+  // was ever taken. Amber, because the book knows exactly what happened and is only waiting for
+  // the reason — and the reason decides whether the invoice goes out at all.
+  cleared: LAMP.amber,
   held: LAMP.amber,
   owed: LAMP.amber,
   chasing: 'rgba(245,242,234,0.4)',
@@ -54,6 +60,7 @@ export const STOP_LAMP = {
 export const STOP_WORDS = {
   nothing: 'No POD file found on this device. Check the original or ask the driver.',
   bare: 'POD marked returned, but no file found on this device.',
+  cleared: 'A POD was taken off this job. Ask why before the invoice goes out.',
   held: 'POD file found. Review it before marking it returned.',
   owed: 'POD marked returned. Prepare or send the invoice.',
   chasing: 'Invoice marked sent. Payment not recorded.',
@@ -76,6 +83,8 @@ export const papersStopped = (jobs = [], podIds = null) => {
       if (job.pod_returned && picture === false) key = 'bare';
       else if (!job.pod_returned) key = picture === true ? 'held' : 'nothing';
       else if (!job.invoice_sent) key = 'owed';
+      // A paper that was here and was taken off is its own state, never a blank one.
+      if (key === 'nothing' && job.pod_cleared?.at) key = 'cleared';
       // ── A PICTURE THAT IS THERE AND NOBODY CAN READ IT ──────────────────────
       // The driver was told at the shutter what was wrong with the photograph (see
       // pod/pictureChecks.js) and it was kept anyway, because it is the only copy there is.
@@ -103,5 +112,5 @@ export const stopCounts = (stopped = []) =>
       counts[item.key] = (counts[item.key] || 0) + 1;
       return counts;
     },
-    { nothing: 0, bare: 0, held: 0, owed: 0, chasing: 0 }
+    { nothing: 0, bare: 0, cleared: 0, held: 0, owed: 0, chasing: 0 }
   );

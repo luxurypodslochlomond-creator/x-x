@@ -261,7 +261,17 @@ export default function JobSheetEditor({ draft, onChange, onSave, onBack, onDele
           if (!await onSave(next)) throw new Error('The picture is kept, but the job did not save. Save the job again.');
         }}
         onCleared={async () => {
-          const next = { ...draft, pod: null, pod_returned: false };
+          // ── A PAPER TAKEN OFF IS STILL A FACT ────────────────────────────────
+          // This used to wipe the pod and the tick and leave nothing behind, so a job that had
+          // been proved and then cleared looked exactly like a job that was never proved at all.
+          // On a paper trail those are two different days, and the second one is the one a
+          // customer asks about. So the removal is written down: when, and what it was called.
+          const next = {
+            ...draft,
+            pod: null,
+            pod_returned: false,
+            pod_cleared: { at: new Date().toISOString(), name: draft.pod?.name || 'POD' },
+          };
           onChange(next);
           if (!await onSave(next)) throw new Error('The picture was removed, but the job did not save. Save the job again.');
         }}

@@ -56,14 +56,40 @@ export async function shrinkPhoto(file, max = 1600) {
   }
 }
 
+// ── NOTHING TAKEN IS EVER THROWN AWAY ────────────────────────────────────────
+// This used to overwrite the held record, so "take another" destroyed the first photograph. On a
+// paper trail that is the worst fault there is: the first shot is the one taken at the gate with
+// the customer still standing there, and the second is the one taken in the cab afterwards
+// because the first looked blurred. A re-take must sit BESIDE the original, never on top of it.
+//
+// So the record keeps the newest picture as its own blob — which is what the invoice copy and the
+// hand-over send, because a man sends the one he chose — and the ones it replaced in `earlier`,
+// capped at four. Read back, the phone can say how many times it was photographed, which is the
+// honest answer to "is that the only copy?".
 export async function savePod(jobId, blob, meta = {}) {
   const db = await open();
   try {
-    await new Promise((resolve, reject) => {
+    return await new Promise((resolve, reject) => {
       const tx = db.transaction(STORE, 'readwrite');
-      tx.objectStore(STORE).put({ job_id: jobId, blob, ...meta });
-      tx.oncomplete = () => resolve();
+      const store = tx.objectStore(STORE);
+      let written = null;
+      // The read happens inside the same transaction, so nothing can be written between the
+      // looking and the putting — which is exactly the race that would lose a photograph.
+      const held = store.get(jobId);
+      held.onsuccess = () => {
+        const before = held.result;
+        const earlier = before?.blob
+          ? [
+              ...(before.earlier || []),
+              { blob: before.blob, saved_at: before.saved_at || '', name: before.name || '', bytes: before.blob.size || 0 },
+            ].slice(-4)
+          : before?.earlier || meta.earlier || [];
+        written = { job_id: jobId, blob, ...meta, earlier };
+        store.put(written);
+      };
+      tx.oncomplete = () => resolve(written);
       tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error || new Error('The photograph was not written.'));
     });
   } finally {
     db.close();
