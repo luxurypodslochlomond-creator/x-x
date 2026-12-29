@@ -36,13 +36,22 @@
      door a man is actually standing in. Nothing is added that was not already here. */
   .rr-record-home .rrf-navigation-mobile { margin: .1rem .6rem .4rem; }
   .rr-record-home .rrf-navigation-mobile a { min-height: 58px; gap: .2rem; }
-  .rr-record-home .rrf-navigation-mobile svg { width: 22px; height: 22px; }
-  .rr-record-home .rrf-navigation-mobile .rrf-yard-label { font-size: .66rem; font-weight: 700; letter-spacing: .01em; }
+  .rr-record-home .rrf-navigation-mobile svg { width: 26px; height: 26px; }
+  .rr-record-home .rrf-navigation-mobile .rrf-yard-label { font-size: .55rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
   .rr-record-home .rrf-room { animation: none; }
   .rr-record-front { max-width: 32rem; margin-inline: auto; padding: 0 1.125rem 1.5rem; }
-  .rr-record-day { padding-top: 1rem; }
-  .rr-record-dateline { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; font-size: .75rem; color: rgb(var(--record-muted)); }
-  .rr-record-day h2 { margin: .45rem 0 .55rem; font-size: 2.2rem; font-weight: 700; line-height: 1.1; letter-spacing: -.055em; }
+  .rr-record-day { padding-top: 0; }
+  /* ── THE DATE IS STAMPED ON, NOT PRINTED ABOVE ───────────────────────────────
+     The top of this page was three shades of the same warm grey: a date, a heading, a rule,
+     a line of prose. Nothing on it was dark, so nothing on it led, and the whole page read
+     flat — which is the thing a man means when he says it feels dead. A work docket does
+     not print its date in the margin; it stamps it across the head of the sheet. So the
+     date is an ink strip now, the day in paper and the fact that it is this phone in the
+     yellow of a marker lamp, and the heading under it is tight capitals at poster weight.
+     Two tones instead of five, and the eye has somewhere to start. */
+  .rr-record-dateline { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; margin: 0 -1.125rem; padding: .5rem 1.125rem; background: rgb(var(--record-ink)); color: rgb(var(--record-paper)); font-size: .6rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+  .rr-record-dateline span { color: rgb(var(--record-signal)); }
+  .rr-record-day h2 { margin: .8rem 0 .55rem; font-size: clamp(2rem, 9vw, 2.5rem); font-weight: 700; line-height: .95; letter-spacing: -.045em; text-transform: uppercase; }
   .rr-record-disc { position: relative; width: 100%; max-width: 23rem; aspect-ratio: 1; margin: 0 auto; }
   .rr-record-disc-drawing { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; color: rgb(var(--record-ink)); pointer-events: none; }
   .rr-record-disc-rule { stroke: rgb(var(--record-ink) / .24); }
@@ -66,25 +75,34 @@
      A list, not a card: three rows a thumb can hit, each opening the room that fills it.
      The mark is the same hand as the rail above, so the page a man lands on and the menu
      he moves through are visibly the same object. */
-  .rr-record-first { margin: .85rem 0 1.1rem; border-top: 2px solid rgb(var(--record-ink)); }
+  .rr-record-first { margin: .85rem 0 1.1rem; border-top: 3px solid rgb(var(--record-ink)); }
   .rr-record-first-line { margin: .7rem 0 .3rem; color: rgb(var(--record-muted)); font-size: .82rem; line-height: 1.5; }
   .rr-record-first-doors { list-style: none; margin: 0; padding: 0; }
   .rr-record-first-doors li { border-bottom: 1px solid rgb(var(--record-ink) / .18); }
   .rr-record-first-doors a { display: flex; align-items: center; gap: .8rem; min-height: 64px; padding: .7rem .1rem; color: rgb(var(--record-ink)); text-decoration: none; }
   .rr-record-first-doors a:active { opacity: .6; }
-  .rr-record-first-mark { display: grid; place-items: center; flex: none; width: 34px; color: rgb(var(--record-red)); }
+  .rr-record-first-mark { display: grid; place-items: center; flex: none; width: 38px; color: rgb(var(--record-red)); }
   .rr-record-first-words { display: flex; flex-direction: column; gap: .1rem; min-width: 0; }
   .rr-record-first-words strong { font-size: 1.02rem; font-weight: 700; letter-spacing: -.02em; }
   .rr-record-first-words span { color: rgb(var(--record-muted)); font-size: .78rem; line-height: 1.35; }
   .rr-record-first-way { margin-inline-start: auto; flex: none; color: rgb(var(--record-muted)); }
   .rr-record-question { padding: 1.15rem 0 .7rem; border-top: 2px solid rgb(var(--record-ink)); }
-  .rr-record-question label { display: block; margin-bottom: .5rem; font-size: 1.55rem; font-weight: 700; line-height: 1.15; letter-spacing: -.045em; }
+  /* ── ONE HEADING ON A PAGE, AND THIS IS NOT IT ────────────────────────────────
+     "Ask your book." was set at the same weight and nearly the same size as "Work record"
+     above it, so the page had two titles and no subject. It is a label on a control, and
+     it is set like one now: small, tracked, in capitals. The work is the heading. */
+  .rr-record-question label { display: block; margin-bottom: .5rem; font-size: .68rem; font-weight: 700; line-height: 1.2; letter-spacing: .16em; text-transform: uppercase; color: rgb(var(--record-muted)); }
   .rr-record-question input { display: block; width: 100%; height: 52px; border: 0; border-bottom: 1px solid rgb(var(--record-ink) / .5); border-radius: 0; padding: .65rem 0; background: none; color: rgb(var(--record-ink)); font-size: 1rem; box-shadow: none; }
   .rr-record-question input:focus { outline: none; border-bottom: 2px solid rgb(var(--record-red)); }
   .rr-record-question-actions { display: flex; align-items: center; justify-content: space-between; gap: .7rem; margin-top: .35rem; }
   .rr-record-question button { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: .45rem; padding: .55rem .25rem; border: 0; border-radius: 0; background: none; color: rgb(var(--record-ink)); font-size: .875rem; cursor: pointer; }
   .rr-record-question button:disabled { opacity: .48; cursor: default; }
-  .rr-record-question .rr-record-ask { min-width: 88px; padding-inline: .8rem; background: rgb(var(--record-red)); color: rgb(var(--record-paper)); font-weight: 700; }
+  /* ── THE PINK BUTTON WAS A DISABLED FORM BUTTON WEARING PINK ─────────────────
+     It is washed out in the screenshot because it is disabled until something is typed,
+     and a faded red on cream reads as a broken form. A switch on a panel does not fade: it
+     is ink, and the light in it is the marker yellow. Nothing about the behaviour changed. */
+  .rr-record-question .rr-record-ask { min-width: 92px; padding-inline: .9rem; background: rgb(var(--record-ink)); color: rgb(var(--record-signal)); font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .rr-record-question .rr-record-ask:disabled { opacity: .32; }
   .rr-record-question .rr-record-speak[aria-pressed="true"] { color: rgb(var(--record-red)); }
   .rr-record-question-examples { border-bottom: 1px solid rgb(var(--record-ink) / .15); }
   .rr-record-question-examples summary { color: rgb(var(--record-muted)); font-size: .8rem; }

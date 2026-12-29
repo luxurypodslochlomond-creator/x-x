@@ -7,28 +7,30 @@
   .rrf-room-loading { padding: 2rem 1rem; color: rgb(var(--record-muted)); font-size: .875rem; }
   .rrf-navigation-desktop { display: none; }
 
-  /* ── THE PANE ───────────────────────────────────────────────────────────────
-     A pane of warm glass, set inside the sign and rounded the way a phone's own dock is
-     rounded. It sat at the bottom of the window for one turn and that was the fault he
-     named: the name at the top, the page in the middle, the menu of the thing you were
-     already inside at the bottom. The order is the sign, then the doors, then the work.
-     One element with a blur, nothing nested, so a handset has one layer to composite. */
+  /* ── A SWITCH PANEL, NOT A TAB BAR ───────────────────────────────────────────
+     Brian, 29 December, holding up a photograph of the screen: "why feel like old
+     technology." He was looking at the one element on the page that came from somewhere
+     else: a white rounded pill with six evenly spaced hairline icons inside it. That is
+     the iPhone's tab bar. It is drawn again in a thousand apps, and nothing on earth says
+     "web app, 2019" more loudly than a pill of glass with six equal glyphs in it.
+
+     So the doors are an ink plate now. Near-black ground, square corners, and the door a
+     man is actually standing in filled with the signal yellow of a hazard marker. Marks
+     cut in paper on the dark, and cut in ink on the yellow. No glass, no blur, no shadow
+     under a thumb — a plate with a lamp behind it is what a cab has, and a plate costs a
+     handset nothing to composite on every scroll. */
   .rrf-navigation-mobile {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 0;
     position: relative;
     margin: .05rem .5rem .42rem;
-    padding: .26rem;
+    padding: .3rem;
     min-height: 0;
-    border: 1px solid rgb(var(--rr-umber) / .15);
-    border-radius: 18px;
-    background: rgb(255 253 248 / .78);
-    -webkit-backdrop-filter: blur(18px) saturate(170%);
-    backdrop-filter: blur(18px) saturate(170%);
-    box-shadow:
-      0 1px 0 rgb(255 255 255 / .9) inset,
-      0 10px 22px -20px rgb(var(--rr-umber) / .85);
+    border: 0;
+    border-radius: 3px;
+    background: rgb(var(--record-ink));
+    box-shadow: 0 1px 0 rgb(255 255 255 / .1) inset, 0 8px 20px -18px rgb(var(--record-ink) / .9);
     overflow: visible;
   }
 
@@ -39,14 +41,12 @@
      reloaded. Nothing is measured in script. */
   .rrf-dock-light {
     position: absolute;
-    top: .26rem;
-    bottom: .26rem;
-    left: .26rem;
-    width: calc((100% - .52rem) / 6);
-    border-radius: 17px;
-    background: rgb(var(--rr-umber) / .085);
-    border: 1px solid rgb(var(--rr-umber) / .1);
-    box-shadow: 0 1px 0 rgb(255 255 255 / .7) inset;
+    top: .3rem;
+    bottom: .3rem;
+    left: .3rem;
+    width: calc((100% - .6rem) / 6);
+    border-radius: 2px;
+    background: rgb(var(--record-signal));
     transform: translateX(calc(var(--rr-door, 0) * 100%));
     transition: transform 460ms cubic-bezier(.22, 1, .36, 1), opacity 220ms ease;
     pointer-events: none;
@@ -62,18 +62,19 @@
     border-radius: 17px;
     background: none;
     box-shadow: none;
-    color: rgb(var(--record-muted));
+    color: rgb(var(--record-paper) / .62);
     transition: color 240ms ease, transform 160ms cubic-bezier(.22, 1, .36, 1);
   }
   .rrf-navigation-mobile a:active { transform: scale(.93); }
   .rrf-door-mark { position: relative; display: grid; place-items: center; }
-  .rrf-navigation-mobile svg { width: 23px; height: 23px; color: inherit; transition: transform 300ms cubic-bezier(.22, 1, .36, 1); }
-  .rrf-navigation-mobile .rrf-yard-label { font-size: .62rem; font-weight: 600; letter-spacing: .005em; color: inherit; transition: font-weight 200ms ease; }
-  .rrf-navigation-mobile a.is-here { background: none; color: rgb(var(--rr-cab-red)); box-shadow: none; }
-  .rrf-navigation-mobile a.is-here svg { transform: translateY(-1px) scale(1.06); }
+  .rrf-navigation-mobile svg { width: 25px; height: 25px; color: inherit; transition: transform 300ms cubic-bezier(.22, 1, .36, 1); }
+  /* A name painted on a panel: tight capitals, one word, readable at a glance from the cab. */
+  .rrf-navigation-mobile .rrf-yard-label { font-size: .55rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: inherit; transition: font-weight 200ms ease; }
+  .rrf-navigation-mobile a.is-here { background: none; color: rgb(var(--record-ink)); box-shadow: none; }
+  .rrf-navigation-mobile a.is-here svg { transform: translateY(-1px) scale(1.04); }
   .rrf-navigation-mobile a.is-here .rrf-yard-label { font-weight: 800; }
   .rrf-navigation-mobile a.is-here::after { display: none; }
-  .rrf-navigation-mobile a:focus-visible { outline: 2px solid rgb(var(--rr-cab-red)); outline-offset: -3px; }
+  .rrf-navigation-mobile a:focus-visible { outline: 2px solid rgb(var(--record-signal)); outline-offset: -3px; }
 
   /* ── ONE LAMP, AND ONLY WHEN IT IS TRUE ─────────────────────────────────────
      The digest door is the room that reads the whole book. It wears a lamp only while
