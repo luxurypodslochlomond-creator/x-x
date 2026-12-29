@@ -6,19 +6,19 @@ import { RR } from '@/components/roadrunner/roadrunnerSurface';
 import { dayOf } from '@/components/roadrunner/jobs/jobTraffic';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
-// ── WHERE THE MONEY IS, IN FOUR STEPS AND ONE SENTENCE ───────────────────────
-// Brian, 29 December: "make sense even for an idiot." He was asking the right question, because
-// the book could tell a man a job was "amber" and leave him no wiser about whether he was going
-// to get paid. A lamp is a reading; it is not an answer.
+// ── THE PAPERS COME FIRST AND THE MONEY COMES LAST ───────────────────────────
+// Brian, 29 December: "worried money taking over here… if you don't have the relevant paperwork,
+// zero loss, cowboys don't get paid." He is right, and it is the whole argument of the product:
+// a haulier is not short of work, he is short of proof. A customer who is asked for money with
+// no signed paper in the file does not argue about the rate, he simply does not pay — and the
+// man who did the work has no answer, because the answer was a piece of paper and it is not
+// there.
 //
-// So this is the answer, in the order the money actually moves: the job, the price, the ticket,
-// the money. Every figure on it is read off the invoice itself rather than retyped, and the
-// arithmetic is printed rather than performed — one load times one rate is one amount, and the
-// ticket is that amount plus VAT. If those three figures ever stop agreeing, this strip is the
-// first place it shows, because it shows the working and not just the result.
-//
-// And then one sentence underneath it in plain words, because a row of figures is not an
-// explanation. "The money is not in yet" is what a man needs at six in the morning, not a colour.
+// So the order on this strip is the order of the argument, not the order of the ledger:
+// THE PAPER, the price, the ticket, the money. A job with no POD is shown as a job with no POD
+// before it is shown as a job worth four hundred pounds, because until the paper exists the
+// four hundred pounds is a hope. Money is the last thing on the line and the smallest thing on
+// it, which is the truth about a good week: the money follows.
 const strip = (line) => (line ? String(line.job_no || '').trim() : '');
 
 // The ticket that bills this job. The join is the customer's own job number written on the
@@ -34,7 +34,8 @@ const ticketFor = (job) => {
   return matches.length === 1 ? matches[0] : null;
 };
 
-function Step({ kicker, value, note, lit }) {
+function Step({ kicker, value, note, lit, tone }) {
+  const ink = tone || (lit ? RR.bone : RR.dim);
   return (
     <div style={{ flex: '1 1 130px', minWidth: 0 }}>
       <div
@@ -54,7 +55,7 @@ function Step({ kicker, value, note, lit }) {
           fontSize: 15,
           fontWeight: 800,
           letterSpacing: '0.04em',
-          color: lit ? RR.bone : RR.dim,
+          color: ink,
           marginTop: 2,
           overflowWrap: 'anywhere',
         }}
@@ -75,13 +76,30 @@ export default function MoneyPath({ job }) {
     ? (invoice.jobs || []).find((item) => strip(item) === strip(job))
     : null;
 
+  // ── THE PAPER, READ OFF THE JOB'S OWN TICKS ────────────────────────────────
+  // Nothing is stored here that could disagree with the sheet. The tick is the man's own
+  // statement that the signed paper is in, and the picture finding is the one the driver was
+  // already shown at the shutter.
+  const fault = Array.isArray(job?.pod?.faults) ? job.pod.faults[0] : '';
+  const paper = !job?.pod_returned
+    ? { value: t('no POD'), tone: RR.amberDim, note: t('the signed paper is not in the file') }
+    : fault
+      ? { value: t('POD in, may not read'), tone: RR.amberDim, note: fault }
+      : { value: t('POD in'), tone: RR.signal, note: t('signed and in the file') };
+
   // Nothing priced yet. Said plainly rather than left as an empty strip, because a blank space
   // beside a job reads as a fault in the book rather than as work that has not been done.
   if (!invoice || !line) {
     return (
       <div style={{ borderTop: `1px solid ${RR.steel}`, borderBottom: `1px solid ${RR.steel}`, padding: '11px 0' }}>
-        <p style={{ fontFamily: condensed, fontSize: 14, letterSpacing: '0.02em', color: RR.dim, margin: 0 }}>
-          {t('This job is not on an invoice yet, so there is no money on it. The work is done; the price has not been written down.')}
+        <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
+          <Step kicker={t('the paper')} value={paper.value} note={paper.note} tone={paper.tone} lit />
+          <Step kicker={t('the price')} value={t('not priced')} note={t('no invoice yet')} />
+        </div>
+        <p style={{ fontFamily: condensed, fontSize: 14.5, letterSpacing: '0.02em', lineHeight: 1.35, color: RR.bone, margin: '10px 0 0' }}>
+          {job?.pod_returned
+            ? t('The paper is in, but the work has not been priced, so there is no money on it yet. Put the job on an invoice and it will be owed.')
+            : t('There is no POD on this job, so there is nothing yet to prove the load was delivered. No paper, no pay — write the price down, but the money is not coming until the signed sheet is in the file.')}
         </p>
       </div>
     );
@@ -100,25 +118,22 @@ export default function MoneyPath({ job }) {
     ? `${money(totals.subtotal)} + ${money(totals.vat_amount)} ${t('VAT')} = ${money(totals.total)}`
     : `${money(totals.subtotal)} · ${t('no VAT on this ticket')}`;
 
-  // The one sentence. It says what has happened, what has not, and what it is worth — nothing
-  // about lamps, statuses or colours, because none of those are words a man says in a yard.
+  // The one sentence. Papers lead it whenever the papers are the reason, because that is the
+  // honest order of causes and the only one a man can act on at six in the morning.
   const sentence = paid
     ? t('The money is in. {total} for this ticket, and this job is {amount} of it.', { total: money(totals.total), amount: money(amount) })
-    : sent
-      ? t('The ticket is out and the money is not in yet. {total} is owed on it, and this job is {amount} of that.', { total: money(totals.total), amount: money(amount) })
-      : t('The ticket is written but it has not gone to the customer, so nothing is owed yet. It comes to {total}.', { total: money(totals.total) });
+    : !job?.pod_returned
+      ? t('The ticket is written but the POD is not in the file. A customer asked for money with no proof of delivery can refuse it, so {total} is not owed until that signed sheet is in.', { total: money(totals.total) })
+      : sent
+        ? t('The paper is in and the ticket is out. {total} is owed on it and the money is not in yet — this job is {amount} of that.', { total: money(totals.total), amount: money(amount) })
+        : t('The paper is in, so this can be paid. The ticket has not gone to the customer yet, and it comes to {total}.', { total: money(totals.total) });
 
   return (
     <div style={{ borderTop: `1px solid ${RR.steel}`, borderBottom: `1px solid ${RR.steel}`, padding: '11px 0 12px' }}>
       <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
-        <Step kicker={t('the job')} value={job.job_no || '—'} note={dayOf(job.date_accepted)} lit />
+        <Step kicker={t('the paper')} value={paper.value} note={paper.note} tone={paper.tone} lit />
         <Step kicker={t('the price')} value={money(amount)} note={working} lit />
-        <Step
-          kicker={t('the ticket')}
-          value={invoice.invoice_number || '—'}
-          note={ticketWorking}
-          lit
-        />
+        <Step kicker={t('the ticket')} value={invoice.invoice_number || '—'} note={ticketWorking} lit />
         <Step
           kicker={t('the money')}
           value={paid ? t('in') : sent ? t('owed') : t('not sent')}

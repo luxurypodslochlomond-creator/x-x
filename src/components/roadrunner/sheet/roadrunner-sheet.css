@@ -58,13 +58,37 @@
    One kicker, one very large word, one sentence. The title is set tight and heavy and
    takes the top third of the first screen, because on a phone the first thing a man
    should meet is the name of the work, not a menu or a picture. */
+/* ── ONE SCALE, DECLARED ONCE, AND THE WINDOW IS NOT PART OF IT ────────────────
+   Brian, 29 December: "why when I click jobs, invoices, papers etc does the font size change
+   and it doesn't feel balanced or unified." He was looking at two real faults, and neither of
+   them was taste.
+
+   THE FIRST was that the name of the work was sized off the window — `clamp(2.4rem, 11.5vw,
+   3.2rem)` — so it grew and shrank with the browser and then dropped to a flat 2rem on a
+   handset. A title that changes size because a window changed size is not a design, it is an
+   accident with a formula on it. The name of the work is now one number on a desk and one
+   number on a phone, declared here and nowhere else.
+
+   THE SECOND was that the papers pages carried their own override for the line under the
+   title, so walking from the book into the papers nudged the type. That override now reads
+   the same variable as everything else (see roadrunner-connections.css), which means there is
+   exactly one place in the product where a reading size can be changed.
+
+   Nothing here is a new look. It is the same sheet with its sizes taken out of the room and
+   put into the paper. */
+:root,
+[data-roadrunner] {
+  --rr-type-name: 2.6rem; /* the name of the work — one size on a desk */
+  --rr-type-line: 0.95rem; /* the one honest sentence under it */
+}
+
 .rr-sheet-head { margin: 0 0 .85rem; }
 .rr-sheet-kicker { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .6rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: rgb(var(--record-ink) / .55); }
 .rr-sheet-title-row { display: flex; align-items: flex-end; gap: .6rem; margin-top: .3rem; }
-.rr-sheet-title { margin: 0; font-size: clamp(2.4rem, 11.5vw, 3.2rem); font-weight: 700; line-height: .9; letter-spacing: -.05em; color: rgb(var(--record-ink)); }
+.rr-sheet-title { margin: 0; font-size: var(--rr-type-name); font-weight: 700; line-height: .9; letter-spacing: -.05em; color: rgb(var(--record-ink)); }
 /* The door's own cut mark beside the name of the work, at the weight it is drawn in. */
 .rr-sheet-mark { display: grid; place-items: center; flex: none; padding-bottom: .35rem; color: rgb(var(--record-red)); }
-.rr-sheet-line { margin: .8rem 0 0; font-size: .95rem; line-height: 1.5; color: rgb(var(--record-ink) / .7); max-width: 34ch; }
+.rr-sheet-line { margin: .8rem 0 0; font-size: var(--rr-type-line); line-height: 1.5; color: rgb(var(--record-ink) / .7); max-width: 34ch; }
 
 /* ── THE ONE FLAT INK ON THE PAGE ────────────────────────────────────────────
    The way in is a band of ink across the sheet, not a button floating over it. It is
@@ -207,9 +231,15 @@
   .rr-sheet-inner { padding: 20px 16px 28px; }
   .rr-sheet-head { margin-bottom: 1.25rem; }
   .rr-sheet-title-row { align-items: center; gap: .65rem; }
-  .rr-sheet-title { font-size: 2rem; line-height: 1.05; letter-spacing: -.04em; }
+  /* The handset's own two numbers, and the only place they are written. */
+  :root,
+  [data-roadrunner] {
+    --rr-type-name: 2.05rem;
+    --rr-type-line: 0.9rem;
+  }
+  .rr-sheet-title { line-height: 1.05; letter-spacing: -.04em; }
   .rr-sheet-mark { padding-bottom: 0; }
-  .rr-sheet-line { max-width: none; margin-top: .6rem; font-size: .9rem; line-height: 1.55; }
+  .rr-sheet-line { max-width: none; margin-top: .6rem; line-height: 1.55; }
   .rr-sheet-kicker, .rr-sheet-sub span, .rr-queue-head span,
   .rr-queue-group-head span, .rr-stopped-job, .rr-stopped-days,
   .rr-queue-chain, .rr-queue-invoice, .rr-docket-invoice,

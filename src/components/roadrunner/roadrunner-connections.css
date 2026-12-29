@@ -43,6 +43,8 @@
   .rr-archive-state { padding: .15rem 0 !important; background: none !important; color: rgb(var(--record-muted)) !important; font-size: .8rem !important; letter-spacing: 0 !important; text-transform: none !important; }
   .rr-queue-bar { color: rgb(var(--record-ink)); background: rgb(var(--record-ink) / .25); }
   .rr-paper-page .rr-sheet-head { margin-bottom: .75rem; }
-  .rr-paper-page .rr-sheet-line { font-size: .95rem; }
+  /* The papers used to carry their own reading size, which is why the type nudged as a man
+     walked from the book into the papers. One scale, one place: roadrunner-sheet.css. */
+  .rr-paper-page .rr-sheet-line { font-size: var(--rr-type-line); }
   .rr-paper-connection small { font-size: .8rem; }
 }
