@@ -1,6 +1,7 @@
 import React from 'react';
 
 import FrontPlate from '@/components/roadrunner/front/FrontPlate';
+import FrontPainting from '@/components/roadrunner/front/FrontPainting';
 import AskTheYard from '@/components/roadrunner/AskTheYard';
 import DayLamps from '@/components/roadrunner/front/DayLamps';
 import RoadrunnerTruths from '@/components/roadrunner/RoadrunnerTruths';
@@ -16,6 +17,7 @@ export default function RoadrunnerFront() {
   const narrow = useNarrow(760);
   if (narrow) return (
     <main className="rr-record-front">
+      <FrontPainting />
       <WorkRecord />
       <AskTheYard record />
       <RecordExtras />
@@ -30,6 +32,7 @@ export default function RoadrunnerFront() {
   // wants a measure and a machine does not.
   return (
     <main>
+      <FrontPainting />
       <FrontPlate />
       <div className="rrf-painted-front" style={{ paddingTop: 14 }}>
         <AskTheYard />
