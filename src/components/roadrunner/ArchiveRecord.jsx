@@ -78,6 +78,7 @@ export default function ArchiveRecord({ invoice, revisions, narrow, drivers }) {
               {invoice.invoice_number}
             </span>
             <span
+              className="rr-archive-state"
               style={{
                 fontFamily: mono,
                 fontSize: 11,
@@ -131,9 +132,9 @@ export default function ArchiveRecord({ invoice, revisions, narrow, drivers }) {
                     {job.goods ? <span style={{ display: 'block', fontSize: 11, color: RR.muted, fontFamily: condensed }}>{job.goods}</span> : null}
                     {/* The hand that drove it, read off the sheet by job number. A paper that
                         cannot name its driver is a paper somebody has to be rung up about. */}
-                    {drivers?.get(String(job.job_no || '').trim()) ? (
+                    {drivers?.get(job.source_job_id || `no:${String(job.job_no || '').trim()}`) ? (
                       <span style={{ display: 'block', fontSize: 10.5, color: RR.muted, fontFamily: mono, letterSpacing: '0.06em' }}>
-                        {t('driven by')} {drivers.get(String(job.job_no || '').trim())}
+                        {t('driven by')} {drivers.get(job.source_job_id || `no:${String(job.job_no || '').trim()}`)}
                       </span>
                     ) : null}
                   </span>

@@ -20,7 +20,7 @@ export default function JobLamps({ job = {}, onToggle }) {
 
   return (
     <div className="rr-job-checks">
-      {FLAGS.map(({ key, word }) => (
+      {FLAGS.filter(({ key }) => !job.invoice_link_managed || key === 'pod_returned').map(({ key, word }) => (
         <label className="rr-job-check" key={key}>
           <input
             type="checkbox"

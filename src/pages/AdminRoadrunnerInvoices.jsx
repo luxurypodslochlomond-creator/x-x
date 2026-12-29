@@ -24,6 +24,7 @@ import { keepDraft, readDraft, dropDraft } from '@/components/roadrunner/draftKe
 import { book } from '@/components/roadrunner/bookStore';
 import StatementDesk from '@/components/roadrunner/StatementDesk';
 import { isLate, daysLate } from '@/components/roadrunner/customerTotals';
+import { draftJobLine, workLinks } from '@/components/roadrunner/workLinks';
 
 // 'late' is not a status — it is a ticket that has gone out and not come back. It wears
 // the record's ember so it can never be mistaken for one of the three states it sits beside.
@@ -42,10 +43,10 @@ const fingerprint = (invoice) =>
   JSON.stringify([
     KEPT_FIELDS.map((key) => invoice?.[key] ?? ''),
     (invoice?.jobs || []).map((job) => [
-      job.date, job.job_no, job.description, job.goods,
+      job.source_job_id, job.job_link_mode, job.date, job.job_no, job.description, job.goods,
       job.quantity, job.unit, job.unit_price, job.vat_rate, job.amount,
     ]),
-    (invoice?.documents || []).map((doc) => [doc.file_uri, doc.name, doc.job_no]),
+    (invoice?.documents || []).map((doc) => [doc.file_uri, doc.name, doc.job_no, doc.source_job_id, doc.kind, doc.source_saved_at]),
     invoice?.payment_pack || null,
   ]);
 
@@ -96,7 +97,7 @@ export default function AdminRoadrunnerInvoices() {
   const narrow = useNarrow(760);
 
   const load = async () => {
-    const page = await book.RoadrunnerInvoice.list({ sort: '-created_date', limit: 100 });
+    const page = await book.RoadrunnerInvoice.list({ sort: '-created_date' });
     setInvoices(Array.isArray(page) ? page : page.items || []);
   };
 
@@ -144,19 +145,19 @@ export default function AdminRoadrunnerInvoices() {
     return `RR-${year}-${String(next).padStart(4, '0')}`;
   };
 
-  const startNew = () => {
+  const startNew = (sourceJob = null) => {
     setNotice('');
     setConfirming(null);
     setRevisions([]);
     setDraft({
       invoice_number: nextNumber(),
-      customer_name: '',
+      customer_name: sourceJob?.customer || '',
       customer_email: '',
       customer_address: '',
       customer_ref: '',
       issued_on: new Date().toISOString().slice(0, 10),
       due_on: '',
-      jobs: [],
+      jobs: sourceJob?.id ? [draftJobLine(sourceJob)] : [],
       documents: [],
       vat_rate: 20,
       status: 'draft',
@@ -176,7 +177,17 @@ export default function AdminRoadrunnerInvoices() {
       setNotice(record ? '' : 'That invoice is not in this phone’s book.');
       if (record) loadRevisions(record.id);
     } else if (params.get('new') === '1') {
-      startNew();
+      const sourceId = params.get('sourceJob');
+      const jobs = book.RoadrunnerJob.list();
+      const sourceJob = sourceId ? jobs.find((job) => job.id === sourceId) : null;
+      const linked = sourceJob ? workLinks(jobs, book.RoadrunnerInvoice.list()).get(sourceId) || [] : [];
+      if (linked.length === 1) {
+        setDraft(linked[0]);
+        loadRevisions(linked[0].id);
+      } else if (sourceId && (!sourceJob || linked.length > 1)) {
+        setDraft(null);
+        setNotice(sourceJob ? 'More than one invoice refers to this job. Review its links in papers.' : 'That source job is not on this device.');
+      } else startNew(sourceJob);
     } else {
       setDraft(null);
     }
@@ -228,9 +239,11 @@ export default function AdminRoadrunnerInvoices() {
       await load();
       setNotice(
         replaced
-          ? 'Saved. The version you replaced is kept whole, underneath the ticket.'
-          : 'Saved to the book. Download the PDF, or send it on.'
+          ? 'Saved. The previous version is kept. Linked jobs now read this invoice status.'
+          : 'Saved on this device. Linked jobs now read this invoice status. Download and send the actual invoice and supporting files.'
       );
+    } catch (error) {
+      setNotice(error.message || 'The invoice did not save. Please try again.');
     } finally {
       setSaving(false);
     }
@@ -326,8 +339,8 @@ export default function AdminRoadrunnerInvoices() {
   });
 
   return (
-    <div style={{ padding: narrow ? '20px 16px 28px' : '26px 18px 34px', color: RR.bone }}>
-      <div style={{ maxWidth: 1160, margin: '0 auto' }}>
+    <div className="rr-work-page rr-invoice-page" style={{ padding: narrow ? '20px 16px 28px' : '26px 18px 34px', color: RR.bone }}>
+      <div className="rr-work-inner" style={{ maxWidth: 1160, margin: '0 auto' }}>
         {/* ── THE TICKET HE WAS ON WHEN THE PHONE WENT ──
             Offered, never opened for him: one line saying what it is, and two plates —
             bring it back, or let it go. Nothing has been saved to the book, and the line

@@ -55,7 +55,7 @@ export default function RoadrunnerJobs() {
   const [shelves, setShelves] = useState({ invoices: [], vehicles: [], drivers: [] });
 
   const load = async () => {
-    const page = await book.RoadrunnerJob.list({ sort: '-created_date', limit: 300 });
+    const page = await book.RoadrunnerJob.list({ sort: '-created_date' });
     setJobs(Array.isArray(page) ? page : page.items || []);
     // Keys only — never a signature, never the pixels. See listPodIds() in podStore.js.
     setPodIds(await listPodIds().catch(() => null));
@@ -135,9 +135,13 @@ export default function RoadrunnerJobs() {
         : await book.RoadrunnerJob.create(job);
       // Saved, and left open: a man who has just written a job usually has the next one to
       // write, and the number for it is one plate away.
-      setDraft(record);
+      setDraft(book.RoadrunnerJob.filter({ id: record.id })[0] || record);
       await load();
-      setNotice('On the sheet.');
+      setNotice('Saved on this device.');
+      return record;
+    } catch (error) {
+      setNotice(error.message || 'The job did not save. Please try again.');
+      return null;
     } finally {
       setSaving(false);
     }
@@ -167,7 +171,7 @@ export default function RoadrunnerJobs() {
 
   // The ticket that bills each job, found by the job number its own lines carry. It is the one
   // join between the sheet and the book, and it needs nothing typed twice.
-  const carried = invoiceByJob(shelves.invoices);
+  const carried = invoiceByJob(shelves.invoices, jobs);
 
   return (
     <div className="rr-sheet">
@@ -267,7 +271,7 @@ export default function RoadrunnerJobs() {
                         <SheetDocket
                           key={job.id}
                           job={job}
-                          invoice={carried.get(String(job.job_no || '').trim()) || null}
+                          invoice={carried.get(job.id) || null}
                           onOpen={open}
                         />
                       ))}

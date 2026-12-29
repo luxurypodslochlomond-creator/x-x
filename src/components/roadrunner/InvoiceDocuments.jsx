@@ -9,7 +9,7 @@ import PaperThumb from './PaperThumb';
 import PaperViewer from './PaperViewer';
 import PaperHelp from './PaperHelp';
 import PapersRead from './PapersRead';
-import { addPapers, namesOn, tidyPapers, paperKind } from './papers';
+import { addPapers, tidyPapers, paperKind } from './papers';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
 // ── THE PAPERS THAT GO WITH THE JOB ───────────────────────────────────────────
@@ -75,29 +75,8 @@ export default function InvoiceDocuments({ documents, onChange, invoice, jobs = 
     if (!chosen.length) return;
     setNote('');
 
-    // Turned away before it is uploaded, not after: a paper already on this invoice is
-    // already on this invoice, and a second copy of it helps nobody check anything.
-    const on = namesOn(papers);
-    const keep = [];
-    const already = [];
-    for (const file of chosen) {
-      const key = file.name.trim().toLowerCase();
-      if (on.has(key)) {
-        already.push(file.name);
-      } else {
-        on.add(key);
-        keep.push(file);
-      }
-    }
-    if (already.length) {
-      setNote(t('{names} already on here.', { names: already.join(', ') }));
-    }
-    if (!keep.length) {
-      if (fileRef.current) fileRef.current.value = '';
-      if (cameraRef.current) cameraRef.current.value = '';
-      return;
-    }
-
+    // Camera filenames repeat. Keep distinct uploads even when their names are identical.
+    const keep = chosen;
     setBusy(true);
     try {
       const added = [];
@@ -130,7 +109,12 @@ export default function InvoiceDocuments({ documents, onChange, invoice, jobs = 
   // it against. The link is stored on the paper itself and never guessed from its name, so
   // the reading can check the paper against the line it belongs to and the sheet can say so.
   const linkJob = (doc, value) => {
-    onChange(papers.map((paper) => (paper === doc ? { ...paper, job_no: value } : paper)));
+    const line = value === '' ? null : jobs[Number(value)];
+    onChange(papers.map((paper) => paper === doc ? { ...paper, job_no: line?.job_no || '', source_job_id: line?.source_job_id || '' } : paper));
+  };
+  const selectedJob = (doc) => {
+    const matches = jobs.map((line, index) => ({ line, index })).filter(({ line }) => doc.source_job_id ? line.source_job_id === doc.source_job_id : doc.job_no && String(line.job_no || '').trim() === String(doc.job_no).trim());
+    return matches.length === 1 ? String(matches[0].index) : '';
   };
 
   return (
@@ -229,6 +213,7 @@ export default function InvoiceDocuments({ documents, onChange, invoice, jobs = 
           {newestFirst.map((doc, index) => (
             <div key={doc.file_uri || doc.name}>
               <div
+                className="rr-invoice-paper"
                 style={{
                   background: RR.paper,
                   color: RR.ink,
@@ -317,7 +302,7 @@ export default function InvoiceDocuments({ documents, onChange, invoice, jobs = 
                   </button>
                   {jobs.length ? (
                     <select
-                      value={doc.job_no || ''}
+                      value={selectedJob(doc)}
                       onChange={(e) => linkJob(doc, e.target.value)}
                       aria-label={t('which load this paper is for')}
                       title={t('which load this paper is for')}
@@ -337,7 +322,7 @@ export default function InvoiceDocuments({ documents, onChange, invoice, jobs = 
                     >
                       <option value="">{t('which load?')}</option>
                       {jobs.map((job, i) => (
-                        <option key={i} value={job.job_no || t('load {n}', { n: i + 1 })}>
+                        <option key={i} value={String(i)}>
                           {[job.job_no, job.description].filter(Boolean).join(' · ') || t('load {n}', { n: i + 1 })}
                         </option>
                       ))}

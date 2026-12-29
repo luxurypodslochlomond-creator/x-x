@@ -1,4 +1,5 @@
 import { book } from '@/components/roadrunner/bookStore';
+import { workLinks, papersForJob } from '@/components/roadrunner/workLinks';
 
 // ── ONE CROSSING, ONE LIST, ONE LAMP A LINE ───────────────────────────────────
 // Brian, 27 December: "so much paperwork bro needs to be in right place etc no mistakes bro...
@@ -91,18 +92,12 @@ export const writeHeld = (held) => {
 // amber when there is nothing behind it. No model, no guessing at what a file is — a document
 // that names the job number is a document for that load, and one that does not, is not counted.
 export const loadsAndPapers = (limit = 8) => {
-  const papers = [];
-  (book.RoadrunnerInvoice.list() || []).forEach((invoice) => {
-    (invoice.documents || []).forEach((doc) => {
-      if (doc && doc.file_uri) papers.push({ doc, invoice });
-    });
-  });
-
+  const invoices = book.RoadrunnerInvoice.list() || [];
   const jobs = book.RoadrunnerJob.list() || [];
+  const links = workLinks(jobs, invoices);
   return jobs.slice(0, limit).map((job) => {
-    const mine = job.job_no
-      ? papers.filter((entry) => String(entry.doc.job_no || '').trim() === String(job.job_no).trim())
-      : [];
-    return { job, papers: mine };
+    const matches = links.get(job.id) || [];
+    const invoice = matches.length === 1 ? matches[0] : null;
+    return { job, papers: papersForJob(job, invoice, jobs).filter((doc) => doc.file_uri).map((doc) => ({ doc, invoice })) };
   });
 };

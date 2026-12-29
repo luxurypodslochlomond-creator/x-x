@@ -62,6 +62,7 @@ export default function PaperViewer({ doc, invoice, onClose }) {
     setFailed(false);
     base44.integrations.Core.CreateFileSignedUrl({ file_uri: doc.file_uri, expires_in: 3600 })
       .then(({ signed_url }) => {
+        if (!signed_url) throw new Error('The file is not available.');
         if (alive) setUrl(signed_url);
       })
       .catch(() => {
@@ -160,6 +161,7 @@ export default function PaperViewer({ doc, invoice, onClose }) {
             <img
               src={url}
               alt={doc.name}
+              onError={() => setFailed(true)}
               onClick={() => setBigger(!bigger)}
               style={{
                 display: 'block',

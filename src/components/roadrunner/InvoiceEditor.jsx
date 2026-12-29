@@ -3,6 +3,7 @@ import JobRows from './JobRows';
 import InvoiceDocuments from './InvoiceDocuments';
 import ReadThePaper from './invoice/ReadThePaper';
 import TicketGaps from './invoice/TicketGaps';
+import InvoiceJobLinks from '@/components/roadrunner/invoice/InvoiceJobLinks';
 import PaymentPack from '@/components/roadrunner/papers/PaymentPack';
 import AskTheBook from './AskTheBook';
 import { addPapers } from './papers';
@@ -72,6 +73,7 @@ export default function InvoiceEditor({ draft, onChange, narrow, onNewTicket }) 
         narrow={narrow}
       />
       <TicketGaps draft={draft} />
+      <InvoiceJobLinks invoice={draft} onChange={onChange} />
 
       {/* The paper first: shoot the POD at the gate, or take the file the office sent. */}
       <InvoiceDocuments

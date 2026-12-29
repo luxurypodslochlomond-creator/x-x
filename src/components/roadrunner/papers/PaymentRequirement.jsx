@@ -32,7 +32,7 @@ export default function PaymentRequirement({ invoice, row, onChange, onRemove, o
         </select>
       </label>
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-        <span className={state === 'checked' ? 'font-bold text-record-botanical' : 'font-bold text-record-ochre'}>{t(PACK_STATES[state])}</span>
+        <span className="font-bold text-record-ink">{t(PACK_STATES[state])}</span>
         <button type="button" disabled={!doc} onClick={() => onOpen(doc)} className="min-h-11 px-2 underline disabled:opacity-40">{t('Open original')}</button>
       </div>
       <label className="flex min-h-11 items-start gap-3 text-sm leading-relaxed">

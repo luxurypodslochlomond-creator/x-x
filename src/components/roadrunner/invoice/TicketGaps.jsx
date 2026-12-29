@@ -17,8 +17,8 @@ export default function TicketGaps({ draft }) {
   const gaps = gapsOn(draft);
   if (!gaps.length) {
     return (
-      <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: mono, fontSize: 9, letterSpacing: '0.14em', textTransform: 'uppercase', color: RR.signal }}>
-        {t('nothing missing — a paper, a customer, a date and a rate on every line')}
+      <div style={{ fontSize: 13, lineHeight: 1.5, color: RR.dim }}>
+        {t('Basic fields filled. Check the original files and the customer payment checklist. This is not a completeness guarantee.')}
       </div>
     );
   }

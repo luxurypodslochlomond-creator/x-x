@@ -14,7 +14,7 @@ export default function SheetDocket({ job, onOpen, invoice }) {
   return (
     <button
       type="button"
-      className={`rr-docket${stage.lamp === 'red' ? ' is-stop' : ''}${stage.key === 'paid' ? ' is-paid' : ''}`}
+      className="rr-docket"
       onClick={() => onOpen(job)}
     >
       <span className="rr-docket-top">

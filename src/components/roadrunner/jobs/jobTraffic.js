@@ -17,7 +17,9 @@ export const LAMP = {
 };
 
 export const jobStage = (job = {}) => {
-  if (job.invoice_paid) return { key: 'paid', lamp: 'green', word: 'paid' };
+  if (job.invoice_conflict) return { key: 'running', lamp: 'red', word: 'Invoice links need review' };
+  if (job.invoice_paid) return { key: 'paid', lamp: 'green', word: 'Payment recorded' };
+  if (job.linked_invoice_status === 'draft') return { key: 'pod', lamp: 'amber', word: 'Invoice draft · not sent' };
   if (job.invoice_sent) return { key: 'invoiced', lamp: 'amber', word: 'invoice out, not paid' };
   if (job.pod_returned) return { key: 'pod', lamp: 'amber', word: 'POD in, invoice not out' };
   return { key: 'running', lamp: 'red', word: 'POD outstanding' };

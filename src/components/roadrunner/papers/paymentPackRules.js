@@ -1,6 +1,6 @@
 // Customer-recorded requirements only. Neither filenames, AI nor a tax rate prove a requirement.
 const fields = (record, keys) => keys.map((key) => String(record?.[key] ?? ''));
-const lineValues = (job) => fields(job, ['date', 'job_no', 'description', 'goods', 'quantity', 'unit', 'unit_price', 'vat_rate']);
+const lineValues = (job) => fields(job, ['source_job_id', 'job_link_mode', 'date', 'job_no', 'description', 'goods', 'quantity', 'unit', 'unit_price', 'vat_rate']);
 const context = (invoice) => [fields(invoice, ['invoice_number', 'customer_name', 'customer_ref', 'vat_rate']), (invoice.jobs || []).map(lineValues)];
 export const packRequirements = (invoice) => Array.isArray(invoice?.payment_pack?.requirements) ? invoice.payment_pack.requirements : [];
 export const PACK_STATES = { label: 'Name the required paper', scope: 'Choose its load again', missing: 'No file linked', review: 'Review the original', checked: 'Review recorded' };
@@ -18,7 +18,8 @@ export function requirementsContext(invoice) {
 }
 
 export function reviewContext(invoice, row) {
-  return JSON.stringify([context(invoice), String(invoice.payment_pack?.source || '').trim(), String(row.label || '').trim(), row.scope, row.file_uri]);
+  const document = (invoice.documents || []).find((doc) => doc.file_uri === row.file_uri);
+  return JSON.stringify([context(invoice), String(invoice.payment_pack?.source || '').trim(), String(row.label || '').trim(), row.scope, row.file_uri, document?.source_job_id || '', document?.job_no || '']);
 }
 
 export function requirementState(invoice, row) {

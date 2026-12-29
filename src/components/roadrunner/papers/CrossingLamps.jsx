@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { RR } from '@/components/roadrunner/roadrunnerBrand';
 import { condensed, fieldPaper, mono } from '@/components/roadrunner/roadrunnerUi';
-import VehicleLamp from '@/components/roadrunner/trucks/VehicleLamp';
+import { useNavigate } from 'react-router-dom';
 import PaperViewer from '@/components/roadrunner/PaperViewer';
 import useNarrow from '@/components/roadrunner/useNarrow';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
@@ -34,18 +34,19 @@ const head = {
   margin: '20px 0 4px',
 };
 
-export default function CrossingLamps() {
+export default function CrossingLamps({ reload = 0 }) {
   const { t } = useRoadrunnerLanguage();
   const narrow = useNarrow(760);
   const [held, setHeld] = useState(readHeld);
   const [ask, setAsk] = useState('');
   const [open, setOpen] = useState(null);
+  const [limit, setLimit] = useState(8);
+  const navigate = useNavigate();
 
   // Read once when the room opens: the book is on this phone, so there is nothing to wait for.
-  const loads = useMemo(() => loadsAndPapers(8), []);
+  const loads = useMemo(() => loadsAndPapers(Infinity), [reload]);
 
   const count = ALL_PAPERS.filter((paper) => held[paper.key]).length;
-  const every = count === ALL_PAPERS.length;
 
   const tick = (key) => {
     const next = { ...held };
@@ -82,13 +83,13 @@ export default function CrossingLamps() {
     >
       {/* ── THE WHOLE CROSSING, IN ONE LAMP ─────────────────────────────────── */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 11 }}>
-        <VehicleLamp state={every ? 'clear' : 'now'} size={narrow ? 20 : 24} />
+
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontFamily: mono, fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', color: RR.birdEmber, fontWeight: 700 }}>
             {t('over the water')}
           </div>
           <div style={{ fontFamily: condensed, fontSize: narrow ? 17 : 19, fontWeight: 800, letterSpacing: '0.02em', color: RR.ink, marginTop: 2 }}>
-            {every ? t('all {n} held', { n: CROSSING_COUNT }) : t('{n} of {m} held', { n: count, m: CROSSING_COUNT })}
+            {t('{n} of {m} manually marked', { n: count, m: CROSSING_COUNT })}
           </div>
         </div>
         {count > 0 ? (
@@ -130,11 +131,11 @@ export default function CrossingLamps() {
       {shownLoads.length ? (
         <>
           <div style={head}>{t('your loads')}</div>
-          {shownLoads.map(({ job, papers }) => (
+          {shownLoads.slice(0, limit).map(({ job, papers }) => (
             <button
               key={job.id}
               type="button"
-              onClick={() => (papers.length ? setOpen(papers[0]) : null)}
+              onClick={() => papers.length === 1 ? setOpen(papers[0]) : navigate(papers.length > 1 ? `/roadrunner/book?invoice=${encodeURIComponent(papers[0].invoice.id)}` : `/roadrunner/jobs?job=${encodeURIComponent(job.id)}`)}
               style={{
                 display: 'flex',
                 alignItems: 'center',
@@ -145,22 +146,23 @@ export default function CrossingLamps() {
                 border: 'none',
                 borderBottom: `1px solid ${RR.hair}`,
                 padding: '9px 2px',
-                cursor: papers.length ? 'pointer' : 'default',
+                cursor: 'pointer',
                 color: RR.ink,
               }}
             >
-              <VehicleLamp state={papers.length ? 'clear' : 'soon'} size={11} />
+
               <span style={{ fontFamily: mono, fontSize: 10.5, letterSpacing: '0.06em', color: RR.ink, flexShrink: 0 }}>
                 {job.job_no || t('a job with no number')}
               </span>
               <span style={{ flex: 1, minWidth: 0, fontFamily: condensed, fontSize: 13, color: 'rgba(18,19,15,0.72)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 {job.from || '—'} → {job.to || '—'}
               </span>
-              <span style={{ fontFamily: mono, fontSize: 9, letterSpacing: '0.12em', textTransform: 'uppercase', color: papers.length ? '#1E7A46' : 'rgba(169,106,0,0.9)', flexShrink: 0 }}>
-                {papers.length ? t('{n} on it', { n: papers.length }) : t('no paper')}
+              <span className="rr-crossing-fact">
+                {papers.length ? t('{n} linked files', { n: papers.length }) : t('Check job')}
               </span>
             </button>
           ))}
+          {shownLoads.length > limit ? <button type="button" className="rr-paper-more" onClick={() => setLimit((value) => value + 8)}>{t('Show more loads')} · {shownLoads.length - limit}</button> : null}
         </>
       ) : null}
 
@@ -182,7 +184,7 @@ export default function CrossingLamps() {
                   gap: 9,
                   width: '100%',
                   textAlign: 'left',
-                  background: on ? 'rgba(30,122,70,0.06)' : 'transparent',
+                  background: 'transparent',
                   border: 'none',
                   borderBottom: `1px solid ${RR.hair}`,
                   padding: '9px 2px',
@@ -190,7 +192,7 @@ export default function CrossingLamps() {
                   color: RR.ink,
                 }}
               >
-                <VehicleLamp state={on ? 'clear' : 'soon'} size={11} />
+                <span className="rr-crossing-tick" aria-hidden="true">{on ? '✓' : '−'}</span>
                 <span style={{ flex: 1, minWidth: 0 }}>
                   <span style={{ display: 'block', fontFamily: condensed, fontSize: 14.5, fontWeight: 800, letterSpacing: '0.02em', lineHeight: 1.25 }}>
                     {t(paper.name)}
@@ -199,8 +201,8 @@ export default function CrossingLamps() {
                     {t(paper.said)}
                   </span>
                 </span>
-                <span style={{ fontFamily: mono, fontSize: 9, letterSpacing: '0.13em', textTransform: 'uppercase', color: on ? '#1E7A46' : 'rgba(169,106,0,0.9)', flexShrink: 0 }}>
-                  {on ? t('held') : t('to get')}
+                <span className="rr-crossing-fact">
+                  {on ? t('Marked held') : t('Not marked')}
                 </span>
               </button>
             );
@@ -217,7 +219,7 @@ export default function CrossingLamps() {
       {/* One line, and the only words on the page that are not a name: the rules move, and the
           person who settles them is the one who files his declarations. */}
       <p style={{ margin: '14px 0 0', paddingTop: 11, borderTop: `1px solid ${RR.hair}`, fontFamily: mono, fontSize: 9.5, lineHeight: 1.7, letterSpacing: '0.06em', textTransform: 'uppercase', color: RR.muted }}>
-        {t('what gets asked for, not legal advice — the rules move. settle the set with whoever files your declarations.')}
+        {t('General reference checklist, not the required set for a specific journey. Manual ticks do not verify a file, customs clearance or payment. Confirm the actual requirements with whoever files your declarations.')}
       </p>
 
       {open ? <PaperViewer doc={open.doc} invoice={open.invoice} onClose={() => setOpen(null)} /> : null}

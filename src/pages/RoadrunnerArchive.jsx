@@ -49,9 +49,10 @@ export default function RoadrunnerArchive() {
 
   useEffect(() => {
     const load = async () => {
+      setLoading(true);
       const [inv, rev] = await Promise.all([
-        book.RoadrunnerInvoice.list({ sort: '-created_date', limit: 200 }),
-        book.RoadrunnerRevision.list({ sort: '-saved_on', limit: 500 }),
+        book.RoadrunnerInvoice.list({ sort: '-created_date' }),
+        book.RoadrunnerRevision.list({ sort: '-saved_on' }),
       ]);
       setInvoices(Array.isArray(inv) ? inv : inv.items || []);
       setRevisions(Array.isArray(rev) ? rev : rev.items || []);
@@ -61,9 +62,15 @@ export default function RoadrunnerArchive() {
 
   const driverByJobNo = useMemo(() => {
     const map = new Map();
+    const counts = new Map();
     for (const job of jobs) {
       const key = String(job.job_no || '').trim();
-      if (key && job.driver) map.set(key, job.driver);
+      counts.set(key, (counts.get(key) || 0) + 1);
+      if (job.driver) map.set(job.id, job.driver);
+    }
+    for (const job of jobs) {
+      const key = String(job.job_no || '').trim();
+      if (key && counts.get(key) === 1 && job.driver) map.set(`no:${key}`, job.driver);
     }
     return map;
   }, [jobs]);
@@ -101,13 +108,13 @@ export default function RoadrunnerArchive() {
   ];
 
   return (
-    <div style={{ padding: narrow ? '20px 16px 28px' : '26px 18px 34px', color: RR.ink }}>
-      <div style={{ maxWidth: 1160, margin: '0 auto' }}>
+    <div className="rr-work-page rr-paper-page" style={{ padding: narrow ? '20px 16px 28px' : '26px 18px 34px', color: RR.ink }}>
+      <div className="rr-work-inner" style={{ maxWidth: 1160, margin: '0 auto' }}>
         <RoadrunnerPageHead
           tone="paper"
           Mark={ArchiveMark}
           title="papers"
-          standfirst="Every ticket, every paper, every version, exactly as it stood. Nothing is tidied up and nothing is thrown away."
+          standfirst="Follow each job to its files and invoice. Check the gaps before sending."
         />
 
         {/* ── THE SET A BORDER ASKS FOR ────────────────────────────────────────────
@@ -115,13 +122,13 @@ export default function RoadrunnerArchive() {
             border asks for, which is a longer list and a different one — so it sits at
             the top of the room, before the drawer, where a man filling an empty book
             still gets something worth reading. */}
-        <CrossingLamps />
+        <p className="rr-work-note">{t('This browser holds this book, not a live shared fleet record. A file attached here does not confirm the customer received it or will pay.')}</p>
 
         {/* ── AND THE PAPERS THAT ARE NOT ON A TICKET YET ──────────────────────────
             The drawer counted only what was clipped to a ticket, so a POD taken on the
             sheet was invisible in the one room built to hold papers. It reads the sheet
             now, and says what is waiting, for which customer and by which driver. */}
-        <PapersWaiting invoices={invoices} reload={reload} onJobs={setJobs} />
+        <PapersWaiting invoices={invoices} reload={reload} onJobs={setJobs} loading={loading} />
 
         {/* ── NOTHING IS COUNTED UNTIL THERE IS SOMETHING TO COUNT ──────────────────
             Brian, 15 December: "in papers rules your say it look dead and not working".
@@ -159,7 +166,7 @@ export default function RoadrunnerArchive() {
         />
         ) : null}
 
-        <BookBackup onRestored={() => setReload((n) => n + 1)} />
+
 
         {loading ? (
           <div style={{ fontFamily: mono, fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: RR.muted, padding: '40px 0' }}>
@@ -181,7 +188,7 @@ export default function RoadrunnerArchive() {
               {t('the drawer fills itself')}
             </div>
             <p style={{ margin: '9px 0 0', fontSize: narrow ? 13.5 : 14, lineHeight: 1.68, color: 'rgba(18,19,15,0.76)', maxWidth: '48ch' }}>
-              {t('Every ticket you save lands here by itself, with the PODs clipped to it and every version it has been through. There is nothing to file twice.')}
+              {t('Saved invoices appear here. A POD on a job stays separate until you attach it to the invoice. The connection checks above show the recorded gaps.')}
             </p>
             <Link
               to="/roadrunner/book?new=1"
@@ -224,6 +231,12 @@ export default function RoadrunnerArchive() {
             ))}
           </div>
         )}
+
+        <details className="rr-paper-crossing">
+          <summary>{t('Crossing papers')}</summary>
+          <CrossingLamps reload={reload} />
+        </details>
+        <BookBackup onRestored={() => setReload((n) => n + 1)} />
 
         {/* The other end of the drawer: what drivers sent in from their own phones. Only
             drawn for the keeper, because the table behind it is his alone. */}

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { statusInk } from '@/components/roadrunner/roadrunnerSurface';
+import JobInvoiceLink from '@/components/roadrunner/jobs/JobInvoiceLink';
 import { book } from '@/components/roadrunner/bookStore';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import JobLamps from '@/components/roadrunner/jobs/JobLamps';
@@ -77,7 +77,7 @@ export default function JobSheetEditor({ draft, onChange, onSave, onBack, onDele
         <span className="rr-write-kicker">{t('job')}</span>
         <div className="rr-write-titlerow">
           <span className="rr-write-no">{draft.job_no || '—'}</span>
-          <span className="rr-write-state" style={{ color: statusInk[stage.lamp] }}>
+          <span className="rr-write-state">
             {t(stage.word)}
           </span>
         </div>
@@ -191,6 +191,7 @@ export default function JobSheetEditor({ draft, onChange, onSave, onBack, onDele
       <div className="rr-write-block">
         <span className="rr-write-label">{t('how far along')}</span>
         <JobLamps job={draft} onToggle={(key, value) => set(key, value)} />
+        <JobInvoiceLink job={draft} />
       </div>
 
       {/* ── THE POD, PHOTOGRAPHED WHERE IT IS SIGNED ──
@@ -201,15 +202,16 @@ export default function JobSheetEditor({ draft, onChange, onSave, onBack, onDele
       <PodCapture
         jobId={draft.id}
         pod={draft.pod}
-        onCaptured={(pod) => {
+        onCaptured={async (pod) => {
           const next = { ...draft, pod, pod_returned: true };
           onChange(next);
-          // The picture IS the finished job, so the sheet is written on that tap. A man at
-          // the back of a trailer should not have to find a save button with a phone in one
-          // hand — he photographs the note and walks away, and the book already knows.
-          onSave(next);
+          if (!await onSave(next)) throw new Error('The picture is kept, but the job did not save. Save the job again.');
         }}
-        onCleared={() => onChange({ ...draft, pod: null, pod_returned: false })}
+        onCleared={async () => {
+          const next = { ...draft, pod: null, pod_returned: false };
+          onChange(next);
+          if (!await onSave(next)) throw new Error('The picture was removed, but the job did not save. Save the job again.');
+        }}
       />
       {/* The picture is worth nothing until the office has it, so the way to hand it over
           sits directly underneath it rather than in a menu three taps away. */}

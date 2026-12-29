@@ -16,6 +16,8 @@
 // The shape of a record is unchanged, so everything built on it — the sheet, the PDF, the
 // versions, the drawer — reads exactly what it read before. Only the shelf it sits on has
 // moved.
+import { connectWork } from '@/components/roadrunner/workLinks';
+
 const KEY = 'roadrunner:book:v1';
 
 const blank = () => ({ invoices: [], revisions: [], jobs: [], vehicles: [], drivers: [] });
@@ -24,7 +26,7 @@ const read = () => {
   try {
     const held = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (!held || !Array.isArray(held.invoices)) return blank();
-    return {
+    return connectWork({
       invoices: held.invoices,
       revisions: Array.isArray(held.revisions) ? held.revisions : [],
       // ── THE SHEET SITS ON THE SAME SHELF ──
@@ -42,7 +44,7 @@ const read = () => {
       // medical are dates of his own, and a fleet that can only hold plates is a fleet with
       // half the risk missing. A book kept before this key existed simply gets an empty shelf.
       drivers: Array.isArray(held.drivers) ? held.drivers : [],
-    };
+    });
   } catch {
     // A book that cannot be read is not a book that should be wiped: the caller gets an
     // empty shelf and nothing on disk is touched.

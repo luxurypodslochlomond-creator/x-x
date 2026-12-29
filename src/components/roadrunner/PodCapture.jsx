@@ -3,7 +3,7 @@ import { RR } from '@/components/roadrunner/roadrunnerSurface';
 import { label, mono } from '@/components/roadrunner/roadrunnerUi';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import SignButton from '@/components/roadrunner/SignButton';
-import { savePod, getPod, deletePod, shrinkPhoto } from '@/components/roadrunner/podStore';
+import { savePod, getPod, deletePod } from '@/components/roadrunner/podStore';
 
 // ── THE POD, AS A PICTURE ON THE PHONE ───────────────────────────────────────
 // James's fourth note, 15 December: "the best way for a driver to send a POD in". The
@@ -31,17 +31,15 @@ export default function PodCapture({ jobId, pod, onCaptured, onCleared }) {
   useEffect(() => {
     let url = '';
     let live = true;
-    if (!jobId || !pod?.saved_at) {
-      setThumb('');
-      return undefined;
-    }
+    setThumb('');
+    if (!jobId) return undefined;
     getPod(jobId)
       .then((record) => {
         if (!live || !record?.blob) return;
         url = URL.createObjectURL(record.blob);
         setThumb(url);
       })
-      .catch(() => {});
+      .catch(() => { if (live) setError(t('The POD store could not be opened. Its files have not been checked.')); });
     return () => {
       live = false;
       if (url) URL.revokeObjectURL(url);
@@ -55,12 +53,11 @@ export default function PodCapture({ jobId, pod, onCaptured, onCleared }) {
     setBusy(true);
     setError('');
     try {
-      const blob = await shrinkPhoto(file);
       const saved_at = new Date().toISOString();
-      await savePod(jobId, blob, { name: file.name || 'POD', saved_at });
-      onCaptured({ saved_at, name: file.name || 'POD', bytes: blob.size });
-    } catch {
-      setError(t('That picture could not be kept. Try again, or take it with the camera.'));
+      await savePod(jobId, file, { name: file.name || 'POD', saved_at, original: true });
+      await onCaptured({ saved_at, name: file.name || 'POD', bytes: file.size, original: true });
+    } catch (failure) {
+      setError(t(failure.message || 'That picture could not be kept. Try again, or take it with the camera.'));
     } finally {
       setBusy(false);
     }
@@ -73,9 +70,9 @@ export default function PodCapture({ jobId, pod, onCaptured, onCleared }) {
     try {
       await deletePod(jobId);
       setThumb('');
-      onCleared();
-    } catch {
-      setError(t('That picture could not be taken off. Try again.'));
+      await onCleared();
+    } catch (failure) {
+      setError(t(failure.message || 'That picture could not be taken off. Try again.'));
     } finally {
       setBusy(false);
     }
@@ -138,7 +135,7 @@ export default function PodCapture({ jobId, pod, onCaptured, onCleared }) {
               color: RR.faint,
             }}
           >
-            {t('kept on this phone · no upload · nothing sent anywhere')}
+            {t('Original kept on this device. Not sent to the office. Attaching it to an invoice makes a private uploaded copy.')}
           </p>
 
           {pod?.saved_at ? (

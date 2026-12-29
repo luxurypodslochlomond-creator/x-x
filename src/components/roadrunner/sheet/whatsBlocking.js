@@ -1,5 +1,6 @@
 import { papersStopped } from '@/components/roadrunner/jobs/nothingMissed';
 import { lampFor, worstLine } from '@/components/roadrunner/trucks/vehicleLamps';
+import { workLinks } from '@/components/roadrunner/workLinks';
 
 // ── WHAT IS ACTUALLY HOLDING THE MONEY ───────────────────────────────────────
 // Brian, 29 December: "why is traffic light system shit and not coolasfuck bro surely that's
@@ -44,26 +45,19 @@ const jobKey = (value) => String(value || '').trim();
 // An invoice carries its own list of job lines, each with the customer's job number on it.
 // That number is the only join that exists between the sheet and the book, and it is enough:
 // a job can say which ticket it went out on without anybody typing anything twice.
-export const invoiceByJob = (invoices = []) => {
-  const carried = new Map();
-  invoices.forEach((invoice) => {
-    (invoice.jobs || []).forEach((line) => {
-      const key = jobKey(line.job_no);
-      if (key && !carried.has(key)) carried.set(key, invoice);
-    });
-  });
-  return carried;
-};
+export const invoiceByJob = (invoices = [], jobs = []) => new Map(
+  [...workLinks(jobs, invoices)].filter(([, matches]) => matches.length === 1).map(([id, matches]) => [id, matches[0]])
+);
 
 export const blockedJobs = ({ jobs = [], podIds = null, invoices = [] } = {}) => {
-  const carried = invoiceByJob(invoices);
+  const carried = invoiceByJob(invoices, jobs);
   const stopped = papersStopped(jobs, podIds);
   return BLOCK_ORDER
     .map((key) => ({
       key,
       rows: stopped
         .filter((item) => item.key === key)
-        .map((item) => ({ ...item, invoice: carried.get(jobKey(item.job.job_no)) || null })),
+        .map((item) => ({ ...item, invoice: carried.get(item.job.id) || null })),
     }))
     .filter((group) => group.rows.length);
 };

@@ -52,11 +52,11 @@ export const STOP_LAMP = {
 
 // What a man does about each one, in his own words — the sentence under the job number.
 export const STOP_WORDS = {
-  nothing: 'no picture on this phone — the paper was never taken',
-  bare: 'marked in, and there is no picture on this phone to back it',
-  held: 'the picture is here, and nothing has marked it in',
-  owed: 'POD in, and no invoice has gone out',
-  chasing: 'invoice out, and the money has not come',
+  nothing: 'No POD file found on this device. Check the original or ask the driver.',
+  bare: 'POD marked returned, but no file found on this device.',
+  held: 'POD file found. Review it before marking it returned.',
+  owed: 'POD marked returned. Prepare or send the invoice.',
+  chasing: 'Invoice marked sent. Payment not recorded.',
 };
 
 // Oldest first, because the question a man asks at the end of a week is not "what is wrong" but

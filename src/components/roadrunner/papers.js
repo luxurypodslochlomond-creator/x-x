@@ -15,17 +15,14 @@ const nameKey = (doc) => (doc?.name || '').trim().toLowerCase();
 
 export function addPapers(existing, incoming) {
   const list = [...(existing || [])];
-  const seenNames = new Set(list.map(nameKey).filter(Boolean));
   const seenUris = new Set(list.map((doc) => doc?.file_uri).filter(Boolean));
   const skipped = [];
 
   for (const doc of incoming || []) {
-    const key = nameKey(doc);
-    if (!doc?.file_uri || (key && seenNames.has(key)) || seenUris.has(doc.file_uri)) {
+    if (!doc?.file_uri || seenUris.has(doc.file_uri)) {
       skipped.push(doc);
       continue;
     }
-    if (key) seenNames.add(key);
     seenUris.add(doc.file_uri);
     list.push(doc);
   }
@@ -36,8 +33,9 @@ export function addPapers(existing, incoming) {
 export function tidyPapers(documents) {
   const seen = new Set();
   return (documents || []).filter((doc) => {
-    const key = doc?.file_uri || nameKey(doc);
-    if (!key || seen.has(key)) return false;
+    const key = doc?.file_uri;
+    if (!key) return true;
+    if (seen.has(key)) return false;
     seen.add(key);
     return true;
   });

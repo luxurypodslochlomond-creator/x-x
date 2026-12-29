@@ -17,7 +17,6 @@ export default function RoadrunnerFront() {
   const narrow = useNarrow(760);
   if (narrow) return (
     <main className="rr-record-front">
-      <FrontPainting />
       <WorkRecord />
       <AskTheYard record />
       <RecordExtras />
