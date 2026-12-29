@@ -4,6 +4,7 @@ import JobInvoiceLink from '@/components/roadrunner/jobs/JobInvoiceLink';
 import { book } from '@/components/roadrunner/bookStore';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import JobLamps from '@/components/roadrunner/jobs/JobLamps';
+import MoneyPath from '@/components/roadrunner/jobs/MoneyPath';
 import JobWriteLine from '@/components/roadrunner/jobs/JobWriteLine';
 import PodCapture from '@/components/roadrunner/PodCapture';
 import SendJobOn from '@/components/roadrunner/jobs/SendJobOn';
@@ -102,6 +103,12 @@ export default function JobSheetEditor({ draft, onChange, onSave, onBack, onDele
       </div>
 
       {notice ? <p className="rr-sheet-notice">{t(notice)}</p> : null}
+
+      {/* ── WHERE THE MONEY IS ──
+          Under the number and the state, before the fields, because a man opening a job he ran
+          three weeks ago wants to know one thing first: is this going to get paid, and what is
+          it worth. The strip shows the working rather than just the answer. */}
+      <MoneyPath job={draft} />
 
       <JobWriteLine
         label={t('who it is for')}
