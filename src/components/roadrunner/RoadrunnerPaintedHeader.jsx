@@ -1,14 +1,11 @@
 import React, { Suspense, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import useV8Audio from '@/hooks/useV8Audio';
 import { ShareMark } from '@/components/roadrunner/RoadrunnerMarks';
 import RoadrunnerShare from '@/components/roadrunner/RoadrunnerShare';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import RoadrunnerBird, { birdViewBox } from '@/components/roadrunner/RoadrunnerBird';
 import RoadrunnerNavigation from '@/components/roadrunner/RoadrunnerNavigation';
-import SheetIndexButton from '@/components/roadrunner/sheet/SheetIndexButton';
-import SheetIndex from '@/components/roadrunner/sheet/SheetIndex';
-import useNavSignal from '@/components/roadrunner/useNavSignal';
 const LanguageButton = React.lazy(() => import('@/components/shared/LanguageButton'));
 
 // The yard's own sign. The bird and the name are up top where a man looks for them,
@@ -27,9 +24,6 @@ export default function RoadrunnerPaintedHeader({ title = false, current }) {
   const { t } = useRoadrunnerLanguage();
   const beep = useV8Audio();
   const [shareOpen, setShareOpen] = useState(false);
-  const [indexOpen, setIndexOpen] = useState(false);
-  const { pathname } = useLocation();
-  const needsYou = useNavSignal(pathname);
   const [soundError, setSoundError] = useState('');
   const playSound = async (play) => {
     setSoundError('');
@@ -83,13 +77,7 @@ export default function RoadrunnerPaintedHeader({ title = false, current }) {
               and the sounds now come from the things the page is made of — the bird, the
               name beside it, and the truck herself down the page. Nothing was lost: the
               horn is louder than it ever was, it just answers to the picture now. */}
-          {/* ── ONE WORD INSTEAD OF A TAB BAR ────────────────────────────────────
-              The six-door rail left the handset on 29 December. It was a row of marks,
-              then a pill of glass, then an ink plate with a travelling light — three
-              shapes of the same borrowed object. What is here now is a contents page:
-              three ruled lines, the word, and one dot that only burns when the book
-              actually needs him. */}
-          <SheetIndexButton open={indexOpen} onOpen={() => setIndexOpen(true)} signal={needsYou} />
+
           <Suspense fallback={<span className="rrf-language-space" />}><LanguageButton tone="paper" size={23} /></Suspense>
           {/* ── THE SHARE CAME UP TO THE SIGN ────────────────────────────────────
               Brian, 15 December: the card's button sat in the lid looking like a button
@@ -119,11 +107,7 @@ export default function RoadrunnerPaintedHeader({ title = false, current }) {
           was already inside. The doors belong under the sign, in the order a day runs, and
           then the work. One pane, top to bottom: who this is, where you can go, what you are
           reading. Both navs live here now; the CSS decides which one a given glass shows. */}
-      <RoadrunnerNavigation current={current} placement="desktop" />
-
-      {/* The contents page, opened from the sign. It lives here rather than in a page so
-          every room of the product reaches it the same way, from the same word. */}
-      <SheetIndex open={indexOpen} onClose={() => setIndexOpen(false)} current={current} />
+      <RoadrunnerNavigation current={current} />
 
       {title ? <RoadrunnerShare open={shareOpen} onClose={() => setShareOpen(false)} painted /> : null}
     </header>

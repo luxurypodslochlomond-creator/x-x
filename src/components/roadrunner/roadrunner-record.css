@@ -27,17 +27,7 @@
   .rr-record-home .rrf-bird svg { width: 29px; }
   .rr-record-home .rrf-header-controls { gap: 0; }
   .rr-record-home .rrf-head-share { color: rgb(var(--record-ink)); }
-  /* ── THE DOORS KEEP THEIR MARKS ───────────────────────────────────────────────
-     The front page was the one room in the product that stripped the drawn marks off its
-     own menu and left six bare words in a row. That is precisely what a website menu
-     looks like, and it is why the front door read as old web while every room behind it
-     looked like the product. The marks are the product's own hand — one weight, drawn,
-     nothing borrowed — so they stay, above the word, with the light travelling to the
-     door a man is actually standing in. Nothing is added that was not already here. */
-  .rr-record-home .rrf-navigation-mobile { margin: .1rem .6rem .4rem; }
-  .rr-record-home .rrf-navigation-mobile a { min-height: 58px; gap: .2rem; }
-  .rr-record-home .rrf-navigation-mobile svg { width: 26px; height: 26px; }
-  .rr-record-home .rrf-navigation-mobile .rrf-yard-label { font-size: .55rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  /* Navigation keeps the same exposed marks and readable labels in every room. */
   .rr-record-home .rrf-room { animation: none; }
   .rr-record-front { max-width: 32rem; margin-inline: auto; padding: 0 1.125rem 1.5rem; }
   .rr-record-day { padding-top: 0; }
@@ -139,7 +129,6 @@
   .rr-record-home :is(a, button, summary):focus-visible { outline: 2px solid rgb(var(--record-red)); outline-offset: 3px; }
   @media (max-width: 359px) {
     .rr-record-home .rrf-native-header { padding-inline: .75rem; }
-    .rr-record-home .rrf-navigation-mobile { margin-inline: .75rem; }
     .rr-record-front { padding-inline: .9rem; }
     .rr-record-stage { font-size: .77rem; }
     .rr-record-stamp { width: 21px; height: 21px; }
