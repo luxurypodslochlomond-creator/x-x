@@ -26,6 +26,8 @@ export const CROSSING_GROUPS = [
     items: [
       { key: 'cmr', name: 'CMR note', said: 'three copies, signed twice' },
       { key: 'mrn', name: 'MRN + declaration', said: 'the number the port reads' },
+      { key: 'gmr', name: 'GMR', said: 'no GMR, no boarding' },
+      { key: 'safety', name: 'Safety + security entry', said: 'the EU wants it before you land' },
       { key: 't1', name: 'T1 transit', said: 'going past the first country' },
       { key: 'port', name: 'Port reference', said: 'no reference, no sailing' },
       { key: 'eori', name: 'EORI, both ends', said: 'commonest reason for turning round' },
@@ -39,8 +41,12 @@ export const CROSSING_GROUPS = [
     items: [
       { key: 'community', name: 'Community licence', said: 'certified copy in the cab' },
       { key: 'v5c', name: 'V5C', said: 'or a certified copy' },
+      { key: 'trailer', name: 'Trailer registration', said: 'GB trailers need their own' },
       { key: 'insurance', name: 'Insurance + green card', said: 'some countries still ask' },
+      { key: 'cmr_insurance', name: 'CMR liability cover', said: 'not the wagon policy' },
       { key: 'test', name: 'Test certificate', said: 'wagon and trailer' },
+      { key: 'atp', name: 'ATP certificate', said: 'only if the box is on' },
+      { key: 'permits', name: 'Permits', said: 'beyond the EU, you need one' },
       { key: 'tolls', name: 'Tolls + vignettes', said: 'bought before the barrier' },
       { key: 'booking', name: 'Ferry booking', said: 'first thing asked at check-in' },
     ],
@@ -58,6 +64,35 @@ export const CROSSING_GROUPS = [
     ],
   },
 ];
+
+// ── SIX THAT WERE MISSING, AND HOW THEY WERE FOUND ───────────────────────────
+// Brian, 29 December: "anything else bro you sure covered everything cross border... nothing
+// missed or tossed?" The honest answer was no. Reading the set back against what actually
+// stops a wagon at Dover, six papers were not on it — and none of them is exotic:
+//
+//   GMR — the Goods Movement Reference. Since the UK left, this is the single thing that stops
+//   a wagon boarding at Dover or the Tunnel. It was not named at all, and "port reference" was
+//   standing in for it, which is the kind of vagueness that reads as covered and is not.
+//
+//   Safety and security entry — the EU has wanted an entry summary declaration before the load
+//   lands since its own system came in. Separate from the customs declaration, and separate
+//   from the MRN, so it cannot hide behind either.
+//
+//   Trailer registration — a GB trailer over 750kg going abroad needs its own registration and
+//   its own certificate in the cab. A wagon's V5C has never covered the trailer behind it.
+//
+//   CMR liability cover — the wagon's policy is not the carrier's liability. Two different
+//   pieces of paper, and the second is the one that answers when a load is damaged.
+//
+//   ATP certificate — the fridge unit's own certificate. His trade is fridges, so for him this
+//   is not an edge case, it is most of the year.
+//
+//   Permits — not needed across the EU under the agreement, and needed the moment he goes past
+//   it. One line, because the exception is what catches a man out.
+//
+// NOTHING WAS TOSSED TO MAKE ROOM. Not one line came off the list to pay for these six: the
+// room was already built to hold a lamp a line, and a paper removed to keep a page tidy is the
+// paper that stops a wagon at a barrier. The set only ever grows.
 
 export const ALL_PAPERS = CROSSING_GROUPS.flatMap((group) => group.items);
 export const CROSSING_COUNT = ALL_PAPERS.length;
