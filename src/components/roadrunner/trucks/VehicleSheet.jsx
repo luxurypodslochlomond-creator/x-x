@@ -3,6 +3,7 @@ import { RR } from '@/components/roadrunner/roadrunnerBrand';
 import { condensed, fieldPaper, mono } from '@/components/roadrunner/roadrunnerUi';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import SignButton from '@/components/roadrunner/SignButton';
+import SayIt from '@/components/roadrunner/say/SayIt';
 import VehicleLamp from '@/components/roadrunner/trucks/VehicleLamp';
 import { UnitMark, TrailerMark } from '@/components/roadrunner/RoadrunnerMarks';
 import {
@@ -245,6 +246,11 @@ export default function VehicleSheet({ vehicle, onSave, onBack, onDelete }) {
             style={{ ...fieldPaper, fontSize: 16 }}
             autoFocus={!form.label}
           />
+          {form.heard ? (
+            <p style={{ margin: '7px 0 0', fontFamily: mono, fontSize: 9, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(18,19,15,0.5)', lineHeight: 1.7 }}>
+              {t('heard')}: “{form.heard}”
+            </p>
+          ) : null}
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
             {STARTERS.map((name) => (
               <button
@@ -329,6 +335,26 @@ export default function VehicleSheet({ vehicle, onSave, onBack, onDelete }) {
               the name a man wanted was sitting in a row of chips underneath it. So the chips
               are the way in now: tap MOT and the date field is already waiting. One tap to
               say what it is, one to say when, and the interval stays his. */}
+          {/* ── OR SAY IT ────────────────────────────────────────────────────────
+              Brian, 29 December: "voice is key". It is, in a yard: a man with a glove on
+              says the date and the form opens with it in. The chips underneath are still
+              the way in for anyone who would rather tap, and the fields are still the way
+              in for anyone whose phone will not listen — the voice fills the form, it never
+              replaces it, so a misheard word is one correction and not a wrong date. */}
+          <div style={{ marginBottom: 14 }}>
+            <SayIt
+              onHear={(read) =>
+                setForm({
+                  label: read.label || '',
+                  due_on: read.due_on || '',
+                  repeat: read.repeat,
+                  every: read.every,
+                  heard: read.heard,
+                })
+              }
+            />
+          </div>
+
           <div style={{ fontFamily: mono, fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8C5A1E', marginBottom: 8 }}>
             {t('put a date on it')}
           </div>

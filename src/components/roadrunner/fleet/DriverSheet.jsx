@@ -3,6 +3,7 @@ import { RR } from '@/components/roadrunner/roadrunnerSurface';
 import { condensed, mono } from '@/components/roadrunner/roadrunnerUi';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import SignButton from '@/components/roadrunner/SignButton';
+import SayIt from '@/components/roadrunner/say/SayIt';
 import { dayWords, lampFor } from '@/components/roadrunner/trucks/vehicleLamps';
 
 // ── ONE MAN'S OWN PAGE ───────────────────────────────────────────────────────
@@ -128,7 +129,12 @@ export default function DriverSheet({ driver, onSave, onBack, onDelete }) {
         })}
       </div>
 
-      <div style={{ display: 'flex', gap: 7, flexWrap: 'wrap', marginTop: 12 }}>
+      <div style={{ display: 'flex', gap: 7, flexWrap: 'wrap', marginTop: 12, alignItems: 'center' }}>
+        {/* A man's dates, said out loud instead of tapped — same fields, same save. */}
+        <SayIt
+          example="CPC due the fourteenth of March"
+          onHear={(read) => setLines((held) => [...held, { name: read.label || '', due_on: read.due_on || '' }])}
+        />
         {NAMES.map((starter) => (
           <button
             key={starter}
