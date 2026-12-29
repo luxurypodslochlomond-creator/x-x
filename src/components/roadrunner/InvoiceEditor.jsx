@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import JobRows from './JobRows';
 import InvoiceDocuments from './InvoiceDocuments';
+import ReadThePaper from './invoice/ReadThePaper';
+import TicketGaps from './invoice/TicketGaps';
 import PaymentPack from '@/components/roadrunner/papers/PaymentPack';
 import AskTheBook from './AskTheBook';
 import { addPapers } from './papers';
@@ -56,6 +58,21 @@ export default function InvoiceEditor({ draft, onChange, narrow, onNewTicket }) 
 
   return (
     <div style={{ display: 'grid', gap: 16 }}>
+      {/* ── THE PAPER DOES THE TYPING ──
+          A new ticket opened with eight empty boxes, and the book could already read a paper —
+          but only after a ticket existed and only if you then asked for it in words. Brian,
+          29 December: "why not you just take photo and make sure no fields missed". So the
+          photo comes first now, it fills what it can, and the list of what is still blank sits
+          directly underneath it. Nothing is filled until he presses, and nothing is overwritten
+          that he typed himself. */}
+      <ReadThePaper
+        draft={draft}
+        onChange={onChange}
+        onPapers={(documents) => set({ documents })}
+        narrow={narrow}
+      />
+      <TicketGaps draft={draft} />
+
       {/* The paper first: shoot the POD at the gate, or take the file the office sent. */}
       <InvoiceDocuments
         documents={draft.documents || []}
