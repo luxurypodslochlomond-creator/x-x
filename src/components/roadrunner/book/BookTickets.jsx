@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import SignButton from '@/components/roadrunner/SignButton';
+import { moneyAtRisk } from '@/components/roadrunner/front/moneyAtRisk';
 import { SkipMark } from '@/components/roadrunner/RoadrunnerMarks';
 import { money } from '@/components/roadrunner/invoiceTotals';
 import { dateOf } from '@/components/roadrunner/InvoiceSheet';
@@ -23,6 +24,19 @@ const LATE = 'rgb(var(--rr-ui-stop))';
 
 export default function BookTickets({ invoices, narrow, confirming, onOpen, onAskDelete, onRemove }) {
   const { t } = useRoadrunnerLanguage();
+
+  // ── NO PAPERS, NO MONEY ─────────────────────────────────────────────────────
+  // Read off the rule the rest of the book already uses, not a second opinion: a ticket whose
+  // customer checklist is not satisfied is a ticket with a paper missing, and it says so on
+  // its own line so the figure above it can never be mistaken for money that is on its way.
+  //
+  // What it deliberately does not say is why a customer has not paid. The book knows what is
+  // missing from its own folder; it does not know what is in somebody's accounts department,
+  // and a book that guessed at that would be the one thing this product must never be.
+  const heldBy = useMemo(() => {
+    const { held } = moneyAtRisk({ invoices });
+    return new Map(held.map((row) => [row.ticket.id, row]));
+  }, [invoices]);
 
   return (
     <div style={{ borderTop: `1px solid ${RR.steel}` }}>
@@ -61,6 +75,13 @@ export default function BookTickets({ invoices, narrow, confirming, onOpen, onAs
               <div style={{ fontSize: 10.5, color: RR.faint, marginTop: 4, fontFamily: mono, letterSpacing: '0.05em' }}>
                 {t('{count} jobs · issued {date}', { count: (invoice.jobs || []).length, date: dateOf(invoice.issued_on) })}
               </div>
+
+              {heldBy.has(invoice.id) ? (
+                <div style={{ fontSize: 10.5, color: RR.amberDim, marginTop: 4, fontFamily: mono, letterSpacing: '0.05em' }}>
+                  {t('papers open')} · {t(heldBy.get(invoice.id).reason)}
+                  {heldBy.get(invoice.id).others > 0 ? ` +${heldBy.get(invoice.id).others}` : ''}
+                </div>
+              ) : null}
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: narrow ? 10 : 16, marginLeft: 'auto' }}>
