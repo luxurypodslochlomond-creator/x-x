@@ -7,6 +7,7 @@ import ArchiveRecord from '@/components/roadrunner/ArchiveRecord';
 import RoadrunnerPageHead from '@/components/roadrunner/RoadrunnerPageHead';
 import BookBackup from '@/components/roadrunner/BookBackup';
 import CrossingLamps from '@/components/roadrunner/papers/CrossingLamps';
+import PapersWaiting from '@/components/roadrunner/papers/PapersWaiting';
 import useNarrow from '@/components/roadrunner/useNarrow';
 import { RR } from '@/components/roadrunner/roadrunnerBrand';
 import { condensed, fieldPaper, mono } from '@/components/roadrunner/roadrunnerUi';
@@ -30,6 +31,9 @@ export default function RoadrunnerArchive() {
   const narrow = useNarrow(760);
   const [invoices, setInvoices] = useState([]);
   const [revisions, setRevisions] = useState([]);
+  // The sheet, read so a ticket can name the man who carried it. A paper with no driver on it
+  // is a paper somebody has to be asked about; a paper with a name on it is an answer.
+  const [jobs, setJobs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState('');
   // A book put back from a file has to appear in the drawer without a reload, so the read
@@ -54,6 +58,15 @@ export default function RoadrunnerArchive() {
     };
     load().finally(() => setLoading(false));
   }, [reload]);
+
+  const driverByJobNo = useMemo(() => {
+    const map = new Map();
+    for (const job of jobs) {
+      const key = String(job.job_no || '').trim();
+      if (key && job.driver) map.set(key, job.driver);
+    }
+    return map;
+  }, [jobs]);
 
   const byInvoice = useMemo(() => {
     const map = new Map();
@@ -103,6 +116,12 @@ export default function RoadrunnerArchive() {
             the top of the room, before the drawer, where a man filling an empty book
             still gets something worth reading. */}
         <CrossingLamps />
+
+        {/* ── AND THE PAPERS THAT ARE NOT ON A TICKET YET ──────────────────────────
+            The drawer counted only what was clipped to a ticket, so a POD taken on the
+            sheet was invisible in the one room built to hold papers. It reads the sheet
+            now, and says what is waiting, for which customer and by which driver. */}
+        <PapersWaiting invoices={invoices} reload={reload} onJobs={setJobs} />
 
         {/* ── NOTHING IS COUNTED UNTIL THERE IS SOMETHING TO COUNT ──────────────────
             Brian, 15 December: "in papers rules your say it look dead and not working".
@@ -199,6 +218,7 @@ export default function RoadrunnerArchive() {
                 key={invoice.id}
                 invoice={invoice}
                 revisions={byInvoice.get(invoice.id) || []}
+                drivers={driverByJobNo}
                 narrow={narrow}
               />
             ))}

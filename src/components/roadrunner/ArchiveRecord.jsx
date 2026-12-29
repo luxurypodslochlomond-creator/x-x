@@ -36,7 +36,7 @@ const stamp = (when) => {
 // so — "papers... feel like going to another website". So the drawer stands on the yard's
 // own paper and the record is set in the paper's inks. Nothing about it moved; only the
 // ground under it changed.
-export default function ArchiveRecord({ invoice, revisions, narrow }) {
+export default function ArchiveRecord({ invoice, revisions, narrow, drivers }) {
   const { t } = useRoadrunnerLanguage();
   const [open, setOpen] = useState(false);
   const [viewing, setViewing] = useState(null);
@@ -129,6 +129,13 @@ export default function ArchiveRecord({ invoice, revisions, narrow }) {
                     {job.job_no ? <span style={{ color: RR.ink, fontWeight: 600 }}>{job.job_no} · </span> : null}
                     {job.description || t('no description')}
                     {job.goods ? <span style={{ display: 'block', fontSize: 11, color: RR.muted, fontFamily: condensed }}>{job.goods}</span> : null}
+                    {/* The hand that drove it, read off the sheet by job number. A paper that
+                        cannot name its driver is a paper somebody has to be rung up about. */}
+                    {drivers?.get(String(job.job_no || '').trim()) ? (
+                      <span style={{ display: 'block', fontSize: 10.5, color: RR.muted, fontFamily: mono, letterSpacing: '0.06em' }}>
+                        {t('driven by')} {drivers.get(String(job.job_no || '').trim())}
+                      </span>
+                    ) : null}
                   </span>
                 </div>
               ))}
