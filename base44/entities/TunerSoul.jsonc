@@ -1,6 +1,7 @@
 {
   "name": "TunerSoul",
   "type": "object",
+  "description": "One person in a tuning room \u2014 a display name, the room's code and the frequency they are sitting at. It had no rules at all, which meant anyone could read every room and anyone could wipe one. Reading and joining stay open on purpose: the room is a public toy and the code is the only key it needs. What is closed is the destructive door \u2014 a soul may be taken off the wall only by the person who put it there, or by a keeper.",
   "properties": {
     "room_code": {
       "type": "string",
@@ -27,5 +28,22 @@
   "required": [
     "room_code",
     "soul_name"
-  ]
+  ],
+  "rls": {
+    "read": {},
+    "create": {},
+    "update": {},
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
 }
