@@ -1,0 +1,49 @@
+/* ── THE ARTWORK IS THE PAGE, NOT A PICTURE ON IT ────────────────────────────
+   The plate was an 820px square floating in the middle of a desk, so the painting read as a
+   postcard. These rules give it the whole glass: full bleed to the viewport edges, tall enough
+   to own the first screen on a laptop, and cropped square only on a handset where the width
+   is all there is. No border, no radius, no shadow, no gradient — a sheet of paper with a
+   picture on it. The foot is the works plate, and it stays outside the art. */
+.rr-hero-plate { margin: 0; display: grid; gap: .65rem; }
+.rr-hero-plate-frame {
+  position: relative;
+  width: 100%;
+  margin-inline: calc(50% - 50vw);
+  background: rgb(var(--record-ink));
+  overflow: hidden;
+}
+.rr-hero-plate-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center;
+}
+.rr-hero-plate-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: .8rem;
+  padding-inline: clamp(.9rem, 3vw, 2.2rem);
+  padding-bottom: .3rem;
+}
+
+/* ── ON A DESK THE FIRST SCREEN IS THE MACHINE ───────────────────────────────
+   A square at the full width of a wide monitor is taller than the window, which pushes the
+   work off the page. So it is capped by height instead of by a column: the art fills the
+   glass edge to edge and stops where the screen does, and the crop is taken off the top and
+   bottom rather than squeezing the painting into a letterbox. */
+@media (min-width: 760px) {
+  .rr-hero-plate-art { aspect-ratio: 16 / 9; max-height: calc(100dvh - 9.5rem); }
+}
+
+/* ── AND ON A HANDSET IT IS THE WIDTH THAT DECIDES ───────────────────────────
+   A phone held upright is a narrow window: a 16:9 crop there would cut the machine in half
+   and leave a strip of road. The square is kept, and the frame gives back the bleed the desk
+   does not need. */
+@media (max-width: 759px) {
+  .rr-hero-plate-frame { margin-inline: 0; }
+  .rr-hero-plate-art { aspect-ratio: 4 / 5; }
+  .rr-hero-plate-foot { padding-inline: 1.125rem; }
+}
