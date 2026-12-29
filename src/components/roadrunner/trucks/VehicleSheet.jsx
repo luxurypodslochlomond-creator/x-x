@@ -8,6 +8,7 @@ import VehicleLamp from '@/components/roadrunner/trucks/VehicleLamp';
 import { UnitMark, TrailerMark } from '@/components/roadrunner/RoadrunnerMarks';
 import {
   dateWords,
+  LAMP_INK,
   dayWords,
   iso,
   lampFor,
@@ -31,7 +32,7 @@ import {
 // The interval is his. If he says a safety inspection comes round every six weeks, the book
 // rolls it forward six weeks from the date it was due — not from the day he finally got round to
 // ticking it — so a test done a week late does not walk the whole year a week late behind it.
-export default function VehicleSheet({ vehicle, vehicles = [], onSave, onBack, onDelete }) {
+export default function VehicleSheet({ vehicle, vehicles = [], drivers = [], onSave, onBack, onDelete }) {
   const { t } = useRoadrunnerLanguage();
   const [draft, setDraft] = useState(vehicle);
   const [form, setForm] = useState(null);
@@ -59,6 +60,17 @@ export default function VehicleSheet({ vehicle, vehicles = [], onSave, onBack, o
       trailers: hitched.includes(id) ? hitched.filter((held) => held !== id) : [...hitched, id],
     });
   const myUnits = pulledBy(draft, vehicles);
+
+  // ── AND WHO DRIVES IT ──
+  // Kept on the motor for the same reason the trailers are: one place, read back from the man's
+  // own page, so nobody is on two wagons because two pages were edited on two phones. A trailer
+  // has no driver and never will, so these chips only ever appear on a unit.
+  const named = draft.drivers || [];
+  const toggleDriver = (id) =>
+    push({
+      ...draft,
+      drivers: named.includes(id) ? named.filter((held) => held !== id) : [...named, id],
+    });
 
   const startAdding = (label = '') => setForm({ label, due_on: '', repeat: 'none', every: 1 });
 
@@ -251,6 +263,76 @@ export default function VehicleSheet({ vehicle, vehicles = [], onSave, onBack, o
           </p>
         )}
       </div>
+
+      {/* ── WHO DRIVES IT ───────────────────────────────────────────────────────
+          The other half of the pairing. A motor that names its trailer and not its driver is
+          half a fleet: the trailer has papers and the man has a card, and the day one of them
+          runs out the wagon stops just as dead. So the same one tap names him — and each chip
+          carries his own worst date as a lamp, because a legal wagon with an illegal driver is
+          the reading a wall chart never gives you. */}
+      {isUnit ? (
+        <div style={{ marginTop: 16 }}>
+          <div style={{ display: 'flex', alignItems: 'baseline', gap: 9 }}>
+            <span style={{ fontFamily: mono, fontSize: 9, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#8C5A1E', flex: 1 }}>
+              {t('who drives it')}
+            </span>
+            {named.length ? (
+              <span style={{ fontFamily: mono, fontSize: 9.5, letterSpacing: '0.12em', color: 'rgba(18,19,15,0.45)' }}>{named.length}</span>
+            ) : null}
+          </div>
+
+          {drivers.length ? (
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
+              {drivers.map((man) => {
+                const on = named.includes(man.id);
+                const lit = worstLamp(man.lines || []);
+                return (
+                  <button
+                    key={man.id}
+                    type="button"
+                    onClick={() => toggleDriver(man.id)}
+                    aria-pressed={on}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 7,
+                      minHeight: 40,
+                      border: `1px solid ${on ? RR.birdEmber : 'rgba(18,19,15,0.2)'}`,
+                      background: on ? 'rgba(210,69,30,0.08)' : 'rgba(255,255,255,0.7)',
+                      color: on ? '#8A2A0E' : 'rgba(18,19,15,0.55)',
+                      borderRadius: 999,
+                      padding: '6px 13px',
+                      fontFamily: condensed,
+                      fontSize: 13,
+                      fontWeight: 800,
+                      letterSpacing: '0.08em',
+                      textTransform: 'uppercase',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <span
+                      aria-hidden="true"
+                      style={{
+                        width: 6,
+                        height: 6,
+                        borderRadius: '50%',
+                        background: LAMP_INK[lit].lit,
+                        boxShadow: `0 0 0 2px ${LAMP_INK[lit].halo}`,
+                        flexShrink: 0,
+                      }}
+                    />
+                    {man.name || t('no name')}
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            <p style={{ margin: '8px 0 0', fontFamily: mono, fontSize: 9, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(18,19,15,0.45)', lineHeight: 1.7 }}>
+              {t('no drivers on the book yet — put one on and he can be named here')}
+            </p>
+          )}
+        </div>
+      ) : null}
 
       <div style={{ marginTop: 22, display: 'flex', alignItems: 'baseline', gap: 10 }}>
         <span style={{ fontFamily: mono, fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#8C5A1E', flex: 1 }}>

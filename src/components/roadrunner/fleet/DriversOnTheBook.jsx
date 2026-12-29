@@ -13,7 +13,7 @@ import DriverRow from '@/components/roadrunner/fleet/DriverRow';
 //
 // Kept in its own component because the room is now two lists and a page that holds both in
 // one file is the kind of file nobody can change on a Friday.
-export default function DriversOnTheBook({ drivers, onOpen, onPut }) {
+export default function DriversOnTheBook({ drivers, vehicles = [], onOpen, onPut }) {
   const { t } = useRoadrunnerLanguage();
   const shown = sortedByWorst(drivers);
 
@@ -41,7 +41,7 @@ export default function DriversOnTheBook({ drivers, onOpen, onPut }) {
       {shown.length ? (
         <div style={{ borderTop: '1px solid rgba(18,19,15,0.12)' }}>
           {shown.map((driver) => (
-            <DriverRow key={driver.id} driver={driver} onOpen={onOpen} />
+            <DriverRow key={driver.id} driver={driver} vehicles={vehicles} onOpen={onOpen} />
           ))}
         </div>
       ) : null}

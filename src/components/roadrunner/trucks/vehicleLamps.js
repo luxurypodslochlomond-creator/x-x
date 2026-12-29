@@ -163,5 +163,42 @@ export const pairedWords = (vehicle, all = []) => {
   return trailers.join(' · ');
 };
 
+// ── AND THE MAN ON IT ────────────────────────────────────────────────────────
+// A trailer is the other half of a motor; a man is the other half of a fleet, and the half that
+// takes the licence away just as fast. So the pairing is kept the same way and in the same
+// place: the unit carries the names of the men who drive it, and the man's own page reads back
+// which wagons name him. Stored once, on the motor, so nobody ends up on two wagons because two
+// pages were edited on two phones.
+//
+// It is a list rather than a single name on purpose. A small fleet double-shifts one unit and a
+// good man covers another when somebody is off, and a book that could only hold one name would
+// be wrong about the second man on the first morning he covered.
+export const driversOf = (vehicle, all = []) =>
+  (vehicle?.drivers || [])
+    .map((id) => all.find((other) => other.id === id))
+    .filter(Boolean);
+
+export const unitsDrivenBy = (driver, all = []) =>
+  driver?.id
+    ? all.filter((vehicle) => vehicle.kind !== 'trailer' && (vehicle.drivers || []).includes(driver.id))
+    : [];
+
+export const drivenWords = (vehicle, drivers = []) =>
+  driversOf(vehicle, drivers)
+    .map((man) => man.name)
+    .filter(Boolean)
+    .join(' · ');
+
+// ── THE ONE READING WORTH THE CROSSING ───────────────────────────────────────
+// A wagon can be perfectly legal and still not go anywhere, because the man named on it has a
+// card that ran out. That is two records on the book and one fact, and it is the fact a haulier
+// misses: the motor's dates are green and the day is lost anyway. Nothing is stored to know it —
+// the man's own worst date is already counted, so it is read here and said on the motor's row.
+export const driverHeld = (vehicle, drivers = []) => {
+  const men = driversOf(vehicle, drivers);
+  const stopped = men.find((man) => worstLamp(man.lines || []) === 'now');
+  return stopped || null;
+};
+
 export const sortedByWorst = (vehicles = []) =>
   [...vehicles].sort((a, b) => ORDER[worstLamp(a.lines)] - ORDER[worstLamp(b.lines)]);

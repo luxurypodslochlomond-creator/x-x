@@ -4,7 +4,8 @@ import { condensed, mono } from '@/components/roadrunner/roadrunnerUi';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import SignButton from '@/components/roadrunner/SignButton';
 import SayIt from '@/components/roadrunner/say/SayIt';
-import { dayWords, lampFor } from '@/components/roadrunner/trucks/vehicleLamps';
+import { dayWords, lampFor, unitsDrivenBy } from '@/components/roadrunner/trucks/vehicleLamps';
+import { UnitMark } from '@/components/roadrunner/RoadrunnerMarks';
 
 // ── ONE MAN'S OWN PAGE ───────────────────────────────────────────────────────
 // What a haulier actually needs about a driver, and nothing else: a name, a number to ring
@@ -31,8 +32,11 @@ const FIELD = {
 
 const NAMES = ['driving licence', 'driver CPC', 'medical', 'tacho card'];
 
-export default function DriverSheet({ driver, onSave, onBack, onDelete }) {
+export default function DriverSheet({ driver, vehicles = [], onSave, onBack, onDelete }) {
   const { t } = useRoadrunnerLanguage();
+  // Which wagons name him. Read back from the motors, never typed twice — the pairing lives on
+  // the unit, so this is a mirror and not a second place to keep it.
+  const mine = unitsDrivenBy(driver, vehicles);
   const [name, setName] = useState(driver.name || '');
   const [phone, setPhone] = useState(driver.phone || '');
   const [notes, setNotes] = useState(driver.notes || '');
@@ -79,6 +83,48 @@ export default function DriverSheet({ driver, onSave, onBack, onDelete }) {
           </span>
           <textarea value={notes} onChange={(event) => setNotes(event.target.value)} rows={2} style={{ ...FIELD, resize: 'vertical', lineHeight: 1.5 }} />
         </label>
+      </div>
+
+      {/* ── THE WAGON THAT NAMES HIM ──────────────────────────────────────────
+          Read-only on purpose. The pair is kept on the motor, so this is a mirror: a man who
+          could also set it from here would be a man on two wagons the first time two screens
+          disagreed. If it is empty it says where the tap is, rather than asking for the same
+          fact in a second place. */}
+      <div style={{ marginBottom: 20 }}>
+        <span style={{ fontFamily: mono, display: 'block', fontSize: 9, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#8C5A1E', marginBottom: 6 }}>
+          {t('the wagon he drives')}
+        </span>
+        {mine.length ? (
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+            {mine.map((unit) => (
+              <span
+                key={unit.id}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 7,
+                  border: `1px solid ${RR.birdEmber}`,
+                  background: 'rgba(210,69,30,0.08)',
+                  color: '#8A2A0E',
+                  borderRadius: 999,
+                  padding: '6px 13px',
+                  fontFamily: condensed,
+                  fontSize: 13,
+                  fontWeight: 800,
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
+                }}
+              >
+                <UnitMark size={16} tone="currentColor" />
+                {unit.reg || t('no plate')}
+              </span>
+            ))}
+          </div>
+        ) : (
+          <p style={{ margin: 0, fontFamily: mono, fontSize: 9, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(18,19,15,0.45)', lineHeight: 1.7 }}>
+            {t('no wagon names him yet — name him from the wagon’s own page, so the pair is kept in one place')}
+          </p>
+        )}
       </div>
 
       {/* ── HIS DATES ── */}

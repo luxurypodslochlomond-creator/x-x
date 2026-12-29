@@ -12,7 +12,7 @@ import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguag
 import { book } from '@/components/roadrunner/bookStore';
 import VehicleLamp from '@/components/roadrunner/trucks/VehicleLamp';
 import VehicleSheet from '@/components/roadrunner/trucks/VehicleSheet';
-import { dayWords, lampFor, pairedWords, sortedByWorst, worstLamp, worstLine } from '@/components/roadrunner/trucks/vehicleLamps';
+import { dayWords, driverHeld, drivenWords, lampFor, pairedWords, sortedByWorst, worstLamp, worstLine } from '@/components/roadrunner/trucks/vehicleLamps';
 import Binnacle from '@/components/roadrunner/binnacle/Binnacle';
 import DriversOnTheBook from '@/components/roadrunner/fleet/DriversOnTheBook';
 import DriverSheet from '@/components/roadrunner/fleet/DriverSheet';
@@ -125,7 +125,17 @@ export default function RoadrunnerTrucks() {
   };
 
   const removeMan = () => {
-    if (man?.id) book.RoadrunnerDriver.delete(man.id);
+    if (man?.id) {
+      // A man taken off the book must come off the wagons that named him in the same breath,
+      // or the motor goes on saying a name that is no longer anywhere and the count lies.
+      const gone = man.id;
+      book.RoadrunnerVehicle.list().forEach((vehicle) => {
+        if ((vehicle.drivers || []).includes(gone)) {
+          book.RoadrunnerVehicle.update(vehicle.id, { drivers: vehicle.drivers.filter((held) => held !== gone) });
+        }
+      });
+      book.RoadrunnerDriver.delete(gone);
+    }
     closeRecord();
     load();
   };
@@ -145,12 +155,12 @@ export default function RoadrunnerTrucks() {
         {missingRecord ? <p className="rr-sheet-notice" role="status">{t('That driver or vehicle is not on this phone.')}</p> : null}
         {draft ? (
           <>
-            <VehicleSheet key={draft.id} vehicle={draft} vehicles={vehicles} onSave={save} onBack={closeRecord} onDelete={remove} />
+            <VehicleSheet key={draft.id} vehicle={draft} vehicles={vehicles} drivers={drivers} onSave={save} onBack={closeRecord} onDelete={remove} />
             <FleetJobs key={`jobs-${draft.id}`} recordId={draft.id} kind="vehicle" />
           </>
         ) : man ? (
           <>
-            <DriverSheet key={man.id} driver={man} onSave={saveMan} onBack={closeRecord} onDelete={removeMan} />
+            <DriverSheet key={man.id} driver={man} vehicles={vehicles} onSave={saveMan} onBack={closeRecord} onDelete={removeMan} />
             <FleetJobs key={`jobs-${man.id}`} recordId={man.id} kind="driver" />
           </>
         ) : (
@@ -194,6 +204,12 @@ export default function RoadrunnerTrucks() {
                 const { days } = lampFor(near?.due_on);
                 // What it runs with: the trailers behind a unit, the units on a trailer.
                 const paired = pairedWords(vehicle, vehicles);
+                // And who is on it. A motor whose own papers are green can still stand still
+                // all week because the man named on it has a card that ran out — two records,
+                // one fact, and the one a wall chart never puts together.
+                const men = drivenWords(vehicle, drivers);
+                const held = driverHeld(vehicle, drivers);
+                const heldLine = held ? worstLine(held.lines || []) : null;
                 return (
                   <button
                     key={vehicle.id}
@@ -265,6 +281,28 @@ export default function RoadrunnerTrucks() {
                           {vehicle.kind === 'trailer' ? t('on') : t('pulls')} {paired}
                         </span>
                       ) : null}
+                      {/* ── AND THE MAN ON IT ──
+                          Every unit says who is named on it, and a unit with nobody named says
+                          so in the same breath — an unnamed wagon is an O-licence point and a
+                          gap a man should see rather than infer. Where the man himself has run
+                          out, the line turns to the stop ink and names the paper that stopped
+                          him, because that is the reason the wagon is not moving. */}
+                      {vehicle.kind === 'trailer' ? null : (
+                        <span
+                          style={{
+                            display: 'block',
+                            fontFamily: mono,
+                            fontSize: 9,
+                            letterSpacing: '0.12em',
+                            textTransform: 'uppercase',
+                            color: held ? 'rgb(var(--rr-ui-stop))' : men ? '#8C5A1E' : 'rgba(18,19,15,0.38)',
+                            marginTop: 4,
+                          }}
+                        >
+                          {men ? `${t('driven by')} ${men}` : t('no driver named')}
+                          {heldLine ? ` · ${t(heldLine.name)} ${heldLine.due_on ? dayWords(lampFor(heldLine.due_on).days) : t('no date')}` : ''}
+                        </span>
+                      )}
                     </span>
                     <WayMark size={17} tone="rgba(18,19,15,0.34)" />
                   </button>
@@ -282,7 +320,7 @@ export default function RoadrunnerTrucks() {
                 Under the motors, worst date first, read the same way. A wagon with no
                 driver is a trailer, and a driver with no card is a man who cannot legally
                 move it — the room holds both or it holds half a fleet. */}
-            <DriversOnTheBook drivers={drivers} onOpen={setMan} onPut={putMan} />
+            <DriversOnTheBook drivers={drivers} vehicles={vehicles} onOpen={setMan} onPut={putMan} />
           </>
         )}
       </div>
