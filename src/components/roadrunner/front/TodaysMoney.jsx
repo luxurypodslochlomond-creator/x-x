@@ -26,25 +26,18 @@ export default function TodaysMoney() {
   if (!read || !read.items.length) return null;
 
   const top = read.items.slice(0, 3);
-  const currency = top[0]?.ticket?.currency;
-  const headline = read.held.length
-    ? t(read.held.length === 1 ? '1 ticket cannot be paid yet' : '{n} tickets cannot be paid yet', { n: read.held.length })
-    : read.late.length
-      ? t(read.late.length === 1 ? '1 ticket is past due' : '{n} tickets are past due', { n: read.late.length })
+  const headline = read.late.length
+    ? t(read.late.length === 1 ? '1 ticket is past due' : '{n} tickets are past due', { n: read.late.length })
+    : read.held.length
+      ? t(read.held.length === 1 ? '1 invoice has paperwork to check' : '{n} invoices have paperwork to check', { n: read.held.length })
       : t(read.unsent.length === 1 ? '1 ticket is written and not sent' : '{n} tickets are written and not sent', { n: read.unsent.length });
-  const showing = read.heldMoney || read.lateMoney;
 
   return (
     <section aria-labelledby="rr-money-title" style={{ marginTop: 18 }}>
       <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 10, marginBottom: 7 }}>
         <span id="rr-money-title" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontFamily: mono, fontSize: 9, letterSpacing: '0.16em', textTransform: 'uppercase', color: RR.signRed }}>
-          <LockMark size={12} tone={RR.signRed} /> {t('holding the money')}
+          <LockMark size={12} tone={RR.signRed} /> {t('paperwork to check')}
         </span>
-        {showing > 0 ? (
-          <strong style={{ fontFamily: condensed, fontSize: 15, fontWeight: 800, letterSpacing: '0.02em', color: RR.bone }}>
-            {money(showing, currency)}
-          </strong>
-        ) : null}
       </div>
 
       <p style={{ fontFamily: condensed, fontSize: 13, lineHeight: 1.45, color: RR.faint, margin: '0 0 10px' }}>
@@ -55,7 +48,7 @@ export default function TodaysMoney() {
         {top.map((row, index) => (
           <Link
             key={row.ticket.id || index}
-            to="/roadrunner/book"
+            to={`/roadrunner/book?invoice=${encodeURIComponent(row.ticket.id)}`}
             style={{
               display: 'flex',
               alignItems: 'flex-start',
@@ -88,7 +81,7 @@ export default function TodaysMoney() {
 
       {read.podsOut > 0 ? (
         <p style={{ fontFamily: condensed, fontSize: 12.5, lineHeight: 1.45, color: RR.faint, margin: '9px 0 0' }}>
-          {t(read.podsOut === 1 ? '1 job has no POD back yet.' : '{n} jobs have no POD back yet.', { n: read.podsOut })}
+          {t(read.podsOut === 1 ? '1 job is not marked POD returned.' : '{n} jobs are not marked POD returned.', { n: read.podsOut })}
         </p>
       ) : null}
     </section>

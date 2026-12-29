@@ -37,7 +37,7 @@ const statusTone = { draft: '#6E6884', sent: '#4E8FD8', paid: '#5FB894', late: '
 // record with what is about to be saved is what stops a version being kept for a save
 // that changed nothing: a stack of identical copies is noise, not a record.
 const KEPT_FIELDS = [
-  'customer_name', 'customer_address', 'customer_email', 'customer_ref',
+  'invoice_number', 'customer_name', 'customer_address', 'customer_email', 'customer_ref',
   'issued_on', 'due_on', 'vat_rate', 'status', 'notes', 'payment_details', 'reprice_note',
 ];
 
@@ -46,9 +46,10 @@ const fingerprint = (invoice) =>
     KEPT_FIELDS.map((key) => invoice?.[key] ?? ''),
     (invoice?.jobs || []).map((job) => [
       job.date, job.job_no, job.description, job.goods,
-      job.quantity, job.unit, job.unit_price, job.amount,
+      job.quantity, job.unit, job.unit_price, job.vat_rate, job.amount,
     ]),
-    (invoice?.documents || []).map((doc) => doc.file_uri),
+    (invoice?.documents || []).map((doc) => [doc.file_uri, doc.name, doc.job_no]),
+    invoice?.payment_pack || null,
   ]);
 
 // A photograph of a document, not a draft of one: written once, never tidied.
@@ -62,6 +63,7 @@ const keepVersion = async (before) => {
     customer_ref: before.customer_ref || '',
     jobs: before.jobs || [],
     documents: before.documents || [],
+    payment_pack: before.payment_pack || null,
     vat_rate: before.vat_rate ?? 0,
     subtotal: before.subtotal ?? 0,
     vat_amount: before.vat_amount ?? 0,

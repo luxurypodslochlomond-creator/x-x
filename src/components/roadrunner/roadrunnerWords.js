@@ -1,5 +1,8 @@
+import paymentPackWords from '@/components/roadrunner/papers/paymentPackWords';
+
 // Interface wording only. Customer details, job descriptions and invoice PDFs never enter this catalog.
 const words = [
+  ...paymentPackWords,
   'Work record', 'on this phone', 'fleet',
   'PODs to collect', 'Invoices to send', 'Awaiting payment', 'None waiting',
   'From jobs and invoices on this phone. Tap a stage to open its records.',

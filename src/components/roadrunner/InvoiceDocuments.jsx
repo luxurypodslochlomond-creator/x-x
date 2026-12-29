@@ -9,7 +9,6 @@ import PaperThumb from './PaperThumb';
 import PaperViewer from './PaperViewer';
 import PaperHelp from './PaperHelp';
 import PapersRead from './PapersRead';
-import HeldForPapers from './papers/HeldForPapers';
 import { addPapers, namesOn, tidyPapers, paperKind } from './papers';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
@@ -147,11 +146,6 @@ export default function InvoiceDocuments({ documents, onChange, invoice, jobs = 
           </span>
         ) : null}
       </div>
-
-      {/* ── WHY IT HAS NOT BEEN PAID, BEFORE THE BUTTON THAT FIXES IT ──
-          Read off this invoice and nothing else, so every line can be checked against the
-          paper in his hand. It comes before the camera on purpose. */}
-      <HeldForPapers invoice={invoice} papers={papers} jobs={jobs} />
 
       {/* The two things a driver actually does, bolted on and lit — never behind a toggle. */}
       <div style={{ display: 'flex', gap: 8, marginBottom: 12 }}>

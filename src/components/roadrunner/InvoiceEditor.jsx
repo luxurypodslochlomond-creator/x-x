@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import JobRows from './JobRows';
 import InvoiceDocuments from './InvoiceDocuments';
+import PaymentPack from '@/components/roadrunner/papers/PaymentPack';
 import AskTheBook from './AskTheBook';
 import { addPapers } from './papers';
 import { field, label as labelStyle } from './roadrunnerUi';
@@ -64,6 +65,7 @@ export default function InvoiceEditor({ draft, onChange, narrow, onNewTicket }) 
         onNotes={(notes) => set({ notes })}
         onSort={(text) => setAsked({ text, at: Date.now() })}
       />
+      <PaymentPack invoice={draft} onChange={(payment_pack) => set({ payment_pack })} />
 
       {/* The clerk, right under the papers it reads — and only once there is a paper to read.
           It proposes what the ticket should say instead, prints every line as it stands beside
