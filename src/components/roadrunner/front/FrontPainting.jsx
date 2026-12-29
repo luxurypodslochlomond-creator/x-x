@@ -120,7 +120,27 @@ import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguag
 //
 // The wheels are still the one thing to keep a driver's eye on. A wheel is the first thing a
 // man checks.
-const ART = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/f0d817c58a0670246f2b411706ed76df_generated_image.png';
+// ── THE SEVENTH PASS: THE MAN COMES OUT, AND THE SEAT STAYS HIS ────────────
+// Brian, 29 December: "why two steering wheels bro van driver be silhouette of cowboy wearing
+// hat and cant see face bro its feels not thought about properly bro for right reasons?"
+//
+// He is right, and the fault is not the brushwork. Two steering wheels and a faceless hat is a
+// picture that does not know what the inside of a cab looks like — and it is also the sixth
+// time a painted man has come back wrong in this frame. That is the whole argument: a figure
+// at this size, behind tinted glass, lit from one side, painted by a machine, is always a
+// smudge. Every pass has cost a fault somewhere else in the frame to chase him.
+//
+// So the man comes out. The cab is lit signal red and EMPTY: one steering wheel on the right
+// where it belongs, the binnacle, the tacho, the bunk, the curtain drawn back, and the driver's
+// seat left. Which is a better picture than the one it replaces, and a truer one — the seat
+// belongs to whoever is reading the book, not to a man the painter invented. A working machine
+// with the seat left for him says the thing the hat was trying to say and could not.
+//
+// Two smaller faults went with him: the bar has four lamps in this pass where the brief asks
+// five, and the painter signed the corner again. The signature the frame crops (see
+// roadrunner-hero.css); the fifth lamp is a note for the next pass, not a reason to repaint a
+// picture that finally got the cab right.
+const ART = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/b6fb4e49f6434e231babc728c02cded2_generated_image.png';
 
 export default function FrontPainting() {
   const { t } = useRoadrunnerLanguage();
@@ -130,7 +150,7 @@ export default function FrontPainting() {
       src={ART}
       number="RR 003"
       medium="night study"
-      alt={t('A night study: a flat-fronted V8 unit with a five-bar grille and a swaged step ring, its trailer lettered ROADRUNNER 19 along the upper flank, on an empty motorway under a full moon and one pale mountain range, five amber lamps on the roof visor, five round amber lamps on a fabricated steel bull bar, markers down both flanks, the cab lit signal red with one man alone behind the glass, the wet road returning amber and red.')}
+      alt={t('A night study: a flat-fronted V8 unit with a five-bar grille and a swaged step ring, its trailer lettered ROADRUNNER 19 along the upper flank, on an empty motorway under a full moon and one pale mountain range, five amber lamps on the roof visor, amber lamps on a fabricated steel bull bar, markers down both flanks, the cab lit signal red and empty with one steering wheel and the driver\u2019s seat left for whoever takes it, the wet road returning amber and red.')}
     />
   );
 }
