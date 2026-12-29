@@ -11,6 +11,7 @@ import RoadrunnerPaintedHeader from '@/components/roadrunner/RoadrunnerPaintedHe
 import RoadrunnerPaintedFooter from '@/components/roadrunner/RoadrunnerPaintedFooter';
 import '@/components/roadrunner/roadrunner-painted.css';
 import '@/components/roadrunner/roadrunner-mobile.css';
+import '@/components/roadrunner/roadrunner-record.css';
 
 // Roadrunner's own shop. Its own masthead, its own marks, its own foot, and a way
 // back out that is one tap — so a haulier never has to find his book inside another
@@ -41,7 +42,7 @@ export default function RoadrunnerShell({ current, children }) {
     // Without this provider it would save nothing at all — a door painted on a wall.
     <SiteLanguageProvider>
     <RoadrunnerLanguage>
-    <div data-roadrunner="" className={`rrf-product-shell${painted ? ' rrf-painted-shell' : ''}`} style={painted ? undefined : { background: RR.slate, minHeight: '100vh', color: RR.bone }}>
+    <div data-roadrunner="" className={`rrf-product-shell${painted ? ' rrf-painted-shell' : ''}${current === 'front' ? ' rr-record-home' : ''}`} style={painted ? undefined : { background: RR.slate, minHeight: '100vh', color: RR.bone }}>
       {/* ── ONE SIGN, EVERY PAGE ────────────────────────────────────────────────
           The book, the papers and the conditions used to wear a different masthead with a
           different set of doors, so the product changed its own menu halfway through and

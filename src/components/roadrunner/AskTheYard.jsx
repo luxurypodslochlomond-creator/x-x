@@ -8,6 +8,7 @@ import RoadrunnerWorking from '@/components/roadrunner/RoadrunnerWorking';
 import { money } from '@/components/roadrunner/invoiceTotals';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import { useSiteLanguage } from '@/components/shared/SiteLanguage';
+import RecordQuestion from '@/components/roadrunner/front/RecordQuestion';
 
 // ── ASK THE YARD ──────────────────────────────────────────────────────────────
 // Brian, 29 December: "be able to ask you bro for all in for and report… check invoices… save
@@ -98,7 +99,7 @@ ${briefOf(data)}
 
 His words: ${question}`;
 
-export default function AskTheYard() {
+export default function AskTheYard({ record = false }) {
   const { t } = useRoadrunnerLanguage();
   const { chosen } = useSiteLanguage();
   const [question, setQuestion] = useState('');
@@ -168,6 +169,13 @@ export default function AskTheYard() {
     setListening(true);
     ear.start();
   };
+
+  if (record) return (
+    <RecordQuestion
+      {...{ t, question, setQuestion, ask, listen, busy, listening, error, answer, lines, said }}
+      suggestions={ASKS}
+    />
+  );
 
   return (
     <section

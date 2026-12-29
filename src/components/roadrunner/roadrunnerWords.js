@@ -1,5 +1,17 @@
 // Interface wording only. Customer details, job descriptions and invoice PDFs never enter this catalog.
 const words = [
+  'Work record', 'on this phone', 'fleet',
+  'PODs to collect', 'Invoices to send', 'Awaiting payment', 'None waiting',
+  'From jobs and invoices on this phone. Tap a stage to open its records.',
+  'No work recorded on this phone yet.', 'Open jobs to begin',
+  'Ask your book.', 'Speak', 'Listening…', 'Reading the book…', 'Reading…', 'Example questions',
+  'who owes me money this week?', '{n} past due',
+  'Asking sends your question and a book excerpt to AI.',
+  'AI can be wrong. Check your records. Nothing has been changed.',
+  'What needs me today?', 'Who owes me money, and how late?', 'What papers am I missing?',
+  'What dates are coming up on the wagons?', 'Draft a week I can send a customer',
+  'Crossing papers & road hazards', 'The truck & the wave',
+  'Saved in this browser. Not yet a shared fleet book.',
   'the book', 'the conditions', 'your loads · your money · your book', 'the rules', 'your say', 'intelligence', 'Back to UF51', '← back to UF51', 'roadrunner · haulage invoicing',
   'haulage · scotland', 'tap the badge — it honks', 'Honk the horn', 'Give it a honk',
   'Play the engine', 'This browser cannot play this sound.', 'Sound could not start. Tap again to retry.',

@@ -1,0 +1,100 @@
+/* The new front door is a mobile work record. Every other room and the wide view stay as they were. */
+@media (max-width: 759px) {
+  .rr-record-home {
+    --font-record-ui: var(--font-roadrunner-work);
+    --font-heading: var(--font-roadrunner-work);
+    --font-body: var(--font-roadrunner-work);
+    --font-roadrunner-display: var(--font-roadrunner-work);
+    font-family: var(--font-roadrunner-work);
+  }
+  .rr-record-home .rrf-yard-head { background: rgb(var(--record-paper)); backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom: 1px solid rgb(var(--record-ink) / .2); }
+  .rr-record-home .rrf-yard-head::after { display: none; }
+  .rr-record-home .rrf-native-header { padding: max(.65rem, env(safe-area-inset-top)) 1.125rem .35rem; gap: .35rem; }
+  .rr-record-home .rrf-identity { gap: .25rem; }
+  #root .rr-record-home .rrf-identity .rrf-western { font-size: clamp(1.18rem, 5.8vw, 1.5rem); font-weight: 700 !important; letter-spacing: -.055em; }
+  .rr-record-home .rrf-tagline { color: rgb(var(--record-muted)); font-size: .625rem; line-height: 1.3; letter-spacing: .08em; }
+  .rr-record-home .rrf-bird { min-width: 44px; width: 44px; min-height: 44px; }
+  .rr-record-home .rrf-bird svg { width: 29px; }
+  .rr-record-home .rrf-header-controls { gap: 0; }
+  .rr-record-home .rrf-head-share { color: rgb(var(--record-ink)); }
+  .rr-record-home .rrf-navigation-mobile { margin: 0 1.125rem; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .rr-record-home .rrf-navigation-mobile a { min-height: 46px; padding: .45rem 0; border-radius: 0; color: rgb(var(--record-ink)); }
+  .rr-record-home .rrf-navigation-mobile .rrf-yard-label { font-size: .79rem; font-weight: 600; }
+  .rr-record-home .rrf-navigation-mobile :is(.rrf-door-mark, .rrf-dock-light) { display: none; }
+  .rr-record-home .rrf-navigation-mobile .rrf-door-mark:has(.rrf-dock-signal) { display: block; position: absolute; inset-inline-end: .3rem; top: .55rem; }
+  .rr-record-home .rrf-navigation-mobile .rrf-door-mark:has(.rrf-dock-signal) svg { display: none; }
+  .rr-record-home .rrf-navigation-mobile .rrf-dock-signal { position: static; display: block; width: 5px; height: 5px; box-shadow: none; animation: none; }
+  .rr-record-home .rrf-room { animation: none; }
+  .rr-record-front { max-width: 32rem; margin-inline: auto; padding: 0 1.125rem 1.5rem; }
+  .rr-record-day { padding-top: 1rem; }
+  .rr-record-dateline { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; font-size: .75rem; color: rgb(var(--record-muted)); }
+  .rr-record-day h2 { margin: .45rem 0 .55rem; font-size: 2.2rem; font-weight: 700; line-height: 1.1; letter-spacing: -.055em; }
+  .rr-record-disc { position: relative; width: 100%; max-width: 23rem; aspect-ratio: 1; margin: 0 auto; }
+  .rr-record-disc-drawing { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; color: rgb(var(--record-ink)); pointer-events: none; }
+  .rr-record-disc-rule { stroke: rgb(var(--record-ink) / .24); }
+  .rr-record-edge { stroke: rgb(var(--record-ink) / .25); stroke-width: 3; fill: none; }
+  .rr-record-edge.is-waiting { stroke: rgb(var(--record-red)); }
+  .rr-record-sector { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .16rem; width: 42%; min-height: 30%; padding: .3rem; color: rgb(var(--record-ink)); text-decoration: none; text-align: center; }
+  .rr-record-sector--paper { left: 29%; top: 8%; }
+  .rr-record-sector--price { left: 6%; top: 55%; }
+  .rr-record-sector--money { right: 6%; top: 55%; }
+  .rr-record-stamp { width: 24px; height: 24px; flex: none; color: rgb(var(--record-muted)); }
+  .rr-record-sector.is-waiting .rr-record-stamp { color: rgb(var(--record-red)); }
+  .rr-record-count { font-size: clamp(1.85rem, 9vw, 2.35rem); font-weight: 700; line-height: 1; letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
+  .rr-record-count--clear { min-height: 2rem; display: flex; align-items: center; font-size: .95rem; letter-spacing: -.02em; }
+  .rr-record-stage { font-size: .83rem; line-height: 1.25; font-weight: 600; }
+  .rr-record-late { color: rgb(var(--record-red)); font-size: .75rem; line-height: 1.25; }
+  .rr-record-centre { position: absolute; z-index: 1; left: 40.5%; top: 40.5%; display: flex; flex-direction: column; justify-content: center; align-items: center; width: 19%; height: 19%; padding: .2rem; border: 1px solid rgb(var(--record-ink)); border-radius: 50%; background: rgb(var(--record-paper)); color: rgb(var(--record-ink)); font-size: .8rem; line-height: 1.15; font-weight: 700; text-decoration: none; text-align: center; }
+  .rr-record-centre span { font-size: 1.1rem; line-height: 1; margin-top: .15rem; }
+  .rr-record-caption { min-height: 4rem; margin: .45rem .1rem .9rem; color: rgb(var(--record-muted)); font-size: .8rem; line-height: 1.5; }
+  .rr-record-caption a { color: rgb(var(--record-red)); display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-underline-offset: .2em; }
+  .rr-record-question { padding: 1.15rem 0 .7rem; border-top: 2px solid rgb(var(--record-ink)); }
+  .rr-record-question label { display: block; margin-bottom: .5rem; font-size: 1.55rem; font-weight: 700; line-height: 1.15; letter-spacing: -.045em; }
+  .rr-record-question input { display: block; width: 100%; height: 52px; border: 0; border-bottom: 1px solid rgb(var(--record-ink) / .5); border-radius: 0; padding: .65rem 0; background: none; color: rgb(var(--record-ink)); font-size: 1rem; box-shadow: none; }
+  .rr-record-question input:focus { outline: none; border-bottom: 2px solid rgb(var(--record-red)); }
+  .rr-record-question-actions { display: flex; align-items: center; justify-content: space-between; gap: .7rem; margin-top: .35rem; }
+  .rr-record-question button { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: .45rem; padding: .55rem .25rem; border: 0; border-radius: 0; background: none; color: rgb(var(--record-ink)); font-size: .875rem; cursor: pointer; }
+  .rr-record-question button:disabled { opacity: .48; cursor: default; }
+  .rr-record-question .rr-record-ask { min-width: 88px; padding-inline: .8rem; background: rgb(var(--record-red)); color: rgb(var(--record-paper)); font-weight: 700; }
+  .rr-record-question .rr-record-speak[aria-pressed="true"] { color: rgb(var(--record-red)); }
+  .rr-record-question-examples { border-bottom: 1px solid rgb(var(--record-ink) / .15); }
+  .rr-record-question-examples summary { color: rgb(var(--record-muted)); font-size: .8rem; }
+  .rr-record-question-examples button { width: 100%; justify-content: flex-start; text-align: start; line-height: 1.4; border-top: 1px solid rgb(var(--record-ink) / .1); }
+  .rr-record-note { margin: .6rem 0; font-size: .75rem; line-height: 1.55; color: rgb(var(--record-muted)); }
+  .rr-record-status { margin: .6rem 0; font-size: .875rem; line-height: 1.5; color: rgb(var(--record-muted)); }
+  .rr-record-error { color: rgb(var(--record-red)); }
+  .rr-record-answer { padding-top: .8rem; }
+  .rr-record-question-asked { margin: 0 0 .5rem; color: rgb(var(--record-muted)); font-size: .8rem; }
+  .rr-record-answer-text { white-space: pre-wrap; margin: 0; font-size: 1rem; line-height: 1.6; }
+  .rr-record-answer ol { padding-inline-start: 1.3rem; margin: .8rem 0; }
+  .rr-record-answer li { padding: .5rem .2rem; border-top: 1px solid rgb(var(--record-ink) / .15); font-size: .875rem; line-height: 1.5; }
+  .rr-record-source-doors { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
+  .rr-record-source-doors a { display: inline-flex; align-items: center; min-height: 44px; color: rgb(var(--record-red)); font-size: .875rem; font-weight: 600; }
+  .rr-record-extras { margin-top: 1rem; border-top: 1px solid rgb(var(--record-ink) / .25); }
+  .rr-record-extras details { border-bottom: 1px solid rgb(var(--record-ink) / .2); }
+  .rr-record-front summary { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 52px; padding-block: .7rem; list-style: none; cursor: pointer; }
+  .rr-record-front summary::-webkit-details-marker { display: none; }
+  .rr-record-extras summary { font-size: .875rem; font-weight: 600; }
+  .rr-record-unfold { width: 16px; height: 16px; flex: none; position: relative; }
+  .rr-record-unfold::before, .rr-record-unfold::after { content: ''; position: absolute; background: currentColor; }
+  .rr-record-unfold::before { top: 7px; left: 1px; width: 14px; height: 1px; }
+  .rr-record-unfold::after { left: 7px; top: 1px; height: 14px; width: 1px; }
+  details[open] > summary .rr-record-unfold::after { display: none; }
+  .rr-record-extra-content { margin: 0 -1.125rem; padding-bottom: 1rem; }
+  .rr-record-home .rrf-native-footer { background: rgb(var(--record-paper)); border-top: 1px solid rgb(var(--record-ink) / .2); box-shadow: none; gap: .15rem; }
+  .rr-record-home .rrf-native-footer :is(.rrf-foot-name, .rrf-foot-private) { display: none; }
+  .rr-record-home .rrf-production { font-size: .65rem; text-transform: none; letter-spacing: 0; }
+  .rr-record-home .rrf-footer-links { font-size: .8rem; }
+  .rr-record-home .rrf-native-install { background: rgb(var(--record-paper)) !important; border-color: rgb(var(--record-ink) / .2) !important; }
+  .rr-record-home .rrf-native-install :is(span, button) { color: rgb(var(--record-ink)) !important; font-size: .8rem !important; text-transform: none !important; letter-spacing: 0 !important; }
+  .rr-record-home .rrf-native-install button { min-height: 44px; background: none !important; border: 0 !important; }
+  .rr-record-home .rrf-native-install svg { stroke: rgb(var(--record-red)); }
+  .rr-record-home :is(a, button, summary):focus-visible { outline: 2px solid rgb(var(--record-red)); outline-offset: 3px; }
+  @media (max-width: 359px) {
+    .rr-record-home .rrf-native-header { padding-inline: .75rem; }
+    .rr-record-home .rrf-navigation-mobile { margin-inline: .75rem; }
+    .rr-record-front { padding-inline: .9rem; }
+    .rr-record-stage { font-size: .77rem; }
+    .rr-record-stamp { width: 21px; height: 21px; }
+  }
+}

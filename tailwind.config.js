@@ -10,6 +10,7 @@ module.exports = {
         body: ['var(--font-body)'],
         'record-ui': ['var(--font-record-ui)'],
         'roadrunner-display': ['var(--font-roadrunner-display)'],
+        'roadrunner-work': ['var(--font-roadrunner-work)'],
         mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Record Cherokee', 'monospace'],
       },
   		borderRadius: {

@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { book } from '@/components/roadrunner/bookStore';
+import useWorkRecord from '@/components/roadrunner/front/useWorkRecord';
 import { RR } from '@/components/roadrunner/roadrunnerSurface';
 import { condensed, mono } from '@/components/roadrunner/roadrunnerUi';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
@@ -19,34 +19,9 @@ import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguag
 // pass, and each row is the way into the room where it gets cleared. No percentages, no trend
 // arrows, and no noughts: a queue with nothing in it says so in words, because a row of zeroes
 // on a first visit reads as a product that is switched off rather than a morning that is clear.
-const unwrap = (page) => (Array.isArray(page) ? page : page?.items || []);
-
-const today = () => new Date().toISOString().slice(0, 10);
-
 export default function DayLamps() {
   const { t } = useRoadrunnerLanguage();
-  const [read, setRead] = useState(null);
-
-  useEffect(() => {
-    let active = true;
-    (async () => {
-      const [jobs, invoices] = await Promise.all([
-        book.RoadrunnerJob.list({ sort: '-created_date', limit: 500 }),
-        book.RoadrunnerInvoice.list({ sort: '-created_date', limit: 500 }),
-      ]);
-      if (!active) return;
-      const work = unwrap(jobs);
-      const tickets = unwrap(invoices);
-      const out = tickets.filter((ticket) => ticket.status === 'sent');
-      setRead({
-        paper: work.filter((job) => !job.pod_returned).length,
-        price: work.filter((job) => job.pod_returned && !job.invoice_sent).length,
-        money: out.length,
-        late: out.filter((ticket) => ticket.due_on && String(ticket.due_on).slice(0, 10) < today()).length,
-      });
-    })();
-    return () => { active = false; };
-  }, []);
+  const read = useWorkRecord();
 
   const rows = [
     { key: 'paper', to: '/roadrunner/jobs', lamp: RR.signRed, label: t('waiting on a paper') },
