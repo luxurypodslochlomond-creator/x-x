@@ -8,6 +8,7 @@ import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguag
 import { book } from '@/components/roadrunner/bookStore';
 import ReadingsForm from '@/components/roadrunner/readings/ReadingsForm';
 import ReadingsVerdict from '@/components/roadrunner/readings/ReadingsVerdict';
+import DriversOnTheHours from '@/components/roadrunner/readings/DriversOnTheHours';
 
 // ── THE READINGS ─────────────────────────────────────────────────────────────
 // James's third note, built the only way this book can build it: no tacho feed, no tracker, no
@@ -28,6 +29,7 @@ export default function RoadrunnerReadings() {
   const narrow = useNarrow(760);
   const [readings, setReadings] = useState({});
   const [jobs, setJobs] = useState([]);
+  const [drivers, setDrivers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState('');
@@ -38,6 +40,10 @@ export default function RoadrunnerReadings() {
     setReadings(book.RoadrunnerReadings.get() || {});
     const rows = book.RoadrunnerJob.list({ sort: '-created_date', limit: 300 });
     setJobs(Array.isArray(rows) ? rows : rows.items || []);
+    // The other half of the fleet, read from the same device: his own hours here, and every
+    // driver's dates from the fleet room underneath. Nothing is fetched to do it.
+    const men = book.RoadrunnerDriver.list({ sort: '-created_date', limit: 200 });
+    setDrivers(Array.isArray(men) ? men : men.items || []);
     setLoading(false);
   }, []);
 
@@ -58,7 +64,7 @@ export default function RoadrunnerReadings() {
           Mark={PlateMark}
           tone="cab"
           title="hours"
-          standfirst="The numbers off your tacho and the two dates off your wagon, added up, so you can see what will stop you first."
+          standfirst="The numbers off your tacho, the dates off your wagon and your drivers' dates, added up, so you can see what will stop you first."
         />
 
         {loading ? (
@@ -84,6 +90,8 @@ export default function RoadrunnerReadings() {
             ) : null}
 
             <ReadingsForm readings={readings} onChange={setReadings} onSave={save} saving={saving} />
+
+            <DriversOnTheHours drivers={drivers} />
           </>
         )}
       </div>
