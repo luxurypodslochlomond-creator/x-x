@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import JobInvoiceLink from '@/components/roadrunner/jobs/JobInvoiceLink';
+import RememberedRuns from '@/components/roadrunner/jobs/RememberedRuns';
 import { book } from '@/components/roadrunner/bookStore';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import JobLamps from '@/components/roadrunner/jobs/JobLamps';
@@ -109,6 +110,12 @@ export default function JobSheetEditor({ draft, onChange, onSave, onBack, onDele
           three weeks ago wants to know one thing first: is this going to get paid, and what is
           it worth. The strip shows the working rather than just the answer. */}
       <MoneyPath job={draft} />
+
+      {/* ── A RUN HE HAS DONE BEFORE, IN ONE TAP ──
+          Only on a job that is not written down yet: a saved job is a record of what
+          happened, and offering to fill it from another run is how a sheet starts
+          disagreeing with itself. */}
+      {draft.id ? null : <RememberedRuns draft={draft} onChange={onChange} />}
 
       <JobWriteLine
         label={t('who it is for')}
