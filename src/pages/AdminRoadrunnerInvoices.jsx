@@ -10,6 +10,7 @@ import InvoicePreview from '@/components/roadrunner/InvoicePreview';
 import InvoiceEditor from '@/components/roadrunner/InvoiceEditor';
 import InvoiceVersions from '@/components/roadrunner/InvoiceVersions';
 import downloadInvoicePdf from '@/components/roadrunner/downloadInvoicePdf';
+import downloadInvoiceWord from '@/components/roadrunner/downloadInvoiceWord';
 import useNarrow from '@/components/roadrunner/useNarrow';
 import { money, totalsOf } from '@/components/roadrunner/invoiceTotals';
 import { dateOf } from '@/components/roadrunner/InvoiceSheet';
@@ -84,6 +85,7 @@ export default function AdminRoadrunnerInvoices() {
   const [draft, setDraft] = useState(null);
   const [saving, setSaving] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [wordBusy, setWordBusy] = useState(false);
   const [notice, setNotice] = useState('');
   const [confirming, setConfirming] = useState(null);
   const [revisions, setRevisions] = useState([]);
@@ -292,6 +294,19 @@ export default function AdminRoadrunnerInvoices() {
     }
   };
 
+  // ── THE SAME TICKET, AS A DOCUMENT THE OFFICE CAN EDIT ──
+  // The PDF is what the customer files; the Word copy is what the office works in when a
+  // reference has to be corrected or a covering line added. It carries every line, the
+  // papers, and the job behind each line — see downloadInvoiceWord.js.
+  const downloadWord = async () => {
+    setWordBusy(true);
+    try {
+      await downloadInvoiceWord(draft);
+    } finally {
+      setWordBusy(false);
+    }
+  };
+
   const remove = async (invoice) => {
     await book.RoadrunnerInvoice.delete(invoice.id);
     setConfirming(null);
@@ -408,7 +423,29 @@ export default function AdminRoadrunnerInvoices() {
                 <InvoiceEditor draft={draft} onChange={setDraft} narrow={narrow} onNewTicket={newFromEdits} />
               </div>
               <div style={{ minWidth: 0 }}>
-                <div style={{ ...label, marginBottom: 10 }}>{t('what they receive')}</div>
+                <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 10, marginBottom: 10 }}>
+                  <div style={label}>{t('what they receive')}</div>
+                  <button
+                    type="button"
+                    onClick={downloadWord}
+                    disabled={wordBusy}
+                    style={{
+                      background: 'transparent',
+                      border: 'none',
+                      padding: '2px 0',
+                      cursor: 'pointer',
+                      fontFamily: mono,
+                      fontSize: 9,
+                      fontWeight: 700,
+                      letterSpacing: '0.16em',
+                      textTransform: 'uppercase',
+                      color: RR.amber,
+                      textDecoration: 'underline',
+                    }}
+                  >
+                    {t(wordBusy ? 'making the word copy…' : 'word copy')}
+                  </button>
+                </div>
                 <InvoicePreview sheetRef={sheetRef} invoice={draft} />
               </div>
             </div>
