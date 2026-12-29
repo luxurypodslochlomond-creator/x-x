@@ -117,7 +117,7 @@ export const digestBook = ({ jobs = [], invoices = [], vehicles = [], drivers = 
         1,
         oldest.key === 'nothing' ? 'red' : 'amber',
         `${stopped.length} ${stopped.length === 1 ? 'paper has' : 'papers have'} stopped`,
-        `${oldest.job.job_no || 'a job with no number'} — ${STOP_WORDS[oldest.key]}${oldest.days !== null ? `, ${age(oldest.days)}` : ''}`,
+        `${oldest.job.job_no || 'a job with no number'} — ${oldest.words || STOP_WORDS[oldest.key]}${oldest.days !== null ? `, ${age(oldest.days)}` : ''}`,
         oldest.job.id ? `/roadrunner/jobs?job=${encodeURIComponent(oldest.job.id)}` : '/roadrunner/jobs'
       )
     );

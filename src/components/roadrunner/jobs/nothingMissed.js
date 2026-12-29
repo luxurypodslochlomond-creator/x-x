@@ -76,7 +76,19 @@ export const papersStopped = (jobs = [], podIds = null) => {
       if (job.pod_returned && picture === false) key = 'bare';
       else if (!job.pod_returned) key = picture === true ? 'held' : 'nothing';
       else if (!job.invoice_sent) key = 'owed';
-      return { job, key, days };
+      // ── A PICTURE THAT IS THERE AND NOBODY CAN READ IT ──────────────────────
+      // The driver was told at the shutter what was wrong with the photograph (see
+      // pod/pictureChecks.js) and it was kept anyway, because it is the only copy there is.
+      // The office has to be told the same thing: a green lamp over a black rectangle is the
+      // same lie as a tick with no picture behind it. The finding is measured on the phone,
+      // travels in the job's own record, and names no person.
+      const weak = key === 'held' && Array.isArray(job.pod?.faults) ? job.pod.faults[0] : '';
+      return {
+        job,
+        key,
+        days,
+        words: weak ? `${STOP_WORDS[key].split('.')[0]}, but the picture may not read: ${weak}.` : STOP_WORDS[key],
+      };
     })
     .sort((a, b) => {
       const left = a.days === null ? -1 : a.days;

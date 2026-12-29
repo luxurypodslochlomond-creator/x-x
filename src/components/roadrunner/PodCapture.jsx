@@ -57,12 +57,15 @@ export default function PodCapture({ jobId, job, pod, onCaptured, onCleared }) {
     setError('');
     try {
       const saved_at = new Date().toISOString();
+      // Measured before it is kept, so the finding travels with the record: the driver is told
+      // at the gate, and the office sees the same sentence later instead of a green lamp over
+      // a photograph nobody can read. Ten milliseconds, on this phone, with no signal.
+      // Nothing is thrown away because it scored badly — a picture taken at a gate is the only
+      // copy there is.
+      const found = await pictureFaults(file).catch(() => []);
       await savePod(jobId, file, { name: file.name || 'POD', saved_at, original: true });
-      await onCaptured({ saved_at, name: file.name || 'POD', bytes: file.size, original: true });
-      // Kept first, measured second. Nothing is thrown away because it scored badly — a
-      // photograph taken at a gate is the only copy there is. He is told, and can take
-      // another while he is still standing there.
-      setFaults(await pictureFaults(file).catch(() => []));
+      setFaults(found);
+      await onCaptured({ saved_at, name: file.name || 'POD', bytes: file.size, original: true, faults: found });
     } catch (failure) {
       setError(t(failure.message || 'That picture could not be kept. Try again, or take it with the camera.'));
     } finally {

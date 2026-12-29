@@ -74,7 +74,7 @@ export default function NothingMissed({ jobs = [], podIds, onOpen, narrow }) {
         </div>
       ) : (
         <>
-          {shown.map(({ job, key, days }) => (
+          {shown.map(({ job, key, days, words }) => (
             <button
               key={job.id}
               type="button"
@@ -113,7 +113,7 @@ export default function NothingMissed({ jobs = [], podIds, onOpen, narrow }) {
                   {job.vehicle_reg ? ` · ${job.vehicle_reg}` : ''}
                 </span>
                 <span style={{ display: 'block', fontSize: 12.5, lineHeight: 1.45, color: RR.dim, marginTop: 2 }}>
-                  {t(STOP_WORDS[key])}
+                  {t(words || STOP_WORDS[key])}
                 </span>
               </span>
               {days !== null ? (

@@ -57,7 +57,7 @@ export default function SheetBlock({ jobs = [], podIds = null, invoices = [], ve
             <span>{group.rows.length}</span>
           </div>
 
-          {group.rows.map(({ job, key, days, invoice }) => (
+          {group.rows.map(({ job, key, days, invoice, words }) => (
             <button key={job.id} type="button" className="rr-queue-row" onClick={() => onOpen(job)}>
               <span className="rr-queue-bar" style={{ color: INK[key] }} aria-hidden="true" />
               <span style={{ minWidth: 0 }}>
@@ -65,7 +65,7 @@ export default function SheetBlock({ jobs = [], podIds = null, invoices = [], ve
                   {job.job_no || t('a job with no number')}
                   {job.customer ? ` · ${job.customer}` : ''}
                 </span>
-                <span className="rr-stopped-word">{t(STOP_WORDS[key])}</span>
+                <span className="rr-stopped-word">{t(words || STOP_WORDS[key])}</span>
                 {job.vehicle_reg || job.trailer_reg || job.driver ? (
                   <span className="rr-queue-chain">
                     {[job.vehicle_reg, job.trailer_reg, job.driver].filter(Boolean).join(' · ')}

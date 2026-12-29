@@ -2,25 +2,31 @@ import React from 'react';
 import HeroPlate from '@/components/roadrunner/front/HeroPlate';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
-// ── THE FRONT DOOR IS A PAINTING NOW, NOT A DIAGRAM ─────────────────────────
-// Brian, 29 December: "the front door isn't coolasfuck us brio".
+// ── WHY THE LAST ONE DID NOT LAND, AND WHY THIS IS THE NIGHT ────────────────
+// Brian, 29 December: "why painting still not landing for future of transportation coolasfuck".
 //
-// He was right, and the reason was worth writing down: what stood here was a linocut built
-// out of rectangles in code — a blue field, eight bars, a black mass, and the words cut off
-// at the foot. Every shape in it was a shape I could type. A drawing made of numbers is a
-// diagram of a lorry, and a diagram cannot have brio however carefully its bars are spaced,
-// because brio is the thing that only arrives when somebody's hand is in it: the broken edge,
-// the load of paint in the wrong place, the sky that is doing something nobody planned.
+// The fault was not the drawing. It was the hour. A flat-fronted unit at last light, on a
+// road running to a hazy horizon, is a picture about where lorries have been — every album
+// cover, every calendar in a waiting room, every "our heritage since 1974" wall in a
+// transport office is that exact picture. It is a lovely painting and it is a nostalgia
+// painting, and nostalgia is the opposite of the future of transportation. Two things were
+// arguing inside one frame: a 19th-century medium, and a brief about what comes next.
 //
-// So it is a painting. A flat-fronted unit on a dead-straight road at last light, the trailer
-// behind it, the driver small at the coupling with one hand on the air line — the machine
-// enormous, the man the size he actually is. Dust in the air, poles going to nothing, and a
-// horizon far enough away that the road reads as a place rather than a backdrop. The scale is
-// the argument: this is the planet of transportation, and it is bigger than the cab.
+// The future of transportation does not look like an oil painting of a diesel lorry. It looks
+// like *light doing the work*: a machine lit from inside, a corridor cut through rain, an
+// empty road that belongs to nobody, a man small behind glass at 2 a.m. while the country he
+// is crossing sleeps. Night is where haulage is genuinely ahead of everything else — nothing
+// on land moves goods through the dark like it does — and night is also the only hour that
+// has no nostalgia in it at all, because there is nothing behind you to be sentimental about.
 //
-// The plate it hangs on is full bleed to the glass and the works plate sits underneath, so
-// nothing frames the picture into a postcard. Everything below the door is untouched.
-const ART = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/bd97b9a0e41272098c61a5256ee506fc_generated_image.png';
+// So the same machine, painted again, at the hour that is actually the future: the lamps are
+// the only colour in the frame, the wet road returns them, and the scale is the argument. No
+// lettering, no badge, no engine size — see roadrunnerPainting.js for why that rule exists.
+//
+// And the plate underneath now says what the picture is rather than what it is not: it is a
+// night study, not "oil on linen". The old line claimed a medium this was not painted in, and
+// a record that corrects other people's citations cannot leave a false one on its own wall.
+const ART = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/cf1eddb1684c5779b31415d34b733bfa_generated_image.png';
 
 export default function FrontPainting() {
   const { t } = useRoadrunnerLanguage();
@@ -28,8 +34,9 @@ export default function FrontPainting() {
   return (
     <HeroPlate
       src={ART}
-      medium="oil on linen"
-      alt={t('An oil painting: a flat-fronted unit coupled to a tall trailer on a dead-straight road at last light, one man standing small at the coupling, poles running to the horizon.')}
+      number="RR 002"
+      medium="night study"
+      alt={t('A night study: a flat-fronted unit coupled to a tall trailer on an empty motorway, its headlamps cutting a corridor through drizzle, amber markers running the length of the trailer, one man small behind the lit windscreen, the wet road returning the lamps.')}
     />
   );
 }
