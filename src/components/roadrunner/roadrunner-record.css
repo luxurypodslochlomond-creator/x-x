@@ -4,26 +4,40 @@
     --font-record-ui: var(--font-roadrunner-work);
     --font-heading: var(--font-roadrunner-work);
     --font-body: var(--font-roadrunner-work);
-    --font-roadrunner-display: var(--font-roadrunner-work);
+    /* ── THE NAME IS NOT BODY COPY ─────────────────────────────────────────────
+       This block swaps the page's reading face for the working sans, which is right for
+       paragraphs and labels. It was also swapping the display face — the one the western
+       wordmark is drawn in — so on the front page alone the product's own name came out
+       in a system sans. That single line is why the front door did not look like the
+       company whose door it was. The display face is left alone now. */
     font-family: var(--font-roadrunner-work);
   }
   .rr-record-home .rrf-yard-head { background: rgb(var(--record-paper)); backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom: 1px solid rgb(var(--record-ink) / .2); }
   .rr-record-home .rrf-yard-head::after { display: none; }
-  .rr-record-home .rrf-native-header { padding: max(.65rem, env(safe-area-inset-top)) 1.125rem .35rem; gap: .35rem; }
+  .rr-record-home .rrf-native-header { padding: max(.6rem, env(safe-area-inset-top)) 1.125rem .3rem; gap: .3rem; }
   .rr-record-home .rrf-identity { gap: .25rem; }
-  #root .rr-record-home .rrf-identity .rrf-western { font-size: clamp(1.18rem, 5.8vw, 1.5rem); font-weight: 700 !important; letter-spacing: -.055em; }
+  /* ── THE NAME IS SET IN THE PRODUCT'S OWN HAND ────────────────────────────────
+     On this page alone the name was being forced into the system sans, bold, with the
+     letters crushed together — so the front door's name read as a different company's
+     than the same name one room deeper. The western face is back, at the size a handset
+     can carry, and the letters are left alone. */
+  #root .rr-record-home .rrf-identity .rrf-western { font-size: clamp(1.24rem, 6.2vw, 1.62rem); }
   .rr-record-home .rrf-tagline { color: rgb(var(--record-muted)); font-size: .625rem; line-height: 1.3; letter-spacing: .08em; }
   .rr-record-home .rrf-bird { min-width: 44px; width: 44px; min-height: 44px; }
   .rr-record-home .rrf-bird svg { width: 29px; }
   .rr-record-home .rrf-header-controls { gap: 0; }
   .rr-record-home .rrf-head-share { color: rgb(var(--record-ink)); }
-  .rr-record-home .rrf-navigation-mobile { margin: 0 1.125rem; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
-  .rr-record-home .rrf-navigation-mobile a { min-height: 46px; padding: .45rem 0; border-radius: 0; color: rgb(var(--record-ink)); }
-  .rr-record-home .rrf-navigation-mobile .rrf-yard-label { font-size: .79rem; font-weight: 600; }
-  .rr-record-home .rrf-navigation-mobile :is(.rrf-door-mark, .rrf-dock-light) { display: none; }
-  .rr-record-home .rrf-navigation-mobile .rrf-door-mark:has(.rrf-dock-signal) { display: block; position: absolute; inset-inline-end: .3rem; top: .55rem; }
-  .rr-record-home .rrf-navigation-mobile .rrf-door-mark:has(.rrf-dock-signal) svg { display: none; }
-  .rr-record-home .rrf-navigation-mobile .rrf-dock-signal { position: static; display: block; width: 5px; height: 5px; box-shadow: none; animation: none; }
+  /* ── THE DOORS KEEP THEIR MARKS ───────────────────────────────────────────────
+     The front page was the one room in the product that stripped the drawn marks off its
+     own menu and left six bare words in a row. That is precisely what a website menu
+     looks like, and it is why the front door read as old web while every room behind it
+     looked like the product. The marks are the product's own hand — one weight, drawn,
+     nothing borrowed — so they stay, above the word, with the light travelling to the
+     door a man is actually standing in. Nothing is added that was not already here. */
+  .rr-record-home .rrf-navigation-mobile { margin: .1rem .6rem .4rem; }
+  .rr-record-home .rrf-navigation-mobile a { min-height: 58px; gap: .2rem; }
+  .rr-record-home .rrf-navigation-mobile svg { width: 22px; height: 22px; }
+  .rr-record-home .rrf-navigation-mobile .rrf-yard-label { font-size: .66rem; font-weight: 700; letter-spacing: .01em; }
   .rr-record-home .rrf-room { animation: none; }
   .rr-record-front { max-width: 32rem; margin-inline: auto; padding: 0 1.125rem 1.5rem; }
   .rr-record-day { padding-top: 1rem; }
@@ -48,6 +62,21 @@
   .rr-record-centre span { font-size: 1.1rem; line-height: 1; margin-top: .15rem; }
   .rr-record-caption { min-height: 4rem; margin: .45rem .1rem .9rem; color: rgb(var(--record-muted)); font-size: .8rem; line-height: 1.5; }
   .rr-record-caption a { color: rgb(var(--record-red)); display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-underline-offset: .2em; }
+  /* ── THE FIRST THREE THINGS, DRAWN AND TAPPABLE ────────────────────────────────
+     A list, not a card: three rows a thumb can hit, each opening the room that fills it.
+     The mark is the same hand as the rail above, so the page a man lands on and the menu
+     he moves through are visibly the same object. */
+  .rr-record-first { margin: .85rem 0 1.1rem; border-top: 2px solid rgb(var(--record-ink)); }
+  .rr-record-first-line { margin: .7rem 0 .3rem; color: rgb(var(--record-muted)); font-size: .82rem; line-height: 1.5; }
+  .rr-record-first-doors { list-style: none; margin: 0; padding: 0; }
+  .rr-record-first-doors li { border-bottom: 1px solid rgb(var(--record-ink) / .18); }
+  .rr-record-first-doors a { display: flex; align-items: center; gap: .8rem; min-height: 64px; padding: .7rem .1rem; color: rgb(var(--record-ink)); text-decoration: none; }
+  .rr-record-first-doors a:active { opacity: .6; }
+  .rr-record-first-mark { display: grid; place-items: center; flex: none; width: 34px; color: rgb(var(--record-red)); }
+  .rr-record-first-words { display: flex; flex-direction: column; gap: .1rem; min-width: 0; }
+  .rr-record-first-words strong { font-size: 1.02rem; font-weight: 700; letter-spacing: -.02em; }
+  .rr-record-first-words span { color: rgb(var(--record-muted)); font-size: .78rem; line-height: 1.35; }
+  .rr-record-first-way { margin-inline-start: auto; flex: none; color: rgb(var(--record-muted)); }
   .rr-record-question { padding: 1.15rem 0 .7rem; border-top: 2px solid rgb(var(--record-ink)); }
   .rr-record-question label { display: block; margin-bottom: .5rem; font-size: 1.55rem; font-weight: 700; line-height: 1.15; letter-spacing: -.045em; }
   .rr-record-question input { display: block; width: 100%; height: 52px; border: 0; border-bottom: 1px solid rgb(var(--record-ink) / .5); border-radius: 0; padding: .65rem 0; background: none; color: rgb(var(--record-ink)); font-size: 1rem; box-shadow: none; }

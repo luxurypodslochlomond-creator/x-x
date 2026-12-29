@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import useWorkRecord from '@/components/roadrunner/front/useWorkRecord';
 import RecordStamp from '@/components/roadrunner/front/RecordStamp';
+import FirstRun from '@/components/roadrunner/front/FirstRun';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import { useSiteLanguage } from '@/components/shared/SiteLanguage';
 
@@ -21,6 +22,12 @@ export default function WorkRecord() {
     <section className="rr-record-day" aria-labelledby="rr-work-record-title">
       <div className="rr-record-dateline"><time dateTime={date.toISOString()}>{date.toLocaleDateString(chosen || 'en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</time><span>{t('on this phone')}</span></div>
       <h2 id="rr-work-record-title">{t('Work record')}</h2>
+      {/* ── AN EMPTY BOOK IS NOT A READING ───────────────────────────────────────
+          A dial with three dashes in it is an instrument reading nothing, shown to the one
+          man who has nothing in it yet. When the book is empty the page asks him for the
+          first three things instead; the dial is kept for when there is something to read. */}
+      {read && !read.hasRecords ? <FirstRun /> : (
+      <>
       <div className="rr-record-disc" aria-busy={!read}>
         <svg className="rr-record-disc-drawing" viewBox="0 0 360 360" fill="none" aria-hidden="true">
           <circle cx="180" cy="180" r="176" stroke="currentColor" strokeWidth="1.2" />
@@ -43,7 +50,9 @@ export default function WorkRecord() {
         })}
         <Link className="rr-record-centre" to={centre.to}>{t(centre.text)}<span aria-hidden="true">↗</span></Link>
       </div>
-      <p className="rr-record-caption" role={!read ? 'status' : undefined}>{!read ? t('Reading the book…') : read.hasRecords ? t('From jobs and invoices on this phone. Tap a stage to open its records.') : <>{t('No work recorded on this phone yet.')} <Link to="/roadrunner/jobs">{t('Open jobs to begin')} ↗</Link></>}</p>
+      <p className="rr-record-caption" role={!read ? 'status' : undefined}>{!read ? t('Reading the book…') : t('From jobs and invoices on this phone. Tap a stage to open its records.')}</p>
+      </>
+      )}
     </section>
   );
 }

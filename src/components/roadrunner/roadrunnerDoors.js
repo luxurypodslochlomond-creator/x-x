@@ -1,4 +1,4 @@
-import { BookMark, ArchiveMark, CrackMark, LoadMark, PlateMark, GateMark } from '@/components/roadrunner/RoadrunnerMarks';
+import { BookMark, ArchiveMark, LoadMark, PlateMark, UnitMark, WayMark } from '@/components/roadrunner/RoadrunnerMarks';
 
 // ── ONE RAIL, AND EVERY ROOM ON IT ────────────────────────────────────────────
 // Brian, 15 December: "why nav not quite right bro... and when click on other pages
@@ -55,7 +55,13 @@ export const YARD_DOORS = [
   // Brian, 29 December: "bro needs to be able to add trucks etc bro and drivers bro". A door
   // called "wagons" that also holds drivers is a door a man does not open looking for a man,
   // so the word on it says both. Still two words, still readable at a glance from the cab.
-  { key: 'trucks', label: 'fleet', gloss: 'wagons and drivers', to: '/roadrunner/trucks', Mark: GateMark },
+  // ── THE MARK HAS TO BE THE THING ON THE DOOR ────────────────────────────────
+  // "fleet" was wearing a gate and "next" a cracked plate, and neither is what is behind
+  // them: a gate is a way out of a yard, and a crack is a broken thing. A man looking for
+  // his wagons should see a wagon, and the door that tells him what is coming should show
+  // him a road going on. Both marks were already drawn in this hand, so nothing new was
+  // needed — they were simply on the wrong doors.
+  { key: 'trucks', label: 'fleet', gloss: 'wagons and drivers', to: '/roadrunner/trucks', Mark: UnitMark },
   { key: 'readings', label: 'hours', gloss: 'what stops you', to: '/roadrunner/readings', Mark: PlateMark },
   // ── THE LAST DOOR IS THE ONE HE SITS BEHIND ────────────────────────────────
   // Brian, 29 December: "you sure using tight terminology bro for cowboys without cheese?
@@ -71,7 +77,7 @@ export const YARD_DOORS = [
   // Brian, 29 December: "not cheesy windscreen obvious". He was right — "windscreen" was a
   // metaphor doing a sign's job, and a man does not say it. The door is what needs him, in two
   // words he would actually use. The address and the room stay exactly as they were.
-  { key: 'digestion', label: 'next', gloss: 'what needs you', to: '/roadrunner/digestion', Mark: CrackMark },
+  { key: 'digestion', label: 'next', gloss: 'what needs you', to: '/roadrunner/digestion', Mark: WayMark },
   // ── "THE RULES" AND "YOUR SAY" LEFT THE RAIL ────────────────────────────────
   // They were the book explaining itself, and a working rail does not carry a product's own
   // terms any more than a dashboard carries its manual. Both pages still stand — the terms at
