@@ -1,61 +1,45 @@
 import React from 'react';
 
-
-import YardNext from '@/components/roadrunner/YardNext';
+import FrontPlate from '@/components/roadrunner/front/FrontPlate';
+import AskTheYard from '@/components/roadrunner/AskTheYard';
+import DayLamps from '@/components/roadrunner/front/DayLamps';
 import RoadrunnerTruths from '@/components/roadrunner/RoadrunnerTruths';
 import HazardsPlate from '@/components/roadrunner/HazardsPlate';
 import CrossingBand from '@/components/roadrunner/papers/CrossingBand';
 import RoadrunnerWave from '@/components/roadrunner/RoadrunnerWave';
 
-
-// The yard is the front door: the reading of his own book, the papers, the hazards and the wave.
+// ── THE FRONT DOOR, COACHBUILT ────────────────────────────────────────────────
+// Brian, 29 December: "needs to be more custom and beyond any web 2 or web 3… not cheesy
+// windscreen obvious… wired as well… show cowboys we mean business."
 //
-// ── A FRONT DOOR IS NOT A DASHBOARD, 29 DECEMBER ────────────────────────────
-// Brian: "I'm not sure this is right, we need front door but James needs a dashboard… I'm not
-// sure we are making coolasfuck anymore."
+// The last two passes each solved half of it and neither solved both. A cluster of dials on the
+// front door was a dashboard for a stranger who owns nothing — dials at rest, and nothing to put
+// in them. Taking it off left a clean page that was honest and dull. The fault was never the
+// dials or the cleanliness: it was that the page had no machine on it and no way to speak.
 //
-// He felt the fault before he could name it, and this was it: a binnacle is the instrument
-// cluster of a man who already owns the motors. Put it on the front door and it is a dashboard
-// for a stranger who owns nothing — dials at rest, needles at zero, and no way to put anything
-// into it. Two jobs on one surface, and the front door is the one that loses.
+// So the order is the day, and every part of it is real:
+//   1. THE PLATE   — the motor herself, and a coachbuilder's plate bolted across her bottom
+//                    edge with the engine, the form and where the book lives. No hero card, no
+//                    rounded anything, no windscreen drawn on the page.
+//   2. THE ASK     — say what he needs and the whole book is read: jobs, tickets, wagons,
+//                    hours. It answers, it lists, and it never writes. This is the hours saved.
+//   3. THREE LAMPS — a paper missing, a price missing, money outstanding, counted off his own
+//                    sheet and his own book. Each row is the door into the room that clears it.
+//   4. WHAT IT CAN PROVE, the crossing set, the hazards and the wave — kept as they were,
+//                    because they are the part that tells a stranger this is not another app.
 //
-// So the cluster came off the front and went where it belongs: into the fleet room, which is
-// James's dashboard, where he can put a wagon and a driver on the book and watch the dials
-// answer him. This page is a front door again — what the book can prove, the papers, the
-// hazards, and the hand that goes up. Nothing on it is a gauge.
-//
-// ── THE INTELLIGENCE COMES FIRST, UNDER THE MOTOR ────────────────────────────
-// Brian, 27 December: "where's intelligence here". It was two taps away in a room he had to
-// know the name of. It is one line under the painting now — the single next thing that needs
-// him, read off his own book on this handset — and the line is the door into the room that
-// shows its working. A man who opens this in a layby gets told what to do before he is asked
-// to do anything.
+// Nothing here is a gauge, and nothing here is invented. On a first visit the page is a motor,
+// a question and three lamps that say "nothing waiting", which is the truth of an empty book.
 export default function RoadrunnerFront() {
   return (
     <main className="rrf-painted-front">
-      <YardNext />
-      {/* ── WHAT THE BOOK CAN PROVE, BEFORE WHAT IT HAS DONE ──────────────────────
-          Brian, 28 December: the figures on the yard should be moral rather than
-          flattering. They are counted off his own book on this handset: nothing sent,
-          nothing guessed, every repriced ticket said in the open, every paper kept with
-          the work it belongs to. A dashboard tells a man how well he is doing; this tells
-          him what the thing in his hand will not do to him. */}
+      <FrontPlate />
+      <div style={{ height: 12 }} />
+      <AskTheYard />
+      <DayLamps />
       <RoadrunnerTruths />
-      {/* ── THE PAPERS, BEFORE ANYTHING ELSE THAT IS NOT THE MOTOR ────────────
-          Brian, 27 December: the crossing set was a wall of words inside the drawer, and he
-          wanted it simple and on the first screen. One lamp, one count, one tap — directly
-          under the painting, so a man going over the water sees how much of the set he has
-          before he reads anything else. */}
       <CrossingBand />
-      {/* ── WHAT STOPS THE WAGON, UNDER THE WAGON ──────────────────────────────
-          Gill's point, 16 December: crossing a border begets legal, customs and red tape. It
-          sits directly under the painting rather than on a page of its own, because it is not
-          a manual — it is four things a man wants to know while he is looking at the motor. */}
       <HazardsPlate />
-      {/* ── THE HAND THAT GOES UP ─────────────────────────────────────────────
-          Gill, 16 December: she wants to know one of ours on the road. It sits last
-          because it is the smallest thing in the product and the only part of it that
-          leaves the screen — printed, stuck in a windscreen, waved at. */}
       <RoadrunnerWave />
     </main>
   );

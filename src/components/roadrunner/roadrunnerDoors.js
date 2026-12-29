@@ -67,7 +67,11 @@ export const YARD_DOORS = [
   // behind in the mirrors, and what the dials say underneath. That is a windscreen, and
   // every driver already knows what one is for. One word, no costume, and it names the
   // order the page is actually built in.
-  { key: 'digestion', label: 'windscreen', gloss: 'what’s ahead', to: '/roadrunner/digestion', Mark: CrackMark },
+  // ── THE LAST DOOR, SAID PLAINLY ────────────────────────────────────────────
+  // Brian, 29 December: "not cheesy windscreen obvious". He was right — "windscreen" was a
+  // metaphor doing a sign's job, and a man does not say it. The door is what needs him, in two
+  // words he would actually use. The address and the room stay exactly as they were.
+  { key: 'digestion', label: 'next', gloss: 'what needs you', to: '/roadrunner/digestion', Mark: CrackMark },
   // ── "THE RULES" AND "YOUR SAY" LEFT THE RAIL ────────────────────────────────
   // They were the book explaining itself, and a working rail does not carry a product's own
   // terms any more than a dashboard carries its manual. Both pages still stand — the terms at

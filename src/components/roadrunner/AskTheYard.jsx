@@ -1,0 +1,329 @@
+import React, { useState } from 'react';
+import { base44 } from '@/api/base44Client';
+import { book } from '@/components/roadrunner/bookStore';
+import { RR } from '@/components/roadrunner/roadrunnerSurface';
+import { condensed, mono } from '@/components/roadrunner/roadrunnerUi';
+import { MicMark } from '@/components/roadrunner/RoadrunnerMarks';
+import RoadrunnerWorking from '@/components/roadrunner/RoadrunnerWorking';
+import { money } from '@/components/roadrunner/invoiceTotals';
+import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
+import { useSiteLanguage } from '@/components/shared/SiteLanguage';
+
+// ── ASK THE YARD ──────────────────────────────────────────────────────────────
+// Brian, 29 December: "be able to ask you bro for all in for and report… check invoices… save
+// hours." The book could already be asked about one ticket (AskTheBook, inside the book). What
+// he is describing is the other thing: a man in a layby saying "what needs me today" and getting
+// an answer about the whole yard — the jobs, the tickets, the wagons, the hours — without
+// opening six rooms on a phone.
+//
+// ── IT READS. IT DOES NOT WRITE. ──────────────────────────────────────────────
+// This is the line that keeps it a tool instead of a liability. The yard's question answers,
+// lists and checks; it proposes nothing and changes nothing. Every figure it prints came out of
+// his own book on this handset, and the arithmetic in the answer has to be shown so he can check
+// it against the room. A change to a ticket is still made in the book, by him, with the version
+// he replaced kept underneath it.
+//
+// It is also honest about what it cannot see: a tacho download, a bank balance, a photograph
+// that is not on this phone. When the book has not got it, the answer says so.
+const unwrap = (page) => (Array.isArray(page) ? page : page?.items || []);
+const today = () => new Date().toISOString().slice(0, 10);
+
+const ASKS = [
+  'What needs me today?',
+  'Who owes me money, and how late?',
+  'What papers am I missing?',
+  'What dates are coming up on the wagons?',
+  'Draft a week I can send a customer',
+];
+
+const REPLY = {
+  type: 'object',
+  properties: {
+    answer: {
+      type: 'string',
+      description: 'Two or three short sentences of plain language, in the haulier\'s own register. Show the arithmetic when you give a total.',
+    },
+    lines: {
+      type: 'array',
+      description: 'Up to six short lines that belong under the answer — the actual jobs, tickets or dates he asked about. Each line one fact. Empty when the answer needs no list.',
+      items: { type: 'string' },
+    },
+  },
+  required: ['answer'],
+};
+
+const briefOf = ({ jobs, invoices, vehicles, readings }) => {
+  const work = jobs.slice(0, 40).map((job) =>
+    `${job.job_no || 'no number'} · ${job.date_accepted || 'no date'} · ${job.customer || 'no customer'} · ${job.from || '?'} to ${job.to || '?'} · driver ${job.driver || 'unnamed'} · reg ${job.vehicle_reg || '—'} · POD ${job.pod_returned ? 'in' : 'OUT'} · invoice ${job.invoice_sent ? 'out' : 'not out'} · paid ${job.invoice_paid ? 'yes' : 'no'}`
+  );
+  const tickets = invoices.slice(0, 30).map((ticket) =>
+    `${ticket.invoice_number || 'no number'} · ${ticket.customer_name || 'no customer'} · ${ticket.status || 'draft'} · issued ${ticket.issued_on || '—'} · due ${ticket.due_on || '—'} · total ${money(ticket.total)} · ${(ticket.jobs || []).length} lines`
+  );
+  const motors = vehicles.slice(0, 20).map((vehicle) =>
+    `${vehicle.reg || vehicle.plate || vehicle.name || 'unnamed'} · ${(vehicle.lines || []).map((line) => `${line.name || line.label}: ${line.date || 'no date'}`).join('; ') || 'no dates on it'}`
+  );
+  const hours = readings ? JSON.stringify(readings).slice(0, 400) : 'nothing typed in';
+
+  return `TODAY: ${today()}
+
+JOBS ON THE SHEET (${jobs.length} in all, newest first)
+${work.length ? work.join('\n') : 'the sheet is empty'}
+
+TICKETS ON THE BOOK (${invoices.length} in all)
+${tickets.length ? tickets.join('\n') : 'no tickets yet'}
+
+WAGONS AND DRIVERS
+${motors.length ? motors.join('\n') : 'no wagons on the book'}
+
+THE READINGS HE TYPED
+${hours}`;
+};
+
+const buildPrompt = (data, question, language) =>
+  `You are the clerk of a working haulier's own book. He runs his wagons from a phone, often standing beside one.
+
+Answer in plain, short, spoken English — the way a good transport clerk talks, not the way software writes. No headings, no bullet symbols, no "as an AI".
+
+The interface language is ${language}. Answer in that language unless he asked in another. Keep names, numbers, dates and registrations exactly as they are in the book.
+
+Rules that matter more than being helpful:
+- Every figure must be one you can see in the book below, or arithmetic on those figures. Show the sum when you give a total.
+- Never invent a job, a ticket, a customer, a date or a rate. If the book has not got it, say plainly that it is not on the book.
+- You cannot see a bank balance, a tachograph download, a photograph that is not on this phone, or anything that happened off this book. Say so when it matters.
+- You are reading, not writing. Never say you have changed, sent or saved anything, and never offer to.
+- If he asks for something you cannot know from the book, say what he would need to type in first.
+- Keep it to two or three sentences, then the short list.
+
+${briefOf(data)}
+
+His words: ${question}`;
+
+export default function AskTheYard() {
+  const { t } = useRoadrunnerLanguage();
+  const { chosen } = useSiteLanguage();
+  const [question, setQuestion] = useState('');
+  const [said, setSaid] = useState('');
+  const [answer, setAnswer] = useState('');
+  const [lines, setLines] = useState([]);
+  const [busy, setBusy] = useState(false);
+  const [listening, setListening] = useState(false);
+  const [error, setError] = useState('');
+
+  const ask = async (text) => {
+    const words = String(text ?? question).trim();
+    if (!words || busy) return;
+    setBusy(true);
+    setError('');
+    setAnswer('');
+    setLines([]);
+    setSaid(words);
+    try {
+      const [jobs, invoices, vehicles] = await Promise.all([
+        book.RoadrunnerJob.list({ sort: '-created_date', limit: 200 }),
+        book.RoadrunnerInvoice.list({ sort: '-created_date', limit: 200 }),
+        book.RoadrunnerVehicle.list({ limit: 100 }),
+      ]);
+      const data = {
+        jobs: unwrap(jobs),
+        invoices: unwrap(invoices),
+        vehicles: unwrap(vehicles),
+        readings: book.RoadrunnerReadings.get(),
+      };
+      const reply = await base44.integrations.Core.InvokeLLM({
+        prompt: buildPrompt(data, words, chosen),
+        response_json_schema: REPLY,
+      });
+      setAnswer(String(reply?.answer ?? reply ?? ''));
+      setLines(Array.isArray(reply?.lines) ? reply.lines.slice(0, 6) : []);
+      setQuestion('');
+    } catch {
+      setError('Nothing came back from that one. Try it again.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const listen = () => {
+    const Engine = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!Engine) {
+      setError('This browser will not listen. Type it instead.');
+      return;
+    }
+    const ear = new Engine();
+    ear.lang = chosen || 'en-GB';
+    ear.interimResults = false;
+    ear.maxAlternatives = 1;
+    ear.onresult = (event) => {
+      const heard = event.results?.[0]?.[0]?.transcript || '';
+      setListening(false);
+      setQuestion(heard);
+      if (heard.trim()) ask(heard);
+    };
+    ear.onerror = () => {
+      setListening(false);
+      setError('It did not catch that. Try again, or type it.');
+    };
+    ear.onend = () => setListening(false);
+    setError('');
+    setListening(true);
+    ear.start();
+  };
+
+  return (
+    <section
+      aria-label={t('ask the yard')}
+      style={{
+        margin: '0 14px 16px',
+        background: `linear-gradient(180deg, ${RR.paper}, ${RR.bone})`,
+        border: `1px solid ${RR.ink}`,
+        borderTop: 'none',
+        boxShadow: '0 10px 24px rgba(20,18,16,0.10)',
+        padding: '12px 13px 13px',
+      }}
+    >
+      <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginBottom: 8 }}>
+        <span style={{ fontFamily: mono, fontSize: 8.5, letterSpacing: '0.24em', textTransform: 'uppercase', color: RR.birdEmber, fontWeight: 700 }}>
+          {t('ask the yard')}
+        </span>
+        <span style={{ flex: 1, height: 1, background: RR.hair }} />
+        <span style={{ fontFamily: mono, fontSize: 8.5, letterSpacing: '0.16em', textTransform: 'uppercase', color: RR.muted }}>
+          {t('reads, never writes')}
+        </span>
+      </div>
+
+      <div style={{ fontFamily: condensed, fontSize: 20, fontWeight: 800, lineHeight: 1.15, letterSpacing: '-0.01em', color: RR.ink }}>
+        {t('Say what you need. It reads the whole book.')}
+      </div>
+
+      <div style={{ display: 'flex', gap: 6, marginTop: 10 }}>
+        <input
+          value={question}
+          onChange={(event) => setQuestion(event.target.value)}
+          onKeyDown={(event) => { if (event.key === 'Enter') ask(); }}
+          placeholder={t('who owes me money this week?')}
+          aria-label={t('your question')}
+          style={{
+            flex: 1,
+            minWidth: 0,
+            minHeight: 48,
+            padding: '9px 11px',
+            background: 'rgba(255,255,255,0.72)',
+            border: `1px solid ${RR.hair}`,
+            borderBottom: `2px solid ${RR.birdEmber}`,
+            borderRadius: 0,
+            color: RR.ink,
+            fontFamily: condensed,
+            fontSize: 16,
+            outline: 'none',
+          }}
+        />
+        <button
+          type="button"
+          onClick={listen}
+          disabled={busy || listening}
+          aria-label={t('say it')}
+          title={t('say it')}
+          style={{
+            width: 48,
+            background: listening ? RR.signRed : 'rgba(255,255,255,0.72)',
+            border: `1px solid ${listening ? RR.signRed : RR.hair}`,
+            borderRadius: 0,
+            cursor: busy || listening ? 'default' : 'pointer',
+            lineHeight: 0,
+            color: listening ? RR.onAccent : RR.ink,
+          }}
+        >
+          <MicMark size={16} tone={listening ? RR.onAccent : RR.ink} />
+        </button>
+        <button
+          type="button"
+          onClick={() => ask()}
+          disabled={busy || !question.trim()}
+          style={{
+            padding: '0 14px',
+            background: question.trim() && !busy ? RR.ink : 'rgba(20,18,16,0.12)',
+            color: question.trim() && !busy ? RR.paper : RR.muted,
+            border: 'none',
+            borderRadius: 0,
+            fontFamily: mono,
+            fontSize: 10,
+            letterSpacing: '0.16em',
+            textTransform: 'uppercase',
+            fontWeight: 800,
+            cursor: question.trim() && !busy ? 'pointer' : 'default',
+          }}
+        >
+          {t('ask')}
+        </button>
+      </div>
+
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, marginTop: 9 }}>
+        {ASKS.map((line) => (
+          <button
+            key={line}
+            type="button"
+            onClick={() => ask(t(line))}
+            disabled={busy}
+            style={{
+              background: 'transparent',
+              border: `1px solid ${RR.hair}`,
+              borderRadius: 0,
+              padding: '5px 8px',
+              fontFamily: condensed,
+              fontSize: 12,
+              color: RR.ink,
+              cursor: busy ? 'default' : 'pointer',
+              opacity: busy ? 0.45 : 1,
+            }}
+          >
+            {t(line)}
+          </button>
+        ))}
+      </div>
+
+      {listening ? (
+        <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginTop: 10, fontFamily: mono, fontSize: 9.5, letterSpacing: '0.16em', textTransform: 'uppercase', color: RR.signRed }}>
+          <MicMark size={12} tone={RR.signRed} /> {t('listening — say it')}
+        </div>
+      ) : null}
+
+      {busy ? <RoadrunnerWorking line={t('reading the sheet, the tickets and the wagons…')} note={t('on this phone, nothing sent')} /> : null}
+      {error ? <div style={{ marginTop: 9, fontFamily: condensed, fontSize: 12.5, color: RR.signRed }}>{t(error)}</div> : null}
+
+      {answer ? (
+        <div style={{ marginTop: 11, paddingTop: 10, borderTop: `1px solid ${RR.hair}` }}>
+          {said ? (
+            <div style={{ fontFamily: mono, fontSize: 8.5, letterSpacing: '0.18em', textTransform: 'uppercase', color: RR.muted }}>
+              {said}
+            </div>
+          ) : null}
+          <p style={{ margin: '5px 0 0', fontFamily: condensed, fontSize: 15.5, lineHeight: 1.5, color: RR.ink, whiteSpace: 'pre-wrap' }}>
+            {answer}
+          </p>
+          {lines.length ? (
+            <ul style={{ listStyle: 'none', margin: '9px 0 0', padding: 0, borderTop: `1px dashed ${RR.hair}` }}>
+              {lines.map((line, index) => (
+                <li
+                  key={`${line}-${index}`}
+                  style={{
+                    display: 'flex',
+                    gap: 8,
+                    padding: '6px 0',
+                    borderBottom: `1px dashed ${RR.hair}`,
+                    fontFamily: mono,
+                    fontSize: 11,
+                    lineHeight: 1.5,
+                    color: RR.ink,
+                  }}
+                >
+                  <span style={{ color: RR.birdEmber }}>{String(index + 1).padStart(2, '0')}</span>
+                  <span style={{ flex: 1, minWidth: 0 }}>{line}</span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
+      ) : null}
+    </section>
+  );
+}
