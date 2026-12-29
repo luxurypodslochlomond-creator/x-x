@@ -139,6 +139,38 @@
 .rrf-yard-rail a { position: relative; flex: 1 1 2.85rem; scroll-snap-align: start; min-width: 2.85rem; display: grid; justify-items: center; align-content: center; gap: .3rem; min-height: 60px; padding: .55rem .1rem .6rem; border-radius: 2px; color: rgb(var(--record-paper) / .62); text-decoration: none; text-align: center; transition: background-color .18s ease, color .18s ease, transform .12s ease; }
 .rrf-yard-rail a:active { transform: scale(.97); }
 .rrf-yard-rail svg { color: inherit; transition: color .18s ease; }
+/* ── THE SCORE, ON THE DOOR ──────────────────────────────────────────────────
+   One figure, sitting on the corner of the mark like the number on a bay door. It is set in
+   the machine's hand rather than the sign's, because it is a count and not a name, and the
+   digits are tabular so a door going from 9 to 10 does not shuffle sideways.
+
+   It is a pill of paper with ink in it on the dark rail, and it wears the record's red on the
+   paper handset, where a paper pill would vanish into the paper behind it. Same figure, same
+   place, two grounds — which is the same rule the rest of the book already keeps.
+
+   Nothing is drawn at zero: the mark alone means a clean door. */
+.rrf-yard-rail .rrf-door-mark { position: relative; display: inline-grid; place-items: center; }
+.rrf-door-score {
+  position: absolute;
+  top: -4px;
+  inset-inline-end: -7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 3px;
+  border-radius: 8px;
+  background: rgb(var(--record-paper));
+  color: rgb(var(--record-ink));
+  font-family: var(--font-record-ui);
+  font-size: .56rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
 /* A door's name never breaks. It is a sign, and a sign that wraps is a sign nobody
    painted properly — so the names stay on one line at every width (see roadrunnerDoors.js). */
 /* ── SIX DOORS, AND NOT ONE OF THEM HIDING OFF THE EDGE ──────────────────────

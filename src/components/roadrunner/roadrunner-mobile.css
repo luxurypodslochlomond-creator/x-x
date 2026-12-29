@@ -93,6 +93,16 @@
     background: rgb(var(--record-red));
     box-shadow: 0 0 0 2px rgb(var(--record-paper));
   }
+  /* The score on paper. A pill of paper on a mark of paper is no pill at all, so on the
+     handset the figure is the record's red with the paper in it, ringed in the paper behind
+     it so it sits on the corner of the mark rather than sinking into it. */
+  .rrf-navigation-mobile .rrf-door-score {
+    top: -5px;
+    inset-inline-end: -2px;
+    background: rgb(var(--record-red));
+    color: rgb(var(--record-paper));
+    box-shadow: 0 0 0 2px rgb(var(--record-paper));
+  }
 
   .rrf-yard-head { flex: none; background: rgb(var(--record-paper)); -webkit-backdrop-filter: none; backdrop-filter: none; }
   .rrf-yard-head::after { height: 1px; background: rgb(var(--rr-umber) / .14); }

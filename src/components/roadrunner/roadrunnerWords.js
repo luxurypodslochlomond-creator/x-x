@@ -34,6 +34,11 @@ const words = [
   'Checkable rules on entered records, not an AI verdict. Missing records are not checked.',
   'Work record', 'on this phone', 'fleet',
   'PODs to collect', 'Invoices to send', 'Awaiting payment', 'None waiting',
+  // ── THE SCORE ON THE DOOR ──
+  // Said out loud for a screen reader, with the figure where the tongue puts it. The number is
+  // filled in by the rail; these are the words around it.
+  '{count} open jobs', '{count} tickets not paid', '{count} papers owed', '{count} dates due',
+  '{count} things need you',
   'From jobs and invoices on this phone. Tap a stage to open its records.',
   'No work recorded on this phone yet.', 'Open jobs to begin',
   'Ask your book.', 'Speak', 'Listening…', 'Reading the book…', 'Reading…', 'Example questions',
