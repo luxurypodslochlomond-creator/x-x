@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import useWorkRecord from '@/components/roadrunner/front/useWorkRecord';
 import RecordStamp from '@/components/roadrunner/front/RecordStamp';
 import FirstRun from '@/components/roadrunner/front/FirstRun';
+import TodaysMoney from '@/components/roadrunner/front/TodaysMoney';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import { useSiteLanguage } from '@/components/shared/SiteLanguage';
 
@@ -51,6 +52,10 @@ export default function WorkRecord() {
         <Link className="rr-record-centre" to={centre.to}>{t(centre.text)}<span aria-hidden="true">↗</span></Link>
       </div>
       <p className="rr-record-caption" role={!read ? 'status' : undefined}>{!read ? t('Reading the book…') : t('From jobs and invoices on this phone. Tap a stage to open its records.')}</p>
+      {/* ── AND WHY THEY HAVE NOT BEEN PAID ──────────────────────────────────────
+          The dial counts. This says what each one is waiting for, worst first, read from
+          the ticket itself. It is silent when there is nothing wrong. */}
+      <TodaysMoney />
       </>
       )}
     </section>
