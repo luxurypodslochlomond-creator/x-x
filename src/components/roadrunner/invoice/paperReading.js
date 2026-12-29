@@ -143,21 +143,27 @@ export const applyReading = (draft = {}, reading = {}) => {
 // ── WHAT IS STILL BLANK ─────────────────────────────────────────────────────
 // The second half of what he asked for. Not a score and not a warning: the list of what a
 // customer's accounts department will come back for, in the order it will come back.
+//
+// ── AND EVERY LINE IS A DOOR, NOT A DESCRIPTION ─────────────────────────────
+// Brian, 29 December: "anomalies must be sorted on spot". A list of faults a man then has to
+// go and find is a list he closes. So each gap carries the name of the field that clears it,
+// and the ticket scrolls him to that field when he taps the line. The words are unchanged.
 export const gapsOn = (draft = {}) => {
   const jobs = draft.jobs || [];
   const gaps = [];
-  if (!String(draft.customer_name || '').trim()) gaps.push('who owes it — the customer');
-  if (!jobs.length) gaps.push('at least one job line');
+  const add = (key, word) => gaps.push({ key, word });
+  if (!String(draft.customer_name || '').trim()) add('customer_name', 'who owes it — the customer');
+  if (!jobs.length) add('jobs', 'at least one job line');
   jobs.forEach((job, index) => {
     const line = `line ${index + 1}`;
-    if (!String(job.date || '').trim()) gaps.push(`${line} — no date`);
-    if (!String(job.description || '').trim()) gaps.push(`${line} — no description`);
-    if (!(Number(job.unit_price) > 0)) gaps.push(`${line} — no rate`);
+    if (!String(job.date || '').trim()) add('jobs', `${line} — no date`);
+    if (!String(job.description || '').trim()) add('jobs', `${line} — no description`);
+    if (!(Number(job.unit_price) > 0)) add('jobs', `${line} — no rate`);
   });
-  if (!String(draft.issued_on || '').trim()) gaps.push('the issue date');
-  if (!String(draft.due_on || '').trim()) gaps.push('the due date');
-  if (!String(draft.payment_details || '').trim()) gaps.push('how to pay');
-  if (!(draft.documents || []).length) gaps.push('a paper — the POD or the ticket');
+  if (!String(draft.issued_on || '').trim()) add('issued_on', 'the issue date');
+  if (!String(draft.due_on || '').trim()) add('due_on', 'the due date');
+  if (!String(draft.payment_details || '').trim()) add('payment_details', 'how to pay');
+  if (!(draft.documents || []).length) add('documents', 'a paper — the POD or the ticket');
   return gaps;
 };
 

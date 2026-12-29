@@ -90,6 +90,8 @@ const words = [
   'invoice number', 'their ref', 'PO or job no.', 'issued', 'due', 'customer', 'who owes it',
   'their email', 'vat %', 'status', 'Draft', 'Sent', 'Paid', 'billing address',
   'subtotal', 'vat', 'total', 'ticket total', 'notes', 'how to pay', 'repriced — say it on the invoice',
+  'who owes it — the customer', 'at least one job line', 'the issue date', 'the due date',
+  'a paper — the POD or the ticket',
   'the work — one load a line', 'Paste a block', 'Add job', 'Add these jobs', 'Cancel',
   'No jobs yet. Add one, or paste the block straight off the spreadsheet.',
   'date', 'job no.', 'Remove this job', 'what was done', '1 load ex Scrabster to Heathrow',

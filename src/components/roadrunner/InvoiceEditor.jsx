@@ -13,7 +13,7 @@ import { RR } from '@/components/roadrunner/roadrunnerSurface';
 import { totalsOf, money } from './invoiceTotals';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
-function Field({ name, value, onChange, type = 'text', placeholder, rows, wide }) {
+function Field({ name, value, onChange, type = 'text', placeholder, rows, wide, gap }) {
   const { t } = useRoadrunnerLanguage();
   const shared = { ...field, gridColumn: wide ? '1 / -1' : undefined };
   return (
@@ -21,6 +21,7 @@ function Field({ name, value, onChange, type = 'text', placeholder, rows, wide }
       <span style={{ ...labelStyle, display: 'block', marginBottom: 6 }}>{t(name)}</span>
       {rows ? (
         <textarea
+          data-gap={gap}
           value={value ?? ''}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder ? t(placeholder) : undefined}
@@ -29,6 +30,7 @@ function Field({ name, value, onChange, type = 'text', placeholder, rows, wide }
         />
       ) : (
         <input
+          data-gap={gap}
           type={type}
           value={value ?? ''}
           onChange={(e) => onChange(e.target.value)}
@@ -77,6 +79,7 @@ export default function InvoiceEditor({ draft, onChange, narrow, onNewTicket }) 
       <InvoiceJobLinks invoice={draft} onChange={onChange} />
 
       {/* The paper first: shoot the POD at the gate, or take the file the office sent. */}
+      <div data-gap="documents">
       <InvoiceDocuments
         documents={draft.documents || []}
         jobs={draft.jobs || []}
@@ -86,6 +89,7 @@ export default function InvoiceEditor({ draft, onChange, narrow, onNewTicket }) 
         onNotes={(notes) => set({ notes })}
         onSort={(text) => setAsked({ text, at: Date.now() })}
       />
+      </div>
       <PaymentPack invoice={draft} onChange={(payment_pack) => set({ payment_pack })} />
 
       {/* The clerk, right under the papers it reads — and only once there is a paper to read.
@@ -94,7 +98,7 @@ export default function InvoiceEditor({ draft, onChange, narrow, onNewTicket }) 
       {(draft.documents || []).length ? <AskTheBook draft={draft} onChange={onChange} opening={asked} onNewTicket={onNewTicket} /> : null}
 
       {/* Then the work the paper proves. */}
-      <div style={{ borderTop: `1px solid ${RR.steel}`, paddingTop: 16 }}>
+      <div data-gap="jobs" style={{ borderTop: `1px solid ${RR.steel}`, paddingTop: 16 }}>
         <JobRows
           jobs={draft.jobs || []}
           onChange={(jobs) => set({ jobs })}
@@ -111,12 +115,12 @@ export default function InvoiceEditor({ draft, onChange, narrow, onNewTicket }) 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12 }}>
           <Field name="invoice number" value={draft.invoice_number} onChange={(v) => set({ invoice_number: v })} />
           <Field name="their ref" value={draft.customer_ref} onChange={(v) => set({ customer_ref: v })} placeholder="PO or job no." />
-          <Field name="issued" type="date" value={draft.issued_on} onChange={(v) => set({ issued_on: v })} />
-          <Field name="due" type="date" value={draft.due_on} onChange={(v) => set({ due_on: v })} />
+          <Field name="issued" type="date" gap="issued_on" value={draft.issued_on} onChange={(v) => set({ issued_on: v })} />
+          <Field name="due" type="date" gap="due_on" value={draft.due_on} onChange={(v) => set({ due_on: v })} />
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12 }}>
-          <Field name="customer" value={draft.customer_name} onChange={(v) => set({ customer_name: v })} placeholder="who owes it" />
+          <Field name="customer" gap="customer_name" value={draft.customer_name} onChange={(v) => set({ customer_name: v })} placeholder="who owes it" />
           <Field name="their email" type="email" value={draft.customer_email} onChange={(v) => set({ customer_email: v })} />
           <Field name="vat %" value={draft.vat_rate} onChange={(v) => set({ vat_rate: v })} placeholder="20" />
           <label style={{ display: 'block' }}>
@@ -141,7 +145,7 @@ export default function InvoiceEditor({ draft, onChange, narrow, onNewTicket }) 
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 12 }}>
         <Field name="notes" value={draft.notes} onChange={(v) => set({ notes: v })} rows={3} />
-        <Field name="how to pay" value={draft.payment_details} onChange={(v) => set({ payment_details: v })} rows={3} placeholder={'Account 12345678\nSort 00-00-00'} />
+        <Field name="how to pay" gap="payment_details" value={draft.payment_details} onChange={(v) => set({ payment_details: v })} rows={3} placeholder={'Account 12345678\nSort 00-00-00'} />
       </div>
 
       {/* The money lands at the foot of the sheet, where a man reads it last — it used to sit
