@@ -9,6 +9,7 @@ import { money } from '@/components/roadrunner/invoiceTotals';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import { useSiteLanguage } from '@/components/shared/SiteLanguage';
 import RecordQuestion from '@/components/roadrunner/front/RecordQuestion';
+import { answerLocally } from '@/components/roadrunner/yardAnswers';
 
 // ── ASK THE YARD ──────────────────────────────────────────────────────────────
 // Brian, 29 December: "be able to ask you bro for all in for and report… check invoices… save
@@ -109,6 +110,7 @@ export default function AskTheYard({ record = false }) {
   const [busy, setBusy] = useState(false);
   const [listening, setListening] = useState(false);
   const [error, setError] = useState('');
+  const [local, setLocal] = useState(false);
 
   const ask = async (text) => {
     const words = String(text ?? question).trim();
@@ -130,6 +132,18 @@ export default function AskTheYard({ record = false }) {
         vehicles: unwrap(vehicles),
         readings: book.RoadrunnerReadings.get(),
       };
+      // The four standing questions are answered here, on this phone, with no network at
+      // all — see yardAnswers.js for why that line matters. Only wording goes out.
+      const here = answerLocally(words, data);
+      if (here) {
+        setAnswer(here.answer);
+        setLines(Array.isArray(here.lines) ? here.lines.slice(0, 6) : []);
+        setLocal(true);
+        setQuestion('');
+        return;
+      }
+      setLocal(false);
+
       const reply = await base44.integrations.Core.InvokeLLM({
         prompt: buildPrompt(data, words, chosen),
         response_json_schema: REPLY,
@@ -295,7 +309,7 @@ export default function AskTheYard({ record = false }) {
         </div>
       ) : null}
 
-      {busy ? <RoadrunnerWorking line={t('reading the sheet, the tickets and the wagons…')} note={t('on this phone, nothing sent')} /> : null}
+      {busy ? <RoadrunnerWorking line={t('reading the sheet, the tickets and the wagons…')} note={t('the figures are worked out on this phone')} /> : null}
       {error ? <div style={{ marginTop: 9, fontFamily: condensed, fontSize: 12.5, color: RR.signRed }}>{t(error)}</div> : null}
 
       {answer ? (
@@ -305,6 +319,12 @@ export default function AskTheYard({ record = false }) {
               {said}
             </div>
           ) : null}
+          {/* Which of the two answered him. Not a badge, not decoration: a man is entitled
+              to know whether the words he just read were worked out on his own phone or
+              worded elsewhere from a summary of his book. */}
+          <div style={{ marginTop: 4, fontFamily: mono, fontSize: 8.5, letterSpacing: '0.14em', textTransform: 'uppercase', color: local ? RR.birdEmber : RR.muted }}>
+            {local ? t('worked out here · nothing left this phone') : t('worded by a model from a summary of this book')}
+          </div>
           <p style={{ margin: '5px 0 0', fontFamily: condensed, fontSize: 15.5, lineHeight: 1.5, color: RR.ink, whiteSpace: 'pre-wrap' }}>
             {answer}
           </p>
