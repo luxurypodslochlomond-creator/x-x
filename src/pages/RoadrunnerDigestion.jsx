@@ -84,7 +84,7 @@ export default function RoadrunnerDigestion() {
 
   return (
     <div style={{ padding: narrow ? '20px 16px 28px' : '26px 18px 40px', color: 'rgb(var(--record-ink))' }}>
-      <div style={{ maxWidth: 760, margin: '0 auto' }}>
+      <div style={{ maxWidth: 'var(--rr-page)', margin: '0 auto' }}>
         <RoadrunnerPageHead
           Mark={WayMark}
           tone="paper"

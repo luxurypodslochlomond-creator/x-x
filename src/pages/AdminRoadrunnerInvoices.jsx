@@ -313,7 +313,7 @@ export default function AdminRoadrunnerInvoices() {
 
   return (
     <div className="rr-work-page rr-invoice-page" style={{ padding: narrow ? '20px 16px 28px' : '26px 18px 34px', color: RR.bone }}>
-      <div className="rr-work-inner" style={{ maxWidth: 1160, margin: '0 auto' }}>
+      <div className="rr-work-inner" style={{ maxWidth: 'var(--rr-page-wide)', margin: '0 auto' }}>
         {/* ── THE TICKET HE WAS ON WHEN THE PHONE WENT ──
             Offered, never opened for him: one line saying what it is, and two plates —
             bring it back, or let it go. Nothing has been saved to the book, and the line

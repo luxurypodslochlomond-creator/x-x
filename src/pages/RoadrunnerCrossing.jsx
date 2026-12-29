@@ -13,7 +13,7 @@ export default function RoadrunnerCrossing() {
 
   return (
     <div style={{ padding: narrow ? '14px 14px 96px' : '26px 18px 44px', color: RR.ink }}>
-      <div style={{ maxWidth: 760, margin: '0 auto' }}>
+      <div style={{ maxWidth: 'var(--rr-page)', margin: '0 auto' }}>
         <RoadrunnerPageHead
           tone="paper"
           title="the crossing"

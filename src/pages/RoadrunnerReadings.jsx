@@ -103,7 +103,7 @@ export default function RoadrunnerReadings() {
 
   return (
     <div style={{ padding: narrow ? '20px 16px 28px' : '26px 18px 40px', color: RR.bone }}>
-      <div style={{ maxWidth: 760, margin: '0 auto' }}>
+      <div style={{ maxWidth: 'var(--rr-page)', margin: '0 auto' }}>
         <RoadrunnerPageHead
           Mark={PlateMark}
           tone="cab"

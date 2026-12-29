@@ -52,7 +52,7 @@
   min-height: 100%;
 }
 
-.rr-sheet-inner { max-width: 40rem; margin-inline: auto; padding: 1.15rem 1.15rem 2.5rem; }
+.rr-sheet-inner { max-width: var(--rr-page); margin-inline: auto; padding: 1.15rem 1.15rem 2.5rem; }
 
 /* ── THE HEAD OF THE SHEET ────────────────────────────────────────────────────
    One kicker, one very large word, one sentence. The title is set tight and heavy and
@@ -80,6 +80,28 @@
 [data-roadrunner] {
   --rr-type-name: 2.6rem; /* the name of the work — one size on a desk */
   --rr-type-line: 0.95rem; /* the one honest sentence under it */
+
+  /* ── AND ONE PAGE, DECLARED ONCE ────────────────────────────────────────────
+     Brian, 29 December: "why still feel out of balance and not coolasfuck across?"
+     He was not talking about taste. He was seeing a fault that can be measured, and here it
+     is, room by room, on his own desk at 1943 pixels:
+
+       the book ......... 1160   the archive ...... 1160
+       the crossing .....  760   the readings .....  760
+       the trucks .......  760   the digestion ....  760
+       the jobs .........  640   the rules ........  640
+
+     Eight rooms, six widths. So the page itself changed size every time he changed room, and
+     no amount of type-scale work could make that feel like one product — the furniture was
+     moving under him. That is why the last fix did not land, and it is the honest reason to
+     say so rather than reach for another colour.
+
+     There are only ever two widths in a haulage office: the sheet a man reads, and the drawer
+     he opens. Two tokens, and every room picks one of them. Nothing else gets to invent a
+     number, because a room that invents its own width is a room that looks like a different
+     website. */
+  --rr-page: 760px; /* the sheet — jobs, crossing, readings, trucks, digestion, rules */
+  --rr-page-wide: 1160px; /* the drawer — the book and the archive, which hold many records */
 }
 
 .rr-sheet-head { margin: 0 0 .85rem; }

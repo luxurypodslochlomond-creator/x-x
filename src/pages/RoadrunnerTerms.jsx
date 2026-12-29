@@ -110,7 +110,7 @@ export default function RoadrunnerTerms() {
   const rule = open?.kind === 'rule' ? rules[open.index] : null;
 
   return (
-    <div style={{ maxWidth: 640, margin: '0 auto', padding: '16px 16px 44px', color: RR.ink }}>
+    <div style={{ maxWidth: 'var(--rr-page)', margin: '0 auto', padding: '16px 16px 44px', color: RR.ink }}>
       <RoadrunnerPageHead
         tone="paper"
         Mark={LockMark}

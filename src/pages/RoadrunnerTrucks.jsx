@@ -132,7 +132,7 @@ export default function RoadrunnerTrucks() {
 
   return (
     <div style={{ padding: narrow ? '20px 16px 28px' : '26px 18px 44px', color: RR.ink }}>
-      <div style={{ maxWidth: 760, margin: '0 auto' }}>
+      <div style={{ maxWidth: 'var(--rr-page)', margin: '0 auto' }}>
         <RoadrunnerPageHead
           tone="paper"
           Mark={GateMark}
