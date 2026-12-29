@@ -20,6 +20,8 @@
 //   NOTHING IS EVER OVERWRITTEN. Taking a book in only ever adds records this phone has never
 //   seen. A newer version of a ticket already here is not replaced by an older one out of a
 //   file, because that is the exact fault this file exists to prevent.
+import { announceBook } from '@/components/roadrunner/bookStore';
+
 const KEY = 'roadrunner:book:v1';
 const WHAT = 'roadrunner handover';
 const VERSION = 2;
@@ -229,6 +231,9 @@ export function mergeBook(incoming) {
 
   try {
     localStorage.setItem(KEY, JSON.stringify(state));
+    // A hand-over taken in has changed the book, so every room is told: the drawer that was
+    // open shows the restored tickets the moment they land, rather than after a reload.
+    announceBook();
   } catch {
     throw new Error('no room');
   }

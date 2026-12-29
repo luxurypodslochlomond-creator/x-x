@@ -20,6 +20,30 @@ import { connectWork } from '@/components/roadrunner/workLinks';
 
 const KEY = 'roadrunner:book:v1';
 
+// ── THE BOOK ANNOUNCES ITSELF ────────────────────────────────────────────────
+// A ledger that only tells the room it was written in is a ledger a man has to walk around.
+// Every write here says so once, in this tab, to anything listening — the sheet, the trucks,
+// the readings, the digestion, the drawer. No polling and no timer: a phone in a pocket
+// costs nothing, and a lay-by with no signal behaves exactly as it does on a desk.
+const listeners = new Set();
+
+export const subscribeToBook = (fn) => {
+  listeners.add(fn);
+  return () => listeners.delete(fn);
+};
+
+export const announceBook = () => {
+  listeners.forEach((fn) => {
+    // A listener that throws must never stop the write that just happened, nor the other
+    // rooms waiting behind it. The book is already saved; this is only the telling.
+    try {
+      fn();
+    } catch {
+      /* Nothing to do. */
+    }
+  });
+};
+
 const blank = () => ({ invoices: [], revisions: [], jobs: [], vehicles: [], drivers: [] });
 
 const read = () => {
@@ -55,6 +79,7 @@ const read = () => {
 const write = (state) => {
   try {
     localStorage.setItem(KEY, JSON.stringify(state));
+    announceBook();
   } catch {
     // No room left on the device. The screen still works for this session; it is the one
     // honest failure this store has, and it is not silent on the way out.

@@ -5,6 +5,7 @@ import { RR } from '@/components/roadrunner/roadrunnerSurface';
 import { condensed, label } from '@/components/roadrunner/roadrunnerUi';
 import { PlateMark } from '@/components/roadrunner/RoadrunnerMarks';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
+import useBookSignal from '@/components/roadrunner/useBookSignal';
 import { book } from '@/components/roadrunner/bookStore';
 import ReadingsForm from '@/components/roadrunner/readings/ReadingsForm';
 import ReadingsVerdict from '@/components/roadrunner/readings/ReadingsVerdict';
@@ -57,6 +58,7 @@ export default function RoadrunnerReadings() {
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState('');
 
+  const bookVersion = useBookSignal();
   useEffect(() => {
     // Both come off the device, not a network: the book is read synchronously, so there is
     // nothing to await and nothing that can fail on a bad signal in a lay-by.
@@ -71,7 +73,7 @@ export default function RoadrunnerReadings() {
     const wagons = book.RoadrunnerVehicle.list({ sort: 'reg' });
     setVehicles(Array.isArray(wagons) ? wagons : wagons.items || []);
     setLoading(false);
-  }, []);
+  }, [bookVersion]);
 
   // ── WHAT THE PAGE ACTUALLY READS ────────────────────────────────────────────
   // One typed figure a day, and everything else worked out: the week and the fortnight are

@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import FleetJobs from '@/components/roadrunner/fleet/FleetJobs';
 import RoadrunnerPageHead from '@/components/roadrunner/RoadrunnerPageHead';
 import useNarrow from '@/components/roadrunner/useNarrow';
+import useBookSignal from '@/components/roadrunner/useBookSignal';
 import { RR } from '@/components/roadrunner/roadrunnerBrand';
 import { condensed, mono } from '@/components/roadrunner/roadrunnerUi';
 import { GateMark, WayMark } from '@/components/roadrunner/RoadrunnerMarks';
@@ -70,6 +71,7 @@ export default function RoadrunnerTrucks() {
     return () => { live = false; };
   }, []);
 
+  const bookVersion = useBookSignal();
   useEffect(() => {
     load();
     const params = new URLSearchParams(search);
@@ -78,7 +80,7 @@ export default function RoadrunnerTrucks() {
     setDraft(vehicle);
     setMan(driver);
     setMissingRecord(Boolean((params.get('vehicle') || params.get('driver')) && !vehicle && !driver));
-  }, [search]);
+  }, [search, bookVersion]);
 
   const closeRecord = () => {
     setDraft(null);

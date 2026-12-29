@@ -5,6 +5,7 @@ import { base44 } from '@/api/base44Client';
 import { ArchiveMark } from '@/components/roadrunner/RoadrunnerMarks';
 import ArchiveRecord from '@/components/roadrunner/ArchiveRecord';
 import RoadrunnerPageHead from '@/components/roadrunner/RoadrunnerPageHead';
+import useBookSignal from '@/components/roadrunner/useBookSignal';
 import BookBackup from '@/components/roadrunner/BookBackup';
 import CrossingLamps from '@/components/roadrunner/papers/CrossingLamps';
 import PapersWaiting from '@/components/roadrunner/papers/PapersWaiting';
@@ -47,6 +48,7 @@ export default function RoadrunnerArchive() {
     base44.auth.me().then((me) => setKeeper(me?.role === 'admin')).catch(() => setKeeper(false));
   }, []);
 
+  const bookVersion = useBookSignal();
   useEffect(() => {
     const load = async () => {
       setLoading(true);
@@ -58,7 +60,7 @@ export default function RoadrunnerArchive() {
       setRevisions(Array.isArray(rev) ? rev : rev.items || []);
     };
     load().finally(() => setLoading(false));
-  }, [reload]);
+  }, [reload, bookVersion]);
 
   const driverByJobNo = useMemo(() => {
     const map = new Map();

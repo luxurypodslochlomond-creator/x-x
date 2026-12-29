@@ -5,6 +5,7 @@ import { mono } from '@/components/roadrunner/roadrunnerUi';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import { digestBook } from '@/components/roadrunner/digestion/digestBook';
 import RoadrunnerPageHead from '@/components/roadrunner/RoadrunnerPageHead';
+import useBookSignal from '@/components/roadrunner/useBookSignal';
 import { WayMark } from '@/components/roadrunner/RoadrunnerMarks';
 import useNarrow from '@/components/roadrunner/useNarrow';
 import WindscreenAhead from '@/components/roadrunner/digestion/WindscreenAhead';
@@ -44,6 +45,7 @@ export default function RoadrunnerDigestion() {
   const [reading, setReading] = useState(null);
   const [behind, setBehind] = useState(null);
 
+  const bookVersion = useBookSignal();
   useEffect(() => {
     let active = true;
     (async () => {
@@ -78,7 +80,7 @@ export default function RoadrunnerDigestion() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [bookVersion]);
 
   const empty = reading && !reading.read.jobs && !reading.read.tickets;
 
