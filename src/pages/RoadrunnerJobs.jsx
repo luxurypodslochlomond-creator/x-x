@@ -11,6 +11,7 @@ import { nextJobNumber } from '@/components/roadrunner/jobs/jobTraffic';
 import JobSheetEditor from '@/components/roadrunner/jobs/JobSheetEditor';
 import TakeInJob from '@/components/roadrunner/jobs/TakeInJob';
 import VoiceNotes from '@/components/roadrunner/VoiceNotes';
+import { LoadMark } from '@/components/roadrunner/RoadrunnerMarks';
 
 // ── THE JOB SHEET ────────────────────────────────────────────────────────────
 // James sent a page of handwriting on 15 December: the columns he keeps by hand, and five
@@ -198,6 +199,7 @@ export default function RoadrunnerJobs() {
         ) : (
           <>
             <SheetHead
+              Mark={LoadMark}
               kicker={jobs.length ? t('{count} on the sheet', { count: jobs.length }) : t('the sheet')}
               title="jobs"
               line="Every job, its paperwork and progress."

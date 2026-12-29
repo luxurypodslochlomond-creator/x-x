@@ -1,3 +1,14 @@
+/* ── ONE VOICE FOR THE WHOLE PRODUCT ──────────────────────────────────────────
+   The record's global rule sets every heading in Helvetica, and only the front page
+   re-declared its own tokens — so every other Roadrunner room set its paragraphs in the
+   working sans and its titles in somebody else's, which is precisely the "why does the
+   font differ between pages" Brian asked about. The tokens are declared once here, on
+   the product's own wrapper, and every room inherits them. */
+[data-roadrunner] {
+  --font-heading: var(--font-roadrunner-work);
+  --font-body: var(--font-roadrunner-work);
+  --font-display: var(--font-roadrunner-work);
+}
 /* The painting does the expressive work. The controls are quiet, real controls. */
 .rrf-painted-shell { min-height: 100svh; background: rgb(var(--record-paper)); color: rgb(var(--record-ink)); color-scheme: light; }
 /* ── THE PALETTE TRAVELS WITH THE PAINTED PARTS, NOT WITH THE PAGE ────────────

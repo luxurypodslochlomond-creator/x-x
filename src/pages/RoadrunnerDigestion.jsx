@@ -5,7 +5,7 @@ import { mono } from '@/components/roadrunner/roadrunnerUi';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import { digestBook } from '@/components/roadrunner/digestion/digestBook';
 import RoadrunnerPageHead from '@/components/roadrunner/RoadrunnerPageHead';
-import { PlateMark } from '@/components/roadrunner/RoadrunnerMarks';
+import { WayMark } from '@/components/roadrunner/RoadrunnerMarks';
 import useNarrow from '@/components/roadrunner/useNarrow';
 import WindscreenAhead from '@/components/roadrunner/digestion/WindscreenAhead';
 import WindscreenMirrors from '@/components/roadrunner/digestion/WindscreenMirrors';
@@ -84,10 +84,10 @@ export default function RoadrunnerDigestion() {
     <div style={{ padding: narrow ? '20px 16px 28px' : '26px 18px 40px', color: 'rgb(var(--record-ink))' }}>
       <div style={{ maxWidth: 760, margin: '0 auto' }}>
         <RoadrunnerPageHead
-          Mark={PlateMark}
+          Mark={WayMark}
           tone="paper"
-          title="windscreen"
-          standfirst="Jobs, invoices, wagon dates and driving hours, read together. Every figure comes from your own records."
+          title="next"
+          standfirst="Jobs, invoices, wagon dates and driving hours, read together — what needs you first, and why. Every figure comes from your own records."
         />
 
         {!reading ? (

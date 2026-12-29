@@ -2,7 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { RR } from '@/components/roadrunner/roadrunnerSurface';
 import { condensed, mono } from './roadrunnerUi';
-import { ArchiveMark } from './RoadrunnerMarks';
+import { ArchiveMark, BookMark } from './RoadrunnerMarks';
+import RoadrunnerPageHead from '@/components/roadrunner/RoadrunnerPageHead';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
 // ── WHAT THIS PLACE IS ────────────────────────────────────────────────────────
@@ -27,15 +28,17 @@ export default function BookLead({ narrow }) {
   // seen a single figure, on the smallest screen in the yard. The rail above already
   // carries the archive, so the door here was a second door to the same room. It is one
   // line on a handset — what this is — and then it gets out of the way.
+  // ── THE SAME HEAD AS EVERY OTHER WORKING PAGE ────────────────────────────────
+  // The book introduced itself in a third size and a second face, so walking from the
+  // sheet into the book changed the type as well as the ground. It is the same head now,
+  // with its own door's mark, on the one page where the figures follow immediately.
   if (narrow) {
     return (
-      <header className="rrf-room-heading" style={{ display: 'flex', gap: 11, marginBottom: 18 }}>
-        <div aria-hidden style={{ width: 2, flexShrink: 0, background: RR.amber }} />
-        <div>
-          <h1 style={{ margin: 0 }}><span style={{ fontSize: 23, color: RR.bone }}>{t('invoices')}</span></h1>
-          <p className="rrf-room-standfirst" style={{ color: RR.dim }}>{t('every load you drove, priced — out as a pdf')}</p>
-        </div>
-      </header>
+      <RoadrunnerPageHead
+        Mark={BookMark}
+        title="invoices"
+        standfirst="every load you drove, priced — out as a pdf"
+      />
     );
   }
 

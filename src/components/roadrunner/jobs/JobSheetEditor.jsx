@@ -18,11 +18,8 @@ import { jobStage } from '@/components/roadrunner/jobs/jobTraffic';
 const FIELDS = [
   { key: 'customer', label: 'who it is for', hint: 'the customer on the paperwork' },
   // ── THE NAME, WHEN IT IS NOT YOURS ──────────────────────────────────────────
-  // One word, and it is the whole of what a book with more than one truck needed: the dash
-  // can then read each hand's work separately instead of adding three men's PODs into one
-  // alarming number. Left blank on a one-man book, which is most of them, and nothing about
-  // the sheet changes.
-  { key: 'driver', label: 'who is driving it', hint: 'leave it blank if it is only you' },
+  // Not in this list any more: the hand that drove it is chosen from the drivers already
+  // on the book (see below), so a job and a man are joined rather than spelled twice.
   { key: 'from', label: 'from', hint: 'collection' },
   { key: 'to', label: 'to', hint: 'delivery' },
   { key: 'via', label: 'via', hint: 'anywhere in between, or the route' },
@@ -46,9 +43,21 @@ export default function JobSheetEditor({ draft, onChange, onSave, onBack, onDele
   // Scania". Read from the book on this phone, so it works with no signal, and left blank on a
   // one-wagon book where it means nothing.
   const [wagons, setWagons] = useState([]);
+  // ── AND WHO DROVE IT, FROM THE SAME BOOK ────────────────────────────────────
+  // Brian, 29 December: "you sure jobs connected to fleet". The wagon was joined to the job;
+  // the man was still typed by hand, which meant two spellings for one driver and a fleet
+  // page that could not tell which jobs were his. He is chosen from the drivers already on
+  // the book now, and his name is copied onto the job so an old ticket still says who ran it.
+  const [drivers, setDrivers] = useState([]);
   useEffect(() => {
     setWagons(book.RoadrunnerVehicle.list({ sort: 'reg' }) || []);
+    setDrivers(book.RoadrunnerDriver.list({ sort: 'name' }) || []);
   }, []);
+
+  const chooseDriver = (id) => {
+    const man = drivers.find((item) => item.id === id);
+    onChange({ ...draft, driver_id: id || '', driver: man ? man.name || '' : '' });
+  };
 
   const chooseWagon = (id) => {
     const wagon = wagons.find((item) => item.id === id);
@@ -139,6 +148,31 @@ export default function JobSheetEditor({ draft, onChange, onSave, onBack, onDele
           ) : null}
         </label>
 
+        {/* ── THE HAND THAT DROVE IT ──────────────────────────────────────────────
+            Chosen from the drivers on the fleet page, so the job and the man are one
+            record instead of two spellings of a name. A name typed before this existed
+            still shows, and is kept until another is picked. */}
+        <label style={{ display: 'block' }}>
+          <span style={{ ...label, display: 'block', marginBottom: 5 }}>{t('who is driving it')}</span>
+          <select
+            value={draft.driver_id || ''}
+            onChange={(event) => chooseDriver(event.target.value)}
+            style={{ ...field, colorScheme: 'light' }}
+          >
+            <option value="">{draft.driver && !draft.driver_id ? draft.driver : t('not said — it is only me')}</option>
+            {drivers.map((man) => (
+              <option key={man.id} value={man.id}>
+                {man.name || t('a driver with no name')}
+              </option>
+            ))}
+          </select>
+          {drivers.length === 0 ? (
+            <span style={{ display: 'block', fontSize: 11.5, lineHeight: 1.5, color: RR.faint, marginTop: 5 }}>
+              <Link to="/roadrunner/trucks" style={{ color: RR.amber, textDecoration: 'underline' }}>{t('add a driver in wagons')}</Link>
+            </span>
+          ) : null}
+        </label>
+
         {/* ── THE REST WAITS UNTIL IT IS ASKED FOR ────────────────────────────────
             Brian, 20 December: a long form frightens a driver, and he is right. A man at the
             back of a trailer with one hand on the phone does not want seven boxes to write
@@ -162,7 +196,7 @@ export default function JobSheetEditor({ draft, onChange, onSave, onBack, onDele
             color: more ? RR.faint : RR.amber,
           }}
         >
-          {more ? `− ${t('hide the rest')}` : `+ ${t('anything else — who is driving, via, instructions, the date')}`}
+          {more ? `− ${t('hide the rest')}` : `+ ${t('anything else — via, instructions, the date')}`}
         </button>
 
         {more ? (

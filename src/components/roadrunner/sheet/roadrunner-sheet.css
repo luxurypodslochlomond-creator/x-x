@@ -60,7 +60,10 @@
    should meet is the name of the work, not a menu or a picture. */
 .rr-sheet-head { margin: 0 0 .85rem; }
 .rr-sheet-kicker { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .6rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: rgb(var(--record-ink) / .55); }
-.rr-sheet-title { margin: .3rem 0 0; font-size: clamp(2.7rem, 13vw, 3.4rem); font-weight: 700; line-height: .88; letter-spacing: -.055em; }
+.rr-sheet-title-row { display: flex; align-items: flex-end; gap: .6rem; margin-top: .3rem; }
+.rr-sheet-title { margin: 0; font-size: clamp(2.4rem, 11.5vw, 3.2rem); font-weight: 700; line-height: .9; letter-spacing: -.05em; color: rgb(var(--record-ink)); }
+/* The door's own cut mark beside the name of the work, at the weight it is drawn in. */
+.rr-sheet-mark { display: grid; place-items: center; flex: none; padding-bottom: .35rem; color: rgb(var(--record-red)); }
 .rr-sheet-line { margin: .8rem 0 0; font-size: .95rem; line-height: 1.5; color: rgb(var(--record-ink) / .7); max-width: 34ch; }
 
 /* ── THE ONE FLAT INK ON THE PAGE ────────────────────────────────────────────
