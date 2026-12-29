@@ -21,6 +21,7 @@
 //   seen. A newer version of a ticket already here is not replaced by an older one out of a
 //   file, because that is the exact fault this file exists to prevent.
 import { announceBook } from '@/components/roadrunner/bookStore';
+import { safetyCopy } from '@/components/roadrunner/safetyCopy';
 
 const KEY = 'roadrunner:book:v1';
 const WHAT = 'roadrunner handover';
@@ -238,4 +239,26 @@ export function mergeBook(incoming) {
     throw new Error('no room');
   }
   return added;
+}
+
+// ── PUTTING BACK THE COPY THE BOOK KEPT OF ITSELF ────────────────────────────
+// The daily copy taken by safetyCopy.js is handed through the same door as any other
+// hand-over, on purpose: it is sealed, it is checked, and it is merged rather than written
+// over. So a restore can put back a ticket a wrong tap deleted, and can never roll a newer
+// version of a ticket backwards — which is the fault this whole file exists to prevent.
+export async function restoreSafetyCopy() {
+  const copy = safetyCopy();
+  if (!copy) throw new Error('no copy on this phone yet');
+  const envelope = {
+    what: WHAT,
+    version: VERSION,
+    made_on: copy.on,
+    seal: await sealOf(copy.book),
+    book: copy.book,
+  };
+  const file = new File([JSON.stringify(envelope)], 'roadrunner-safety-copy.json', {
+    type: 'application/json',
+  });
+  const opened = await openHandover(file, '');
+  return mergeBook(opened.book);
 }

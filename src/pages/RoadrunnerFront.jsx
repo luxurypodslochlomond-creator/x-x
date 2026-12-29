@@ -2,6 +2,7 @@ import React from 'react';
 
 import FrontPlate from '@/components/roadrunner/front/FrontPlate';
 import FrontPainting from '@/components/roadrunner/front/FrontPainting';
+import SafetyLine from '@/components/roadrunner/front/SafetyLine';
 import AskTheYard from '@/components/roadrunner/AskTheYard';
 import DayLamps from '@/components/roadrunner/front/DayLamps';
 import RoadrunnerTruths from '@/components/roadrunner/RoadrunnerTruths';
@@ -24,6 +25,11 @@ export default function RoadrunnerFront() {
     <main className="rr-record-front">
       <FrontPainting />
       <FrontPlate />
+      {/* ── WHAT THE BOOK OWES HIM, SAID ON THE WAY IN ──
+          The copy it keeps of itself, the day it last did, and the one tap that takes a copy
+          off the phone. On the front door because it is the one thing a man must not have to
+          go looking for, and because a promise made at the bottom of a menu is not a promise. */}
+      <SafetyLine />
       <WorkRecord />
       <AskTheYard record />
       <RecordExtras />
@@ -40,6 +46,7 @@ export default function RoadrunnerFront() {
     <main>
       <FrontPainting />
       <FrontPlate />
+      <SafetyLine />
       <div className="rrf-painted-front" style={{ paddingTop: 14 }}>
         <AskTheYard />
         <DayLamps />

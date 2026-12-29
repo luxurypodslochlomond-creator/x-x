@@ -17,6 +17,7 @@
 // versions, the drawer — reads exactly what it read before. Only the shelf it sits on has
 // moved.
 import { connectWork } from '@/components/roadrunner/workLinks';
+import { keepSafetyCopy } from '@/components/roadrunner/safetyCopy';
 
 const KEY = 'roadrunner:book:v1';
 
@@ -79,6 +80,11 @@ const read = () => {
 const write = (state) => {
   try {
     localStorage.setItem(KEY, JSON.stringify(state));
+    // ── AND IT KEEPS A COPY OF ITSELF, ONCE A DAY ──
+    // The first write of a new day keeps the whole book as it stood beside it, so a ticket
+    // deleted by a wrong tap can be put back without a server. See safetyCopy.js for what
+    // this copy does and does not survive — it never leaves the phone.
+    keepSafetyCopy(state);
     announceBook();
   } catch {
     // No room left on the device. The screen still works for this session; it is the one
