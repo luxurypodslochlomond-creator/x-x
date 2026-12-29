@@ -375,7 +375,7 @@ export default function AdminRoadrunnerInvoices() {
             line goes above the figures, every time, including when the book is empty —
             a man should never have to work out what he is looking at from a nought. */}
         {/* ── THE SHEET COMES BEFORE THE MONEY ──
-            Sam Garner, 15 December: a job is written down and worked before it is ever priced.
+            James, 15 December: a job is written down and worked before it is ever priced.
             So the book points at the sheet from its own front, in the same plate the rest of
             the book uses, rather than the sheet hiding at an address nobody was told. */}
         {draft || loading ? null : (

@@ -1,5 +1,5 @@
 // ── THE READINGS, AND THE SUMS NOBODY SHOULD DO AT FOUR IN THE MORNING ───────
-// Sam's third note was tacho and maintenance. There is only one honest way to build that here:
+// James's third note was tacho and maintenance. There is only one honest way to build that here:
 // the book never measures the man. It has no tacho feed, no location, no tracker and no way of
 // knowing what he drove — it asks him for the numbers he already owns, and then does the
 // arithmetic he should not be doing at the wheel.

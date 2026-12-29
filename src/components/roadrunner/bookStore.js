@@ -137,7 +137,7 @@ export const bookRevisions = {
 };
 
 // ── THE JOB SHEET'S OWN SHELF ─────────────────────────────────────────────────
-// Sam Garner's page, 15 December: a job is written down before it is priced. So a job lives
+// James's page, 15 December: a job is written down before it is priced. So a job lives
 // here in its own right — its own number, its own run, its own three ticks — instead of only
 // existing because it was billed. An invoice can be made from the jobs that are finished.
 export const bookJobs = {

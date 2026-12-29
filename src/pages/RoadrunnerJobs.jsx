@@ -18,7 +18,7 @@ import TakeInJob from '@/components/roadrunner/jobs/TakeInJob';
 import VoiceNotes from '@/components/roadrunner/VoiceNotes';
 
 // ── THE JOB SHEET ────────────────────────────────────────────────────────────
-// Sam Garner sent a page of handwriting on 15 December: the columns he keeps by hand, and five
+// James sent a page of handwriting on 15 December: the columns he keeps by hand, and five
 // notes under them. The first two are built here, because they are the two that change what a
 // morning feels like: a job allocates its own number the moment it is written, and the list
 // carries a lamp so a man can see at a glance what is still owed a POD and what has been paid.

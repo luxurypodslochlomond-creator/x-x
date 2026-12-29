@@ -147,7 +147,7 @@ const words = [
   'that paper would not open', 'turn it', 'zoom', 'smaller',
   'open the original', 'load',
   // ── THE JOB SHEET ────────────────────────────────────────────────────────────
-  // Sam Garner's page, 15 December: a job with its own number and a lamp that says how far
+  // James's page, 15 December: a job with its own number and a lamp that says how far
   // along it is. His columns, in his order, so a sheet a man already reads is not rearranged.
   'the job sheet', 'every job accepted, and how far along it is', 'the sheet',
   'every job accepted, on one sheet, with its own number and a lamp that says how far along it is',
@@ -163,7 +163,7 @@ const words = [
   'custom requirements', 'what this customer always wants',
   'how far along', 'POD', 'invoice',
   // ── THE READINGS ─────────────────────────────────────────────────────────────
-  // Sam's third note. The book has no tacho feed and no tracker: the man types the numbers he
+  // James's third note. The book has no tacho feed and no tracker: the man types the numbers he
   // already owns and the book does the sums. Nothing here is measured, so nothing here is a
   // word about watching him.
   'the readings', 'the numbers', 'the wagon', 'over', 'left',
@@ -288,7 +288,7 @@ const words = [
   // Brian, 29 December: "and drivers bro". A driver is put on the book by name and given his
   // own dates, so the room that holds motors and men has to speak about a man in every tongue
   // the book does — a lamp he can read beside a word he cannot is no better than no lamp.
-  'wagons and drivers', 'the drivers', 'the fleet', 'put a driver on the book',
+  'wagons and drivers', 'the drivers', 'the fleet', 'put a driver on the book', 'type a name',
   'his name', 'his number', 'anything worth knowing', 'the dates that stop him',
   'driving licence', 'driver CPC', 'medical', 'tacho card',
   'no date', 'take this date off', 'take him off the book', 'a driver with no name',

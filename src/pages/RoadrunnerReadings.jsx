@@ -10,7 +10,7 @@ import ReadingsForm from '@/components/roadrunner/readings/ReadingsForm';
 import ReadingsVerdict from '@/components/roadrunner/readings/ReadingsVerdict';
 
 // ── THE READINGS ─────────────────────────────────────────────────────────────
-// Sam's third note, built the only way this book can build it: no tacho feed, no tracker, no
+// James's third note, built the only way this book can build it: no tacho feed, no tracker, no
 // location, no office. The man types the three figures off his own tacho and the two dates off
 // his own wagon, and the book does the sums he should not be doing at the wheel — which of the
 // three limits is tightest, what will stop the wagon first, and which jobs on the sheet would be

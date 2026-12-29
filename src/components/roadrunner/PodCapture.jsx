@@ -6,7 +6,7 @@ import SignButton from '@/components/roadrunner/SignButton';
 import { savePod, getPod, deletePod, shrinkPhoto } from '@/components/roadrunner/podStore';
 
 // ── THE POD, AS A PICTURE ON THE PHONE ───────────────────────────────────────
-// Sam Garner's fourth note, 15 December: "the best way for a driver to send a POD in". The
+// James's fourth note, 15 December: "the best way for a driver to send a POD in". The
 // best way is that he does not send it. He stands at the back of the trailer, takes one
 // picture of the signed sheet, and it is done: the job's lamp goes green, and the photograph
 // sits on the phone beside the book it belongs to.

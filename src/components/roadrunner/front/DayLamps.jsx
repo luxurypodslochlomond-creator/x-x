@@ -6,7 +6,7 @@ import { condensed, mono } from '@/components/roadrunner/roadrunnerUi';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
 // ── THREE LAMPS, AND EVERY ONE OF THEM IS HIS OWN ─────────────────────────────
-// Sam's page of handwriting, 15 December, had three ticks at the end of every line: POD
+// James's page of handwriting, 15 December, had three ticks at the end of every line: POD
 // RETURNED · INVOICE SENT · INVOICE PAID. James's note the same day was the other half — the
 // dates that stop a wagon earning. Between them they describe the only three things that
 // actually hold a haulier's money up, and every one of them is a queue, not a chart:

@@ -217,7 +217,7 @@ const RoadrunnerCrossingPage = React.lazy(() => import('./pages/RoadrunnerCrossi
 // The page a driver writes: what the job actually costs him, in his own words. Its own
 // open address, because it gets sent to men who have never heard of any of this.
 const RoadrunnerWordPage = React.lazy(() => import('./pages/RoadrunnerWord'));
-// The job sheet: Sam Garner's page of handwriting, 15 December — a job with its own number and
+// The job sheet: James's page of handwriting, 15 December — a job with its own number and
 // a lamp that says how far along it is, before it is ever priced.
 const RoadrunnerJobsPage = React.lazy(() => import('./pages/RoadrunnerJobs'));
 // ── THE MOTORS THEMSELVES ──
@@ -225,7 +225,7 @@ const RoadrunnerJobsPage = React.lazy(() => import('./pages/RoadrunnerJobs'));
 // compliance papers — called by the man who owns the trucks the chassis everything grows from.
 // A wagon is not a load, so it has a room of its own rather than a corner of the sheet.
 const RoadrunnerTrucksPage = React.lazy(() => import('./pages/RoadrunnerTrucks'));
-// The readings: Sam's third note, built with no feed and no tracker — the driver types the
+// The readings: James's third note, built with no feed and no tracker — the driver types the
 // numbers he owns and the book does the sums.
 const RoadrunnerReadingsPage = React.lazy(() => import('./pages/RoadrunnerReadings'));
 // ── THE DIGESTION ──
@@ -915,7 +915,7 @@ const AuthenticatedApp = () => {
       <Route path="/roadrunner" element={<RoadrunnerShell current="front"><RoadrunnerFrontPage /></RoadrunnerShell>} />
       <Route path="/roadrunner/what-it-costs" element={<RoadrunnerShell current="word"><RoadrunnerWordPage /></RoadrunnerShell>} />
       {/* ── THE SHEET, IN THE BOOK'S OWN ROOM ────────────────────────────────────
-          Sam's jobs are written before they are priced, so the sheet is a second room of the
+          James's jobs are written before they are priced, so the sheet is a second room of the
           book rather than a sixth door on the rail: it wears the book's dark cab and lights
           the book's door, and the book points at it. Five doors still fit a handset. */}
       <Route path="/roadrunner/jobs" element={<RoadrunnerShell current="jobs"><RoadrunnerJobsPage /></RoadrunnerShell>} />

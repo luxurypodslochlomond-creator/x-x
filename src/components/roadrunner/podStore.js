@@ -1,5 +1,5 @@
 // ── THE PICTURE OF THE POD, KEPT ON THE PHONE ─────────────────────────────────
-// Sam Garner's fourth note, 15 December: "the best way for a driver to send a POD in". The
+// James's fourth note, 15 December: "the best way for a driver to send a POD in". The
 // honest answer is that he should not have to send it anywhere. A proof of delivery is a
 // photograph of a signature at a gate; the moment it is uploaded it is a copy of somebody
 // else's signature sitting on a server, and the driver has gained nothing but a thing that can

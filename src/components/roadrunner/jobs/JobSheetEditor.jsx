@@ -189,7 +189,7 @@ export default function JobSheetEditor({ draft, onChange, onSave, onBack, onDele
         </div>
 
         {/* ── THE POD, PHOTOGRAPHED WHERE IT IS SIGNED ──
-            Sam's fourth note. One picture at the back of the trailer, kept on the phone, and
+            James's fourth note. One picture at the back of the trailer, kept on the phone, and
             the job's lamp ticks itself because the POD arriving is the tick. Nothing is sent
             anywhere — see podStore.js for what that costs and why it is still the right way
             round for a man's own paperwork. */}

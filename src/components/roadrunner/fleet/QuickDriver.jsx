@@ -33,7 +33,7 @@ export default function QuickDriver({ onPut }) {
           value={name}
           onChange={(event) => setName(event.target.value)}
           onKeyDown={(event) => { if (event.key === 'Enter') put(); }}
-          placeholder={t('Sam Garner')}
+          placeholder={t('type a name')}
           aria-label={t('the driver')}
           autoComplete="off"
           style={{
