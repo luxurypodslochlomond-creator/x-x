@@ -1,0 +1,236 @@
+/* ── THE BINNACLE ────────────────────────────────────────────────────────────
+   A Scania's instrument cluster, drawn as a technical plate on the book's own paper.
+
+   It is not a picture of a dashboard. Every needle is a true figure off this handset, so the
+   drawing earns its place by being readable rather than by being handsome: ink line on bone,
+   one red band at the end of each sweep, one red needle, and the number said in words under
+   it. No glow, no chrome, no gradient, nothing that moves on its own.
+
+   Kept in the same inks as the rest of the product because the shell stands every page on the
+   record's paper. A cluster in the dark cab's cream was the fault that made the windscreen
+   room look empty on a desk, and it is not being repeated here. */
+
+.rrb {
+  padding: 0 0 6px;
+}
+
+.rrb-plate {
+  position: relative;
+  padding: 14px 12px 12px;
+  border: 1px solid rgb(var(--record-ink) / .14);
+  border-radius: 4px;
+  background: rgb(var(--record-bone));
+}
+
+.rrb-cluster {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ── ONE DIAL ── */
+.rrb-dial {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rrb-dial-face {
+  display: block;
+  width: 100%;
+  max-width: 128px;
+  height: auto;
+}
+
+.rrb-bezel {
+  fill: none;
+  stroke: rgb(var(--record-ink) / .28);
+  stroke-width: 1.4;
+}
+
+.rrb-ground {
+  fill: rgb(var(--record-paper));
+  stroke: rgb(var(--record-ink) / .1);
+  stroke-width: 1;
+}
+
+.rrb-track {
+  fill: none;
+  stroke: rgb(var(--record-ink) / .18);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.rrb-band {
+  fill: none;
+  stroke: rgb(var(--record-red) / .8);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.rrb-tick {
+  stroke: rgb(var(--record-ink) / .34);
+  stroke-width: 1;
+}
+
+.rrb-tick.is-major {
+  stroke: rgb(var(--record-ink) / .6);
+  stroke-width: 1.6;
+}
+
+.rrb-needle {
+  stroke: rgb(var(--record-red));
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.rrb-hub {
+  fill: rgb(var(--record-ink));
+}
+
+.rrb-hub-pin {
+  fill: rgb(var(--record-paper));
+}
+
+/* The number said in words, so nothing depends on reading a gauge. */
+.rrb-dial-figure {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: rgb(var(--record-ink));
+  font-variant-numeric: tabular-nums;
+}
+
+.rrb-dial[data-tone="red"] .rrb-dial-figure { color: rgb(var(--record-red)); }
+.rrb-dial[data-tone="amber"] .rrb-dial-figure { color: rgb(var(--record-ochre)); }
+
+.rrb-dial-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 8px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.4;
+  color: rgb(var(--record-muted));
+  max-width: 15ch;
+}
+
+/* ── BETWEEN THE DIALS: THE BADGE AND THE COUNTER ── */
+.rrb-centre {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding-bottom: 6px;
+}
+
+/* The V8 plate, as it is on the grille: two letters, the litres under them, and a rule that
+   is not decoration — it is the edge of the plate. Tapping it plays the motor, which is what
+   a man does with a badge. */
+.rrb-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 5px 9px 4px;
+  border: 1px solid rgb(var(--record-ink) / .5);
+  border-radius: 2px;
+  background: transparent;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.rrb-badge-v {
+  font-family: "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: rgb(var(--record-ink));
+}
+
+.rrb-badge-16 {
+  margin-top: 1px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 8px;
+  letter-spacing: 0.22em;
+  color: rgb(var(--record-muted));
+}
+
+.rrb-badge:active { opacity: .7; }
+
+/* The odometer: what the work has actually paid, in the same fixed-width figures a mileage
+   counter uses. It is the one figure on this plate that is good news, so it is printed
+   quietly rather than lit. */
+.rrb-odo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+
+.rrb-odo-figure {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: rgb(var(--record-botanical));
+  font-variant-numeric: tabular-nums;
+}
+
+.rrb-odo-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 7.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(var(--record-muted));
+}
+
+/* ── UNDER THE GLASS: THE NEXT DATE ── */
+.rrb-next {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin-top: 11px;
+  padding-top: 9px;
+  border-top: 1px solid rgb(var(--record-ink) / .14);
+  text-decoration: none;
+}
+
+.rrb-next-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: rgb(var(--record-ink));
+}
+
+.rrb-next-when {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgb(var(--record-muted));
+}
+
+.rrb-next[data-tone="now"] .rrb-next-when { color: rgb(var(--record-red)); }
+.rrb-next[data-tone="soon"] .rrb-next-when { color: rgb(var(--record-ochre)); }
+
+.rrb-error {
+  margin: 8px 0 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: rgb(var(--record-red));
+}
+
+@media (min-width: 640px) {
+  .rrb-plate { padding: 18px 18px 15px; }
+  .rrb-cluster { gap: 14px; }
+  .rrb-dial-figure { font-size: 17px; }
+  .rrb-badge-v { font-size: 23px; }
+  .rrb-odo-figure { font-size: 13px; }
+}

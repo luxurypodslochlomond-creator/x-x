@@ -277,6 +277,13 @@ const words = [
   'Roadrunner navigation', 'about Roadrunner', 'terms',
   'jobs', 'invoices', 'wagons', 'windscreen',
   'all your jobs', 'draft, sent, paid', 'tests and dates', 'what’s ahead',
+  // ── THE BINNACLE, ON THE YARD ───────────────────────────────────────────────
+  // The cluster a man opens the product on. Every dial on it is a figure off his own book,
+  // so the words under the needles have to be right in every tongue the book speaks — a
+  // needle he can read and a label he cannot is worse than no dial at all.
+  'the binnacle', 'paid in', 'hours not filled in', 'nothing out and not in',
+  'left today', 'left this week', 'left this fortnight',
+  'over today', 'over this week', 'over this fortnight',
   'Every job, its paperwork and progress.', 'no jobs yet',
   'Add a job, or import one sent from another device.', 'import a job',
   'Jobs, invoices, wagon dates and driving hours, read together. Every figure comes from your own records.',
