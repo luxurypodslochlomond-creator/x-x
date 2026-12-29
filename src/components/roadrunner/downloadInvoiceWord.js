@@ -118,6 +118,9 @@ export default async function downloadInvoiceWord(invoice) {
         ['to', job.to],
         ['via', job.via],
         ['wagon', job.vehicle_reg],
+        // The other half of the load. A customer querying which trailer carried what is
+        // answered off the invoice rather than off a phone that may be in a different cab.
+        ['trailer', job.trailer_reg],
         ['driver', job.driver],
         ['accepted', job.date_accepted ? dateOf(job.date_accepted) : ''],
         ['instructions', job.special_instructions],

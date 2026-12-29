@@ -3,6 +3,8 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import SheetHead from '@/components/roadrunner/sheet/SheetHead';
 import SheetDocket from '@/components/roadrunner/sheet/SheetDocket';
 import SheetBlock from '@/components/roadrunner/sheet/SheetBlock';
+import SheetCut, { cutJobs } from '@/components/roadrunner/sheet/SheetCut';
+import BookSafety from '@/components/roadrunner/BookSafety';
 import { invoiceByJob } from '@/components/roadrunner/sheet/whatsBlocking';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import { book } from '@/components/roadrunner/bookStore';
@@ -49,6 +51,8 @@ export default function RoadrunnerJobs() {
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState('');
   const [confirming, setConfirming] = useState(false);
+  // Which motor or trailer the sheet is being read through. 'all' is the sheet as it was.
+  const [cut, setCut] = useState('all');
   // The other shelves on the same phone: the tickets that bill the work, the wagons and the
   // men. Read here so the sheet can join a job to all three without anything being typed
   // twice — see whatsBlocking.js for what the join is and is not allowed to say.
@@ -176,6 +180,11 @@ export default function RoadrunnerJobs() {
   // join between the sheet and the book, and it needs nothing typed twice.
   const carried = invoiceByJob(shelves.invoices, jobs);
 
+  // A cut can outlive the job that made it — a wagon sold, a job taken off the sheet — and the
+  // sheet then shows everything again rather than an empty page with a word still lit up on it.
+  const shown = cutJobs(jobs, cut);
+  const reading = shown.length || cut === 'all' ? shown : jobs;
+
   return (
     <div className="rr-sheet">
       <div className="rr-sheet-inner">
@@ -262,15 +271,27 @@ export default function RoadrunnerJobs() {
                   onOpen={open}
                 />
 
+                <BookSafety records={jobs.length} />
+
                 {jobs.length ? (
                   <>
+                    {/* ── THE SHEET, CUT BY WHAT RAN IT ────────────────────────
+                        Only the reading of the sheet is cut. The queue above it stays whole,
+                        because a filter that can hide a blocked POD is a filter that loses a
+                        man his money. */}
+                    <SheetCut jobs={jobs} value={cut} onChange={setCut} />
+
                     <div className="rr-sheet-sub">
-                      <span>{t('the sheet')}</span>
-                      <span>{jobs.length}</span>
+                      <span>
+                        {cut === 'all'
+                          ? t('the sheet')
+                          : t('on {reg}', { reg: cut.split(':').slice(1).join(':') })}
+                      </span>
+                      <span>{reading.length}</span>
                     </div>
 
                     <div className="rr-dockets">
-                      {jobs.map((job) => (
+                      {reading.map((job) => (
                         <SheetDocket
                           key={job.id}
                           job={job}

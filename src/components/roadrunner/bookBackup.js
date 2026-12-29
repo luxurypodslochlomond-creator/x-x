@@ -25,6 +25,19 @@ const WHAT = 'roadrunner handover';
 const VERSION = 2;
 const ROUNDS = 210000;
 
+// ── WHEN A COPY WAS LAST TAKEN ──────────────────────────────────────────────
+// A file in a phone's downloads folder is only a copy if somebody knows when they last made
+// one. This is that note, and nothing else: a date, kept beside the book, read by the sheet so
+// it can say in plain words that the record has never left the handset.
+const COPY_KEY = 'roadrunner:book:lastcopy';
+export const lastCopy = () => {
+  try {
+    return localStorage.getItem(COPY_KEY) || '';
+  } catch {
+    return '';
+  }
+};
+
 const text = (value) => new TextEncoder().encode(value);
 const hex = (buffer) =>
   Array.from(new Uint8Array(buffer))
@@ -127,6 +140,13 @@ export async function handOverBook({ passphrase = '' } = {}) {
   a.download = `roadrunner-handover-${new Date().toISOString().slice(0, 10)}.json`;
   a.click();
   URL.revokeObjectURL(url);
+  // The copy itself is what matters; this is only the note that it happened, so the sheet can
+  // stop saying it never has. If the browser refuses to keep the note, the file still went.
+  try {
+    localStorage.setItem(COPY_KEY, new Date().toISOString());
+  } catch {
+    /* Nothing to do: the hand-over succeeded, which is the part that counts. */
+  }
   return { counts, seal, encrypted };
 }
 
