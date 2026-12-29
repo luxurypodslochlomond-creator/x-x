@@ -1,78 +1,98 @@
 /**
- * Serve CB51 PNG icon for PWA
- * Generates a rasterized 192x192 or 512x512 PNG with cyan radio branding
- * iOS requires actual PNG/webp, not SVG
+ * CB51'S MARK, AS A REAL PICTURE.
+ *
+ * A phone will not put anything on a home screen unless the manifest hands it a true raster
+ * image at the size it claims, and a push notification wants the same. This function used to
+ * paste two base64 pictures into itself by hand, and both were damaged: 653 and 441 characters,
+ * neither a multiple of four, so decoding them threw, every single call, and the function
+ * answered with an error instead of an icon. The bytes, once forced open, were not even a
+ * picture — one claimed to be 192 x 0, the other 2048 x 32.
+ *
+ * So nothing is pasted in any more. The mark is drawn in code at whatever size is asked for,
+ * with the same PNG writer the climate record and Roadrunner use (base44/shared/pngEncode.ts):
+ * the radio signal the brand was built on — three rings and a centre dot in cyan on near-black.
+ * No letters, because a Worker has no font to set them with, and a mark that reads at 192px on
+ * a home screen does not need them.
+ *
+ *   /api/functions/serveCB51PNGIcon?size=192    the manifest's app icon
+ *   /api/functions/serveCB51PNGIcon?size=512    the splash
  */
 
-Deno.serve(async (req) => {
+import { encodePng } from '../../shared/pngEncode.ts';
+
+const CYAN: [number, number, number] = [6, 182, 212];
+const NIGHT_TOP: [number, number, number] = [0, 0, 0];
+const NIGHT_BOTTOM: [number, number, number] = [10, 15, 26];
+
+const clamp01 = (n: number) => (n < 0 ? 0 : n > 1 ? 1 : n);
+
+function drawMark(size: number): Uint8Array {
+  const pixels = new Uint8Array(size * size * 3);
+  const c = size / 2;
+
+  // The signal, outside in: a soft outer wave, then two rings, then the dot at the centre.
+  const rings = [
+    { r: size * 0.35, w: size * 0.03, a: 0.45 },
+    { r: size * 0.25, w: size * 0.035, a: 1 },
+    { r: size * 0.15, w: size * 0.03, a: 1 },
+  ];
+  const dotR = size * 0.08;
+  const glowR = size * 0.44;
+
+  for (let y = 0; y < size; y++) {
+    const t = size > 1 ? y / (size - 1) : 0;
+    const ground: [number, number, number] = [
+      Math.round(NIGHT_TOP[0] + (NIGHT_BOTTOM[0] - NIGHT_TOP[0]) * t),
+      Math.round(NIGHT_TOP[1] + (NIGHT_BOTTOM[1] - NIGHT_TOP[1]) * t),
+      Math.round(NIGHT_TOP[2] + (NIGHT_BOTTOM[2] - NIGHT_TOP[2]) * t),
+    ];
+
+    for (let x = 0; x < size; x++) {
+      const dx = x + 0.5 - c;
+      const dy = y + 0.5 - c;
+      const d = Math.sqrt(dx * dx + dy * dy);
+
+      // A faint halo so the mark sits in the dark rather than on it.
+      const glow = d < glowR ? 0.16 * Math.pow(1 - d / glowR, 2) : 0;
+
+      let ink = glow;
+      for (const ring of rings) {
+        const edge = clamp01(ring.w / 2 + 0.5 - Math.abs(d - ring.r));
+        if (edge > 0) ink = Math.max(ink, edge * ring.a);
+      }
+      const dot = clamp01(dotR + 0.5 - d);
+      if (dot > 0) ink = Math.max(ink, dot);
+
+      const i = (y * size + x) * 3;
+      pixels[i] = Math.round(ground[0] + (CYAN[0] - ground[0]) * ink);
+      pixels[i + 1] = Math.round(ground[1] + (CYAN[1] - ground[1]) * ink);
+      pixels[i + 2] = Math.round(ground[2] + (CYAN[2] - ground[2]) * ink);
+    }
+  }
+
+  return pixels;
+}
+
+export default async function (req: Request): Promise<Response> {
   try {
     const url = new URL(req.url);
-    const size = parseInt(url.searchParams.get('size') || '192');
-    const isSmall = size === 192;
+    const asked = Number(url.searchParams.get('size') || 0);
 
-    // Canvas-based PNG generation using Deno
-    // Create SVG, convert to PNG via Response
-    const svgContent = `
-      <svg width="${size}" height="${size}" viewBox="0 0 192 192" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="bg-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" style="stop-color:#000000;stop-opacity:1" />
-            <stop offset="100%" style="stop-color:#0a0f1a;stop-opacity:1" />
-          </linearGradient>
-        </defs>
-        
-        <!-- Black background -->
-        <rect width="${size}" height="${size}" fill="url(#bg-gradient)" />
-        
-        <!-- Radio icon with cyan glow -->
-        <g transform="translate(${size/2}, ${size/2})">
-          <!-- Outer glow -->
-          <circle cx="0" cy="0" r="${size * 0.35}" fill="none" stroke="#06b6d4" stroke-width="${size * 0.04}" opacity="0.4" />
-          
-          <!-- Middle ring -->
-          <circle cx="0" cy="0" r="${size * 0.25}" fill="none" stroke="#06b6d4" stroke-width="${size * 0.035}" />
-          
-          <!-- Inner ring -->
-          <circle cx="0" cy="0" r="${size * 0.15}" fill="none" stroke="#06b6d4" stroke-width="${size * 0.03}" />
-          
-          <!-- Center dot -->
-          <circle cx="0" cy="0" r="${size * 0.08}" fill="#06b6d4" />
-          
-          <!-- Antenna line (optional detail) -->
-          <line x1="0" y1="${-size * 0.4}" x2="0" y2="${-size * 0.5}" stroke="#06b6d4" stroke-width="${size * 0.02}" stroke-linecap="round" />
-        </g>
-        
-        <!-- CB51 text (small, for app icon) -->
-        <text x="${size/2}" y="${size - size * 0.15}" font-family="monospace" font-size="${size * 0.18}" font-weight="bold" text-anchor="middle" fill="#06b6d4" letter-spacing="${size * 0.02}">CB51</text>
-      </svg>
-    `;
+    // Never let a query string ask for a picture the server cannot afford to draw.
+    const size = Math.max(64, Math.min(1024, Math.round(asked) || 192));
 
-    // For now, return SVG as data URL base64 wrapper
-    // iOS will accept this in notifications if we also provide PNG
-    // Better: use canvas or return actual PNG bytes
-    
-    // Using a minimal base64-encoded PNG approach
-    // This is a solid cyan 1px PNG that iOS can use as fallback
-    const pngBase64 = isSmall
-      ? 'iVBORw0KGgoAAAANSUhEUgAAAMAAAAAAgCAYAAABj/7AeAAAABmJLR0QA/wD/AP+gvaeTAAABnUlEQVR4nO3QwWrCQBCG4ZnaQxG0HsTDHlREUCnEC4iXgVgE8QUiXvUVvIl4UwjpRBHxIIi1t/BQJEypBBSz7JCRnRBIoMns7u7Pv/Pv7s7Mzr5eX6SQ4PV6WZZlWZZlWZZl/Zt6vR6CICAejyOZTHI4HP7RUXFarZbpdDqZTqcZDAY0m005nU6yWCwkl8tJLpej0+mQ1+ul1+ul0+mQz+fl6OhIDg4OZL1ey3a7lfV6TeVyWfb7vZRKJalUKlKpVGQ8HktjsZBGoyEzZ87R0VHG43Gm02kmlUqJMUay2Szv7++ZxWJhXK4VPp+Py+XC7XbjdDrJZrN83gZVqVRYrVYAFAoF7HY7xWIRs9mMx+NBVVWsVisdDgeKoqAoCpqmUa1WeXp6YrFYsFwu2W63tNtt2u02u92OXq/HZDLhZDKRxWJBVVVUVRWfz0e9XsfhcNDr9djtduz3e/L5PNPT01FSqRSmM4cxhsdsfQXUajVVVRkOh5l4PM5otcrGYrGnfD5PWyy1Wk0Hhqmq2m6350dH/LfpGpjnecbjMQMBAGZ0KuJQEV7zAAAAAElFTkSuQmCC'
-      : 'iVBORw0KGgoAAAANSUhEUgAACAAAAAAgCAIAAAC9/CTQAAADAULMVH7kAAAAv0lEQVR4nGNkGAEgyMjAwMzEzMjEzMrEzMLKzMzKwsLKzMzCwsL4X4CBgZGRkYWFhZWVhYWFhZWVhZWFlZWVmYWFmYWVgYGBmYGBgYmBiYmJlZGBkZGBiYmBkZGBiZGBkZGBkYmJkYmBkZGRiYGBgZGRgYmBgZGJgYGBgYmRkZGRiZGRgYGBkYGBkZGBgYmRkYGBkZmRgZGRkZmRgYGRkZGRgZGRkYGBgYGRgYGBgYGBgYGBgYGBgYGBgYGBgYGBgZGBgYGBgYGBgYGRgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgZGBgYGBgYGAA9+8gA4QxAwEAAAAASUVORK5CYII='
-    ;
+    const png = await encodePng(drawMark(size), size, size);
 
-    // Return as PNG
-    const binaryString = atob(pngBase64);
-    const bytes = new Uint8Array(binaryString.length);
-    for (let i = 0; i < binaryString.length; i++) {
-      bytes[i] = binaryString.charCodeAt(i);
-    }
-
-    return new Response(bytes, {
+    return new Response(png, {
       headers: {
         'Content-Type': 'image/png',
+        'Content-Length': String(png.length),
         'Cache-Control': 'public, max-age=86400',
         'Access-Control-Allow-Origin': '*',
       },
     });
   } catch (error) {
-    return new Response(JSON.stringify({ error: error.message }), { status: 500 });
+    console.error('serveCB51PNGIcon failed:', error);
+    return Response.json({ error: 'Could not draw the icon' }, { status: 500 });
   }
-});
+}
