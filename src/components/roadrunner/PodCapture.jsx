@@ -4,6 +4,7 @@ import { label, mono } from '@/components/roadrunner/roadrunnerUi';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import SignButton from '@/components/roadrunner/SignButton';
 import { savePod, getPod, deletePod } from '@/components/roadrunner/podStore';
+import { pictureFaults, jobPaperFaults } from '@/components/roadrunner/pod/pictureChecks';
 
 // ── THE POD, AS A PICTURE ON THE PHONE ───────────────────────────────────────
 // James's fourth note, 15 December: "the best way for a driver to send a POD in". The
@@ -19,12 +20,14 @@ import { savePod, getPod, deletePod } from '@/components/roadrunner/podStore';
 // Taking the picture ticks "POD returned" on the job, because that is what has happened. Taking
 // it off unticks it, because a lamp that says POD is in when the POD is not there is worse
 // than no lamp at all.
-export default function PodCapture({ jobId, pod, onCaptured, onCleared }) {
+export default function PodCapture({ jobId, job, pod, onCaptured, onCleared }) {
   const { t } = useRoadrunnerLanguage();
   const inputRef = useRef(null);
   const [thumb, setThumb] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  // What was wrong with the picture, measured on this phone the moment it was taken.
+  const [faults, setFaults] = useState([]);
 
   // The photograph is read back out of the device's own store when the sheet opens, so a job
   // photographed in a yard opens with its POD on it a month later, with no signal and no fetch.
@@ -56,6 +59,10 @@ export default function PodCapture({ jobId, pod, onCaptured, onCleared }) {
       const saved_at = new Date().toISOString();
       await savePod(jobId, file, { name: file.name || 'POD', saved_at, original: true });
       await onCaptured({ saved_at, name: file.name || 'POD', bytes: file.size, original: true });
+      // Kept first, measured second. Nothing is thrown away because it scored badly — a
+      // photograph taken at a gate is the only copy there is. He is told, and can take
+      // another while he is still standing there.
+      setFaults(await pictureFaults(file).catch(() => []));
     } catch (failure) {
       setError(t(failure.message || 'That picture could not be kept. Try again, or take it with the camera.'));
     } finally {
@@ -77,6 +84,10 @@ export default function PodCapture({ jobId, pod, onCaptured, onCleared }) {
       setBusy(false);
     }
   };
+
+  // The photograph's faults and the load's own faults, in one list: what is missing from the
+  // paper, and what is missing from the load the paper has to name.
+  const notes = [...faults, ...jobPaperFaults(job)];
 
   return (
     <div>
@@ -102,6 +113,17 @@ export default function PodCapture({ jobId, pod, onCaptured, onCleared }) {
                 background: '#000',
               }}
             />
+          ) : null}
+
+          {notes.length ? (
+            <div role="status" style={{ marginTop: 10, borderLeft: `2px solid ${RR.amber}`, paddingLeft: 9 }}>
+              <div style={{ fontFamily: mono, fontSize: 9, letterSpacing: '0.14em', textTransform: 'uppercase', color: RR.amberDim, marginBottom: 5 }}>
+                {t('check this before you leave')}
+              </div>
+              {notes.map((note) => (
+                <div key={note} style={{ fontSize: 12.5, lineHeight: 1.55, color: RR.bone }}>· {t(note)}</div>
+              ))}
+            </div>
           ) : null}
 
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: thumb ? 10 : 0 }}>

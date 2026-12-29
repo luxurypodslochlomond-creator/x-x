@@ -239,6 +239,7 @@ export default function JobSheetEditor({ draft, onChange, onSave, onBack, onDele
           round for a man's own paperwork. */}
       <PodCapture
         jobId={draft.id}
+        job={draft}
         pod={draft.pod}
         onCaptured={async (pod) => {
           const next = { ...draft, pod, pod_returned: true };
