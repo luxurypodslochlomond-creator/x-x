@@ -46,7 +46,31 @@ import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguag
 // before — an earlier pass put car-style wheels on a tractor unit and a driver spotted it in
 // one look, which is the sort of detail that makes the whole book look like it was drawn by
 // somebody who has never been near a yard. A wheel is the first thing a man checks.
-const ART = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/53cadbd0f0021e0cf8ee730ec353f0c3_generated_image.png';
+// ── THE FOURTH PASS: THE BAR AND THE HAT ────────────────────────────────────
+// Brian, 29 December: "the bull bar on the painting you sure custom coolasfuck cowboy style bro
+// zero bullshit and bro why driver not seen with real coolasfuck cowboy hat... dont need
+// passenger you sure cabin coolasfuck as well".
+//
+// Two real faults, and he was right about both. The bar on the last pass was a heavy black
+// factory-looking bar laid across the grille — the sort of thing that comes in a box with a
+// part number. A custom bar is not a bigger version of a bought one: it is tube steel, welded
+// by one man, raked forward, with gusseted wings wrapping the lamps and the spots bolted to the
+// top rail, and the leading edges stone-chipped because it has actually been out there. So the
+// bar is now the outback road-train fabrication — which is the only honest kind of cowboy in
+// haulage. A cowboy hat on a European tramper is a costume; a road-train bull bar is a
+// trade. He asked for the hat anyway, and he gets a real one: worn felt, flat wide brim,
+// creased cattleman crown, leather band, sitting properly on a bearded man's head — not a
+// novelty ten-gallon. One man, alone, hand on the wheel. No passenger: the second seat is
+// empty, which is what a cab at two in the morning actually is.
+//
+// The cab stays lit signal red — it was the one thing on the last pass nobody argued with —
+// and every lamp still burns amber, because amber is the book's own ink.
+//
+// ONE THING TO CHECK WITH A DRIVER'S EYE, and it is written here rather than promised: the
+// wheels. The last pass had the bespoke deep-dish forged truck wheels and a man noticed the
+// car-style ones in a single look before that. A repaint risks them. A wheel is the first
+// thing a man checks, so it gets checked by him and not by me.
+const ART = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/47932cb48bfeb9f8d65880d059899a0f_generated_image.png';
 
 export default function FrontPainting() {
   const { t } = useRoadrunnerLanguage();
@@ -56,7 +80,7 @@ export default function FrontPainting() {
       src={ART}
       number="RR 003"
       medium="night study"
-      alt={t('A night study: a flat-fronted unit coupled to a tall trailer on an empty motorway, every lamp on it burning amber, the cab lit signal red with the driver a dark shape behind the glass, the wet road returning amber and red, bespoke deep-dish forged alloy wheels beneath it.')}
+      alt={t('A night study: a flat-fronted unit coupled to a tall trailer on an empty motorway, a hand-fabricated welded steel bull bar across the front with four amber spots bolted to its top rail, every other lamp on the machine burning amber, the cab lit signal red with one man alone behind the glass in a worn felt cowboy hat, the wet road returning amber and red.')}
     />
   );
 }
