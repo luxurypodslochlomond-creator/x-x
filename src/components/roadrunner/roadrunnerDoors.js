@@ -51,7 +51,11 @@ export const YARD_DOORS = [
   // compliance documents. That is not a job and it is not a ticket, so it is not hidden
   // inside either of them: a calibration date and an inspection are the things that take the
   // licence away, and a man should not have to go looking for them behind his paperwork.
-  { key: 'trucks', label: 'wagons', gloss: 'tests and dates', to: '/roadrunner/trucks', Mark: GateMark },
+  // ── AND THE MEN ARE ON THE SAME DOOR ────────────────────────────────────────
+  // Brian, 29 December: "bro needs to be able to add trucks etc bro and drivers bro". A door
+  // called "wagons" that also holds drivers is a door a man does not open looking for a man,
+  // so the word on it says both. Still two words, still readable at a glance from the cab.
+  { key: 'trucks', label: 'fleet', gloss: 'wagons and drivers', to: '/roadrunner/trucks', Mark: GateMark },
   { key: 'readings', label: 'hours', gloss: 'what stops you', to: '/roadrunner/readings', Mark: PlateMark },
   // ── THE LAST DOOR IS THE ONE HE SITS BEHIND ────────────────────────────────
   // Brian, 29 December: "you sure using tight terminology bro for cowboys without cheese?

@@ -42,10 +42,11 @@ export function useBinnacle() {
     let alive = true;
 
     (async () => {
-      const [jobs, invoices, vehicles] = await Promise.all([
+      const [jobs, invoices, vehicles, drivers] = await Promise.all([
         book.RoadrunnerJob.list({ sort: '-created_date', limit: 500 }),
         book.RoadrunnerInvoice.list({ sort: '-created_date', limit: 500 }),
         book.RoadrunnerVehicle.list({ limit: 200 }),
+        book.RoadrunnerDriver.list({ limit: 200 }),
       ]);
       if (!alive) return;
 
@@ -93,8 +94,13 @@ export function useBinnacle() {
       // ── UNDER THE GLASS: THE NEXT THING THAT STOPS THE WAGON ──────────────
       // Every date on every wagon, nearest first. Overdue sorts ahead of everything, because a
       // date that has already gone is not "coming up".
+      //
+      // ── AND THE MEN'S DATES, WHICH STOP IT JUST AS HARD ───────────────────
+      // Brian, 29 December: "and drivers bro". A wagon's test and a driver's card are the same
+      // fact to a haulier — the thing that takes the motor off the road this week — so they are
+      // counted together here rather than in a second cluster nobody would look at.
       const next =
-        items(vehicles)
+        [...items(vehicles), ...items(drivers)]
           .flatMap((wagon) => (wagon.lines || []).map((line) => ({ name: line.name, due_on: line.due_on })))
           .map((line) => ({ ...line, days: daysUntil(line.due_on) }))
           .filter((line) => line.days !== null && line.name)

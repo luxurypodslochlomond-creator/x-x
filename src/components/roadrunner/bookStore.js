@@ -18,7 +18,7 @@
 // moved.
 const KEY = 'roadrunner:book:v1';
 
-const blank = () => ({ invoices: [], revisions: [], jobs: [], vehicles: [] });
+const blank = () => ({ invoices: [], revisions: [], jobs: [], vehicles: [], drivers: [] });
 
 const read = () => {
   try {
@@ -36,6 +36,12 @@ const read = () => {
       // A book kept before the wagon's page existed has no vehicles key, and that is not a
       // fault to repair: it gets an empty yard and every ticket it already held stays put.
       vehicles: Array.isArray(held.vehicles) ? held.vehicles : [],
+      // ── AND THE MEN SIT ON IT TOO ──
+      // Brian, 29 December: "bro needs to be able to add trucks etc bro and drivers bro".
+      // A driver is not a wagon and must not be filed as one: his card, his CPC and his
+      // medical are dates of his own, and a fleet that can only hold plates is a fleet with
+      // half the risk missing. A book kept before this key existed simply gets an empty shelf.
+      drivers: Array.isArray(held.drivers) ? held.drivers : [],
     };
   } catch {
     // A book that cannot be read is not a book that should be wiped: the caller gets an
@@ -222,6 +228,47 @@ export const bookVehicles = {
   },
 };
 
+// ── THE MEN'S OWN SHELF ─────────────────────────────────────────────────────
+// Brian, 29 December: "and drivers bro". A driver is the other half of a fleet, and the half
+// that takes the licence away just as fast: a card out of date or a CPC not done stops a man
+// earning exactly the way an expired test stops a wagon. So he is kept like a wagon — a name,
+// a number to ring him on, and the dates that are his — and read by the same lamp maths, so
+// nothing in the product has to learn a second way of counting days.
+//
+// One record is one man. His dates live inside him for the same reason a wagon's do: a phone
+// on a bad signal must never end up with a date belonging to somebody it has never heard of.
+export const bookDrivers = {
+  list: (options = {}) => withLimit(ordered(read().drivers || [], options.sort), options.limit),
+
+  get: (id) => (read().drivers || []).find((driver) => driver.id === id) || null,
+
+  create: (data) => {
+    const state = read();
+    const record = { ...data, lines: data.lines || [], id: newId(), created_date: stamp(), updated_date: stamp() };
+    state.drivers = [record, ...(state.drivers || [])];
+    write(state);
+    return record;
+  },
+
+  update: (id, data) => {
+    const state = read();
+    const drivers = state.drivers || [];
+    const index = drivers.findIndex((driver) => driver.id === id);
+    if (index === -1) throw new Error('That driver is not on this phone’s book any more.');
+    const record = { ...drivers[index], ...data, id, updated_date: stamp() };
+    drivers[index] = record;
+    state.drivers = drivers;
+    write(state);
+    return record;
+  },
+
+  delete: (id) => {
+    const state = read();
+    state.drivers = (state.drivers || []).filter((driver) => driver.id !== id);
+    write(state);
+  },
+};
+
 // One name for the shelf, so a page can say which book it means without importing two
 // things and remembering which is which.
 export const book = {
@@ -230,4 +277,5 @@ export const book = {
   RoadrunnerJob: bookJobs,
   RoadrunnerReadings: bookReadings,
   RoadrunnerVehicle: bookVehicles,
+  RoadrunnerDriver: bookDrivers,
 };

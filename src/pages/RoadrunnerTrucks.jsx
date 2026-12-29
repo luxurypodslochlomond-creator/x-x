@@ -10,6 +10,9 @@ import { book } from '@/components/roadrunner/bookStore';
 import VehicleLamp from '@/components/roadrunner/trucks/VehicleLamp';
 import VehicleSheet from '@/components/roadrunner/trucks/VehicleSheet';
 import { dayWords, lampFor, sortedByWorst, worstLamp, worstLine } from '@/components/roadrunner/trucks/vehicleLamps';
+import Binnacle from '@/components/roadrunner/binnacle/Binnacle';
+import DriversOnTheBook from '@/components/roadrunner/fleet/DriversOnTheBook';
+import DriverSheet from '@/components/roadrunner/fleet/DriverSheet';
 
 // ── THE YARD ─────────────────────────────────────────────────────────────────
 // James's third note, 15 December, was the only one of his five that is not about a load:
@@ -37,8 +40,13 @@ export default function RoadrunnerTrucks() {
   const narrow = useNarrow(760);
   const [vehicles, setVehicles] = useState([]);
   const [draft, setDraft] = useState(null);
+  const [drivers, setDrivers] = useState([]);
+  const [man, setMan] = useState(null);
 
-  const load = () => setVehicles(book.RoadrunnerVehicle.list({ sort: 'reg' }));
+  const load = () => {
+    setVehicles(book.RoadrunnerVehicle.list({ sort: 'reg' }));
+    setDrivers(book.RoadrunnerDriver.list());
+  };
 
   useEffect(() => {
     load();
@@ -65,6 +73,27 @@ export default function RoadrunnerTrucks() {
     load();
   };
 
+  // ── AND THE MEN ─────────────────────────────────────────────────────────────
+  // Brian, 29 December: "and drivers bro". Same way in as a wagon: a name, one tap, on the
+  // book — then his own page for the number and the dates that stop him earning.
+  const putMan = (data) => {
+    const record = book.RoadrunnerDriver.create(data);
+    load();
+    setMan(record);
+  };
+
+  const saveMan = (next) => {
+    book.RoadrunnerDriver.update(next.id, next);
+    load();
+    setMan(null);
+  };
+
+  const removeMan = () => {
+    if (man?.id) book.RoadrunnerDriver.delete(man.id);
+    setMan(null);
+    load();
+  };
+
   const shown = sortedByWorst(vehicles);
 
   return (
@@ -73,8 +102,8 @@ export default function RoadrunnerTrucks() {
         <RoadrunnerPageHead
           tone="paper"
           Mark={GateMark}
-          title="wagons"
-          standfirst="Every date that keeps a motor legal and earning — the test, the inspection, the calibration — with a lamp that goes amber at a month and red at a fortnight."
+          title="wagons and drivers"
+          standfirst="Every date that keeps a motor legal and earning, and every date that keeps a driver earning — with a lamp that goes amber at a month and red at a fortnight."
         />
 
         {draft ? (
@@ -85,7 +114,25 @@ export default function RoadrunnerTrucks() {
             onBack={() => setDraft(null)}
             onDelete={remove}
           />
-        ) : shown.length === 0 ? (
+        ) : man ? (
+          <DriverSheet
+            key={man.id}
+            driver={man}
+            onSave={saveMan}
+            onBack={() => setMan(null)}
+            onDelete={removeMan}
+          />
+        ) : (
+          <>
+            {/* ── THE DASHBOARD, IN THE ROOM THAT FEEDS IT ────────────────────────
+                Brian, 29 December: "we need front door but James needs a dashboard".
+                Both, and not on the same page. A man who owns motors opens here and the
+                cluster answers with his own figures — and every dial on it is the door into
+                the room that holds the number, so a needle is never a claim he cannot check.
+                On the front door it was a gauge nobody could fill; here it is fed by the two
+                lists underneath it, one motor or one man at a time. */}
+            <Binnacle />
+            {shown.length === 0 ? (
           <>
             <div style={{ fontFamily: condensed, fontSize: narrow ? 23 : 20, fontWeight: 800, lineHeight: 1.25, letterSpacing: '-0.01em', maxWidth: '24ch' }}>
               {t('no motors on the book yet')}
@@ -173,6 +220,14 @@ export default function RoadrunnerTrucks() {
             <p style={{ margin: '18px 0 0', fontSize: 13.5, lineHeight: 1.7, color: 'rgba(18,19,15,0.62)', maxWidth: '48ch' }}>
               {t('the book keeps the dates you give it and never invents an interval — your own undertaking and your maintenance provider decide those. it also cannot read a tachograph: what goes here is the calibration date, not the card.')}
             </p>
+            </>
+            )}
+
+            {/* ── THE OTHER HALF OF A FLEET ────────────────────────────────────────
+                Under the motors, worst date first, read the same way. A wagon with no
+                driver is a trailer, and a driver with no card is a man who cannot legally
+                move it — the room holds both or it holds half a fleet. */}
+            <DriversOnTheBook drivers={drivers} onOpen={setMan} onPut={putMan} />
           </>
         )}
       </div>

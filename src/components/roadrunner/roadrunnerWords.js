@@ -284,6 +284,17 @@ const words = [
   'the binnacle', 'paid in', 'hours not filled in', 'nothing out and not in',
   'left today', 'left this week', 'left this fortnight',
   'over today', 'over this week', 'over this fortnight',
+  // ── THE OTHER HALF OF A FLEET ───────────────────────────────────────────────
+  // Brian, 29 December: "and drivers bro". A driver is put on the book by name and given his
+  // own dates, so the room that holds motors and men has to speak about a man in every tongue
+  // the book does — a lamp he can read beside a word he cannot is no better than no lamp.
+  'wagons and drivers', 'the drivers', 'the fleet', 'put a driver on the book',
+  'his name', 'his number', 'anything worth knowing', 'the dates that stop him',
+  'driving licence', 'driver CPC', 'medical', 'tacho card',
+  'no date', 'take this date off', 'take him off the book', 'a driver with no name',
+  'no dates on him yet',
+  'nobody on the book yet. a name is the whole of it — his card and his CPC take one tap after.',
+  'nothing on him yet. a card, a CPC, a medical — one date each, and the lamp does the counting.',
   'Every job, its paperwork and progress.', 'no jobs yet',
   'Add a job, or import one sent from another device.', 'import a job',
   'Jobs, invoices, wagon dates and driving hours, read together. Every figure comes from your own records.',

@@ -1,6 +1,6 @@
 import React from 'react';
 
-import Binnacle from '@/components/roadrunner/binnacle/Binnacle';
+
 import YardNext from '@/components/roadrunner/YardNext';
 import RoadrunnerTruths from '@/components/roadrunner/RoadrunnerTruths';
 import HazardsPlate from '@/components/roadrunner/HazardsPlate';
@@ -8,15 +8,21 @@ import CrossingBand from '@/components/roadrunner/papers/CrossingBand';
 import RoadrunnerWave from '@/components/roadrunner/RoadrunnerWave';
 
 
-// The yard is the binnacle, the reading of his own book, the papers, the hazards and the wave.
+// The yard is the front door: the reading of his own book, the papers, the hazards and the wave.
 //
-// ── THE PAINTING CAME OFF THE FRONT, 29 DECEMBER ─────────────────────────────
-// Brian: "an actual dashboard of a Scania… instead of truck on road", and then, on the four
-// covers offered: "none of these — needs to be coolasfuck custom v8 16 litre scania and
-// contextual to roadrunner 19 and our purpose." He was right both times. A picture of a lorry
-// is the one thing every haulage app in the world opens with, and it tells a man nothing he
-// did not know before he unlocked the phone. The motor itself still opens the product — it is
-// the badge in the middle of the cluster now, and it still plays Benji's recording.
+// ── A FRONT DOOR IS NOT A DASHBOARD, 29 DECEMBER ────────────────────────────
+// Brian: "I'm not sure this is right, we need front door but James needs a dashboard… I'm not
+// sure we are making coolasfuck anymore."
+//
+// He felt the fault before he could name it, and this was it: a binnacle is the instrument
+// cluster of a man who already owns the motors. Put it on the front door and it is a dashboard
+// for a stranger who owns nothing — dials at rest, needles at zero, and no way to put anything
+// into it. Two jobs on one surface, and the front door is the one that loses.
+//
+// So the cluster came off the front and went where it belongs: into the fleet room, which is
+// James's dashboard, where he can put a wagon and a driver on the book and watch the dials
+// answer him. This page is a front door again — what the book can prove, the papers, the
+// hazards, and the hand that goes up. Nothing on it is a gauge.
 //
 // ── THE INTELLIGENCE COMES FIRST, UNDER THE MOTOR ────────────────────────────
 // Brian, 27 December: "where's intelligence here". It was two taps away in a room he had to
@@ -27,7 +33,6 @@ import RoadrunnerWave from '@/components/roadrunner/RoadrunnerWave';
 export default function RoadrunnerFront() {
   return (
     <main className="rrf-painted-front">
-      <Binnacle />
       <YardNext />
       {/* ── WHAT THE BOOK CAN PROVE, BEFORE WHAT IT HAS DONE ──────────────────────
           Brian, 28 December: the figures on the yard should be moral rather than
