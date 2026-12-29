@@ -3,7 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/api/functions/serveFavicon?type=uf51" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
+    <!-- ── THE WHOLE SCREEN, NOT THE PART THE BROWSER LEAVES YOU ─────────────────
+         viewport-fit=cover is one attribute and it was the one thing missing from
+         this head. Without it a saved app is letterboxed: the phone reserves its own
+         strips at the top and bottom, the page floats between them, and that band of
+         somebody else's ground is the difference between an app and a website in a
+         frame. It is also what makes env(safe-area-inset-*) return a real number
+         instead of zero — and every safe-area rule in this app was written against
+         it. The Roadrunner header, the sheets, the bottom bars and the record's
+         phone rail have all been padding themselves by zero on the phones they were
+         built for. Now the arithmetic works, which is why this line, on its own,
+         makes forty places look deliberately placed rather than lucky. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+    <!-- ── BEFORE THE JAVASCRIPT ARRIVES ─────────────────────────────────────────
+         The per-product tags below are written by each shell once it mounts, which
+         is right — every brand gets its own icon, its own title, its own ground.
+         But a manifest is only read on a cold load, and a saved app that opens
+         before any script has run has to already know it may open full screen.
+         These two are the standing answer; the shells override both when they
+         know which product they are. -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#f4efe4" />
 
     <!-- STATIC OG TAGS — the ONLY tags a scraper sees that doesn't run JS (WhatsApp, Telegram, iMessage, LinkedIn, Slack). -->
     <!-- One app has one index.html, so there is one default preview for raw coped links. It is set to the climate record for now. -->

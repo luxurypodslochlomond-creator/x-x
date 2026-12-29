@@ -784,6 +784,42 @@ html {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* ── THE REST OF WHAT MAKES IT FEEL INSTALLED RATHER THAN VISITED ────────────────
+   The viewport in index.html now asks for the whole screen, which is what makes
+   env(safe-area-inset-*) return a real number instead of zero. These are the smaller
+   tells, and each one is a thing a thumb notices without being able to name it.
+
+   Turn the phone and the text stays the size it was: iOS inflates text in landscape
+   unless it is told not to, and a page that reflows its own type reads as a document
+   rather than a surface. Bounce is off in the saved app only — the rubber band that
+   pulls the browser's own ground into view from behind a page that is supposed to
+   have none is the loudest remaining sign that this is a website. And a thumb that
+   rests a moment too long on a control no longer raises the copy-and-share callout,
+   which on a phone reads as an accident the app allowed.
+
+   Prose is left alone deliberately. A reader must still be able to hold a sentence
+   and take it away; that is the whole point of a record. Only the controls are
+   finger-proof, never the words. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+@media (display-mode: standalone) {
+  html,
+  body {
+    overscroll-behavior-y: none;
+  }
+}
+button,
+[role="button"],
+label,
+summary,
+nav a {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 /* Native photo browsing: no timer fighting a finger, no page behind the viewer. */
 .climate-photo-rail { scrollbar-width: none; }
 .climate-photo-rail::-webkit-scrollbar { display: none; }

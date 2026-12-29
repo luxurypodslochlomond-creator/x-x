@@ -182,7 +182,49 @@ Deno.serve(async (req) => {
         { src: "/icon-maskable-192x192.png", sizes: "192x192", type: "image/png", purpose: "maskable" },
         { src: "/icon-maskable-512x512.png", sizes: "512x512", type: "image/png", purpose: "maskable" }
       ],
-      categories: ["health", "lifestyle"]
+      categories: ["health", "lifestyle"],
+      // ── THE MENU ON THE ICON ────────────────────────────────────────────────
+      // Every other brand on this platform already answers a long press with four
+      // places it can open — Roadrunner its book and its rules, SORTED its letter
+      // and its scam check, the record its map and its impact. The house app
+      // answered with nothing, so the one thing a person saves first was the only
+      // one that opened on a single screen with no way anywhere else.
+      //
+      // These are four real routes in this app, and they are the four a person
+      // actually reaches for, not a list of everything. A shortcut menu with
+      // fourteen entries in it is a sitemap, and nobody long-presses an icon to
+      // read a sitemap.
+      display_override: ["standalone", "minimal-ui"],
+      shortcuts: [
+        {
+          name: "The record",
+          short_name: "Record",
+          description: "Climate solutions, crises and actions, each one dated and sourced",
+          url: "/TogetherChangeClimate",
+          icons: [{ src: "/icon-192x192.png", sizes: "192x192" }]
+        },
+        {
+          name: "Roadrunner",
+          short_name: "Haulage",
+          description: "The loads you drove, priced and out the door",
+          url: "/roadrunner",
+          icons: [{ src: "/api/functions/serveRoadrunnerIcon?size=192", sizes: "192x192" }]
+        },
+        {
+          name: "SORTED",
+          short_name: "Sorted",
+          description: "Decode the letter. Check the message.",
+          url: "/Sorted",
+          icons: [{ src: "/icon-192x192.png", sizes: "192x192" }]
+        },
+        {
+          name: "Learn51",
+          short_name: "Learn",
+          description: "Reading, maths and the things school forgets",
+          url: "/Learn51",
+          icons: [{ src: "/icon-192x192.png", sizes: "192x192" }]
+        }
+      ]
     };
 
     return new Response(JSON.stringify(manifest), {
