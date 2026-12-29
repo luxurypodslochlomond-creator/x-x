@@ -4,7 +4,14 @@ export const mono = 'ui-monospace, SFMono-Regular, Menlo, monospace';
 
 // The ticket's voice: narrow, heavy, all capitals. A road ticket is a document, not a
 // letter, and it is set the way freight paperwork has always been set.
-export const condensed = '"Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif';
+// ── BARLOW CONDENSED FIRST, AND THE REASON IS A PHONE ─────────────────────────
+// This stack used to open with Arial Narrow, which ships on Windows and not on iOS. On an
+// iPhone the browser walked past it, past Roboto Condensed, and landed on Helvetica Neue —
+// a wide face. So the book's whole ticket voice, every heading and every figure, was only
+// narrow on a desktop. Barlow Condensed is loaded by the app on purpose (index.html) and is
+// the same face on every device, so it goes first and Arial Narrow becomes the fallback it
+// always should have been.
+export const condensed = '"Barlow Condensed", "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif';
 
 // Eleven, not ten. A ten-pixel label in a cabin is a label a man leans in to read, and the
 // whole point of the book is that it is read at a glance and not studied.

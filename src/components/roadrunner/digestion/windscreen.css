@@ -61,7 +61,7 @@
 
 .rrws-now-what {
   margin: 0;
-  font-family: "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+  font-family: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
   font-size: 26px;
   font-weight: 800;
   line-height: 1.1;
@@ -206,7 +206,7 @@
 }
 
 .rrws-mirror-label {
-  font-family: "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+  font-family: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
   font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.02em;
