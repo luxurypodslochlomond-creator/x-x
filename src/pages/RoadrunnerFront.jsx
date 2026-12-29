@@ -12,11 +12,18 @@ import useNarrow from '@/components/roadrunner/useNarrow';
 import WorkRecord from '@/components/roadrunner/front/WorkRecord';
 import RecordExtras from '@/components/roadrunner/front/RecordExtras';
 
-// Show the proposed record direction on the handset first. The desktop and all other rooms stay intact.
+// ── A PHONE GETS THE FRONT DOOR, NOT AN EMPTY SHEET ─────────────────────────
+// Brian, 29 December: "on mobile this what get cat get to roadrunner home page". The handset
+// branch opened straight onto the work record, so a man with nothing in the book yet arrived
+// at a page that said he had nothing — the one screen on the product that could not say what
+// the product is. The front door is the front door on every glass: the painting, then the
+// engine, then the book. The work record follows it rather than replacing it.
 export default function RoadrunnerFront() {
   const narrow = useNarrow(760);
   if (narrow) return (
     <main className="rr-record-front">
+      <FrontPainting />
+      <FrontPlate />
       <WorkRecord />
       <AskTheYard record />
       <RecordExtras />
