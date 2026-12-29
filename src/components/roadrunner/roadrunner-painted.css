@@ -107,12 +107,17 @@
    on every page. It is the same pane as the phone's dock now — warm glass, one hairline,
    soft light underneath — so the navigation is one object at every size instead of a
    different machine depending on the glass it lands on. */
-.rrf-yard-rail { position: relative; display: flex; align-items: stretch; gap: .25rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin: .1rem .7rem .7rem; padding: .3rem; border-radius: 18px;
-  background: rgb(255 253 248 / .74);
-  -webkit-backdrop-filter: blur(18px) saturate(170%);
-  backdrop-filter: blur(18px) saturate(170%);
-  border: 1px solid rgb(var(--rr-umber) / .14);
-  box-shadow: 0 1px 0 rgb(255 255 255 / .85) inset, 0 10px 26px -20px rgb(var(--rr-umber) / .7); }
+/* ── ONE PLATE ON EVERY GLASS ────────────────────────────────────────────────
+   The phone's doors became an ink plate with the door you are standing in lit in the
+   yellow of a marker lamp. The desk was still a pill of warm glass with six hairline
+   glyphs in it, so the product was one object on a handset and somebody else's software
+   on a laptop. It is the same plate here now: near-black, square corners, and the door
+   you are in filled with the signal colour. No glass and no blur, which also means the
+   desk stops repainting the page behind a translucent bar on every scroll. */
+.rrf-yard-rail { position: relative; display: flex; align-items: stretch; gap: .25rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin: .1rem .7rem .7rem; padding: .3rem; border-radius: 3px;
+  background: rgb(var(--record-ink));
+  border: 0;
+  box-shadow: 0 1px 0 rgb(255 255 255 / .1) inset, 0 8px 20px -18px rgb(var(--record-ink) / .9); }
 .rrf-yard-rail::-webkit-scrollbar { display: none; }
 /* ── A SEVENTH DOOR, AND STILL ONE ROW ───────────────────────────────────────
    The wagon's page joined the rail on 26 December, and seven doors at the old width would have
@@ -120,9 +125,9 @@
    rebuilt to fix. So the basis gives way: the doors share what there is, and the name tightens a
    hair rather than any door hiding behind a sideways swipe. Six doors gain a little air from it;
    seven fit. */
-.rrf-yard-rail a { position: relative; flex: 1 1 2.85rem; scroll-snap-align: start; min-width: 2.85rem; display: grid; justify-items: center; align-content: center; gap: .3rem; min-height: 60px; padding: .55rem .1rem .6rem; border-radius: 2px; color: rgb(var(--rr-umber)); text-decoration: none; text-align: center; transition: background-color .18s ease, color .18s ease, transform .12s ease; }
+.rrf-yard-rail a { position: relative; flex: 1 1 2.85rem; scroll-snap-align: start; min-width: 2.85rem; display: grid; justify-items: center; align-content: center; gap: .3rem; min-height: 60px; padding: .55rem .1rem .6rem; border-radius: 2px; color: rgb(var(--record-paper) / .62); text-decoration: none; text-align: center; transition: background-color .18s ease, color .18s ease, transform .12s ease; }
 .rrf-yard-rail a:active { transform: scale(.97); }
-.rrf-yard-rail svg { color: rgb(var(--rr-ember)); transition: color .18s ease; }
+.rrf-yard-rail svg { color: inherit; transition: color .18s ease; }
 /* A door's name never breaks. It is a sign, and a sign that wraps is a sign nobody
    painted properly — so the names stay on one line at every width (see roadrunnerDoors.js). */
 /* ── SIX DOORS, AND NOT ONE OF THEM HIDING OFF THE EDGE ──────────────────────
@@ -131,10 +136,10 @@
    the name gives way with the glass rather than sitting at a fixed size, so it does: the
    label shrinks a hair on a narrow screen and holds full size on a wide one. Nothing wraps,
    nothing is cut, and nothing needs a sideways swipe to be found. */
-.rrf-yard-label { font-size: clamp(.54rem, 2.4vw, .66rem); font-weight: 700; line-height: 1.1; letter-spacing: .01em; white-space: nowrap; }
+.rrf-yard-label { font-size: clamp(.52rem, 2.4vw, .6rem); font-weight: 700; line-height: 1.1; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
 /* The one line behind each door is a desk luxury: on a phone the five doors need the width
    for their names. */
-.rrf-yard-gloss { display: none; font-size: .5rem; line-height: 1.15; letter-spacing: .01em; color: rgb(var(--rr-umber) / .6); }
+.rrf-yard-gloss { display: none; font-size: .5rem; line-height: 1.15; letter-spacing: .01em; color: rgb(var(--record-paper) / .5); }
 @media (min-width: 760px) {
   .rrf-yard-rail { overflow: visible; margin-inline: .9rem; }
   .rrf-yard-rail a { flex: 1 1 0; min-width: 0; padding: .6rem .2rem .45rem; }
@@ -158,7 +163,7 @@
   /* The gloss is a desk's line, not a handset's. */
   .rrf-yard-gloss { display: none; }
 }
-.rrf-yard-rail a.is-here { background: rgb(var(--rr-umber) / .09); color: rgb(var(--rr-cab-red)); box-shadow: 0 1px 0 rgb(255 255 255 / .7) inset, 0 0 0 1px rgb(var(--rr-umber) / .1) inset; }
+.rrf-yard-rail a.is-here { background: rgb(var(--record-signal)); color: rgb(var(--record-ink)); box-shadow: none; }
 /* ── THE DOOR YOU ARE STANDING IN IS UNDERLINED, NOT LIT UP ───────────────────
    A lit panel says "pressed". What a signwriter does to say "this is the one" is lay a stroke
    under the word, and that is what happens here: one ember rule, hand-set at a slight angle,
@@ -167,9 +172,9 @@
 /* The wash is the whole mark now. An underline under a lit plate said the same thing twice,
    and an underline is what a link does — which is exactly the old-web reading he named. */
 .rrf-yard-rail a.is-here::after { display: none; }
-.rrf-yard-rail a.is-here svg { color: rgb(var(--rr-cab-red)); }
-.rrf-yard-rail a.is-here .rrf-yard-label { color: rgb(var(--rr-cab-red)); font-weight: 800; }
-.rrf-yard-rail a.is-here .rrf-yard-gloss { color: rgb(var(--rr-umber) / .62); }
+.rrf-yard-rail a.is-here svg { color: rgb(var(--record-ink)); }
+.rrf-yard-rail a.is-here .rrf-yard-label { color: rgb(var(--record-ink)); font-weight: 800; }
+.rrf-yard-rail a.is-here .rrf-yard-gloss { color: rgb(var(--record-ink) / .66); }
 .rrf-header-controls { display: flex; gap: .5rem; align-items: center; flex: 0 0 auto; }
 .rrf-horn, .rrf-head-share { display: grid; place-items: center; min-width: 44px; min-height: 44px; border: 0; background: transparent; color: rgb(var(--rr-ember)); cursor: pointer; }
 .rrf-language-space { display: block; width: 44px; height: 44px; }
