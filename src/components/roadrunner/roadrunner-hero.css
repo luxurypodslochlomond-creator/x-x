@@ -1,24 +1,29 @@
 /* ── THE ARTWORK IS THE PAGE, NOT A PICTURE ON IT ────────────────────────────
    The plate was an 820px square floating in the middle of a desk, so the painting read as a
-   postcard. These rules give it the whole glass: full bleed to the viewport edges, tall enough
-   to own the first screen on a laptop, and cropped square only on a handset where the width
-   is all there is. No border, no radius, no shadow, no gradient — a sheet of paper with a
-   picture on it. The foot is the works plate, and it stays outside the art. */
+   postcard pinned to a wall. These rules give it the whole room: full width of the shell,
+   deep enough that it is taller than the fold on a laptop, and no border, no radius, no
+   shadow, no gradient. A sheet of paper with a painting on it. The works plate stays
+   underneath, outside the art.
+
+   The height is set rather than the width, on purpose. A 1943px desk with a 16:9 box gives a
+   letterbox strip, and a letterbox is a still from a film, not a painting. Sizing by the
+   screen's own height means the picture keeps a painterly proportion on any desk and the
+   machine stays enormous. */
 .rr-hero-plate { margin: 0; display: grid; gap: .65rem; }
 .rr-hero-plate-frame {
   position: relative;
   width: 100%;
-  margin-inline: calc(50% - 50vw);
   background: rgb(var(--record-ink));
   overflow: hidden;
 }
 .rr-hero-plate-art {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 1 / 1;
+  height: clamp(460px, 86dvh, 1000px);
   object-fit: cover;
-  object-position: center;
+  /* The crop is taken off the sky and the road, never off the machine: the lorry sits low and
+     centre in the painting, so the window is pulled down towards it. */
+  object-position: center 58%;
 }
 .rr-hero-plate-foot {
   display: flex;
@@ -29,21 +34,14 @@
   padding-bottom: .3rem;
 }
 
-/* ── ON A DESK THE FIRST SCREEN IS THE MACHINE ───────────────────────────────
-   A square at the full width of a wide monitor is taller than the window, which pushes the
-   work off the page. So it is capped by height instead of by a column: the art fills the
-   glass edge to edge and stops where the screen does, and the crop is taken off the top and
-   bottom rather than squeezing the painting into a letterbox. */
-@media (min-width: 760px) {
-  .rr-hero-plate-art { aspect-ratio: 16 / 9; max-height: calc(100dvh - 9.5rem); }
-}
-
-/* ── AND ON A HANDSET IT IS THE WIDTH THAT DECIDES ───────────────────────────
-   A phone held upright is a narrow window: a 16:9 crop there would cut the machine in half
-   and leave a strip of road. The square is kept, and the frame gives back the bleed the desk
-   does not need. */
+/* ── ON A HANDSET THE WIDTH DECIDES ──────────────────────────────────────────
+   A phone held upright is a narrow window, so the square is kept and the picture is shown
+   whole rather than sliced into a strip. */
 @media (max-width: 759px) {
-  .rr-hero-plate-frame { margin-inline: 0; }
-  .rr-hero-plate-art { aspect-ratio: 4 / 5; }
+  .rr-hero-plate-art {
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-position: center;
+  }
   .rr-hero-plate-foot { padding-inline: 1.125rem; }
 }
