@@ -15,6 +15,8 @@ import { dayWords, lampFor, sortedByWorst, worstLamp, worstLine } from '@/compon
 import Binnacle from '@/components/roadrunner/binnacle/Binnacle';
 import DriversOnTheBook from '@/components/roadrunner/fleet/DriversOnTheBook';
 import DriverSheet from '@/components/roadrunner/fleet/DriverSheet';
+import { listPodIds } from '@/components/roadrunner/podStore';
+import { workByVehicle, workWords } from '@/components/roadrunner/fleet/fleetWork';
 
 // ── THE YARD ─────────────────────────────────────────────────────────────────
 // James's third note, 15 December, was the only one of his five that is not about a load:
@@ -47,11 +49,26 @@ export default function RoadrunnerTrucks() {
   const [drivers, setDrivers] = useState([]);
   const [man, setMan] = useState(null);
   const [missingRecord, setMissingRecord] = useState(false);
+  // What each motor is carrying and what is holding its money. Read off the sheet and the
+  // photo store, never stored again — see fleetWork.js.
+  const [work, setWork] = useState(new Map());
 
   const load = () => {
     setVehicles(book.RoadrunnerVehicle.list({ sort: 'reg' }));
     setDrivers(book.RoadrunnerDriver.list());
   };
+
+  useEffect(() => {
+    let live = true;
+    (async () => {
+      const page = await book.RoadrunnerJob.list({ sort: '-created_date' });
+      const jobs = Array.isArray(page) ? page : page.items || [];
+      // Keys only — never a signature, never the pixels.
+      const podIds = await listPodIds().catch(() => null);
+      if (live) setWork(workByVehicle(jobs, podIds));
+    })();
+    return () => { live = false; };
+  }, []);
 
   useEffect(() => {
     load();
@@ -220,6 +237,10 @@ export default function RoadrunnerTrucks() {
                       >
                         {vehicle.kind === 'trailer' ? t('trailer') : t('unit')}
                         {vehicle.make ? ` · ${vehicle.make}` : ''}
+                        {' · '}
+                        <span style={{ color: work.get(vehicle.id)?.papers ? 'rgb(var(--rr-ui-stop))' : 'inherit' }}>
+                          {workWords(work.get(vehicle.id), t)}
+                        </span>
                         {near ? ` · ${t(near.label)} ${near.due_on ? dayWords(days) : t('no date set')}` : ` · ${t('no dates on it yet')}`}
                       </span>
                     </span>
