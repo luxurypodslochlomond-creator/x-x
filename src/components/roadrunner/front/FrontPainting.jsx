@@ -26,7 +26,27 @@ import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguag
 // And the plate underneath now says what the picture is rather than what it is not: it is a
 // night study, not "oil on linen". The old line claimed a medium this was not painted in, and
 // a record that corrects other people's citations cannot leave a false one on its own wall.
-const ART = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/cf1eddb1684c5779b31415d34b733bfa_generated_image.png';
+// ── THE THIRD PASS: AMBER, RED, AND WHEELS THAT ARE OURS ────────────────────
+// Brian, 29 December: "lights should be amber… custom wheels… inside cabin should be that red
+// we used before… and not make us look like fannies."
+//
+// Amber is not a mood, it is the product's own ink — the whole book is set in it, so the
+// machine on the front door now burns the same colour the invoices do: five on the visor, a
+// row across the panel, a line down both flanks, the rear clusters. The headlamps throw a pale
+// amber corridor instead of cold white, because a cold white beam in a warm book is the one
+// thing in the frame that looks borrowed.
+//
+// The cab is lit signal red — the record's own red, #CC2D2A, the one measured off the sleeve
+// and used everywhere else on the platform. A driver's silhouette against red at two in the
+// morning is the most honest picture of the job there is, and it is the only warm thing in the
+// frame that is not a lamp.
+//
+// The wheels are bespoke heavy-truck forgings: deep dish, multi-spoke face, machined edges,
+// thick industrial sidewalls, lug nuts showing. Written down here because it has gone wrong
+// before — an earlier pass put car-style wheels on a tractor unit and a driver spotted it in
+// one look, which is the sort of detail that makes the whole book look like it was drawn by
+// somebody who has never been near a yard. A wheel is the first thing a man checks.
+const ART = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/53cadbd0f0021e0cf8ee730ec353f0c3_generated_image.png';
 
 export default function FrontPainting() {
   const { t } = useRoadrunnerLanguage();
@@ -34,9 +54,9 @@ export default function FrontPainting() {
   return (
     <HeroPlate
       src={ART}
-      number="RR 002"
+      number="RR 003"
       medium="night study"
-      alt={t('A night study: a flat-fronted unit coupled to a tall trailer on an empty motorway, its headlamps cutting a corridor through drizzle, amber markers running the length of the trailer, one man small behind the lit windscreen, the wet road returning the lamps.')}
+      alt={t('A night study: a flat-fronted unit coupled to a tall trailer on an empty motorway, every lamp on it burning amber, the cab lit signal red with the driver a dark shape behind the glass, the wet road returning amber and red, bespoke deep-dish forged alloy wheels beneath it.')}
     />
   );
 }
