@@ -21,16 +21,24 @@ export default function RoadrunnerFront() {
       <RecordExtras />
     </main>
   );
+  // ── THE FIRST THING FILLS THE SCREEN ────────────────────────────────────────
+  // Brian, 29 December: "front door why feel like old asfuck". Half of that was the
+  // materials on the plate; the other half was the width. Every page of the book sat in a
+  // 580 column, which on a desk is a leaflet pinned to a wall — nothing on the front door
+  // was ever big enough to be impressive. The engine now runs the full width of the room,
+  // and the pages underneath keep the column they were set for, because a page of writing
+  // wants a measure and a machine does not.
   return (
-    <main className="rrf-painted-front">
+    <main>
       <FrontPlate />
-      <div style={{ height: 12 }} />
-      <AskTheYard />
-      <DayLamps />
-      <RoadrunnerTruths />
-      <CrossingBand />
-      <HazardsPlate />
-      <RoadrunnerWave />
+      <div className="rrf-painted-front" style={{ paddingTop: 14 }}>
+        <AskTheYard />
+        <DayLamps />
+        <RoadrunnerTruths />
+        <CrossingBand />
+        <HazardsPlate />
+        <RoadrunnerWave />
+      </div>
     </main>
   );
 }

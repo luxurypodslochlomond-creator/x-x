@@ -1,25 +1,36 @@
 import React, { useEffect, useState } from 'react';
-import PairingPlate from '@/components/roadrunner/front/PairingPlate';
+import EngineDrawing from '@/components/roadrunner/front/EngineDrawing';
+import MotorDrawing from '@/components/roadrunner/front/MotorDrawing';
+import LineDrawing from '@/components/roadrunner/front/LineDrawing';
 import useV8Audio from '@/hooks/useV8Audio';
+import useNarrow from '@/components/roadrunner/useNarrow';
 import { RR } from '@/components/roadrunner/roadrunnerSurface';
 import { condensed, mono } from '@/components/roadrunner/roadrunnerUi';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
-// ── THE PLATE ─────────────────────────────────────────────────────────────────
-// Brian, 29 December: "needs to be more custom and beyond any web 2 or web 3… not cheesy
-// windscreen obvious… show cowboys we mean business."
+// ── THE PLATE, REBUILT AS A MACHINED FACE ───────────────────────────────────
+// Brian, 29 December: "front door why feel like old asfuck and not coolasfuck… engineering
+// needs visually coolasfuck."
 //
-// Every software page opens with a hero and a rounded card under it. This one opens with the
-// motor, and then a coachbuilder's plate bolted across her bottom edge: engraved capitals, a
-// hairline rule, four rivets, and the three facts that make her the machine the book is named
-// after. Not a gauge, not a windscreen, not a dashboard — the plate a man has riveted to his
-// own chassis. That is the one thing on the internet that cannot be borrowed from a template.
+// He was reading the truth off the page. The last plate was a coachbuilder's brass on cream
+// paper: hairlines, rivets, small engraved capitals. That is the language of a heritage
+// sign, and a heritage sign is exactly what "old" feels like — it says the machine is
+// behind glass in a museum. A man's lorry is not in a museum.
 //
-// The plate says only what is true: the engine, the form, and where the book lives. It does not
-// say a maker's name, because the drawing deliberately carries none, and it does not claim a
-// figure about his work, because on a first visit there is no work to claim.
+// So the plate is now the material the engine is actually made of: graphite, a machined
+// edge, and light. The engine is cut open at full width, the number is set at the size a
+// number should be set when it is the whole point, and the amber is spent only where the
+// engine is hot. Everything else is line.
+//
+// ── WHAT HAS NOT CHANGED, ON PURPOSE ────────────────────────────────────────
+// It still only says what is true: the engine, the form, and where the book lives. It does
+// not claim a horsepower figure, a torque figure, or a maker's badge, because those are
+// claims and this is a book about a man's own records. And it still makes the noise it
+// makes when you tap it, because the one thing a picture of a 16-litre V8 can honestly
+// offer is the sound.
 export default function FrontPlate() {
   const { t } = useRoadrunnerLanguage();
+  const narrow = useNarrow(760);
   const beep = useV8Audio();
   const [running, setRunning] = useState(false);
   const [error, setError] = useState('');
@@ -39,91 +50,121 @@ export default function FrontPlate() {
     }
   };
 
-  return (
-    <figure className={`rrf-painted-cover rrf-front-plate${running ? ' is-running' : ''}`} style={{ background: RR.cab }}>
-      {/* ── TWO DRAWINGS, ONE SEAM ────────────────────────────────────────────
-          The motor, drawn as a true side elevation, and the line her work runs on. No
-          painting, no mountain, no mood borrowed from a gallery: a machine and its
-          record, in one hand, at one weight of line. See MotorDrawing.jsx and
-          LineDrawing.jsx for why each half is drawn the way it is. */}
-      <PairingPlate onSound={sound} running={running} />
+  const facts = [t('90° V8'), t('bobtail unit'), t('kept on this phone'), t('no account')];
 
-      {/* Her own sidelights, lit for exactly as long as the recording turns. */}
+  return (
+    <figure style={{ margin: 0, position: 'relative', overflow: 'hidden', background: RR.cab, borderTop: '1px solid rgba(255,255,255,0.10)', borderBottom: '1px solid rgba(0,0,0,0.55)' }}>
+      {/* the heat behind the casting, lit for exactly as long as she is turning */}
       <span
         aria-hidden="true"
         style={{
           position: 'absolute',
           inset: 0,
           pointerEvents: 'none',
-          opacity: running ? 1 : 0,
-          transition: 'opacity 220ms ease-out',
-          background: 'radial-gradient(120% 60% at 50% 82%, rgba(255,176,32,0.28), transparent 60%)',
+          background: 'radial-gradient(64% 52% at 40% 50%, rgba(255,176,32,0.22), transparent 70%)',
+          opacity: running ? 1 : 0.4,
+          transition: 'opacity 260ms ease-out',
         }}
       />
 
-      {/* ── THE COACHBUILDER'S PLATE ────────────────────────────────────────── */}
-      <figcaption
-        className="bg-record-bone"
-        style={{
-          position: 'relative',
-          marginTop: -1,
-          padding: '11px 13px 12px',
-          borderTop: `1px solid ${RR.ink}`,
-          borderBottom: `1px solid ${RR.hair}`,
-          boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.7), inset 0 -2px 6px rgba(20,18,16,0.07)',
-        }}
-      >
-        {[{ top: 6, left: 6 }, { top: 6, right: 6 }, { bottom: 6, left: 6 }, { bottom: 6, right: 6 }].map((corner, index) => (
-          <span
-            key={index}
-            aria-hidden="true"
-            style={{
-              position: 'absolute',
-              ...corner,
-              width: 3,
-              height: 3,
-              borderRadius: '50%',
-              background: 'rgba(20,18,16,0.42)',
-              boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.5)',
-            }}
-          />
-        ))}
-
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 9 }}>
-          <span style={{ fontFamily: mono, fontSize: 8.5, letterSpacing: '0.24em', textTransform: 'uppercase', color: RR.muted }}>
-            {t('the plate')}
+      <div style={{ position: 'relative', maxWidth: 1180, margin: '0 auto', padding: narrow ? '16px 16px 20px' : '26px 34px 28px' }}>
+        <div style={{ display: 'flex', alignItems: 'baseline', gap: 12 }}>
+          <span style={{ fontFamily: mono, fontSize: 9.5, letterSpacing: '0.26em', textTransform: 'uppercase', color: RR.faint }}>
+            {t('the engine')}
           </span>
-          <span style={{ flex: 1, height: 1, background: RR.hair }} />
-          <span style={{ fontFamily: mono, fontSize: 8.5, letterSpacing: '0.2em', textTransform: 'uppercase', color: RR.birdEmber, fontWeight: 700 }}>
-            {t('bolted to the chassis')}
+          <span style={{ flex: 1, height: 1, background: 'rgba(255,255,255,0.18)' }} />
+          <span style={{ fontFamily: mono, fontSize: 9.5, letterSpacing: '0.2em', textTransform: 'uppercase', color: RR.amber, fontWeight: 700 }}>
+            {t('tap her to hear it')}
           </span>
         </div>
 
-        <div style={{ fontFamily: condensed, fontSize: 25, fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1.05, marginTop: 5, color: RR.ink, textTransform: 'uppercase' }}>
-          {t('16.4 litre V8')}
-        </div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: narrow ? 4 : 26, marginTop: narrow ? 4 : 0 }}>
+          <button
+            type="button"
+            onClick={sound}
+            aria-label={t('Play the engine')}
+            title={t('Play the engine')}
+            style={{ flex: '1 1 460px', minWidth: 0, padding: 0, border: 0, background: 'none', cursor: 'pointer', WebkitTapHighlightColor: 'transparent' }}
+          >
+            <EngineDrawing running={running} />
+          </button>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 0', marginTop: 8 }}>
-          {[t('bobtail unit'), t('kept on this phone'), t('no account')].map((field, index) => (
-            <span
-              key={field}
+          <div style={{ flex: '0 1 300px', minWidth: 210 }}>
+            <div
               style={{
-                fontFamily: mono,
-                fontSize: 8.5,
-                letterSpacing: '0.16em',
-                textTransform: 'uppercase',
-                color: RR.ink,
-                padding: index === 0 ? '0 9px 0 0' : '0 9px',
-                borderLeft: index === 0 ? 'none' : `1px solid ${RR.hair}`,
+                fontFamily: condensed,
+                fontSize: narrow ? 92 : 'clamp(84px, 8.6vw, 140px)',
+                fontWeight: 800,
+                letterSpacing: '-0.045em',
+                lineHeight: 0.8,
+                color: RR.bone,
               }}
             >
-              {field}
-            </span>
-          ))}
+              16.4
+            </div>
+            <div style={{ fontFamily: mono, fontSize: 10, letterSpacing: '0.32em', textTransform: 'uppercase', color: RR.amber, marginTop: 14 }}>
+              {t('litre V8')}
+            </div>
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '7px 0', marginTop: 18 }}>
+              {facts.map((fact, index) => (
+                <span
+                  key={fact}
+                  style={{
+                    fontFamily: mono,
+                    fontSize: 9,
+                    letterSpacing: '0.14em',
+                    textTransform: 'uppercase',
+                    color: RR.dim,
+                    padding: index === 0 ? '0 10px 0 0' : '0 10px',
+                    borderLeft: index === 0 ? 'none' : '1px solid rgba(255,255,255,0.16)',
+                  }}
+                >
+                  {fact}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
 
-        {error ? <p role="alert" style={{ margin: '8px 0 0', fontFamily: condensed, fontSize: 12.5, color: RR.signRed }}>{error}</p> : null}
-      </figcaption>
+        {/* ── THE TWO DRAWINGS THAT ALREADY EXISTED, ON THE MATERIAL THEY BELONG ON ──
+            The unit and the line her work runs on were drawn last turn and they are right;
+            they were only standing on the wrong ground. Same weight of line, same hand, and
+            now the graphite makes the line read as a drawing rather than as a printout. */}
+        <div
+          style={{
+            marginTop: narrow ? 4 : 14,
+            paddingTop: 14,
+            borderTop: '1px solid rgba(255,255,255,0.14)',
+            display: 'grid',
+            gridTemplateColumns: narrow ? 'minmax(0, 1fr)' : 'minmax(0, 1.55fr) minmax(0, 1fr)',
+            gap: narrow ? 12 : 22,
+            alignItems: 'center',
+          }}
+        >
+          <div style={{ minWidth: 0 }}>
+            <MotorDrawing />
+            <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 10, marginTop: 6, paddingTop: 6, borderTop: '1px solid rgba(255,255,255,0.10)' }}>
+              <span style={{ fontFamily: mono, fontSize: 8.5, letterSpacing: '0.18em', textTransform: 'uppercase', color: RR.faint }}>{t('the unit it pulls')}</span>
+              <span style={{ fontFamily: mono, fontSize: 8.5, letterSpacing: '0.14em', textTransform: 'uppercase', color: RR.dim }}>{t('drawn, not photographed')}</span>
+            </div>
+          </div>
+
+          <div style={{ minWidth: 0 }}>
+            <LineDrawing />
+            <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 10, marginTop: 6, paddingTop: 6, borderTop: '1px solid rgba(255,255,255,0.10)' }}>
+              <span style={{ fontFamily: mono, fontSize: 8.5, letterSpacing: '0.18em', textTransform: 'uppercase', color: RR.faint }}>{t('the work')}</span>
+              <span style={{ fontFamily: mono, fontSize: 8.5, letterSpacing: '0.14em', textTransform: 'uppercase', color: RR.dim }}>{t('one job, to paid')}</span>
+            </div>
+          </div>
+        </div>
+
+        {error ? (
+          <p role="alert" style={{ margin: '10px 0 0', fontFamily: condensed, fontSize: 13, color: RR.signRed }}>
+            {error}
+          </p>
+        ) : null}
+      </div>
     </figure>
   );
 }
