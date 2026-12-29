@@ -220,3 +220,88 @@
   .rr-docket.is-stop .rr-docket-state { color: rgb(var(--record-ink)); }
   .rr-queue-row { text-decoration: none; }
 }
+
+/* ── WRITING THE JOB ────────────────────────────────────────────────────────────
+   The adding-a-job screen was the last thing in the book still shaped like a form: a
+   label, a grey box, a label, a grey box, seven times down a page. It is also the one
+   screen a man meets with a phone in one hand at the back of a trailer, so it was the
+   least Roadrunner thing in the product.
+
+   So a field is a line, the way it is on the sheet it belongs to. The fact is set in
+   the machine's small capitals above it; the answer is written on a hairline rule in
+   the same working hand as the rest of the page, and the rule thickens to ink when a
+   thumb lands on it — that is the whole of the interaction. No boxes, no fills, no
+   rounded corners, nothing that could be lifted off any other website.
+
+   Two sizes, and only two. The customer and the run are set large and tight, because
+   on a job sheet those are the job; everything else is written at reading size. The
+   one ink shape on the page is the band that writes it down, and it is the same band
+   that opens the sheet — the way in and the way on are one object. */
+.rr-write { display: grid; gap: 1.1rem; }
+
+.rr-write-head { display: grid; gap: .3rem; padding-bottom: .65rem; border-bottom: 2px solid rgb(var(--record-ink)); }
+.rr-write-kicker { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .55rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: rgb(var(--record-ink) / .55); }
+.rr-write-titlerow { display: flex; align-items: baseline; gap: .7rem; flex-wrap: wrap; }
+.rr-write-no { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: clamp(1.9rem, 7vw, 2.35rem); font-weight: 700; line-height: .95; letter-spacing: -.05em; color: rgb(var(--record-ink)); font-variant-numeric: tabular-nums; }
+.rr-write-state { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .58rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+
+.rr-write-field { display: block; min-width: 0; }
+.rr-write-label { display: block; margin-bottom: .1rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .55rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: rgb(var(--record-ink) / .55); }
+.rr-write-input {
+  display: block;
+  width: 100%;
+  min-height: 2.4rem;
+  padding: .1rem 0 .3rem;
+  border: 0;
+  border-bottom: 1px solid rgb(var(--record-ink) / .24);
+  border-radius: 0;
+  background: transparent;
+  color: rgb(var(--record-ink));
+  font-family: var(--font-roadrunner-work);
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -.005em;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+.rr-write-input::placeholder { color: rgb(var(--record-ink) / .3); font-weight: 400; }
+.rr-write-input:focus { border-bottom-color: rgb(var(--record-ink)); box-shadow: 0 1px 0 rgb(var(--record-ink)); }
+.rr-write-input.is-big { padding: .05rem 0 .35rem; font-size: clamp(1.35rem, 4.4vw, 1.7rem); font-weight: 700; line-height: 1.15; letter-spacing: -.035em; }
+textarea.rr-write-input { min-height: 3.2rem; line-height: 1.45; font-weight: 500; resize: vertical; }
+
+.rr-write-select { position: relative; display: block; }
+.rr-write-select::after { content: '▾'; position: absolute; right: .15rem; bottom: .5rem; font-size: .6rem; line-height: 1; color: rgb(var(--record-ink) / .45); pointer-events: none; }
+.rr-write-select select { padding-right: 1.1rem; cursor: pointer; }
+
+.rr-write-run { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; gap: .65rem; }
+.rr-write-arrow { padding-bottom: .55rem; color: rgb(var(--record-red)); font-size: 1.15rem; line-height: 1; }
+
+.rr-write-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem 1.1rem; }
+
+.rr-write-help { display: block; margin-top: .3rem; font-size: .72rem; line-height: 1.45; color: rgb(var(--record-ink) / .55); }
+.rr-write-help a { color: rgb(var(--record-red)); }
+
+.rr-write-more { display: flex; align-items: center; gap: .6rem; width: 100%; min-height: 44px; padding: .55rem 0; border: 0; border-top: 1px solid rgb(var(--record-ink) / .16); border-bottom: 1px solid rgb(var(--record-ink) / .16); background: none; text-align: left; cursor: pointer; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .58rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgb(var(--record-ink) / .6); -webkit-tap-highlight-color: transparent; }
+.rr-write-more span:last-child { margin-left: auto; font-size: .9rem; letter-spacing: 0; color: rgb(var(--record-red)); }
+
+.rr-write-block { display: grid; gap: .5rem; padding-top: .1rem; }
+
+.rr-write-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; padding-top: .3rem; }
+.rr-write-save { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex: 1 1 15rem; min-height: 60px; padding: .9rem 1.05rem; border: 0; border-radius: 0; background: rgb(var(--record-ink)); color: rgb(var(--record-paper)); font-family: var(--font-roadrunner-work); font-size: 1.02rem; font-weight: 700; letter-spacing: -.015em; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.rr-write-save span:last-child { font-size: 1.35rem; font-weight: 400; line-height: 1; color: rgb(var(--record-signal)); }
+.rr-write-save:active { background: rgb(var(--record-ink) / .84); }
+.rr-write-save:disabled { opacity: .55; cursor: default; }
+.rr-write-quiet { min-height: 44px; padding: 0 .1rem; border: 0; background: none; color: rgb(var(--record-ink) / .65); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .58rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
+.rr-write-remove { margin-left: auto; min-height: 44px; padding: 0 .1rem; border: 0; background: none; color: rgb(var(--record-ink) / .42); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .55rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+
+/* A phone writes the run one line under the other: two big words side by side at that
+   width would be two half-words. The arrow goes, because the labels already say which
+   is which, and a rotated arrow is a decoration pretending to be information. */
+@media (max-width: 560px) {
+  .rr-write-run { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+  .rr-write-arrow { display: none; }
+  .rr-write-pair { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+  .rr-write-remove { margin-left: 0; }
+}
