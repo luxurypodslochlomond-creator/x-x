@@ -7,6 +7,7 @@ import { addPapers } from '@/components/roadrunner/papers';
 import { keepVersion } from '@/components/roadrunner/bookVersions';
 import { RR } from '@/components/roadrunner/roadrunnerSurface';
 import { condensed, mono } from '@/components/roadrunner/roadrunnerUi';
+import PaperPanel from '@/components/roadrunner/PaperPanel';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
 // ── SORT THE PAPERS ─────────────────────────────────────────────────────────
@@ -96,12 +97,8 @@ export default function SortThePapers({ invoices = [], onFiled }) {
   if (plan.unreadable || (!plan.ready.length && !plan.on && !plan.noTicket)) return null;
 
   return (
-    <section style={{ marginTop: 18, border: `1px solid ${RR.steel}`, borderLeft: `3px solid ${RR.amber}`, background: RR.panel, padding: '13px 14px 15px' }}>
-      <div style={{ fontFamily: mono, fontSize: 9, letterSpacing: '0.16em', textTransform: 'uppercase', color: RR.amberDim }}>
-        {t('sort the papers')}
-      </div>
-
-      <div style={{ fontFamily: condensed, fontSize: 17, lineHeight: 1.3, color: RR.bone, marginTop: 7, maxWidth: '42ch' }}>
+    <PaperPanel label={t('sort the papers')} style={{ marginTop: 18 }}>
+      <div style={{ fontFamily: condensed, fontSize: 17, lineHeight: 1.3, color: RR.bone, maxWidth: '42ch' }}>
         {t('Each photograph on this phone filed on the ticket that bills its load, matched by the job number the paper carries.')}
       </div>
 
@@ -145,6 +142,6 @@ export default function SortThePapers({ invoices = [], onFiled }) {
       <p style={{ margin: '10px 0 0', fontSize: 12.5, lineHeight: 1.6, color: RR.faint, maxWidth: '52ch' }}>
         {t('Filing is not proof. The book matches a paper to the load it names and keeps a version of every ticket it changes — it cannot tell you a signature is genuine, or that a border will accept the page.')}
       </p>
-    </section>
+    </PaperPanel>
   );
 }

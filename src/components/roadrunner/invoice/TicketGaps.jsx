@@ -1,6 +1,7 @@
 import React from 'react';
 import { RR } from '@/components/roadrunner/roadrunnerSurface';
-import { condensed, mono } from '@/components/roadrunner/roadrunnerUi';
+import { condensed } from '@/components/roadrunner/roadrunnerUi';
+import PaperPanel from '@/components/roadrunner/PaperPanel';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import { gapsOn } from './paperReading';
 
@@ -24,15 +25,12 @@ export default function TicketGaps({ draft }) {
   }
 
   return (
-    <div style={{ border: `1px solid ${RR.steel}`, borderLeft: `3px solid ${RR.amber}`, background: RR.panel, padding: '12px 14px 14px' }}>
-      <div style={{ fontFamily: mono, fontSize: 9, letterSpacing: '0.16em', textTransform: 'uppercase', color: RR.amberDim, marginBottom: 8 }}>
-        {t(gaps.length === 1 ? 'one thing still blank' : '{n} things still blank', { n: gaps.length })}
-      </div>
+    <PaperPanel label={t(gaps.length === 1 ? 'one thing still blank' : '{n} things still blank', { n: gaps.length })}>
       <div style={{ display: 'grid', gap: 5 }}>
         {gaps.map((gap) => (
           <div key={gap} style={{ fontFamily: condensed, fontSize: 15, lineHeight: 1.3, color: RR.bone }}>· {t(gap)}</div>
         ))}
       </div>
-    </div>
+    </PaperPanel>
   );
 }
