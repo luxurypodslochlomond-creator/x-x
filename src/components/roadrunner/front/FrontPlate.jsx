@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ROADRUNNER_PAINTING, ROADRUNNER_PAINTING_WIDE, ROADRUNNER_PAINTING_ALT } from '@/components/roadrunner/roadrunnerPainting';
+import PairingPlate from '@/components/roadrunner/front/PairingPlate';
 import useV8Audio from '@/hooks/useV8Audio';
 import { RR } from '@/components/roadrunner/roadrunnerSurface';
 import { condensed, mono } from '@/components/roadrunner/roadrunnerUi';
@@ -16,7 +16,7 @@ import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguag
 // own chassis. That is the one thing on the internet that cannot be borrowed from a template.
 //
 // The plate says only what is true: the engine, the form, and where the book lives. It does not
-// say a maker's name, because the painting deliberately carries none, and it does not claim a
+// say a maker's name, because the drawing deliberately carries none, and it does not claim a
 // figure about his work, because on a first visit there is no work to claim.
 export default function FrontPlate() {
   const { t } = useRoadrunnerLanguage();
@@ -41,27 +41,12 @@ export default function FrontPlate() {
 
   return (
     <figure className={`rrf-painted-cover rrf-front-plate${running ? ' is-running' : ''}`} style={{ background: RR.cab }}>
-      <button
-        type="button"
-        onClick={sound}
-        aria-label={t('Play the engine')}
-        title={t('Play the engine')}
-        className="rrf-painting-button"
-      >
-        <picture>
-          <source media="(min-width: 900px)" srcSet={ROADRUNNER_PAINTING_WIDE} />
-          {/* The frame crops the painter's corner, exactly as the yard's own cover does. */}
-          <img
-            className="rrf-painting"
-            src={ROADRUNNER_PAINTING}
-            alt={t(ROADRUNNER_PAINTING_ALT)}
-            width="800"
-            height="1000"
-            fetchPriority="high"
-            decoding="async"
-          />
-        </picture>
-      </button>
+      {/* ── TWO DRAWINGS, ONE SEAM ────────────────────────────────────────────
+          The motor, drawn as a true side elevation, and the line her work runs on. No
+          painting, no mountain, no mood borrowed from a gallery: a machine and its
+          record, in one hand, at one weight of line. See MotorDrawing.jsx and
+          LineDrawing.jsx for why each half is drawn the way it is. */}
+      <PairingPlate onSound={sound} running={running} />
 
       {/* Her own sidelights, lit for exactly as long as the recording turns. */}
       <span
@@ -106,11 +91,11 @@ export default function FrontPlate() {
 
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 9 }}>
           <span style={{ fontFamily: mono, fontSize: 8.5, letterSpacing: '0.24em', textTransform: 'uppercase', color: RR.muted }}>
-            {t('the motor')}
+            {t('the plate')}
           </span>
           <span style={{ flex: 1, height: 1, background: RR.hair }} />
           <span style={{ fontFamily: mono, fontSize: 8.5, letterSpacing: '0.2em', textTransform: 'uppercase', color: RR.birdEmber, fontWeight: 700 }}>
-            {t('tap her to hear it')}
+            {t('bolted to the chassis')}
           </span>
         </div>
 

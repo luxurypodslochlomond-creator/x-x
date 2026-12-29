@@ -350,3 +350,84 @@
     animation: none;
   }
 }
+
+/* ── THE PAIRING ───────────────────────────────────────────────────────────────
+   Two drawings and one seam. The motor on the left, drawn as a side elevation; the
+   line her work runs on, on the right. They are the same weight of line because they
+   are the same claim — a machine, and the record of what it did — and a painting
+   would have made the first half a mood and the second half impossible to draw.
+
+   Nothing here is a card. The only division is a hairline down the seam, the only
+   colour is the book's amber spent on the last station and the engine's own figure,
+   and the captions are set in the same machine capitals as the rest of the book. On
+   a narrower glass the seam turns horizontal and the two drawings stand one above the
+   other rather than side by side. */
+.rrf-pairing {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.rrf-pairing-motor,
+.rrf-pairing-line {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 16px 16px 10px;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+
+.rrf-pairing-motor {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rrf-pairing-motor:active {
+  opacity: 0.88;
+}
+
+.rrf-pairing-line {
+  border-left: 1px solid rgb(var(--rr-ui-rule));
+}
+
+.rrf-pairing svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.rrf-pairing-cap {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-top: 0.35rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid rgb(var(--rr-ui-rule));
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgb(var(--rr-ui-ink) / 0.62);
+}
+
+.rrf-pairing-cap span:last-child {
+  color: rgb(var(--rr-ui-label));
+}
+
+@media (max-width: 900px) {
+  .rrf-pairing {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rrf-pairing-line {
+    border-left: 0;
+    border-top: 1px solid rgb(var(--rr-ui-rule));
+  }
+}
