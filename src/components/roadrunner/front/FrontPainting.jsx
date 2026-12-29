@@ -87,10 +87,40 @@ import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguag
 // on the wheel, red behind him. A working driver at two in the morning is the coolest thing in
 // the frame and he never needed a hat to be it.
 //
-// The wheels are the one thing to keep a driver's eye on, as always. A wheel is the first thing
-// a man checks, and this frame has dark forged hubs rather than the deep-dish bright ones two
-// passes ago. If they read as car wheels to him, the wheels go back and the rest stays.
-const ART = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/0771553fcc956946c0e95022252efea1_generated_image.png';
+// ── THE SIXTH PASS: THE V8 FRONT, THE NAME ON THE TRAILER, THE MOON ────────
+// Brian, 29 December: "is it a Scania and real coolasfuck cowboy and scan v8 custom bro with
+// best amber lights in right location... you think we should have roadrunner19 on trailer...
+// can sky be better at night in moon bro with mountains please?"
+//
+// THE FRONT. He is right and the drivers were right on 17 December about the same fault: a
+// smooth badge-less face is not top of the range, it is generic, and a man who has spent his
+// life in a cab-over checks the grille and the step ring before he checks anything else. So the
+// V8 front is told properly again — five horizontal bars with hard machined top edges, a deep
+// swage below, rectangular headlamps in the corners, mirror arms on forward-reaching stalks,
+// and a swaged step ring with diamond plate cut into the skirt. That is the shape of the
+// current flagship rather than a memory of one.
+//
+// STILL NO BADGE, AND THAT IS HIS OWN RULE, NOT MINE. roadrunnerPainting.js has it in his
+// words from 15 December: "no v8 16 liter detail for me... never mind cowboys." A maker's name
+// on the metal is somebody else's property the moment this is sold, and an engine capacity on a
+// painting is touting. The shape earns the respect; the badge would only borrow it.
+//
+// THE NAME ON THE TRAILER is the one piece of lettering that is not borrowed, which is exactly
+// why it belongs there: it is his own name on his own trailer, which is what a haulier has
+// always done. ROADRUNNER 19, set level along the upper flank, and nothing else written on it.
+//
+// THE SKY. A full moon high and to one side with thin cloud across it, and ONE mountain range
+// along the horizon, painted pale and high-key so it does not press down on the picture. One
+// ridge, once — the double Mont Blanc was this file's own fault on 16 December, and the wet
+// road reflects her lamps, her red cab and her body and never the mountain.
+//
+// THE LAMPS, in the places a driver looks: five on the roof visor, a row of markers across the
+// front panel, five round amber lamps on the bar, and the side markers running the length of
+// both flanks and the trailer skirt.
+//
+// The wheels are still the one thing to keep a driver's eye on. A wheel is the first thing a
+// man checks.
+const ART = 'https://media.base44.com/images/public/6889f31e76713b9cd47e043c/f0d817c58a0670246f2b411706ed76df_generated_image.png';
 
 export default function FrontPainting() {
   const { t } = useRoadrunnerLanguage();
@@ -100,7 +130,7 @@ export default function FrontPainting() {
       src={ART}
       number="RR 003"
       medium="night study"
-      alt={t('A night study: a smooth flat-fronted electric-era unit with no grille and no badge, coupled to a low-drag trailer on an empty motorway, a full-width amber light signature across the front above a hand-fabricated steel bull bar carrying four amber spots, camera-mirror stalks instead of glass, every other lamp burning amber, the cab lit signal red with one man alone behind the glass, the wet road returning amber and red.')}
+      alt={t('A night study: a flat-fronted V8 unit with a five-bar grille and a swaged step ring, its trailer lettered ROADRUNNER 19 along the upper flank, on an empty motorway under a full moon and one pale mountain range, five amber lamps on the roof visor, five round amber lamps on a fabricated steel bull bar, markers down both flanks, the cab lit signal red with one man alone behind the glass, the wet road returning amber and red.')}
     />
   );
 }

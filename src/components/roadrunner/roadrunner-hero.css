@@ -24,6 +24,15 @@
   /* The crop is taken off the sky and the road, never off the machine: the lorry sits low and
      centre in the painting, so the window is pulled down towards it. */
   object-position: center 58%;
+  /* ── THE PAINTER SIGNS HIS WORK, AND THE FRAME CROPS IT ──────────────────────
+     The night study comes back from the painter with a small signature in the bottom right
+     corner, every time it is painted. This record cannot print a false credit on its own
+     wall — the same rule the yard painting already lives under (roadrunner-painted.css) —
+     and painting it out is a lie with a brush. So the frame crops it: a hair of scale, clipped
+     by the frame that was already overflow:hidden, and the mark falls outside the window.
+     Six per cent is invisible on a painting and enough to lose a corner. */
+  transform: scale(1.06);
+  transform-origin: center 58%;
 }
 .rr-hero-plate-foot {
   display: flex;
@@ -42,6 +51,9 @@
     height: auto;
     aspect-ratio: 4 / 5;
     object-position: center;
+    /* The handset window already throws away both ends of the wide painting, which is where
+       the painter's mark lives, so the scale is pulled back to nothing. */
+    transform: none;
   }
   .rr-hero-plate-foot { padding-inline: 1.125rem; }
 }
