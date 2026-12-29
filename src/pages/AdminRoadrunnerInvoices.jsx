@@ -19,6 +19,8 @@ import SignButton from '@/components/roadrunner/SignButton';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import RoadrunnerShare from '@/components/roadrunner/RoadrunnerShare';
 import { keepDraft, readDraft, dropDraft } from '@/components/roadrunner/draftKeeper';
+import { keepVersion } from '@/components/roadrunner/bookVersions';
+import SortThePapers from '@/components/roadrunner/papers/SortThePapers';
 // The book is kept on this device, not on a server behind a sign-in. See bookStore.js.
 import { book } from '@/components/roadrunner/bookStore';
 import StatementDesk from '@/components/roadrunner/StatementDesk';
@@ -47,33 +49,6 @@ const fingerprint = (invoice) =>
     (invoice?.documents || []).map((doc) => [doc.file_uri, doc.name, doc.job_no, doc.source_job_id, doc.kind, doc.source_saved_at]),
     invoice?.payment_pack || null,
   ]);
-
-// A photograph of a document, not a draft of one: written once, never tidied.
-const keepVersion = async (before) => {
-  const kept = {
-    invoice_id: before.id,
-    invoice_number: before.invoice_number || '',
-    customer_name: before.customer_name || '',
-    customer_email: before.customer_email || '',
-    customer_address: before.customer_address || '',
-    customer_ref: before.customer_ref || '',
-    jobs: before.jobs || [],
-    documents: before.documents || [],
-    payment_pack: before.payment_pack || null,
-    vat_rate: before.vat_rate ?? 0,
-    subtotal: before.subtotal ?? 0,
-    vat_amount: before.vat_amount ?? 0,
-    total: before.total ?? 0,
-    status: before.status || 'draft',
-    notes: before.notes || '',
-    payment_details: before.payment_details || '',
-    reprice_note: before.reprice_note || '',
-    saved_on: new Date().toISOString(),
-  };
-  if (before.issued_on) kept.issued_on = before.issued_on;
-  if (before.due_on) kept.due_on = before.due_on;
-  await book.RoadrunnerRevision.create(kept);
-};
 
 export default function AdminRoadrunnerInvoices() {
   const { t } = useRoadrunnerLanguage();
@@ -494,6 +469,11 @@ export default function AdminRoadrunnerInvoices() {
               onAskDelete={setConfirming}
               onRemove={remove}
             />
+
+            {/* ── AND THE PAPERS SORTED, NOT JUST LISTED ──
+                Every photograph already on this phone, filed on the ticket that bills its
+                load — measured before it moves, and honest about what it cannot prove. */}
+            <SortThePapers invoices={invoices} onFiled={load} />
 
             {/* ── THE ACCOUNT, NOT JUST THE TICKETS ──
                 A pile of invoices cannot answer what a customer's accounts department
