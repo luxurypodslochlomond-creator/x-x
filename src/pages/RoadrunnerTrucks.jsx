@@ -12,7 +12,7 @@ import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguag
 import { book } from '@/components/roadrunner/bookStore';
 import VehicleLamp from '@/components/roadrunner/trucks/VehicleLamp';
 import VehicleSheet from '@/components/roadrunner/trucks/VehicleSheet';
-import { dayWords, lampFor, sortedByWorst, worstLamp, worstLine } from '@/components/roadrunner/trucks/vehicleLamps';
+import { dayWords, lampFor, pairedWords, sortedByWorst, worstLamp, worstLine } from '@/components/roadrunner/trucks/vehicleLamps';
 import Binnacle from '@/components/roadrunner/binnacle/Binnacle';
 import DriversOnTheBook from '@/components/roadrunner/fleet/DriversOnTheBook';
 import DriverSheet from '@/components/roadrunner/fleet/DriverSheet';
@@ -145,7 +145,7 @@ export default function RoadrunnerTrucks() {
         {missingRecord ? <p className="rr-sheet-notice" role="status">{t('That driver or vehicle is not on this phone.')}</p> : null}
         {draft ? (
           <>
-            <VehicleSheet key={draft.id} vehicle={draft} onSave={save} onBack={closeRecord} onDelete={remove} />
+            <VehicleSheet key={draft.id} vehicle={draft} vehicles={vehicles} onSave={save} onBack={closeRecord} onDelete={remove} />
             <FleetJobs key={`jobs-${draft.id}`} recordId={draft.id} kind="vehicle" />
           </>
         ) : man ? (
@@ -192,6 +192,8 @@ export default function RoadrunnerTrucks() {
               {shown.map((vehicle) => {
                 const near = worstLine(vehicle.lines || []);
                 const { days } = lampFor(near?.due_on);
+                // What it runs with: the trailers behind a unit, the units on a trailer.
+                const paired = pairedWords(vehicle, vehicles);
                 return (
                   <button
                     key={vehicle.id}
@@ -245,6 +247,24 @@ export default function RoadrunnerTrucks() {
                         </span>
                         {near ? ` · ${t(near.label)} ${near.due_on ? dayWords(days) : t('no date set')}` : ` · ${t('no dates on it yet')}`}
                       </span>
+                      {/* ── THE OTHER HALF OF THE MOTOR ──
+                          A unit's row that does not say which trailer it works with leaves a
+                          man to remember it, which is the whole job the book is doing. */}
+                      {paired ? (
+                        <span
+                          style={{
+                            display: 'block',
+                            fontFamily: mono,
+                            fontSize: 9,
+                            letterSpacing: '0.12em',
+                            textTransform: 'uppercase',
+                            color: '#8C5A1E',
+                            marginTop: 4,
+                          }}
+                        >
+                          {vehicle.kind === 'trailer' ? t('on') : t('pulls')} {paired}
+                        </span>
+                      ) : null}
                     </span>
                     <WayMark size={17} tone="rgba(18,19,15,0.34)" />
                   </button>

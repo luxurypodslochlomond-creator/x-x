@@ -111,16 +111,57 @@ export const nextDate = (line) => {
 // ── THE NAMES A HAULIER KEEPS, AND NOT ONE INTERVAL ──────────────────────────
 // These are only offered as names to save a man typing. Every date and every interval behind
 // them is his, because it is his undertaking and his maintenance provider, not this app's.
-export const STARTERS = [
+//
+// ── AND A UNIT IS NOT A TRAILER ──────────────────────────────────────────────
+// The one list was wrong, and it was wrong in the way that makes a page feel stupid: it
+// offered "trailer test" on a tractor unit and "tacho calibration" on a trailer that has no
+// tachograph and never will. A man who knows his fleet reads that and stops trusting the rest
+// of it. So the chips follow the kind, because the papers do: the unit carries the MOT, the
+// tachograph and the O-licence; the trailer carries its own test and its own registration, and
+// has no driver, no card and no calibration. Both keep a safety inspection, because both get
+// one. Nothing here is an interval and nothing is a regulation — they are names on a chip.
+const UNIT_STARTERS = [
   'MOT',
   'safety inspection',
   'tacho calibration',
   'insurance',
   'O-licence',
-  'driver CPC',
-  'trailer test',
   'waste carrier',
 ];
+
+const TRAILER_STARTERS = [
+  'trailer test',
+  'safety inspection',
+  'insurance',
+  'trailer registration',
+];
+
+export const startersFor = (kind) => (kind === 'trailer' ? TRAILER_STARTERS : UNIT_STARTERS);
+
+// ── WHAT RUNS WITH WHAT ──────────────────────────────────────────────────────
+// A tractor unit earns nothing on its own and a trailer goes nowhere without one, so the two
+// records point at each other. The link is kept on the unit (its own list of trailers) and read
+// back from the trailer, so nothing is stored twice and a trailer can never be in two places at
+// once in the book. This is a pairing of records, not a live hitch: the book does not know what
+// is on the back this morning, and it will not pretend to.
+export const trailersOf = (vehicle, all = []) =>
+  (vehicle?.trailers || [])
+    .map((id) => all.find((other) => other.id === id))
+    .filter(Boolean);
+
+export const pulledBy = (vehicle, all = []) =>
+  vehicle?.id
+    ? all.filter((other) => other.kind !== 'trailer' && (other.trailers || []).includes(vehicle.id))
+    : [];
+
+export const pairedWords = (vehicle, all = []) => {
+  if (vehicle?.kind === 'trailer') {
+    const units = pulledBy(vehicle, all).map((unit) => unit.reg).filter(Boolean);
+    return units.length ? units.join(' · ') : '';
+  }
+  const trailers = trailersOf(vehicle, all).map((trailer) => trailer.reg).filter(Boolean);
+  return trailers.join(' · ');
+};
 
 export const sortedByWorst = (vehicles = []) =>
   [...vehicles].sort((a, b) => ORDER[worstLamp(a.lines)] - ORDER[worstLamp(b.lines)]);

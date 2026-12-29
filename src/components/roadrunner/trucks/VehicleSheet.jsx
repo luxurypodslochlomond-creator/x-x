@@ -7,13 +7,14 @@ import SayIt from '@/components/roadrunner/say/SayIt';
 import VehicleLamp from '@/components/roadrunner/trucks/VehicleLamp';
 import { UnitMark, TrailerMark } from '@/components/roadrunner/RoadrunnerMarks';
 import {
-  STARTERS,
   dateWords,
   dayWords,
   iso,
   lampFor,
   nextDate,
+  pulledBy,
   sortedLines,
+  startersFor,
   today,
   worstLamp,
 } from '@/components/roadrunner/trucks/vehicleLamps';
@@ -30,7 +31,7 @@ import {
 // The interval is his. If he says a safety inspection comes round every six weeks, the book
 // rolls it forward six weeks from the date it was due — not from the day he finally got round to
 // ticking it — so a test done a week late does not walk the whole year a week late behind it.
-export default function VehicleSheet({ vehicle, onSave, onBack, onDelete }) {
+export default function VehicleSheet({ vehicle, vehicles = [], onSave, onBack, onDelete }) {
   const { t } = useRoadrunnerLanguage();
   const [draft, setDraft] = useState(vehicle);
   const [form, setForm] = useState(null);
@@ -43,6 +44,21 @@ export default function VehicleSheet({ vehicle, onSave, onBack, onDelete }) {
 
   const lines = sortedLines(draft.lines || []);
   const lit = worstLamp(draft.lines || []);
+  // The chips follow the motor: a trailer has no tachograph and a unit has no trailer test.
+  const starters = startersFor(draft.kind);
+
+  // ── WHAT RUNS WITH IT ──
+  // Held on the unit, read back from the trailer, so a trailer is never in two places in the
+  // book at once. One tap hitches or unhitches, and nothing is asked for twice.
+  const isUnit = draft.kind !== 'trailer';
+  const trailersOnBook = vehicles.filter((other) => other.kind === 'trailer' && other.id !== draft.id);
+  const hitched = draft.trailers || [];
+  const toggleTrailer = (id) =>
+    push({
+      ...draft,
+      trailers: hitched.includes(id) ? hitched.filter((held) => held !== id) : [...hitched, id],
+    });
+  const myUnits = pulledBy(draft, vehicles);
 
   const startAdding = (label = '') => setForm({ label, due_on: '', repeat: 'none', every: 1 });
 
@@ -149,6 +165,93 @@ export default function VehicleSheet({ vehicle, onSave, onBack, onDelete }) {
         />
       </div>
 
+      {/* ── WHAT RUNS WITH IT ──────────────────────────────────────────────────
+          A unit and a trailer are two records with two sets of papers, and a fleet is the
+          pairing between them. So the unit carries the trailers it works with, one tap
+          each, and the trailer reads back which units it is on — never stored twice. */}
+      <div style={{ marginTop: 20 }}>
+        <div style={{ display: 'flex', alignItems: 'baseline', gap: 9 }}>
+          <span style={{ fontFamily: mono, fontSize: 9, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#8C5A1E', flex: 1 }}>
+            {isUnit ? t('the trailers it pulls') : t('pulled by')}
+          </span>
+          {isUnit && hitched.length ? (
+            <span style={{ fontFamily: mono, fontSize: 9.5, letterSpacing: '0.12em', color: 'rgba(18,19,15,0.45)' }}>{hitched.length}</span>
+          ) : null}
+        </div>
+
+        {isUnit ? (
+          trailersOnBook.length ? (
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
+              {trailersOnBook.map((trailer) => {
+                const on = hitched.includes(trailer.id);
+                return (
+                  <button
+                    key={trailer.id}
+                    type="button"
+                    onClick={() => toggleTrailer(trailer.id)}
+                    aria-pressed={on}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 7,
+                      minHeight: 40,
+                      border: `1px solid ${on ? RR.birdEmber : 'rgba(18,19,15,0.2)'}`,
+                      background: on ? 'rgba(210,69,30,0.08)' : 'rgba(255,255,255,0.7)',
+                      color: on ? '#8A2A0E' : 'rgba(18,19,15,0.55)',
+                      borderRadius: 999,
+                      padding: '6px 13px',
+                      fontFamily: condensed,
+                      fontSize: 13,
+                      fontWeight: 800,
+                      letterSpacing: '0.08em',
+                      textTransform: 'uppercase',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <TrailerMark size={16} tone="currentColor" />
+                    {trailer.reg || t('no plate')}
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            <p style={{ margin: '8px 0 0', fontFamily: mono, fontSize: 9, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(18,19,15,0.45)', lineHeight: 1.7 }}>
+              {t('no trailers on the book yet — put one on and it can be hitched here')}
+            </p>
+          )
+        ) : myUnits.length ? (
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
+            {myUnits.map((unit) => (
+              <span
+                key={unit.id}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 7,
+                  border: `1px solid ${RR.birdEmber}`,
+                  background: 'rgba(210,69,30,0.08)',
+                  color: '#8A2A0E',
+                  borderRadius: 999,
+                  padding: '6px 13px',
+                  fontFamily: condensed,
+                  fontSize: 13,
+                  fontWeight: 800,
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
+                }}
+              >
+                <UnitMark size={16} tone="currentColor" />
+                {unit.reg || t('no plate')}
+              </span>
+            ))}
+          </div>
+        ) : (
+          <p style={{ margin: '8px 0 0', fontFamily: mono, fontSize: 9, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(18,19,15,0.45)', lineHeight: 1.7 }}>
+            {t('no unit is pulling this one yet — hitch it from the unit’s own page')}
+          </p>
+        )}
+      </div>
+
       <div style={{ marginTop: 22, display: 'flex', alignItems: 'baseline', gap: 10 }}>
         <span style={{ fontFamily: mono, fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#8C5A1E', flex: 1 }}>
           {t('what keeps it on the road')}
@@ -252,7 +355,7 @@ export default function VehicleSheet({ vehicle, onSave, onBack, onDelete }) {
             </p>
           ) : null}
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
-            {STARTERS.map((name) => (
+            {starters.map((name) => (
               <button
                 key={name}
                 type="button"
@@ -359,7 +462,7 @@ export default function VehicleSheet({ vehicle, onSave, onBack, onDelete }) {
             {t('put a date on it')}
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-            {STARTERS.map((name) => (
+            {starters.map((name) => (
               <button
                 key={name}
                 type="button"
