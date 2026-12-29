@@ -60,6 +60,9 @@ export async function buildHandoff(job = {}) {
       // The registration travels, not the id: a wagon's id belongs to the phone it was written on,
       // and the office's book gives a wagon its own. The reg is the word both books can agree on.
       vehicle_reg: job.vehicle_reg || '',
+      // The trailer travels for the same reason the unit does: the office has to be able
+      // to say which piece of equipment is on the load when a test date comes up.
+      trailer_reg: job.trailer_reg || '',
       customer: job.customer || '',
       from: job.from || '',
       to: job.to || '',
@@ -138,6 +141,8 @@ export async function takeInHandoff(handoff) {
     // stays true even if the office calls that wagon something else.
     vehicle_id: '',
     vehicle_reg: String(job.vehicle_reg || '').trim(),
+    trailer_id: '',
+    trailer_reg: String(job.trailer_reg || '').trim(),
     customer: job.customer || '',
     from: job.from || '',
     to: job.to || '',

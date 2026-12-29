@@ -55,9 +55,9 @@ export default function JobRow({ job, onOpen }) {
         {/* The motor, when one was named. Quiet and beside the hand that drove it, because on a
             five-truck book the two words a man scans for are who and which. Nothing appears on a
             one-wagon book where the field was never filled in. */}
-        {job.vehicle_reg ? (
+        {job.vehicle_reg || job.trailer_reg ? (
           <span style={{ fontFamily: mono, fontSize: 9, letterSpacing: '0.12em', textTransform: 'uppercase', color: RR.dim }}>
-            {job.vehicle_reg}
+            {[job.vehicle_reg, job.trailer_reg].filter(Boolean).join(' + ')}
           </span>
         ) : null}
         <span style={{ flex: 1, minWidth: 0 }} />

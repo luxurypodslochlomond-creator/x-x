@@ -91,6 +91,9 @@ export default function RoadrunnerJobs() {
       // job it always did and a fleet writes the one field that makes the book readable per unit.
       vehicle_id: '',
       vehicle_reg: '',
+      // And the other half of the load, left empty on a book with no trailers on it.
+      trailer_id: '',
+      trailer_reg: '',
       from: '',
       to: '',
       via: '',

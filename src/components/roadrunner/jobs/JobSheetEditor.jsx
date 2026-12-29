@@ -55,6 +55,24 @@ export default function JobSheetEditor({ draft, onChange, onSave, onBack, onDele
     setDrivers(book.RoadrunnerDriver.list({ sort: 'name' }) || []);
   }, []);
 
+  // ── A UNIT AND A TRAILER ARE TWO THINGS, AND A LOAD HAS BOTH ────────────────
+  // The fleet room has held units and trailers since it was built, and the job named
+  // neither of them properly: one picker listed every vehicle on the book, so a man with
+  // two motors and four trailers chose one of six and the load's other half was never
+  // written down. That is the gap a border finds first — the trailer's test is the paper
+  // that gets looked at — and it is the gap a multi-trailer yard finds every day, because
+  // the trailer that actually went is not on the job that would tell you.
+  //
+  // So the wagon line asks for a unit, a second line asks for the trailer, and both are
+  // read off the same book on the same phone with no signal.
+  const units = wagons.filter((wagon) => (wagon.kind || 'unit') === 'unit');
+  const trailers = wagons.filter((wagon) => wagon.kind === 'trailer');
+
+  const chooseTrailer = (id) => {
+    const trailer = trailers.find((item) => item.id === id);
+    onChange({ ...draft, trailer_id: id || '', trailer_reg: trailer ? trailer.reg || trailer.name || '' : '' });
+  };
+
   const chooseDriver = (id) => {
     const man = drivers.find((item) => item.id === id);
     onChange({ ...draft, driver_id: id || '', driver: man ? man.name || '' : '' });
@@ -122,7 +140,7 @@ export default function JobSheetEditor({ draft, onChange, onSave, onBack, onDele
         <div>
           <JobWriteLine
             label={t('which wagon ran it')}
-            options={wagons.map((wagon) => ({
+            options={units.map((wagon) => ({
               value: wagon.id,
               label: wagon.reg || wagon.name || t('a wagon with no reg'),
             }))}
@@ -130,7 +148,7 @@ export default function JobSheetEditor({ draft, onChange, onSave, onBack, onDele
             value={draft.vehicle_id}
             onChange={chooseWagon}
           />
-          {wagons.length === 0 ? (
+          {units.length === 0 ? (
             <span className="rr-write-help">
               <Link to="/roadrunner/trucks">{t('add a wagon in wagons')}</Link>
             </span>
@@ -154,6 +172,26 @@ export default function JobSheetEditor({ draft, onChange, onSave, onBack, onDele
           ) : null}
         </div>
       </div>
+
+      {/* ── AND WHAT IT WAS PULLING ──
+          Only on a book that has trailers on it, so a one-motor book gains no line it will
+          never use. The trailer is not a second wagon: it is the other half of the load, it
+          carries its own test and its own date, and a job that does not name it cannot tell
+          you which work a trailer coming off the road would have caught. */}
+      {trailers.length > 0 ? (
+        <div style={{ marginTop: 10 }}>
+          <JobWriteLine
+            label={t('which trailer was on the back')}
+            options={trailers.map((trailer) => ({
+              value: trailer.id,
+              label: trailer.reg || trailer.name || t('a trailer with no number'),
+            }))}
+            emptyLabel={t('not said')}
+            value={draft.trailer_id}
+            onChange={chooseTrailer}
+          />
+        </div>
+      ) : null}
 
       {/* ── THE REST WAITS UNTIL IT IS ASKED FOR ──
           Brian, 20 December: a long form frightens a driver, and he is right. The three a

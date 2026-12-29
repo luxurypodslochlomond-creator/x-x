@@ -66,9 +66,9 @@ export default function SheetBlock({ jobs = [], podIds = null, invoices = [], ve
                   {job.customer ? ` · ${job.customer}` : ''}
                 </span>
                 <span className="rr-stopped-word">{t(STOP_WORDS[key])}</span>
-                {job.vehicle_reg || job.driver ? (
+                {job.vehicle_reg || job.trailer_reg || job.driver ? (
                   <span className="rr-queue-chain">
-                    {[job.vehicle_reg, job.driver].filter(Boolean).join(' · ')}
+                    {[job.vehicle_reg, job.trailer_reg, job.driver].filter(Boolean).join(' · ')}
                   </span>
                 ) : null}
                 {invoice ? (
