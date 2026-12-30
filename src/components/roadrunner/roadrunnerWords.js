@@ -374,6 +374,12 @@ const words = [
   // its calibration was English in every tongue — the one room where a date being read
   // correctly decides whether a wagon goes out. Every word on it is here now, including
   // the names a haulier keeps, because the man at the barrier may not read English either.
+  // The two facts on the front door, and the ninety-day count on the crossing.
+  'no live tracking · nothing leaves this phone', 'open source · AGPL-3.0', 'no account · no adverts',
+  'the ninety days', 'days left of ninety', '{used} used in the last 180', 'write the days in',
+  'Full. The next day that fits is {date}.', 'stamp it', 'still there', '{days}d', 'remove',
+  'leave “out” empty while you are still there.',
+  'Counted from the days you typed, both ends of each stay. It is arithmetic, not advice: a residence permit, a visa, an exemption or an agreement with one country is not in this sum.',
   'the papers on this phone', 'photographs, filed on the ticket that bills the load',
   'what customers owe', 'one line each, and a statement',
   'the walk round', 'checked', 'not checked today', 'nothing found', 'check it again',

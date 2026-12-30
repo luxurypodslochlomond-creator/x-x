@@ -1,6 +1,7 @@
 import React from 'react';
 import RoadrunnerPageHead from '@/components/roadrunner/RoadrunnerPageHead';
 import CrossingLamps from '@/components/roadrunner/papers/CrossingLamps';
+import SchengenCounter from '@/components/roadrunner/booth/SchengenCounter';
 import useNarrow from '@/components/roadrunner/useNarrow';
 import { RR } from '@/components/roadrunner/roadrunnerBrand';
 
@@ -20,6 +21,10 @@ export default function RoadrunnerCrossing() {
           standfirst="Every paper a border asks for, a lamp against each. Tap it when it is in the cab."
         />
         <CrossingLamps />
+        {/* The other half of a crossing: not a paper in the cab, but whether there are any days
+            left to go. Counted on the phone from the days he typed, and honest about the rules
+            it cannot see. */}
+        <SchengenCounter />
       </div>
     </div>
   );

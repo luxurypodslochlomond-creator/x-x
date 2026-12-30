@@ -3,6 +3,7 @@ import React from 'react';
 import FrontPlate from '@/components/roadrunner/front/FrontPlate';
 import FrontPainting from '@/components/roadrunner/front/FrontPainting';
 import SafetyLine from '@/components/roadrunner/front/SafetyLine';
+import TrustLine from '@/components/roadrunner/front/TrustLine';
 import AskTheYard from '@/components/roadrunner/AskTheYard';
 import DayLamps from '@/components/roadrunner/front/DayLamps';
 import RoadrunnerTruths from '@/components/roadrunner/RoadrunnerTruths';
@@ -30,6 +31,7 @@ export default function RoadrunnerFront() {
           off the phone. On the front door because it is the one thing a man must not have to
           go looking for, and because a promise made at the bottom of a menu is not a promise. */}
       <SafetyLine />
+      <TrustLine />
       <WorkRecord />
       <AskTheYard record />
       <RecordExtras />
@@ -47,6 +49,7 @@ export default function RoadrunnerFront() {
       <FrontPainting />
       <FrontPlate />
       <SafetyLine />
+      <TrustLine />
       <div className="rrf-painted-front" style={{ paddingTop: 14 }}>
         <AskTheYard />
         <DayLamps />
