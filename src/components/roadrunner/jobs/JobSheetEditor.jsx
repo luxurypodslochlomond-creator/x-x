@@ -8,6 +8,7 @@ import JobLamps from '@/components/roadrunner/jobs/JobLamps';
 import MoneyPath from '@/components/roadrunner/jobs/MoneyPath';
 import JobWriteLine from '@/components/roadrunner/jobs/JobWriteLine';
 import PodCapture from '@/components/roadrunner/PodCapture';
+import StandingTime from '@/components/roadrunner/jobs/StandingTime';
 import SendJobOn from '@/components/roadrunner/jobs/SendJobOn';
 import OnTheSpot from '@/components/roadrunner/jobs/OnTheSpot';
 import { jobStage } from '@/components/roadrunner/jobs/jobTraffic';
@@ -253,6 +254,14 @@ export default function JobSheetEditor({ draft, onChange, onSave, onBack, onDele
           <JobInvoiceLink job={draft} />
         </div>
       </div>
+
+      {/* ── AND WHAT IT COST HIM TO STAND THERE ──
+          Brian, 30 December: the money a driver loses is not lost on the road, it is lost
+          standing still — on a bay nobody opens, or held at a border with the fridge running.
+          It goes here, under the ticks, because it is the same kind of fact: something that
+          happened on this job, written where the job is. Two taps, and it is kept the moment
+          it is pressed. */}
+      <StandingTime job={draft} onChange={onChange} onSave={onSave} />
 
       {/* ── THE POD, PHOTOGRAPHED WHERE IT IS SIGNED ──
           James's fourth note. One picture at the back of the trailer, kept on the phone, and

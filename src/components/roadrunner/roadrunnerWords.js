@@ -392,5 +392,10 @@ const words = [
   // lives there, and a man should not have to know the difference before he can look.
   'who is out today',
   'the yard — every phone on the road, and what it still owes',
+  // Standing time: the money a man loses standing still, and the two waits he argues about.
+  'standing time', 'since', 'on a bay', 'at a border', 'off the bay', 'off the border',
+  'on a bay now', 'held at a border',
+  'this has been running a long time — stop it if the wagon has moved.',
+  'two taps, and the book keeps the two times — no rate, no location, nothing sent anywhere. the wait goes onto the invoice with the hours in it and the money left for you.',
 ];
 export default words;

@@ -26,6 +26,7 @@ import SortThePapers from '@/components/roadrunner/papers/SortThePapers';
 import { book } from '@/components/roadrunner/bookStore';
 import StatementDesk from '@/components/roadrunner/StatementDesk';
 import { draftJobLine, workLinks } from '@/components/roadrunner/workLinks';
+import { standingLines } from '@/components/roadrunner/jobs/standing';
 
 // 'late' is not a status — it is a ticket that has gone out and not come back. It wears
 // the record's ember so it can never be mistaken for one of the three states it sits beside.
@@ -131,7 +132,11 @@ export default function AdminRoadrunnerInvoices() {
       customer_ref: '',
       issued_on: new Date().toISOString().slice(0, 10),
       due_on: '',
-      jobs: sourceJob?.id ? [draftJobLine(sourceJob)] : [],
+      // ── AND THE HOURS HE STOOD STILL, CARRIED ON WITH THE LOAD ──
+      // A wait stamped on the job arrives as its own line with the hours already in it and
+      // the rate blank, so detention is priced in the same sitting as the freight instead of
+      // being remembered three weeks later or, more usually, never billed at all.
+      jobs: sourceJob?.id ? [draftJobLine(sourceJob), ...standingLines(sourceJob)] : [],
       documents: [],
       vat_rate: 20,
       status: 'draft',
