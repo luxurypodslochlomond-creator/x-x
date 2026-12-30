@@ -1,0 +1,73 @@
+// ── THE RUN THAT IS ON THE ROAD ───────────────────────────────────────────────
+// A driver does not open a list. He opens the thing he is in the middle of, so the cab asks the
+// sheet one question and shows one answer: today's work first, and inside that the first run
+// still owed something. If nothing carries today's date it falls back to what he last wrote,
+// because a man on a night trunk at two in the morning does not want an empty screen.
+//
+// The three ticks are the same three the yard reads, and they are read off the job itself so
+// the cab and the board can never disagree: loaded and border cleared are his own marks, and
+// tipped IS the POD — the paper arriving is the tick, which is why tapping it opens the shutter
+// rather than quietly setting a box.
+import { bookJobs } from '@/components/roadrunner/bookStore';
+import { driverOf } from '@/components/roadrunner/jobs/jobTraffic';
+
+const pad = (value) => String(value).padStart(2, '0');
+
+// The day in the phone's own time, not UTC: a shift that starts at half five in Glasgow is on
+// that day in Glasgow.
+export const todayKey = (value = new Date()) => {
+  const when = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(when.getTime())) return '';
+  return `${when.getFullYear()}-${pad(when.getMonth() + 1)}-${pad(when.getDate())}`;
+};
+
+const dayOf = (value) => String(value || '').slice(0, 10);
+
+// A book with no names in it is not a book with a hole in it: a phone that joined without
+// typing a name is read as the man holding it, exactly the way the sheet already reads a blank.
+export const myJobs = (join) => {
+  const jobs = bookJobs.list({ sort: '-created_date', limit: 80 }) || [];
+  const who = String(join?.driver || '').trim().toLowerCase();
+  return jobs.filter((job) => {
+    const name = driverOf(job).toLowerCase();
+    return who ? name === who : !name;
+  });
+};
+
+export const runOnTheRoad = (jobs = []) => {
+  const on = jobs.filter((job) => dayOf(job.date) === todayKey());
+  const working = on.length ? on : jobs;
+  return working.find((job) => !job.pod_returned)
+    || working.find((job) => !job.invoice_paid)
+    || working[0]
+    || null;
+};
+
+export const ticksOf = (job = {}) => [
+  { key: 'loaded', word: 'loaded', on: Boolean(job.loaded) },
+  { key: 'cleared', word: 'border cleared', on: Boolean(job.border_cleared) },
+  { key: 'tipped', word: 'tipped · POD', on: Boolean(job.pod_returned) },
+];
+
+// What a tick writes. The time goes with it, because "loaded" with no clock on it is a memory
+// by the time anybody argues, and a memory is what this book exists to replace.
+export const tickPatch = (key, on) => {
+  const at = on ? new Date().toISOString() : '';
+  if (key === 'loaded') return { loaded: on, loaded_at: at };
+  if (key === 'cleared') return { border_cleared: on, border_cleared_at: at };
+  return {};
+};
+
+// 2m ago · 3h ago. Short, because it sits on the end of a strip that also has to carry the
+// motor and the yard code.
+export const agoWords = (iso) => {
+  if (!iso) return '';
+  const then = new Date(iso).getTime();
+  if (!Number.isFinite(then)) return '';
+  const mins = Math.max(0, Math.round((Date.now() - then) / 60000));
+  if (mins < 1) return 'just now';
+  if (mins < 60) return `${mins}m ago`;
+  const hours = Math.round(mins / 60);
+  if (hours < 24) return `${hours}h ago`;
+  return `${Math.round(hours / 24)}d ago`;
+};
