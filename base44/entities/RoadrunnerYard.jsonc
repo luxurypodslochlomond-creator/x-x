@@ -1,0 +1,50 @@
+{
+  "name": "RoadrunnerYard",
+  "type": "object",
+  "description": "One haulier's yard: the code that lets his drivers' phones report to him, and nothing else. This record exists because a book kept on one phone cannot tell a man with four trucks where any of them is. It holds no jobs, no rates and no customer names \u2014 those stay on the phone they were typed on. It holds a code and the name of the keeper the code belongs to, which is the whole of what the office needs in order to read the road. Closed in every direction: only the yard's own server function touches it, with the service role, so a browser cannot read the code, guess it, change it or list the yards that exist.",
+  "properties": {
+    "code": {
+      "type": "string",
+      "description": "The eight-character code a driver's phone sends with every packet, e.g. K7QM2XPD. Generated on the server from a set with no look-alike letters, so it can be read out down a phone or typed off a card without a mistake. It is a shared secret and is treated as one: a phone holding it can report to the yard, and can do nothing else at all."
+    },
+    "name": {
+      "type": "string",
+      "description": "What the keeper calls his yard, as he typed it. Left empty it is simply 'The yard'."
+    },
+    "keeper_email": {
+      "type": "string",
+      "description": "The signed-in account this yard belongs to \u2014 the office end, the only end that may read the road. Never shown to a driver's phone."
+    },
+    "active": {
+      "type": "boolean",
+      "default": true,
+      "description": "A yard that has been closed stops accepting packets from phones still holding the code, without deleting the road it already kept."
+    }
+  },
+  "required": [
+    "code",
+    "keeper_email"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

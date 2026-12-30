@@ -9,6 +9,7 @@ import RoadrunnerLanguage from '@/components/roadrunner/RoadrunnerLanguage';
 import RoadrunnerLanguageStatus from '@/components/roadrunner/RoadrunnerLanguageStatus';
 import RoadrunnerPaintedHeader from '@/components/roadrunner/RoadrunnerPaintedHeader';
 import RoadrunnerPaintedFooter from '@/components/roadrunner/RoadrunnerPaintedFooter';
+import useSendToYard from '@/components/roadrunner/yard/useSendToYard';
 import '@/components/roadrunner/roadrunner-painted.css';
 import '@/components/roadrunner/roadrunner-mobile.css';
 import '@/components/roadrunner/roadrunner-record.css';
@@ -37,6 +38,11 @@ export default function RoadrunnerShell({ current, children }) {
   const narrow = useNarrow(760);
   const painted = narrow || current !== 'book';
   const { pathname } = useLocation();
+  // ── A CAB REPORTS WITHOUT ANYBODY PRESSING ANYTHING ────────────────────────
+  // Mounted here, once, so every room of the book sends: a man writes his sheet in the room
+  // he was already in, and the yard hears about it. If this phone has not joined a yard the
+  // hook does nothing at all — no request, no timer, no cost.
+  useSendToYard();
   useLayoutEffect(() => {
     if (narrow) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, [pathname, narrow]);

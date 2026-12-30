@@ -1,0 +1,102 @@
+{
+  "name": "RoadrunnerRoad",
+  "type": "object",
+  "description": "One phone's report of the road it is on, sent from the cab: which driver, which motor, which job, what is still owed a POD, an invoice or the money, and when it last spoke. This is a state, not a ledger \u2014 the job itself, the customer, the rate and the papers all stay on the phone that typed them, because a board that carries a customer's paperwork is a board that leaks one when a phone is left in a cab. The packet is deliberately small for the same reason Shannon cut a signal down to what carries the information: everything here is a fact the office must have to see that nothing has been missed, and nothing else is on it. Closed to browsers in every direction: a phone writes through the yard's own function with the service role, and only the keeper's signed-in account reads it back through that same function.",
+  "properties": {
+    "yard_code": {
+      "type": "string",
+      "description": "Which yard this phone belongs to. Required, because a report with no yard belongs to nobody and would be a row the keeper never asked for."
+    },
+    "phone_key": {
+      "type": "string",
+      "description": "A random string made once on the phone when it joined the yard, so each phone keeps one row rather than a new one every few minutes. It is not a name, an email or a device identifier \u2014 it cannot be traced back to a person, and it is only ever compared to itself."
+    },
+    "driver": {
+      "type": "string",
+      "description": "What the man calls himself on the sheet, as he typed it when the phone joined. Blank means the phone belongs to the keeper himself, which is most books."
+    },
+    "vehicle": {
+      "type": "string",
+      "description": "The motor this phone is in, as the driver typed it. A plate, not a wagon record: the wagon's own dates stay on his phone."
+    },
+    "job_no": {
+      "type": "string",
+      "description": "The number of the job the phone is on \u2014 the first one still owed something. This is the thread between the board and the sheet, and it is why a keeper can say 'that one' out loud."
+    },
+    "from": {
+      "type": "string",
+      "description": "Where the job was collected. A place, never a customer."
+    },
+    "to": {
+      "type": "string",
+      "description": "Where the job is going. A place, never a customer."
+    },
+    "lamp": {
+      "type": "string",
+      "enum": [
+        "red",
+        "amber",
+        "green",
+        "off"
+      ],
+      "enumColors": [
+        "red",
+        "yellow",
+        "green",
+        "gray"
+      ],
+      "description": "The worst light on that man's sheet, worked out from the same three ticks the paper carries: red \u2014 a POD is outstanding, amber \u2014 a POD is in and the invoice is not out, green \u2014 the money is recorded. It is a reading of his sheet, not a fourth fact about it."
+    },
+    "pod": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the POD tick is on the current job."
+    },
+    "invoiced": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the invoice tick is on the current job."
+    },
+    "paid": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the money tick is on the current job."
+    },
+    "jobs_today": {
+      "type": "number",
+      "description": "How many of his jobs carry today's date. A count, so the office can see a man who has written nothing down as easily as one who has written four."
+    },
+    "seen_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this phone last spoke. The most important field on the row and the one that keeps the board honest: a board that shows yesterday's state as if it were now is worse than a board that is empty."
+    }
+  },
+  "required": [
+    "yard_code",
+    "phone_key",
+    "seen_at"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

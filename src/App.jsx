@@ -211,6 +211,11 @@ const RoadrunnerFrontPage = React.lazy(() => import('./pages/RoadrunnerFront'));
 // The drawer: every ticket, every paper and every version the book has kept, for the day
 // a customer, an insurer or a border asks to see one of them.
 const RoadrunnerArchivePage = React.lazy(() => import('./pages/RoadrunnerArchive'));
+// ── THE YARD ──
+// James's question, 30 December: four drivers on the road and a man who drives himself, so
+// how does he see any of it? One address for both ends — a driver opens it once to join, the
+// office opens it to read the road. See roadrunnerYard for what a cab is allowed to send.
+const RoadrunnerYardPage = React.lazy(() => import('./pages/RoadrunnerYard'));
 // The crossing, with its own address: one word to say, one lamp a paper, and the yard points
 // at it from the first screen.
 const RoadrunnerCrossingPage = React.lazy(() => import('./pages/RoadrunnerCrossing'));
@@ -919,6 +924,12 @@ const AuthenticatedApp = () => {
           book rather than a sixth door on the rail: it wears the book's dark cab and lights
           the book's door, and the book points at it. Five doors still fit a handset. */}
       <Route path="/roadrunner/jobs" element={<RoadrunnerShell current="jobs"><RoadrunnerJobsPage /></RoadrunnerShell>} />
+      {/* ── THE YARD, ONE ADDRESS FOR BOTH ENDS ────────────────────────────────
+          A driver's phone opens this once from a link and is on the yard from then on; the
+          office opens the same address and reads every phone. /yard is the short door,
+          because it is what gets said down a phone to a man in a lay-by. */}
+      <Route path="/roadrunner/yard" element={<RoadrunnerShell current="book"><RoadrunnerYardPage /></RoadrunnerShell>} />
+      <Route path="/yard" element={<RoadrunnerShell current="book"><RoadrunnerYardPage /></RoadrunnerShell>} />
       {/* The wagon's own page: every date that keeps a motor legal, worst first, with a lamp. */}
       <Route path="/roadrunner/trucks" element={<RoadrunnerShell current="trucks"><RoadrunnerTrucksPage /></RoadrunnerShell>} />
       {/* The readings live in the same room as the sheet for the same reason: they are the
