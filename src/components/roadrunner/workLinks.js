@@ -1,3 +1,5 @@
+import { clauseForTicket } from '@/components/roadrunner/pod/condition';
+
 // Stable job IDs are authoritative. Older number-only links must be unique and name the same customer.
 const text = (value) => String(value || '').trim();
 const customer = (value) => text(value).toLowerCase();
@@ -73,6 +75,13 @@ export function draftJobLine(job) {
     .map(([label, code]) => `${label} ${String(code).trim()}`)
     .join(' · ');
 
+  // ── AND WHAT WAS WRONG WITH IT, AS HE SAID IT ─────────────────────────────
+  // A clause written at a gate and never printed is a clause the customer has never read, and a
+  // customer who first hears about damage on the telephone will remember it as an excuse. So the
+  // driver's own sentence goes onto the line it belongs to, word for word — the ticket is where
+  // it stops being his note and starts being the record both of them hold.
   return { source_job_id: job.id, job_link_mode: 'linked', date: job.date_accepted || '', job_no: job.job_no || '', description: `${job.from || ''} → ${job.to || ''}${job.via ? ` via ${job.via}` : ''}`,
-    goods: [String(job.goods || '').trim(), customs].filter(Boolean).join(' · '), quantity: 1, unit: 'loads', unit_price: '', vat_rate: '' };
+    goods: [String(job.goods || '').trim(), customs].filter(Boolean).join(' · '),
+    condition_note: clauseForTicket(job),
+    quantity: 1, unit: 'loads', unit_price: '', vat_rate: '' };
 }

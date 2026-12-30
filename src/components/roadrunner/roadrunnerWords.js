@@ -399,6 +399,13 @@ const words = [
   'the number the booth reads', 'the french smart border', 'the declaration behind it',
   'hold it up to the lens — the number at the top is what a clerk types.',
   'copy the number', 'copied',
+  'how it came off', 'clean drop', 'damaged or short',
+  'what was wrong — in your own words', 'two pallets crushed on the near side — signed for short',
+  'say it out loud instead', 'listening — tap to stop', 'it did not hear that — type it instead',
+  'this phone will not take it spoken — type it instead',
+  'a clause with no picture behind it is a claim with nothing to show. photograph the sheet before you leave.',
+  'marked damaged or short with nothing written beside it — say what was wrong',
+  'damaged or short, and no picture of it — photograph the sheet before you leave',
   'this has been running a long time — stop it if the wagon has moved.',
   'two taps, and the book keeps the two times — no rate, no location, nothing sent anywhere. the wait goes onto the invoice with the hours in it and the money left for you.',
 ];

@@ -234,6 +234,19 @@ const InvoiceSheet = forwardRef(function InvoiceSheet({ invoice }, ref) {
                       {job.goods ? (
                         <div style={{ fontSize: 9.5, color: RR.muted, marginTop: 2, lineHeight: 1.4 }}>{job.goods}</div>
                       ) : null}
+                      {/* ── WHAT THE DRIVER WROTE AT THE GATE ──────────────────────
+                          The note is printed on the ticket it was signed against, in the
+                          record's own red, word for word. Two reasons and both are the
+                          customer's: a clause nobody printed is a clause they first hear
+                          about on the telephone, and a clause the software tidied up would
+                          not be the sentence the driver actually stood behind. It is
+                          labelled as the condition at delivery rather than as a claim by
+                          the carrier — the ticket says what happened, not who owes what. */}
+                      {job.condition_note ? (
+                        <div style={{ fontSize: 9.5, color: RR.signRed, marginTop: 3, lineHeight: 1.45, fontWeight: 700 }}>
+                          Condition at delivery: {job.condition_note}
+                        </div>
+                      ) : null}
                     </td>
                     <td style={moneyCell}>{money(Number(job.unit_price) || 0)}</td>
                     <td style={{ ...moneyCell, fontSize: 10 }}>{lineVatRate(job, invoice)}%</td>

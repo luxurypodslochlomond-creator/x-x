@@ -5,6 +5,7 @@ import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguag
 import SignButton from '@/components/roadrunner/SignButton';
 import { savePod, getPod, deletePod } from '@/components/roadrunner/podStore';
 import { pictureFaults, jobPaperFaults } from '@/components/roadrunner/pod/pictureChecks';
+import ClausedDrop from '@/components/roadrunner/pod/ClausedDrop';
 
 // ── THE POD, AS A PICTURE ON THE PHONE ───────────────────────────────────────
 // James's fourth note, 15 December: "the best way for a driver to send a POD in". The
@@ -20,7 +21,7 @@ import { pictureFaults, jobPaperFaults } from '@/components/roadrunner/pod/pictu
 // Taking the picture ticks "POD returned" on the job, because that is what has happened. Taking
 // it off unticks it, because a lamp that says POD is in when the POD is not there is worse
 // than no lamp at all.
-export default function PodCapture({ jobId, job, pod, onCaptured, onCleared, onSigned }) {
+export default function PodCapture({ jobId, job, pod, onCaptured, onCleared, onSigned, onChange, onSave }) {
   const { t } = useRoadrunnerLanguage();
   const inputRef = useRef(null);
   const [thumb, setThumb] = useState('');
@@ -163,7 +164,14 @@ export default function PodCapture({ jobId, job, pod, onCaptured, onCleared, onS
             />
           </label>
 
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: thumb ? 10 : 0 }}>
+          {/* ── HOW IT CAME OFF ───────────────────────────────────────────────────
+              A signature proves somebody took the load. It does not prove the load was whole,
+              and the two are different questions at different times: the signature is asked
+              about in March, the damage is asked about the same afternoon. So the clause sits
+              here, between the name and the picture, and the picture is what stands behind it. */}
+          <ClausedDrop job={job} onChange={onChange} onSave={onSave} />
+
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: thumb ? 10 : 8 }}>
             <SignButton tone="lit" onClick={() => inputRef.current?.click()} disabled={busy}>
               {busy ? t('keeping it…') : thumb ? t('take another') : t('photograph the POD')}
             </SignButton>

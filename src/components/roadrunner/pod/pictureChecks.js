@@ -101,5 +101,18 @@ export const jobPaperFaults = (job) => {
   if (!String(job?.customer || '').trim()) faults.push('no customer named on this load — nobody to bill the paper to');
   if (!String(job?.to || '').trim()) faults.push('no place on this load — the paper does not say where it went');
   if (!String(job?.pod_signed_by || '').trim()) faults.push('no name of who signed for it — write the name that is on the paper');
+  // ── A CLAUSE IS ONLY WORTH WHAT IS BEHIND IT ──
+  // "Damaged" with no sentence beside it is a word a customer can argue with, and "damaged" with
+  // no photograph is a word with nothing behind it at all. Both are said here, on the phone, while
+  // the man is still standing at the back of the trailer — which is the only moment either can be
+  // put right.
+  if (job?.pod_condition === 'claused') {
+    if (!String(job?.pod_clause_note || '').trim()) {
+      faults.push('marked damaged or short with nothing written beside it — say what was wrong');
+    }
+    if (!job?.pod) {
+      faults.push('damaged or short, and no picture of it — photograph the sheet before you leave');
+    }
+  }
   return faults;
 };
