@@ -395,6 +395,10 @@ const words = [
   // Standing time: the money a man loses standing still, and the two waits he argues about.
   'standing time', 'since', 'on a bay', 'at a border', 'off the bay', 'off the border',
   'on a bay now', 'held at a border',
+  'border codes', 'write them in',
+  'the number the booth reads', 'the french smart border', 'the declaration behind it',
+  'hold it up to the lens — the number at the top is what a clerk types.',
+  'copy the number', 'copied',
   'this has been running a long time — stop it if the wagon has moved.',
   'two taps, and the book keeps the two times — no rate, no location, nothing sent anywhere. the wait goes onto the invoice with the hours in it and the money left for you.',
 ];

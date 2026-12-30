@@ -340,6 +340,170 @@ textarea.rr-write-input { min-height: 3.2rem; line-height: 1.45; font-weight: 50
 
 .rr-write-block { display: grid; gap: .5rem; padding-top: .1rem; }
 
+/* ── THE BOOTH WALLET ───────────────────────────────────────────────────────────
+   Three numbers and nothing else. The chips are the size of a thumb rather than the size of
+   a link, because the only place this is ever pressed is a cab at four in the morning, and
+   the figure inside each is set in the fixed-width hand at full ink: on this row the number
+   IS the content and the label is only there to say which number it is. */
+.rr-booth { display: grid; gap: .45rem; margin-top: 14px; }
+.rr-booth-head { display: flex; align-items: center; gap: .6rem; }
+.rr-booth-head .rr-write-label { margin: 0; }
+.rr-booth-act {
+  margin-left: auto;
+  min-height: 34px;
+  padding: .15rem .05rem;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: .56rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgb(var(--record-red));
+  -webkit-tap-highlight-color: transparent;
+}
+.rr-booth-chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.rr-booth-chip {
+  display: inline-flex;
+  flex-direction: column;
+  gap: .05rem;
+  min-height: 46px;
+  padding: .34rem .58rem;
+  border: 1px solid rgb(var(--record-ink) / .3);
+  border-radius: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.rr-booth-chip-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: .5rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+  color: rgb(var(--record-ink) / .5);
+}
+.rr-booth-chip-value {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  font-variant-numeric: tabular-nums;
+  color: rgb(var(--record-ink));
+}
+.rr-booth-fields { display: grid; gap: .5rem; }
+.rr-booth-field { display: block; }
+.rr-booth-field-label {
+  display: flex;
+  align-items: baseline;
+  gap: .4rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: .52rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgb(var(--record-ink) / .6);
+}
+.rr-booth-field-label em {
+  font-style: normal;
+  font-size: .6rem;
+  letter-spacing: .04em;
+  text-transform: none;
+  color: rgb(var(--record-ink) / .42);
+}
+.rr-booth-input {
+  display: block;
+  width: 100%;
+  min-height: 2.2rem;
+  padding: .1rem 0 .25rem;
+  border: 0;
+  border-bottom: 1px solid rgb(var(--record-ink) / .24);
+  border-radius: 0;
+  background: transparent;
+  color: rgb(var(--record-ink));
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  font-variant-numeric: tabular-nums;
+}
+.rr-booth-input:focus { outline: 0; border-bottom-color: rgb(var(--record-red)); }
+
+/* ── HELD UP TO A LENS ──────────────────────────────────────────────────────────
+   The whole screen, because a man at a window is not navigating: the ground is the cab's own
+   black so the phone is not a bulb in his face, the figures are the brightest thing on the
+   glass, and the square underneath is printed on the record's own paper — which is exactly
+   the contrast a scanner has read since the first barcode. */
+.rr-booth-view {
+  position: fixed;
+  inset: 0;
+  z-index: 420;
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+  padding: max(env(safe-area-inset-top), .7rem) .8rem max(env(safe-area-inset-bottom), .8rem);
+  background: rgb(var(--record-ink));
+  color: rgb(var(--record-paper));
+}
+.rr-booth-view-top { display: flex; align-items: center; gap: .6rem; }
+.rr-booth-view-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .22em;
+  color: rgb(var(--record-paper) / .7);
+}
+.rr-booth-view-close {
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgb(var(--record-paper) / .3);
+  border-radius: 0;
+  background: none;
+  color: rgb(var(--record-paper));
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.rr-booth-view-code {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: .25rem 0;
+  text-align: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: .02em;
+  word-break: break-all;
+  font-variant-numeric: tabular-nums;
+}
+.rr-booth-view-square { display: grid; place-items: center; padding: .55rem; background: rgb(var(--record-paper)); }
+.rr-booth-view-square img { display: block; width: min(56vw, 230px); height: auto; }
+.rr-booth-view-note {
+  margin: 0;
+  text-align: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: .58rem;
+  line-height: 1.5;
+  letter-spacing: .04em;
+  color: rgb(var(--record-paper) / .64);
+}
+.rr-booth-view-copy {
+  min-height: 46px;
+  border: 1px solid rgb(var(--record-paper) / .34);
+  border-radius: 0;
+  background: none;
+  color: rgb(var(--record-paper));
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: .58rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
 /* ── WHAT IS WRONG WITH THIS JOB ────────────────────────────────────────────────
    One line, in the colour of the fault, with the tap that clears it at the end of it.
    It is a line rather than a panel on purpose: a job with nothing wrong says nothing at

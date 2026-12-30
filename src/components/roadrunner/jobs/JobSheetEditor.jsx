@@ -9,6 +9,7 @@ import MoneyPath from '@/components/roadrunner/jobs/MoneyPath';
 import JobWriteLine from '@/components/roadrunner/jobs/JobWriteLine';
 import PodCapture from '@/components/roadrunner/PodCapture';
 import StandingTime from '@/components/roadrunner/jobs/StandingTime';
+import BorderWallet from '@/components/roadrunner/booth/BorderWallet';
 import SendJobOn from '@/components/roadrunner/jobs/SendJobOn';
 import OnTheSpot from '@/components/roadrunner/jobs/OnTheSpot';
 import { jobStage } from '@/components/roadrunner/jobs/jobTraffic';
@@ -152,6 +153,13 @@ export default function JobSheetEditor({ draft, onChange, onSave, onBack, onDele
           big
         />
       </div>
+
+      {/* ── AND WHAT THE FENCE WILL ASK FOR ──
+          Brian, 30 December: the three numbers a booth reads, on the job they belong to, so a
+          man is not unfolding a printout in the rain at a window with a queue behind him. It
+          sits under the run because that is the order he meets them, and it stays one line tall
+          until he has one to write in. */}
+      <BorderWallet job={draft} onChange={onChange} onSave={onSave} />
 
       {/* ── THE TWO FACTS THAT JOIN IT TO THE YARD ──
           Kept out of "anything else" on purpose. One tap each, and they are what make the
