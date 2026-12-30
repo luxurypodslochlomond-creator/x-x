@@ -12,6 +12,7 @@ import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguag
 import { book } from '@/components/roadrunner/bookStore';
 import VehicleLamp from '@/components/roadrunner/trucks/VehicleLamp';
 import VehicleSheet from '@/components/roadrunner/trucks/VehicleSheet';
+import { checkedToday, latestCheck, timeWords } from '@/components/roadrunner/trucks/checks';
 import { dayWords, driverHeld, drivenWords, lampFor, pairedWords, sortedByWorst, worstLamp, worstLine } from '@/components/roadrunner/trucks/vehicleLamps';
 import Binnacle from '@/components/roadrunner/binnacle/Binnacle';
 import DriversOnTheBook from '@/components/roadrunner/fleet/DriversOnTheBook';
@@ -303,6 +304,31 @@ export default function RoadrunnerTrucks() {
                           {heldLine ? ` · ${t(heldLine.name)} ${heldLine.due_on ? dayWords(lampFor(heldLine.due_on).days) : t('no date')}` : ''}
                         </span>
                       )}
+
+                      {/* ── AND HAS ANYBODY LOOKED AT IT TODAY ──
+                          The list is the yard, and the yard's first question in the morning is
+                          which wagons have been walked round. So the answer is on the row, in
+                          the one place a man already looks, and it says a time rather than a
+                          tick — a tick is a claim, half past five is a fact. A wagon never
+                          checked says nothing at all here: a new wagon is not a fault, and
+                          the sheet is where he is told to walk round it. */}
+                      {latestCheck(vehicle) ? (
+                        <span
+                          style={{
+                            display: 'block',
+                            fontFamily: mono,
+                            fontSize: 9,
+                            letterSpacing: '0.12em',
+                            textTransform: 'uppercase',
+                            color: checkedToday(vehicle) ? '#336B38' : 'rgba(18,19,15,0.38)',
+                            marginTop: 4,
+                          }}
+                        >
+                          {checkedToday(vehicle)
+                            ? `${t('checked')} ${timeWords(latestCheck(vehicle).at)}`
+                            : t('not checked today')}
+                        </span>
+                      ) : null}
                     </span>
                     <WayMark size={17} tone="rgba(18,19,15,0.34)" />
                   </button>

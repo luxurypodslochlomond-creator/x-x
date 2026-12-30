@@ -374,6 +374,12 @@ const words = [
   // its calibration was English in every tongue — the one room where a date being read
   // correctly decides whether a wagon goes out. Every word on it is here now, including
   // the names a haulier keeps, because the man at the barrier may not read English either.
+  'the walk round', 'checked', 'not checked today', 'nothing found', 'check it again',
+  'walk round it — 30 seconds', 'tap anything that is wrong. everything else is fine.',
+  'kept on this phone. nothing is tracked while you drive.', 'stamp it', 'leave it',
+  'lights and indicators', 'tyres and wheel nuts', 'brakes and air',
+  'mirrors, glass and wipers', 'load and straps', 'fifth wheel and lines',
+  'plates, markers and spray', 'oil, water and diesel', 'tachograph and card',
   'the plate', 'the wagons', 'trailer', 'a wagon with no plate',
   'no wagons on the book yet',
   'what keeps it on the road', 'what it is', 'what it is — MOT, inspection…',

@@ -5,6 +5,7 @@ import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguag
 import SignButton from '@/components/roadrunner/SignButton';
 import SayIt from '@/components/roadrunner/say/SayIt';
 import VehicleLamp from '@/components/roadrunner/trucks/VehicleLamp';
+import ShiftCheck from '@/components/roadrunner/trucks/ShiftCheck';
 import { UnitMark, TrailerMark } from '@/components/roadrunner/RoadrunnerMarks';
 import {
   dateWords,
@@ -176,6 +177,12 @@ export default function VehicleSheet({ vehicle, vehicles = [], drivers = [], onS
           style={{ ...fieldPaper, flex: '1 1 130px', minWidth: 0, fontSize: 14 }}
         />
       </div>
+
+      {/* ── BEFORE HE MOVES IT ─────────────────────────────────────────────────
+          The walk round sits above the dates on purpose. The dates are what keeps the wagon
+          legal over months; the walk round is what keeps him legal this morning, and it is
+          the first thing anybody asks for at the roadside. */}
+      <ShiftCheck vehicle={draft} onStamp={push} />
 
       {/* ── WHAT RUNS WITH IT ──────────────────────────────────────────────────
           A unit and a trailer are two records with two sets of papers, and a fleet is the
