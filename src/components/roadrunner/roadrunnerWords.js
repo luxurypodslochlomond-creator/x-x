@@ -374,6 +374,8 @@ const words = [
   // its calibration was English in every tongue — the one room where a date being read
   // correctly decides whether a wagon goes out. Every word on it is here now, including
   // the names a haulier keeps, because the man at the barrier may not read English either.
+  'the papers on this phone', 'photographs, filed on the ticket that bills the load',
+  'what customers owe', 'one line each, and a statement',
   'the walk round', 'checked', 'not checked today', 'nothing found', 'check it again',
   'off the road until signed off', 'open defects', '{n} open defects', 'raised',
   'signed off', 'put it back', 'today', 'yesterday', '{n} days ago',

@@ -6,6 +6,7 @@ import BookMobileActions from '@/components/roadrunner/BookMobileActions';
 import BookSummary from '@/components/roadrunner/BookSummary';
 import BookTickets from '@/components/roadrunner/book/BookTickets';
 import TicketsWaiting from '@/components/roadrunner/book/TicketsWaiting';
+import QuietDoor from '@/components/roadrunner/book/QuietDoor';
 import BookLead from '@/components/roadrunner/BookLead';
 import InvoicePreview from '@/components/roadrunner/InvoicePreview';
 import InvoiceEditor from '@/components/roadrunner/InvoiceEditor';
@@ -482,14 +483,21 @@ export default function AdminRoadrunnerInvoices() {
 
             {/* ── AND THE PAPERS SORTED, NOT JUST LISTED ──
                 Every photograph already on this phone, filed on the ticket that bills its
-                load — measured before it moves, and honest about what it cannot prove. */}
-            <SortThePapers invoices={invoices} onFiled={load} />
+                load — measured before it moves, and honest about what it cannot prove.
+                Behind a door on a handset: it is real work, and it is not the first thing a
+                man opening his book in a lay-by needs in front of him. */}
+            <QuietDoor label="the papers on this phone" note="photographs, filed on the ticket that bills the load" open={!narrow}>
+              <SortThePapers invoices={invoices} onFiled={load} />
+            </QuietDoor>
 
             {/* ── THE ACCOUNT, NOT JUST THE TICKETS ──
                 A pile of invoices cannot answer what a customer's accounts department
                 actually asks: what is outstanding, and what is late. One line per
-                customer, and one sheet that settles it. */}
-            <StatementDesk invoices={invoices} narrow={narrow} />
+                customer, and one sheet that settles it. A door on a phone, for the same
+                reason as the papers. */}
+            <QuietDoor label="what customers owe" note="one line each, and a statement" open={!narrow}>
+              <StatementDesk invoices={invoices} narrow={narrow} />
+            </QuietDoor>
           </>
         )}
       </div>
