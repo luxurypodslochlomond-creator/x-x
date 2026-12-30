@@ -424,5 +424,9 @@ const words = [
   'damaged or short, and no picture of it — photograph the sheet before you leave',
   'this has been running a long time — stop it if the wagon has moved.',
   'two taps, and the book keeps the two times — no rate, no location, nothing sent anywhere. the wait goes onto the invoice with the hours in it and the money left for you.',
+  // The two ticks a man makes in the cab before the paperwork exists at all. They were only
+  // ever on his own screen, so they were never given a word in any other tongue; now the sheet
+  // prints them beside the run, and a driver in Poland should read his own language there too.
+  'loaded', 'cleared', 'border cleared', 'tipped · POD',
 ];
 export default words;

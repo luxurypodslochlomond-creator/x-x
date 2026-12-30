@@ -1,6 +1,7 @@
 import React from 'react';
 import { mono } from '@/components/roadrunner/roadrunnerUi';
 import { ticksOf } from '@/components/roadrunner/cab/cabRun';
+import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
 // ── THREE BOXES, ONE THUMB ───────────────────────────────────────────────────
 // The same three columns he draws on paper, and the same three the yard board reads. Tapping one
@@ -12,6 +13,9 @@ import { ticksOf } from '@/components/roadrunner/cab/cabRun';
 const TICK_PATH = 'M4.6 12.4 9 16.8 19.4 6.4l1.9 1.9-12.3 12.3L2.7 14.3z';
 
 export default function CabTicks({ job, onTick, ground }) {
+  // The three words were printed straight out of the tick list, so a driver reading the cab in
+  // Polish got loaded and tipped in English — on the only three controls he uses with a glove on.
+  const { t } = useRoadrunnerLanguage();
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 7 }}>
       {ticksOf(job).map((tick) => (
@@ -55,7 +59,7 @@ export default function CabTicks({ job, onTick, ground }) {
               textAlign: 'center',
             }}
           >
-            {tick.word}
+            {t(tick.word)}
           </span>
         </button>
       ))}

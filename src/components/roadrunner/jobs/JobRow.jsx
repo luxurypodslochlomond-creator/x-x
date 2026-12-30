@@ -3,6 +3,7 @@ import { RR, statusInk } from '@/components/roadrunner/roadrunnerSurface';
 import { condensed, mono } from '@/components/roadrunner/roadrunnerUi';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import { jobStage, dayOf } from '@/components/roadrunner/jobs/jobTraffic';
+import { clockOf } from '@/components/roadrunner/jobs/standing';
 import StageTrace from '@/components/roadrunner/StageTrace';
 
 // ── ONE JOB ON THE SHEET ─────────────────────────────────────────────────────
@@ -12,6 +13,23 @@ import StageTrace from '@/components/roadrunner/StageTrace';
 export default function JobRow({ job, onOpen }) {
   const { t } = useRoadrunnerLanguage();
   const stage = jobStage(job);
+
+  // ── WHAT THE MAN IN THE CAB ALREADY TICKED ───────────────────────────────────
+  // The cab has two ticks of its own — loaded, and through the border — and until now they
+  // were written to the book and read by nothing but the cab itself. That is a fact recorded
+  // and never read, which is the same as a fact not recorded: the office was still ringing to
+  // ask whether a wagon was under a load. They appear here with the time they were ticked,
+  // because "loaded" with no clock on it is a memory by the afternoon.
+  //
+  // They sit under the route and not in the lamp row, on purpose. The lamp is what the run is
+  // owed — a POD, an invoice, the money — and it is read from jobStage() alone. Loading a wagon
+  // does not pay a bill, so it must never move that light.
+  const driven = [
+    job.loaded ? `${t('loaded')}${job.loaded_at ? ` ${clockOf(job.loaded_at)}` : ''}` : '',
+    job.border_cleared
+      ? `${t('cleared')}${job.border_cleared_at ? ` ${clockOf(job.border_cleared_at)}` : ''}`
+      : '',
+  ].filter(Boolean);
 
   return (
     <button
@@ -74,6 +92,23 @@ export default function JobRow({ job, onOpen }) {
       {job.via ? (
         <div style={{ fontFamily: condensed, fontSize: 12.5, color: RR.faint, marginTop: 3 }}>
           {t('via')} {job.via}
+        </div>
+      ) : null}
+
+      {/* The cab's own two ticks, in the order the day happens. Absent on a job nobody has
+          driven yet, so a fresh sheet does not grow two empty labels on every line. */}
+      {driven.length ? (
+        <div
+          style={{
+            fontFamily: mono,
+            fontSize: 9,
+            letterSpacing: '0.12em',
+            textTransform: 'uppercase',
+            color: RR.amberDim,
+            marginTop: 6,
+          }}
+        >
+          {driven.join(' · ')}
         </div>
       ) : null}
 
