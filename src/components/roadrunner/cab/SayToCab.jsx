@@ -20,7 +20,11 @@ import { MicMark } from '@/components/roadrunner/RoadrunnerMarks';
 // than discovered at the barrier. The buttons underneath always work.
 const COMMANDS = [
   { key: 'off', say: ['off the bay', 'stop the clock', 'i am moving', 'on the road again', 'wheels are turning'] },
-  { key: 'clock', say: ['on the bay', 'on a bay', 'at the bay', 'waiting', 'held', 'on hold', 'in a queue'] },
+  // "held" is deliberately not in this list any more: a man held at a fence has been held at a
+  // fence, and logging it as a bay wait would put the wrong word on the hours he is owed for.
+  { key: 'clock', say: ['on the bay', 'on a bay', 'at the bay', 'waiting', 'on hold', 'in a queue'] },
+  { key: 'border', say: ['held at the border', 'held at a border', 'at the border', 'at the fence', 'held on the border'] },
+  { key: 'customs', say: ['pulled for customs', 'pulled in for customs', 'at customs', 'in the customs shed', 'customs hold'] },
   { key: 'cleared', say: ['border cleared', 'through the border', 'through customs', 'cleared customs', 'i am cleared'] },
   { key: 'loaded', say: ['loaded', 'on the load', 'picked up', 'collected'] },
   { key: 'tipped', say: ['tipped', 'delivered', 'dropped', 'i am empty', 'empty'] },

@@ -5,6 +5,7 @@ import { readJoin } from '@/components/roadrunner/yard/yardJoin';
 import { presentCodes, codeOf } from '@/components/roadrunner/booth/borderCodes';
 import { openWait, minutesOf, waitWords, clockOf } from '@/components/roadrunner/jobs/standing';
 import { myJobs, runOnTheRoad, tickPatch, agoWords } from '@/components/roadrunner/cab/cabRun';
+import { jobStage } from '@/components/roadrunner/jobs/jobTraffic';
 import { groundOf, GROUND_KEY } from '@/components/roadrunner/cab/cabGround';
 import CabStrip from '@/components/roadrunner/cab/CabStrip';
 import CabTicks from '@/components/roadrunner/cab/CabTicks';
@@ -33,6 +34,20 @@ import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguag
 const SENT_KEY = 'roadrunner:yard:sent';
 
 const small = { fontFamily: mono, fontSize: 9.5, letterSpacing: '0.12em', textTransform: 'uppercase' };
+
+// ── THE LAMP IS READ FROM THE SAME PLACE THE BOOK READS IT ────────────────────
+// A job's light is worked out by jobStage() and by nothing else, so the cab, the sheet, the
+// book and the rail can never disagree about whether a run is owed a POD, an invoice or the
+// money. This screen does not have its own opinion about that, and it must not grow one: a
+// second rule here would be a second answer to the same question, which is exactly the fault
+// this book exists to stop. Only the inks are chosen locally, because a lamp has to carry on
+// cream as well as on ink.
+const LAMP_INK = {
+  red: 'rgb(var(--rr-trace-red))',
+  amber: 'rgb(var(--rr-trace-amber))',
+  green: 'rgb(var(--rr-trace-green))',
+  off: 'rgb(var(--rr-ui-rule))',
+};
 
 export default function RoadrunnerCab() {
   const { t } = useRoadrunnerLanguage();
@@ -126,6 +141,12 @@ export default function RoadrunnerCab() {
     if (key === 'tipped' || key === 'paper') return setSheet('paper');
     if (key === 'note') return setSheet('note');
     if (key === 'clock') return running ? stopWait() : startWait('bay');
+    // ── A HOLD IS NOT ALWAYS A BAY ──
+    // "Held" out loud used to land in the bay clock, which recorded a border wait as a wait on
+    // a bay — the same hours, a different fact, and one the office would later have to guess at.
+    // The two waits that are not the driver's fault are now said as themselves.
+    if (key === 'border') return running ? stopWait() : startWait('border');
+    if (key === 'customs') return running ? stopWait() : startWait('customs');
     if (key === 'off') return running ? stopWait() : undefined;
     return undefined;
   };
@@ -203,6 +224,16 @@ export default function RoadrunnerCab() {
                   {job.job_no || t('no number')}
                 </span>
                 {job.date ? <span style={{ ...small, color: ground.faint }}>{job.date}</span> : null}
+              </div>
+              {/* How far along the run is, in the book's own words rather than this screen's. */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginTop: 6 }}>
+                <span
+                  aria-hidden="true"
+                  style={{ width: 8, height: 8, borderRadius: 9, background: LAMP_INK[jobStage(job).lamp] }}
+                />
+                <span style={{ ...small, color: ground.dim, textTransform: 'none', letterSpacing: '0.04em' }}>
+                  {t(jobStage(job).word)}
+                </span>
               </div>
               <div
                 style={{
