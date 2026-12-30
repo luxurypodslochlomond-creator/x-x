@@ -1,4 +1,4 @@
-import React, { Suspense, useLayoutEffect } from 'react';
+import React, { Suspense, useEffect, useLayoutEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import useNarrow from '@/components/roadrunner/useNarrow';
 import RoadrunnerInstall from './RoadrunnerInstall';
@@ -11,6 +11,7 @@ import RoadrunnerPaintedHeader from '@/components/roadrunner/RoadrunnerPaintedHe
 import RoadrunnerPaintedFooter from '@/components/roadrunner/RoadrunnerPaintedFooter';
 import useSendToYard from '@/components/roadrunner/yard/useSendToYard';
 import useWarmRooms from '@/components/roadrunner/useWarmRooms';
+import { groundOf, GROUND_KEY, groundVars } from '@/components/roadrunner/cab/cabGround';
 import '@/components/roadrunner/roadrunner-painted.css';
 import '@/components/roadrunner/roadrunner-mobile.css';
 import '@/components/roadrunner/roadrunner-record.css';
@@ -43,6 +44,39 @@ export default function RoadrunnerShell({ current, children }) {
   // the page. Everything else is still paper.
   const painted = narrow || (current !== 'book' && current !== 'cab');
   const { pathname } = useLocation();
+
+  // ── THE ROOMS DRAWN FOR THE DARK, ON A PHONE TOO ───────────────────────────
+  // Brian, 30 December: "feels complex and not connected". He was looking at a real fault and
+  // not a matter of taste. Four rooms in this product are inked in the cab's cream because they
+  // are figures read in the dark — the book, the hours, the cab and the reading room — and every
+  // other room is inked in ink because it is paperwork written on paper. On a laptop that held:
+  // the shell gave the book and the cab their dark ground. On a handset it did not, because the
+  // line above says "on a narrow screen everything is paper", so the book and the hours were
+  // drawn in cream on cream and read as a nearly blank page. Two rooms that a man cannot see are
+  // two rooms that feel like somebody else's product.
+  //
+  // So the ground now follows what the room is for, on every screen. Nothing else moves: the sign,
+  // the rail and the lid stay exactly as they were (that is what `painted` still decides), and the
+  // paper rooms stay paper, because a maintenance file and a sheet of jobs really are paperwork.
+  const INSTRUMENT_ROOMS = ['book', 'cab', 'digestion', 'readings'];
+  const instrument = INSTRUMENT_ROOMS.includes(current);
+  // The driver's own choice, set in the cab and honoured here — one key, so a man who made the
+  // glass quiet at four in the morning does not have to make it quiet again one door along.
+  const [groundMode, setGroundMode] = useState(() => {
+    try {
+      return localStorage.getItem(GROUND_KEY) || 'cab';
+    } catch {
+      return 'cab';
+    }
+  });
+  useEffect(() => {
+    try {
+      setGroundMode(localStorage.getItem(GROUND_KEY) || 'cab');
+    } catch {
+      /* The last choice still stands. */
+    }
+  }, [pathname]);
+  const ground = groundOf(groundMode);
   // ── A CAB REPORTS WITHOUT ANYBODY PRESSING ANYTHING ────────────────────────
   // Mounted here, once, so every room of the book sends: a man writes his sheet in the room
   // he was already in, and the yard hears about it. If this phone has not joined a yard the
@@ -61,7 +95,7 @@ export default function RoadrunnerShell({ current, children }) {
     // Without this provider it would save nothing at all — a door painted on a wall.
     <SiteLanguageProvider>
     <RoadrunnerLanguage>
-    <div data-roadrunner="" className={`rrf-product-shell${painted ? ' rrf-painted-shell' : ''}${current === 'front' ? ' rr-record-home' : ''}`} style={painted ? undefined : { background: RR.slate, minHeight: '100vh', color: RR.bone }}>
+    <div data-roadrunner="" className={`rrf-product-shell${painted ? ' rrf-painted-shell' : ''}${current === 'front' ? ' rr-record-home' : ''}`} style={instrument ? { ...groundVars(ground), minHeight: '100vh' } : painted ? undefined : { background: RR.slate, minHeight: '100vh', color: RR.bone }}>
       {/* ── ONE SIGN, EVERY PAGE ────────────────────────────────────────────────
           The book, the papers and the conditions used to wear a different masthead with a
           different set of doors, so the product changed its own menu halfway through and
