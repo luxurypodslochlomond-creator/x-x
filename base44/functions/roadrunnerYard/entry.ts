@@ -105,6 +105,23 @@ export default async function (req) {
       return Response.json({ yard });
     }
 
+    // ── A MAN LEAVES ──────────────────────────────────────────────────────────
+    // Brian, 30 December: "what if he only has two one week and 5 next". Men come and go, and a
+    // code that cannot be changed is a code still sitting on the phone of the man who walked.
+    // This is the only revoke there is, and it says so rather than pretending to be a roster:
+    // the old code stops opening the yard the moment this returns, and every phone has to be
+    // given the new link once. The board is cleared with it, because a frozen row for a man who
+    // is no longer on the firm is noise and not history — his own sheet stays on his phone.
+    if (action === 'rotate') {
+      const yard = await myYard();
+      if (!yard) return Response.json({ error: 'There is no yard on this account.' }, { status: 404 });
+      const updated = await base44.asServiceRole.entities.RoadrunnerYard.update(yard.id, {
+        code: newCode(),
+      });
+      await base44.asServiceRole.entities.RoadrunnerRoad.deleteMany({ yard_code: yard.code });
+      return Response.json({ yard: updated });
+    }
+
     if (action === 'read') {
       const yard = await myYard();
       if (!yard) return Response.json({ yard: null, roads: [], now: new Date().toISOString() });

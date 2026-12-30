@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { base44 } from '@/api/base44Client';
-import { readJoin, saveJoin, leaveYard, joinLink, openYard, readYard } from '@/components/roadrunner/yard/yardJoin';
+import { readJoin, saveJoin, leaveYard, joinLink, openYard, readYard, rotateYard } from '@/components/roadrunner/yard/yardJoin';
 import YardRow from '@/components/roadrunner/yard/YardRow';
 
 // ── THE YARD: WHERE A MAN WITH FOUR TRUCKS SEES THE ROAD ─────────────────────
@@ -98,7 +98,8 @@ function AlreadyOn({ join, onLeave }) {
         This phone reports to the yard
         {join.driver ? ` as ${join.driver}` : ''}
         {join.vehicle ? `, in ${join.vehicle}` : ''}. Nothing to do — it sends by itself when the
-        sheet changes.
+        sheet changes. If the office sends you a new link, open it once: that is how a new code
+        reaches this phone.
       </p>
       <button
         type="button"
@@ -115,6 +116,8 @@ function AlreadyOn({ join, onLeave }) {
 function Office() {
   const [state, setState] = useState({ loading: true, error: '', yard: null, roads: [], now: '' });
   const [copied, setCopied] = useState(false);
+  const [confirming, setConfirming] = useState(false);
+  const [rotating, setRotating] = useState(false);
 
   const read = () =>
     readYard()
@@ -136,6 +139,17 @@ function Office() {
     openYard()
       .then(() => read())
       .catch((error) => setState((held) => ({ ...held, error: error.message })));
+
+  const changeCode = () => {
+    setRotating(true);
+    rotateYard()
+      .then(() => {
+        setConfirming(false);
+        return read();
+      })
+      .catch((error) => setState((held) => ({ ...held, error: error.message })))
+      .finally(() => setRotating(false));
+  };
 
   const copy = async () => {
     try {
@@ -196,6 +210,46 @@ function Office() {
           A driver opens that link once on his own phone, types his name and his plate, and is
           done. He never signs in and never sends anything by hand.
         </p>
+
+        {/* ── THE DAY A MAN LEAVES ──────────────────────────────────────────────
+            The one thing a code cannot do by itself is stop being on a phone that walked out
+            of the gate. There is no per-driver revoke and pretending otherwise would be the
+            sort of claim this book does not make, so the cut is the code itself — and the
+            warning above the button says exactly what it costs before it is pressed. */}
+        {confirming ? (
+          <div className="mt-3 rounded-sm border border-record-red/40 p-3">
+            <p className="text-xs leading-relaxed text-record-ink">
+              A new code cuts off every phone on the yard, not just the one you want gone. The
+              board clears, and each man has to open the new link once. Do it the day a man
+              leaves, and send the link round again.
+            </p>
+            <div className="mt-3 flex gap-2">
+              <button
+                type="button"
+                onClick={changeCode}
+                disabled={rotating}
+                className="flex-1 rounded-sm bg-record-red px-3 py-2.5 text-xs uppercase tracking-[0.14em] text-record-paper disabled:opacity-60"
+              >
+                {rotating ? 'Changing…' : 'Change it'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setConfirming(false)}
+                className="rounded-sm border border-record-ink/20 px-3 py-2.5 text-xs uppercase tracking-[0.14em] text-record-muted"
+              >
+                Keep it
+              </button>
+            </div>
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setConfirming(true)}
+            className="mt-2 w-full rounded-sm border border-record-ink/15 px-4 py-2.5 text-xs uppercase tracking-[0.16em] text-record-muted"
+          >
+            A driver has left — change the code
+          </button>
+        )}
       </div>
 
       <div className="mt-6 flex items-baseline justify-between">

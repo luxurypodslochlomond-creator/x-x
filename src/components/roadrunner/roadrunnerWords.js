@@ -388,5 +388,9 @@ const words = [
   'take {reg} off the book, and every date with it?', 'this wagon',
   'no dates on it yet', 'a date set', 'put a motor on and give it its first date. the lamp does the rest, and nothing is ever sent anywhere.',
   'the book keeps the dates you give it and never invents an interval — your own undertaking and your maintenance provider decide those. it also cannot read a tachograph: what goes here is the calibration date, not the card.',
+  // The door from the fleet into the yard: who and what exists lives here, who is out today
+  // lives there, and a man should not have to know the difference before he can look.
+  'who is out today',
+  'the yard — every phone on the road, and what it still owes',
 ];
 export default words;

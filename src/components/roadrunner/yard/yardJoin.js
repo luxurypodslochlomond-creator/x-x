@@ -90,6 +90,14 @@ export const openYard = async () => {
   return data.yard;
 };
 
+// The day a man leaves. The only way to take a phone off the yard, and it takes every phone
+// off with it — see the warning the page prints before it fires.
+export const rotateYard = async () => {
+  const { data } = await base44.functions.invoke('roadrunnerYard', { action: 'rotate' });
+  if (!data || data.error) throw new Error(data?.error || 'The code could not be changed.');
+  return data.yard;
+};
+
 export const readYard = async () => {
   const { data } = await base44.functions.invoke('roadrunnerYard', { action: 'read' });
   if (!data || data.error) throw new Error(data?.error || 'The road could not be read.');

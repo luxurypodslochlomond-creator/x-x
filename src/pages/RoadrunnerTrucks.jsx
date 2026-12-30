@@ -321,6 +321,61 @@ export default function RoadrunnerTrucks() {
                 driver is a trailer, and a driver with no card is a man who cannot legally
                 move it — the room holds both or it holds half a fleet. */}
             <DriversOnTheBook drivers={drivers} vehicles={vehicles} onOpen={setMan} onPut={putMan} />
+
+            {/* ── WHO IS OUT TODAY IS IN THE OTHER ROOM ─────────────────────────
+                This room holds who and what exists — the wagon's dates, the man's card. It
+                cannot say where either of them is this morning, because that is not a record,
+                it is a state. That is the yard, and until now nothing on the product pointed at
+                it: a man with five motors had no way of reaching the one page built to show him
+                five motors. One line, one tap, from the room where the men are. */}
+            <button
+              type="button"
+              onClick={() => navigate('/roadrunner/yard')}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 12,
+                width: '100%',
+                marginTop: 20,
+                padding: '14px 2px',
+                background: 'transparent',
+                border: 'none',
+                borderTop: '1px solid rgba(18,19,15,0.12)',
+                textAlign: 'left',
+                cursor: 'pointer',
+              }}
+            >
+              <span style={{ flex: 1, minWidth: 0 }}>
+                <span
+                  style={{
+                    display: 'block',
+                    fontFamily: condensed,
+                    fontSize: 17,
+                    fontWeight: 800,
+                    letterSpacing: '0.04em',
+                    textTransform: 'uppercase',
+                    color: RR.ink,
+                    lineHeight: 1.2,
+                  }}
+                >
+                  {t('who is out today')}
+                </span>
+                <span
+                  style={{
+                    display: 'block',
+                    fontFamily: mono,
+                    fontSize: 9,
+                    letterSpacing: '0.12em',
+                    textTransform: 'uppercase',
+                    color: 'rgba(18,19,15,0.5)',
+                    marginTop: 5,
+                  }}
+                >
+                  {t('the yard — every phone on the road, and what it still owes')}
+                </span>
+              </span>
+              <WayMark size={17} tone="rgba(18,19,15,0.34)" />
+            </button>
           </>
         )}
       </div>
