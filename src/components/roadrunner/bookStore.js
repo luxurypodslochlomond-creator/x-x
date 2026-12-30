@@ -47,7 +47,28 @@ export const announceBook = () => {
 
 const blank = () => ({ invoices: [], revisions: [], jobs: [], vehicles: [], drivers: [] });
 
-const read = () => {
+// ── THE BOOK IS PARSED ONCE, NOT ONCE PER QUESTION ───────────────────────────
+// Every room asks the book its own questions — the sheet asks for the jobs, then the invoices
+// behind them, then the wagons — and until now each question went back to the disk: the whole
+// book was read out of storage, parsed, and every job re-linked to every invoice, again and
+// again, for one page. Nine times on the job sheet alone. On a phone that is the pause between
+// tapping a door and seeing anything, and it grows with the book: a year of tickets reads
+// slower than a week of them.
+//
+// So the parsed book is held here, in memory, for as long as the app is open. It is dropped the
+// moment anything else changes it — a save, a hand-over taken in, another window writing the
+// same book — so it can never show a figure that is not on the phone. Nothing is written from
+// here: every change still goes through write() below, which saves first and then tells the
+// rooms. What this removes is the re-reading, not the saving.
+let kept = null;
+
+// For anything that writes the book's storage without going through write() — the hand-over in
+// bookBackup.js does exactly that — so the next question is answered from the disk, not memory.
+export const forgetBook = () => {
+  kept = null;
+};
+
+const readFromDisk = () => {
   try {
     const held = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (!held || !Array.isArray(held.invoices)) return blank();
@@ -77,20 +98,42 @@ const read = () => {
   }
 };
 
+const read = () => {
+  if (!kept) kept = readFromDisk();
+  return kept;
+};
+
 const write = (state) => {
   try {
     localStorage.setItem(KEY, JSON.stringify(state));
-    // ── AND IT KEEPS A COPY OF ITSELF, ONCE A DAY ──
-    // The first write of a new day keeps the whole book as it stood beside it, so a ticket
-    // deleted by a wrong tap can be put back without a server. See safetyCopy.js for what
-    // this copy does and does not survive — it never leaves the phone.
-    keepSafetyCopy(state);
-    announceBook();
   } catch {
+    // Nothing was saved, so nothing in memory may claim otherwise: the next question goes
+    // back to the disk and gets what is actually on the phone.
+    kept = null;
     // No room left on the device. The screen still works for this session; it is the one
     // honest failure this store has, and it is not silent on the way out.
     throw new Error('This phone has no room left to keep the book. Free some space and save again.');
   }
+
+  // ── AND THE BOOK IS LINKED AGAIN, HERE, ONCE ──
+  // Reading from the disk used to re-link every job to the invoice that billed it, so a ticket
+  // written a moment ago was connected the next time any room asked. Holding the book in memory
+  // would have taken that away, leaving a new job's lamp reading yesterday's answer. So the
+  // linking happens on the save instead of on every question — the same work, done once.
+  try {
+    kept = connectWork(state);
+  } catch {
+    // If the book cannot be linked, it is not held in memory at all: the next room reads it
+    // off the phone and works it out there, which is exactly what happened before.
+    kept = null;
+  }
+
+  // ── AND IT KEEPS A COPY OF ITSELF, ONCE A DAY ──
+  // The first write of a new day keeps the whole book as it stood beside it, so a ticket
+  // deleted by a wrong tap can be put back without a server. See safetyCopy.js for what
+  // this copy does and does not survive — it never leaves the phone.
+  keepSafetyCopy(state);
+  announceBook();
 };
 
 const stamp = () => new Date().toISOString();
@@ -301,6 +344,19 @@ export const bookDrivers = {
     write(state);
   },
 };
+
+// ── ANOTHER WINDOW ON THE SAME BOOK ──────────────────────────────────────────
+// Two tabs, or the saved app beside a browser tab, are the same book on the same phone. When
+// one of them saves, the browser tells the other — so the held copy is dropped and the rooms
+// are told. Without this, holding the book in memory would have made a second window show
+// yesterday's figures; a cleared storage arrives with a null key and is the same news.
+if (typeof window !== 'undefined') {
+  window.addEventListener('storage', (event) => {
+    if (event.key !== KEY && event.key !== null) return;
+    kept = null;
+    announceBook();
+  });
+}
 
 // One name for the shelf, so a page can say which book it means without importing two
 // things and remembering which is which.

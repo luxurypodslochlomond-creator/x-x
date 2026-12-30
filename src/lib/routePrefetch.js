@@ -117,6 +117,9 @@ const HUBS = {
   'roadrunner/readings': () => import('@/pages/RoadrunnerReadings'),
   'roadrunner/digestion': () => import('@/pages/RoadrunnerDigestion'),
   'roadrunner/crossing': () => import('@/pages/RoadrunnerCrossing'),
+  // The yard was the one door on the rail with nothing behind it in this list, so it was cold
+  // on every tap even while its neighbours were already in hand.
+  'roadrunner/yard': () => import('@/pages/RoadrunnerYard'),
   'roadrunner/what-it-costs': () => import('@/pages/RoadrunnerWord'),
   roadrunnerarchive: () => import('@/pages/RoadrunnerArchive'),
   roadrunnerterms: () => import('@/pages/RoadrunnerTerms'),

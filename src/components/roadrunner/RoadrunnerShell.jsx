@@ -10,6 +10,7 @@ import RoadrunnerLanguageStatus from '@/components/roadrunner/RoadrunnerLanguage
 import RoadrunnerPaintedHeader from '@/components/roadrunner/RoadrunnerPaintedHeader';
 import RoadrunnerPaintedFooter from '@/components/roadrunner/RoadrunnerPaintedFooter';
 import useSendToYard from '@/components/roadrunner/yard/useSendToYard';
+import useWarmRooms from '@/components/roadrunner/useWarmRooms';
 import '@/components/roadrunner/roadrunner-painted.css';
 import '@/components/roadrunner/roadrunner-mobile.css';
 import '@/components/roadrunner/roadrunner-record.css';
@@ -43,6 +44,10 @@ export default function RoadrunnerShell({ current, children }) {
   // he was already in, and the yard hears about it. If this phone has not joined a yard the
   // hook does nothing at all — no request, no timer, no cost.
   useSendToYard();
+  // ── AND THE NEXT ROOM IS ALREADY IN THE PHONE ──────────────────────────────
+  // See useWarmRooms: the doors are fetched after the first screen has settled, so a tap opens
+  // a room instead of starting a download.
+  useWarmRooms();
   useLayoutEffect(() => {
     if (narrow) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, [pathname, narrow]);
