@@ -309,7 +309,7 @@ const words = [
   'wagon',
   'hours',
   'digest',
-  'what needs you', 'now',
+  'what needs you', 'now', 'needs you', 'what to do first',
   'read together',
   'say a note',
   'stop',

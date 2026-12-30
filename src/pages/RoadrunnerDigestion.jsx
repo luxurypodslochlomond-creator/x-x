@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { book } from '@/components/roadrunner/bookStore';
 import { listPodIds } from '@/components/roadrunner/podStore';
 import { mono } from '@/components/roadrunner/roadrunnerUi';
+import { groundOf, GROUND_KEY, groundVars } from '@/components/roadrunner/cab/cabGround';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import { digestBook } from '@/components/roadrunner/digestion/digestBook';
 import RoadrunnerPageHead from '@/components/roadrunner/RoadrunnerPageHead';
@@ -44,6 +45,17 @@ export default function RoadrunnerDigestion() {
   const narrow = useNarrow(640);
   const [reading, setReading] = useState(null);
   const [behind, setBehind] = useState(null);
+  // The ground is the driver's, not the shell's, and it is the same choice he made in the cab:
+  // one key, so a man who set the glass quiet at four in the morning does not have to set it
+  // again one door along. See groundVars in cabGround for why this needs no CSS of its own.
+  const [mode] = useState(() => {
+    try {
+      return localStorage.getItem(GROUND_KEY) || 'cab';
+    } catch {
+      return 'cab';
+    }
+  });
+  const ground = groundOf(mode);
 
   const bookVersion = useBookSignal();
   useEffect(() => {
@@ -85,12 +97,12 @@ export default function RoadrunnerDigestion() {
   const empty = reading && !reading.read.jobs && !reading.read.tickets;
 
   return (
-    <div style={{ padding: narrow ? '20px 16px 28px' : '26px 18px 40px', color: 'rgb(var(--record-ink))' }}>
+    <div data-ground={ground.key} style={{ ...groundVars(ground), padding: narrow ? '20px 16px 28px' : '26px 18px 40px' }}>
       <div style={{ maxWidth: 'var(--rr-page)', margin: '0 auto' }}>
         <RoadrunnerPageHead
           Mark={WayMark}
           tone="paper"
-          title="next"
+          title="needs you"
           standfirst="What needs attention, linked to its job, driver or vehicle."
         />
         <p className="rr-next-scope">{t('This browser only. Driver-to-office sync is not connected.')}</p>

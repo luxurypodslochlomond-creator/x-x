@@ -89,13 +89,16 @@ export const YARD_DOORS = [
   // Brian, 29 December: "not cheesy windscreen obvious". He was right — "windscreen" was a
   // metaphor doing a sign's job, and a man does not say it. So it was called "next" for a day.
   //
-  // Brian, 30 December, reading it on a handset: "the next button in nav do we need this?" He
-  // was right again, and for a sharper reason than taste. "Next" is a wizard's word: it means
-  // the step after this one, in a sequence somebody else set, and there is no sequence here —
-  // a driver opens the rail from wherever he happens to be. The room it opens is not a step. It
-  // is the reading of every other door, soonest first, which is what "now" says and "next" does
-  // not. One word, same rhythm as the rest of the rail, and the gloss carries the rest.
-  { key: 'digestion', label: 'now', gloss: 'what needs you', to: '/roadrunner/digestion', Mark: WayMark },
+  // Brian, 30 December, twice in one night: first "the next button in nav do we need this?", then
+  // "I don't understand 'now' and why now". Both were the same fault seen from two sides.
+  //
+  // "Next" is a wizard's word — the step after this one, in a sequence somebody else set — and
+  // there is no sequence here: a driver opens the rail from wherever he happens to be. "Now" was
+  // worse, because it names a time and not a piece of work, and because on a handset the gloss
+  // under a label is hidden (see the 759px block in roadrunner-mobile.css), so the one word is
+  // all a man ever sees. So the door says what it does, in the words he would use, and the gloss
+  // on a laptop says the rest. The address, the room and every line on it are unchanged.
+  { key: 'digestion', label: 'needs you', gloss: 'what to do first', to: '/roadrunner/digestion', Mark: WayMark },
   // ── "THE RULES" AND "YOUR SAY" LEFT THE RAIL ────────────────────────────────
   // They were the book explaining itself, and a working rail does not carry a product's own
   // terms any more than a dashboard carries its manual. Both pages still stand — the terms at

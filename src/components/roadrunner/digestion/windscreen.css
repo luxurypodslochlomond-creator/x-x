@@ -1,16 +1,23 @@
 /* ── THE WINDSCREEN, ON THE BOOK'S OWN PAPER ─────────────────────────────────
    One road, one pair of mirrors, one dash — and nothing pinned around the glass.
 
-   ── WHY THIS IS NOT A DARK CAB ANY MORE ─────────────────────────────────────
-   It was, and it was unreadable: the shell stands every page of this product on the
-   record's paper (see RoadrunnerShell — "same ground, same ink, same rule under the sign,
-   so walking through a door changes the page and nothing else"), and this room inked
-   itself in the dark cab's cream. Cream on cream is not a dark room, it is an empty one,
-   which is exactly what a man opening this at a desk saw.
+   ── ONE DRAWING, TWO GROUNDS ────────────────────────────────────────────────
+   This room has been dark, then paper, and the history is worth keeping because both
+   attempts were right about one thing and wrong about the other.
 
-   So the glass is drawn in the inks the page is actually printed in: bone for the glass,
-   ink for what is in the road, the record's red for what is burning and the ochre for what
-   is waiting. Same windscreen, same order, same arithmetic — only now it can be read.
+   Dark first: the shell stands every page on the record's paper, and this room inked itself
+   in the cab's cream, so cream met cream and a man opening it at a desk saw an empty page.
+
+   Paper second: it was then drawn in the record's own inks, which fixed the reading and lost
+   the instrument. Brian, 30 December, putting the cab beside it: "why other pages not feel
+   coolasfuck like the first screen shot". He was looking at the ground, not the drawing.
+
+   So nothing here is painted any more. Every colour below is a --record-* token, and the page
+   declares those tokens from the driver's own choice of ground (see groundVars in cabGround):
+   bone on panel when he has the glass quiet, ink on bone when he is standing in daylight. The
+   windscreen is drawn once and re-inked by the ground it stands on, which is why the same
+   order, the same lamps and the same arithmetic read as a machine in the dark and a sheet in
+   the sun.
 
    The only decoration on the whole page is the road's centre line, and it earns its place
    by doing a job: it is the thing the lines hang off, in the order they will be met.
@@ -296,4 +303,8 @@
   .rrws-dash-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
   .rrws-dial { min-width: 0; padding: .3rem 0; }
   .rrws-dial-label { font-size: .75rem; line-height: 1.4; letter-spacing: 0; text-transform: none; }
+  /* On the cab's ground a kept figure is a lit one, not a printed one: the green the desk
+     reads as "money in" is the same green the cab's own lamps burn. On paper it stays ink,
+     because a green figure at this size on cream is decoration. */
+  [data-ground="cab"] .rrws-mirror-figure { color: rgb(var(--record-botanical)); }
 }
