@@ -87,9 +87,15 @@ export const YARD_DOORS = [
   // order the page is actually built in.
   // ── THE LAST DOOR, SAID PLAINLY ────────────────────────────────────────────
   // Brian, 29 December: "not cheesy windscreen obvious". He was right — "windscreen" was a
-  // metaphor doing a sign's job, and a man does not say it. The door is what needs him, in two
-  // words he would actually use. The address and the room stay exactly as they were.
-  { key: 'digestion', label: 'next', gloss: 'what needs you', to: '/roadrunner/digestion', Mark: WayMark },
+  // metaphor doing a sign's job, and a man does not say it. So it was called "next" for a day.
+  //
+  // Brian, 30 December, reading it on a handset: "the next button in nav do we need this?" He
+  // was right again, and for a sharper reason than taste. "Next" is a wizard's word: it means
+  // the step after this one, in a sequence somebody else set, and there is no sequence here —
+  // a driver opens the rail from wherever he happens to be. The room it opens is not a step. It
+  // is the reading of every other door, soonest first, which is what "now" says and "next" does
+  // not. One word, same rhythm as the rest of the rail, and the gloss carries the rest.
+  { key: 'digestion', label: 'now', gloss: 'what needs you', to: '/roadrunner/digestion', Mark: WayMark },
   // ── "THE RULES" AND "YOUR SAY" LEFT THE RAIL ────────────────────────────────
   // They were the book explaining itself, and a working rail does not carry a product's own
   // terms any more than a dashboard carries its manual. Both pages still stand — the terms at
