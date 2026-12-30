@@ -16,6 +16,13 @@
 export const WAIT_KINDS = [
   { key: 'bay', word: 'on a bay now', said: 'on a bay' },
   { key: 'border', word: 'held at a border', said: 'at a border' },
+  // ── THE THIRD WAIT, WHICH IS NOT THE DRIVER'S FAULT ──
+  // Brian, 30 December: pulled into an inland border facility or a border control post after
+  // check-in. It is a hold like the other two and it costs the same hours, but it is a different
+  // fact on the record — a man diverted for a sanitary inspection has not been sitting on a bay
+  // and has not been held at the fence either. Kept as its own kind so the office can say which
+  // it was without anybody reconstructing it from a note.
+  { key: 'customs', word: 'pulled for customs', said: 'at customs' },
 ];
 
 export const kindWord = (key) =>

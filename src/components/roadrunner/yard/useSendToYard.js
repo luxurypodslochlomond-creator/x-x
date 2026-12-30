@@ -23,7 +23,18 @@ export default function useSendToYard() {
     clearTimeout(timer.current);
     timer.current = setTimeout(() => {
       sendToYard(join, packetFromBook(join))
-        .then((data) => setState({ sent: data?.seen_at || new Date().toISOString(), error: '' }))
+        .then((data) => {
+          const at = data?.seen_at || new Date().toISOString();
+          // The cab's strip says when this phone last got a packet away, so the man can see for
+          // himself that the yard has heard him. Written here because this is the only place in
+          // the product that knows a send actually succeeded.
+          try {
+            localStorage.setItem('roadrunner:yard:sent', at);
+          } catch {
+            /* The send still happened; only the strip loses its line. */
+          }
+          setState({ sent: at, error: '' });
+        })
         .catch(() =>
           setState({ sent: '', error: 'Not sent. The yard still sees the last thing this phone sent.' })
         );

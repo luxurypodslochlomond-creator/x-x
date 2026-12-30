@@ -231,3 +231,19 @@ export function TrailerMark({ size = 18, tone = '#FFB020' }) {
     </Mark>
   );
 }
+
+// ── THE BAY CLOCK ────────────────────────────────────────────────────────────
+// The one mark on the cab that is a time rather than a thing. It is a dial with the ring cut
+// out of it and the two hands cut back through the hole — because a wait is measured, not
+// symbolised, and a little arrow going round in a circle is the grammar of a loading spinner,
+// which is the one thing a man standing on a bay for four hours does not need to be shown.
+export function ClockMark({ size = 18, tone = '#FFB020' }) {
+  return (
+    <Mark size={size} tone={tone}>
+      <path
+        fillRule="evenodd"
+        d="M12 1.9a10.1 10.1 0 1 0 0 20.2 10.1 10.1 0 0 0 0-20.2zm0 3.2a6.9 6.9 0 1 1 0 13.8 6.9 6.9 0 0 1 0-13.8zM11.05 7.1h1.9v5.5l3.7 2.2-.95 1.6-4.65-2.75z"
+      />
+    </Mark>
+  );
+}

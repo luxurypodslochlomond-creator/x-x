@@ -14,7 +14,7 @@ const clock = (seconds) => `${Math.floor(seconds / 60)}:${String(Math.floor(seco
 const when = (iso) =>
   new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
-export default function VoiceNotes() {
+export default function VoiceNotes({ about = '' }) {
   const { t } = useRoadrunnerLanguage();
   const [notes, setNotes] = useState([]);
   const [recording, setRecording] = useState(false);
@@ -57,7 +57,7 @@ export default function VoiceNotes() {
         stream.getTracks().forEach((track) => track.stop());
         const blob = new Blob(chunks.current, { type: chunks.current[0]?.type || 'audio/webm' });
         if (blob.size > 0) {
-          await saveNote(blob, secs.current);
+          await saveNote(blob, secs.current, about);
           refresh();
         }
         setSeconds(0);
@@ -185,7 +185,10 @@ export default function VoiceNotes() {
               >
                 {playing === note.id ? t('stop') : clock(note.seconds)}
               </button>
-              <span style={{ flex: 1, minWidth: 0, fontSize: 13, color: RR.dim }}>{when(note.made_on)}</span>
+              <span style={{ flex: 1, minWidth: 0, fontSize: 13, color: RR.dim }}>
+                {when(note.made_on)}
+                {note.about ? <span style={{ fontFamily: mono, fontSize: 10, letterSpacing: '0.1em', color: RR.amberDim }}> · {note.about}</span> : null}
+              </span>
               <button
                 type="button"
                 onClick={() => remove(note.id)}

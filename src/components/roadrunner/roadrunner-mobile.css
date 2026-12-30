@@ -10,7 +10,8 @@
   /* Exposed freight marks on one ruled route, not six boxes or a hidden index. */
   .rrf-navigation-mobile {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    /* Seven doors now: the cab, the sheet, the book, the papers, the wagons, the hours, next. */
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 0;
     position: relative;
     margin: .2rem .75rem .4rem;
@@ -25,7 +26,7 @@
   .rrf-navigation-mobile::before {
     content: '';
     position: absolute;
-    inset-inline: 8.333%;
+    inset-inline: 7.143%;
     top: 23px;
     height: 1px;
     background: rgb(var(--record-ink) / .24);

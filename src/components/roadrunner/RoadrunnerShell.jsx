@@ -37,7 +37,11 @@ export default function RoadrunnerShell({ current, children }) {
   // figures are read at four in the morning, and a lit panel is the right ground for a
   // reading. Everything else is a page of the same book, and now it looks like one.
   const narrow = useNarrow(760);
-  const painted = narrow || current !== 'book';
+  // ── THE CAB KEEPS THE DARK TOO, AND FOR THE SAME REASON ──
+  // The book is the instrument and the cab is the windscreen: both are read in the dark, both
+  // paint their own ground, and a dark panel inside a paper shell would look like a hole cut in
+  // the page. Everything else is still paper.
+  const painted = narrow || (current !== 'book' && current !== 'cab');
   const { pathname } = useLocation();
   // ── A CAB REPORTS WITHOUT ANYBODY PRESSING ANYTHING ────────────────────────
   // Mounted here, once, so every room of the book sends: a man writes his sheet in the room

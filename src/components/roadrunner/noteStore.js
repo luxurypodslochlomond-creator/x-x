@@ -45,11 +45,15 @@ const run = async (mode, work) => {
   });
 };
 
-export async function saveNote(blob, seconds) {
+// `about` is the job number a note was made against, when it was made from a run. It is a
+// string copied off the job, not a link: a note must still make sense in a year if the job it
+// was made on has been taken off the sheet.
+export async function saveNote(blob, seconds, about = '') {
   const record = {
     id: `note-${Date.now().toString(36)}`,
     made_on: new Date().toISOString(),
     seconds: Math.max(1, Math.round(seconds || 0)),
+    about: String(about || '').slice(0, 40),
     blob,
   };
   await run('readwrite', (store) => store.put(record));

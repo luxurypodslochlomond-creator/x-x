@@ -225,6 +225,11 @@ const RoadrunnerWordPage = React.lazy(() => import('./pages/RoadrunnerWord'));
 // The job sheet: James's page of handwriting, 15 December — a job with its own number and
 // a lamp that says how far along it is, before it is ever priced.
 const RoadrunnerJobsPage = React.lazy(() => import('./pages/RoadrunnerJobs'));
+// ── THE CAB ──
+// The first of the three views: what a driver sees on the road, one thumb deep, with the
+// reference a booth reads pinned above the run and a hands-free switch for when both hands are
+// on the wheel. Its own address, so it can be bookmarked on a phone and opened cold.
+const RoadrunnerCabPage = React.lazy(() => import('./pages/RoadrunnerCab'));
 // ── THE MOTORS THEMSELVES ──
 // James's third note, 15 December — tacho calibration, truck and trailer maintenance, the
 // compliance papers — called by the man who owns the trucks the chassis everything grows from.
@@ -924,6 +929,10 @@ const AuthenticatedApp = () => {
           book rather than a sixth door on the rail: it wears the book's dark cab and lights
           the book's door, and the book points at it. Five doors still fit a handset. */}
       <Route path="/roadrunner/jobs" element={<RoadrunnerShell current="jobs"><RoadrunnerJobsPage /></RoadrunnerShell>} />
+      {/* ── THE CAB, AND THE WORD A DRIVER SAYS ──
+          /cab is the short door, because it gets typed into a phone by a man in a lay-by. */}
+      <Route path="/roadrunner/cab" element={<RoadrunnerShell current="cab"><RoadrunnerCabPage /></RoadrunnerShell>} />
+      <Route path="/cab" element={<Navigate to="/roadrunner/cab" replace />} />
       {/* ── THE YARD, ONE ADDRESS FOR BOTH ENDS ────────────────────────────────
           A driver's phone opens this once from a link and is on the yard from then on; the
           office opens the same address and reads every phone. /yard is the short door,

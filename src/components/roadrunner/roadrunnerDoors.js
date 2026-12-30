@@ -1,4 +1,4 @@
-import { BookMark, ArchiveMark, LoadMark, PlateMark, UnitMark, WayMark } from '@/components/roadrunner/RoadrunnerMarks';
+import { BookMark, ArchiveMark, LoadMark, PlateMark, UnitMark, WayMark, RoadMark } from '@/components/roadrunner/RoadrunnerMarks';
 
 // ── ONE RAIL, AND EVERY ROOM ON IT ────────────────────────────────────────────
 // Brian, 15 December: "why nav not quite right bro... and when click on other pages
@@ -43,6 +43,12 @@ import { BookMark, ArchiveMark, LoadMark, PlateMark, UnitMark, WayMark } from '@
 // The names are one word each, because a door on a handset is a word and a mark, and a word a
 // man can read at a glance from the cab is worth more than a title that explains itself.
 export const YARD_DOORS = [
+  // ── THE FIRST DOOR IS THE ONE A DRIVER OPENS ────────────────────────────────
+  // Brian, 30 December, sending the three views: the cab, the yard, the book. The cab is the
+  // screen a man is holding when he is working, so it goes first — before the sheet, because the
+  // sheet is what he writes at the end and the cab is what he needs at the barrier. It wears the
+  // road's own mark: not a dashboard, not a gauge, the road going on.
+  { key: 'cab', label: 'cab', gloss: 'the run on the road', to: '/roadrunner/cab', Mark: RoadMark },
   { key: 'jobs', label: 'jobs', gloss: 'all your jobs', to: '/roadrunner/jobs', Mark: LoadMark },
   { key: 'book', label: 'invoices', gloss: 'draft, sent, paid', to: '/roadrunner/book', Mark: BookMark },
   { key: 'archive', label: 'papers', gloss: 'PODs, CMRs', to: '/RoadrunnerArchive', Mark: ArchiveMark },

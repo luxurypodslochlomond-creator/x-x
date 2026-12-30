@@ -37,18 +37,47 @@ export default function BoothGlare({ label, value, onChange, onClose }) {
   // refuses leaves a page that still works, so nothing here is allowed to throw into the render.
   useEffect(() => {
     let live = true;
-    holder.current?.requestFullscreen?.().catch(() => {});
-    navigator.wakeLock
-      ?.request('screen')
-      .then((held) => {
-        if (live) lock.current = held;
-        else held.release?.();
-      })
-      .catch(() => {});
+    // Every one of these is a request a browser is allowed to refuse, and several of them do not
+    // return a promise at all on older phones. Nothing here is allowed to throw into the render:
+    // a card that fails to go full screen must still show the number.
+    const asked = () => {
+      try {
+        const request = holder.current?.requestFullscreen?.();
+        if (request?.catch) request.catch(() => {});
+      } catch {
+        /* Full screen is refused. The number is still on the glass. */
+      }
+    };
+    asked();
+    try {
+      const asked = navigator.wakeLock?.request('screen');
+      if (asked?.then) {
+        asked
+          .then((held) => {
+            if (live) lock.current = held;
+            else held?.release?.();
+          })
+          .catch(() => {});
+      }
+    } catch {
+      /* No wake lock. The phone dims; the number stays. */
+    }
     return () => {
       live = false;
-      lock.current?.release?.().catch(() => {});
-      if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+      try {
+        const released = lock.current?.release?.();
+        if (released?.catch) released.catch(() => {});
+      } catch {
+        /* Already gone. */
+      }
+      try {
+        if (document.fullscreenElement) {
+          const left = document.exitFullscreen?.();
+          if (left?.catch) left.catch(() => {});
+        }
+      } catch {
+        /* Already out. */
+      }
     };
   }, []);
 
