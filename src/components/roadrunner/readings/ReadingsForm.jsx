@@ -145,7 +145,7 @@ export default function ReadingsForm({ readings, log, onLog, onSave, saving, nar
           to="/roadrunner/trucks"
           style={{ display: 'inline-block', marginTop: 10, fontFamily: mono, fontSize: 9, letterSpacing: '0.16em', textTransform: 'uppercase', color: RR.amber, textDecoration: 'none' }}
         >
-          {t('the dates live on the wagon — open the fleet →')}
+          {t('the dates live on the wagon — open the wagons →')}
         </Link>
       </div>
 

@@ -179,7 +179,7 @@ export default function JobSheetEditor({ draft, onChange, onSave, onBack, onDele
           />
           {units.length === 0 ? (
             <span className="rr-write-help">
-              <Link to="/roadrunner/trucks">{t('add a wagon in wagons')}</Link>
+              <Link to="/roadrunner/trucks">{t('add a wagon')}</Link>
             </span>
           ) : null}
         </div>
@@ -196,7 +196,7 @@ export default function JobSheetEditor({ draft, onChange, onSave, onBack, onDele
           />
           {drivers.length === 0 ? (
             <span className="rr-write-help">
-              <Link to="/roadrunner/trucks">{t('add a driver in wagons')}</Link>
+              <Link to="/roadrunner/trucks">{t('add a driver')}</Link>
             </span>
           ) : null}
         </div>

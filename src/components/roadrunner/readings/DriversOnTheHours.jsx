@@ -84,7 +84,7 @@ export default function DriversOnTheHours({ drivers = [] }) {
       </div>
 
       <p style={{ margin: '10px 0 0', fontFamily: mono, fontSize: 8.5, letterSpacing: '0.1em', lineHeight: 1.7, textTransform: 'uppercase', color: RR.faint }}>
-        {t('read off the fleet book on this phone. tap a name to open his dates.')}
+        {t('read off the wagons on this phone. tap a name to open his dates.')}
       </p>
     </section>
   );

@@ -5,7 +5,7 @@ const words = [
   ...paymentPackWords,
   'POD returned', 'Invoice sent', 'Payment received', 'Needs attention', 'Upcoming', 'Recorded', 'Not recorded',
   'Linked jobs', 'No jobs explicitly linked to this record yet.', 'Show more jobs',
-  'That driver or vehicle is not on this phone.',
+  'That driver or wagon is not on this phone.',
   'In this order:',
   'money past its date comes first, then money out, then a paper that has stopped, then a date that takes a motor or a man off the road, then the hours.',
   'money is past its date', 'The sheet and the book disagree', 'nothing to pay against',
@@ -32,7 +32,7 @@ const words = [
   'What needs attention, linked to its job, driver or vehicle.',
   'This browser only. Driver-to-office sync is not connected.',
   'Checkable rules on entered records, not an AI verdict. Missing records are not checked.',
-  'Work record', 'on this phone', 'fleet',
+  'Work record', 'on this phone', 'wagons',
   'PODs to collect', 'Invoices to send', 'Awaiting payment', 'None waiting',
   // ── THE SCORE ON THE DOOR ──
   // Said out loud for a screen reader, with the figure where the tongue puts it. The number is
@@ -352,7 +352,7 @@ const words = [
   // Brian, 29 December: "and drivers bro". A driver is put on the book by name and given his
   // own dates, so the room that holds motors and men has to speak about a man in every tongue
   // the book does — a lamp he can read beside a word he cannot is no better than no lamp.
-  'wagons and drivers', 'the drivers', 'the fleet', 'put a driver on the book', 'type a name',
+  'wagons and drivers', 'the drivers', 'the wagons', 'put a driver on the book', 'type a name',
   'his name', 'his number', 'anything worth knowing', 'the dates that stop him',
   'driving licence', 'driver CPC', 'medical', 'tacho card',
   'no date', 'take this date off', 'take him off the book', 'a driver with no name',
@@ -363,11 +363,10 @@ const words = [
   'Add a job, or import one sent from another device.', 'import a job',
   'Jobs, invoices, wagon dates and driving hours, read together. Every figure comes from your own records.',
   'Add your first job to start seeing what needs attention.', 'open jobs',
-  'add a wagon in wagons', 'open this invoice',
+  'add a wagon', 'add a driver', 'open this invoice',
   'That job is not on this phone.', 'That invoice is not in this phone’s book.',
   'put a wagon on the book', 'on the book', 'a plate, and it is on the book.',
-  'no motors on the book yet',
-  'Type the plate. That is the whole of it — the motor is on, and its first date takes one tap.',
+  'Type the plate. That is the whole of it — the wagon is on, and its first date takes one tap.',
   'put a date on it', '+ something else',
   // ── THE WAGONS PAGE, WHICH WAS NEVER ON THIS LIST AT ALL ────────────────────
   // Found on 27 December by reading every t() call on the wagon's page against this file:
@@ -375,8 +374,8 @@ const words = [
   // its calibration was English in every tongue — the one room where a date being read
   // correctly decides whether a wagon goes out. Every word on it is here now, including
   // the names a haulier keeps, because the man at the barrier may not read English either.
-  'the plate', 'the motors', 'trailer', 'a wagon with no plate',
-  'no wagons on the book yet', 'no motors on the book yet',
+  'the plate', 'the wagons', 'trailer', 'a wagon with no plate',
+  'no wagons on the book yet',
   'what keeps it on the road', 'what it is', 'what it is — MOT, inspection…',
   'nothing on it yet. put the first date on and it will light up on its own.',
   'the interval is yours — the book never sets one',

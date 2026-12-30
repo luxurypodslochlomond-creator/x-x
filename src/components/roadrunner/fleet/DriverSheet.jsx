@@ -55,7 +55,7 @@ export default function DriverSheet({ driver, vehicles = [], onSave, onBack, onD
         onClick={onBack}
         style={{ fontFamily: mono, fontSize: 9.5, letterSpacing: '0.16em', textTransform: 'uppercase', color: RR.muted, background: 'none', border: 'none', padding: '0 0 14px', cursor: 'pointer' }}
       >
-        ← {t('the fleet')}
+        ← {t('the wagons')}
       </button>
 
       <div style={{ fontFamily: condensed, fontSize: 26, fontWeight: 800, letterSpacing: '-0.01em', color: RR.ink, marginBottom: 16 }}>

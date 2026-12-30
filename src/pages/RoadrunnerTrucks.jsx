@@ -152,7 +152,7 @@ export default function RoadrunnerTrucks() {
           standfirst="Your vehicles and drivers, their recorded dates and linked jobs."
         />
 
-        {missingRecord ? <p className="rr-sheet-notice" role="status">{t('That driver or vehicle is not on this phone.')}</p> : null}
+        {missingRecord ? <p className="rr-sheet-notice" role="status">{t('That driver or wagon is not on this phone.')}</p> : null}
         {draft ? (
           <>
             <VehicleSheet key={draft.id} vehicle={draft} vehicles={vehicles} drivers={drivers} onSave={save} onBack={closeRecord} onDelete={remove} />
@@ -176,10 +176,10 @@ export default function RoadrunnerTrucks() {
             {shown.length === 0 ? (
           <>
             <div style={{ fontFamily: condensed, fontSize: narrow ? 23 : 20, fontWeight: 800, lineHeight: 1.25, letterSpacing: '-0.01em', maxWidth: '24ch' }}>
-              {t('no motors on the book yet')}
+              {t('no wagons on the book yet')}
             </div>
             <div style={{ fontSize: 14, lineHeight: 1.65, color: 'rgba(18,19,15,0.7)', marginTop: 9, maxWidth: '40ch' }}>
-              {t('Type the plate. That is the whole of it — the motor is on, and its first date takes one tap.')}
+              {t('Type the plate. That is the whole of it — the wagon is on, and its first date takes one tap.')}
             </div>
             <div style={{ marginTop: 18 }}>
               <QuickWagon onPut={putOn} />
@@ -191,7 +191,7 @@ export default function RoadrunnerTrucks() {
 
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10 }}>
               <span style={{ fontFamily: mono, fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#8C5A1E', flex: 1 }}>
-                {t('the motors')}
+                {t('the wagons')}
               </span>
               <span style={{ fontFamily: mono, fontSize: 10, letterSpacing: '0.12em', color: 'rgba(18,19,15,0.45)' }}>
                 {shown.length}

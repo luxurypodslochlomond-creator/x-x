@@ -61,7 +61,13 @@ export const YARD_DOORS = [
   // his wagons should see a wagon, and the door that tells him what is coming should show
   // him a road going on. Both marks were already drawn in this hand, so nothing new was
   // needed — they were simply on the wrong doors.
-  { key: 'trucks', label: 'fleet', gloss: 'wagons and drivers', to: '/roadrunner/trucks', Mark: UnitMark },
+  // ── ONE ROOM, ONE WORD ──────────────────────────────────────────────────────
+  // This door said "fleet" while the room behind it said "the motors", the sheet said
+  // "wagons", and the driver's own page called it "the fleet" again — four names for one
+  // place, and a man has to guess which one he wants. It is "wagons" now, everywhere,
+  // because it is the only one of the four a haulier actually says out loud. "Fleet" was
+  // also the one word the room's own note disowns: "not a fleet dashboard".
+  { key: 'trucks', label: 'wagons', gloss: 'wagons and drivers', to: '/roadrunner/trucks', Mark: UnitMark },
   { key: 'readings', label: 'hours', gloss: 'what stops you', to: '/roadrunner/readings', Mark: PlateMark },
   // ── THE LAST DOOR IS THE ONE HE SITS BEHIND ────────────────────────────────
   // Brian, 29 December: "you sure using tight terminology bro for cowboys without cheese?

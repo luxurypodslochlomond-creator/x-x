@@ -12,7 +12,7 @@ export default function RecordAnswer({ t, said, answer, lines }) {
       <div className="rr-record-source-doors">
         <Link to="/roadrunner/jobs">{t('jobs')} ↗</Link>
         <Link to="/roadrunner/book">{t('invoices')} ↗</Link>
-        <Link to="/roadrunner/trucks">{t('fleet')} ↗</Link>
+        <Link to="/roadrunner/trucks">{t('wagons')} ↗</Link>
       </div>
     </div>
   );
