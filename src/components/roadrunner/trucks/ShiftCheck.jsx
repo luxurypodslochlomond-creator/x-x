@@ -9,6 +9,7 @@ import {
   stampCheck,
   timeWords,
 } from '@/components/roadrunner/trucks/checks';
+import { raiseDefects } from '@/components/roadrunner/trucks/defects';
 
 // ── THE WALK ROUND, ON THE WAGON'S OWN PAGE ──────────────────────────────────
 // Two states and no third one. Either it has been looked at today, and the page says when
@@ -30,8 +31,13 @@ export default function ShiftCheck({ vehicle, onStamp }) {
   const flip = (key) =>
     setWrong((held) => (held.includes(key) ? held.filter((item) => item !== key) : [...held, key]));
 
+  // ── THE STAMP RAISES THE WORK ──
+  // One press does two things, because a driver will never do them separately: it records
+  // that he looked, and it puts what he found in front of somebody as an open defect. A
+  // fault that is only a sentence under a stamp is a fault nobody fixes.
   const stamp = () => {
-    onStamp(stampCheck(vehicle, { faults: wrong, note }));
+    const stamped = stampCheck(vehicle, { faults: wrong, note });
+    onStamp(raiseDefects(stamped, { faults: wrong, note }));
     setOpen(false);
     setWrong([]);
     setNote('');

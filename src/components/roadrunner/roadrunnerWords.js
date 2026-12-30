@@ -375,6 +375,9 @@ const words = [
   // correctly decides whether a wagon goes out. Every word on it is here now, including
   // the names a haulier keeps, because the man at the barrier may not read English either.
   'the walk round', 'checked', 'not checked today', 'nothing found', 'check it again',
+  'off the road until signed off', 'open defects', '{n} open defects', 'raised',
+  'signed off', 'put it back', 'today', 'yesterday', '{n} days ago',
+  'the book will not call this wagon ready until these are signed off',
   'walk round it — 30 seconds', 'tap anything that is wrong. everything else is fine.',
   'kept on this phone. nothing is tracked while you drive.', 'stamp it', 'leave it',
   'lights and indicators', 'tyres and wheel nuts', 'brakes and air',

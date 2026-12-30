@@ -13,6 +13,7 @@ import { book } from '@/components/roadrunner/bookStore';
 import VehicleLamp from '@/components/roadrunner/trucks/VehicleLamp';
 import VehicleSheet from '@/components/roadrunner/trucks/VehicleSheet';
 import { checkedToday, latestCheck, timeWords } from '@/components/roadrunner/trucks/checks';
+import { defectStanding, openDefects } from '@/components/roadrunner/trucks/defects';
 import { dayWords, driverHeld, drivenWords, lampFor, pairedWords, sortedByWorst, worstLamp, worstLine } from '@/components/roadrunner/trucks/vehicleLamps';
 import Binnacle from '@/components/roadrunner/binnacle/Binnacle';
 import DriversOnTheBook from '@/components/roadrunner/fleet/DriversOnTheBook';
@@ -312,7 +313,40 @@ export default function RoadrunnerTrucks() {
                           tick — a tick is a claim, half past five is a fact. A wagon never
                           checked says nothing at all here: a new wagon is not a fault, and
                           the sheet is where he is told to walk round it. */}
-                      {latestCheck(vehicle) ? (
+                      {/* ── AND WHETHER ANYTHING IS WRONG WITH IT ──
+                          A defect outranks the clock on this row, because "checked at half
+                          five, brakes hanging off" is not the thing a keeper needs to read
+                          first. One fact, raised once on the wagon's own page, read here
+                          without anybody typing it twice. */}
+                      {defectStanding(vehicle) === 'stop' ? (
+                        <span
+                          style={{
+                            display: 'block',
+                            fontFamily: mono,
+                            fontSize: 9,
+                            letterSpacing: '0.12em',
+                            textTransform: 'uppercase',
+                            color: '#B3261E',
+                            marginTop: 4,
+                          }}
+                        >
+                          {t('off the road until signed off')}
+                        </span>
+                      ) : openDefects(vehicle).length ? (
+                        <span
+                          style={{
+                            display: 'block',
+                            fontFamily: mono,
+                            fontSize: 9,
+                            letterSpacing: '0.12em',
+                            textTransform: 'uppercase',
+                            color: '#8C5A1E',
+                            marginTop: 4,
+                          }}
+                        >
+                          {t('{n} open defects', { n: openDefects(vehicle).length })}
+                        </span>
+                      ) : latestCheck(vehicle) ? (
                         <span
                           style={{
                             display: 'block',

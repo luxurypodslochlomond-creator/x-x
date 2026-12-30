@@ -6,6 +6,8 @@ import SignButton from '@/components/roadrunner/SignButton';
 import SayIt from '@/components/roadrunner/say/SayIt';
 import VehicleLamp from '@/components/roadrunner/trucks/VehicleLamp';
 import ShiftCheck from '@/components/roadrunner/trucks/ShiftCheck';
+import Defects from '@/components/roadrunner/trucks/Defects';
+import { reopenDefect, signOffDefect } from '@/components/roadrunner/trucks/defects';
 import { UnitMark, TrailerMark } from '@/components/roadrunner/RoadrunnerMarks';
 import {
   dateWords,
@@ -183,6 +185,17 @@ export default function VehicleSheet({ vehicle, vehicles = [], drivers = [], onS
           legal over months; the walk round is what keeps him legal this morning, and it is
           the first thing anybody asks for at the roadside. */}
       <ShiftCheck vehicle={draft} onStamp={push} />
+
+      {/* ── AND WHAT THAT FOUND, UNTIL SOMEBODY SAYS IT IS DONE ──
+          Directly under the walk round, because it is the walk round's own work and not a
+          separate ledger. A serious one stops the wagon being called ready here, and says so
+          on the yard list beside every other wagon — one fact, raised once, read where he
+          already looks. Nothing is typed twice. */}
+      <Defects
+        vehicle={draft}
+        onFix={(id) => push(signOffDefect(draft, id))}
+        onReopen={(id) => push(reopenDefect(draft, id))}
+      />
 
       {/* ── WHAT RUNS WITH IT ──────────────────────────────────────────────────
           A unit and a trailer are two records with two sets of papers, and a fleet is the
