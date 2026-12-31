@@ -2,6 +2,7 @@ import React from 'react';
 import { RR } from '@/components/roadrunner/roadrunnerSurface';
 import { mono } from '@/components/roadrunner/roadrunnerUi';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
+import useNarrow from '@/components/roadrunner/useNarrow';
 
 // ── THE TWO FACTS A DRIVER SHOULD NOT HAVE TO TAKE ON TRUST ───────────────────
 // Every app a driver is handed now watches him. So the front door says, in the same plain
@@ -18,6 +19,8 @@ import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguag
 //   relicensed, this line changes with it.
 export default function TrustLine() {
   const { t } = useRoadrunnerLanguage();
+  // The same gutter as the plate above it and the work record below it. See SafetyLine.
+  const narrow = useNarrow(760);
 
   const fact = {
     display: 'flex',
@@ -39,7 +42,7 @@ export default function TrustLine() {
         flexWrap: 'wrap',
         gap: '4px 18px',
         alignItems: 'baseline',
-        padding: '11px 16px',
+        padding: narrow ? '11px 0' : '11px 16px',
         borderTop: `1px solid ${RR.steel}`,
         borderBottom: `1px solid ${RR.steel}`,
         background: RR.panel,

@@ -29,6 +29,17 @@
   .rr-record-home .rrf-head-share { color: rgb(var(--record-ink)); }
   /* Navigation keeps the same exposed marks and readable labels in every room. */
   .rr-record-home .rrf-room { animation: none; }
+  /* ── ONE GUTTER, AND THIS IS IT ────────────────────────────────────────────
+     Everything on the front door of a phone is set from this one number: 1.125rem. The
+     painting bleeds past it, the date line bleeds past it, and every band of writing lines
+     up on it. That is the whole rule, and it exists here rather than in each component
+     because it had already drifted — the plate, the safety strip and the trust strip each
+     carried their own 16px inside this inset, so the page stacked five left edges and a man
+     could see it was out of true without being able to say why.
+
+     So: a band added to this page takes the column's gutter and does not invent one. If a
+     band genuinely needs its own inset, it takes it on the DESK only, where the column is
+     580px and the padding is doing real work. On the glass, the column is the margin. */
   .rr-record-front { max-width: 32rem; margin-inline: auto; padding: 0 1.125rem 1.5rem; }
   .rr-record-day { padding-top: 0; }
   /* ── THE DATE IS STAMPED ON, NOT PRINTED ABOVE ───────────────────────────────

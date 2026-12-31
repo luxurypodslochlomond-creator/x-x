@@ -67,7 +67,7 @@ export default function FrontPlate() {
         }}
       />
 
-      <div style={{ position: 'relative', maxWidth: 1180, margin: '0 auto', padding: narrow ? '16px 16px 20px' : '26px 34px 28px' }}>
+      <div style={{ position: 'relative', maxWidth: 1180, margin: '0 auto', padding: narrow ? '16px 0 20px' : '26px 34px 28px' }}>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 12 }}>
           <span style={{ fontFamily: mono, fontSize: 9.5, letterSpacing: '0.26em', textTransform: 'uppercase', color: RR.faint }}>
             {t('the engine')}

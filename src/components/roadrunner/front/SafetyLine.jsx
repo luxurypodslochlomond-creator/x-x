@@ -5,6 +5,7 @@ import { handOverBook, restoreSafetyCopy } from '@/components/roadrunner/bookBac
 import { RR } from '@/components/roadrunner/roadrunnerSurface';
 import { condensed, mono } from '@/components/roadrunner/roadrunnerUi';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
+import useNarrow from '@/components/roadrunner/useNarrow';
 
 // The date the copy was kept, said the way a man says it out loud.
 const dayWords = (value) => {
@@ -45,6 +46,14 @@ const action = {
 // which copy does which job rather than letting a man assume.
 export default function SafetyLine() {
   const { t } = useRoadrunnerLanguage();
+  // ── ONE GUTTER DOWN THE WHOLE FRONT DOOR ────────────────────────────────
+  // On a handset the front page stacked five different left edges: the painting and the work
+  // record at the column's own inset, the plate, the safety strip and the trust strip a further
+  // 16px in, and the yard card further still. Nothing was broken; everything was just slightly
+  // out of line with the thing above it, which is exactly what a man means when he says it is
+  // not in the right place. On the glass the strips now take the column's gutter and keep their
+  // own only on a desk, where the column is 580 and the strip needs the padding.
+  const narrow = useNarrow(760);
   const version = useBookSignal();
   const copy = useMemo(() => safetyCopy(), [version]);
   const [busy, setBusy] = useState('');
@@ -84,7 +93,7 @@ export default function SafetyLine() {
   };
 
   return (
-    <div style={{ background: RR.cab, borderBottom: '1px solid rgba(0,0,0,0.55)', padding: '13px 16px 14px' }}>
+    <div style={{ background: RR.cab, borderBottom: '1px solid rgba(0,0,0,0.55)', padding: narrow ? '13px 0 14px' : '13px 16px 14px' }}>
       <div style={{ maxWidth: 1180, margin: '0 auto' }}>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
           <span

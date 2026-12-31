@@ -8,6 +8,7 @@ import RoadrunnerWorking from '@/components/roadrunner/RoadrunnerWorking';
 import { money } from '@/components/roadrunner/invoiceTotals';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import { useSiteLanguage } from '@/components/shared/SiteLanguage';
+import useNarrow from '@/components/roadrunner/useNarrow';
 import RecordQuestion from '@/components/roadrunner/front/RecordQuestion';
 import { answerLocally } from '@/components/roadrunner/yardAnswers';
 
@@ -102,6 +103,9 @@ His words: ${question}`;
 
 export default function AskTheYard({ record = false }) {
   const { t } = useRoadrunnerLanguage();
+  // On a handset the card takes the column's own gutter, so its edge and the work record's
+  // edge are the same line. On a desk it keeps the inset it was drawn with.
+  const narrow = useNarrow(760);
   const { chosen } = useSiteLanguage();
   const [question, setQuestion] = useState('');
   const [said, setSaid] = useState('');
@@ -196,11 +200,11 @@ export default function AskTheYard({ record = false }) {
       aria-label={t('ask the yard')}
       className="bg-record-paper"
       style={{
-        margin: '0 14px 16px',
+        margin: narrow ? '0 0 16px' : '0 14px 16px',
         border: `1px solid ${RR.ink}`,
         borderTop: 'none',
         boxShadow: '0 10px 24px rgba(20,18,16,0.10)',
-        padding: '12px 13px 13px',
+        padding: narrow ? '12px 0 13px' : '12px 13px 13px',
       }}
     >
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginBottom: 8 }}>
