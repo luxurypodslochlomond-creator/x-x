@@ -27,8 +27,11 @@ const PAPER_WORDS = {
   nothing: 'No POD on it',
   held: 'POD on the phone, not marked in',
   bare: 'Marked in, no picture',
+  cleared: 'POD taken off the job',
   owed: 'POD in, no invoice out',
 };
+// The three that are a paper in the wrong place rather than a paper not yet made.
+const HARD_PAPER = ['nothing', 'held', 'cleared'];
 
 const toneOf = (kind, hard) => (hard ? 'stop' : 'warn');
 
@@ -84,13 +87,13 @@ export async function readNeeds() {
       needs.push({
         id: `paper-${stopped.job.id}`,
         kind: 'paper',
-        weight: WEIGHT.paper + (stopped.key === 'nothing' || stopped.key === 'held' ? 1 : 0),
+        weight: WEIGHT.paper + (HARD_PAPER.includes(stopped.key) ? 1 : 0),
         head: PAPER_WORDS[stopped.key],
         sub: [stopped.job.job_no, stopped.days === null ? '' : `${stopped.days} day${stopped.days === 1 ? '' : 's'}`]
           .filter(Boolean)
           .join(' · '),
         to: '/roadrunner/jobs',
-        tone: toneOf('paper', stopped.key === 'nothing' || stopped.key === 'held'),
+        tone: toneOf('paper', HARD_PAPER.includes(stopped.key)),
       });
     });
 

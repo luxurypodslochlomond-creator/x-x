@@ -27,8 +27,12 @@ export const YARD_DOORS = [
   // Its mark is the wheel, not the road: a road is what the wagon is on, and this door is where
   // the man sits. Brian asked the question on 31 December and was right to.
   { key: 'cab', label: 'cab', gloss: 'the run on the road', to: '/roadrunner/cab', Mark: CabMark },
-  // The sheet: everything he has taken in, written before it is ever priced.
-  { key: 'jobs', label: 'jobs', gloss: 'all your jobs', to: '/roadrunner/jobs', Mark: LoadMark },
+  // The sheet: everything he has taken in, written before it is ever priced — and the reading
+  // of it. The reading room has its own address and is reached from
+  // the band on the sheet — and it used to light no door at all, so a man who opened it found a
+  // rail with nothing lit under it and could not tell where in the book he was standing. It is a
+  // reading of the work, so it lights the work.
+  { key: 'jobs', label: 'jobs', gloss: 'all your jobs', to: '/roadrunner/jobs', Mark: LoadMark, also: ['digestion'] },
   // The money. The papers sit behind this door because they are what the money rests on.
   // A ticket, not a folded page: the money door is the one mark that has to look like freight.
   { key: 'book', label: 'invoices', gloss: 'draft, sent, paid', to: '/roadrunner/book', Mark: TicketMark, also: ['archive', 'crossing'] },

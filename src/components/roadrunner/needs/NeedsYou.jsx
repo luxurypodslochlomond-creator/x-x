@@ -35,7 +35,12 @@ export default function NeedsYou({ ground }) {
 
   return (
     <section style={{ border: `1px solid ${ground.rule}`, background: ground.panel }}>
-      <div
+      {/* ── THE BAND AND THE ROOM ARE ONE THING ──────────────────────────────
+          The reading room is already called "needs you" and this band carries the same words,
+          so a band that does not open it is two things wearing one name in the same book. The
+          title is the door: three things here, all of them there. */}
+      <Link
+        to="/roadrunner/digestion"
         style={{
           display: 'flex',
           alignItems: 'baseline',
@@ -43,15 +48,21 @@ export default function NeedsYou({ ground }) {
           gap: 8,
           padding: '9px 12px 7px',
           borderBottom: `1px solid ${ground.rule}`,
+          textDecoration: 'none',
         }}
       >
         <span style={{ fontFamily: mono, fontSize: 9.5, letterSpacing: '0.2em', textTransform: 'uppercase', color: ground.faint }}>
           {t('needs you')}
         </span>
-        <span style={{ fontFamily: mono, fontSize: 9.5, letterSpacing: '0.2em', color: ground.accent }}>
-          {needs.length}
+        <span style={{ display: 'flex', alignItems: 'baseline', gap: 7 }}>
+          <span style={{ fontFamily: mono, fontSize: 9.5, letterSpacing: '0.2em', color: ground.accent }}>
+            {needs.length}
+          </span>
+          <span aria-hidden="true" style={{ fontFamily: mono, fontSize: 11, color: ground.faint }}>
+            ›
+          </span>
         </span>
-      </div>
+      </Link>
 
       {needs.map((need) => {
         const ink = need.tone === 'stop' ? 'rgb(var(--rr-ui-stop))' : ground.accent;
