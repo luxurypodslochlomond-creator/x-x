@@ -14,6 +14,12 @@ import JobSheetEditor from '@/components/roadrunner/jobs/JobSheetEditor';
 import TakeInJob from '@/components/roadrunner/jobs/TakeInJob';
 import VoiceNotes from '@/components/roadrunner/VoiceNotes';
 import { LoadMark } from '@/components/roadrunner/RoadrunnerMarks';
+// ── THE HAZARDS BELONG TO THE LOADS ──────────────────────────────────────────
+// The board was on the front door, which was the wrong room twice over: it reads his own book
+// and counts his own loads ("2 · of your loads meet this"), and it is inked in the record's
+// paper colours — so on a painted sign it read as lost rather than as wrong. It sits at the
+// foot of the sheet now, under the loads it is talking about.
+import HazardsPlate from '@/components/roadrunner/HazardsPlate';
 
 // ── THE JOB SHEET ────────────────────────────────────────────────────────────
 // James sent a page of handwriting on 15 December: the columns he keeps by hand, and five
@@ -306,6 +312,9 @@ export default function RoadrunnerJobs() {
             )}
           </>
         )}
+
+        {/* Under the loads, because every tile on it counts loads off this sheet. */}
+        <HazardsPlate />
       </div>
     </div>
   );

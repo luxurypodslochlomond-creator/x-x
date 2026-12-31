@@ -7,9 +7,6 @@ import TrustLine from '@/components/roadrunner/front/TrustLine';
 import AskTheYard from '@/components/roadrunner/AskTheYard';
 import DayLamps from '@/components/roadrunner/front/DayLamps';
 import RoadrunnerTruths from '@/components/roadrunner/RoadrunnerTruths';
-import HazardsPlate from '@/components/roadrunner/HazardsPlate';
-import CrossingBand from '@/components/roadrunner/papers/CrossingBand';
-import RoadrunnerWave from '@/components/roadrunner/RoadrunnerWave';
 import useNarrow from '@/components/roadrunner/useNarrow';
 import WorkRecord from '@/components/roadrunner/front/WorkRecord';
 import RecordExtras from '@/components/roadrunner/front/RecordExtras';
@@ -54,9 +51,26 @@ export default function RoadrunnerFront() {
         <AskTheYard />
         <DayLamps />
         <RoadrunnerTruths />
-        <CrossingBand />
-        <HazardsPlate />
-        <RoadrunnerWave />
+        {/* ── THE WORKSHOP CAME OFF THE SIGN ──────────────────────────────────────
+            Brian, 31 December: "hazards and papers for all crossings in right place bro
+            seen lost on homepage... feels bloated, underneath feels all over the shop."
+            Three blocks used to sit here and every one of them was a work board shown to a
+            stranger standing at the door:
+
+            the hazards — five tiles read from his own book, inked in the record's paper
+              colours and drawn on a dark sign, which is why it read as lost rather than as
+              wrong. It lives on the sheet of loads now, where its own line ("of your loads
+              meet this") is about something.
+            the crossing papers — a lamp counting papers held, on a page where nobody is
+              holding any. The full set is in the papers room and the drawer, which is where
+              a man checks them.
+            the wave — a printable windscreen sticker with a print button, at the foot of the
+              front door. It is the one thing here that was cheerleading rather than work.
+
+            Nothing is deleted. All three components still stand; two of them are mounted
+            where they belong and the wave can be put back the day it has a reason to be
+            there. What is left under the painting is the search, the day's numbers and the
+            truths — which is what a man needs before he has a book. */}
       </div>
     </main>
   );
