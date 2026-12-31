@@ -115,6 +115,16 @@ export default function AskTheYard({ record = false }) {
   const [listening, setListening] = useState(false);
   const [error, setError] = useState('');
   const [local, setLocal] = useState(false);
+  // ── A BUTTON THAT CANNOT WORK IS TAKEN AWAY ───────────────────────────────────
+  // Set the moment the phone refuses the microphone. It was offering the same broken control
+  // on every visit, which is how "the speak stuff" earned its reputation.
+  const [micBlocked, setMicBlocked] = useState(false);
+
+  // Typing is always the way in. A man who starts writing has stopped caring about the error.
+  const type = (value) => {
+    setQuestion(value);
+    if (error) setError('');
+  };
 
   const ask = async (text) => {
     const words = String(text ?? question).trim();
@@ -165,6 +175,7 @@ export default function AskTheYard({ record = false }) {
   const listen = () => {
     const Engine = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!Engine) {
+      setMicBlocked(true);
       setError('This browser will not listen. Type it instead.');
       return;
     }
@@ -178,20 +189,40 @@ export default function AskTheYard({ record = false }) {
       setQuestion(heard);
       if (heard.trim()) ask(heard);
     };
-    ear.onerror = () => {
+    // ── A REFUSED MICROPHONE IS NOT A RETRY ──────────────────────────────────────
+    // Every failure used to print "It did not catch that", including the one that can never
+    // succeed: a phone — or the embedded view the app is often opened inside — that has blocked
+    // the microphone outright. The button then stayed on screen, so a man tapped it again and
+    // got the same red line. A refusal takes the control away and says what to do instead.
+    ear.onerror = (event) => {
       setListening(false);
-      setError('It did not catch that. Try again, or type it.');
+      const refusal = event?.error === 'not-allowed' || event?.error === 'service-not-allowed';
+      if (refusal) {
+        setMicBlocked(true);
+        setError('The mic is blocked here. Type it instead.');
+        return;
+      }
+      setError('It did not catch that. Say it again, or type it.');
     };
     ear.onend = () => setListening(false);
     setError('');
     setListening(true);
-    ear.start();
+    // start() can throw on the spot — a phone that has refused the microphone once, or a
+    // second listener already running. Unhandled, the button simply did nothing.
+    try {
+      ear.start();
+    } catch {
+      setListening(false);
+      setMicBlocked(true);
+      setError('The mic is blocked here. Type it instead.');
+    }
   };
 
   if (record) return (
     <RecordQuestion
-      {...{ t, question, setQuestion, ask, listen, busy, listening, error, answer, lines, said }}
+      {...{ t, question, setQuestion: type, ask, listen, busy, listening, error, answer, lines, said }}
       suggestions={ASKS}
+      canListen={!micBlocked}
     />
   );
 
@@ -224,7 +255,7 @@ export default function AskTheYard({ record = false }) {
       <div style={{ display: 'flex', gap: 6, marginTop: 10 }}>
         <input
           value={question}
-          onChange={(event) => setQuestion(event.target.value)}
+          onChange={(event) => type(event.target.value)}
           onKeyDown={(event) => { if (event.key === 'Enter') ask(); }}
           placeholder={t('who owes me money this week?')}
           aria-label={t('your question')}
@@ -247,6 +278,7 @@ export default function AskTheYard({ record = false }) {
           type="button"
           onClick={listen}
           disabled={busy || listening}
+          hidden={micBlocked}
           aria-label={t('say it')}
           title={t('say it')}
           style={{

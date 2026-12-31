@@ -1,65 +1,69 @@
 import React from 'react';
-import { RR } from '@/components/roadrunner/roadrunnerSurface';
 import { mono } from '@/components/roadrunner/roadrunnerUi';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import useNarrow from '@/components/roadrunner/useNarrow';
 
-// ── THE TWO FACTS A DRIVER SHOULD NOT HAVE TO TAKE ON TRUST ───────────────────
-// Every app a driver is handed now watches him. So the front door says, in the same plain
-// voice as the rest of the book, the two things that are true here and are checkable:
+// ── THE LINE THAT WAS A LIE, AND HAD TO GO FIRST ──────────────────────────────
+// This band used to read "no live tracking · nothing leaves this phone", and forty pixels
+// under it sat a box that sends a question and a summary of the book — customer names
+// included — to a model. Brian, 31 December: "zero bullshit to give cowboys already
+// suspicious confidence in us". A suspicious man reads the promise, then the box, and
+// concludes the whole page is sales copy. One false line costs the other nine.
 //
-//   Nothing leaves the phone. There is no tracker, no account, no analytics, no push, and no
-//   server holding a copy of his day. That is not a promise about our intentions — it is what
-//   the code does, and the code is public.
+// So the promises are now only what stays true after a man has used the thing:
 //
-//   And it is open source, under the AGPL-3.0 — the licence this repository actually carries.
-//   The spec that asked for this line said MIT. Printing MIT would be a false statement about
-//   a legal document, which is exactly the sort of thing a man finds out at the worst moment,
-//   so the line names the licence that is on the repository. If the repository is ever
-//   relicensed, this line changes with it.
+//   no tracking and no account — true on every screen, checkable in the network tab;
+//   the book stays on this phone — true, because the book is written to this device's own
+//     storage and only ever leaves it through a door he opens himself (the ask box, the
+//     hand-over file, a POD he chooses to send);
+//   open source, AGPL-3.0 — the licence this repository actually carries.
+//
+// What leaves, and when, is said at the door it leaves by — see RecordQuestion. A promise
+// with its exceptions printed next to it is worth more than a promise in capitals.
+const INK = 'rgb(var(--record-ink))';
+const MUTED = 'rgb(var(--record-muted))';
+const RED = 'rgb(var(--record-red))';
+
+const FACTS = [
+  'No tracking · no account',
+  'The book stays on this phone',
+  'Open source · AGPL-3.0',
+];
+
 export default function TrustLine() {
   const { t } = useRoadrunnerLanguage();
-  // The same gutter as the plate above it and the work record below it. See SafetyLine.
   const narrow = useNarrow(760);
-
-  const fact = {
-    display: 'flex',
-    alignItems: 'center',
-    gap: 7,
-    fontFamily: mono,
-    fontSize: 9.5,
-    letterSpacing: '0.13em',
-    textTransform: 'uppercase',
-    color: RR.faint,
-    lineHeight: 1.7,
-  };
 
   return (
     <div
       className="rr-trust"
       style={{
-        display: 'flex',
-        flexWrap: 'wrap',
-        gap: '4px 18px',
-        alignItems: 'baseline',
-        padding: narrow ? '11px 0' : '11px 16px',
-        borderTop: `1px solid ${RR.steel}`,
-        borderBottom: `1px solid ${RR.steel}`,
-        background: RR.panel,
+        display: 'grid',
+        gap: 7,
+        padding: narrow ? '12px 0 13px' : '13px 16px',
+        borderTop: `2px solid ${INK}`,
+        borderBottom: `1px solid rgb(var(--record-ink) / .22)`,
       }}
     >
-      <span style={fact}>
-        <span aria-hidden="true" style={{ color: RR.amberDim }}>●</span>
-        {t('no live tracking · nothing leaves this phone')}
-      </span>
-      <span style={fact}>
-        <span aria-hidden="true" style={{ color: RR.amberDim }}>●</span>
-        {t('open source · AGPL-3.0')}
-      </span>
-      <span style={fact}>
-        <span aria-hidden="true" style={{ color: RR.amberDim }}>●</span>
-        {t('no account · no adverts')}
-      </span>
+      {FACTS.map((fact) => (
+        <span
+          key={fact}
+          style={{
+            display: 'flex',
+            alignItems: 'baseline',
+            gap: 8,
+            fontFamily: mono,
+            fontSize: 10,
+            letterSpacing: '0.12em',
+            textTransform: 'uppercase',
+            lineHeight: 1.6,
+            color: MUTED,
+          }}
+        >
+          <span aria-hidden="true" style={{ color: RED, fontSize: 8 }}>●</span>
+          {t(fact)}
+        </span>
+      ))}
     </div>
   );
 }

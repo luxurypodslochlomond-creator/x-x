@@ -93,18 +93,30 @@
      above it, so the page had two titles and no subject. It is a label on a control, and
      it is set like one now: small, tracked, in capitals. The work is the heading. */
   .rr-record-question label { display: block; margin-bottom: .5rem; font-size: .68rem; font-weight: 700; line-height: 1.2; letter-spacing: .16em; text-transform: uppercase; color: rgb(var(--record-muted)); }
-  .rr-record-question input { display: block; width: 100%; height: 52px; border: 0; border-bottom: 1px solid rgb(var(--record-ink) / .5); border-radius: 0; padding: .65rem 0; background: none; color: rgb(var(--record-ink)); font-size: 1rem; box-shadow: none; }
-  .rr-record-question input:focus { outline: none; border-bottom: 2px solid rgb(var(--record-red)); }
-  .rr-record-question-actions { display: flex; align-items: center; justify-content: space-between; gap: .7rem; margin-top: .35rem; }
+  /* ── THE FIELD HAS TO LOOK LIKE A FIELD ───────────────────────────────────────
+     It was a bare ruled line with a question printed on it, so a man could not see where his
+     own words were supposed to go — the placeholder read as prose on the page. It is a box
+     now: ruled top and sides, inked heavier along the bottom, a shade lighter than the paper,
+     with the microphone inside it at the end a thumb actually reaches. */
+  .rr-record-question-field { display: flex; align-items: stretch; border: 1px solid rgb(var(--record-ink) / .5); border-bottom: 2px solid rgb(var(--record-ink)); background: rgb(255 255 255 / .55); }
+  .rr-record-question-field:focus-within { border-color: rgb(var(--record-red)); border-bottom-color: rgb(var(--record-red)); }
+  .rr-record-question input { flex: 1; min-width: 0; height: 50px; border: 0; border-radius: 0; padding: .6rem .7rem; background: none; color: rgb(var(--record-ink)); font-size: 1rem; box-shadow: none; }
+  .rr-record-question input::placeholder { color: rgb(var(--record-muted)); }
+  .rr-record-question input:focus { outline: none; }
   .rr-record-question button { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: .45rem; padding: .55rem .25rem; border: 0; border-radius: 0; background: none; color: rgb(var(--record-ink)); font-size: .875rem; cursor: pointer; }
   .rr-record-question button:disabled { opacity: .48; cursor: default; }
   /* ── THE PINK BUTTON WAS A DISABLED FORM BUTTON WEARING PINK ─────────────────
      It is washed out in the screenshot because it is disabled until something is typed,
      and a faded red on cream reads as a broken form. A switch on a panel does not fade: it
      is ink, and the light in it is the marker yellow. Nothing about the behaviour changed. */
-  .rr-record-question .rr-record-ask { min-width: 92px; padding-inline: .9rem; background: rgb(var(--record-ink)); color: rgb(var(--record-signal)); font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-  .rr-record-question .rr-record-ask:disabled { opacity: .32; }
-  .rr-record-question .rr-record-speak[aria-pressed="true"] { color: rgb(var(--record-red)); }
+  /* One button, full width, under the field: the thing to press is obvious from across a cab.
+     Disabled is not washed out — a switch waiting for a word still has its edge. */
+  .rr-record-question .rr-record-ask { width: 100%; min-height: 48px; margin-top: .5rem; padding-inline: .9rem; border: 1px solid rgb(var(--record-ink)); background: rgb(var(--record-ink)); color: rgb(var(--record-signal)); font-size: .74rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+  /* Waiting for a word is not broken: a grey slab read as a dead control, so the unfilled
+     state keeps its edge and only drops its weight. */
+  .rr-record-question .rr-record-ask:disabled { opacity: 1; background: transparent; border-color: rgb(var(--record-ink) / .3); color: rgb(var(--record-ink) / .45); }
+  .rr-record-question .rr-record-speak { flex: none; width: 50px; min-height: 50px; padding: 0; border-left: 1px solid rgb(var(--record-ink) / .2); color: rgb(var(--record-ink)); }
+  .rr-record-question .rr-record-speak[aria-pressed="true"] { background: rgb(var(--record-red)); color: rgb(var(--record-paper)); }
   .rr-record-question-examples { border-bottom: 1px solid rgb(var(--record-ink) / .15); }
   .rr-record-question-examples summary { color: rgb(var(--record-muted)); font-size: .8rem; }
   .rr-record-question-examples button { width: 100%; justify-content: flex-start; text-align: start; line-height: 1.4; border-top: 1px solid rgb(var(--record-ink) / .1); }
@@ -129,10 +141,16 @@
   .rr-record-unfold::after { left: 7px; top: 1px; height: 14px; width: 1px; }
   details[open] > summary .rr-record-unfold::after { display: none; }
   .rr-record-extra-content { margin: 0 -1.125rem; padding-bottom: 1rem; }
-  .rr-record-home .rrf-native-footer { background: rgb(var(--record-paper)); border-top: 1px solid rgb(var(--record-ink) / .2); box-shadow: none; gap: .15rem; }
-  .rr-record-home .rrf-native-footer :is(.rrf-foot-name, .rrf-foot-private) { display: none; }
+  /* ── THE LID ON PAPER KEEPS ITS NAME ─────────────────────────────────────────
+     The front door hid the name in the footer and left three small links, so the last thing a
+     man saw was the least considered thing on the page. The plate keeps its full shape here:
+     the name cut, what it is made of, the doors on their own ruled line, and the one plain
+     statement underneath. Same component as every other room — only the ground changes. */
+  .rr-record-home .rrf-native-footer { background: rgb(var(--record-paper)); border-top: 2px solid rgb(var(--record-ink)); box-shadow: none; }
+  .rr-record-home .rrf-foot-name { color: rgb(var(--record-ink)); }
   .rr-record-home .rrf-production { font-size: .65rem; text-transform: none; letter-spacing: 0; }
-  .rr-record-home .rrf-footer-links { font-size: .8rem; }
+  .rr-record-home .rrf-footer-links { font-size: .8rem; color: rgb(var(--record-ink)); border-top-color: rgb(var(--record-ink) / .22); }
+  .rr-record-home .rrf-foot-note { color: rgb(var(--record-muted)); }
   .rr-record-home .rrf-native-install { background: rgb(var(--record-paper)) !important; border-color: rgb(var(--record-ink) / .2) !important; }
   .rr-record-home .rrf-native-install :is(span, button) { color: rgb(var(--record-ink)) !important; font-size: .8rem !important; text-transform: none !important; letter-spacing: 0 !important; }
   .rr-record-home .rrf-native-install button { min-height: 44px; background: none !important; border: 0 !important; }
@@ -145,3 +163,10 @@
     .rr-record-stamp { width: 21px; height: 21px; }
   }
 }
+
+/* ── THE FRONT DOOR'S ONE HEADING ────────────────────────────────────────────────
+   index.css forces every h1–h6 into the record's body face, which on this page is the working
+   sans. The statement under the painting is the page's heading and it is set in the book's own
+   ticket face, the same hand as every other title in the product, so it is named here — one
+   rule, outside the handset block, because a desk reads the same band. */
+.rr-front-statement h1 { font-family: var(--font-roadrunner-display) !important; }

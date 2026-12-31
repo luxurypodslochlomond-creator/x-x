@@ -140,7 +140,7 @@ export default function RoadrunnerShell({ current, children }) {
           drift the masthead had before it was made one sign. Every page of the product now
           ends on the same painted lid, and only the yard gets the extra plate on it, because
           the yard is the thing you send. */}
-      <RoadrunnerPaintedFooter card={current === 'front'} />
+      <RoadrunnerPaintedFooter />
     </div>
     </RoadrunnerLanguage>
     </SiteLanguageProvider>

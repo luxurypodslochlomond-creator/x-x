@@ -109,7 +109,7 @@ export default function SafetyLine() {
           <span style={{ flex: 1 }} />
           <div style={{ display: 'flex', gap: 7, flexWrap: 'wrap' }}>
             <button type="button" onClick={take} disabled={busy === 'take'} style={{ ...action, color: RR.amber, borderColor: 'rgba(255,176,32,0.5)' }}>
-              {busy === 'take' ? t('taking it…') : t('take one off the phone')}
+              {busy === 'take' ? t('taking it…') : t('take a copy off the phone')}
             </button>
             {copy ? (
               confirming ? (
@@ -130,12 +130,19 @@ export default function SafetyLine() {
           </div>
         </div>
 
-        <p style={{ margin: '8px 0 0', fontFamily: mono, fontSize: 9, letterSpacing: '0.1em', textTransform: 'uppercase', color: RR.faint, lineHeight: 1.7 }}>
+        {/* ── THE LINE A MAN HAS TO READ IS NOT A LABEL ────────────────────────────
+            This sentence is the only place on the front door that says what would actually be
+            lost, so it was set in nine-pixel uppercase monospace — the type a machine uses for
+            a field name, not the type a man uses for a warning. It is a sentence now, at a
+            sentence's size, and it says the three things in the order they matter: it is kept
+            here, clearing the browser clears it, the file off the phone is the one that
+            survives losing it. */}
+        <p style={{ margin: '8px 0 0', fontFamily: condensed, fontSize: 13, letterSpacing: '0.01em', color: RR.dim, lineHeight: 1.5 }}>
           {said
             ? said
             : confirming
-              ? t('this puts back what the copy holds and never overwrites what is here')
-              : t('kept on this phone, once a day — the one that survives a lost phone is the file you take off it')}
+              ? t('This puts back what the copy holds. It never overwrites what is here.')
+              : t('Kept once a day, on this phone. Clearing the browser clears it. The file you take off is the only one that survives a lost phone.')}
         </p>
       </div>
     </div>

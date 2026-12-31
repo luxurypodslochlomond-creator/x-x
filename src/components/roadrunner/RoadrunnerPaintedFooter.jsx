@@ -2,22 +2,23 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
-// ── THE LID IS A WORKS PLATE, NOT A POSTER ──────────────────────────────────────
-// Brian, 31 December: "why does our footer feel not us and not coolasfuck?"
+// ── THE LID IS A WORKS PLATE, AND NOW IT IS LAID OUT LIKE ONE ──────────────────
+// Brian, 31 December: "footer looks like no thought at all bro".
 //
-// He was right, and it was not a matter of taste. The lid was a centred stack — links, then the
-// name, then a whisper underneath — with the name still set in the wanted-poster revival. That is
-// the last piece of costume in the product: every title on every page had already been cut back to
-// the works-plate hand, and the one thing a man sees at the foot of every single room was still
-// lettered like a gig poster from a film. A centred stack of three things is a poster's shape; a
-// plate's shape is fields on one line, in the order a machine is read.
+// The last pass got the materials right — the name cut in the book's own hand, a hairline
+// out of it, the two true facts beside it — and then laid the whole thing as one run of
+// fields that wrapped wherever the glass ran out. On a handset that meant three links
+// sliding off the right edge behind whatever the phone put there, under a name that the
+// record's front page hid entirely. A plate that runs out of room is a sticker.
 //
-// So the lid is a plate now: the name cut in the same condensed capitals as the rest of the book,
-// a hairline running out of it, the two facts etched small beside it, and the way out on the right
-// where a thumb finds it. Nothing new is claimed. "Made by hand" and "kept on this phone" are the
-// two things that are actually true about this product, and a plate is where a true thing belongs —
-// a machine's own riveted label, not a caption under a picture.
-export default function RoadrunnerPaintedFooter({ card = false }) {
+// So the plate has two registers and they are deliberate: the name and what it is made of
+// on the first, the way out on the second, ruled off, every door at a thumb's height, and
+// the one plain statement underneath that is true of every room in the product.
+//
+// Nothing new is claimed. No tracking, no account, nothing to sign up to — a man can check
+// all three in ten seconds, which is the only kind of promise worth printing at the bottom
+// of a page.
+export default function RoadrunnerPaintedFooter() {
   const { t } = useRoadrunnerLanguage();
 
   return (
@@ -41,7 +42,8 @@ export default function RoadrunnerPaintedFooter({ card = false }) {
           <Link to="/roadrunner/yard">{t('the yard')}</Link>
         </nav>
       </div>
-      {card ? <p className="rrf-foot-private">{t('private to the haulier whose book it is')}</p> : null}
+
+      <p className="rrf-foot-note">{t('No tracking, no account. Nothing to sign up to.')}</p>
     </footer>
   );
 }

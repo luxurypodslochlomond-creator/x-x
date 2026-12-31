@@ -445,5 +445,25 @@ const words = [
   'the mark this run wears',
   'pick the mark you want beside this run. it is a sticker on your own kit and nothing more: it is not sent anywhere, and it does not change what the run is owed.',
   'the road', 'a load', 'a trailer', 'a motor', 'a gate', 'a wait', 'the papers', 'a clip', 'a lock',
+  // ── THE FRONT DOOR, SAID PLAINLY ──────────────────────────────────────────────
+  // The band that replaced the engine drawings, the promises under it, the copy of itself and
+  // the lid. Every one of these is a sentence a stranger reads before he trusts the product
+  // with a morning's work, so they travel with the rest of the interface wording.
+  'what this is',
+  "A load isn't done till the money's in.",
+  'Roadrunner is the paperwork for a working lorry: one sheet per load — the job, the POD signed at the gate, the invoice that follows it, and the day the money landed. The wagon’s dates and your hours sit on the same phone.',
+  'One phone keeps one book. It is not shared across a fleet yet.',
+  'No tracking · no account',
+  'The book stays on this phone',
+  'Open source · AGPL-3.0',
+  'Ask the book',
+  'Answered on this phone where it can be. Anything else goes to a model with a summary of your book — customer names and all.',
+  'The mic is blocked here. Type it instead.',
+  'This browser will not listen. Type it instead.',
+  'It did not catch that. Say it again, or type it.',
+  'take a copy off the phone',
+  'This puts back what the copy holds. It never overwrites what is here.',
+  'Kept once a day, on this phone. Clearing the browser clears it. The file you take off is the only one that survives a lost phone.',
+  'No tracking, no account. Nothing to sign up to.',
 ];
 export default words;

@@ -365,12 +365,22 @@
 .rrf-footer-links { display: flex; align-items: center; gap: 1.05rem; margin-left: auto; font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: rgb(255 240 201 / .82); }
 .rrf-footer-links a { display: inline-flex; align-items: center; min-height: 40px; color: inherit; text-decoration: none; }
 .rrf-footer-links a:hover { color: rgb(255 240 201); }
+/* The links are allowed to wrap. A run of fields that cannot wrap does not "fit" a narrow
+   glass — it slides off the edge behind whatever the phone puts there, which is exactly how
+   the lid ended up reading "terms · your say · the ya". */
+.rrf-footer-links { flex-wrap: wrap; row-gap: .1rem; }
+/* The one plain statement under the plate: true of every room in the product. */
+.rrf-foot-note { margin: .5rem 0 0; font-size: .66rem; line-height: 1.5; letter-spacing: .02em; color: rgb(255 240 201 / .72); }
 @media (max-width: 759px) {
-  .rrf-footer-links { color: rgb(var(--record-muted)); margin-left: 0; }
-  /* On a handset the plate breaks into two rows, left aligned, because a narrow band of
+  /* On a handset the plate breaks into two registers, left aligned, because a narrow band of
      right-aligned fields reads as a spreadsheet rather than a label. */
-  .rrf-plate { gap: .5rem .6rem; }
+  .rrf-plate { display: block; }
+  .rrf-foot-name { display: block; }
+  .rrf-production { display: block; margin-top: .25rem; }
+  .rrf-footer-links { color: rgb(var(--record-muted)); margin: .6rem 0 0; padding-top: .25rem; gap: 0 1.15rem; border-top: 1px solid rgb(255 240 201 / .24); }
+  .rrf-footer-links a { min-height: 44px; }
   .rrf-plate-rule { display: none; }
+  .rrf-foot-note { margin-top: .15rem; }
 }
 .rrf-painted-shell :is(a, button):focus-visible { outline: 2px solid rgb(var(--record-red)); outline-offset: 4px; }
 .rrf-painted-shell :is(a, button):active { opacity: .72; }
