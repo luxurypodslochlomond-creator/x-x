@@ -133,10 +133,10 @@ export function PaperMark({ size = 18, tone = '#FFB020' }) {
 export function CrossingMark({ size = 18, tone = '#FFB020' }) {
   return (
     <Mark size={size} tone={tone}>
-      <path d="M10.4 4.2h3.2v3.4h-3.2z" />
-      <path fillRule="evenodd" d="M5.9 7.6h12.2v6.6H5.9zM8.3 9.7h2.4v2.1H8.3zM13.3 9.7h2.4v2.1h-2.4z" />
-      <path d="M3.4 14.2h17.2l-3.2 6.1H6.6z" />
-      <path d="M1.6 21.3h20.8v1.9H1.6z" />
+      <path d="M10.4 2.8h3.2v3.4h-3.2z" />
+      <path fillRule="evenodd" d="M5.9 6.2h12.2v6.6H5.9zM8.3 8.3h2.4v2.1H8.3zM13.3 8.3h2.4v2.1h-2.4z" />
+      <path d="M3.4 12.8h17.2l-3.2 6.1H6.6z" />
+      <path d="M1.6 19.9h20.8v1.9H1.6z" />
     </Mark>
   );
 }
@@ -157,14 +157,64 @@ export function TicketMark({ size = 18, tone = '#FFB020' }) {
   );
 }
 
-// ── THE ROAD, ONCE ───────────────────────────────────────────────────────────
-// This and WayMark were the identical path, character for character, until 31 December — the
-// cab door and the way home wearing one drawing. It is a road going away with its centre line
-// cut through it, and it stays because a ticket still has a road on it.
-export function RoadMark({ size = 18, tone = '#FFB020' }) {
+// ── THE ROAD IS DRAWN ONCE, UNDER ONE NAME ───────────────────────────────────
+// RoadMark used to sit beside WayMark with the identical path, character for character — the
+// same drawing exported twice under two names, worn by the cab door and the way home. On 31
+// December it was still there even after being called out, which is the worst kind of fault: a
+// duplicate nobody can see because it looks like a decision.
+//
+// It is gone. There is one road in this book and it is WayMark. Anything that wants a road asks
+// for WayMark, so the book can never again show one picture in two places and call them two.
+
+// ── THE TUNNEL IS A HOLE IN A HILL, NOT A TRAILER ─────────────────────────────
+// The tunnel door wore a flatbed trailer, which says nothing at all about a tunnel — a mark that
+// has to be explained is a mark that has failed. This is the portal itself: a filled arch with
+// the mouth cut out of it and the centre line of the road going into the dark.
+export function TunnelMark({ size = 18, tone = '#FFB020' }) {
   return (
     <Mark size={size} tone={tone}>
-      <path fillRule="evenodd" d="M9.3 2.6h5.4l4.3 18.8H5zM11.35 5.4h1.3v2.7h-1.3zM11.35 9.9h1.3v2.7h-1.3zM11.35 14.4h1.3v2.7h-1.3z" />
+      <path d="M2.6 21.6V11.2a9.4 9.4 0 0118.8 0v10.4h-4.6V11.2a4.8 4.8 0 00-9.6 0v10.4z" />
+      <path d="M11.4 15.6h1.2v6h-1.2z" />
+    </Mark>
+  );
+}
+
+// ── OVERWEIGHT IS A WEIGHT ───────────────────────────────────────────────────
+// The mark for "overweight" is the thing the bridge measures, not a picture of a bridge: a
+// block with its handle cut out of the top and a band cut through the face.
+export function WeightMark({ size = 18, tone = '#FFB020' }) {
+  return (
+    <Mark size={size} tone={tone}>
+      <path d="M9.4 2.6h5.2v3.2H9.4z" />
+      <path fillRule="evenodd" d="M4.4 5.8h15.2l2.4 15H2zM8.2 11.4h7.6v1.9H8.2z" />
+    </Mark>
+  );
+}
+
+// ── A FINE IS A NOTICE WITH A STAMP ON IT ────────────────────────────────────
+// The one thing every penalty has in common is that it arrives as paper with a seal on it. So
+// the mark is a page with the seal cut out of the corner — a ring in negative, which is how a
+// stamp actually sits on a document.
+export function NoticeMark({ size = 18, tone = '#FFB020' }) {
+  return (
+    <Mark size={size} tone={tone}>
+      <path
+        fillRule="evenodd"
+        d="M4.4 2.6h15.2v18.8H4.4zM7 6.4h10v1.7H7zM7 9.8h6.6v1.7H7zM15.8 12.6a3.2 3.2 0 100 6.4 3.2 3.2 0 000-6.4zM15.8 13.8a2 2 0 110 4 2 2 0 010-4z"
+      />
+    </Mark>
+  );
+}
+
+// ── USA ENTRY IS A PASSPORT ──────────────────────────────────────────────────
+// It wore the tachograph disc, which is the one mark in the set that has nothing whatever to do
+// with a border — a disc that ends your day cannot stand for a country you need a visa for. A
+// driver crossing into the States carries a passport, and a passport is a book with a seal on
+// the cover: the seal is the hole, the bar under it is the band.
+export function PassportMark({ size = 18, tone = '#FFB020' }) {
+  return (
+    <Mark size={size} tone={tone}>
+      <path fillRule="evenodd" d="M4.8 2.6h14.4v18.8H4.8zM12 7a3.1 3.1 0 100 6.2A3.1 3.1 0 0012 7zM7.4 16h9.2v1.8H7.4z" />
     </Mark>
   );
 }

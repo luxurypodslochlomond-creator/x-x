@@ -4,7 +4,7 @@ import { mono, condensed } from './roadrunnerUi';
 import { money, lineAmount, totalsOf, lineVatRate, ratesOn } from './invoiceTotals';
 import { weeklyBlocks, dayOf } from './subbieWeeks';
 import RoadrunnerMark from './RoadrunnerMark';
-import { RoadMark } from './RoadrunnerMarks';
+import { WayMark } from './RoadrunnerMarks';
 
 // ── THE ROAD TICKET ───────────────────────────────────────────────────────────
 // Built off the tickets that actually go out of a haulage yard: quantity, the job
@@ -349,7 +349,7 @@ const InvoiceSheet = forwardRef(function InvoiceSheet({ invoice }, ref) {
         }}
       >
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 9, minWidth: 0 }}>
-          <RoadMark size={16} tone={ink} />
+          <WayMark size={16} tone={ink} />
           <span className="rrf-western" style={{ fontSize: 19, lineHeight: 1, color: ink, letterSpacing: '0.01em' }}>
             roadrunner
           </span>

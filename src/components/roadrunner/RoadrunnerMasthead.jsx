@@ -19,7 +19,11 @@ import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguag
 // otherwise the one plate a haulier taps to get back to his own invoices would take him
 // out to the street.
 const items = [
-  { key: 'book', label: 'the book', to: '/roadrunner/book', Mark: TicketMark },
+  // One room, one name. This said "the book" while the rail said "invoices" for the same
+  // address, which reads as two different places — and "it doesn't feel like one app" is a
+  // complaint Brian has made twice. "The book" stays in the copy, where it means the whole
+  // thing; on a door, the word is what a man is going there to do.
+  { key: 'book', label: 'invoices', to: '/roadrunner/book', Mark: TicketMark },
   // What the book keeps, kept somewhere you can go and look at it. A haulier's papers are
   // not a by-product of the job, they are the job: the POD is what gets him paid and the
   // CMR is what gets him through the border. So the record has its own drawer.

@@ -6,14 +6,14 @@ import { RR } from '@/components/roadrunner/roadrunnerBrand';
 import { condensed, mono } from '@/components/roadrunner/roadrunnerUi';
 import {
   BookMark, LockMark, PaperMark, PencilMark, PercentMark,
-  ArchiveMark, RoadMark, CameraMark, WayMark,
+  ArchiveMark, CameraMark, WayMark,
 } from '@/components/roadrunner/RoadrunnerMarks';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import RuleSheet from '@/components/roadrunner/rules/RuleSheet';
 
 // One drawn mark per rule, in the order the rules are written below — a picture of the
 // thing being said instead of a numeral counting off a list. Kept in step with the rules.
-const MARKS = [BookMark, LockMark, PaperMark, PencilMark, ArchiveMark, CameraMark, PercentMark, RoadMark];
+const MARKS = [BookMark, LockMark, PaperMark, PencilMark, ArchiveMark, CameraMark, PercentMark, WayMark];
 
 // ── EIGHT LINES, NOT FOURTEEN ────────────────────────────────────────────────
 // Every line that was true got written down, and a page that says everything true says

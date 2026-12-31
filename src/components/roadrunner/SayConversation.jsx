@@ -164,10 +164,12 @@ export default function SayConversation() {
         {OPENERS.map((key) => {
           const entry = INTEL.find((item) => item.key === key);
           if (!entry) return null;
-          const Mark = OPENER_MARKS[key] || GateMark;
+          // No fallback mark on purpose: borrowing the barrier for a door that is not about a
+          // barrier is a wrong answer said confidently. A door with no mark shows no mark.
+          const Mark = OPENER_MARKS[key] || null;
           return (
             <button key={key} type="button" className="rrf-say-tile" onClick={() => openWith(key)}>
-              <Mark size={26} tone="currentColor" />
+              {Mark ? <Mark size={26} tone="currentColor" /> : null}
               <span>{t(entry.ask)}</span>
             </button>
           );

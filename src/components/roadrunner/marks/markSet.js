@@ -1,5 +1,5 @@
 import {
-  RoadMark,
+  WayMark,
   LoadMark,
   TrailerMark,
   UnitMark,
@@ -21,7 +21,7 @@ import {
 // Nine, because a man with forty on the back cannot say which is which at a glance, and nine
 // fits a thumb on one screen without scrolling.
 export const RUN_MARKS = [
-  { key: 'road', word: 'the road', Mark: RoadMark },
+  { key: 'road', word: 'the road', Mark: WayMark },
   { key: 'load', word: 'a load', Mark: LoadMark },
   { key: 'trailer', word: 'a trailer', Mark: TrailerMark },
   { key: 'unit', word: 'a motor', Mark: UnitMark },
