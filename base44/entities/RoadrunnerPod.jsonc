@@ -1,0 +1,122 @@
+{
+  "name": "RoadrunnerPod",
+  "type": "object",
+  "description": "One proof of delivery that a driver chose to send in, sitting in the office's own pile. This table exists because the whole point of a POD is that somebody other than the man holding the phone can see it: a signature that never leaves the cab cannot be invoiced against, and a board that says a load is proved while the paper is on a phone in a lay-by is a board telling a comfortable lie. Nothing here is sent automatically. A driver presses one button on one job, and what travels is that job's own picture and the few facts needed to know what it is: the job number, the two places, the plate, who signed for it, the day it was taken and what he said about the drop. The customer's name, the rate and the invoice never travel, because a phone left on a seat must give up nothing that would let a stranger price a load. The file itself is in private storage and is only ever reachable through a signed link minted on demand, so a photograph of somebody's signature is never sitting on a public address. Written only by the yard's own server function with the service role, and read back only through that same function by the yard's keeper: closed to browsers in every direction.",
+  "properties": {
+    "yard_code": {
+      "type": "string",
+      "description": "Which yard received this POD. Required, because a paper with no yard belongs to nobody."
+    },
+    "phone_key": {
+      "type": "string",
+      "description": "The random string made once on the phone when it joined the yard. It is how a re-sent POD replaces the earlier one instead of piling up, and it cannot be traced back to a person."
+    },
+    "driver": {
+      "type": "string",
+      "description": "What the man calls himself on the sheet, as he typed it when the phone joined."
+    },
+    "vehicle": {
+      "type": "string",
+      "description": "The motor this POD came off, as the phone knows it. A plate, not a wagon record."
+    },
+    "job_no": {
+      "type": "string",
+      "description": "The number of the job this paper proves. Required, because a POD that cannot be put against a line is a picture in a drawer."
+    },
+    "from": {
+      "type": "string",
+      "description": "Where the load was collected. A place, never a customer."
+    },
+    "to": {
+      "type": "string",
+      "description": "Where it was delivered. A place, never a customer."
+    },
+    "signed_by": {
+      "type": "string",
+      "description": "The name the driver typed off the signature at the gate. Left empty when nobody wrote one down, and the office sees that it is empty rather than a blank that looks the same as a name."
+    },
+    "condition": {
+      "type": "string",
+      "enum": [
+        "clean",
+        "damaged",
+        "short"
+      ],
+      "enumColors": [
+        "green",
+        "red",
+        "yellow"
+      ],
+      "description": "What the driver said about the drop, in the three words the book uses: clean, damaged or short. Left empty when he did not say, because a clean drop assumed is not the same as one recorded."
+    },
+    "note": {
+      "type": "string",
+      "description": "The driver's own words about the drop, kept exactly as he said them and never tidied. This is what a claim turns on six weeks later, so it is his sentence and not a summary of it."
+    },
+    "taken_on": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the photograph was taken on the phone, which is the day the load was delivered and not the day the office happened to open it."
+    },
+    "received_on": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the yard actually got it. The most important field on the row: a POD the office believes it has and does not is worse than one it knows is missing."
+    },
+    "file_uri": {
+      "type": "string",
+      "description": "Where the photograph sits in private storage. This is not a link and cannot be opened directly: a signed link is minted from it when somebody asks to see the paper."
+    },
+    "file_name": {
+      "type": "string",
+      "description": "The file's own name as it was sent, so a person can tell one docket from another when they download it."
+    },
+    "bytes": {
+      "type": "number",
+      "description": "How big the file is, so the office can tell a photograph from a scan without opening either."
+    },
+    "sent_to": {
+      "type": "array",
+      "description": "Who this paper has already been emailed to, and when. Kept so nobody sends the same POD to the same customer twice and then has to explain why they did.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string"
+          },
+          "sent_on": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "yard_code",
+    "job_no",
+    "file_uri"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

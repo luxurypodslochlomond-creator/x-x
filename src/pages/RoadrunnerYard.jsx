@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { base44 } from '@/api/base44Client';
 import { readJoin, saveJoin, leaveYard, joinLink, openYard, readYard, rotateYard } from '@/components/roadrunner/yard/yardJoin';
 import YardRow from '@/components/roadrunner/yard/YardRow';
+import YardPods from '@/components/roadrunner/yard/YardPods';
 
 // ── THE YARD: WHERE A MAN WITH FOUR TRUCKS SEES THE ROAD ─────────────────────
 // James drives too, so this page has to work for both ends of the same firm. On a driver's
@@ -83,9 +84,10 @@ function Joining({ code, onJoined }) {
         Put this phone on the yard
       </button>
       <p className="mt-4 text-xs leading-relaxed text-record-muted">
-        What it sends is the job number, the two places, the three ticks and when it last spoke.
-        It never sends a customer, a rate, a note or a photograph. Those stay in your book, on
-        this phone.
+        What it sends by itself is the job number, the two places, the three ticks and when it
+        last spoke. It never sends a customer, a rate or an invoice. The one thing that can leave
+        this phone is a POD, and only when you press the button for it in the cab — nobody can
+        take it from here.
       </p>
     </div>
   );
@@ -278,10 +280,27 @@ function Office() {
         </p>
       )}
 
+      {/* ── WHAT THE FIRM IS ACTUALLY HOLDING ───────────────────────────────────
+          The board above says where the road is. This says what has come in, which is the half
+          an invoice depends on: a POD a driver sent himself, with the signature, the day it was
+          taken and what he said about the drop. It is the one thing in the book that leaves a
+          phone by hand, so the sentence underneath still holds — nothing here arrived by itself. */}
+      <div className="mt-8">
+        <div className="flex items-baseline justify-between">
+          <p className={LABEL}>
+            {(state.pods || []).length
+              ? `${(state.pods || []).length} paper${(state.pods || []).length === 1 ? '' : 's'} in`
+              : 'No papers in yet'}
+          </p>
+        </div>
+        <YardPods pods={state.pods || []} onChanged={read} />
+      </div>
+
       <p className="mt-6 text-xs leading-relaxed text-record-muted">
-        This board carries the state of the road, not the paperwork. A POD photograph, a CMR and
-        an invoice stay in the book on the phone that holds them, and travel by the handover file
-        — so a phone left in a cab gives up no customer's papers.
+        A driver sends a POD himself, from the cab, when he has photographed a signature — so a
+        phone left in a seat still gives up nothing on its own. What travels with that paper is
+        the job number, the two places, the plate, the name at the gate and his own words about
+        the drop. The customer, the rate and the invoice stay in his book.
       </p>
     </div>
   );

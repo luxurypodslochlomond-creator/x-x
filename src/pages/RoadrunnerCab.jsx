@@ -7,6 +7,7 @@ import BorderPass from '@/components/roadrunner/booth/BorderPass';
 import { openWait, minutesOf, waitWords, clockOf } from '@/components/roadrunner/jobs/standing';
 import { myJobs, runOnTheRoad, tickPatch, agoWords } from '@/components/roadrunner/cab/cabRun';
 import { scoreOf, answerFor, isQuestion } from '@/components/roadrunner/cab/cabScore';
+import SendPodToYard from '@/components/roadrunner/yard/SendPodToYard';
 import { speak } from '@/components/roadrunner/cab/say';
 import CabScore from '@/components/roadrunner/cab/CabScore';
 import { groundOf, GROUND_KEY } from '@/components/roadrunner/cab/cabGround';
@@ -493,7 +494,7 @@ export default function RoadrunnerCab() {
       {sheet === 'paper' ? (
         <CabSheet
           title={t('a paper for this run')}
-          note={t('kept on this phone. a clean drop or a claused one — say what you see, and the photograph goes with it.')}
+          note={t('a clean drop or a claused one — say what you see, and the photograph goes with it. it stays on this phone until you send it.')}
           onClose={() => setSheet('')}
         >
           <PodCapture
@@ -518,6 +519,10 @@ export default function RoadrunnerCab() {
               })) throw new Error(t('That did not save. Try it again.'));
             }}
           />
+          {/* The paper is on the phone. This is the one press that puts it in the office, and
+              it is here rather than anywhere else because it is the last thing a man does
+              before he pulls away from the gate. */}
+          <SendPodToYard job={job} />
         </CabSheet>
       ) : null}
 
