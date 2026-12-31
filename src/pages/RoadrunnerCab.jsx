@@ -153,6 +153,23 @@ export default function RoadrunnerCab() {
     return save({ waits: (job?.waits || []).map((wait) => (wait && wait.from && !wait.to ? { ...wait, to: at } : wait)) });
   };
 
+  // ── THE RIGHT WORD, ON THE HOLD THAT IS ALREADY RUNNING ─────────────────────
+  // The two words under the clock only appeared while it was stopped, so a man who tapped the
+  // clock at a fence and then found out the queue was customs had no way to say so. The hold
+  // stayed a bay hold, and the hours went to the invoice under the wrong word — a wrong line,
+  // produced by the book itself, that nobody would ever have noticed.
+  //
+  // Switching keeps the same start time on purpose: the minutes already elapsed are true, and
+  // only the word was wrong. Nothing is stopped, nothing is lost, and it is one tap.
+  const setWaitKind = (kind) => {
+    const held = openWait(job);
+    if (!held) return startWait(kind);
+    if (held.kind === kind) return job;
+    return save({
+      waits: (job.waits || []).map((wait) => (wait && wait.from === held.from ? { ...wait, kind } : wait)),
+    });
+  };
+
   const runCommand = (key) => {
     // ── A QUESTION IS ANSWERED, NOT OBEYED ────────────────────────────────────
     // This is the whole difference between a card of phrases and an instrument: say what's the
@@ -404,27 +421,33 @@ export default function RoadrunnerCab() {
           onWalk={() => openAction('walk')}
         />
 
-        {/* ── WHICH KIND OF HOLD IT IS ──
+        {/* ── WHICH KIND OF HOLD IT IS — ALWAYS ON, ALWAYS CORRECTABLE ──────────
             A hold at a fence is not a hold on a bay, and the book has to know which before it
-            carries the hours to an invoice. Two words, under the clock, only while it is stopped. */}
-        <div style={{ display: 'grid', gap: 8 }}>
-          {job && !running ? (
-            <div style={{ display: 'flex', gap: 7 }}>
-              {[
-                { kind: 'border', word: t('held at a border') },
-                { kind: 'customs', word: t('pulled for customs') },
-              ].map((option) => (
+            carries the hours to an invoice. These two words used to vanish the moment the clock
+            started, which meant the one moment a man actually knows the answer — after he has
+            been sitting there ten minutes — was the one moment he could not say it.
+
+            They stay. The running one is lit, and tapping the other switches the word on the
+            hold that is already going: same start time, right word, one tap, nothing lost. */}
+        {job ? (
+          <div style={{ display: 'flex', gap: 7 }}>
+            {[
+              { kind: 'border', word: t('held at a border') },
+              { kind: 'customs', word: t('pulled for customs') },
+            ].map((option) => {
+              const lit = running?.kind === option.kind;
+              return (
                 <button
                   key={option.kind}
                   type="button"
-                  onClick={() => startWait(option.kind)}
+                  onClick={() => setWaitKind(option.kind)}
                   style={{
                     flex: 1,
                     minHeight: 44,
                     padding: '6px 8px',
-                    border: `1px solid ${ground.rule}`,
-                    background: 'transparent',
-                    color: ground.dim,
+                    border: `1px solid ${lit ? ground.accent : ground.rule}`,
+                    background: lit ? ground.panel : 'transparent',
+                    color: lit ? ground.accent : ground.dim,
                     fontFamily: mono,
                     fontSize: 9.5,
                     letterSpacing: '0.1em',
@@ -434,10 +457,10 @@ export default function RoadrunnerCab() {
                 >
                   {option.word}
                 </button>
-              ))}
-            </div>
-          ) : null}
-        </div>
+              );
+            })}
+          </div>
+        ) : null}
 
         {/* ── ONE MIC, NOT TWO ──
             A plate called Say a note used to sit above this one, so the screen offered two
