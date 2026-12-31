@@ -465,5 +465,6 @@ const words = [
   'This puts back what the copy holds. It never overwrites what is here.',
   'Kept once a day, on this phone. Clearing the browser clears it. The file you take off is the only one that survives a lost phone.',
   'No tracking, no account. Nothing to sign up to.',
+  'made in Scotland · kept on this device',
 ];
 export default words;

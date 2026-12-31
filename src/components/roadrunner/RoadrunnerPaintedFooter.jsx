@@ -26,9 +26,25 @@ export default function RoadrunnerPaintedFooter() {
       <div className="rrf-plate">
         {/* The signature, cut rather than painted. No bird: the bird stands over the top of the
             page, and a mark printed twice stops being a signature and becomes wallpaper. */}
-        <span className="rrf-foot-name">{t('Roadrunner')}</span>
+        {/* ── THE LID CARRIES THE WHOLE NAME, NOT HALF OF IT ─────────────────────
+            Brian, 31 December: "roadrunner19 is coolasfuck bro why only say roadrunner on
+            footer". The sign over the doors stamps the name and its works number together —
+            roadrunner, and the 19 carried beside it — and the lid was signing the product
+            "Roadrunner", which is the word for the bird and half the word for the book. A
+            maker's plate that names the thing differently from the machine is not a
+            signature, it is a different product. Same lockup here now, cut in the same hand,
+            and `translate="no"` so no tongue ever gets a translated brand name. */}
+        <span className="rrf-foot-name" translate="no" aria-label="roadrunner19">
+          roadrunner<span className="rrf-works-no">19</span>
+        </span>
         <span className="rrf-plate-rule" aria-hidden="true" />
-        <span className="rrf-production">{t('made by hand · kept on this phone')}</span>
+        {/* ── WHAT IT IS MADE OF, AND WHERE IT IS KEPT ──────────────────────────
+            "made by hand" was the one line on the plate that could not be checked, and this
+            product does not print those. Where it is made can be checked, so that is what it
+            says. And the book is kept on the *device*, not on the phone: a man may open it on
+            a tablet or a laptop at the kitchen table, and a plate that says phone tells him
+            his copy is somewhere it is not. */}
+        <span className="rrf-production">{t('made in Scotland · kept on this device')}</span>
 
         <nav className="rrf-footer-links" aria-label={t('about Roadrunner')}>
           <Link to="/RoadrunnerTerms">{t('terms')}</Link>
