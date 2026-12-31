@@ -6,15 +6,19 @@ import PaperViewer from '@/components/roadrunner/PaperViewer';
 import useNarrow from '@/components/roadrunner/useNarrow';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import {
-  CAB_PAPERS,
-  CROSSING_COUNT,
+  ALL_PAPERS,
   CROSSING_GROUPS,
+  LEGS,
   LOAD_GROUP_KEY,
   LOAD_PAPER_KEYS,
   loadsAndPapers,
+  offLegReason,
+  onThisLeg,
   readHeld,
+  readLeg,
   readLoadHeld,
   writeHeld,
+  writeLeg,
   writeLoadHeld,
 } from '@/components/roadrunner/papers/crossingSet';
 import { getPaperPhoto, listPaperKeys, savePaperPhoto } from '@/components/roadrunner/papers/crossingPapers';
@@ -43,6 +47,9 @@ export default function CrossingLamps({ reload = 0 }) {
   const { t } = useRoadrunnerLanguage();
   const narrow = useNarrow(760);
   const [held, setHeld] = useState(readHeld);
+  // Which way the wagon is pointing. Remembered on the phone, because a man does the same run
+  // twice a week and should not have to tell the book twice.
+  const [leg, setLeg] = useState(readLeg);
   // Which crossing the load's papers are being marked against. Empty until he says, because a
   // CMR marked against the wrong load is worse than an unmarked one: it looks like an answer.
   const [jobId, setJobId] = useState('');
@@ -132,9 +139,13 @@ export default function CrossingLamps({ reload = 0 }) {
   // two crossings, two pictures, and neither one pretending to be the other.
   const photoKey = (key) => (LOAD_PAPER_KEYS.has(key) && jobId ? `${jobId}:${key}` : key);
 
-  const cabHeld = CAB_PAPERS.filter((paper) => held[paper.key]).length;
-  const loadTicks = jobId ? [...LOAD_PAPER_KEYS].filter((key) => loadHeld[key]).length : 0;
-  const count = cabHeld + loadTicks;
+  // ── THE COUNT IS THE COUNT FOR THIS LEG ────────────────────────────────────
+  // "6 of 29" only means something if the 29 is what this leg actually asks for. Counting the
+  // whole set on both legs would show a man a target he can never hit coming home, and a number
+  // that can never be reached is a number nobody reads.
+  const count = ALL_PAPERS.filter((paper) => onThisLeg(paper, leg) && isHeld(paper.key)).length;
+  const legTotal = ALL_PAPERS.filter((paper) => onThisLeg(paper, leg)).length;
+  const legName = LEGS.find((option) => option.key === leg)?.name || LEGS[0].name;
 
   const tick = (key) => {
     const onLoad = LOAD_PAPER_KEYS.has(key);
@@ -156,8 +167,14 @@ export default function CrossingLamps({ reload = 0 }) {
   const search = ask.trim().toLowerCase();
   const shows = (paper) => !search || `${paper.name} ${paper.said}`.toLowerCase().includes(search);
   const groups = CROSSING_GROUPS
-    .map((group) => ({ ...group, items: group.items.filter(shows) }))
+    .map((group) => ({ ...group, items: group.items.filter((paper) => shows(paper) && onThisLeg(paper, leg)) }))
     .filter((group) => group.items.length);
+  // The ones this leg does not ask for are NOT thrown away — they come off the list and sit
+  // underneath it, named, with the one line that says why. Zero loss: a paper he still has in
+  // the cab is still a paper he can find, and nothing disappears because of a switch.
+  const parked = CROSSING_GROUPS.flatMap((group) =>
+    group.items.filter((paper) => shows(paper) && !onThisLeg(paper, leg)),
+  );
 
   const loadShows = ({ job }) =>
     !search ||
@@ -165,7 +182,7 @@ export default function CrossingLamps({ reload = 0 }) {
       .toLowerCase()
       .includes(search);
   const shownLoads = loads.filter(loadShows);
-  const found = groups.length > 0 || shownLoads.length > 0;
+  const found = groups.length > 0 || parked.length > 0 || shownLoads.length > 0;
 
   return (
     <section
@@ -186,7 +203,7 @@ export default function CrossingLamps({ reload = 0 }) {
             {t('over the water')}
           </div>
           <div style={{ fontFamily: condensed, fontSize: narrow ? 17 : 19, fontWeight: 800, letterSpacing: '0.02em', color: RR.ink, marginTop: 2 }}>
-            {t('{n} of {m} manually marked', { n: count, m: CROSSING_COUNT })}
+            {t('{n} of {m} manually marked', { n: count, m: legTotal })}
           </div>
         </div>
         {count > 0 ? (
@@ -219,6 +236,46 @@ export default function CrossingLamps({ reload = 0 }) {
             {t('start again')}
           </button>
         ) : null}
+      </div>
+
+      {/* ── WHICH WAY HE IS GOING, BEFORE WHICH PAPERS HE NEEDS ───────────────
+          Two doors, because there are two legs and they are not the same list. One press, and
+          the set underneath is the set for the leg he is on. It is remembered, because a man
+          does the same run twice a week. */}
+      <div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
+        {LEGS.map((option) => {
+          const on = option.key === leg;
+          return (
+            <button
+              key={option.key}
+              type="button"
+              aria-pressed={on}
+              onClick={() => {
+                setLeg(option.key);
+                writeLeg(option.key);
+              }}
+              style={{
+                flex: 1,
+                minWidth: 0,
+                minHeight: 44,
+                padding: '7px 9px',
+                textAlign: 'left',
+                borderRadius: 3,
+                cursor: 'pointer',
+                border: `1px solid ${on ? RR.birdEmber : RR.hair}`,
+                background: on ? 'rgba(255,176,32,0.14)' : 'transparent',
+                color: RR.ink,
+              }}
+            >
+              <span style={{ display: 'block', fontFamily: condensed, fontSize: 13.5, fontWeight: 800, letterSpacing: '0.02em' }}>
+                {t(option.name)}
+              </span>
+              <span style={{ display: 'block', fontFamily: mono, fontSize: 8.5, letterSpacing: '0.09em', textTransform: 'uppercase', color: RR.muted, marginTop: 2 }}>
+                {t(option.said)}
+              </span>
+            </button>
+          );
+        })}
       </div>
 
       {/* ── ASK, AND THE LIST IS THE ANSWER ─────────────────────────────────── */}
@@ -381,6 +438,36 @@ export default function CrossingLamps({ reload = 0 }) {
           })}
         </div>
       ))}
+
+      {/* ── NOT ASKED FOR ON THIS LEG, AND STILL ON THE PAGE ──────────────────
+          The four that come off coming home. They are named, with the line that says why, so a
+          man can see the list is not hiding anything from him. A paper taken off a list without
+          a word is how a man stops trusting the list. */}
+      {parked.length ? (
+        <>
+          <div style={head}>{t('not asked for {leg}', { leg: t(legName) })}</div>
+          {parked.map((paper) => (
+            <div
+              key={paper.key}
+              style={{
+                display: 'flex',
+                alignItems: 'baseline',
+                gap: 10,
+                padding: '7px 2px',
+                borderBottom: `1px solid ${RR.hair}`,
+                opacity: 0.7,
+              }}
+            >
+              <span style={{ fontFamily: condensed, fontSize: 13.5, fontWeight: 800, letterSpacing: '0.02em', color: RR.ink }}>
+                {t(paper.name)}
+              </span>
+              <span style={{ flex: 1, minWidth: 0, fontFamily: mono, fontSize: 8.5, letterSpacing: '0.09em', textTransform: 'uppercase', color: RR.muted, textAlign: 'right' }}>
+                {t(offLegReason(paper))}
+              </span>
+            </div>
+          ))}
+        </>
+      ) : null}
 
       {!found ? (
         <p style={{ margin: '16px 0 0', fontFamily: condensed, fontSize: 14, color: RR.ink }}>

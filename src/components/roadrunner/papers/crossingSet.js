@@ -188,3 +188,49 @@ export const loadsAndPapers = (limit = 8) => {
     return { job, papers: papersForJob(job, invoice, jobs).filter((doc) => doc.file_uri).map((doc) => ({ doc, invoice })) };
   });
 };
+
+// ── WHICH WAY HE IS GOING ─────────────────────────────────────────────────────
+// Brian, 31 December: "you sure nothing missed across all of Europe and any documents... nothing
+// missed and all connected". It was a fair question and the room could not answer it, because
+// the set did not know which way the wagon was pointing. A man coming home was being asked for
+// a GMR he would never be asked for — and a list that asks for the wrong paper teaches a man to
+// ignore the list, which is exactly how a real paper gets missed.
+//
+// Two legs, and ONLY the four that genuinely differ are marked. Everything else stays on both,
+// because a set that drops a paper to look tidy is the set that stops a wagon at a barrier.
+//
+// This is the yard's reading and it says so, in the same breath as the rest of the room: the GMR
+// is what a wagon is asked for to board at Dover or the Tunnel, the safety and security entry is
+// what the EU wants before the load lands, a posting declaration is made before a man works on
+// the other side, and an attestation is carried for the countries that ask for one. Coming the
+// other way, none of the four is asked for. The man who files his declarations still settles it.
+export const LEGS = [
+  { key: 'out', name: 'going out', said: 'UK to the other side' },
+  { key: 'back', name: 'coming back', said: 'the other side to the UK' },
+];
+
+const OUT_ONLY = {
+  gmr: 'asked to board, leaving the UK',
+  safety: 'the EU wants it before the load lands',
+  posting: 'made before you sail',
+  attestation: 'carried for the countries that ask',
+};
+
+export const onThisLeg = (paper, leg) => leg !== 'back' || !OUT_ONLY[paper.key];
+export const offLegReason = (paper) => OUT_ONLY[paper.key] || '';
+
+const LEG_KEY = 'roadrunner:crossing:leg:v1';
+export const readLeg = () => {
+  try {
+    return localStorage.getItem(LEG_KEY) === 'back' ? 'back' : 'out';
+  } catch {
+    return 'out';
+  }
+};
+export const writeLeg = (leg) => {
+  try {
+    localStorage.setItem(LEG_KEY, leg === 'back' ? 'back' : 'out');
+  } catch {
+    /* The switch still works for this visit; it just will not be remembered. */
+  }
+};
