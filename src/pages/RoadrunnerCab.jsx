@@ -2,7 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { book } from '@/components/roadrunner/bookStore';
 import { readJoin } from '@/components/roadrunner/yard/yardJoin';
-import { presentCodes, codeOf } from '@/components/roadrunner/booth/borderCodes';
+import { BORDER_CODES, codeOf } from '@/components/roadrunner/booth/borderCodes';
+import BorderPass from '@/components/roadrunner/booth/BorderPass';
 import { openWait, minutesOf, waitWords, clockOf } from '@/components/roadrunner/jobs/standing';
 import { myJobs, runOnTheRoad, tickPatch, agoWords } from '@/components/roadrunner/cab/cabRun';
 import { jobStage } from '@/components/roadrunner/jobs/jobTraffic';
@@ -65,6 +66,7 @@ export default function RoadrunnerCab() {
   const [wagons, setWagons] = useState([]);
   const [sheet, setSheet] = useState('');
   const [booth, setBooth] = useState(null);
+  const [pass, setPass] = useState(false);
   const [flash, setFlash] = useState('');
   const [sent, setSent] = useState('');
   const [now, setNow] = useState(() => Date.now());
@@ -154,7 +156,9 @@ export default function RoadrunnerCab() {
   const motor = job?.vehicle_reg || join?.vehicle || '';
   const trailers = wagons.filter((wagon) => wagon.kind === 'trailer');
   const wagon = wagons.find((item) => item.id === job?.vehicle_id) || null;
-  const codes = presentCodes(job || {});
+  // What the pass is carrying and what it is not, so the hero says which reference he has not
+  // written in rather than leaving him to find out at the window.
+  const missing = BORDER_CODES.filter((code) => !codeOf(job, code.key).length).map((code) => code.label);
 
   return (
     <div style={{ background: ground.bg, color: ground.ink, minHeight: '100%' }}>
@@ -168,53 +172,6 @@ export default function RoadrunnerCab() {
       />
 
       <div style={{ padding: '12px 12px calc(30px + env(safe-area-inset-bottom))', display: 'grid', gap: 12 }}>
-        {/* ── THE REFERENCE A FENCE ASKS FOR, PINNED ABOVE EVERYTHING ──
-            It sits at the top because the one moment it is needed is the one moment there is no
-            time to look for it: a barrier, a window, a queue behind the wagon. */}
-        {codes.length ? (
-          <div style={{ display: 'grid', gap: 7 }}>
-            {codes.map((code) => (
-              <button
-                key={code.key}
-                type="button"
-                onClick={() => setBooth(code)}
-                style={{
-                  display: 'flex',
-                  alignItems: 'baseline',
-                  gap: 10,
-                  width: '100%',
-                  minHeight: 54,
-                  padding: '10px 13px',
-                  border: `1px solid ${ground.accent}`,
-                  background: 'transparent',
-                  color: ground.ink,
-                  textAlign: 'left',
-                  cursor: 'pointer',
-                }}
-              >
-                <span style={{ ...small, color: ground.accent, fontWeight: 700 }}>{code.label}</span>
-                <span
-                  style={{
-                    fontFamily: mono,
-                    fontSize: 17,
-                    fontWeight: 700,
-                    letterSpacing: '0.08em',
-                    minWidth: 0,
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis',
-                    whiteSpace: 'nowrap',
-                  }}
-                >
-                  {codeOf(job, code.key)}
-                </span>
-                <span style={{ ...small, color: ground.faint, marginInlineStart: 'auto', whiteSpace: 'nowrap' }}>
-                  show
-                </span>
-              </button>
-            ))}
-          </div>
-        ) : null}
-
         {/* ── THE RUN THAT IS ON THE ROAD ── */}
         <div style={{ border: `1px solid ${ground.rule}`, background: ground.panel, padding: '12px 13px' }}>
           {job ? (
@@ -256,6 +213,51 @@ export default function RoadrunnerCab() {
                 <span>{job.to || '—'}</span>
               </div>
               <CabTicks job={job} onTick={toggleTick} ground={ground} />
+
+              {/* ── THE ONE THING A THUMB DOES AT A BARRIER ────────────────────────
+                  The three references used to be three separate buttons above the run, which is
+                  three taps in a queue and a man scrolling to find the right one. The pass is one
+                  tap and shows every number the window asks for at once, plus the two plates the
+                  man on the gate is checking his own screen against. The sub-line says what is
+                  missing, because that is the thing worth knowing before he joins the lane. */}
+              <button
+                type="button"
+                onClick={() => setPass(true)}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: 10,
+                  width: '100%',
+                  minHeight: 64,
+                  marginTop: 10,
+                  padding: '10px 13px',
+                  border: `1px solid ${ground.accent}`,
+                  background: ground.accent,
+                  color: ground.key === 'cab' ? '#100E17' : '#FFFDF8',
+                  textAlign: 'left',
+                  cursor: 'pointer',
+                }}
+              >
+                <span style={{ display: 'grid', gap: 3, minWidth: 0 }}>
+                  <span
+                    style={{
+                      fontFamily: condensed,
+                      fontSize: 21,
+                      fontWeight: 800,
+                      letterSpacing: '0.05em',
+                      textTransform: 'uppercase',
+                      lineHeight: 1,
+                    }}
+                  >
+                    {t('open border pack')}
+                  </span>
+                  <span style={{ ...small, letterSpacing: '0.1em', opacity: 0.85 }}>
+                    {missing.length ? `${t('missing')} ${missing.join(' · ')}` : 'GMR · ELO · MRN'}
+                  </span>
+                </span>
+                <GateMark size={26} tone="currentColor" />
+              </button>
             </>
           ) : (
             <div style={{ display: 'grid', gap: 8 }}>
@@ -430,6 +432,13 @@ export default function RoadrunnerCab() {
           ))}
         </div>
       </div>
+
+      {/* ── THE PASS, AND THE SQUARE BEHIND ANY NUMBER ON IT ──
+          The pass stays open underneath, so a man who taps the GMR for its square and then
+          closes it is back on the pass rather than back in the cab with the window waiting. */}
+      {pass ? (
+        <BorderPass job={job} onCode={(code) => setBooth(code)} onClose={() => setPass(false)} />
+      ) : null}
 
       {/* ── THE REFERENCE, AT THE SIZE OF THE WINDOW ── */}
       {booth ? (

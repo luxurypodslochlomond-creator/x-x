@@ -428,5 +428,10 @@ const words = [
   // ever on his own screen, so they were never given a word in any other tongue; now the sheet
   // prints them beside the run, and a driver in Poland should read his own language there too.
   'loaded', 'cleared', 'border cleared', 'tipped · POD',
+  // The pass a man holds up at a booth. New words, so every tongue needs them: the label on the
+  // one button he taps at a barrier, the two plates on the pass, and the honest line a reference
+  // gets when the run has not got one.
+  'open border pack', 'border pack', 'not on this run', 'nothing written in', 'missing', 'square',
+  'white ground on purpose — a booth reads ink, not a dark screen. turn the phone’s own brightness up; no page is allowed to do that for you. a square is a copy of the number, not the customs system’s own barcode.',
 ];
 export default words;
