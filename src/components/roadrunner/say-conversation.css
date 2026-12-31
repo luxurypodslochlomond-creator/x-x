@@ -228,3 +228,69 @@
   .rrf-say-openers { grid-template-columns: repeat(3, 1fr); }
   .rrf-say-answer { padding: 1.1rem 1.2rem 1.2rem; }
 }
+
+/* ── THE DOORS ARE MARKS NOW ───────────────────────────────────────────────────
+   Each opener is a cut mark over its own words: a square he can hit with a thumb in the rain,
+   tall enough that the icon and the words both fit without either being a squint. Two columns
+   on a handset, three once there is room — the same ten doors either way, because a driver in
+   a hurry scrolls past a menu and taps a mark. */
+.rrf-say-tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+}
+
+.rrf-say-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 78px;
+  padding: 0.65rem 0.45rem 0.6rem;
+  border: 1px solid rgb(var(--record-ink) / 0.22);
+  border-radius: 2px;
+  background: #fff;
+  color: rgb(var(--record-ink));
+  font-family: inherit;
+  font-size: 0.8rem;
+  line-height: 1.15;
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.rrf-say-tile:active {
+  background: rgb(var(--rr-ember, 226 96 42) / 0.1);
+  border-color: rgb(var(--rr-ember, 226 96 42) / 0.55);
+}
+
+/* ── WHAT THE PHONE MEASURED ABOUT THE PICTURE ────────────────────────────────
+   Ember, not red: a dark photograph is not a fault in the man, and a page that shouts at him
+   at a barrier is a page he stops opening. The faults are a list he can read standing up, and
+   the line under them is the fix, because a warning with no fix is just worry. */
+.rrf-say-faults {
+  margin: 0.6rem 0 0;
+  padding: 0.7rem 0.8rem 0.75rem;
+  border: 1px solid rgb(var(--rr-ember, 226 96 42) / 0.5);
+  border-left: 3px solid rgb(var(--rr-ember, 226 96 42));
+  border-radius: 2px;
+  background: rgb(var(--rr-ember, 226 96 42) / 0.06);
+}
+
+.rrf-say-faults ul {
+  margin: 0;
+  padding-left: 1.05rem;
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+
+.rrf-say-faults p {
+  margin: 0.45rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: rgb(var(--record-ink) / 0.72);
+}
+
+@media (min-width: 620px) {
+  .rrf-say-tiles { grid-template-columns: repeat(3, 1fr); }
+}

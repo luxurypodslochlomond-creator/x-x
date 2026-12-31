@@ -3,6 +3,8 @@ import { base44 } from '@/api/base44Client';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import { INTEL, OPENERS, SAY_CLOSE, holdLine, readIt } from '@/components/roadrunner/roadrunnerIntel';
 import { matchIntel } from '@/components/roadrunner/readWithModel';
+import { OPENER_MARKS } from '@/components/roadrunner/say/openerMarks';
+import { pictureFaults } from '@/components/roadrunner/pod/pictureChecks';
 import { savePod, shrinkPhoto } from '@/components/roadrunner/podStore';
 import { flushCases, isSent, keepCase } from '@/components/roadrunner/caseOutbox';
 import { CameraMark, GateMark, LockMark, PercentMark } from '@/components/roadrunner/RoadrunnerMarks';
@@ -33,6 +35,9 @@ export default function SayConversation() {
   const [error, setError] = useState('');
   const shots = useRef(null);
   const [reading, setReading] = useState(false);
+  // What the phone measured about the pictures, in the driver's words. Not a judgement of the
+  // paper — a photograph nobody can read is a paper that was never sent.
+  const [shotFaults, setShotFaults] = useState([]);
   // True when the answer on screen came from the machine placing his words against the book's
   // own table, rather than from the table recognising them by itself. Shown, because a reader
   // is owed the difference between what a person wrote and what a machine pointed at.
@@ -88,12 +93,28 @@ export default function SayConversation() {
   const addShots = async (event) => {
     const files = Array.from(event.target.files || []);
     let count = kept;
+    const found = [];
     for (const file of files) {
+      // ── THE LIGHT IS MEASURED ON THE PHONE, BEFORE HE WALKS AWAY ────────────────
+      // Brian, 31 December: "what if lighting etc is shit when drivers are taking photos of
+      // documents". It is, often — a docket shot at a gate at six in the morning is a dark
+      // rectangle. The measurement is arithmetic on the handset (pod/pictureChecks.js): no
+      // model, no upload, no signal, ten milliseconds. It never blocks him and it never throws
+      // the picture away: the only copy of a paper is worth more than a tidy one. It just says
+      // what is wrong while the paper is still in his hand and can be shot again.
+      if (String(file.type || '').startsWith('image/')) {
+        try {
+          found.push(...(await pictureFaults(file)));
+        } catch {
+          /* a picture the browser cannot open is still kept as it came */
+        }
+      }
       const blob = await shrinkPhoto(file);
       count += 1;
       await savePod(`${id}-${count}`, blob, { name: file.name, added_on: new Date().toISOString() });
     }
     setKept(count);
+    if (found.length) setShotFaults((was) => Array.from(new Set([...was, ...found])));
     if (shots.current) shots.current.value = '';
   };
 
@@ -130,16 +151,24 @@ export default function SayConversation() {
     <section className="rrf-say" aria-label={t('say what has gone wrong')}>
       <div className="rrf-say-turn rrf-say-book">
         <span className="rrf-say-who">{t('the book')}</span>
-        <p>{t('Right. What has gone wrong? Say it how you would say it at the barrier — the book answers straight away, and nothing you type leaves this phone until you send it.')}</p>
+        <p>{t('Right. What has gone wrong? Say it how you would say it at the barrier.')}</p>
       </div>
 
-      <div className="rrf-say-openers">
+      {/* ── A DOOR IS A MARK YOU CAN HIT, NOT A LINE YOU HAVE TO READ ──────────────
+          Brian, 31 December: "why still feel loads of text and no custom coolasfuck icons to
+          tap". Ten text buttons in a grid is a menu; the book already owns a set of cut marks
+          for exactly these things, so each door is now its own mark with its own words under
+          it. Nothing is dropped — all ten are still here, and the words stay, because a mark
+          on its own is a guess and a mark with its words is a door. */}
+      <div className="rrf-say-tiles">
         {OPENERS.map((key) => {
           const entry = INTEL.find((item) => item.key === key);
           if (!entry) return null;
+          const Mark = OPENER_MARKS[key] || GateMark;
           return (
-            <button key={key} type="button" className="rrf-say-opener" onClick={() => openWith(key)}>
-              {t(entry.ask)}
+            <button key={key} type="button" className="rrf-say-tile" onClick={() => openWith(key)}>
+              <Mark size={26} tone="currentColor" />
+              <span>{t(entry.ask)}</span>
             </button>
           );
         })}
@@ -157,6 +186,9 @@ export default function SayConversation() {
       <button type="button" className="rrf-say-tell" onClick={() => ask()} disabled={!text.trim()}>
         {t('tell the book')}
       </button>
+      {/* One short line instead of a paragraph, and it is now exactly true: the words leave the
+          phone when he presses send, or when he presses to have it read properly. */}
+      <p className="rrf-say-close">{t('Nothing leaves this phone until you press send.')}</p>
 
       {answer ? (
         <div className="rrf-say-answer" role="status">
@@ -222,6 +254,19 @@ export default function SayConversation() {
               {sent ? t('in — thank you') : sending ? t('sending it…') : t('send the case in')}
             </button>
           </div>
+
+          {shotFaults.length ? (
+            <div className="rrf-say-faults" role="status">
+              <ul>
+                {shotFaults.map((fault) => (
+                  <li key={fault}>{t(fault)}</li>
+                ))}
+              </ul>
+              <p>
+                {t('Nothing is thrown away — it is kept exactly as it came. If the light was bad, put the paper under a lamp or switch the phone’s torch on and take it again: a dark picture cannot be read by the office, and a paper nobody can read is a paper that was never sent.')}
+              </p>
+            </div>
+          ) : null}
 
           {sent ? (
             <p className="rrf-say-kept">
