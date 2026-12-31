@@ -27,6 +27,48 @@
 .rr-cab-voice-command:disabled { opacity: .6; }
 .rr-cab-voice p { margin-top: 8px; font-size: 14px; line-height: 1.5; }
 .rr-cab-voice-note { min-height: 44px; margin-top: 8px; font-size: 14px; text-decoration: underline; }
+
+/* ── WHY THE CAB DID NOT FEEL NATIVE, MEASURED ────────────────────────────────────
+   Brian, 31 December: "it feels not native app". He was right, and it was countable: this
+   file had nought :active states and nought transitions. The sizes were always right — every
+   control here is 44 to 54 tall, built for a thumb — but the platform's own rule in
+   index.css kills the browser's grey tap flash on purpose, and nothing had replaced it. So
+   a press on this page did nothing at all until the result arrived. On a phone that is the
+   single loudest sign you are looking at a web page: a native control answers your thumb.
+
+   Every control now dips under the finger and comes back in 90ms — short enough that a fast
+   man never sees the end of it, long enough to feel. Transform and background only, so the
+   compositor does the work and nothing on the page relayouts for a press. No logic touched:
+   this is the page admitting it heard him. */
+.rr-cab-sheet-close,
+.rr-cab-primary,
+.rr-cab-option,
+.rr-cab-link,
+.rr-cab-voice-command,
+.rr-cab-voice-note,
+.rr-cab-form :is(input, select) {
+  transition: background-color 90ms linear, transform 90ms ease-out, opacity 90ms linear;
+}
+.rr-cab-sheet-close:active,
+.rr-cab-option:active,
+.rr-cab-link:active,
+.rr-cab-voice-command:active,
+.rr-cab-voice-note:active {
+  background-color: rgb(var(--rr-ui-ink) / .12);
+  transform: scale(.985);
+}
+.rr-cab-primary:active:not(:disabled) {
+  transform: scale(.97);
+  filter: brightness(.9);
+}
+.rr-cab-option:active { border-color: rgb(var(--rr-ui-accent)); }
+@media (prefers-reduced-motion: reduce) {
+  .rr-cab-sheet-close, .rr-cab-primary, .rr-cab-option, .rr-cab-link,
+  .rr-cab-voice-command, .rr-cab-voice-note { transition: none; }
+  .rr-cab-sheet-close:active, .rr-cab-primary:active:not(:disabled),
+  .rr-cab-option:active, .rr-cab-link:active, .rr-cab-voice-command:active,
+  .rr-cab-voice-note:active { transform: none; }
+}
 @media (max-width: 759px) {
   .rr-cab-sheet[role="dialog"] { inset: 0; height: 100dvh; max-height: 100dvh; border-radius: 0; padding-top: env(safe-area-inset-top); }
 }
