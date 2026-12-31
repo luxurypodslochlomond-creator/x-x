@@ -3,7 +3,8 @@ import { RR } from '@/components/roadrunner/roadrunnerSurface';
 import { condensed, mono } from '@/components/roadrunner/roadrunnerUi';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import { MicMark } from '@/components/roadrunner/RoadrunnerMarks';
-import { deleteNote, listNotes, saveNote } from '@/components/roadrunner/noteStore';
+import { deleteNote, listNotes } from '@/components/roadrunner/noteStore';
+import useVoiceNoteRecorder from '@/components/roadrunner/useVoiceNoteRecorder';
 
 // ── SAY IT, AND IT IS KEPT ───────────────────────────────────────────────────
 // One button. Press it, say the thing in the cab, press it again, and the note is on the phone
@@ -17,69 +18,19 @@ const when = (iso) =>
 export default function VoiceNotes({ about = '' }) {
   const { t } = useRoadrunnerLanguage();
   const [notes, setNotes] = useState([]);
-  const [recording, setRecording] = useState(false);
-  const [seconds, setSeconds] = useState(0);
-  const [error, setError] = useState('');
   const [playing, setPlaying] = useState(null);
-  const recorder = useRef(null);
-  const chunks = useRef([]);
-  const ticker = useRef(null);
-  const secs = useRef(0);
   const audio = useRef(null);
-
-  const canRecord =
-    typeof window !== 'undefined' &&
-    typeof window.MediaRecorder !== 'undefined' &&
-    !!navigator.mediaDevices?.getUserMedia;
-
-  const refresh = () => listNotes().then(setNotes).catch(() => setNotes([]));
+  const refresh = () => listNotes().then(setNotes);
+  const { canRecord, recording, busy, status, seconds, error, start, stop } = useVoiceNoteRecorder(about, refresh);
 
   useEffect(() => {
     refresh();
     return () => {
-      clearInterval(ticker.current);
       audio.current?.pause();
     };
   }, []);
 
-  const start = async () => {
-    setError('');
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const rec = new MediaRecorder(stream);
-      chunks.current = [];
-      secs.current = 0;
-      setSeconds(0);
-      rec.ondataavailable = (event) => {
-        if (event.data && event.data.size) chunks.current.push(event.data);
-      };
-      rec.onstop = async () => {
-        stream.getTracks().forEach((track) => track.stop());
-        const blob = new Blob(chunks.current, { type: chunks.current[0]?.type || 'audio/webm' });
-        if (blob.size > 0) {
-          await saveNote(blob, secs.current, about);
-          refresh();
-        }
-        setSeconds(0);
-      };
-      rec.start();
-      recorder.current = rec;
-      setRecording(true);
-      clearInterval(ticker.current);
-      ticker.current = setInterval(() => {
-        secs.current += 1;
-        setSeconds(secs.current);
-      }, 1000);
-    } catch {
-      setError(t('no microphone, or it was not allowed.'));
-    }
-  };
 
-  const stop = () => {
-    clearInterval(ticker.current);
-    setRecording(false);
-    recorder.current?.stop();
-  };
 
   const play = (note) => {
     if (playing === note.id) {
@@ -115,6 +66,7 @@ export default function VoiceNotes({ about = '' }) {
           <button
             type="button"
             onClick={recording ? stop : start}
+            disabled={busy}
             style={{
               display: 'inline-flex',
               alignItems: 'center',
@@ -134,7 +86,7 @@ export default function VoiceNotes({ about = '' }) {
             }}
           >
             <MicMark size={17} tone="currentColor" />
-            {recording ? `${t('stop')} ${clock(seconds)}` : t('say a note')}
+            {recording ? `${t('stop')} ${clock(seconds)}` : t(status === 'requesting' ? 'requesting microphone…' : status === 'saving' ? 'saving voice note…' : 'say a note')}
           </button>
         ) : (
           <span style={{ fontFamily: mono, fontSize: 9.5, letterSpacing: '0.14em', textTransform: 'uppercase', color: RR.faint }}>
@@ -150,7 +102,8 @@ export default function VoiceNotes({ about = '' }) {
 
       {error ? (
         <p style={{ fontSize: 12.5, lineHeight: 1.55, color: RR.signRed, marginTop: 8 }} role="alert">
-          {error}
+          {t(error)}{' '}
+          <a href="/roadrunner/cab" target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline' }}>{t('Open Cab in a new tab')}</a>
         </p>
       ) : null}
 

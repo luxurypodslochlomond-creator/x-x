@@ -22,14 +22,14 @@ export default function CabDoors({ ground, job, running, wait, quiet, onPaper, o
   const { t } = useRoadrunnerLanguage();
 
   const doors = [
-    { key: 'paper', Mark: CameraMark, label: t('snap a paper'), detail: '', onPress: onPaper, lit: false },
+    { key: 'paper', Mark: CameraMark, label: t('snap a paper'), detail: job ? '' : t('add a run'), onPress: onPaper, lit: false },
     {
       key: 'clock',
       Mark: ClockMark,
       label: running ? t('off the clock') : t('bay / hold clock'),
       // The time already running is the one figure worth having on the tile itself: it is the
       // thing he is owed for, and he should not have to open anything to see it moving.
-      detail: running ? wait : '',
+      detail: running ? wait : job ? '' : t('add a run'),
       onPress: onClock,
       lit: Boolean(running),
     },
@@ -37,7 +37,7 @@ export default function CabDoors({ ground, job, running, wait, quiet, onPaper, o
       key: 'trailer',
       Mark: TrailerMark,
       label: t('swap trailer'),
-      detail: job?.trailer_reg ? `trailer ${job.trailer_reg}` : '',
+      detail: job?.trailer_reg ? `trailer ${job.trailer_reg}` : job ? '' : t('add a run'),
       onPress: onTrailer,
       lit: false,
     },

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { book } from '@/components/roadrunner/bookStore';
+import { book, subscribeToBook } from '@/components/roadrunner/bookStore';
 import { readJoin } from '@/components/roadrunner/yard/yardJoin';
 import { BORDER_CODES, codeOf } from '@/components/roadrunner/booth/borderCodes';
 import BorderPass from '@/components/roadrunner/booth/BorderPass';
@@ -19,7 +19,9 @@ import MarkChooser from '@/components/roadrunner/marks/MarkChooser';
 import { markOf } from '@/components/roadrunner/marks/markSet';
 import PodCapture from '@/components/roadrunner/PodCapture';
 import VoiceNotes from '@/components/roadrunner/VoiceNotes';
-import ShiftCheck from '@/components/roadrunner/trucks/ShiftCheck';
+import CabStartRun from '@/components/roadrunner/cab/CabStartRun';
+import CabTrailer from '@/components/roadrunner/cab/CabTrailer';
+import CabWalkaround from '@/components/roadrunner/cab/CabWalkaround';
 import { GateMark } from '@/components/roadrunner/RoadrunnerMarks';
 import { mono, condensed } from '@/components/roadrunner/roadrunnerUi';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
@@ -68,6 +70,7 @@ export default function RoadrunnerCab() {
   const [job, setJob] = useState(null);
   const [wagons, setWagons] = useState([]);
   const [sheet, setSheet] = useState('');
+  const [pending, setPending] = useState('');
   const [booth, setBooth] = useState(null);
   const [pass, setPass] = useState(false);
   const [flash, setFlash] = useState('');
@@ -75,15 +78,17 @@ export default function RoadrunnerCab() {
   const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
-    const held = readJoin();
-    setJoin(held);
-    setJob(runOnTheRoad(myJobs(held)));
-    setWagons(book.RoadrunnerVehicle.list({ sort: 'reg' }) || []);
-    try {
-      setSent(localStorage.getItem(SENT_KEY) || '');
-    } catch {
-      setSent('');
-    }
+    const refresh = () => {
+      const held = readJoin();
+      const jobs = myJobs(held);
+      setJoin(held);
+      setJob((current) => jobs.find((item) => item.id === current?.id) || runOnTheRoad(jobs));
+      setWagons(book.RoadrunnerVehicle.list({ sort: 'reg' }) || []);
+    };
+    refresh();
+    try { setSent(localStorage.getItem(SENT_KEY) || ''); }
+    catch { setSent(''); }
+    return subscribeToBook(refresh);
   }, []);
 
   // A clock on a page nobody is waiting on is a battery spent for nothing, so it only ticks
@@ -106,13 +111,13 @@ export default function RoadrunnerCab() {
     }
   };
 
-  const save = (patch) => {
-    if (!job?.id) {
+  const save = (patch, record = job) => {
+    if (!record?.id) {
       setFlash(t('write the run on the sheet first — there is nothing to keep it against yet.'));
       return null;
     }
     try {
-      const next = book.RoadrunnerJob.update(job.id, patch);
+      const next = book.RoadrunnerJob.update(record.id, patch);
       setJob(next);
       setFlash('');
       return next;
@@ -122,8 +127,16 @@ export default function RoadrunnerCab() {
     }
   };
 
+  const openAction = (action) => {
+    setFlash('');
+    if (!job?.id && !['note', 'walk'].includes(action)) {
+      setPending(action);
+      setSheet('newjob');
+    } else setSheet(action);
+  };
+
   const toggleTick = (key) => {
-    if (!job?.id) return setSheet('nojob');
+    if (!job?.id) return openAction(key === 'tipped' ? 'paper' : key);
     // Tipped is the POD: the paper arriving is the tick, so it opens the shutter rather than
     // quietly setting a box nobody has a photograph behind.
     if (key === 'tipped') {
@@ -134,34 +147,47 @@ export default function RoadrunnerCab() {
     save(tickPatch(key, !wasOn));
   };
 
-  const startWait = (kind) => {
-    // With no run there is nothing to hang a clock on, so this goes to the one sheet that can
-    // put that right rather than to a red line under the tiles telling him off.
-    if (!job?.id) return setSheet('nojob');
-    return save({ waits: [...(job?.waits || []), { kind, from: new Date().toISOString(), to: null }] });
+  const startWait = (kind, record = job) => {
+    if (!record?.id) return openAction(`wait:${kind}`);
+    if (openWait(record)) return record;
+    return save({ waits: [...(record.waits || []), { kind, from: new Date().toISOString(), to: null }] }, record);
   };
 
   const stopWait = () => {
     const at = new Date().toISOString();
-    save({ waits: (job?.waits || []).map((wait) => (wait && wait.from && !wait.to ? { ...wait, to: at } : wait)) });
+    return save({ waits: (job?.waits || []).map((wait) => (wait && wait.from && !wait.to ? { ...wait, to: at } : wait)) });
   };
 
   const command = (key) => {
-    // With no run there is nothing for a tick, a clock or a shutter to attach to, so the mic
-    // goes to the one sheet that can put that right instead of firing an action into nothing.
-    if (!job?.id) return key === 'note' ? setSheet('note') : setSheet('nojob');
-    if (key === 'loaded' || key === 'cleared') return toggleTick(key);
-    if (key === 'tipped' || key === 'paper') return setSheet('paper');
-    if (key === 'note') return setSheet('note');
-    if (key === 'clock') return running ? stopWait() : startWait('bay');
-    // ── A HOLD IS NOT ALWAYS A BAY ──
-    // "Held" out loud used to land in the bay clock, which recorded a border wait as a wait on
-    // a bay — the same hours, a different fact, and one the office would later have to guess at.
-    // The two waits that are not the driver's fault are now said as themselves.
-    if (key === 'border') return running ? stopWait() : startWait('border');
-    if (key === 'customs') return running ? stopWait() : startWait('customs');
-    if (key === 'off') return running ? stopWait() : undefined;
-    return undefined;
+    if (key === 'note') { openAction('note'); return 'Voice notes opened.'; }
+    if (key === 'off') {
+      if (!running) return 'There is no hold clock running.';
+      if (!stopWait()) throw new Error('Save failed');
+      return 'Hold clock stopped.';
+    }
+    if (!job?.id) {
+      openAction(['clock', 'border', 'customs'].includes(key) ? `wait:${key === 'clock' ? 'bay' : key}` : key === 'tipped' ? 'paper' : key);
+      return 'Add a run to continue with that command.';
+    }
+    if (key === 'loaded' || key === 'cleared') {
+      if (!save(tickPatch(key, true))) throw new Error('Save failed');
+      return key === 'loaded' ? 'Loaded recorded.' : 'Border cleared recorded.';
+    }
+    if (key === 'tipped' || key === 'paper') { openAction('paper'); return 'POD screen opened.'; }
+    if (['clock', 'border', 'customs'].includes(key)) {
+      if (running) return 'A hold clock is already running. Say moving to stop it first.';
+      if (!startWait(key === 'clock' ? 'bay' : key)) throw new Error('Save failed');
+      return 'Hold clock started.';
+    }
+    return '';
+  };
+
+  const createdRun = (record) => {
+    setJob(record);
+    if (pending.startsWith('wait:')) startWait(pending.slice(5), record);
+    else if (pending === 'loaded' || pending === 'cleared') save(tickPatch(pending, true), record);
+    setSheet(['paper', 'trailer'].includes(pending) ? pending : '');
+    setPending('');
   };
 
   const motor = job?.vehicle_reg || join?.vehicle || '';
@@ -311,10 +337,11 @@ export default function RoadrunnerCab() {
                 {t('nothing on the road yet')}
               </span>
               <p style={{ ...small, color: ground.dim, lineHeight: 1.7, margin: 0, textTransform: 'none', letterSpacing: '0.04em' }}>
-                {t('the cab reads the run that is still owed something. write one on the sheet and it lands here.')}
+                {t('No run on this phone yet. Add one here to attach papers, time and trailer changes.')}
               </p>
-              <Link
-                to="/roadrunner/jobs"
+              <button
+                type="button"
+                onClick={() => openAction('')}
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -330,8 +357,8 @@ export default function RoadrunnerCab() {
                   textDecoration: 'none',
                 }}
               >
-                {t('open the sheet')}
-              </Link>
+                {t('add a run')}
+              </button>
             </div>
           )}
         </div>
@@ -358,10 +385,10 @@ export default function RoadrunnerCab() {
           running={Boolean(running)}
           quiet={!job}
           wait={running ? `${waitWords(minutesOf(running, now))} · ${clockOf(running.from)}` : ''}
-          onPaper={() => setSheet(job?.id ? 'paper' : 'nojob')}
+          onPaper={() => openAction('paper')}
           onClock={() => (running ? stopWait() : startWait('bay'))}
-          onTrailer={() => setSheet('trailer')}
-          onWalk={() => setSheet('walk')}
+          onTrailer={() => openAction('trailer')}
+          onWalk={() => openAction('walk')}
         />
 
         {/* ── WHICH KIND OF HOLD IT IS ──
@@ -403,7 +430,7 @@ export default function RoadrunnerCab() {
             A plate called Say a note used to sit above this one, so the screen offered two
             microphones and a man had to work out which of them heard him. The note is a line
             inside this block now, and saying "note" out loud still opens it. */}
-        <SayToCab onCommand={command} onNote={() => setSheet('note')} ground={ground} />
+        <SayToCab onCommand={command} onNote={() => openAction('note')} ground={ground} suspended={Boolean(sheet || booth || pass)} />
 
         {/* ── THE ONE DOOR THAT IS NOT ON THE RAIL ──
             The rail above already carries cab, jobs, invoices and wagons. This screen used to
@@ -462,17 +489,21 @@ export default function RoadrunnerCab() {
             job={job}
             pod={job?.pod}
             onChange={(next) => setJob((held) => ({ ...held, ...next }))}
-            onSave={async (next) => save(next || {})}
+            onSave={async (next) => {
+              const saved = save(next || {});
+              if (!saved) throw new Error(t('That did not save. Try it again.'));
+              return saved;
+            }}
             onSigned={(name) => save({ pod_signed_by: name })}
             onCaptured={async (pod) => {
-              save({ pod, pod_returned: true });
+              if (!save({ pod, pod_returned: true })) throw new Error(t('That did not save. Try it again.'));
             }}
             onCleared={async () => {
-              save({
+              if (!save({
                 pod: null,
                 pod_returned: false,
                 pod_cleared: { at: new Date().toISOString(), name: job?.pod?.name || 'POD' },
-              });
+              })) throw new Error(t('That did not save. Try it again.'));
             }}
           />
         </CabSheet>
@@ -490,6 +521,7 @@ export default function RoadrunnerCab() {
 
       {sheet === 'mark' ? (
         <CabSheet
+          error={flash}
           title={t('the mark this run wears')}
           note={t('pick the mark you want beside this run. it is a sticker on your own kit and nothing more: it is not sent anywhere, and it does not change what the run is owed.')}
           onClose={() => setSheet('')}
@@ -497,119 +529,27 @@ export default function RoadrunnerCab() {
           <MarkChooser
             chosen={job?.mark || ''}
             onPick={(key) => {
-              save({ mark: key });
-              setSheet('');
+              if (save({ mark: key })) setSheet('');
             }}
           />
         </CabSheet>
       ) : null}
 
-      {sheet === 'trailer' ? (
-        <CabSheet
-          title={t('which trailer is on the back')}
-          note={t('a trailer swapped mid-run is the one thing a border asks about and a yard forgets.')}
-          onClose={() => setSheet('')}
-        >
-          {trailers.length ? (
-            <div style={{ display: 'grid', gap: 7 }}>
-              {trailers.map((trailer) => {
-                const on = job?.trailer_id === trailer.id;
-                return (
-                  <button
-                    key={trailer.id}
-                    type="button"
-                    onClick={() => {
-                      save({ trailer_id: trailer.id, trailer_reg: trailer.reg || trailer.name || '' });
-                      setSheet('');
-                    }}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: 10,
-                      minHeight: 52,
-                      padding: '8px 12px',
-                      border: `1px solid ${on ? 'rgb(var(--rr-ui-accent))' : 'rgb(var(--rr-ui-rule))'}`,
-                      background: 'transparent',
-                      color: 'rgb(var(--rr-ui-ink))',
-                      cursor: 'pointer',
-                      textAlign: 'left',
-                    }}
-                  >
-                    <span style={{ fontFamily: mono, fontSize: 15, letterSpacing: '0.08em' }}>
-                      {trailer.reg || trailer.name || '—'}
-                    </span>
-                    {on ? <span style={{ ...small, color: 'rgb(var(--rr-ui-label))' }}>{t('on it now')}</span> : null}
-                  </button>
-                );
-              })}
-            </div>
-          ) : (
-            <p style={{ ...small, color: 'rgb(var(--rr-ui-ink) / .7)', textTransform: 'none', letterSpacing: '0.04em', lineHeight: 1.7, margin: 0 }}>
-              {t('no trailers on this book yet.')}{' '}
-              <Link to="/roadrunner/trucks" style={{ color: 'rgb(var(--rr-ui-accent))' }}>
-                {t('add one to the wagons')}
-              </Link>
-            </p>
-          )}
+      {sheet === 'trailer' && job ? (
+        <CabSheet title={t('which trailer is on the back')} onClose={() => setSheet('')}>
+          <CabTrailer trailers={trailers} job={job} onSave={save} onDone={() => setSheet('')} />
         </CabSheet>
       ) : null}
 
       {sheet === 'walk' ? (
-        <CabSheet
-          title={t('the walk round')}
-          note={t('nine things, and you only tap what is wrong. it is a note that a named hand looked, not a decision that the wagon is fit to go.')}
-          onClose={() => setSheet('')}
-        >
-          {wagon ? (
-            <ShiftCheck
-              vehicle={wagon}
-              onStamp={(next) => {
-                try {
-                  book.RoadrunnerVehicle.update(wagon.id, { checks: next.checks, defects: next.defects });
-                  setWagons(book.RoadrunnerVehicle.list({ sort: 'reg' }) || []);
-                } catch (error) {
-                  setFlash(error?.message || t('that did not save.'));
-                }
-              }}
-            />
-          ) : (
-            <p style={{ ...small, color: 'rgb(var(--rr-ui-ink) / .7)', textTransform: 'none', letterSpacing: '0.04em', lineHeight: 1.7, margin: 0 }}>
-              {t('this run has no wagon named on it, so there is nothing to walk round yet.')}{' '}
-              <Link to="/roadrunner/jobs" style={{ color: 'rgb(var(--rr-ui-accent))' }}>
-                {t('name the wagon on the job')}
-              </Link>
-            </p>
-          )}
+        <CabSheet title={t('the walk round')} onClose={() => setSheet('')}>
+          <CabWalkaround vehicles={wagons} preferredId={wagon?.id || wagons.find((item) => item.reg === motor)?.id} />
         </CabSheet>
       ) : null}
 
-      {sheet === 'nojob' ? (
-        <CabSheet
-          title={t('no run to put it against')}
-          note={t('a paper with no job on it is a photograph of a page nobody can find again. write the run first, then snap it.')}
-          onClose={() => setSheet('')}
-        >
-          <Link
-            to="/roadrunner/jobs"
-            onClick={() => setSheet('')}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              minHeight: 54,
-              border: '1px solid rgb(var(--rr-ui-accent))',
-              color: 'rgb(var(--rr-ui-accent))',
-              fontFamily: condensed,
-              fontSize: 16,
-              fontWeight: 800,
-              letterSpacing: '0.05em',
-              textTransform: 'uppercase',
-              textDecoration: 'none',
-            }}
-          >
-            {t('open the sheet')}
-          </Link>
+      {sheet === 'newjob' ? (
+        <CabSheet title={t('add a run')} note={t('Add this run once. Then carry on with the action you chose.')} onClose={() => { setSheet(''); setPending(''); }}>
+          <CabStartRun vehicles={wagons} join={join} onCreated={createdRun} />
         </CabSheet>
       ) : null}
     </div>

@@ -37,7 +37,7 @@ export default function ShiftCheck({ vehicle, onStamp }) {
   // fault that is only a sentence under a stamp is a fault nobody fixes.
   const stamp = () => {
     const stamped = stampCheck(vehicle, { faults: wrong, note });
-    onStamp(raiseDefects(stamped, { faults: wrong, note }));
+    if (onStamp(raiseDefects(stamped, { faults: wrong, note })) === false) return;
     setOpen(false);
     setWrong([]);
     setNote('');

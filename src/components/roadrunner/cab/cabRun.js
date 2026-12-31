@@ -45,7 +45,7 @@ export const myJobs = (join) => {
 };
 
 export const runOnTheRoad = (jobs = []) => {
-  const on = jobs.filter((job) => dayOf(job.date) === todayKey());
+  const on = jobs.filter((job) => dayOf(job.date_accepted || job.date) === todayKey());
   const working = on.length ? on : jobs;
   return working.find((job) => !job.pod_returned)
     || working.find((job) => !job.invoice_paid)
