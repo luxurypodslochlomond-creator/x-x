@@ -3,7 +3,8 @@ import { RR } from '@/components/roadrunner/roadrunnerSurface';
 import { condensed, mono } from '@/components/roadrunner/roadrunnerUi';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import { MicMark } from '@/components/roadrunner/RoadrunnerMarks';
-import { deleteNote, listNotes } from '@/components/roadrunner/noteStore';
+import { deleteNote, listNotes, setNoteText } from '@/components/roadrunner/noteStore';
+import { transcribeNote } from '@/components/roadrunner/transcribeNote';
 import useVoiceNoteRecorder from '@/components/roadrunner/useVoiceNoteRecorder';
 
 // ── SAY IT, AND IT IS KEPT ───────────────────────────────────────────────────
@@ -22,6 +23,26 @@ export default function VoiceNotes({ about = '' }) {
   const audio = useRef(null);
   const refresh = () => listNotes().then(setNotes);
   const { canRecord, recording, busy, status, seconds, error, start, stop } = useVoiceNoteRecorder(about, refresh);
+  // Which note is being read back to him as words, and anything that went wrong doing it.
+  const [reading, setReading] = useState('');
+  const [trouble, setTrouble] = useState('');
+
+  // ── ONE NOTE, ON HIS SAY-SO ─────────────────────────────────────────────────
+  // Nothing here runs by itself: a recording only leaves this phone when he presses this on the
+  // one note he wants in words, which is the same rule the POD keeps.
+  const words = async (note) => {
+    setTrouble('');
+    setReading(note.id);
+    try {
+      const heard = await transcribeNote(note);
+      await setNoteText(note.id, heard);
+      await refresh();
+    } catch (problem) {
+      setTrouble(problem.message || 'It could not make out the words.');
+    } finally {
+      setReading('');
+    }
+  };
 
   useEffect(() => {
     refresh();
@@ -107,6 +128,12 @@ export default function VoiceNotes({ about = '' }) {
         </p>
       ) : null}
 
+      {trouble ? (
+        <p style={{ fontSize: 12.5, lineHeight: 1.55, color: RR.signRed, marginTop: 8 }} role="alert">
+          {t(trouble)}
+        </p>
+      ) : null}
+
       {notes.length ? (
         <div style={{ marginTop: 10, borderTop: `1px solid ${RR.steel}` }}>
           {notes.map((note) => (
@@ -115,6 +142,7 @@ export default function VoiceNotes({ about = '' }) {
               style={{
                 display: 'flex',
                 alignItems: 'center',
+                flexWrap: 'wrap',
                 gap: 10,
                 padding: '9px 0',
                 borderBottom: `1px solid ${RR.steel}`,
@@ -142,6 +170,29 @@ export default function VoiceNotes({ about = '' }) {
                 {when(note.made_on)}
                 {note.about ? <span style={{ fontFamily: mono, fontSize: 10, letterSpacing: '0.1em', color: RR.amberDim }}> · {note.about}</span> : null}
               </span>
+              {/* ── THE WORDS, ON HIS SAY-SO ─────────────────────────────────────
+                  A tape nobody plays is a note nobody reads. This turns the one he points at
+                  into words he can read at a glance and the office can search — and it is
+                  labelled as the machine's reading everywhere, because his voice is the record
+                  and this is only what a machine heard. */}
+              <button
+                type="button"
+                onClick={() => words(note)}
+                disabled={reading === note.id}
+                style={{
+                  border: `1px solid ${note.text ? 'transparent' : RR.steel}`,
+                  background: 'transparent',
+                  color: note.text ? RR.amberDim : RR.amber,
+                  fontFamily: mono,
+                  fontSize: 10,
+                  letterSpacing: '0.1em',
+                  textTransform: 'uppercase',
+                  cursor: 'pointer',
+                  padding: '6px 8px',
+                }}
+              >
+                {reading === note.id ? t('listening…') : note.text ? t('again') : t('words')}
+              </button>
               <button
                 type="button"
                 onClick={() => remove(note.id)}
@@ -159,6 +210,16 @@ export default function VoiceNotes({ about = '' }) {
               >
                 {t('off')}
               </button>
+              {note.text ? (
+                <div style={{ flex: '1 0 100%', marginTop: 4 }}>
+                  <span style={{ fontFamily: mono, fontSize: 9, letterSpacing: '0.14em', textTransform: 'uppercase', color: RR.amberDim }}>
+                    {t('the machine heard')}
+                  </span>
+                  <p style={{ margin: '3px 0 0', fontSize: 13, lineHeight: 1.55, color: RR.bone }}>
+                    {note.text}
+                  </p>
+                </div>
+              ) : null}
             </div>
           ))}
         </div>

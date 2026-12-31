@@ -9,9 +9,19 @@
 // invent and no account to sign into — the time it was made is the only label it needs, because
 // the man who made it knows what he was looking at.
 //
-// Nothing here is a transcription. A machine's guess at what a driver said, printed as if it
-// were what he said, is exactly the kind of confident wrong thing this book refuses: the note
-// is his voice, and his voice is the record.
+// ── THE VOICE STAYS THE RECORD. THE WORDS ARE THE MACHINE'S, AND SAY SO ──────
+// This file used to refuse transcription outright, on the argument that a machine's guess at
+// what a driver said, printed as if it were what he said, is the confident wrong thing this
+// book exists to avoid. That argument is still right, and it is why nothing here is ever
+// transcribed by itself.
+//
+// But it was only half the truth, and the missing half cost the man the use of his own note: a
+// recording nobody plays is a note nobody reads, the office cannot search it, and "if needed so
+// boss or cowboy can remember" was the whole reason he asked for it. So the note keeps his
+// voice — playable, uncut, the authority — and a machine's reading is kept in its own field,
+// labelled as what it is, and produced only when he presses the button for that one note. The
+// two never merge: `text` is never presented as his sentence, and the audio is never replaced
+// by it. The record says which is which, every time it is shown.
 const DB_NAME = 'roadrunner-notes';
 const DB_VERSION = 1;
 const STORE = 'notes';
@@ -55,9 +65,35 @@ export async function saveNote(blob, seconds, about = '') {
     seconds: Math.max(1, Math.round(seconds || 0)),
     about: String(about || '').slice(0, 40),
     blob,
+    // The machine's reading of this note, empty until he asks for it. Kept apart from the
+    // recording on purpose — see the note at the top of this file.
+    text: '',
   };
   await run('readwrite', (store) => store.put(record));
   return record;
+}
+
+// Writing the words onto a note that already exists, so the audio is never re-recorded and
+// never re-uploaded just to add a reading of it.
+export async function setNoteText(id, text) {
+  const db = await open();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE, 'readwrite');
+    const store = tx.objectStore(STORE);
+    const held = store.get(id);
+    held.onsuccess = () => {
+      const before = held.result;
+      if (before) store.put({ ...before, text: String(text || '').trim().slice(0, 4000) });
+    };
+    tx.oncomplete = () => {
+      db.close();
+      resolve();
+    };
+    tx.onerror = () => {
+      db.close();
+      reject(tx.error);
+    };
+  });
 }
 
 export async function listNotes() {
