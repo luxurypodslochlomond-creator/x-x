@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { base44 } from '@/api/base44Client';
 import PaperViewer from '@/components/roadrunner/PaperViewer';
+import { jobForPod, tickPodsOntoJobs } from '@/components/roadrunner/yard/podMatches';
 
 // ── THE PILE OF PAPERS THAT ACTUALLY ARRIVED ─────────────────────────────────
 // The yard's board says where the road is. This says what the firm is holding, which is the
@@ -34,6 +35,17 @@ export default function YardPods({ pods = [], onChanged }) {
   const [address, setAddress] = useState('');
   const [busy, setBusy] = useState('');
   const [note, setNote] = useState('');
+  // ── AND THE PAPER GOES ONTO ITS JOB BY ITSELF ─────────────────────────────
+  // James's fifth note. The number travels with the paper, so the office does not retype
+  // anything: a job on this sheet with that number gets its POD tick, once, and the line
+  // underneath says which ones did. Keyed on the papers themselves so it cannot run in a loop.
+  const [ticked, setTicked] = useState([]);
+  const signature = pods.map((pod) => pod.id).join(',');
+  useEffect(() => {
+    if (!signature) return;
+    setTicked(tickPodsOntoJobs(pods));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [signature]);
 
   const sign = async (pod) => {
     const { signed_url } = await base44.integrations.Core.CreateFileSignedUrl({
@@ -110,8 +122,15 @@ export default function YardPods({ pods = [], onChanged }) {
     <div className="mt-3 space-y-3">
       {note ? <p className="text-xs leading-relaxed text-record-ink">{note}</p> : null}
 
+      {ticked.length ? (
+        <p className={`${SMALL} leading-relaxed text-record-botanical`}>
+          Ticked onto {ticked.length} job{ticked.length === 1 ? '' : 's'} on this sheet · {ticked.join(' · ')}
+        </p>
+      ) : null}
+
       {pods.map((pod) => {
         const state = CONDITION[pod.condition];
+        const job = jobForPod(pod);
         return (
           <div key={pod.id} className="rounded-sm border border-record-ink/15 bg-record-paper p-3">
             <div className="flex items-start justify-between gap-3">
@@ -124,6 +143,13 @@ export default function YardPods({ pods = [], onChanged }) {
                 </p>
                 <p className={`mt-1 ${SMALL} text-record-muted`}>
                   {[pod.from, pod.to].filter(Boolean).join(' → ')}
+                </p>
+                {/* The join, said out loud either way: a paper on a job, or a paper for a job
+                    this sheet has never heard of — which is the more important of the two. */}
+                <p className={`mt-1 ${SMALL} ${job ? 'text-record-botanical' : 'text-record-red'}`}>
+                  {job
+                    ? `On job ${job.job_no} · POD ticked`
+                    : 'No job on this sheet has that number'}
                 </p>
               </div>
               <div className="text-right">
