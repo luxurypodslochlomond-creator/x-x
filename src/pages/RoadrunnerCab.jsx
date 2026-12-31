@@ -4,7 +4,7 @@ import { readJoin } from '@/components/roadrunner/yard/yardJoin';
 import { BORDER_CODES, codeOf } from '@/components/roadrunner/booth/borderCodes';
 import BorderPass from '@/components/roadrunner/booth/BorderPass';
 import { openWait, minutesOf, waitWords, clockOf } from '@/components/roadrunner/jobs/standing';
-import { myJobs, runOnTheRoad, tickPatch, agoWords } from '@/components/roadrunner/cab/cabRun';
+import { myJobs, runOnTheRoad, nextToDo, tickPatch, agoWords } from '@/components/roadrunner/cab/cabRun';
 import { scoreOf, answerFor, isQuestion } from '@/components/roadrunner/cab/cabScore';
 import SendPodToYard from '@/components/roadrunner/yard/SendPodToYard';
 import { speak } from '@/components/roadrunner/cab/say';
@@ -70,19 +70,29 @@ export default function RoadrunnerCab() {
   const [pass, setPass] = useState(false);
   const [flash, setFlash] = useState('');
   const [sent, setSent] = useState('');
+  const [sheetJobs, setSheetJobs] = useState([]);
   const [now, setNow] = useState(() => Date.now());
+
+  // ── THE STAMP IS WRITTEN BY THE SEND, NOT BY THIS SCREEN ────────────────────
+  // "sent 3h ago" was read once when the cab opened, so a man sent a POD and the strip went on
+  // saying yesterday until he left the cab and came back — the one line on the screen whose whole
+  // job is to tell him the office has his paper, telling him it does not.
+  const readSent = () => {
+    try { setSent(localStorage.getItem(SENT_KEY) || ''); }
+    catch { setSent(''); }
+  };
 
   useEffect(() => {
     const refresh = () => {
       const held = readJoin();
       const jobs = myJobs(held);
       setJoin(held);
+      setSheetJobs(jobs);
       setJob((current) => jobs.find((item) => item.id === current?.id) || runOnTheRoad(jobs));
       setWagons(book.RoadrunnerVehicle.list({ sort: 'reg' }) || []);
+      readSent();
     };
     refresh();
-    try { setSent(localStorage.getItem(SENT_KEY) || ''); }
-    catch { setSent(''); }
     return subscribeToBook(refresh);
   }, []);
 
@@ -229,6 +239,10 @@ export default function RoadrunnerCab() {
   // voice answers from this same object, so what a man is told out loud and what he sees on the
   // glass can never be two different answers.
   const score = scoreOf({ job, vehicle: wagon, now });
+  // ── AND THE ONE AFTER IT ────────────────────────────────────────────────────
+  // Only offered once this run's paper is in: a man mid-run does not want the next one pulling at
+  // him. The list is the same one the screen already read, so this asks nothing new of the book.
+  const nextRun = job?.pod_returned ? nextToDo(sheetJobs, job.id) : null;
 
   return (
     <div style={{ background: ground.bg, color: ground.ink, minHeight: '100%' }}>
@@ -400,6 +414,56 @@ export default function RoadrunnerCab() {
           )}
         </div>
 
+        {/* ── THE ONE AFTER THIS ONE, IN ONE TAP ────────────────────────────────
+            Shown only when this run's paper is in, so nothing pulls at a man mid-run. The
+            number and the two places and nothing else — the rate, the customer and the rest of
+            the story are on the sheet, and a cab with a price on it is a cab arguing. */}
+        {job?.pod_returned ? (
+          nextRun ? (
+            <button
+              type="button"
+              onClick={() => { setFlash(''); setJob(nextRun); }}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 10,
+                width: '100%',
+                minHeight: 54,
+                padding: '9px 12px',
+                border: `1px solid ${ground.rule}`,
+                background: 'transparent',
+                color: ground.ink,
+                textAlign: 'left',
+                cursor: 'pointer',
+              }}
+            >
+              <span style={{ display: 'grid', gap: 3, minWidth: 0, flex: 1 }}>
+                <span style={{ ...small, color: ground.faint }}>
+                  {t('next')} · {nextRun.job_no || t('no number')}
+                </span>
+                <span
+                  style={{
+                    fontFamily: condensed,
+                    fontSize: 17,
+                    fontWeight: 800,
+                    letterSpacing: '0.01em',
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  {nextRun.from || '—'} → {nextRun.to || '—'}
+                </span>
+              </span>
+              <span style={{ ...small, color: ground.accent, whiteSpace: 'nowrap' }}>{t('take it')} →</span>
+            </button>
+          ) : (
+            <p style={{ ...small, color: ground.faint, margin: 0, lineHeight: 1.7, textTransform: 'none', letterSpacing: '0.04em' }}>
+              {t('this run is papered, and nothing else on the sheet is owed.')}
+            </p>
+          )
+        ) : null}
+
         {flash ? (
           <p style={{ ...small, color: ground.stop, lineHeight: 1.7, margin: 0, textTransform: 'none', letterSpacing: '0.04em' }} role="alert">
             {flash}
@@ -509,7 +573,7 @@ export default function RoadrunnerCab() {
         <CabSheet
           title={t('a paper for this run')}
           note={t('a clean drop or a claused one — say what you see, and the photograph goes with it. it stays on this phone until you send it.')}
-          onClose={() => setSheet('')}
+          onClose={() => { setSheet(''); readSent(); }}
         >
           <PodCapture
             jobId={job?.id}

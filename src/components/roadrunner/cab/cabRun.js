@@ -53,6 +53,19 @@ export const runOnTheRoad = (jobs = []) => {
     || null;
 };
 
+// ── THE ONE AFTER THIS ONE ────────────────────────────────────────────────────
+// The cab shows one run and keeps showing it, which is the whole point of the screen — right up
+// until that run's paper is in. Then the job is closed and the next collection is already on the
+// sheet behind another page, so the one screen built for a man at a gate was the one place he
+// could not see it. This picks the next run still owed something, today's first, and never the
+// run he is standing on.
+export const nextToDo = (jobs = [], currentId = '') => {
+  const rest = jobs.filter((job) => job.id !== currentId);
+  const owed = rest.filter((job) => !job.pod_returned);
+  const on = owed.filter((job) => dayOf(job.date_accepted || job.date) === todayKey());
+  return (on.length ? on : owed)[0] || null;
+};
+
 export const ticksOf = (job = {}) => [
   { key: 'loaded', word: 'loaded', on: Boolean(job.loaded) },
   { key: 'cleared', word: 'border cleared', on: Boolean(job.border_cleared) },
