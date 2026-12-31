@@ -142,6 +142,9 @@ export default function RoadrunnerCab() {
   };
 
   const command = (key) => {
+    // With no run there is nothing for a tick, a clock or a shutter to attach to, so the mic
+    // goes to the one sheet that can put that right instead of firing an action into nothing.
+    if (!job?.id) return key === 'note' ? setSheet('note') : setSheet('nojob');
     if (key === 'loaded' || key === 'cleared') return toggleTick(key);
     if (key === 'tipped' || key === 'paper') return setSheet('paper');
     if (key === 'note') return setSheet('note');
@@ -338,22 +341,24 @@ export default function RoadrunnerCab() {
             They were three plates and a pair of buttons spread down the screen, and the two
             most physical acts — swapping a trailer, walking round a wagon — sat below all of
             it. One square, directly under the run, and the long tail goes underneath. */}
-        <CabDoors
-          ground={ground}
-          job={job}
-          running={Boolean(running)}
-          wait={running ? `${waitWords(minutesOf(running, now))} · ${clockOf(running.from)}` : ''}
-          onPaper={() => setSheet(job?.id ? 'paper' : 'nojob')}
-          onClock={() => (running ? stopWait() : startWait('bay'))}
-          onTrailer={() => setSheet('trailer')}
-          onWalk={() => setSheet('walk')}
-        />
+        {job ? (
+          <CabDoors
+            ground={ground}
+            job={job}
+            running={Boolean(running)}
+            wait={running ? `${waitWords(minutesOf(running, now))} · ${clockOf(running.from)}` : ''}
+            onPaper={() => setSheet('paper')}
+            onClock={() => (running ? stopWait() : startWait('bay'))}
+            onTrailer={() => setSheet('trailer')}
+            onWalk={() => setSheet('walk')}
+          />
+        ) : null}
 
         {/* ── WHICH KIND OF HOLD IT IS ──
             A hold at a fence is not a hold on a bay, and the book has to know which before it
             carries the hours to an invoice. Two words, under the clock, only while it is stopped. */}
         <div style={{ display: 'grid', gap: 8 }}>
-          {!running ? (
+          {job && !running ? (
             <div style={{ display: 'flex', gap: 7 }}>
               {[
                 { kind: 'border', word: t('held at a border') },

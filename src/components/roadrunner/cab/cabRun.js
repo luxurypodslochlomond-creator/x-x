@@ -28,10 +28,20 @@ const dayOf = (value) => String(value || '').slice(0, 10);
 export const myJobs = (join) => {
   const jobs = bookJobs.list({ sort: '-created_date', limit: 80 }) || [];
   const who = String(join?.driver || '').trim().toLowerCase();
-  return jobs.filter((job) => {
-    const name = driverOf(job).toLowerCase();
-    return who ? name === who : !name;
-  });
+  // ── A CAB WITH NOTHING ON IT IS THE WORST STATE THIS SCREEN CAN BE IN ────────
+  // This used to show only the runs whose driver matched the name typed when the phone
+  // joined the yard — and a phone that never typed a name showed only the runs with no
+  // driver written on them. So a man could write a run on his own sheet, come back to the
+  // cab, and find it empty with no hint that anything was wrong: the book had work on it and
+  // the cab was pretending it did not. That is the one failure this screen cannot afford,
+  // because he would stop trusting it and go back to the paper.
+  //
+  // His own runs still come first. When none of them match, the whole book comes back rather
+  // than an empty screen: a phone holds one book, and the work on it is the work of the hand
+  // holding it.
+  if (!who) return jobs;
+  const mine = jobs.filter((job) => driverOf(job).toLowerCase() === who);
+  return mine.length ? mine : jobs;
 };
 
 export const runOnTheRoad = (jobs = []) => {
