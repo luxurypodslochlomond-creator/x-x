@@ -14,6 +14,8 @@ import CabAction from '@/components/roadrunner/cab/CabAction';
 import CabSheet from '@/components/roadrunner/cab/CabSheet';
 import BoothGlare from '@/components/roadrunner/cab/BoothGlare';
 import SayToCab from '@/components/roadrunner/cab/SayToCab';
+import MarkChooser from '@/components/roadrunner/marks/MarkChooser';
+import { markOf } from '@/components/roadrunner/marks/markSet';
 import PodCapture from '@/components/roadrunner/PodCapture';
 import VoiceNotes from '@/components/roadrunner/VoiceNotes';
 import ShiftCheck from '@/components/roadrunner/trucks/ShiftCheck';
@@ -159,6 +161,8 @@ export default function RoadrunnerCab() {
   // What the pass is carrying and what it is not, so the hero says which reference he has not
   // written in rather than leaving him to find out at the window.
   const missing = BORDER_CODES.filter((code) => !codeOf(job, code.key).length).map((code) => code.label);
+  // The mark this run wears, if he has given it one. Nothing is chosen for him.
+  const worn = markOf(job?.mark);
 
   return (
     <div style={{ background: ground.bg, color: ground.ink, minHeight: '100%' }}>
@@ -176,9 +180,39 @@ export default function RoadrunnerCab() {
         <div style={{ border: `1px solid ${ground.rule}`, background: ground.panel, padding: '12px 13px' }}>
           {job ? (
             <>
-              <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 10 }}>
-                <span style={{ fontFamily: mono, fontSize: 11, letterSpacing: '0.14em', color: ground.accent, fontWeight: 700 }}>
-                  {job.job_no || t('no number')}
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+                <span style={{ display: 'flex', alignItems: 'center', gap: 9, minWidth: 0 }}>
+                  {/* ── THE MARK THIS RUN WEARS ────────────────────────────────────
+                      His own, not mine: a dashed square until he has chosen one, and the
+                      chosen mark cut in the book's amber after that. It sits beside the job
+                      number because that is the line he reads first, and a mark nobody has
+                      chosen says so rather than filling the space with a default. */}
+                  <button
+                    type="button"
+                    onClick={() => setSheet('mark')}
+                    aria-label={t('the mark this run wears')}
+                    style={{
+                      display: 'grid',
+                      placeItems: 'center',
+                      width: 36,
+                      height: 36,
+                      flex: '0 0 auto',
+                      padding: 0,
+                      border: `1px ${worn ? 'solid' : 'dashed'} ${worn ? ground.accent : ground.rule}`,
+                      background: 'transparent',
+                      color: ground.ink,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    {worn ? (
+                      <worn.Mark size={21} tone={ground.accent} />
+                    ) : (
+                      <span style={{ fontFamily: mono, fontSize: 15, lineHeight: 1, color: ground.faint }}>+</span>
+                    )}
+                  </button>
+                  <span style={{ fontFamily: mono, fontSize: 11, letterSpacing: '0.14em', color: ground.accent, fontWeight: 700 }}>
+                    {job.job_no || t('no number')}
+                  </span>
                 </span>
                 {job.date ? <span style={{ ...small, color: ground.faint }}>{job.date}</span> : null}
               </div>
@@ -484,6 +518,22 @@ export default function RoadrunnerCab() {
           onClose={() => setSheet('')}
         >
           <VoiceNotes about={job?.job_no || ''} />
+        </CabSheet>
+      ) : null}
+
+      {sheet === 'mark' ? (
+        <CabSheet
+          title={t('the mark this run wears')}
+          note={t('pick the mark you want beside this run. it is a sticker on your own kit and nothing more: it is not sent anywhere, and it does not change what the run is owed.')}
+          onClose={() => setSheet('')}
+        >
+          <MarkChooser
+            chosen={job?.mark || ''}
+            onPick={(key) => {
+              save({ mark: key });
+              setSheet('');
+            }}
+          />
         </CabSheet>
       ) : null}
 
