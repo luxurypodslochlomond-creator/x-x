@@ -32,6 +32,13 @@ export default function RoadrunnerPaintedFooter({ card = false }) {
         <nav className="rrf-footer-links" aria-label={t('about Roadrunner')}>
           <Link to="/RoadrunnerTerms">{t('terms')}</Link>
           <Link to="/roadrunner/what-it-costs">{t('your say')}</Link>
+          {/* ── THE ROOM THAT HAD NO DOOR AT ALL ──────────────────────────────────
+              Found on review, 31 December: /roadrunner/yard and /yard were in the router and
+              nothing in the whole product linked to either. A keeper could only reach his own
+              yard by typing the address, which is the quietest kind of broken — the page
+              worked, and nobody could get to it. This is a door, not the best door, and it is
+              on every page because the yard belongs to the yard and not to any one room. */}
+          <Link to="/roadrunner/yard">{t('the yard')}</Link>
         </nav>
       </div>
       {card ? <p className="rrf-foot-private">{t('private to the haulier whose book it is')}</p> : null}
