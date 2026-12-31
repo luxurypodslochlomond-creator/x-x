@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { book, subscribeToBook } from '@/components/roadrunner/bookStore';
 import { readJoin } from '@/components/roadrunner/yard/yardJoin';
 import { BORDER_CODES, codeOf } from '@/components/roadrunner/booth/borderCodes';
@@ -476,33 +475,17 @@ export default function RoadrunnerCab() {
             inside this block now, and saying "note" out loud still opens it. */}
         <SayToCab onCommand={command} onNote={() => openAction('note')} ground={ground} suspended={Boolean(sheet || booth || pass)} />
 
-        {/* ── THE ONE DOOR THAT IS NOT ON THE RAIL ──
-            The rail above already carries cab, jobs, invoices and wagons. This screen used to
-            repeat two of them under different names — "the book" for invoices, "the sheet" for
-            jobs — so a man met the same room twice with two names on it, which is how a product
-            starts to feel like two products. The yard is the only one of the three that is not
-            on the rail, so it is the only one left here. */}
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', paddingTop: 2 }}>
-          <Link
-            to="/roadrunner/yard"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 6,
-              minHeight: 42,
-              padding: '0 11px',
-              border: `1px solid ${ground.rule}`,
-              color: ground.dim,
-              fontFamily: mono,
-              fontSize: 9.5,
-              letterSpacing: '0.12em',
-              textTransform: 'uppercase',
-              textDecoration: 'none',
-            }}
-          >
-            {t('the yard')}
-          </Link>
-        </div>
+        {/* ── AND NOW THERE IS NOTHING HERE, ON PURPOSE ──────────────────────────
+            This was a second door to the yard. It went up on 31 December for an honest reason —
+            /roadrunner/yard was in the router with nothing in the whole product linking to it,
+            so a keeper could only reach his own yard by typing the address. But the plate at the
+            foot of every page carries that door, so this one made the cab the only screen in the
+            book with the same room on it twice, and a room with two doors stops being a room.
+
+            The rail above is the day's work: cab, jobs, invoices, wagons. The yard is not part of
+            a day — a man joins it once, from a code the office reads out, and then it reports by
+            itself. That is a foot-of-the-page thing, like the conditions, and it is on every page
+            there. One room, one door. */}
       </div>
 
       {/* ── THE PASS, AND THE SQUARE BEHIND ANY NUMBER ON IT ──
