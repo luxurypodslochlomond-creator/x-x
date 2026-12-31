@@ -6,7 +6,9 @@ import { BORDER_CODES, codeOf } from '@/components/roadrunner/booth/borderCodes'
 import BorderPass from '@/components/roadrunner/booth/BorderPass';
 import { openWait, minutesOf, waitWords, clockOf } from '@/components/roadrunner/jobs/standing';
 import { myJobs, runOnTheRoad, tickPatch, agoWords } from '@/components/roadrunner/cab/cabRun';
-import { jobStage } from '@/components/roadrunner/jobs/jobTraffic';
+import { scoreOf, answerFor, isQuestion } from '@/components/roadrunner/cab/cabScore';
+import { speak } from '@/components/roadrunner/cab/say';
+import CabScore from '@/components/roadrunner/cab/CabScore';
 import { groundOf, GROUND_KEY } from '@/components/roadrunner/cab/cabGround';
 import CabStrip from '@/components/roadrunner/cab/CabStrip';
 import CabTicks from '@/components/roadrunner/cab/CabTicks';
@@ -41,19 +43,11 @@ const SENT_KEY = 'roadrunner:yard:sent';
 
 const small = { fontFamily: mono, fontSize: 9.5, letterSpacing: '0.12em', textTransform: 'uppercase' };
 
-// ── THE LAMP IS READ FROM THE SAME PLACE THE BOOK READS IT ────────────────────
-// A job's light is worked out by jobStage() and by nothing else, so the cab, the sheet, the
-// book and the rail can never disagree about whether a run is owed a POD, an invoice or the
-// money. This screen does not have its own opinion about that, and it must not grow one: a
-// second rule here would be a second answer to the same question, which is exactly the fault
-// this book exists to stop. Only the inks are chosen locally, because a lamp has to carry on
-// cream as well as on ink.
-const LAMP_INK = {
-  red: 'rgb(var(--rr-trace-red))',
-  amber: 'rgb(var(--rr-trace-amber))',
-  green: 'rgb(var(--rr-trace-green))',
-  off: 'rgb(var(--rr-ui-rule))',
-};
+// ── THE LIGHT IS READ FROM THE SAME PLACES THE BOOK READS IT ─────────────────
+// A job's paper light is jobStage() and nothing else; the wagon's date light is the same rule
+// the wagons page uses. Neither is re-decided here. cabScore.js joins the two, and this screen
+// only says where they sit — because a second rule on a screen is a second answer to the same
+// question, which is the exact fault this book exists to stop.
 
 export default function RoadrunnerCab() {
   const { t } = useRoadrunnerLanguage();
@@ -158,7 +152,11 @@ export default function RoadrunnerCab() {
     return save({ waits: (job?.waits || []).map((wait) => (wait && wait.from && !wait.to ? { ...wait, to: at } : wait)) });
   };
 
-  const command = (key) => {
+  const runCommand = (key) => {
+    // ── A QUESTION IS ANSWERED, NOT OBEYED ────────────────────────────────────
+    // This is the whole difference between a card of phrases and an instrument: say what's the
+    // score and it tells you, out of your own book, in one breath.
+    if (isQuestion(key)) return answerFor(key, score);
     if (key === 'note') { openAction('note'); return 'Voice notes opened.'; }
     if (key === 'off') {
       if (!running) return 'There is no hold clock running.';
@@ -182,6 +180,16 @@ export default function RoadrunnerCab() {
     return '';
   };
 
+  // ── AND IT SAYS THE ANSWER OUT LOUD ────────────────────────────────────────
+  // While parked with a hand full of paperwork, reading a line is the second-best way to be
+  // told it. Every reply is spoken as well as shown, from the phone's own voice — no service,
+  // no network, nothing sent anywhere — and it can be turned off in one tap.
+  const command = (key) => {
+    const said = runCommand(key);
+    if (said) speak(said);
+    return said;
+  };
+
   const createdRun = (record) => {
     setJob(record);
     if (pending.startsWith('wait:')) startWait(pending.slice(5), record);
@@ -198,6 +206,11 @@ export default function RoadrunnerCab() {
   const missing = BORDER_CODES.filter((code) => !codeOf(job, code.key).length).map((code) => code.label);
   // The mark this run wears, if he has given it one. Nothing is chosen for him.
   const worn = markOf(job?.mark);
+  // ── THE SCORE, WORKED OUT ONCE ──
+  // The run's own light and the light on the motor it is pulling, joined in one reading. The
+  // voice answers from this same object, so what a man is told out loud and what he sees on the
+  // glass can never be two different answers.
+  const score = scoreOf({ job, vehicle: wagon, now });
 
   return (
     <div style={{ background: ground.bg, color: ground.ink, minHeight: '100%' }}>
@@ -254,15 +267,14 @@ export default function RoadrunnerCab() {
                 </span>
                 {job.date ? <span style={{ ...small, color: ground.faint }}>{job.date}</span> : null}
               </div>
-              {/* How far along the run is, in the book's own words rather than this screen's. */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginTop: 6 }}>
-                <span
-                  aria-hidden="true"
-                  style={{ width: 8, height: 8, borderRadius: 9, background: LAMP_INK[jobStage(job).lamp] }}
-                />
-                <span style={{ ...small, color: ground.dim, textTransform: 'none', letterSpacing: '0.04em' }}>
-                  {t(jobStage(job).word)}
-                </span>
+              {/* ── THE LIGHT, ON THE RUN, NOT IN A CORNER ─────────────────────
+                  It was one 8px dot under the job number carrying the whole of the paperwork
+                  state, and Brian asked on 31 December why there was no traffic light. He was
+                  right: one dot in the corner of a card is a status, not an instrument. Two
+                  named lamps now, each reading a rule that already existed — the road from the
+                  dates typed on this motor, the paper from jobStage. */}
+              <div style={{ marginTop: 8 }}>
+                <CabScore score={score} ground={ground} />
               </div>
               <div
                 style={{

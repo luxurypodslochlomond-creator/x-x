@@ -82,7 +82,7 @@ export default function useCabSpeech(onCommand, suspended) {
       if (!final.trim()) return;
       stop();
       const key = heardCommand(final);
-      if (!key) return setTrouble('That did not match a command. Use one of the English phrases below.');
+      if (!key) return setTrouble('That did not match anything. Try: what’s the score, what’s due, how long.');
       try { setMessage(command.current?.(key) || ''); }
       catch { setTrouble('The command did not complete. Use the button to try again.'); }
     };
