@@ -10,7 +10,7 @@ import { jobStage } from '@/components/roadrunner/jobs/jobTraffic';
 import { groundOf, GROUND_KEY } from '@/components/roadrunner/cab/cabGround';
 import CabStrip from '@/components/roadrunner/cab/CabStrip';
 import CabTicks from '@/components/roadrunner/cab/CabTicks';
-import CabAction from '@/components/roadrunner/cab/CabAction';
+import CabDoors from '@/components/roadrunner/cab/CabDoors';
 import CabSheet from '@/components/roadrunner/cab/CabSheet';
 import BoothGlare from '@/components/roadrunner/cab/BoothGlare';
 import SayToCab from '@/components/roadrunner/cab/SayToCab';
@@ -20,7 +20,7 @@ import { markOf } from '@/components/roadrunner/marks/markSet';
 import PodCapture from '@/components/roadrunner/PodCapture';
 import VoiceNotes from '@/components/roadrunner/VoiceNotes';
 import ShiftCheck from '@/components/roadrunner/trucks/ShiftCheck';
-import { CameraMark, MicMark, ClockMark, TrailerMark, UnitMark, GateMark, BookMark } from '@/components/roadrunner/RoadrunnerMarks';
+import { GateMark } from '@/components/roadrunner/RoadrunnerMarks';
 import { mono, condensed } from '@/components/roadrunner/roadrunnerUi';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
@@ -334,37 +334,25 @@ export default function RoadrunnerCab() {
           </p>
         ) : null}
 
-        {/* ── THE THREE THINGS A THUMB DOES ── */}
+        {/* ── THE FOUR THINGS A THUMB DOES, IN ONE SQUARE ──
+            They were three plates and a pair of buttons spread down the screen, and the two
+            most physical acts — swapping a trailer, walking round a wagon — sat below all of
+            it. One square, directly under the run, and the long tail goes underneath. */}
+        <CabDoors
+          ground={ground}
+          job={job}
+          running={Boolean(running)}
+          wait={running ? `${waitWords(minutesOf(running, now))} · ${clockOf(running.from)}` : ''}
+          onPaper={() => setSheet(job?.id ? 'paper' : 'nojob')}
+          onClock={() => (running ? stopWait() : startWait('bay'))}
+          onTrailer={() => setSheet('trailer')}
+          onWalk={() => setSheet('walk')}
+        />
+
+        {/* ── WHICH KIND OF HOLD IT IS ──
+            A hold at a fence is not a hold on a bay, and the book has to know which before it
+            carries the hours to an invoice. Two words, under the clock, only while it is stopped. */}
         <div style={{ display: 'grid', gap: 8 }}>
-          <CabAction
-            Mark={CameraMark}
-            label={t('snap a paper')}
-            detail={t('cmr · customs sheet · signed pod')}
-            onPress={() => setSheet(job?.id ? 'paper' : 'nojob')}
-            ground={ground}
-            quiet={!job}
-          />
-          <CabAction
-            Mark={MicMark}
-            label={t('say a note')}
-            detail={t('kept on this phone')}
-            onPress={() => setSheet('note')}
-            ground={ground}
-            quiet={!job}
-          />
-          <CabAction
-            Mark={ClockMark}
-            label={running ? t('off the clock') : t('bay / hold clock')}
-            detail={
-              running
-                ? `${waitWords(minutesOf(running, now))} · ${t('since')} ${clockOf(running.from)}`
-                : t('one tap when they keep you waiting')
-            }
-            onPress={() => (running ? stopWait() : startWait('bay'))}
-            ground={ground}
-            quiet={!job}
-            tone={running ? ground.accent : undefined}
-          />
           {!running ? (
             <div style={{ display: 'flex', gap: 7 }}>
               {[
@@ -396,81 +384,38 @@ export default function RoadrunnerCab() {
           ) : null}
         </div>
 
-        {/* ── HANDS FREE, FOR WHEN BOTH HANDS ARE BUSY ── */}
-        <SayToCab onCommand={command} ground={ground} />
+        {/* ── ONE MIC, NOT TWO ──
+            A plate called Say a note used to sit above this one, so the screen offered two
+            microphones and a man had to work out which of them heard him. The note is a line
+            inside this block now, and saying "note" out loud still opens it. */}
+        <SayToCab onCommand={command} onNote={() => setSheet('note')} ground={ground} />
 
-        {/* ── THE TWO QUICK TAPS ── */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-          <button
-            type="button"
-            onClick={() => setSheet('trailer')}
-            style={{
-              display: 'grid',
-              justifyItems: 'center',
-              gap: 6,
-              minHeight: 74,
-              padding: '10px 6px',
-              border: `1px solid ${ground.rule}`,
-              background: 'transparent',
-              color: ground.ink,
-              cursor: 'pointer',
-            }}
-          >
-            <TrailerMark size={24} tone={ground.accent} />
-            <span style={{ ...small, color: ground.dim, lineHeight: 1.3, textAlign: 'center' }}>
-              {job?.trailer_reg ? `trailer ${job.trailer_reg}` : t('swap trailer')}
-            </span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setSheet('walk')}
-            style={{
-              display: 'grid',
-              justifyItems: 'center',
-              gap: 6,
-              minHeight: 74,
-              padding: '10px 6px',
-              border: `1px solid ${ground.rule}`,
-              background: 'transparent',
-              color: ground.ink,
-              cursor: 'pointer',
-            }}
-          >
-            <UnitMark size={24} tone={ground.accent} />
-            <span style={{ ...small, color: ground.dim, lineHeight: 1.3, textAlign: 'center' }}>
-              {t('walkaround')}
-            </span>
-          </button>
-        </div>
-
-        {/* ── THE OTHER TWO VIEWS, AND THE SHEET ── */}
+        {/* ── THE ONE DOOR THAT IS NOT ON THE RAIL ──
+            The rail above already carries cab, jobs, invoices and wagons. This screen used to
+            repeat two of them under different names — "the book" for invoices, "the sheet" for
+            jobs — so a man met the same room twice with two names on it, which is how a product
+            starts to feel like two products. The yard is the only one of the three that is not
+            on the rail, so it is the only one left here. */}
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', paddingTop: 2 }}>
-          {[
-            { to: '/roadrunner/yard', label: t('the yard'), Mark: GateMark },
-            { to: '/roadrunner/book', label: t('the book'), Mark: BookMark },
-            { to: '/roadrunner/jobs', label: t('the sheet'), Mark: UnitMark },
-          ].map((door) => (
-            <Link
-              key={door.to}
-              to={door.to}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 6,
-                minHeight: 42,
-                padding: '0 11px',
-                border: `1px solid ${ground.rule}`,
-                color: ground.dim,
-                fontFamily: mono,
-                fontSize: 9.5,
-                letterSpacing: '0.12em',
-                textTransform: 'uppercase',
-                textDecoration: 'none',
-              }}
-            >
-              {door.label}
-            </Link>
-          ))}
+          <Link
+            to="/roadrunner/yard"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              minHeight: 42,
+              padding: '0 11px',
+              border: `1px solid ${ground.rule}`,
+              color: ground.dim,
+              fontFamily: mono,
+              fontSize: 9.5,
+              letterSpacing: '0.12em',
+              textTransform: 'uppercase',
+              textDecoration: 'none',
+            }}
+          >
+            {t('the yard')}
+          </Link>
         </div>
       </div>
 

@@ -42,7 +42,7 @@ export const heardCommand = (text = '') => {
   return hit ? hit.key : '';
 };
 
-export default function SayToCab({ onCommand, ground }) {
+export default function SayToCab({ onCommand, onNote, ground }) {
   const [armed, setArmed] = useState(false);
   const [heard, setHeard] = useState('');
   const [trouble, setTrouble] = useState('');
@@ -164,6 +164,35 @@ export default function SayToCab({ onCommand, ground }) {
           </span>
         </span>
       </button>
+
+      {/* ── AND THE NOTE, FROM THE SAME MOUTH ───────────────────────────────────────
+          There were two microphones on this screen: this one, and a plate above it called Say
+          a note. Two mics doing the same job is the fault, not the feature — a man does not
+          want to work out which of them hears him. The note lives here now, one line under the
+          plate that is already listening, and saying "note" out loud reaches it too. */}
+      {onNote ? (
+        <button
+          type="button"
+          onClick={onNote}
+          style={{
+            width: '100%',
+            minHeight: 40,
+            marginTop: 8,
+            padding: '0 2px',
+            border: 'none',
+            background: 'transparent',
+            color: ground.dim,
+            fontFamily: mono,
+            fontSize: 9.5,
+            letterSpacing: '0.12em',
+            textTransform: 'uppercase',
+            textAlign: 'left',
+            cursor: 'pointer',
+          }}
+        >
+          or write a note — kept on this phone
+        </button>
+      ) : null}
 
       {heard ? (
         <p style={{ fontFamily: mono, fontSize: 10, letterSpacing: '0.05em', color: ground.dim, margin: '9px 0 0', lineHeight: 1.6 }}>
