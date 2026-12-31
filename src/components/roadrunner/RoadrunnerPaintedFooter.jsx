@@ -2,42 +2,39 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
-// ── THE LID IS A LID ────────────────────────────────────────────────────────────
-// Brian, 15 December: "take away the Roadrunner logo at the footer". He is right, and the
-// reason is the one he had already given two turns earlier without meaning to: the bird and
-// the name are standing over the top of the page. Printing them again at the bottom is not a
-// maker's mark, it is the same mark twice on one sheet — and a mark that appears twice stops
-// reading as a signature and starts reading as wallpaper.
+// ── THE LID IS A WORKS PLATE, NOT A POSTER ──────────────────────────────────────
+// Brian, 31 December: "why does our footer feel not us and not coolasfuck?"
 //
-// So the lid carries only the two things a lid carries: who the book belongs to, and who
-// made it. The share went up to the masthead with the horn and the tongue, where a thumb can
-// reach it and where it is one drawn mark among marks instead of a button sitting alone in a
-// band of colour.
+// He was right, and it was not a matter of taste. The lid was a centred stack — links, then the
+// name, then a whisper underneath — with the name still set in the wanted-poster revival. That is
+// the last piece of costume in the product: every title on every page had already been cut back to
+// the works-plate hand, and the one thing a man sees at the foot of every single room was still
+// lettered like a gig poster from a film. A centred stack of three things is a poster's shape; a
+// plate's shape is fields on one line, in the order a machine is read.
+//
+// So the lid is a plate now: the name cut in the same condensed capitals as the rest of the book,
+// a hairline running out of it, the two facts etched small beside it, and the way out on the right
+// where a thumb finds it. Nothing new is claimed. "Made by hand" and "kept on this phone" are the
+// two things that are actually true about this product, and a plate is where a true thing belongs —
+// a machine's own riveted label, not a caption under a picture.
 export default function RoadrunnerPaintedFooter({ card = false }) {
   const { t } = useRoadrunnerLanguage();
 
   return (
     <footer className="rrf-native-footer">
-      <nav className="rrf-footer-links" aria-label={t('about Roadrunner')}>
-        <Link to="/RoadrunnerTerms">{t('terms')}</Link>
-        <Link to="/roadrunner/what-it-costs">{t('your say')}</Link>
-      </nav>
+      <div className="rrf-plate">
+        {/* The signature, cut rather than painted. No bird: the bird stands over the top of the
+            page, and a mark printed twice stops being a signature and becomes wallpaper. */}
+        <span className="rrf-foot-name">{t('Roadrunner')}</span>
+        <span className="rrf-plate-rule" aria-hidden="true" />
+        <span className="rrf-production">{t('made by hand · kept on this phone')}</span>
+
+        <nav className="rrf-footer-links" aria-label={t('about Roadrunner')}>
+          <Link to="/RoadrunnerTerms">{t('terms')}</Link>
+          <Link to="/roadrunner/what-it-costs">{t('your say')}</Link>
+        </nav>
+      </div>
       {card ? <p className="rrf-foot-private">{t('private to the haulier whose book it is')}</p> : null}
-
-      {/* The name, lettered, with no bird beside it. A lid that says nothing at all reads as
-          a page that failed to finish; the bird over the top of the page is the mark, and the
-          name at the foot is the signature. */}
-      <span className="rrf-foot-name rrf-western">{t('Roadrunner')}</span>
-
-      {/* ── THE FOOT SAYS WHAT IS TRUE, NOT WHAT SOUNDS WILD ────────────────────────
-          Brian, 29 December: "how do we become legendary bro for right reasons". The old
-          line here — a cowboy production company — was doing more of the costume work than
-          the typeface ever was, and it was the only claim on the product that was neither
-          checkable nor true. What is true is smaller and better: this was made by hand, and
-          the book stays on the phone it was written on. */}
-      <span className="rrf-production">
-        {t('made by hand · kept on this phone')}
-      </span>
     </footer>
   );
 }
