@@ -18,6 +18,7 @@ import CabSheet from '@/components/roadrunner/cab/CabSheet';
 import BoothGlare from '@/components/roadrunner/cab/BoothGlare';
 import SayToCab from '@/components/roadrunner/cab/SayToCab';
 import RunTruth from '@/components/roadrunner/cab/RunTruth';
+import NeedsYou from '@/components/roadrunner/needs/NeedsYou';
 import MarkChooser from '@/components/roadrunner/marks/MarkChooser';
 import { markOf } from '@/components/roadrunner/marks/markSet';
 import PodCapture from '@/components/roadrunner/PodCapture';
@@ -244,6 +245,13 @@ export default function RoadrunnerCab() {
       <div style={{ padding: '12px 12px calc(30px + env(safe-area-inset-bottom))', display: 'grid', gap: 12 }}>
         {/* ── WHERE HE STANDS, IN ONE SENTENCE, BEFORE ANYTHING ELSE ── */}
         <RunTruth job={job} ground={ground} />
+
+        {/* ── WHAT IS ABOUT TO COST HIM SOMETHING ──────────────────────────────
+            Nothing in this book used to chase anything: a licence three days from going, a POD
+            still on the phone, money past its date — all of it sat in rooms he had to remember
+            to walk into. This is the worst three, off the same records, on the screen he opens
+            first, and silent when there is nothing to say. */}
+        <NeedsYou ground={ground} />
 
         {/* ── THE RUN THAT IS ON THE ROAD ── */}
         <div style={{ border: `1px solid ${ground.rule}`, background: ground.panel, padding: '12px 13px' }}>
