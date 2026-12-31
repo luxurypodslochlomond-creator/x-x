@@ -21,15 +21,23 @@ import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguag
 export default function CabDoors({ ground, job, running, wait, quiet, onPaper, onClock, onTrailer, onWalk }) {
   const { t } = useRoadrunnerLanguage();
 
+  // ── THE TILE SAYS THE STATE, THE BUTTON SAYS THE ACTION ───────────────────────
+  // Brian, 31 December: "does add a run make sense to you bro?" It did not, and the reason is
+  // that the phrase was doing two jobs. "add a run" is a thing you DO, and it is the amber
+  // button directly above this square, and it is the title of the sheet it opens. Under three
+  // tiles it read as three more ways to add a run, so a man with an empty book saw the same
+  // instruction four times and none of them told him why the clock would not start.
+  // "first" makes it a condition rather than a verb: the tile is not the action, it is what the
+  // action needs. Nothing else changes — tapping still opens the same run form.
   const doors = [
-    { key: 'paper', Mark: CameraMark, label: t('snap a paper'), detail: job ? '' : t('add a run'), onPress: onPaper, lit: false },
+    { key: 'paper', Mark: CameraMark, label: t('snap a paper'), detail: job ? '' : t('add a run first'), onPress: onPaper, lit: false },
     {
       key: 'clock',
       Mark: ClockMark,
       label: running ? t('off the clock') : t('bay / hold clock'),
       // The time already running is the one figure worth having on the tile itself: it is the
       // thing he is owed for, and he should not have to open anything to see it moving.
-      detail: running ? wait : job ? '' : t('add a run'),
+      detail: running ? wait : job ? '' : t('add a run first'),
       onPress: onClock,
       lit: Boolean(running),
     },
@@ -37,7 +45,7 @@ export default function CabDoors({ ground, job, running, wait, quiet, onPaper, o
       key: 'trailer',
       Mark: TrailerMark,
       label: t('swap trailer'),
-      detail: job?.trailer_reg ? `trailer ${job.trailer_reg}` : job ? '' : t('add a run'),
+      detail: job?.trailer_reg ? `trailer ${job.trailer_reg}` : job ? '' : t('add a run first'),
       onPress: onTrailer,
       lit: false,
     },

@@ -31,7 +31,7 @@ export default function RoadrunnerPaintedFooter({ card = false }) {
 
         <nav className="rrf-footer-links" aria-label={t('about Roadrunner')}>
           <Link to="/RoadrunnerTerms">{t('terms')}</Link>
-          <Link to="/roadrunner/what-it-costs">{t('your say')}</Link>
+          <Link to="/roadrunner/your-say">{t('your say')}</Link>
           {/* ── THE ROOM THAT HAD NO DOOR AT ALL ──────────────────────────────────
               Found on review, 31 December: /roadrunner/yard and /yard were in the router and
               nothing in the whole product linked to either. A keeper could only reach his own

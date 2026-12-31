@@ -54,7 +54,7 @@ export default function SheetIndex({ open, onClose, current }) {
         <div className="rr-index-foot">
           <Link to="/roadrunner" onClick={onClose}>{t('the yard')}</Link>
           <Link to="/RoadrunnerTerms" onClick={onClose}>{t('terms')}</Link>
-          <Link to="/roadrunner/what-it-costs" onClick={onClose}>{t('your say')}</Link>
+          <Link to="/roadrunner/your-say" onClick={onClose}>{t('your say')}</Link>
         </div>
       </div>
     </div>

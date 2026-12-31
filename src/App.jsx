@@ -923,7 +923,15 @@ const AuthenticatedApp = () => {
           The old address stays alive, because it is in links already saved and printed. */}
       <Route path="/roadrunner/book" element={<RoadrunnerShell current="book"><AdminRoadrunnerInvoicesPage /></RoadrunnerShell>} />
       <Route path="/roadrunner" element={<RoadrunnerShell current="front"><RoadrunnerFrontPage /></RoadrunnerShell>} />
-      <Route path="/roadrunner/what-it-costs" element={<RoadrunnerShell current="word"><RoadrunnerWordPage /></RoadrunnerShell>} />
+      {/* ── ONE NAME FOR THE ROOM, IN THE ADDRESS TOO ────────────────────────────
+          The page calls itself "your say" in its own heading, and the foot and the sheet
+          both call it that. The address said what-it-costs, so the one room of the book
+          with two names had them in the two places a man is most likely to meet both: the
+          link he taps and the bar above the page. /your-say now, because it is the word on
+          the door; what-it-costs keeps working, because it is in links already sent and in
+          a keeper's own note on the cases page. */}
+      <Route path="/roadrunner/your-say" element={<RoadrunnerShell current="word"><RoadrunnerWordPage /></RoadrunnerShell>} />
+      <Route path="/roadrunner/what-it-costs" element={<Navigate to="/roadrunner/your-say" replace />} />
       {/* ── THE SHEET, IN THE BOOK'S OWN ROOM ────────────────────────────────────
           James's jobs are written before they are priced, so the sheet is a second room of the
           book rather than a sixth door on the rail: it wears the book's dark cab and lights

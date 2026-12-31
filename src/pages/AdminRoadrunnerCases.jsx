@@ -67,7 +67,7 @@ export default function AdminRoadrunnerCases() {
               {t('nothing has come in yet')}
             </div>
             <p style={{ margin: '9px 0 0', fontSize: narrow ? 13.5 : 14, lineHeight: 1.68, color: 'rgba(18,19,15,0.76)', maxWidth: '48ch' }}>
-              {t('A driver sends a case in from his own phone, on the page at /roadrunner/what-it-costs. The moment one arrives it lands here, with the book’s reading of it beside his words.')}
+              {t('A driver sends a case in from his own phone, on the page at /roadrunner/your-say. The moment one arrives it lands here, with the book’s reading of it beside his words.')}
             </p>
           </div>
         ) : (
