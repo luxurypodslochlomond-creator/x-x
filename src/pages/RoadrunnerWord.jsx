@@ -10,6 +10,9 @@ export default function RoadrunnerWord() {
   const { t } = useRoadrunnerLanguage();
   const [sent, setSent] = useState(false);
   const [waiting, setWaiting] = useState(0);
+  // Whether he has asked for the long page. Off by default: a form nobody asked for is the
+  // first thing a driver closes.
+  const [write, setWrite] = useState(false);
 
   // ── ANYTHING STILL WAITING GOES THE MOMENT THE PAGE OPENS ──────────────────
   // A case handed in at a barrier with no signal sits in the outbox until something tries
@@ -44,15 +47,28 @@ export default function RoadrunnerWord() {
           answer. So the conversation is the front door, and the page in full stays underneath
           it for a man with a morning and a grievance. */}
       <SayConversation />
-      <h2 className="rrf-word-ask">{t('or write the page in full')}</h2>
+      {/* ── THE PAGE IN FULL IS BEHIND ONE TAP, NOT UNDER HIS NOSE ────────────────
+          Brian, 31 December: "why lots of form with lots of input... drivers don't like
+          technology that's old". He was looking at seven labelled boxes sitting under the
+          conversation, which turns a page that answers a man into a page that interviews him.
+          The conversation above is the way in for anybody in a hurry; the full page is for the
+          man with a morning and a grievance, so it waits behind a word rather than greeting
+          everyone. Nothing about the page itself has changed. */}
       {sent ? (
         <div className="rrf-word-kept" role="status">
           <h2>{t('That is in. Thank you.')}</h2>
           <p>{t('It is read, not counted. If you left an address you will hear back from a person, not a machine.')}</p>
           <button type="button" className="rrf-word-again" onClick={() => setSent(false)}>{t('Write another')}</button>
         </div>
+      ) : write ? (
+        <>
+          <h2 className="rrf-word-ask">{t('the page in full')}</h2>
+          <WordForm onSent={() => setSent(true)} />
+        </>
       ) : (
-        <WordForm onSent={() => setSent(true)} />
+        <button type="button" className="rrf-word-again" onClick={() => setWrite(true)}>
+          {t('or write the page out in full')}
+        </button>
       )}
     </main>
   );

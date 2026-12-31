@@ -16,7 +16,7 @@ export default function SayToCab({ onCommand, onNote, ground, suspended = false 
   return <section className="rr-cab-voice" style={{ ...groundVars(ground), background: ground.panel }}>
     <button type="button" className="rr-cab-voice-command" onClick={toggle} disabled={!supported || suspended} aria-pressed={active}>
       <MicMark size={24} tone="currentColor" />
-      {t(status === 'starting' ? 'starting microphone…' : status === 'listening' ? 'listening — tap to stop' : 'ask the cab')}
+      {t(status === 'starting' ? 'starting microphone…' : status === 'listening' ? 'listening — tap to stop' : 'say it')}
     </button>
 
     {/* ── THE ANSWER, AT THE SIZE OF AN ANSWER ────────────────────────────────

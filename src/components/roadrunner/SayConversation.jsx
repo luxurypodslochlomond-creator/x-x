@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { base44 } from '@/api/base44Client';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 import { INTEL, OPENERS, SAY_CLOSE, holdLine, readIt } from '@/components/roadrunner/roadrunnerIntel';
+import { matchIntel } from '@/components/roadrunner/readWithModel';
 import { savePod, shrinkPhoto } from '@/components/roadrunner/podStore';
 import { flushCases, isSent, keepCase } from '@/components/roadrunner/caseOutbox';
 import { CameraMark, GateMark, LockMark, PercentMark } from '@/components/roadrunner/RoadrunnerMarks';
@@ -31,12 +32,43 @@ export default function SayConversation() {
   const [sent, setSent] = useState(false);
   const [error, setError] = useState('');
   const shots = useRef(null);
+  const [reading, setReading] = useState(false);
+  // True when the answer on screen came from the machine placing his words against the book's
+  // own table, rather than from the table recognising them by itself. Shown, because a reader
+  // is owed the difference between what a person wrote and what a machine pointed at.
+  const [placedByMachine, setPlacedByMachine] = useState(false);
+
+  // ── WHEN THE BOOK DOES NOT KNOW THE WORDS ──────────────────────────────────
+  // The table matches on words, so a man who says it his own way gets the generic page — the
+  // one answer that helps nobody. This asks the model to place his sentence against the book's
+  // own answers, and it is a press rather than a thing that happens by itself, because it is
+  // the only moment on this page where his words leave the phone. What comes back is one of the
+  // book's answers, written by a person; the machine only points at it.
+  const readProperly = async () => {
+    setReading(true);
+    setError('');
+    try {
+      const key = await matchIntel(text, INTEL);
+      const entry = INTEL.find((item) => item.key === key);
+      if (entry) {
+        setAnswer({ ...entry, placed: true });
+        setPlacedByMachine(true);
+      } else {
+        setError(t('Even read properly, the book cannot place this one. Send it in — a person will read it, and that is the honest answer.'));
+      }
+    } catch {
+      setError(t('That could not be read just now. It can still be sent in.'));
+    } finally {
+      setReading(false);
+    }
+  };
 
   const ask = (value) => {
     const words = String(value ?? text).trim();
     if (!words) return;
     setText(words);
     setAnswer(readIt(words));
+    setPlacedByMachine(false);
     setSent(false);
     setError('');
   };
@@ -46,6 +78,7 @@ export default function SayConversation() {
     if (!entry) return;
     setText('');
     setAnswer(readIt(entry.words.join(' ')));
+    setPlacedByMachine(false);
     setSent(false);
     setError('');
   };
@@ -129,6 +162,22 @@ export default function SayConversation() {
         <div className="rrf-say-answer" role="status">
           <span className="rrf-say-scope">{t(answer.scope)}</span>
           <h3 className="rrf-say-title">{t(answer.title)}</h3>
+
+          {placedByMachine ? (
+            <p className="rrf-say-close">{t('the machine placed your words against the yard’s own answers — the answer is still the yard’s, not the machine’s')}</p>
+          ) : null}
+
+          {/* ── THE ONE PLACE THE BOOK ADMITS IT DOES NOT KNOW ─────────────────────
+              A generic page is worse than no page, so it says so out loud and offers the one
+              press that might place it — and says exactly what that press sends. */}
+          {!answer.placed ? (
+            <div style={{ margin: '0 0 14px' }}>
+              <button type="button" className="rrf-say-opener" onClick={readProperly} disabled={reading || !text.trim()}>
+                {reading ? t('reading it…') : t('have it read properly')}
+              </button>
+              <p className="rrf-say-close">{t('this one sends your words up to be read — not the pictures, and nothing else')}</p>
+            </div>
+          ) : null}
 
           <div className="rrf-say-turn rrf-say-book rrf-say-inside">
             <span className="rrf-say-who"><GateMark size={17} tone="currentColor" />{t('at the slot')}</span>

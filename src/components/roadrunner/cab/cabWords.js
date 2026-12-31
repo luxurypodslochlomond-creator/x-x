@@ -26,7 +26,7 @@ const cabWords = [
   'There is no hold clock running.', 'Hold clock started.', 'Hold clock stopped.',
   'Loaded recorded.', 'Border cleared recorded.', 'Voice notes opened.', 'POD screen opened.',
   'Add a run to continue with that command.',
-  'ask the cab', 'ask it anything — what’s the score, what’s due, what’s blocking, how long',
+  'say it', 'ask it anything — what’s the score, what’s due, what’s blocking, how long',
   'answers spoken aloud', 'answers silent',
   'use while parked. it answers from your own book — nothing is sent anywhere.',
   'the road', 'the paper', 'no dates yet', 'nothing owed',
