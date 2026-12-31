@@ -13,10 +13,22 @@ import '@/components/roadrunner/roadrunner-truths.css';
    reason to trust the thing printing your invoice.
 
    So the yard carries a different set of figures — the ones that are true because of
-   what the book refuses to do rather than because of what it has done. Nothing is sent
-   off the handset. Nothing is guessed. A rate that moved keeps its old self, in the
-   open. The papers travel with the work. And there is no column anywhere for a driver
-   to be ranked in, because a book that ranks men teaches them to lie to it.
+   what the book refuses to do rather than because of what it has done. Nothing leaves
+   the handset unless a man asks it to. Nothing is guessed. A rate that moved keeps its
+   old self, in the open. The papers travel with the work. And there is no column
+   anywhere for a driver to be ranked in, because a book that ranks men teaches them to
+   lie to it.
+
+   ── AND THE ONE FIGURE THAT WAS NOT TRUE ──────────────────────────────────────
+   This plate said "0 things sent off this handset", with a note underneath claiming no
+   server of any kind. That was true when the book was only a book, and it stopped being
+   true the day a man could photograph a paper: a certificate or a docket goes to private
+   storage to be read, a POD goes to the yard when he presses send, and asking the book a
+   question sends a summary of it to a model. Three things, all of them his decision, and
+   the plate was calling all three nought.
+   A record that keeps one comfortable lie on its front page has no standing to be trusted
+   about the rest, so the nought is now the thing that really is nought — what leaves
+   without him asking — and the note says exactly when a paper travels.
 
    Two of these are absolutes and are always shown, because they are true on the first
    day and on the thousandth. The rest are counted from the book itself and simply do
@@ -51,8 +63,8 @@ export default function RoadrunnerTruths() {
   const figures = [
     {
       figure: '0',
-      label: t('things sent off this handset'),
-      note: t('No account, no server, no tracker. The book is here or it is nowhere.'),
+      label: t('things sent without you asking'),
+      note: t('No account, no tracker, nothing running in the background. A paper is read only when you photograph it, and a POD leaves only when you send it.'),
     },
     held?.kept
       ? {

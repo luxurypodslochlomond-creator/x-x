@@ -6,6 +6,7 @@ import SignButton from '@/components/roadrunner/SignButton';
 import SayIt from '@/components/roadrunner/say/SayIt';
 import VehicleLamp from '@/components/roadrunner/trucks/VehicleLamp';
 import ShiftCheck from '@/components/roadrunner/trucks/ShiftCheck';
+import ReadTheCertificate from '@/components/roadrunner/trucks/ReadTheCertificate';
 import Defects from '@/components/roadrunner/trucks/Defects';
 import { reopenDefect, signOffDefect } from '@/components/roadrunner/trucks/defects';
 import { UnitMark, TrailerMark } from '@/components/roadrunner/RoadrunnerMarks';
@@ -614,6 +615,13 @@ export default function VehicleSheet({ vehicle, vehicles = [], drivers = [], onS
           </p>
         </div>
       )}
+
+      {/* ── AND THE OTHER WAY IN: THE PAPER ITSELF ──────────────────────────────
+          Typing a date off a certificate is a form, and a man with the certificate in one
+          hand and the phone in the other is the man a form wastes. The certificate goes on
+          the glass and the dates printed on it come back to be said yes to — read by the
+          machine, decided by him, and landed as ordinary lines he can change like any other. */}
+      <ReadTheCertificate lines={draft.lines || []} onPut={(next) => push({ ...draft, lines: next })} />
 
       {/* ── TAKING A WAGON OFF THE BOOK ── */}
       <div style={{ marginTop: 28, paddingTop: 14, borderTop: '1px solid rgba(18,19,15,0.10)' }}>

@@ -466,5 +466,21 @@ const words = [
   'Kept once a day, on this phone. Clearing the browser clears it. The file you take off is the only one that survives a lost phone.',
   'No tracking, no account. Nothing to sign up to.',
   'made in Scotland · kept on this device',
+  // ── THE CERTIFICATE READER ON A WAGON'S OWN PAGE ──────────────────────────
+  'or let the paper fill itself in',
+  'photograph the mot, the tacho certificate, the insurance schedule. the dates printed on it come back here and you say yes to them.',
+  'a photo of it',
+  'reading the paper…',
+  'no date could be read off that paper. try the whole page, flatter, in better light.',
+  'that paper could not be read. try again, flatter and in better light.',
+  'read off the paper',
+  'not this one',
+  'put this date on the wagon',
+  'put these dates on the wagon',
+  'on the wagon. change any date you like — they are lines, not locks.',
+  'it reads the paper and nothing else. no interval is worked out and no next date is guessed — the picture is read and not kept.',
+  // ── THE ONE FIGURE THAT HAD TO STOP BEING A COMFORTABLE NOUGHT ─────────────
+  'things sent without you asking',
+  'No account, no tracker, nothing running in the background. A paper is read only when you photograph it, and a POD leaves only when you send it.',
 ];
 export default words;
