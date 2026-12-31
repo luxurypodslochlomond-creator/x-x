@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { condensed } from '@/components/roadrunner/roadrunnerUi';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
 
@@ -13,6 +14,10 @@ import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguag
 // and it is the same fact the office will read in the morning. When nothing is owed it says so
 // and gets out of the way, which is the reward: a quiet line is the good outcome, and a man
 // learns that in one shift without being told.
+//
+// And the line is the door to the reading of the whole book. "Needs you" came off the rail when
+// the rail was cut to four, and this is where it lives now: the sentence says where he stands,
+// and tapping it opens everything the book can see. One line, one door.
 export const truthOf = (job) => {
   if (!job) return '';
   if (!job.pod_returned) return 'the pod is the only thing left on this run.';
@@ -26,7 +31,17 @@ export default function RunTruth({ job, ground }) {
   const owed = !job.pod_returned || !job.invoice_paid;
 
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 9, padding: '0 2px' }}>
+    <Link
+      to="/roadrunner/digestion"
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: 9,
+        padding: '0 2px',
+        textDecoration: 'none',
+        color: 'inherit',
+      }}
+    >
       <span
         aria-hidden="true"
         style={{
@@ -49,6 +64,6 @@ export default function RunTruth({ job, ground }) {
       >
         {t(truthOf(job))}
       </span>
-    </div>
+    </Link>
   );
 }

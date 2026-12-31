@@ -18,7 +18,13 @@ export default function RoadrunnerNavigation({ current }) {
   const narrow = useNarrow(760);
   const placement = narrow ? 'mobile' : 'desktop';
   const scores = useNavSignal(pathname);
-  const here = YARD_DOORS.findIndex((door) => current ? current === door.key : pathname === door.to);
+  // A room that lives inside a door lights that door, so a man in the archive can still see
+  // where he is: the papers are behind the invoices, and the rail says so.
+  const here = YARD_DOORS.findIndex((door) =>
+    current
+      ? current === door.key || (door.also || []).includes(current)
+      : pathname === door.to || (door.also || []).some((path) => pathname === path),
+  );
 
   return (
     <nav className={`rrf-yard-rail rrf-navigation-${placement}`} aria-label={t('Roadrunner navigation')}>
