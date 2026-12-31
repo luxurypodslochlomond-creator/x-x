@@ -41,7 +41,9 @@ export default function AdminRoadrunnerCases() {
 
   return (
     <div style={{ padding: narrow ? '16px 14px 40px' : '26px 18px 34px', color: RR.ink }}>
-      <div style={{ maxWidth: 900, margin: '0 auto' }}>
+      {/* The sheet's own page, like every other room: 900 was a fourth width invented by one
+          keeper's screen. These are letters to read, so they are read at the sheet's measure. */}
+      <div style={{ maxWidth: 'var(--rr-page)', margin: '0 auto' }}>
         <RoadrunnerPageHead
           tone="paper"
           Mark={ArchiveMark}

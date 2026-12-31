@@ -294,7 +294,16 @@ export default function RoadrunnerYard() {
 
   return (
     <div style={{ background: YARD.slate, minHeight: '100dvh', color: YARD.ink }}>
-      <div style={{ margin: '0 auto', width: '100%', maxWidth: 820, padding: '22px 16px 64px' }}>
+      {/* ── THE SAME PAGE AS EVERY OTHER ROOM ────────────────────────────────────
+          This was maxWidth 820 with its own 22/16/64 padding: the third page width in a
+          product that has exactly two, declared in roadrunner-sheet.css, with a comment
+          saying nothing else gets to invent a number because a room that invents its own
+          width is a room that looks like a different website. The yard was the one room
+          doing it, so on a desk the board came up 60px wider than the sheet beside it and
+          on a phone it sat 2px further down and 36px further off the bottom. It wears the
+          shared page now — the sheet's own width and the sheet's own gutters, at both
+          sizes — and nothing inside it moved. */}
+      <div className="rr-sheet-inner" style={{ width: '100%' }}>
         <p style={label}>Roadrunner 19</p>
         {/* A div and not an h1: the record's global rule sets every h1 in the record's own
             grotesque with !important, and a works plate has to be able to say its own name.
