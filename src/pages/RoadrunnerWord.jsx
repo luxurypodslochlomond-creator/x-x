@@ -27,14 +27,23 @@ export default function RoadrunnerWord() {
 
   return (
     <main className="rrf-word">
+      {/* ── FIFTY WORDS BEFORE ANYTHING HAPPENS ─────────────────────────────────────
+          Brian, 31 December: "why feel like lots on page and buttons etc all off". He was
+          standing on this page, and the cause was arithmetic again: a standfirst about drivers,
+          owners and traffic offices, then a second paragraph explaining the account, the name,
+          the publishing and the reply — fifty words of preamble, in the same flat voice as
+          everything else, before he could do a single thing.
+
+          The promise itself is worth keeping, so it is kept, in the shortest form that is still
+          exactly true. The question stays because it is the only line here doing any work. */}
       <RoadrunnerPageHead
         tone="paper"
         Mark={MicMark}
         title="your say"
-        standfirst="Driver, owner, traffic office — anyone in it who can speak. What does the job actually cost you?"
+        standfirst="What does the job actually cost you?"
       />
       <p className="rrf-word-said">
-        {t('No account, no name if you would rather not. Nothing here is published: it comes to us, it gets read, and if you leave an address we answer you.')}
+        {t('No account. Nothing here is published. Leave an address and a person answers.')}
       </p>
       {waiting > 0 ? (
         <p className="rrf-word-said" role="status">

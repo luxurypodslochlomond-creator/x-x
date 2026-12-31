@@ -78,11 +78,24 @@ export default function SayConversation() {
     setError('');
   };
 
+  // ── A TAPPED DOOR WENT NOWHERE, AND THIS IS WHY ──────────────────────────────
+  // Brian, 31 December: "why in your say when click symbols go nowhere be?" He was right and it
+  // was two faults stacked:
+  //
+  //   1. This emptied the text box. "Send the case in" begins by checking there are words to
+  //      send, so it returned silently — no case, no message, no sign that anything had been
+  //      pressed. A button that does nothing and says nothing is the worst control there is.
+  //   2. The answer was worked out again by matching the door's trigger words against the table,
+  //      instead of being the door he actually hit. Tap "the tunnel" and you could be handed the
+  //      answer for a gate, because "tunnel" also appears in the gate's words.
+  //
+  // So the door now puts its own question in the box — the words he would have said — and the
+  // answer is the door's own answer, not a re-reading of it. Press send and the case goes.
   const openWith = (key) => {
     const entry = INTEL.find((item) => item.key === key);
     if (!entry) return;
-    setText('');
-    setAnswer(readIt(entry.words.join(' ')));
+    setText(entry.ask);
+    setAnswer({ ...entry, placed: true });
     setPlacedByMachine(false);
     setSent(false);
     setError('');
@@ -124,7 +137,12 @@ export default function SayConversation() {
   // the phone first, and only marked sent when a record id comes back. If it cannot go, it is
   // still here, and it goes by itself next time the page opens.
   const sendIt = async () => {
-    if (!answer || !text.trim()) return;
+    if (!answer) return;
+    // Never a silent return: if there is nothing to send, say so on the page.
+    if (!text.trim()) {
+      setError(t('Put it in your own words first — one line is enough.'));
+      return;
+    }
     setSending(true);
     setError('');
     const intel = [
