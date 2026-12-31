@@ -123,6 +123,7 @@ export default function RoadrunnerCab() {
   };
 
   const toggleTick = (key) => {
+    if (!job?.id) return setSheet('nojob');
     // Tipped is the POD: the paper arriving is the tick, so it opens the shutter rather than
     // quietly setting a box nobody has a photograph behind.
     if (key === 'tipped') {
@@ -133,8 +134,12 @@ export default function RoadrunnerCab() {
     save(tickPatch(key, !wasOn));
   };
 
-  const startWait = (kind) =>
-    save({ waits: [...(job?.waits || []), { kind, from: new Date().toISOString(), to: null }] });
+  const startWait = (kind) => {
+    // With no run there is nothing to hang a clock on, so this goes to the one sheet that can
+    // put that right rather than to a red line under the tiles telling him off.
+    if (!job?.id) return setSheet('nojob');
+    return save({ waits: [...(job?.waits || []), { kind, from: new Date().toISOString(), to: null }] });
+  };
 
   const stopWait = () => {
     const at = new Date().toISOString();
@@ -341,18 +346,23 @@ export default function RoadrunnerCab() {
             They were three plates and a pair of buttons spread down the screen, and the two
             most physical acts — swapping a trailer, walking round a wagon — sat below all of
             it. One square, directly under the run, and the long tail goes underneath. */}
-        {job ? (
-          <CabDoors
-            ground={ground}
-            job={job}
-            running={Boolean(running)}
-            wait={running ? `${waitWords(minutesOf(running, now))} · ${clockOf(running.from)}` : ''}
-            onPaper={() => setSheet('paper')}
-            onClock={() => (running ? stopWait() : startWait('bay'))}
-            onTrailer={() => setSheet('trailer')}
-            onWalk={() => setSheet('walk')}
-          />
-        ) : null}
+        {/* ── THE PANEL IS ALWAYS THERE, EVEN WHEN THERE IS NOTHING ON IT ────────
+            Hiding it on an empty cab was the wrong answer and Brian said so within the
+            minute: "it looks bare now". An instrument with its switches taken out does not
+            read as calm, it reads as broken. The square stays; with no run it simply steps
+            back — dim ink, faint marks — and a tap lands on the one sheet that says how to
+            put a run on the road, which is a way forward rather than a telling-off. */}
+        <CabDoors
+          ground={ground}
+          job={job}
+          running={Boolean(running)}
+          quiet={!job}
+          wait={running ? `${waitWords(minutesOf(running, now))} · ${clockOf(running.from)}` : ''}
+          onPaper={() => setSheet(job?.id ? 'paper' : 'nojob')}
+          onClock={() => (running ? stopWait() : startWait('bay'))}
+          onTrailer={() => setSheet('trailer')}
+          onWalk={() => setSheet('walk')}
+        />
 
         {/* ── WHICH KIND OF HOLD IT IS ──
             A hold at a fence is not a hold on a bay, and the book has to know which before it

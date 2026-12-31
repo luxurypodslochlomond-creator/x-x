@@ -18,7 +18,7 @@ import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguag
 // What is left below the square is the long tail — which kind of hold it is, and the voice —
 // because those are the two that want explaining, and explaining belongs under the instruments,
 // never above them.
-export default function CabDoors({ ground, job, running, wait, onPaper, onClock, onTrailer, onWalk }) {
+export default function CabDoors({ ground, job, running, wait, quiet, onPaper, onClock, onTrailer, onWalk }) {
   const { t } = useRoadrunnerLanguage();
 
   const doors = [
@@ -60,11 +60,11 @@ export default function CabDoors({ ground, job, running, wait, onPaper, onClock,
             padding: '12px 7px',
             border: `1px solid ${lit ? ground.accent : ground.rule}`,
             background: lit ? ground.panel : 'transparent',
-            color: ground.ink,
+            color: quiet ? ground.dim : ground.ink,
             cursor: 'pointer',
           }}
         >
-          <Mark size={25} tone={ground.accent} />
+          <Mark size={25} tone={quiet ? ground.faint : ground.accent} />
           <span
             style={{
               fontFamily: condensed,

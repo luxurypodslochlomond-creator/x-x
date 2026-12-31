@@ -10,8 +10,13 @@
   /* Exposed freight marks on one ruled route, not six boxes or a hidden index. */
   .rrf-navigation-mobile {
     display: grid;
-    /* Seven doors now: the cab, the sheet, the book, the papers, the wagons, the hours, next. */
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+    /* ── FOUR DOORS, FOUR COLUMNS ────────────────────────────────────────────────
+       This still said seven after the rail was cut from seven doors to four, and it was the
+       whole of the "out of balance" Brian saw on 31 December: four doors squeezed into the
+       left-hand four of seven columns, three columns standing empty beside them, and the
+       ruled line running on past the last door into nothing. Counted here, beside the doors
+       themselves, so the two can never drift apart again. */
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0;
     position: relative;
     margin: .2rem .75rem .4rem;
@@ -26,7 +31,7 @@
   .rrf-navigation-mobile::before {
     content: '';
     position: absolute;
-    inset-inline: 7.143%;
+    inset-inline: 12.5%;
     top: 23px;
     height: 1px;
     background: rgb(var(--record-ink) / .24);
