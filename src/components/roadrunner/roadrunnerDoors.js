@@ -1,4 +1,4 @@
-import { BookMark, LoadMark, UnitMark, RoadMark } from '@/components/roadrunner/RoadrunnerMarks';
+import { BookMark, CabMark, LoadMark, UnitMark } from '@/components/roadrunner/RoadrunnerMarks';
 
 // ── FOUR DOORS, AND THE REST INSIDE THEM ──────────────────────────────────────
 // Brian, 31 December: "it feels bloated to me bro and not smooth as fuck... doesn't feel like
@@ -24,7 +24,9 @@ import { BookMark, LoadMark, UnitMark, RoadMark } from '@/components/roadrunner/
 // The order is the day: what is on, what is owed, what is paid, what carries it.
 export const YARD_DOORS = [
   // The run on the road — the screen a man is holding when he is working.
-  { key: 'cab', label: 'cab', gloss: 'the run on the road', to: '/roadrunner/cab', Mark: RoadMark },
+  // Its mark is the wheel, not the road: a road is what the wagon is on, and this door is where
+  // the man sits. Brian asked the question on 31 December and was right to.
+  { key: 'cab', label: 'cab', gloss: 'the run on the road', to: '/roadrunner/cab', Mark: CabMark },
   // The sheet: everything he has taken in, written before it is ever priced.
   { key: 'jobs', label: 'jobs', gloss: 'all your jobs', to: '/roadrunner/jobs', Mark: LoadMark },
   // The money. The papers sit behind this door because they are what the money rests on.

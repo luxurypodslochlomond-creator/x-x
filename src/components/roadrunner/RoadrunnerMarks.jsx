@@ -71,6 +71,26 @@ export function UnitMark({ size = 18, tone = '#FFB020' }) {
   );
 }
 
+// ── THE CAB IS THE WHEEL, NOT THE ROAD ───────────────────────────────────────
+// Brian, 31 December: "why cab icon in nav a road?" Because it was one, and he was right to
+// stop at it. A road is what the wagon is on; it is not where the man is. The cab is the one
+// place in the whole product he actually sits, so its mark is the thing his hands are on: a
+// wheel, cut as a filled ring with three spokes and the hub knocked out of the middle.
+//
+// It is also the honest answer to "will transport people be put off". A cowboy does not want a
+// tidy cloud or a smiling lorry — he wants to recognise the thing he is holding. Nobody in this
+// trade has ever failed to read a steering wheel at a glance, in the dark, through a windscreen.
+export function CabMark({ size = 18, tone = '#FFB020' }) {
+  return (
+    <Mark size={size} tone={tone}>
+      <path fillRule="evenodd" d="M12 1.9a10.1 10.1 0 1 0 0 20.2 10.1 10.1 0 0 0 0-20.2zm0 3.4a6.7 6.7 0 1 1 0 13.4 6.7 6.7 0 0 1 0-13.4z" />
+      <path d="M5.4 10.9h13.2v2.2H5.4z" />
+      <path d="M10.9 12h2.2v9.1h-2.2z" />
+      <circle cx="12" cy="12" r="2.9" />
+    </Mark>
+  );
+}
+
 // The tachograph disc. A ring, and a lollipop needle inside the hole — the one mark here
 // that could only belong to this product, because it is the thing that ends a driver's day.
 export function PlateMark({ size = 18, tone = '#FFB020' }) {
@@ -100,10 +120,18 @@ export function PaperMark({ size = 18, tone = '#FFB020' }) {
   );
 }
 
+// ── A ROAD THAT FORKS, BECAUSE THIS ONE WAS THE SAME DRAWING TWICE ───────────
+// This function and WayMark were the identical path, character for character — so the cab door
+// and the way home wore the same picture, and Europe and home were two tiles with one image
+// between them. Found on 31 December by reading them side by side.
+//
+// A fork is the honest mark for the crossing: two ways out of one road, which is the only
+// decision a driver actually makes at a port. It is also unmistakably not the straight-on road,
+// even at twenty-six pixels, which is the size these are actually read at.
 export function RoadMark({ size = 18, tone = '#FFB020' }) {
   return (
     <Mark size={size} tone={tone}>
-      <path fillRule="evenodd" d="M9.3 2.6h5.4l4.3 18.8H5zM11.35 5.4h1.3v2.7h-1.3zM11.35 9.9h1.3v2.7h-1.3zM11.35 14.4h1.3v2.7h-1.3z" />
+      <path d="M9.6 22 2.4 3h5.4l4.2 10L16.2 3h5.4L14.4 22z" />
     </Mark>
   );
 }
