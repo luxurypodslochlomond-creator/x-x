@@ -11,8 +11,17 @@ import { condensed, mono } from '@/components/roadrunner/roadrunnerUi';
 // right-hand line says what pressing it will actually do — the one thing a man in a hurry has
 // no time to work out. Nothing here is decoration: every part of it is either a thing to hit or
 // a thing to read.
-export default function CabAction({ Mark, label, detail, onPress, ground, tone, busy }) {
-  const ink = tone || ground.ink;
+// ── AND WHEN THERE IS NO RUN, IT STOPS SHOUTING ────────────────────────────────
+// Brian, 31 December, looking at an empty cab on his phone: "it doesn't really feel useful
+// to me and clunky still." He was right, and the cause was arithmetic again: five plates of
+// exactly the same size and weight were stacked down the screen, so nothing led. A man had
+// to read all five to find the one that mattered, which is the opposite of a cab.
+//
+// So a plate can be quiet. Quiet does not mean hidden or disabled — it is the same button,
+// the same tap, the same words — it simply steps back while there is nothing to attach it to,
+// and lets the one instruction on the screen be the one thing that looks like an instruction.
+export default function CabAction({ Mark, label, detail, onPress, ground, tone, busy, quiet }) {
+  const ink = quiet && !tone ? ground.dim : tone || ground.ink;
   return (
     <button
       type="button"
@@ -24,11 +33,11 @@ export default function CabAction({ Mark, label, detail, onPress, ground, tone, 
         alignItems: 'center',
         gap: 13,
         width: '100%',
-        minHeight: 68,
-        padding: '10px 15px',
-        border: `1px solid ${tone || ground.rule}`,
+        minHeight: quiet ? 50 : 68,
+        padding: quiet ? '8px 2px' : '10px 15px',
+        border: `1px solid ${tone || (quiet ? 'transparent' : ground.rule)}`,
         borderRadius: 0,
-        background: ground.panel,
+        background: quiet ? 'transparent' : ground.panel,
         color: ink,
         textAlign: 'left',
         cursor: 'pointer',
@@ -36,14 +45,14 @@ export default function CabAction({ Mark, label, detail, onPress, ground, tone, 
         opacity: busy ? 0.6 : 1,
       }}
     >
-      <span style={{ display: 'inline-grid', placeItems: 'center', width: 30, height: 30, flex: 'none' }}>
-        <Mark size={28} tone={tone || ground.accent} />
+      <span style={{ display: 'inline-grid', placeItems: 'center', width: quiet ? 22 : 30, height: quiet ? 22 : 30, flex: 'none' }}>
+        <Mark size={quiet ? 20 : 28} tone={tone || (quiet ? ground.faint : ground.accent)} />
       </span>
       <span style={{ display: 'grid', gap: 2, minWidth: 0, flex: 1 }}>
         <span
           style={{
             fontFamily: condensed,
-            fontSize: 19,
+            fontSize: quiet ? 16 : 19,
             fontWeight: 800,
             letterSpacing: '0.015em',
             textTransform: 'uppercase',

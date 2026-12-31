@@ -342,6 +342,7 @@ export default function RoadrunnerCab() {
             detail={t('cmr · customs sheet · signed pod')}
             onPress={() => setSheet(job?.id ? 'paper' : 'nojob')}
             ground={ground}
+            quiet={!job}
           />
           <CabAction
             Mark={MicMark}
@@ -349,6 +350,7 @@ export default function RoadrunnerCab() {
             detail={t('kept on this phone')}
             onPress={() => setSheet('note')}
             ground={ground}
+            quiet={!job}
           />
           <CabAction
             Mark={ClockMark}
@@ -360,6 +362,7 @@ export default function RoadrunnerCab() {
             }
             onPress={() => (running ? stopWait() : startWait('bay'))}
             ground={ground}
+            quiet={!job}
             tone={running ? ground.accent : undefined}
           />
           {!running ? (
