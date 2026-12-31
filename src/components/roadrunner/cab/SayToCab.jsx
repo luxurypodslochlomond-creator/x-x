@@ -42,15 +42,24 @@ export default function SayToCab({ onCommand, onNote, ground, suspended = false 
     {trouble && <p role="alert" className="text-record-red">{t(trouble)}{' '}
       <a href="/roadrunner/cab" target="_blank" rel="noopener noreferrer" className="underline">{t('Open Cab in a new tab')}</a>
     </p>}
-    {onNote && <button type="button" className="rr-cab-voice-note" onClick={onNote}>{t('record a voice note')}</button>}
-    {canSpeak() && (
-      <button
-        type="button"
-        className="rr-cab-voice-note"
-        onClick={() => { const next = !outLoud; setSpoken(next); setOutLoud(next); }}
-      >
-        {t(outLoud ? 'answers spoken aloud' : 'answers silent')}
-      </button>
+    {/* ── TWO LINKS THAT WERE ONE WORD ──────────────────────────────────────────
+        Found on the audit, 31 December: these two were inline buttons with no whitespace
+        between them, so on a handset the cab printed "record a voice noteanswers spoken
+        aloud" — one word that means nothing, on the screen a driver reads at a barrier.
+        A row with a gap now, and it wraps rather than running together in a long tongue. */}
+    {(onNote || canSpeak()) && (
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0 18px' }}>
+        {onNote && <button type="button" className="rr-cab-voice-note" onClick={onNote}>{t('record a voice note')}</button>}
+        {canSpeak() && (
+          <button
+            type="button"
+            className="rr-cab-voice-note"
+            onClick={() => { const next = !outLoud; setSpoken(next); setOutLoud(next); }}
+          >
+            {t(outLoud ? 'answers spoken aloud' : 'answers silent')}
+          </button>
+        )}
+      </div>
     )}
     <p className="text-record-muted">{t('use while parked. it answers from your own book — nothing is sent anywhere.')}</p>
   </section>;
