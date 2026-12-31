@@ -482,5 +482,13 @@ const words = [
   // ── THE ONE FIGURE THAT HAD TO STOP BEING A COMFORTABLE NOUGHT ─────────────
   'things sent without you asking',
   'No account, no tracker, nothing running in the background. A paper is read only when you photograph it, and a POD leaves only when you send it.',
+  // ── SAY THE RUN ONCE ───────────────────────────────────────────────────────
+  'say the run',
+  'scrabster to heathrow for norsea, sv70 abc',
+  'read off what you said',
+  'still needed: {what}',
+  'runs you have done',
+  'put it another way',
+  'just what you said',
 ];
 export default words;
