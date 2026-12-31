@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { base44 } from '@/api/base44Client';
 import PaperViewer from '@/components/roadrunner/PaperViewer';
 import { jobForPod, tickPodsOntoJobs } from '@/components/roadrunner/yard/podMatches';
+import { YARD, card, label, small, primary, quiet, field, numberFont } from '@/components/roadrunner/yard/yardInk';
 
 // ── THE PILE OF PAPERS THAT ACTUALLY ARRIVED ─────────────────────────────────
 // The yard's board says where the road is. This says what the firm is holding, which is the
@@ -13,20 +14,20 @@ import { jobForPod, tickPodsOntoJobs } from '@/components/roadrunner/yard/podMat
 // look at it, send it to somebody who is asking, or mail it to an address typed in. The last
 // two matter because a POD that cannot leave the office is only half a paper — a customer
 // disputing a load wants the docket, not a screenshot of a board.
-const LABEL = 'text-[11px] uppercase tracking-[0.18em] text-record-muted';
-const SMALL = 'text-[10px] uppercase tracking-[0.14em]';
+//
+// Set on the yard's dark plate, like the road above it: a keeper reads this at night, and the
+// paper's number is the figure, not the paragraph around it.
+const CONDITION = {
+  clean: { word: 'clean', ink: YARD.good },
+  damaged: { word: 'damaged', ink: YARD.stop },
+  short: { word: 'short', ink: YARD.warn },
+};
 
 const when = (iso) => {
   if (!iso) return '';
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return '';
   return date.toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-};
-
-const CONDITION = {
-  clean: { word: 'clean', ink: 'text-record-botanical' },
-  damaged: { word: 'damaged', ink: 'text-record-red' },
-  short: { word: 'short', ink: 'text-record-ochre' },
 };
 
 export default function YardPods({ pods = [], onChanged }) {
@@ -110,21 +111,18 @@ export default function YardPods({ pods = [], onChanged }) {
   };
 
   if (!pods.length) {
-    return (
-      <p className="mt-3 text-sm leading-relaxed text-record-muted">
-        No papers have come in yet. A driver sends one himself, from the cab, when he has
-        photographed a signature at a gate.
-      </p>
-    );
+    return <p style={{ ...small, color: YARD.faint, marginTop: 10 }}>A driver sends one from the cab</p>;
   }
 
   return (
-    <div className="mt-3 space-y-3">
-      {note ? <p className="text-xs leading-relaxed text-record-ink">{note}</p> : null}
+    <div style={{ display: 'grid', gap: 10, marginTop: 10 }}>
+      {note ? (
+        <p style={{ ...small, color: YARD.ink, textTransform: 'none', letterSpacing: '0.02em' }}>{note}</p>
+      ) : null}
 
       {ticked.length ? (
-        <p className={`${SMALL} leading-relaxed text-record-botanical`}>
-          Ticked onto {ticked.length} job{ticked.length === 1 ? '' : 's'} on this sheet · {ticked.join(' · ')}
+        <p style={{ ...small, color: YARD.good }}>
+          Ticked onto {ticked.length} job{ticked.length === 1 ? '' : 's'} · {ticked.join(' · ')}
         </p>
       ) : null}
 
@@ -132,54 +130,53 @@ export default function YardPods({ pods = [], onChanged }) {
         const state = CONDITION[pod.condition];
         const job = jobForPod(pod);
         return (
-          <div key={pod.id} className="rounded-sm border border-record-ink/15 bg-record-paper p-3">
-            <div className="flex items-start justify-between gap-3">
-              <div className="min-w-0">
-                <p className="font-mono text-sm tracking-[0.08em] text-record-ink">
-                  {pod.job_no || 'no job number'}
+          <div key={pod.id} style={card}>
+            <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12 }}>
+              <div style={{ minWidth: 0 }}>
+                <p style={{ fontFamily: numberFont, fontSize: 17, letterSpacing: '0.08em', color: YARD.ink, margin: 0 }}>
+                  {pod.job_no || 'no number'}
                 </p>
-                <p className={`mt-1 ${SMALL} text-record-muted`}>
+                <p style={{ ...small, color: YARD.faint, marginTop: 4 }}>
                   {[pod.driver, pod.vehicle].filter(Boolean).join(' · ') || 'no name on the phone'}
                 </p>
-                <p className={`mt-1 ${SMALL} text-record-muted`}>
+                <p style={{ ...small, color: YARD.faint, marginTop: 2 }}>
                   {[pod.from, pod.to].filter(Boolean).join(' → ')}
                 </p>
                 {/* The join, said out loud either way: a paper on a job, or a paper for a job
                     this sheet has never heard of — which is the more important of the two. */}
-                <p className={`mt-1 ${SMALL} ${job ? 'text-record-botanical' : 'text-record-red'}`}>
-                  {job
-                    ? `On job ${job.job_no} · POD ticked`
-                    : 'No job on this sheet has that number'}
+                <p style={{ ...small, color: job ? YARD.good : YARD.stop, marginTop: 6 }}>
+                  {job ? `On job ${job.job_no} · POD ticked` : 'No job on this sheet has that number'}
                 </p>
               </div>
-              <div className="text-right">
-                {state ? (
-                  <p className={`${SMALL} font-bold ${state.ink}`}>{state.word}</p>
-                ) : (
-                  <p className={`${SMALL} text-record-muted`}>not stated</p>
-                )}
-                <p className={`mt-1 ${SMALL} text-record-muted`}>{when(pod.received_on)}</p>
+              <div style={{ textAlign: 'right', flexShrink: 0 }}>
+                <p style={{ ...small, color: state ? state.ink : YARD.faint, fontWeight: 700 }}>
+                  {state ? state.word : 'not stated'}
+                </p>
+                <p style={{ ...small, color: YARD.faint, marginTop: 4 }}>{when(pod.received_on)}</p>
               </div>
             </div>
 
-            <p className="mt-2 text-xs leading-relaxed text-record-ink">
-              {pod.signed_by ? (
-                <>Signed by <span className="font-bold">{pod.signed_by}</span></>
-              ) : (
-                <span className="text-record-red">No name was written at the gate.</span>
-              )}
-              {pod.taken_on ? ` · photographed ${when(pod.taken_on)}` : ''}
-            </p>
+            <div style={{ marginTop: 10, borderTop: `1px solid ${YARD.steel}`, paddingTop: 10 }}>
+              <p style={{ ...small, color: pod.signed_by ? YARD.dim : YARD.stop, textTransform: 'none', letterSpacing: '0.02em' }}>
+                {pod.signed_by ? (
+                  <>Signed by <strong style={{ color: YARD.ink }}>{pod.signed_by}</strong></>
+                ) : (
+                  'No name written at the gate'
+                )}
+                {pod.taken_on ? ` · ${when(pod.taken_on)}` : ''}
+              </p>
+              {pod.note ? (
+                <p style={{ ...small, color: YARD.faint, marginTop: 4, textTransform: 'none', letterSpacing: '0.02em' }}>
+                  “{pod.note}”
+                </p>
+              ) : null}
+            </div>
 
-            {pod.note ? (
-              <p className="mt-1 text-xs leading-relaxed text-record-muted">“{pod.note}”</p>
-            ) : null}
-
-            <div className="mt-3 flex flex-wrap gap-2">
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 12 }}>
               <button
                 type="button"
                 onClick={() => setViewing({ ...pod, kind: 'POD', name: pod.file_name || 'POD' })}
-                className="rounded-sm border border-record-ink/20 px-3 py-2 text-[10px] uppercase tracking-[0.14em] text-record-ink"
+                style={{ ...quiet, width: 'auto', flex: 1, minWidth: 90 }}
               >
                 Open it
               </button>
@@ -187,7 +184,7 @@ export default function YardPods({ pods = [], onChanged }) {
                 type="button"
                 onClick={() => sendOn(pod)}
                 disabled={busy === pod.id}
-                className="rounded-sm border border-record-ink/20 px-3 py-2 text-[10px] uppercase tracking-[0.14em] text-record-ink disabled:opacity-60"
+                style={{ ...quiet, width: 'auto', flex: 1, minWidth: 90, opacity: busy === pod.id ? 0.6 : 1 }}
               >
                 {busy === pod.id ? 'Getting it…' : 'Send it on'}
               </button>
@@ -198,16 +195,16 @@ export default function YardPods({ pods = [], onChanged }) {
                   setAddress('');
                   setNote('');
                 }}
-                className="rounded-sm bg-record-ink px-3 py-2 text-[10px] uppercase tracking-[0.14em] text-record-paper"
+                style={{ ...primary, width: 'auto', flex: 1, minWidth: 90, padding: '12px 10px', fontSize: 12 }}
               >
                 Email it
               </button>
             </div>
 
             {mailing === pod.id ? (
-              <div className="mt-3 rounded-sm border border-record-ink/15 p-3">
-                <label className={`block ${LABEL}`} htmlFor={`mail-${pod.id}`}>
-                  Who is asking for it
+              <div style={{ marginTop: 12, borderTop: `1px solid ${YARD.steel}`, paddingTop: 12 }}>
+                <label style={label} htmlFor={`mail-${pod.id}`}>
+                  Who is asking
                 </label>
                 <input
                   id={`mail-${pod.id}`}
@@ -215,27 +212,25 @@ export default function YardPods({ pods = [], onChanged }) {
                   value={address}
                   onChange={(event) => setAddress(event.target.value)}
                   placeholder="accounts@thecustomer.co.uk"
-                  className="mt-1 w-full rounded-sm border border-record-ink/20 bg-record-paper px-3 py-2 text-base text-record-ink outline-none focus:border-record-ink/50"
+                  style={field}
                   autoComplete="off"
                 />
                 <button
                   type="button"
                   onClick={() => mail(pod)}
                   disabled={busy === pod.id || !address.trim()}
-                  className="mt-2 w-full rounded-sm bg-record-ink px-3 py-2.5 text-[10px] uppercase tracking-[0.14em] text-record-paper disabled:opacity-50"
+                  style={{ ...primary, marginTop: 8, padding: '12px 10px', fontSize: 12, opacity: busy === pod.id || !address.trim() ? 0.5 : 1 }}
                 >
                   {busy === pod.id ? 'Sending…' : 'Send the paper'}
                 </button>
-                <p className="mt-2 text-[10px] leading-relaxed text-record-muted">
-                  The file that goes is the one the driver took. An address outside this app
-                  depends on the firm having its own sending domain, so if it is refused the
-                  paper is still here to download.
+                <p style={{ ...small, color: YARD.faint, marginTop: 8, textTransform: 'none', letterSpacing: '0.02em' }}>
+                  An address outside this app depends on the firm's own sending domain. If it is refused, the paper is still here to download.
                 </p>
               </div>
             ) : null}
 
             {Array.isArray(pod.sent_to) && pod.sent_to.length ? (
-              <p className={`mt-2 ${SMALL} text-record-muted`}>
+              <p style={{ ...small, color: YARD.faint, marginTop: 8 }}>
                 Sent to {pod.sent_to.slice(-3).map((entry) => entry.to).join(' · ')}
               </p>
             ) : null}

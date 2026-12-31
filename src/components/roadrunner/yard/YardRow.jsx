@@ -1,15 +1,19 @@
 import React from 'react';
+import { YARD, card, small, numberFont, plateFont } from '@/components/roadrunner/yard/yardInk';
 
 // ── ONE MAN'S ROAD, READ AT A GLANCE ─────────────────────────────────────────
 // The card answers four questions in the order a keeper asks them: who, where, what is still
 // owed, and when did this phone last speak. The last one is the honest one — a board that
 // shows a man as fine because nothing has changed since six this morning is worse than a board
 // that is empty, so silence is printed as silence and never as green.
+//
+// Set on the same dark plate as the rest of the yard: one line for the name, one for the run,
+// one for the ticks. A keeper reads it from a step back, not by leaning in.
 const INKS = {
-  red: 'rgb(var(--record-red))',
-  amber: 'rgb(var(--record-ochre))',
-  green: 'rgb(var(--record-botanical))',
-  off: 'rgb(var(--record-muted))',
+  red: YARD.stop,
+  amber: YARD.warn,
+  green: YARD.good,
+  off: YARD.faint,
 };
 
 const minutesSince = (stamp, now) => {
@@ -19,7 +23,7 @@ const minutesSince = (stamp, now) => {
 };
 
 const spoken = (minutes) => {
-  if (minutes === Infinity) return 'never heard from this phone';
+  if (minutes === Infinity) return 'never heard';
   if (minutes < 1) return 'just now';
   if (minutes < 60) return `${minutes} min ago`;
   const hours = Math.floor(minutes / 60);
@@ -33,13 +37,10 @@ const clockOf = (stamp) => {
   return at.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
 };
 
-function Tick({ on, label }) {
+function Tick({ on, label: word }) {
   return (
-    <span
-      className="text-[11px] uppercase tracking-[0.14em]"
-      style={{ color: on ? 'rgb(var(--record-ink))' : 'rgb(var(--record-muted))', opacity: on ? 1 : 0.55 }}
-    >
-      {on ? '✓' : '·'} {label}
+    <span style={{ ...small, color: on ? YARD.ink : YARD.faint, opacity: on ? 1 : 0.6 }}>
+      {on ? '✓' : '·'} {word}
     </span>
   );
 }
@@ -50,47 +51,85 @@ export default function YardRow({ road, now }) {
   // has to be able to tell the difference between a quiet cab and a dead phone, so the card
   // stops claiming to know and says when it last heard instead.
   const quiet = minutes > 120;
-  const ink = quiet ? 'rgb(var(--record-muted))' : INKS[road.lamp] || INKS.off;
+  const ink = quiet ? YARD.faint : INKS[road.lamp] || INKS.off;
 
   return (
-    <article className="rounded-sm border border-record-ink/15 bg-record-bone/70 p-4">
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <p className="truncate text-base font-bold text-record-ink">
+    <article style={card}>
+      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12 }}>
+        <div style={{ minWidth: 0 }}>
+          <p
+            style={{
+              fontFamily: plateFont,
+              fontSize: 20,
+              lineHeight: 1.1,
+              letterSpacing: '0.03em',
+              textTransform: 'uppercase',
+              color: YARD.ink,
+              margin: 0,
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
+              whiteSpace: 'nowrap',
+            }}
+          >
             {road.driver || 'The book on the phone'}
           </p>
-          <p className="mt-0.5 text-[11px] uppercase tracking-[0.16em] text-record-muted">
-            {road.vehicle || 'no motor typed'}
-            {road.jobs_today ? ` · ${road.jobs_today} on today` : ' · nothing on today'}
+          <p style={{ ...small, color: YARD.faint, marginTop: 4 }}>
+            {road.vehicle || 'no motor'}
+            {road.jobs_today ? ` · ${road.jobs_today} today` : ' · none today'}
           </p>
         </div>
         <span
           aria-hidden="true"
-          className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full"
-          style={{ background: ink, boxShadow: quiet ? 'none' : `0 0 0 3px ${ink}22` }}
+          style={{
+            marginTop: 5,
+            height: 10,
+            width: 10,
+            flexShrink: 0,
+            borderRadius: 99,
+            background: ink,
+            boxShadow: quiet ? 'none' : `0 0 0 4px ${ink}22`,
+          }}
         />
       </div>
 
-      {road.job_no || road.from || road.to ? (
-        <div className="mt-3 border-t border-record-ink/10 pt-3">
-          <p className="text-[11px] uppercase tracking-[0.16em] text-record-muted">
-            {road.job_no ? `Job ${road.job_no}` : 'On the road'}
-          </p>
-          <p className="mt-1 truncate text-sm text-record-ink">
-            {[road.from, road.to].filter(Boolean).join('  →  ') || 'no run written down'}
-          </p>
-        </div>
-      ) : (
-        <p className="mt-3 border-t border-record-ink/10 pt-3 text-sm text-record-muted">
-          Nothing written on the sheet yet today.
-        </p>
-      )}
+      <div style={{ marginTop: 12, borderTop: `1px solid ${YARD.steel}`, paddingTop: 10 }}>
+        {road.job_no || road.from || road.to ? (
+          <>
+            <p style={{ ...small, color: YARD.amberDim }}>{road.job_no ? `Job ${road.job_no}` : 'On the road'}</p>
+            <p
+              style={{
+                fontFamily: numberFont,
+                fontSize: 13,
+                color: YARD.dim,
+                margin: '4px 0 0',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              {[road.from, road.to].filter(Boolean).join('  →  ') || 'no run written down'}
+            </p>
+          </>
+        ) : (
+          <p style={{ ...small, color: YARD.faint }}>Nothing written yet today</p>
+        )}
+      </div>
 
-      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-record-ink/10 pt-3">
+      <div
+        style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          gap: '4px 16px',
+          marginTop: 10,
+          borderTop: `1px solid ${YARD.steel}`,
+          paddingTop: 10,
+        }}
+      >
         <Tick on={road.pod} label="POD" />
         <Tick on={road.invoiced} label="Invoice" />
         <Tick on={road.paid} label="Paid" />
-        <span className="ml-auto text-[11px] uppercase tracking-[0.14em] text-record-muted">
+        <span style={{ ...small, color: YARD.faint, marginLeft: 'auto' }}>
           {quiet && road.seen_at ? `silent since ${clockOf(road.seen_at)}` : spoken(minutes)}
         </span>
       </div>
