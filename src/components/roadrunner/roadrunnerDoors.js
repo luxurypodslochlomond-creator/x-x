@@ -1,4 +1,4 @@
-import { BookMark, CabMark, LoadMark, UnitMark } from '@/components/roadrunner/RoadrunnerMarks';
+import { CabMark, LoadMark, TicketMark, UnitMark } from '@/components/roadrunner/RoadrunnerMarks';
 
 // ── FOUR DOORS, AND THE REST INSIDE THEM ──────────────────────────────────────
 // Brian, 31 December: "it feels bloated to me bro and not smooth as fuck... doesn't feel like
@@ -30,7 +30,8 @@ export const YARD_DOORS = [
   // The sheet: everything he has taken in, written before it is ever priced.
   { key: 'jobs', label: 'jobs', gloss: 'all your jobs', to: '/roadrunner/jobs', Mark: LoadMark },
   // The money. The papers sit behind this door because they are what the money rests on.
-  { key: 'book', label: 'invoices', gloss: 'draft, sent, paid', to: '/roadrunner/book', Mark: BookMark, also: ['archive', 'crossing'] },
+  // A ticket, not a folded page: the money door is the one mark that has to look like freight.
+  { key: 'book', label: 'invoices', gloss: 'draft, sent, paid', to: '/roadrunner/book', Mark: TicketMark, also: ['archive', 'crossing'] },
   // The motor and the men, and the hours that decide whether either can go.
   { key: 'trucks', label: 'wagons', gloss: 'wagons, drivers, hours', to: '/roadrunner/trucks', Mark: UnitMark, also: ['readings'] },
 ];

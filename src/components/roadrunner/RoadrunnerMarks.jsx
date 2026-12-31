@@ -120,18 +120,51 @@ export function PaperMark({ size = 18, tone = '#FFB020' }) {
   );
 }
 
-// ── A ROAD THAT FORKS, BECAUSE THIS ONE WAS THE SAME DRAWING TWICE ───────────
-// This function and WayMark were the identical path, character for character — so the cab door
-// and the way home wore the same picture, and Europe and home were two tiles with one image
-// between them. Found on 31 December by reading them side by side.
+// ── THE CROSSING IS A SHIP, NOT A SIGNPOST ───────────────────────────────────
+// Brian, 31 December, on the forked road that stood here for an hour: "forks feel old and not
+// custom". He was right, and the reason is worth keeping: a fork is wayfinding, and wayfinding
+// belongs to a motorway sign, not to a freight book. Nobody in this trade draws a decision as a
+// Y. They say "I'm on the boat" — and the boat is the thing a man actually remembers about a
+// week in Europe: the queue for it, the strap on it, the sleep in it.
 //
-// A fork is the honest mark for the crossing: two ways out of one road, which is the only
-// decision a driver actually makes at a port. It is also unmistakably not the straight-on road,
-// even at twenty-six pixels, which is the size these are actually read at.
+// So the crossing wears a ferry: funnel, two windows knocked out of the superstructure, a hull
+// that narrows to the waterline and the water itself. It is the only mark in the set with a
+// horizon in it, and at twenty-six pixels it is still unmistakably a ship.
+export function CrossingMark({ size = 18, tone = '#FFB020' }) {
+  return (
+    <Mark size={size} tone={tone}>
+      <path d="M10.4 4.2h3.2v3.4h-3.2z" />
+      <path fillRule="evenodd" d="M5.9 7.6h12.2v6.6H5.9zM8.3 9.7h2.4v2.1H8.3zM13.3 9.7h2.4v2.1h-2.4z" />
+      <path d="M3.4 14.2h17.2l-3.2 6.1H6.6z" />
+      <path d="M1.6 21.3h20.8v1.9H1.6z" />
+    </Mark>
+  );
+}
+
+// ── AND THE MONEY IS A TICKET, NOT A PAGE ────────────────────────────────────
+// A folded-corner page is the document glyph every app on earth uses, and on the door marked
+// "invoices" it was the one mark that could have belonged to anybody. A haulier does not carry
+// pages, he carries tickets: a docket with a torn top edge where it came off the book, and the
+// figures written down it. This is that docket, cut — the tear is the shape, the lines are holes.
+export function TicketMark({ size = 18, tone = '#FFB020' }) {
+  return (
+    <Mark size={size} tone={tone}>
+      <path
+        fillRule="evenodd"
+        d="M4.6 7.4l2.6-2.6 2.6 2.6 2.6-2.6 2.6 2.6 2.6-2.6 2.6 2.6v13.4H4.6zM7.4 9.6h9.2v1.7H7.4zM7.4 13h9.2v1.7H7.4zM7.4 16.4h5.6v1.7H7.4z"
+      />
+    </Mark>
+  );
+}
+
+// ── THE ROAD, ONCE ───────────────────────────────────────────────────────────
+// This and WayMark were the identical path, character for character, until 31 December — the
+// cab door and the way home wearing one drawing. It is a road going away with its centre line
+// cut through it, and it stays because a ticket still has a road on it.
 export function RoadMark({ size = 18, tone = '#FFB020' }) {
   return (
     <Mark size={size} tone={tone}>
-      <path d="M9.6 22 2.4 3h5.4l4.2 10L16.2 3h5.4L14.4 22z" />
+      <path fillRule="evenodd" d="M9.3 2.6h5.4l4.3 18.8H5zM11.35 5.4h1.3v2.7h-1.3zM11.35 9.9h1.3v2.7h-1.3zM11.35 14.4h1.3v2.7h-1.3z" />
     </Mark>
   );
 }
