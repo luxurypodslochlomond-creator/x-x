@@ -65,17 +65,6 @@ export const daysUntil = (date) => {
   return Math.round((then - midnight) / 86400000);
 };
 
-export const wagonNext = (readings = {}) => {
-  const items = [
-    { key: 'inspection', name: 'safety inspection', date: readings.inspection_on },
-    { key: 'mot', name: 'MOT', date: readings.mot_on },
-  ]
-    .map((item) => ({ ...item, days: daysUntil(item.date) }))
-    .filter((item) => item.days !== null);
-  if (!items.length) return null;
-  return items.sort((a, b) => a.days - b.days)[0];
-};
-
 // ── THE JOBS THE WAGON'S DATE PUTS AT RISK ───────────────────────────────────
 // The intelligent bit, and it is only ever a reading of two dates the man wrote himself: jobs
 // taken on for the day the wagon is due, or after it. The book does not guess that the wagon

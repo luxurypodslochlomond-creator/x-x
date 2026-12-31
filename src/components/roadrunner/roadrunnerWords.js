@@ -1,9 +1,11 @@
 import paymentPackWords from '@/components/roadrunner/papers/paymentPackWords';
 import cabWords from '@/components/roadrunner/cab/cabWords';
+import readingsWords from '@/components/roadrunner/readings/readingsWords';
 
 // Interface wording only. Customer details, job descriptions and invoice PDFs never enter this catalog.
 const words = [
   ...cabWords,
+  ...readingsWords,
   ...paymentPackWords,
   'POD returned', 'Invoice sent', 'Payment received', 'Needs attention', 'Upcoming', 'Recorded', 'Not recorded',
   'Linked jobs', 'No jobs explicitly linked to this record yet.', 'Show more jobs',

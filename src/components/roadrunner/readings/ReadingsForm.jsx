@@ -9,20 +9,23 @@ import { SOURCES, fortnightHours, fortnightSources, hoursOf, sourceOf, todayKey,
 // The words a man says, not the words a form uses.
 const SOURCE_WORDS = { tacho: 'off the printout', card: 'off the card', memory: 'from memory' };
 import { asClock } from '@/components/roadrunner/readings/readingsMaths';
-import { dateWords } from '@/components/roadrunner/trucks/vehicleLamps';
+import { insideAFortnight } from '@/components/roadrunner/readings/wagonDates';
+import { dateWords, dayWords } from '@/components/roadrunner/trucks/vehicleLamps';
+
+const INK = { now: '#FF5A4E', soon: RR.amber, clear: RR.signal, unset: RR.faint };
 
 // ── ONE FIGURE TO TYPE, AND THE DATES OFF THE WAGON ─────────────────────────
 // What this form asks for is now the smallest thing a man actually has to look up: today's
 // driving hours, off his own tacho, once. The week and the fortnight are printed beside it
-// as sums of the days he has already typed, and the two wagon dates are read off the wagons
-// in the fleet room rather than typed in again here.
+// as sums of the days he has already typed, and every wagon date is read off the wagons in the
+// fleet room rather than typed in again here.
 //
 // That is the whole answer to "why feel cumbersome": it was asking twice for things it
 // already knew. What is left is the one number that only exists on the tacho, and the book
 // still cannot read that — see the note at the foot of the form.
 const ROW = { display: 'flex', alignItems: 'baseline', gap: 10, padding: '9px 0', borderBottom: '1px solid rgba(255,255,255,0.10)' };
 
-export default function ReadingsForm({ readings, log, onLog, onSave, saving, narrow }) {
+export default function ReadingsForm({ readings, dates = [], log, onLog, onSave, saving, narrow }) {
   const { t } = useRoadrunnerLanguage();
   const key = todayKey();
   const made = fortnightSources(log);
@@ -40,11 +43,6 @@ export default function ReadingsForm({ readings, log, onLog, onSave, saving, nar
   const sums = [
     { key: 'week', word: t('this week'), note: t('the last seven days'), hours: weekHours(log) },
     { key: 'fortnight', word: t('this fortnight'), note: t('the last fourteen days'), hours: fortnightHours(log) },
-  ];
-
-  const wagon = [
-    { key: 'inspection', word: t('safety inspection'), date: readings.inspection_on },
-    { key: 'mot', word: t('MOT'), date: readings.mot_on },
   ];
 
   return (
@@ -129,23 +127,44 @@ export default function ReadingsForm({ readings, log, onLog, onSave, saving, nar
         </div>
       )}
 
-      {/* ── THE WAGON'S DATES, READ OFF THE WAGON ── */}
+      {/* ── EVERY DATE ON EVERY WAGON, WORST FIRST ─────────────────────────────
+          James's third note asked for truck maintenance, trailer maintenance and the
+          compliance papers. This read two of them — it asked the wagons for anything that
+          looked like an inspection or an MOT — so a trailer's test, an insurance renewal, an
+          O-licence or a calibration could run out on the page whose whole job is to say what
+          will stop a wagon first, and the page would not mention it. It reads every dated
+          line now, the trailer's included, worst first. */}
       <div style={{ marginTop: 22 }}>
-        <div style={{ ...label, marginBottom: 2 }}>{t('off the wagon')}</div>
-        {wagon.map((row) => (
-          <div key={row.key} style={ROW}>
-            <span style={{ fontFamily: condensed, fontSize: 15, fontWeight: 800, color: RR.bone, flex: '0 0 auto' }}>{row.word}</span>
-            <span style={{ flex: 1, minWidth: 0 }} />
-            <span style={{ fontFamily: mono, fontSize: 9.5, letterSpacing: '0.1em', textTransform: 'uppercase', color: row.date ? RR.bone : RR.faint }}>
-              {row.date ? dateWords(row.date) : t('no date on a wagon yet')}
-            </span>
-          </div>
-        ))}
+        <div style={{ display: 'flex', alignItems: 'baseline', gap: 9, marginBottom: 2 }}>
+          <span style={{ ...label, flex: 1, minWidth: 0 }}>{t('off the wagons')}</span>
+          <span style={{ fontFamily: mono, fontSize: 9, letterSpacing: '0.12em', textTransform: 'uppercase', color: RR.faint }}>
+            {dates.length
+              ? t('{n} inside a fortnight', { n: insideAFortnight(dates) })
+              : t('nothing inside a fortnight')}
+          </span>
+        </div>
+        {dates.length ? (
+          dates.map((row) => (
+            <div key={row.id} style={ROW}>
+              <span style={{ fontFamily: condensed, fontSize: 15, fontWeight: 800, color: RR.bone, flex: '0 1 auto', minWidth: 0 }}>{t(row.label)}</span>
+              <span style={{ fontFamily: mono, fontSize: 8.5, letterSpacing: '0.1em', textTransform: 'uppercase', color: RR.faint, flex: '1 1 40px', minWidth: 0 }}>
+                {row.reg}{row.kind === 'trailer' ? ` · ${t('trailer')}` : ''}
+              </span>
+              <span style={{ fontFamily: mono, fontSize: 9.5, letterSpacing: '0.1em', textTransform: 'uppercase', color: INK[row.lamp], textAlign: 'right' }}>
+                {dateWords(row.due_on)} · {t(dayWords(row.days))}
+              </span>
+            </div>
+          ))
+        ) : (
+          <p style={{ margin: '8px 0 0', fontFamily: mono, fontSize: 9.5, letterSpacing: '0.08em', lineHeight: 1.7, textTransform: 'uppercase', color: RR.faint }}>
+            {t('no date on a wagon yet — open the wagons and put the first one on')}
+          </p>
+        )}
         <Link
           to="/roadrunner/trucks"
           style={{ display: 'inline-block', marginTop: 10, fontFamily: mono, fontSize: 9, letterSpacing: '0.16em', textTransform: 'uppercase', color: RR.amber, textDecoration: 'none' }}
         >
-          {t('the dates live on the wagon — open the wagons →')}
+          {t('a trailer’s test is on the trailer — open the wagons →')}
         </Link>
       </div>
 

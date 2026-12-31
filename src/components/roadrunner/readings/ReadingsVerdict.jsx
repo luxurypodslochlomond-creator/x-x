@@ -2,7 +2,7 @@ import React from 'react';
 import { RR } from '@/components/roadrunner/roadrunnerSurface';
 import { condensed, label, mono } from '@/components/roadrunner/roadrunnerUi';
 import { useRoadrunnerLanguage } from '@/components/roadrunner/RoadrunnerLanguage';
-import { asClock, drivingLines, tightest, wagonNext, jobsOnOrAfter, paperBehind } from '@/components/roadrunner/readings/readingsMaths';
+import { asClock, drivingLines, tightest, jobsOnOrAfter, paperBehind } from '@/components/roadrunner/readings/readingsMaths';
 import { dayOf } from '@/components/roadrunner/jobs/jobTraffic';
 
 // ── THE ANSWER, BEFORE THE FORM ──────────────────────────────────────────────
@@ -14,12 +14,11 @@ const stateColour = (line) => (line.over ? '#FF5A4E' : line.tight ? RR.amber : R
 
 const Head = ({ children }) => <div style={{ ...label, marginBottom: 9 }}>{children}</div>;
 
-export default function ReadingsVerdict({ readings, jobs, narrow }) {
+export default function ReadingsVerdict({ readings, jobs, narrow, wagon }) {
   const { t } = useRoadrunnerLanguage();
   const lines = drivingLines(readings);
   const worst = tightest(lines);
-  const wagon = wagonNext(readings);
-  const atRisk = wagon ? jobsOnOrAfter(jobs, wagon.date) : [];
+  const atRisk = wagon ? jobsOnOrAfter(jobs, wagon.due_on) : [];
   const behind = paperBehind(jobs);
 
   const sentence = worst.over
@@ -28,12 +27,17 @@ export default function ReadingsVerdict({ readings, jobs, narrow }) {
       ? t('{name} is what is short: {time} left.', { name: t(worst.name), time: asClock(worst.left) })
       : t('nothing is tight. {name} has the least room, at {time}.', { name: t(worst.name), time: asClock(worst.left) });
 
+  // ── WHICH MOTOR, AND WHICH PAPER ──
+  // Two dates were enough to name a thing ("the MOT"). A fleet has an MOT, a test on the
+  // trailer, an insurance, an O-licence and a calibration, so the sentence has to say which
+  // motor it is about or it is a warning a man cannot act on.
+  const subject = wagon ? (wagon.reg ? `${t(wagon.label)} · ${wagon.reg}` : t(wagon.label)) : '';
   const wagonLine = wagon
     ? wagon.days > 0
-      ? t('the {name} is due in {days} days, on {date}.', { name: t(wagon.name), days: wagon.days, date: dayOf(wagon.date) })
+      ? t('the {name} is due in {days} days, on {date}.', { name: subject, days: wagon.days, date: dayOf(wagon.due_on) })
       : wagon.days === 0
-        ? t('the {name} is due today.', { name: t(wagon.name) })
-        : t('the {name} was due {days} days ago.', { name: t(wagon.name), days: Math.abs(wagon.days) })
+        ? t('the {name} is due today.', { name: subject })
+        : t('the {name} was due {days} days ago.', { name: subject, days: Math.abs(wagon.days) })
     : '';
 
   return (
@@ -96,7 +100,7 @@ export default function ReadingsVerdict({ readings, jobs, narrow }) {
       {/* ── THE WAGON ── */}
       {wagonLine ? (
         <div style={{ marginTop: 22 }}>
-          <Head>{t('the wagon')}</Head>
+          <Head>{t('what will stop something first')}</Head>
           <div
             style={{
               fontFamily: condensed,

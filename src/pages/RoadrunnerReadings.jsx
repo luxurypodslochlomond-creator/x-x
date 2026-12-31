@@ -11,6 +11,7 @@ import ReadingsForm from '@/components/roadrunner/readings/ReadingsForm';
 import ReadingsVerdict from '@/components/roadrunner/readings/ReadingsVerdict';
 import DriversOnTheHours from '@/components/roadrunner/readings/DriversOnTheHours';
 import { fortnightHours, hasLog, hoursOf, logOf, todayKey, weekHours } from '@/components/roadrunner/readings/hoursLog';
+import { nextDate, worstDates } from '@/components/roadrunner/readings/wagonDates';
 
 // ── THE READINGS ─────────────────────────────────────────────────────────────
 // James's third note, built the only way this book can build it: no tacho feed, no tracker, no
@@ -27,25 +28,12 @@ import { fortnightHours, hasLog, hoursOf, logOf, todayKey, weekHours } from '@/c
 // a driver tells somebody else what he has been doing. This one takes his numbers, hands him the
 // answer, and has nowhere to send them — the readings live in the same device-local book as his
 // invoices, and there is no account, no server and no counter.
-const typed = (readings) =>
-  Boolean(readings && ['today_h', 'week_h', 'fortnight_h', 'inspection_on', 'mot_on'].some((key) => String(readings[key] ?? '').trim()));
-
-// ── THE TWO DATES, READ OFF THE WAGONS ──────────────────────────────────────
-// The inspection and the MOT were fields on this form, so a man kept the same MOT date in
-// two places and had to remember to change both. They live on the wagon now, where the rest
-// of its dates live, and this reads the earliest of each across the fleet — the one that
-// will stop something first.
-const datesOffTheWagons = (vehicles = []) => {
-  const pick = (pattern) =>
-    vehicles
-      .flatMap((vehicle) =>
-        (vehicle.lines || [])
-          .filter((line) => pattern.test(String(line.label || '')) && line.due_on)
-          .map((line) => line.due_on)
-      )
-      .sort()[0] || '';
-  return { inspection: pick(/inspect/i), mot: pick(/\bmot\b/i) };
-};
+// ── ONLY THE HOURS DECIDE WHETHER THERE IS A VERDICT ────────────────────────
+// A book with dates on it and nothing typed for today has nothing to say about what is short,
+// and three zeros under the word "what is short" read as reassurance. The sums appear once a
+// figure has been typed; the dates are on the page either way, further down.
+const hasHours = (readings, log) =>
+  hasLog(log) || ['today_h', 'week_h', 'fortnight_h'].some((key) => String(readings?.[key] ?? '').trim());
 
 export default function RoadrunnerReadings() {
   const { t } = useRoadrunnerLanguage();
@@ -81,15 +69,17 @@ export default function RoadrunnerReadings() {
   // underneath is handed the same five keys it always was, so nothing about the reading
   // changed — only how much of it a man has to type.
   const log = logOf(readings);
-  const fleet = datesOffTheWagons(vehicles);
   const summed = hasLog(log);
+  // ── EVERY DATE ON EVERY WAGON AND TRAILER ──
+  // Read here rather than asked for twice: the wagon already holds the date, and a trailer's
+  // own test is the one a border asks for before it asks for anything else.
+  const fleetDates = worstDates(vehicles);
+  const next = nextDate(vehicles);
   const shown = {
     ...readings,
     today_h: hoursOf(log[todayKey()]) || readings.today_h || '',
     week_h: summed ? weekHours(log) : readings.week_h,
     fortnight_h: summed ? fortnightHours(log) : readings.fortnight_h,
-    inspection_on: fleet.inspection || readings.inspection_on || '',
-    mot_on: fleet.mot || readings.mot_on || '',
   };
 
   const save = async () => {
@@ -117,9 +107,9 @@ export default function RoadrunnerReadings() {
           <div style={{ ...label, padding: '40px 0' }}>{t('loading the readings…')}</div>
         ) : (
           <>
-            {typed(shown) ? (
+            {hasHours(readings, log) ? (
               <div style={{ marginBottom: 26 }}>
-                <ReadingsVerdict readings={shown} jobs={jobs} narrow={narrow} />
+                <ReadingsVerdict readings={shown} jobs={jobs} narrow={narrow} wagon={next} />
               </div>
             ) : (
               <div style={{ marginBottom: 26 }}>
@@ -137,6 +127,7 @@ export default function RoadrunnerReadings() {
 
             <ReadingsForm
               readings={shown}
+              dates={fleetDates}
               log={log}
               onLog={(next) => setReadings({ ...readings, log: next })}
               onSave={save}
